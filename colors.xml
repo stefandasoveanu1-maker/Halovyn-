@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#07070B</color>
+    <color name="ic_background">#07070B</color>
+    <color name="accent">#C4B5FD</color>
+    <color name="progress">#EDE9FE</color>
+    <color name="sheet">#101014</color>
+    <color name="panel">#14141A</color>
+    <color name="on_surface">#F4F4F5</color>
+    <color name="on_variant">#9A9AA3</color>
+    <color name="outline">#8E8E98</color>
+    <color name="track">#66666A</color>
+    <color name="chip">#36343B</color>
+    <color name="error">#F2C6C6</color>
+    <color name="error_container">#2A1818</color>
+</resources>

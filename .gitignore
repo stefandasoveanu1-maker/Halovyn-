@@ -11,6 +11,11 @@ local.properties
 .cxx/
 captures/
 ci/out/
+ci/tools/
+ci/static-out/
+ci/spotbugs.xml
+ci/static-sources.txt
 ci/last-status.txt
 ci/test.out
 ci/sources.txt
+

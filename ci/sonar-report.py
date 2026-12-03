@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Așteaptă raportul și afișează bug-urile și vulnerabilitățile."""
+"""Așteaptă raportul, scrie alertele și oprește jobul la vulnerabilități."""
 import base64
 import json
 import os
@@ -10,6 +10,7 @@ import urllib.request
 BASE = os.environ.get("SONAR_HOST_URL", "http://127.0.0.1:9000")
 TOKEN = os.environ["SONAR_TOKEN"]
 PROJECT = "Halovyn"
+TITLE = "SonarQube: alerte deschise"
 
 
 def call(path):
@@ -39,6 +40,65 @@ def wait_report():
     raise SystemExit("raportul SonarQube nu s-a terminat")
 
 
+def place(item):
+    component = item.get("component") or ""
+    path = component.split(":", 1)[1] if ":" in component else component
+    line = item.get("line") or 1
+    message = (item.get("message") or "").replace("\n", " ").replace("%", "%25")
+    kind = "warning"
+    if item.get("type") == "VULNERABILITY" or item.get("severity") in ("BLOCKER", "CRITICAL"):
+        kind = "error"
+    print(f"::{kind} file={path},line={line}::{item.get('type')} {message}")
+
+
+def github(method, path, payload=None):
+    token = os.environ.get("GITHUB_TOKEN", "")
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    if not token or not repo:
+        return None
+    data = None if payload is None else json.dumps(payload).encode()
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}{path}",
+        data=data,
+        method=method,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": "halovyn-sonar",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            raw = response.read().decode()
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as error:
+        print(f"alerta GitHub {method} {path}: {error.code} {error.read().decode()[:180]}")
+        return None
+
+
+def alert(text, issues):
+    if os.environ.get("SONAR_ALERT", "true") != "true":
+        return
+    found = github("GET", "/issues?state=open&labels=sonar") or []
+    current = next((item for item in found if item.get("title") == TITLE), None)
+    if not issues:
+        if current:
+            github("PATCH", f"/issues/{current['number']}", {"state": "closed"})
+            print("Alerta SonarQube a fost închisă.")
+        else:
+            print("Nicio alertă deschisă.")
+        return
+    body = text + "\n\nJobul se oprește dacă există o vulnerabilitate."
+    if current:
+        github("PATCH", f"/issues/{current['number']}", {"body": body})
+        print(f"Alerta #{current['number']} a fost actualizată.")
+        return
+    created = github("POST", "/issues", {"title": TITLE, "body": body, "labels": ["sonar"]})
+    if created and created.get("number"):
+        print(f"Alerta #{created['number']} a fost deschisă.")
+
+
 def main():
     wait_report()
     data = call(
@@ -47,18 +107,24 @@ def main():
     issues = data.get("issues") or []
     bugs = [item for item in issues if item.get("type") == "BUG"]
     vulns = [item for item in issues if item.get("type") == "VULNERABILITY"]
-    lines = [
-        f"SonarQube: {len(bugs)} bug-uri, {len(vulns)} vulnerabilități",
-    ]
+    lines = [f"SonarQube: {len(bugs)} bug-uri, {len(vulns)} vulnerabilități"]
     for item in issues:
         lines.append(
             f"  {item.get('type')} {item.get('severity')} {item.get('component')}:{item.get('line')} {item.get('message')}"
         )
+        place(item)
+    if not issues:
+        print("::notice::SonarQube: 0 bug-uri, 0 vulnerabilități")
     text = "\n".join(lines)
     print(text)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write("## SonarQube\n\n```\n" + text + "\n```\n")
     os.makedirs("ci", exist_ok=True)
     with open("ci/sonar-summary.txt", "w", encoding="utf-8") as handle:
         handle.write(text + "\n")
+    alert(text, issues)
     if vulns:
         raise SystemExit(1)
 

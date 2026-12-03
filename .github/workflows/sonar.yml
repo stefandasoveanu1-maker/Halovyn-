@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: halovyn-sonar-${{ github.ref }}
@@ -61,4 +62,8 @@ jobs:
           SONAR_TOKEN: ${{ env.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ env.SONAR_HOST_URL }}
       - name: Raport
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SONAR_ALERT: ${{ github.event_name != 'pull_request' && 'true' || 'false' }}
         run: python3 ci/sonar-report.py

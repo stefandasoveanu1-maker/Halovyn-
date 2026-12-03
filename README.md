@@ -11,7 +11,7 @@ Player pentru muzica salvată pe telefon. Pachetul este `app.halovyn.visualizer`
 - `.github/workflows/weekly.yml` — aceleași teste la fiecare urcare pe `main`, în fiecare luni și în prima zi a lunii
 - `.github/workflows/codeql.yml` — CodeQL pe sursa Java, fără Android SDK, la fiecare urcare și în fiecare luni
 - `.github/dependabot.yml` — verifică luni Gradle și acțiunile GitHub și deschide actualizări
-- `.github/workflows/sonar.yml` — pornește SonarQube, creează tokenul și scanează nucleul Java
+- `.github/workflows/sonar.yml` — pornește SonarQube, creează tokenul, scanează nucleul și deschide o alertă dacă găsește probleme
 
 ## Nu este în depozit
 

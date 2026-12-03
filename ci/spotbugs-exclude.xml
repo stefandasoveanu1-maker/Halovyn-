@@ -6,4 +6,9 @@
         <Method name="wheel"/>
         <Bug pattern="FE_FLOATING_POINT_EQUALITY"/>
     </Match>
+    <!-- Playerul scrie în același buffer. O copie ar rupe redarea și reutilizarea. -->
+    <Match>
+        <Class name="app.halovyn.visualizer.SoundCache"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
 </FindBugsFilter>

@@ -25,7 +25,7 @@ fi
 
 rm -rf "$OUT"
 mkdir -p "$OUT"
-find core/src/main/java -name '*.java' > "$SOURCES"
+find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > "$SOURCES"
 if ! javac --release 17 -encoding UTF-8 -d "$OUT" @"$SOURCES"; then
   echo "Analiză: compilarea nucleului a eșuat"
   exit 1

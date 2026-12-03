@@ -34,7 +34,9 @@ else
   note "Ritm: săptămânal, lunar în ziua de 1"
 fi
 
-find core/src/main/java app/src/test/java -name '*.java' > "$ROOT/ci/sources.txt"
+rm -rf "$ROOT/ci/out"
+mkdir -p "$ROOT/ci/out"
+find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > "$ROOT/ci/sources.txt"
 if ! javac --release 17 -encoding UTF-8 -d "$ROOT/ci/out" @"$ROOT/ci/sources.txt"; then
   note "Teste: eșuat la compilare"
   save

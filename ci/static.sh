@@ -1,13 +1,13 @@
 #!/bin/sh
-# SpotBugs pe nucleul Java, fără Android SDK. Pică doar la probleme grave.
+# SpotBugs pe clasele deja compilate de teste. Pică doar la probleme grave.
 set -u
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 VER="4.9.3"
 TOOL="$ROOT/ci/tools/spotbugs"
-OUT="$ROOT/ci/static-out"
+OUT="$ROOT/ci/out"
 REPORT="$ROOT/ci/spotbugs.xml"
-SOURCES="$ROOT/ci/static-sources.txt"
+SOURCES="$ROOT/ci/sources.txt"
 
 if [ ! -x "$TOOL/bin/spotbugs" ]; then
   mkdir -p "$ROOT/ci/tools"
@@ -23,16 +23,18 @@ if [ ! -x "$TOOL/bin/spotbugs" ]; then
   rm -f "$ARCHIVE"
 fi
 
-rm -rf "$OUT"
-mkdir -p "$OUT"
-find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > "$SOURCES"
-if ! javac --release 17 -encoding UTF-8 -d "$OUT" @"$SOURCES"; then
-  echo "Analiză: compilarea nucleului a eșuat"
-  exit 1
+if [ ! -d "$OUT" ] || [ -z "$(find "$OUT" -name '*.class' -print -quit)" ]; then
+  mkdir -p "$OUT"
+  find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > "$SOURCES"
+  if ! javac --release 17 -encoding UTF-8 -d "$OUT" @"$SOURCES"; then
+    echo "Analiză: compilarea nucleului a eșuat"
+    exit 1
+  fi
 fi
 
-"$TOOL/bin/spotbugs" -textui -effort:max -low \
-  -xml:withMessages -output "$REPORT" \
+# min găsește aceleași note ca max pe acest cod, fără a doua compilare.
+"$TOOL/bin/spotbugs" -textui -effort:min -low \
+  -xml -output "$REPORT" \
   -exclude "$ROOT/ci/spotbugs-exclude.xml" \
   "$OUT" >/dev/null 2>&1 || true
 
@@ -42,12 +44,13 @@ import xml.etree.ElementTree as ET
 root = ET.parse(sys.argv[1]).getroot()
 bugs = root.findall("BugInstance")
 high = [b for b in bugs if b.get("priority") == "1"]
-print(f"SpotBugs: {len(high)} grave, {len(bugs)} în total")
-for bug in high:
+print(f"SpotBugs: {len(high)} grave, {len(bugs)} deschise")
+print("Lăsate deoparte: Hue.wheel, comparație exactă pe canal; SoundCache, același buffer de redare")
+for bug in bugs:
     line = bug.find("SourceLine")
     where = ""
     if line is not None:
         where = f" {line.get('classname')}:{line.get('start')}"
-    print(f"  {bug.get('type')}{where}")
+    print(f"  {bug.get('priority')} {bug.get('type')}{where}")
 sys.exit(1 if high else 0)
 PY

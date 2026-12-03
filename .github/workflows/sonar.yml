@@ -18,7 +18,28 @@ concurrency:
 jobs:
   scaneaza:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: sonar
+          POSTGRES_PASSWORD: sonar
+          POSTGRES_DB: sonar
+        options: >-
+          --health-cmd "pg_isready -U sonar"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+      sonarqube:
+        image: sonarqube:26.11.0.134175-community
+        env:
+          SONAR_JDBC_URL: jdbc:postgresql://db:5432/sonar
+          SONAR_JDBC_USERNAME: sonar
+          SONAR_JDBC_PASSWORD: sonar
+          SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+        ports:
+          - 9000:9000
     steps:
       - uses: actions/checkout@v7
         with:
@@ -32,20 +53,12 @@ jobs:
           mkdir -p ci/out
           find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > ci/sources.txt
           javac --release 17 -encoding UTF-8 -d ci/out @ci/sources.txt
-      - name: Verifică tokenul
-        id: sonar
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: |
-          if [ -n "$SONAR_TOKEN" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=SonarQube::Lipsește SONAR_TOKEN. Scanarea SAST este pregătită și pornește după ce secretul este adăugat."
-          fi
+      - name: Creează tokenul
+        run: python3 ci/sonar-boot.py
       - name: SonarQube
-        if: steps.sonar.outputs.ready == 'true'
         uses: SonarSource/sonarqube-scan-action@v8
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          SONAR_TOKEN: ${{ env.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ env.SONAR_HOST_URL }}
+      - name: Raport
+        run: python3 ci/sonar-report.py

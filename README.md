@@ -7,7 +7,7 @@ Player pentru muzica salvată pe telefon. Pachetul este `app.halovyn.visualizer`
 - `app` — ecranul, serviciul de redare și manifestul
 - `core` — regulile de redare, ceasul de ascultare și formatele
 - `ci/weekly.sh` — testele Java, fără Android SDK
-- `.github/workflows/weekly.yml` — aceleași teste, în fiecare luni și în prima zi a lunii
+- `.github/workflows/weekly.yml` — aceleași teste la fiecare urcare pe `main`, în fiecare luni și în prima zi a lunii
 
 ## Nu este în depozit
 

@@ -462,6 +462,7 @@
     <string name="saved">Tiếp tục nơi bạn để lại nó</string>
     <string name="about_body">Các tập tin vẫn còn trên điện thoại. Micrô chỉ được đọc khi bật. Không có tài khoản và không có dữ liệu được gửi. Nhạc vẫn phát khi màn hình tắt.</string>
     <string name="mic_body">Halovyn chỉ thu được âm thanh khi micrô đang bật. Không có gì được lưu và không có gì rời khỏi điện thoại.</string>
+    <string name="mic_denied">Nhạc vẫn có thể phát tiếp. Để bật micro, hãy chạm lại Micrô và chọn Cho phép.</string>
     <string name="allow">Cho phép</string>
     <string name="not_now">Không phải bây giờ</string>
     <string name="live">Trực tiếp</string>

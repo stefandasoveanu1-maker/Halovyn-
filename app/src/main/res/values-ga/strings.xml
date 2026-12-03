@@ -463,6 +463,7 @@
     <string name="saved">Leanann sé ar aghaidh nuair a d\'fhág tú é</string>
     <string name="about_body">Fanann comhaid ar an teileafón. Ní léitear an micreafón ach amháin agus é ar siúl. Níl aon chuntas ann agus ní sheoltar aon sonraí. Fanann ceol ag imirt nuair a bhíonn an scáileán múchta.</string>
     <string name="mic_body">Ní tharraingíonn Halovyn an fhuaim ach nuair a bhíonn an micreafón ar siúl. Ní shábháiltear aon rud agus ní fhágann aon rud an fón.</string>
+    <string name="mic_denied">Is féidir leis an gceol leanúint ar aghaidh. Chun an micreafón a chur ar siúl, tapáil Micreafón arís agus roghnaigh Ceadaigh.</string>
     <string name="allow">Ceadaigh</string>
     <string name="not_now">Ní anois</string>
     <string name="live">Beo</string>

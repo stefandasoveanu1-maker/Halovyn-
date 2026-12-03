@@ -463,6 +463,7 @@
     <string name="saved">Yn parhau lle gwnaethoch ei adael</string>
     <string name="about_body">Mae ffeiliau\'n aros ar y ffôn. Dim ond tra ei fod ymlaen y darllenir y meicroffon. Nid oes cyfrif ac nid oes unrhyw ddata yn cael ei anfon. Mae cerddoriaeth yn parhau i chwarae pan fydd y sgrin i ffwrdd.</string>
     <string name="mic_body">Dim ond tra bod y meicroffon ymlaen y mae Halovyn yn tynnu\'r sain. Nid oes dim yn cael ei arbed a dim byd yn gadael y ffôn.</string>
+    <string name="mic_denied">Gall y gerddoriaeth barhau. I droi\'r meicroffon ymlaen, tapiwch Meicroffon eto a dewis Caniatáu.</string>
     <string name="allow">Caniatáu</string>
     <string name="not_now">Ddim nawr</string>
     <string name="live">Byw</string>

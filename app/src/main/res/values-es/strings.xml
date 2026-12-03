@@ -462,6 +462,7 @@
     <string name="saved">Continúa donde lo dejaste</string>
     <string name="about_body">Los archivos permanecen en el teléfono. El micrófono es de sólo lectura mientras está encendido. No hay cuenta y no se envían datos. La música sigue sonando cuando la pantalla está apagada.</string>
     <string name="mic_body">Halovyn emite el sonido sólo mientras el micrófono está encendido. No se guarda nada y nada sale del teléfono.</string>
+    <string name="mic_denied">La música puede seguir. Para activar el micrófono, pulsa de nuevo Micrófono y elige Permitir.</string>
     <string name="allow">Permitir</string>
     <string name="not_now">Ahora no</string>
     <string name="live">en vivo</string>

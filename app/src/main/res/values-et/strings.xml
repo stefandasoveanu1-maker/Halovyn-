@@ -463,6 +463,7 @@
     <string name="saved">Jätkab sealt, kus pooleli jäite</string>
     <string name="about_body">Failid jäävad telefoni. Mikrofoni loetakse ainult siis, kui see on sisse lülitatud. Kontot pole ja andmeid ei saadeta. Muusika mängimine jätkub, kui ekraan on välja lülitatud.</string>
     <string name="mic_body">Halovyn tõmbab heli ainult siis, kui mikrofon on sisse lülitatud. Midagi ei salvestata ja midagi ei lahku telefonist.</string>
+    <string name="mic_denied">Muusika võib jätkuda. Mikrofoni sisselülitamiseks puuduta uuesti Mikrofon ja vali Luba.</string>
     <string name="allow">Luba</string>
     <string name="not_now">Mitte praegu</string>
     <string name="live">Otse</string>

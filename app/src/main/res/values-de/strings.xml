@@ -462,6 +462,7 @@
     <string name="saved">Fährt dort fort, wo Sie es verlassen haben</string>
     <string name="about_body">Dateien bleiben auf dem Telefon. Das Mikrofon kann nur gelesen werden, solange es eingeschaltet ist. Es gibt kein Konto und es werden keine Daten gesendet. Die Musik läuft weiter, wenn der Bildschirm ausgeschaltet ist.</string>
     <string name="mic_body">Halovyn zeichnet den Ton nur auf, wenn das Mikrofon eingeschaltet ist. Nichts wird gespeichert und nichts verlässt das Telefon.</string>
+    <string name="mic_denied">Die Musik kann weiterlaufen. Tippe erneut auf Mikrofon und wähle Zulassen, um es einzuschalten.</string>
     <string name="allow">Erlauben</string>
     <string name="not_now">Nicht jetzt</string>
     <string name="live">Lebe</string>

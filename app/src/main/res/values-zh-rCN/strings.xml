@@ -462,6 +462,7 @@
     <string name="saved">从您离开的地方继续</string>
     <string name="about_body">文件保留在手机上。麦克风在打开时只读。没有帐户，也没有发送数据。屏幕关闭时音乐继续播放。</string>
     <string name="mic_body">Halovyn 仅在麦克风打开时才发出声音。没有任何内容被保存，也没有任何内容离开手机。</string>
+    <string name="mic_denied">音乐可以继续播放。要打开麦克风，请再次点按麦克风并选择允许。</string>
     <string name="allow">允许</string>
     <string name="not_now">现在不行</string>
     <string name="live">直播</string>

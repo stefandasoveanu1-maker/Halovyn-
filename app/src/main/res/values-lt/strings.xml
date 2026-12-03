@@ -463,6 +463,7 @@
     <string name="saved">Tęsia ten, kur palikote</string>
     <string name="about_body">Failai lieka telefone. Mikrofonas skaitomas tik tada, kai jis įjungtas. Paskyros nėra ir duomenys nesiunčiami. Muzika ir toliau grojama, kai ekranas išjungtas.</string>
     <string name="mic_body">Halovyn skleidžia garsą tik tada, kai įjungtas mikrofonas. Niekas neišsaugoma ir nieko nepalieka iš telefono.</string>
+    <string name="mic_denied">Muzika gali tęstis. Mikrofonui įjungti paliesk dar kartą Mikrofoną ir pasirink Leisti.</string>
     <string name="allow">Leisti</string>
     <string name="not_now">Ne dabar</string>
     <string name="live">Tiesiogiai</string>

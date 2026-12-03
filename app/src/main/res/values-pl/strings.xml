@@ -462,6 +462,7 @@
     <string name="saved">Kontynuuje tam, gdzie go zostawiłeś</string>
     <string name="about_body">Pliki pozostają w telefonie. Mikrofon jest włączony, tylko do odczytu. Nie ma konta i żadne dane nie są przesyłane. Muzyka gra nadal, gdy ekran jest wyłączony.</string>
     <string name="mic_body">Halovyn rysuje dźwięk tylko wtedy, gdy mikrofon jest włączony. Nic nie jest zapisywane i nic nie opuszcza telefonu.</string>
+    <string name="mic_denied">Muzyka może grać dalej. Aby włączyć mikrofon, stuknij ponownie Mikrofon i wybierz Zezwól.</string>
     <string name="allow">Zezwól</string>
     <string name="not_now">Nie teraz</string>
     <string name="live">Na żywo</string>

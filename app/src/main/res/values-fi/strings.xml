@@ -462,6 +462,7 @@
     <string name="saved">Jatkuu siitä mihin jätit</string>
     <string name="about_body">Tiedostot pysyvät puhelimessa. Mikrofonia luetaan vain sen ollessa päällä. Tiliä ei ole eikä tietoja lähetetä. Musiikin toisto jatkuu, kun näyttö on pois päältä.</string>
     <string name="mic_body">Halovyn piirtää äänen vain mikrofonin ollessa päällä. Mitään ei tallenneta, eikä mitään poistu puhelimesta.</string>
+    <string name="mic_denied">Musiikki voi jatkua. Käynnistä mikrofoni napauttamalla uudelleen Mikrofonia ja valitsemalla Salli.</string>
     <string name="allow">Salli</string>
     <string name="not_now">Ei nyt</string>
     <string name="live">Livenä</string>

@@ -468,6 +468,7 @@
     <string name="saved">Continues where you left it</string>
     <string name="about_body">Files stay on the phone. The microphone is read only while it is on. There is no account and no data is sent. Music keeps playing when the screen is off.</string>
     <string name="mic_body">Halovyn draws the sound only while the microphone is on. Nothing is saved and nothing leaves the phone.</string>
+    <string name="mic_denied">Music can still play. To turn the microphone on, tap Microphone again and choose Allow.</string>
     <string name="allow">Allow</string>
     <string name="not_now">Not now</string>
     <string name="live">Live</string>

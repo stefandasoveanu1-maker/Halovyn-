@@ -463,6 +463,7 @@
     <string name="saved">Gaan voort waar jy dit gelos het</string>
     <string name="about_body">Lêers bly op die telefoon. Die mikrofoon word slegs gelees terwyl dit aan is. Daar is geen rekening nie en geen data word gestuur nie. Musiek hou aan speel wanneer die skerm af is.</string>
     <string name="mic_body">Halovyn teken die klank net terwyl die mikrofoon aan is. Niks word gestoor nie en niks verlaat die foon nie.</string>
+    <string name="mic_denied">Musiek kan aanhou speel. Om die mikrofoon aan te skakel, tik weer Mikrofoon en kies Laat toe.</string>
     <string name="allow">Laat toe</string>
     <string name="not_now">Nie nou nie</string>
     <string name="live">Leef</string>

@@ -462,6 +462,7 @@
     <string name="saved">ממשיך איפה שהשארת אותו</string>
     <string name="about_body">הקבצים נשארים בטלפון. המיקרופון נקרא רק כאשר הוא פועל. אין חשבון ולא נשלחים נתונים. מוזיקה ממשיכה להתנגן כשהמסך כבוי.</string>
     <string name="mic_body">הלובין מצייר את הצליל רק כשהמיקרופון פועל. שום דבר לא נשמר ושום דבר לא יוצא מהטלפון.</string>
+    <string name="mic_denied">המוזיקה יכולה להמשיך. כדי להפעיל את המיקרופון, לחץ שוב על מיקרופון ובחר אפשר.</string>
     <string name="allow">אפשר</string>
     <string name="not_now">לא עכשיו</string>
     <string name="live">חי</string>

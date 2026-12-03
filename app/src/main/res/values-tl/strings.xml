@@ -463,6 +463,7 @@
     <string name="saved">Nagpatuloy kung saan mo ito iniwan</string>
     <string name="about_body">Ang mga file ay nananatili sa telepono. Ang mikropono ay binabasa lamang habang ito ay naka-on. Walang account at walang data na ipinadala. Patuloy na tumutugtog ang musika kapag naka-off ang screen.</string>
     <string name="mic_body">Kinukuha lang ni Halovyn ang tunog habang naka-on ang mikropono. Walang nai-save at walang umalis sa telepono.</string>
+    <string name="mic_denied">Maaaring magpatuloy ang musika. Para buksan ang mikropono, i-tap muli ang Mikropono at piliin ang Payagan.</string>
     <string name="allow">Payagan</string>
     <string name="not_now">Hindi ngayon</string>
     <string name="live">Mabuhay</string>

@@ -463,6 +463,7 @@
     <string name="saved">Gaat verder waar je het verliet</string>
     <string name="about_body">Bestanden blijven op de telefoon staan. De microfoon is alleen-lezen als deze is ingeschakeld. Er is geen account en er worden geen gegevens verzonden. Muziek blijft spelen als het scherm is uitgeschakeld.</string>
     <string name="mic_body">Halovyn tekent het geluid alleen als de microfoon aanstaat. Er wordt niets opgeslagen en niets verlaat de telefoon.</string>
+    <string name="mic_denied">De muziek kan doorgaan. Tik nogmaals op Microfoon en kies Toestaan om hem aan te zetten.</string>
     <string name="allow">Toestaan</string>
     <string name="not_now">Niet nu</string>
     <string name="live">Leef</string>

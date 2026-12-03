@@ -462,6 +462,7 @@
     <string name="saved">Fortsætter, hvor du efterlod den</string>
     <string name="about_body">Filer bliver på telefonen. Mikrofonen kan kun læses, mens den er tændt. Der er ingen konto, og der sendes ingen data. Musik bliver ved med at spille, når skærmen er slukket.</string>
     <string name="mic_body">Halovyn tegner kun lyden, mens mikrofonen er tændt. Intet gemmes, og intet forlader telefonen.</string>
+    <string name="mic_denied">Musikken kan fortsætte. Tænd mikrofonen ved at trykke på Mikrofon igen og vælge Tillad.</string>
     <string name="allow">Tillad</string>
     <string name="not_now">Ikke nu</string>
     <string name="live">Live</string>

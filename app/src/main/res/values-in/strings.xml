@@ -463,6 +463,7 @@
     <string name="saved">Lanjutkan di tempat Anda meninggalkannya</string>
     <string name="about_body">File tetap ada di telepon. Mikrofon hanya dapat dibaca saat aktif. Tidak ada akun dan tidak ada data yang dikirim. Musik terus diputar saat layar mati.</string>
     <string name="mic_body">Halovyn mengeluarkan suara hanya saat mikrofon aktif. Tidak ada yang disimpan dan tidak ada yang keluar dari telepon.</string>
+    <string name="mic_denied">Musik dapat terus diputar. Untuk menyalakan mikrofon, ketuk lagi Mikrofon dan pilih Izinkan.</string>
     <string name="allow">Izinkan</string>
     <string name="not_now">Tidak sekarang</string>
     <string name="live">Hidup</string>

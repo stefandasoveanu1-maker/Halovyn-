@@ -463,6 +463,7 @@
     <string name="saved">Heldur áfram þar sem þú skildir það eftir</string>
     <string name="about_body">Skrár haldast í símanum. Hljóðneminn er aðeins lesinn á meðan kveikt er á honum. Það er enginn reikningur og engin gögn eru send. Tónlist heldur áfram að spila þegar slökkt er á skjánum.</string>
     <string name="mic_body">Halovyn teiknar hljóðið aðeins á meðan kveikt er á hljóðnemanum. Ekkert er vistað og ekkert fer úr símanum.</string>
+    <string name="mic_denied">Tónlistin getur haldið áfram. Kveiktu á hljóðnemanum með því að ýta aftur á Hljóðnemi og velja Leyfa.</string>
     <string name="allow">Leyfa</string>
     <string name="not_now">Ekki núna</string>
     <string name="live">Lifandi</string>

@@ -462,6 +462,7 @@
     <string name="saved">Continue là où tu l\'as laissé</string>
     <string name="about_body">Les fichiers restent sur le téléphone. Le microphone est en lecture seule lorsqu\'il est allumé. Il n\'y a pas de compte et aucune donnée n\'est envoyée. La musique continue de jouer lorsque l\'écran est éteint.</string>
     <string name="mic_body">Halovyn ne capte le son que lorsque le microphone est allumé. Rien n\'est enregistré et rien ne quitte le téléphone.</string>
+    <string name="mic_denied">La musique peut continuer. Pour activer le micro, appuie de nouveau sur Microphone et choisis Autoriser.</string>
     <string name="allow">Autoriser</string>
     <string name="not_now">Pas maintenant</string>
     <string name="live">En direct</string>

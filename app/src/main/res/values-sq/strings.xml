@@ -463,6 +463,7 @@
     <string name="saved">Vazhdon aty ku e ke lënë</string>
     <string name="about_body">Skedarët qëndrojnë në telefon. Mikrofoni lexohet vetëm kur është i ndezur. Nuk ka llogari dhe nuk dërgohen të dhëna. Muzika vazhdon të luhet kur ekrani është i fikur.</string>
     <string name="mic_body">Halovyn nxjerr tingullin vetëm kur mikrofoni është i ndezur. Asgjë nuk ruhet dhe asgjë nuk largohet nga telefoni.</string>
+    <string name="mic_denied">Muzika mund të vazhdojë. Për ta ndezur mikrofonin, prek përsëri Mikrofon dhe zgjidh Lejo.</string>
     <string name="allow">Lejo</string>
     <string name="not_now">Jo tani</string>
     <string name="live">Jetoni</string>

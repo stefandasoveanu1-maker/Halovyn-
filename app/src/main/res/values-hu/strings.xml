@@ -463,6 +463,7 @@
     <string name="saved">Ott folytatódik, ahol abbahagyta</string>
     <string name="about_body">A fájlok a telefonon maradnak. A mikrofon csak akkor olvasható, ha be van kapcsolva. Nincs fiók és nem küldenek adatokat. A zene lejátszása folytatódik, ha a képernyő ki van kapcsolva.</string>
     <string name="mic_body">A Halovyn csak akkor hallja a hangot, ha a mikrofon be van kapcsolva. Semmi sem kerül mentésre, és semmi sem hagyja el a telefont.</string>
+    <string name="mic_denied">A zene mehet tovább. A mikrofonhoz koppints újra a Mikrofonra, majd válaszd az Engedélyezést.</string>
     <string name="allow">Engedélyezze</string>
     <string name="not_now">Most nem</string>
     <string name="live">Élőben</string>

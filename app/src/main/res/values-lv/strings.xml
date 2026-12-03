@@ -463,6 +463,7 @@
     <string name="saved">Turpina tur, kur to atstājāt</string>
     <string name="about_body">Faili paliek tālrunī. Mikrofons tiek lasīts tikai tad, kad tas ir ieslēgts. Konta nav un dati netiek nosūtīti. Mūzika turpina atskaņot, kad ekrāns ir izslēgts.</string>
     <string name="mic_body">Halovyn zīmē skaņu tikai tad, kad ir ieslēgts mikrofons. Nekas netiek saglabāts un nekas neatstāj tālruni.</string>
+    <string name="mic_denied">Mūzika var turpināties. Lai ieslēgtu mikrofonu, pieskaries vēlreiz pie Mikrofons un izvēlies Atļaut.</string>
     <string name="allow">Atļaut</string>
     <string name="not_now">Ne tagad</string>
     <string name="live">Tiešraidē</string>

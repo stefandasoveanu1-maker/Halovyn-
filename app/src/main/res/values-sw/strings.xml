@@ -463,6 +463,7 @@
     <string name="saved">Inaendelea pale ulipoiacha</string>
     <string name="about_body">Faili hukaa kwenye simu. Maikrofoni inasomwa tu ikiwa imewashwa. Hakuna akaunti na hakuna data iliyotumwa. Muziki unaendelea kucheza wakati skrini imezimwa.</string>
     <string name="mic_body">Halovyn huchota sauti tu wakati kipaza sauti imewashwa. Hakuna kinachohifadhiwa na hakuna kinachoacha simu.</string>
+    <string name="mic_denied">Muziki unaweza kuendelea. Ili kuwasha kipaza sauti, gusa tena Kipaza sauti kisha chagua Ruhusu.</string>
     <string name="allow">Ruhusu</string>
     <string name="not_now">Si sasa</string>
     <string name="live">Ishi</string>

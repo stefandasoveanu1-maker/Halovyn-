@@ -463,6 +463,7 @@
     <string name="saved">Fortsetter der du la den</string>
     <string name="about_body">Filer blir liggende på telefonen. Mikrofonen leses kun mens den er på. Det er ingen konto og ingen data sendes. Musikk fortsetter å spille når skjermen er av.</string>
     <string name="mic_body">Halovyn tegner bare lyden mens mikrofonen er på. Ingenting lagres og ingenting forlater telefonen.</string>
+    <string name="mic_denied">Musikken kan fortsette. Slå på mikrofonen ved å trykke Mikrofon igjen og velge Tillat.</string>
     <string name="allow">Tillat</string>
     <string name="not_now">Ikke nå</string>
     <string name="live">Live</string>

@@ -463,6 +463,7 @@
     <string name="saved">Qaldığınız yerdən davam edir</string>
     <string name="about_body">Fayllar telefonda qalır. Mikrofon yalnız aktiv olduqda oxunur. Hesab yoxdur və heç bir məlumat göndərilmir. Ekran söndürüldükdə musiqi çalmağa davam edir.</string>
     <string name="mic_body">Halovyn səsi yalnız mikrofon işə salındıqda çəkir. Heç nə yadda saxlanmır və telefondan heç nə çıxmır.</string>
+    <string name="mic_denied">Musiqi davam edə bilər. Mikrofonu açmaq üçün Mikrofon düyməsinə yenidən toxunun və İcazə verin seçin.</string>
     <string name="allow">İcazə verin</string>
     <string name="not_now">İndi yox</string>
     <string name="live">Canlı</string>

@@ -462,6 +462,7 @@
     <string name="saved">Continues where you left it</string>
     <string name="about_body">Súbory zostávajú v telefóne. Mikrofón sa číta iba vtedy, keď je zapnutý. Neexistuje žiadny účet a neodosielajú sa žiadne údaje. Hudba hrá aj pri vypnutej obrazovke.</string>
     <string name="mic_body">Halovyn kreslí zvuk iba vtedy, keď je mikrofón zapnutý. Nič sa neuloží a nič neopustí telefón.</string>
+    <string name="mic_denied">Hudba môže hrať ďalej. Mikrofón zapnete opätovným ťuknutím na Mikrofón a voľbou Povoliť.</string>
     <string name="allow">Povoliť</string>
     <string name="not_now">Teraz nie</string>
     <string name="live">Naživo</string>

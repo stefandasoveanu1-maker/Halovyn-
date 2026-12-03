@@ -463,6 +463,7 @@
     <string name="saved">Utzi duzun tokian jarraitzen du</string>
     <string name="about_body">Fitxategiak telefonoan geratzen dira. Mikrofonoa piztuta dagoen bitartean soilik irakurtzen da. Ez dago konturik eta ez da daturik bidaltzen. Musika erreproduzitzen jarraitzen du pantaila itzalita dagoenean.</string>
     <string name="mic_body">Halovyn-ek mikrofonoa piztuta dagoen bitartean bakarrik ateratzen du soinua. Ez da ezer gordetzen eta ezer ez da telefonotik irteten.</string>
+    <string name="mic_denied">Musikak jarrai dezake. Mikrofonoa pizteko, sakatu berriro Mikrofonoa eta aukeratu Baimendu.</string>
     <string name="allow">Baimendu</string>
     <string name="not_now">Orain ez</string>
     <string name="live">Zuzenean</string>

@@ -463,6 +463,7 @@
     <string name="saved">Meneruskan tempat anda meninggalkannya</string>
     <string name="about_body">Fail kekal di telefon. Mikrofon dibaca hanya semasa ia dihidupkan. Tiada akaun dan tiada data dihantar. Muzik terus dimainkan apabila skrin dimatikan.</string>
     <string name="mic_body">Halovyn melukis bunyi hanya semasa mikrofon dihidupkan. Tiada apa yang disimpan dan tiada apa yang meninggalkan telefon.</string>
+    <string name="mic_denied">Muzik boleh terus dimainkan. Untuk menghidupkan mikrofon, ketik Mikrofon sekali lagi dan pilih Benarkan.</string>
     <string name="allow">benarkan</string>
     <string name="not_now">bukan sekarang</string>
     <string name="live">Langsung</string>

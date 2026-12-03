@@ -463,6 +463,7 @@
     <string name="saved">Siz qoldirgan joydan davom etadi</string>
     <string name="about_body">Fayllar telefonda qoladi. Mikrofon faqat yoqilgan paytda o\'qiladi. Hisob yo\'q va hech qanday ma\'lumot yuborilmaydi. Ekran oʻchiq boʻlsa ham musiqa oʻynab turadi.</string>
     <string name="mic_body">Halovyn ovozni faqat mikrofon yoqilgan paytda chiqaradi. Hech narsa saqlanmaydi va telefondan hech narsa chiqmaydi.</string>
+    <string name="mic_denied">Musiqa davom etishi mumkin. Mikrofonni yoqish uchun Mikrofonni yana bosing va Ruxsat berishni tanlang.</string>
     <string name="allow">Ruxsat bering</string>
     <string name="not_now">Hozir emas</string>
     <string name="live">Jonli</string>

@@ -462,6 +462,7 @@
     <string name="saved">残した場所から継続します</string>
     <string name="about_body">ファイルは電話機内に残ります。マイクはオンの間は読み取り専用です。アカウントはなく、データは送信されません。画面がオフになっても音楽は再生され続けます。</string>
     <string name="mic_body">Halavyn はマイクがオンになっている間のみサウンドを描画します。何も保存されず、電話からは何も残されません。</string>
+    <string name="mic_denied">音楽はそのまま再生できます。マイクを使うには、もう一度マイクをタップして許可を選んでください。</string>
     <string name="allow">許可する</string>
     <string name="not_now">今ではありません</string>
     <string name="live">ライブ</string>

@@ -462,6 +462,7 @@
     <string name="saved">Kaldığınız yerden devam ediyor</string>
     <string name="about_body">Dosyalar telefonda kalır. Mikrofon yalnızca açıkken okunur. Hesap yok ve veri gönderilmiyor. Ekran kapalıyken müzik çalmaya devam eder.</string>
     <string name="mic_body">Halovyn sesi yalnızca mikrofon açıkken çeker. Hiçbir şey kaydedilmez ve hiçbir şey telefondan ayrılmaz.</string>
+    <string name="mic_denied">Müzik çalmaya devam edebilir. Mikrofonu açmak için yeniden Mikrofona dokun ve İzin ver\'i seç.</string>
     <string name="allow">İzin ver</string>
     <string name="not_now">Şimdi değil</string>
     <string name="live">Canlı</string>

@@ -463,6 +463,7 @@
     <string name="saved">Continua on l\'has deixat</string>
     <string name="about_body">Els fitxers es mantenen al telèfon. El micròfon només es llegeix mentre està encès. No hi ha cap compte i no s\'envien dades. La música continua sonant quan la pantalla està apagada.</string>
     <string name="mic_body">Halovyn dibuixa el so només mentre el micròfon està activat. No es guarda res i no surt res del telèfon.</string>
+    <string name="mic_denied">La música pot continuar. Per engegar el micròfon, toca una altra vegada Micròfon i tria Permet.</string>
     <string name="allow">Permetre</string>
     <string name="not_now">Ara no</string>
     <string name="live">Viu</string>

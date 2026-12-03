@@ -463,6 +463,7 @@
     <string name="saved">Nastavlja gdje ste stali</string>
     <string name="about_body">Datoteke ostaju na telefonu. Mikrofon je samo za čitanje dok je uključen. Nema računa i ne šalju se podaci. Glazba nastavlja svirati kad je ekran isključen.</string>
     <string name="mic_body">Halovyn izvlači zvuk samo dok je mikrofon uključen. Ništa nije spremljeno i ništa ne napušta telefon.</string>
+    <string name="mic_denied">Glazba može nastaviti. Za uključivanje mikrofona dodirni ponovno Mikrofon i odaberi Dopusti.</string>
     <string name="allow">Dopusti</string>
     <string name="not_now">Ne sad</string>
     <string name="live">uživo</string>

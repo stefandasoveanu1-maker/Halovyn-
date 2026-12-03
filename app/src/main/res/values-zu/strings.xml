@@ -463,6 +463,7 @@
     <string name="saved">Iqhubeka lapho uyishiye khona</string>
     <string name="about_body">Amafayela ahlala ocingweni. Imakrofoni ifundwa kuphela ngenkathi ivuliwe. Ayikho i-akhawunti futhi ayikho idatha ethunyelwayo. Umculo ulokhu udlala uma isikrini sicinyiwe.</string>
     <string name="mic_body">I-Halovyn idonsa umsindo kuphela ngenkathi imakrofoni ivuliwe. Akukho okulondoloziwe futhi akukho okushiya ifoni.</string>
+    <string name="mic_denied">Umculo ungaqhubeka. Ukuze uvule imakrofoni, thepha futhi iMakrofoni bese ukhetha Vumela.</string>
     <string name="allow">Vumela</string>
     <string name="not_now">Hhayi manje</string>
     <string name="live">Phila</string>

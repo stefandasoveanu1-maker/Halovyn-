@@ -462,6 +462,7 @@
     <string name="saved">Continua onde você deixou</string>
     <string name="about_body">Os arquivos permanecem no telefone. O microfone é somente leitura enquanto está ligado. Não há conta e nenhum dado é enviado. A música continua tocando quando a tela está desligada.</string>
     <string name="mic_body">Halovyn capta o som apenas enquanto o microfone está ligado. Nada é salvo e nada sai do telefone.</string>
+    <string name="mic_denied">A música pode continuar. Para ligar o microfone, toca outra vez em Microfone e escolhe Permitir.</string>
     <string name="allow">Permitir</string>
     <string name="not_now">Agora não</string>
     <string name="live">Ao vivo</string>

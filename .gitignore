@@ -6,5 +6,11 @@ local.properties
 *.apk
 *.aab
 *.idsig
-ci/out/
+*.iml
 .idea/
+.cxx/
+captures/
+ci/out/
+ci/last-status.txt
+ci/test.out
+ci/sources.txt

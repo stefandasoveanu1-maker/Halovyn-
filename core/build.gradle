@@ -1,0 +1,19 @@
+plugins {
+    id "java-library"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.register("checkRules", JavaExec) {
+    group = "verification"
+    dependsOn "testClasses"
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "app.halovyn.visualizer.SessionStateTest"
+}
+
+tasks.named("check") {
+    dependsOn "checkRules"
+}

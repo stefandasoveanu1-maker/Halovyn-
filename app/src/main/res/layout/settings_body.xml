@@ -1,0 +1,2030 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_page"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/switch_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:text="@string/switch_hint"
+                android:textColor="#C4C6CE"
+                android:textSize="14sp" />
+
+            <HorizontalScrollView
+                android:id="@+id/cat_tabs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:descendantFocusability="afterDescendants"
+                android:focusable="false"
+                android:paddingStart="8dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="8dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/cat_tab_play"
+                        style="@style/TabButton"
+                        android:text="@string/cat_play" />
+
+                    <Button
+                        android:id="@+id/cat_tab_list"
+                        style="@style/TabButton"
+                        android:text="@string/cat_list" />
+
+                    <Button
+                        android:id="@+id/cat_tab_draw"
+                        style="@style/TabButton"
+                        android:text="@string/cat_draw" />
+
+                    <Button
+                        android:id="@+id/cat_tab_screen"
+                        style="@style/TabButton"
+                        android:text="@string/cat_screen" />
+
+                    <Button
+                        android:id="@+id/cat_tab_eq"
+                        style="@style/TabButton"
+                        android:text="@string/cat_eq" />
+
+                    <Button
+                        android:id="@+id/cat_tab_app"
+                        style="@style/TabButton"
+                        android:text="@string/cat_app" />
+
+                    <Button
+                        android:id="@+id/cat_tab_pick"
+                        style="@style/TabButton"
+                        android:text="@string/cat_pick" />
+
+                    <Button
+                        android:id="@+id/cat_tab_out"
+                        style="@style/TabButton"
+                        android:text="@string/cat_out" />
+
+                    <Button
+                        android:id="@+id/cat_tab_gap"
+                        style="@style/TabButton"
+                        android:text="@string/cat_gap" />
+
+                    <Button
+                        android:id="@+id/cat_tab_kind"
+                        style="@style/TabButton"
+                        android:text="@string/cat_kind" />
+
+                    <Button
+                        android:id="@+id/cat_tab_mark"
+                        style="@style/TabButton"
+                        android:text="@string/cat_mark" />
+
+                    <Button
+                        android:id="@+id/cat_tab_fav"
+                        style="@style/TabButton"
+                        android:text="@string/cat_fav" />
+
+                    <Button
+                        android:id="@+id/cat_tab_time"
+                        style="@style/TabButton"
+                        android:text="@string/cat_time" />
+
+                    <Button
+                        android:id="@+id/cat_tab_fx"
+                        style="@style/TabButton"
+                        android:text="@string/cat_fx" />
+
+                    <Button
+                        android:id="@+id/cat_tab_order"
+                        style="@style/TabButton"
+                        android:text="@string/cat_order" />
+
+                    <Button
+                        android:id="@+id/cat_tab_gesture"
+                        style="@style/TabButton"
+                        android:text="@string/cat_gesture" />
+
+                    <Button
+                        android:id="@+id/cat_tab_session"
+                        style="@style/TabButton"
+                        android:text="@string/cat_session" />
+
+                    <Button
+                        android:id="@+id/cat_tab_energy"
+                        style="@style/TabButton"
+                        android:text="@string/cat_energy" />
+
+                    <Button
+                        android:id="@+id/cat_tab_guard"
+                        style="@style/TabButton"
+                        android:text="@string/cat_guard" />
+
+                    <Button
+                        android:id="@+id/cat_tab_find"
+                        style="@style/TabButton"
+                        android:text="@string/cat_find" />
+
+                    <Button
+                        android:id="@+id/cat_tab_genre"
+                        style="@style/TabButton"
+                        android:text="@string/cat_genre" />
+
+                    <Button
+                        android:id="@+id/cat_tab_end"
+                        style="@style/TabButton"
+                        android:text="@string/cat_end" />
+
+                    <Button
+                        android:id="@+id/cat_tab_driver"
+                        style="@style/TabButton"
+                        android:text="@string/cat_driver" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="16dp">
+
+            <LinearLayout
+                android:id="@+id/settings_column"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/sec_play"
+                    style="@style/Section"
+                    android:paddingTop="0dp"
+                    android:text="@string/cat_play" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vol"
+                    android:textColor="#9A9AA3" />
+
+                <SeekBar
+                    android:id="@+id/volume"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/vol"
+                    android:max="100"
+                    android:minHeight="48dp"
+                    android:nextFocusDown="@id/balance"
+                    android:progressBackgroundTint="@color/track"
+                    android:progressTint="@color/progress"
+                    android:thumbTint="@color/progress" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/balance"
+                    android:textColor="#9A9AA3" />
+
+                <TextView
+                    android:id="@+id/balance_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/balance_mid"
+                    android:textColor="#F4F4F5"
+                    android:textSize="13sp" />
+
+                <SeekBar
+                    android:id="@+id/balance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/balance"
+                    android:max="200"
+                    android:minHeight="48dp"
+                    android:nextFocusUp="@id/volume"
+                    android:progress="100"
+                    android:progressBackgroundTint="@color/track"
+                    android:progressTint="@color/progress"
+                    android:thumbTint="@color/progress" />
+
+                <Button
+                    android:id="@+id/center"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/center" />
+
+                <Switch
+                    android:id="@+id/cb_done"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_done"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_hold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_hold"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_no_place"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_no_place"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/unplug"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/unplug"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/stay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stay"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/restart"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/from_start" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/hold_mark"
+                        style="@style/ModeButton"
+                        android:text="@string/hold_mark" />
+
+                    <Button
+                        android:id="@+id/go_mark"
+                        style="@style/ModeButton"
+                        android:text="@string/go_mark" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/intro"
+                    android:textColor="#9A9AA3" />
+
+                <LinearLayout
+                    android:id="@+id/intros"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/outro"
+                    android:textColor="#9A9AA3" />
+
+                <LinearLayout
+                    android:id="@+id/outros"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <Switch
+                    android:id="@+id/remain"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/remain"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/plain"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/plain" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/mark_a"
+                        style="@style/ModeButton"
+                        android:text="@string/mark_a" />
+
+                    <Button
+                        android:id="@+id/mark_b"
+                        style="@style/ModeButton"
+                        android:text="@string/mark_b" />
+
+                    <Button
+                        android:id="@+id/loop_off"
+                        style="@style/ModeButton"
+                        android:text="@string/loop_off" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/speed"
+                    android:textColor="#9A9AA3" />
+
+                <LinearLayout
+                    android:id="@+id/speeds"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/sleep"
+                    android:textColor="#9A9AA3" />
+
+                <LinearLayout
+                    android:id="@+id/sleeps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/back10"
+                        style="@style/ModeButton"
+                        android:text="@string/jump_back" />
+
+                    <Button
+                        android:id="@+id/fwd10"
+                        style="@style/ModeButton"
+                        android:text="@string/jump_fwd" />
+                </LinearLayout>
+
+                <Switch
+                    android:id="@+id/resume"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/resume"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/fav_next"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fav_next"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/forget"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/forget" />
+
+                <TextView
+                    android:id="@+id/sleep_left"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#9A9AA3"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/sec_list"
+                    style="@style/Section"
+                    android:text="@string/cat_list" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/sort_name"
+                        style="@style/ModeButton"
+                        android:text="@string/sort_name" />
+
+                    <Button
+                        android:id="@+id/dedupe"
+                        style="@style/ModeButton"
+                        android:text="@string/dedupe" />
+
+                    <Button
+                        android:id="@+id/sort_artist"
+                        style="@style/ModeButton"
+                        android:text="@string/sort_artist" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/sort_za"
+                        style="@style/ModeButton"
+                        android:text="@string/sort_za" />
+
+                    <Button
+                        android:id="@+id/to_top"
+                        style="@style/ModeButton"
+                        android:text="@string/to_top" />
+
+                    <Button
+                        android:id="@+id/reverse"
+                        style="@style/ModeButton"
+                        android:text="@string/reverse" />
+
+                    <Button
+                        android:id="@+id/mix"
+                        style="@style/ModeButton"
+                        android:text="@string/mix" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/list_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/list_menu" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/keep_list"
+                        style="@style/ModeButton"
+                        android:text="@string/keep_list" />
+
+                    <Button
+                        android:id="@+id/bring_list"
+                        style="@style/ModeButton"
+                        android:text="@string/bring_list" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/playlists"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/playlists" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/jump_step"
+                    android:textColor="#9A9AA3" />
+
+                <LinearLayout
+                    android:id="@+id/jumps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <Button
+                    android:id="@+id/copy_title"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/copy_title" />
+
+                <Switch
+                    android:id="@+id/cb_follow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_follow"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_mark"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_mark"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_hide_played"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_hide_played"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_pin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_pin"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_keep_search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_keep_search"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_back_track"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_back_track"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_unique"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_unique"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_draw"
+                    style="@style/Section"
+                    android:text="@string/cat_draw" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sens"
+                    android:textColor="#9A9AA3" />
+
+                <SeekBar
+                    android:id="@+id/sensitivity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/sens"
+                    android:max="100"
+                    android:minHeight="48dp"
+                    android:progressBackgroundTint="@color/track"
+                    android:progressTint="@color/progress"
+                    android:thumbTint="@color/progress" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/detail"
+                    android:textColor="#9A9AA3" />
+
+                <LinearLayout
+                    android:id="@+id/details"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <Switch
+                    android:id="@+id/battery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/battery"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/glow"
+                    android:textColor="#9A9AA3" />
+
+                <SeekBar
+                    android:id="@+id/glow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/glow"
+                    android:max="100"
+                    android:minHeight="48dp"
+                    android:progress="100"
+                    android:progressBackgroundTint="@color/track"
+                    android:progressTint="@color/progress"
+                    android:thumbTint="@color/progress" />
+
+                <Switch
+                    android:id="@+id/cb_thick"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_thick"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_calm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_calm"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_mirror"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_mirror"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_still"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_still"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_screen"
+                    style="@style/Section"
+                    android:text="@string/cat_screen" />
+
+                <Switch
+                    android:id="@+id/cb_dark"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_dark"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_soft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_soft"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/wake"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/wake"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/dim_pause"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dim_pause"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_clock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_clock"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_lock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_lock"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_big"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_big"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/motion"
+                    android:textColor="#D0D0D6"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:id="@+id/motions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:id="@+id/motion_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <Switch
+                    android:id="@+id/cb_less_motion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/less_motion"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_smooth"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/cb_smooth"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_trim"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/cb_trim"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/a11y_note"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/type_note"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/contrast_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/hue_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/text_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/access_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/talk_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/talk_note"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/voice_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/voice_note"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/spin_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/spin_note"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/button_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/button_note"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/keys_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/keys_note"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/dpad_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/dpad_note"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/wcag_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/wcag_note"
+                    android:textColor="#D0D0D6"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/sec_eq"
+                    style="@style/Section"
+                    android:text="@string/cat_eq" />
+
+                <Switch
+                    android:id="@+id/eq"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/eq"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/eq_reset"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/eq_reset" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/keep_curve"
+                        style="@style/ModeButton"
+                        android:text="@string/keep_curve" />
+
+                    <Button
+                        android:id="@+id/load_curve"
+                        style="@style/ModeButton"
+                        android:text="@string/load_curve" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/eq_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#9A9AA3"
+                    android:textSize="13sp" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:descendantFocusability="afterDescendants"
+                    android:focusable="false"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/eq_presets"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <LinearLayout
+                    android:id="@+id/eq_bands"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/bass"
+                    android:textColor="#9A9AA3" />
+
+                <SeekBar
+                    android:id="@+id/bass"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/bass"
+                    android:max="100"
+                    android:minHeight="48dp"
+                    android:nextFocusDown="@id/space"
+                    android:progressBackgroundTint="@color/track"
+                    android:progressTint="@color/progress"
+                    android:thumbTint="@color/progress" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/space"
+                    android:textColor="#9A9AA3" />
+
+                <SeekBar
+                    android:id="@+id/space"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/space"
+                    android:max="100"
+                    android:minHeight="48dp"
+                    android:nextFocusUp="@id/bass"
+                    android:progressBackgroundTint="@color/track"
+                    android:progressTint="@color/progress"
+                    android:thumbTint="@color/progress" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/echo"
+                    android:textColor="#9A9AA3" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:descendantFocusability="afterDescendants"
+                    android:focusable="false"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/echoes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <Switch
+                    android:id="@+id/cb_eqlock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_eqlock"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_eqwire"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_eqwire"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_eq_warn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_eq_warn"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_app"
+                    style="@style/Section"
+                    android:text="@string/cat_app" />
+
+                <Switch
+                    android:id="@+id/cb_focus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_focus"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="8dp"
+                    android:text="@string/version_label"
+                    android:textColor="#9A9AA3" />
+
+                <TextView
+                    android:id="@+id/plays"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="8dp"
+                    android:textColor="#9A9AA3" />
+
+                <TextView
+                    android:id="@+id/heard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="8dp"
+                    android:textColor="#9A9AA3" />
+
+                <TextView
+                    android:id="@+id/memory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="8dp"
+                    android:textColor="#9A9AA3" />
+
+                <Button
+                    android:id="@+id/language"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/language" />
+
+                <Button
+                    android:id="@+id/about"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/about" />
+
+                <Button
+                    android:id="@+id/trim_marks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/trim_marks" />
+
+                <Switch
+                    android:id="@+id/cb_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_note"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_pick"
+                    style="@style/Section"
+                    android:text="@string/cat_pick" />
+
+                <Switch
+                    android:id="@+id/cb_confirm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_confirm"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_keep"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_keep"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_hide"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_hide"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_clear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_clear"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_one"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_one"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_same"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_same"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_out"
+                    style="@style/Section"
+                    android:text="@string/cat_out" />
+
+                <Switch
+                    android:id="@+id/cb_speaker"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_speaker"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_route_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_route_note"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_vol_route"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_vol_route"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_speaker_soft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_speaker_soft"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/volume_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/volume_menu" />
+
+                <TextView
+                    android:id="@+id/sec_gap"
+                    style="@style/Section"
+                    android:text="@string/cat_gap" />
+
+                <Switch
+                    android:id="@+id/cb_gap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_gap"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_mix"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_mix"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_pace"
+                    style="@style/Section"
+                    android:text="@string/cat_pace" />
+
+                <Switch
+                    android:id="@+id/cb_reuse"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_reuse"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_lean"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_lean"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_noduck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_noduck"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_lean_buffer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_lean_buffer"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    android:text="@string/battery_note"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_battery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_battery"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/pace_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_weight="0"
+                    android:text="@string/pace_menu" />
+
+                <TextView
+                    android:id="@+id/sec_kind"
+                    style="@style/Section"
+                    android:text="@string/cat_kind" />
+
+                <Switch
+                    android:id="@+id/cb_hires"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_hires"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_lossless"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_lossless"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_kind_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_kind_row"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_kind"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_kind"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_kind_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_kind_note"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_menu_close"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_menu_close"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_mark"
+                    style="@style/Section"
+                    android:text="@string/cat_mark" />
+
+                <Switch
+                    android:id="@+id/cb_auto_mark"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_auto_mark"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_mark_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_mark_note"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_fav"
+                    style="@style/Section"
+                    android:text="@string/cat_fav" />
+
+                <Switch
+                    android:id="@+id/cb_fav_done"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_fav_done"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_fav_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_fav_note"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_time"
+                    style="@style/Section"
+                    android:text="@string/cat_time" />
+
+                <Switch
+                    android:id="@+id/cb_sleep_end"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_sleep_end"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_sleep_quiet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_sleep_quiet"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_halt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_halt"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:id="@+id/sec_fx"
+                    style="@style/Section"
+                    android:text="@string/cat_fx" />
+
+                <Switch
+                    android:id="@+id/cb_loud"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_loud"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_loud_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_loud_note"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/process_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/process_menu" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/fx_body"
+                    android:textColor="#9A9AA3"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_probe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_probe"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_probe_hz"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_probe_hz"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_spectrum"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#D6D8E0"
+                    android:text="@string/cb_spectrum"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/jlayer_body"
+                    android:textColor="#9A9AA3"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/analyze_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/analyze_menu" />
+
+                <TextView
+                    android:id="@+id/sec_order"
+                    style="@style/Section"
+                    android:text="@string/cat_order" />
+
+                <Switch
+                    android:id="@+id/cb_sort_restart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_sort_restart"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/order_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/order_menu" />
+
+                <TextView
+                    android:id="@+id/sec_gesture"
+                    style="@style/Section"
+                    android:text="@string/cat_gesture" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/gesture_lib"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="8dp"
+                    android:text="@string/voice_pace"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_wave_tap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_wave_tap"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_wave_swipe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_wave_swipe"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_wave_double"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_wave_double"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_wave_hold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_wave_hold"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_wave_volume"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_wave_volume"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_wave_two"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_wave_two"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_skip_toast"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_skip_toast"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_title_copy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_title_copy"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_voice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_voice"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/voice_gesture_note"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_voice_gesture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_voice_gesture"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_note_actions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_note_actions"
+                    android:textColor="#F4F4F5" />
+
+                <EditText
+                    android:id="@+id/phrase_pause"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tray"
+                    android:hint="@string/phrase_pause"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:textColor="#F4F4F5"
+                    android:textColorHint="#9A9AA3" />
+
+                <EditText
+                    android:id="@+id/phrase_play"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tray"
+                    android:hint="@string/phrase_play"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:textColor="#F4F4F5"
+                    android:textColorHint="#9A9AA3" />
+
+                <EditText
+                    android:id="@+id/phrase_next"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tray"
+                    android:hint="@string/phrase_next"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:textColor="#F4F4F5"
+                    android:textColorHint="#9A9AA3" />
+
+                <EditText
+                    android:id="@+id/phrase_prev"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tray"
+                    android:hint="@string/phrase_prev"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:textColor="#F4F4F5"
+                    android:textColorHint="#9A9AA3" />
+
+                <Button
+                    android:id="@+id/gesture_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/gesture_menu" />
+
+                <TextView
+                    android:id="@+id/sec_session"
+                    style="@style/Section"
+                    android:text="@string/cat_session" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/session_note"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_mono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_mono"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_haptic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_haptic"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_large_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_large_time"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_pace"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_pace"
+                    android:textColor="#F4F4F5" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:text="@string/pace_note"
+                    android:textColor="#C4C4C8"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/session_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/session_menu" />
+
+                <TextView
+                    android:id="@+id/sec_energy"
+                    style="@style/Section"
+                    android:text="@string/cat_energy" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/energy_note"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_long"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_long"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_show_bat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_show_bat"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_show_ram"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_show_ram"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_save_draw"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_save_draw"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/energy_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/energy_menu" />
+
+                <TextView
+                    android:id="@+id/sec_guard"
+                    style="@style/Section"
+                    android:text="@string/cat_guard" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/guard_note"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_lock_repeat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_lock_repeat"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_lock_shuffle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_lock_shuffle"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_show_ext"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_show_ext"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/guard_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/guard_menu" />
+
+                <TextView
+                    android:id="@+id/sec_find"
+                    style="@style/Section"
+                    android:text="@string/cat_find" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/find_note"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_seek_case"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_seek_case"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_seek_start"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_seek_start"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_seek_exact"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_seek_exact"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_seek_fold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_seek_fold"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_seek_rank"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_seek_rank"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/find_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/find_menu" />
+
+                <TextView
+                    android:id="@+id/sec_genre"
+                    style="@style/Section"
+                    android:text="@string/cat_genre" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/genre_note"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_only_flac"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_only_flac"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_genre_only"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_genre_only"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_show_genre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_show_genre"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_show_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_show_title"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_show_pub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_show_pub"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/genre_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/genre_menu" />
+
+                <TextView
+                    android:id="@+id/sec_end"
+                    style="@style/Section"
+                    android:text="@string/cat_end" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/end_note"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_end_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_end_note"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_end_rewind"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_end_rewind"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_end_again"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_end_again"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/end_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/end_menu" />
+
+                <TextView
+                    android:id="@+id/sec_driver"
+                    style="@style/Section"
+                    android:text="@string/cat_driver" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/driver_note"
+                    android:textColor="#C8C8D0"
+                    android:textSize="13sp" />
+
+                <Switch
+                    android:id="@+id/cb_driver_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_driver_note"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_dsd_hold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_dsd_hold"
+                    android:textColor="#F4F4F5" />
+
+                <Switch
+                    android:id="@+id/cb_spatial_off"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/accent"
+                    android:text="@string/cb_spatial_off"
+                    android:textColor="#F4F4F5" />
+
+                <Button
+                    android:id="@+id/driver_menu"
+                    style="@style/ModeButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/driver_menu" />
+            </LinearLayout>
+            </ScrollView>
+        </LinearLayout>

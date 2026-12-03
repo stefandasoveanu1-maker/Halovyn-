@@ -1,0 +1,1326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint">માઇક્રોફોન શરૂ કરો અથવા ટ્રેક લોડ કરો.</string>
+    <string name="load">છે
+એક ટ્રેક લોડ કરો</string>
+    <string name="play">છે
+પ્લેબેક શરૂ કરો</string>
+    <string name="pause">છે
+પ્લેબેક થોભાવો</string>
+    <string name="prev">છે
+પાછળ</string>
+    <string name="next">છે
+આગળ</string>
+    <string name="shuffle">છે
+શફલ</string>
+    <string name="repeat">છે
+પુનરાવર્તન કરો</string>
+    <string name="cat_play">છે
+પ્લેબેક</string>
+    <string name="cat_eq">છે
+બરાબરી</string>
+    <string name="cat_draw">છે
+વિઝ્યુલાઇઝર</string>
+    <string name="cat_screen">છે
+સ્ક્રીન</string>
+    <string name="cat_app">છે
+એપ્લિકેશન</string>
+    <string name="cat_pick">છે
+પસંદગી</string>
+    <string name="cb_done">છે
+જ્યારે તે સમાપ્ત થાય ત્યારે જ ટ્રેકની ગણતરી કરો</string>
+    <string name="cb_follow">છે
+સૂચિને વર્તમાન ટ્રેક પર રાખો</string>
+    <string name="cb_thick">જાડા બાર</string>
+    <string name="cb_clock">છે
+ઘડિયાળ બતાવો</string>
+    <string name="cb_eqlock">છે
+બેન્ડ્સ લોક કરો</string>
+    <string name="cb_note">છે
+ટ્રેક બદલાય ત્યારે મેસેજ કરો</string>
+    <string name="cb_confirm">છે
+કાઢી નાખતા પહેલા પૂછો</string>
+    <string name="cb_keep">છે
+રમતા ટ્રેકને કાઢી નાખશો નહીં</string>
+    <string name="cb_hide">છે
+સૂચિ ચેકબોક્સ છુપાવો</string>
+    <string name="cb_hold">છે
+ટૂંકા વિક્ષેપ પછી ફરી શરૂ કરશો નહીં</string>
+    <string name="cb_mark">છે
+શરૂ થતા ટ્રેકને તપાસો</string>
+    <string name="cb_calm">છે
+શાંત વિઝ્યુલાઇઝર</string>
+    <string name="cb_lock">છે
+લૉકની શોધ</string>
+    <string name="cb_eqwire">છે
+માત્ર હેડફોન અથવા બ્લૂટૂથ પર સમાનતા</string>
+    <string name="cb_clear">છે
+જ્યારે ટ્રેક શરૂ થાય ત્યારે અનચેક કરો</string>
+    <string name="cat_out">છે
+આઉટપુટ</string>
+    <string name="cb_speaker">છે
+જ્યારે અવાજ સ્પીકરમાં પાછો આવે ત્યારે પ્લેબેકને થોભાવો</string>
+    <string name="pick_invert">છે
+ઊંધું કરો</string>
+    <string name="pick_from">અહીંથી</string>
+    <string name="cb_mirror">છે
+કેન્દ્રમાંથી સાઉન્ડ બાર</string>
+    <string name="cb_big">છે
+મોટું લખાણ</string>
+    <string name="cb_one">છે
+માત્ર એક બોક્સ ચેક કરેલ છે</string>
+    <string name="cb_route_note">છે
+સૂચનામાં આઉટપુટ</string>
+    <string name="cat_gap">છે
+ગતિ</string>
+    <string name="cat_pace">છે
+અદ્યતન પ્લેબેક</string>
+    <string name="cb_reuse">છે
+પ્લેયરનો ટ્રેક વચ્ચે ફરીથી ઉપયોગ કરો</string>
+    <string name="cb_lean">છે
+મિશ્રણ ન કરતી વખતે ઓછી વાર તપાસો</string>
+    <string name="cb_noduck">છે
+જ્યારે બીજી એપ્લિકેશન પૂછે ત્યારે વોલ્યુમ ઓછું કરશો નહીં</string>
+    <string name="pace_menu">છે
+પેસ મેનુ</string>
+    <string name="cb_gap">છે
+ટ્રેક વચ્ચે એક સેકન્ડ</string>
+    <string name="cb_mix">છે
+આગલા ટ્રેકમાં અંતને ભેળવો</string>
+    <string name="cb_no_place">છે
+ટ્રેકની જગ્યા યાદ નથી</string>
+    <string name="cb_still">છે
+જ્યારે કોઈ સિગ્નલ ન હોય ત્યારે વિઝ્યુલાઈઝરને સ્થિર રાખો</string>
+    <string name="cb_eq_warn">છે
+જ્યારે બરાબરી લાગુ પડતી નથી ત્યારે કહો</string>
+    <string name="eq_dsd">બરાબરી DSD પર લાગુ પડતી નથી.</string>
+    <string name="cb_same">છે
+સમાન પ્રકારના ટ્રેક પણ તપાસો</string>
+    <string name="cat_kind">છે
+ફોર્મેટ</string>
+    <string name="cb_kind_row">છે
+યાદીમાં ફોર્મેટ બતાવો</string>
+    <string name="cb_kind">છે
+શીર્ષક હેઠળ ફોર્મેટ બતાવો</string>
+    <string name="cb_kind_note">છે
+સૂચનામાં ફોર્મેટ બતાવો</string>
+    <string name="list_menu">છે
+સૂચિ મેનુ</string>
+    <string name="menu_play_picks">છે
+પ્રથમ ચેક કરેલ ટ્રેક પ્લેબેક શરૂ કરો</string>
+    <string name="menu_up">છે
+ચેક કરેલ ટ્રૅક્સ ઉપર ખસેડો</string>
+    <string name="menu_down">છે
+ચેક કરેલ ટ્રેકને નીચે ખસેડો</string>
+    <string name="menu_after">છે
+વર્તમાન ટ્રેક પછી ચેક કરેલ ટ્રેક મૂકો</string>
+    <string name="menu_copy">છે
+ટ્રેકના નામની નકલ કરો</string>
+    <string name="menu_kind">છે
+માત્ર વર્તમાન ફોર્મેટ રાખો</string>
+    <string name="menu_kind_body">છે
+અન્ય ફોર્મેટ્સ સૂચિ છોડી દે છે. પ્લેઇંગ ટ્રેક રહે છે.</string>
+    <string name="copy_name">છે
+નામની નકલ કરો</string>
+    <string name="pick_same">છે
+એ જ પ્રકારની તપાસ કરો</string>
+    <string name="cb_menu_close">ચેક કરેલ ટ્રેક વગાડ્યા પછી સૂચિ બંધ કરો</string>
+    <string name="play_menu">છે
+ક્રિયાઓ</string>
+    <string name="cat_mark">છે
+બુકમાર્ક</string>
+    <string name="cb_auto_mark">છે
+જ્યારે ટ્રેક બદલાય ત્યારે બુકમાર્ક સાચવો</string>
+    <string name="cb_mark_note">છે
+શીર્ષક હેઠળ બુકમાર્ક બતાવો</string>
+    <string name="mark_at">છે
+બુકમાર્ક %1$s</string>
+    <string name="clear_mark">છે
+બુકમાર્ક સાફ કરો</string>
+    <string name="copy_time">છે
+સમયની નકલ કરો</string>
+    <string name="sleep_off">છે
+ટાઈમર રોકો</string>
+    <string name="fav_menu">છે
+મનપસંદ</string>
+    <string name="next_fav">છે
+આગામી મનપસંદ</string>
+    <string name="pick_favs">છે
+દૃશ્યમાન મનપસંદ તપાસો</string>
+    <string name="fav_picks">છે
+ચેક કરેલા ટ્રેકને સ્ટાર કરો</string>
+    <string name="unfav_picks">છે
+ચેક કરેલ ટ્રેકમાંથી સ્ટાર દૂર કરો</string>
+    <string name="cat_fav">છે
+મનપસંદ</string>
+    <string name="cb_fav_done">છે
+જ્યારે ટ્રેક સમાપ્ત થાય ત્યારે તેને સ્ટાર કરો</string>
+    <string name="cb_fav_note">સૂચનામાં સ્ટાર</string>
+    <string name="cb_hide_played">છે
+પસાર થયેલા ટ્રેકને છુપાવો, પરંતુ છેલ્લો રાખો</string>
+    <string name="cb_pin">છે
+પ્લેઇંગ ટ્રેકને લિસ્ટમાં રાખો</string>
+    <string name="cb_keep_search">છે
+શોધ યાદ રાખો</string>
+    <string name="cb_back_track">છે
+પ્લેઇંગ ટ્રેક પર સૂચિ ખોલો</string>
+    <string name="back_track">છે
+વગાડવાનો ટ્રેક બતાવો</string>
+    <string name="confirm_pick">છે
+પસંદ કરેલા ટ્રેક કાઢી નાખીએ?</string>
+    <string name="stay">છે
+તૂટેલા ટ્રેક પર રહો</string>
+    <string name="copy_title">છે
+શીર્ષકની નકલ કરો</string>
+    <string name="copied">છે
+શીર્ષક કૉપિ કર્યું</string>
+    <string name="glow">છે
+વેવ તેજ</string>
+    <string name="dim_pause">છે
+થોભાવતી વખતે ઝાંખું</string>
+    <string name="keep_curve">છે
+વળાંક સાચવો</string>
+    <string name="load_curve">છે
+મારા વળાંક</string>
+    <string name="curve_saved">છે
+વળાંક સાચવ્યો</string>
+    <string name="curve_loaded">છે
+વળાંક લાગુ કર્યો</string>
+    <string name="curve_empty">કોઈ સાચવેલ વળાંક નથી</string>
+    <string name="trim_marks">છે
+જૂના ગુણ સાફ કરો</string>
+    <string name="trimmed">છે
+%1$d જૂના ગુણ દૂર કર્યા</string>
+    <string name="cat_list">છે
+કતાર</string>
+    <string name="sort_name">છે
+A–Z</string>
+    <string name="sort_za">છે
+Z-A</string>
+    <string name="dedupe">છે
+ડુપ્લિકેટ્સ દૂર કરો</string>
+    <string name="move_up">છે
+ઉપર ખસેડો</string>
+    <string name="move_down">છે
+નીચે ખસેડો</string>
+    <string name="eq_reset">છે
+બરાબરી રીસેટ કરો</string>
+    <string name="to_top">છે
+ટોચ પર ટ્રેક કરો</string>
+    <string name="jump_step">છે
+પગલું અવગણો</string>
+    <string name="queue_count">છે
+ %1$d ટ્રેક્સ · %2$d મનપસંદ</string>
+    <string name="balance">છે
+સંતુલન</string>
+    <string name="balance_left">છે
+ડાબી</string>
+    <string name="balance_mid">છે
+કેન્દ્ર</string>
+    <string name="center">કેન્દ્ર</string>
+    <string name="unplug">છે
+જ્યારે હેડફોન અનપ્લગ થાય ત્યારે પ્લેબેક થોભાવો</string>
+    <string name="plain">છે
+સામાન્ય પ્લેબેક</string>
+    <string name="reverse">છે
+રિવર્સ</string>
+    <string name="reveal">છે
+વર્તમાન ટ્રેક</string>
+    <string name="library">છે
+ફોન લાઇબ્રેરીમાંથી</string>
+    <string name="library_title">છે
+સંગીત પુસ્તકાલય</string>
+    <string name="library_body">છે
+હેલોવિન ફોન પર પહેલાથી જ સંગ્રહિત ગીતો વાંચે છે જેથી તમે તેને અહીં વગાડી શકો. સંગીત ઉપકરણ પર રહે છે.</string>
+    <string name="library_added">છે
+%1$d ટ્રેક ઉમેર્યા. પ્લેબેક પોતે જ શરૂ થતું નથી.</string>
+    <string name="library_empty">છે
+પુસ્તકાલયમાં કોઈ નવા ટ્રેક નથી.</string>
+    <string name="library_denied">છે
+લાઇબ્રેરી ઍક્સેસ નકારવામાં આવી હતી.</string>
+    <string name="library_all">છે
+બધા ટ્રેક</string>
+    <string name="library_pick">છે
+એક આલ્બમ પસંદ કરો</string>
+    <string name="sort_artist">છે
+કલાકાર</string>
+    <string name="forget">છે
+સ્થાનો ભૂલી જાઓ</string>
+    <string name="forget_done">છે
+સાફ કરેલ સ્થાનો ફરી શરૂ કરો</string>
+    <string name="fav_next">ફક્ત મનપસંદ પર જ જાઓ</string>
+    <string name="mark_a">છે
+બિંદુ એ</string>
+    <string name="mark_b">છે
+બિંદુ બી</string>
+    <string name="loop_off">છે
+કોઈ લૂપ નથી</string>
+    <string name="loop_set">છે
+લૂપ સેટ</string>
+    <string name="mix">છે
+સૂચિને શફલ કરો</string>
+    <string name="heard">છે
+સાંભળ્યું: %1$d મિનિટ</string>
+    <string name="memory">છે
+મેમરી: %1$s</string>
+    <string name="pick_all">છે
+તપાસો</string>
+    <string name="pick_none">છે
+અનચેક કરો</string>
+    <string name="pick_fav">છે
+મનપસંદ</string>
+    <string name="pick_remove">છે
+પસંદ કરેલ કાઢી નાખો</string>
+    <string name="pick_top">છે
+પસંદ કરેલ</string>
+    <string name="pick_end">છે
+નીચે પસંદ કરેલ</string>
+    <string name="next_up">છે
+આગળ: %1$s</string>
+    <string name="next_shuffle">છે
+આગળ એક રેન્ડમ ટ્રેક છે</string>
+    <string name="route">આઉટપુટ: %1$s</string>
+    <string name="route_speaker">છે
+વક્તા</string>
+    <string name="route_wire">છે
+હેડફોન</string>
+    <string name="route_usb">છે
+યુએસબી</string>
+    <string name="atmos_on">છે
+ફોન અવકાશી અવાજ ચાલુ છે. ડોલ્બી એટમોસ, જો હાજર હોય, તો તે સિસ્ટમમાં છે, એપ્લિકેશનમાં નહીં.</string>
+    <string name="atmos_off">છે
+અવકાશી અવાજ બંધ છે. ફોન સેટિંગ્સમાં તેને ચાલુ કરો.</string>
+    <string name="atmos_fit">છે
+ફોન પર ડોલ્બી એટમોસ આ સ્ટીરિયો અવાજ લઈ શકે છે.</string>
+    <string name="atmos_block">છે
+અવકાશી અવાજ આ સ્ટીરિયોને સ્વીકારતો નથી. DSD સામાન્ય અવાજમાં રૂપાંતરિત રહે છે.</string>
+    <string name="route_bt">છે
+બ્લૂટૂથ</string>
+    <string name="codec_dsd">છે
+DSD ફાઇલ. એપ્લિકેશન તેને %1$d Hz પર સામાન્ય 16-બીટ અવાજમાં ફેરવે છે. ફોન સીધો DSD ચલાવી શકતો નથી.</string>
+    <string name="codec_dac_phone">છે
+તે રૂપાંતર પછી ફોન અથવા હેડફોન દ્વારા વગાડે છે. તે હવે DSD નથી.</string>
+    <string name="dsd_driver">છે
+ડ્રાઇવર બફર ખૂબ નાનું છે. DSD હચમચી શકે છે.</string>
+    <string name="codec_dac_usb">છે
+USB DAC સામાન્ય 16-બીટ અવાજ મેળવે છે. તે સીધા DSD પ્રાપ્ત કરતું નથી.</string>
+    <string name="codec_dac_bt">છે
+બ્લૂટૂથ અવાજને સંકુચિત કરે છે. તે લાંબા સમય સુધી DSD નથી અને હવે ફાઈલ સમાન નથી.</string>
+    <string name="codec_mqa">છે
+ફાઇલ MQA જેવી દેખાય છે. એન્ડ્રોઇડ તેને ખોલી શકતું નથી, તેથી તે FLAC અથવા WAV તરીકે ચાલે છે.</string>
+    <string name="codec_phone">છે
+ %1$s ફોન તેને સીધો વગાડે છે.</string>
+    <string name="codec_dsd_short">ડીએસડી. એપ્લિકેશન તેને કન્વર્ટ કરે છે, કારણ કે ફોન તેને સીધો પ્લે કરી શકતો નથી.</string>
+    <string name="codec_unknown">છે
+ %1$s ફોન પર આ ફોર્મેટ ચોક્કસ નથી.</string>
+    <string name="queue_title">છે
+કતાર</string>
+    <string name="picked">છે
+પસંદ કરેલ: %1$d</string>
+    <string name="state_empty">છે
+કોઈ ટ્રેક નથી</string>
+    <string name="state_loading">છે
+લોડ કરી રહ્યું છે</string>
+    <string name="state_playing">છે
+રમતા</string>
+    <string name="state_paused">છે
+થોભાવ્યું</string>
+    <string name="state_aac">છે
+AAC</string>
+    <string name="state_dsd">છે
+ડીએસડી</string>
+    <string name="fault_dsd">છે
+DSD ફાઇલ સંકુચિત છે અથવા વાંચી શકાતી નથી.</string>
+    <string name="fault_title">છે
+રમી શકાયું નથી: %1$s</string>
+    <string name="fault_open">છે
+ફાઈલ ખુલતી નથી.</string>
+    <string name="fault_decode">છે
+ખેલાડીએ ટ્રેકને નકારી કાઢ્યો.</string>
+    <string name="fault_aac">છે
+AAC ડીકોડર નિષ્ફળ થયું.</string>
+    <string name="fault_start">છે
+ટ્રેક તૈયાર હતો, પરંતુ તે શરૂ થયો ન હતો.</string>
+    <string name="fault_read">ટ્રેક વાંચી શકાતો નથી.</string>
+    <string name="fault_gone">છે
+ફાઇલ હવે ખોલી શકાતી નથી. તે ખસેડવામાં આવી શકે છે, અથવા પરવાનગી સમાપ્ત થઈ ગઈ છે.</string>
+    <string name="fault_focus">છે
+અન્ય એપ્લિકેશન અવાજ ધરાવે છે. પ્લેબેક રોકાયો ન હતો.</string>
+    <string name="cb_focus">છે
+જ્યારે અવાજ મંજૂર ન હોય ત્યારે બતાવો</string>
+    <string name="fault_menu">છે
+ભૂલ મેનુ</string>
+    <string name="fault_drop">છે
+તૂટેલા ટ્રેકને દૂર કરો</string>
+    <string name="fault_log">છે
+તાજેતરની ભૂલો</string>
+    <string name="fault_clear">છે
+ઇતિહાસ સાફ કરો</string>
+    <string name="fault_none">છે
+કોઈ ભૂલ રાખવામાં આવી નથી</string>
+    <string name="fault_retry">છે
+ફરી પ્રયાસ કરો</string>
+    <string name="fault_hide">છે
+બંધ કરો</string>
+    <string name="off_list">છે
+યાદીમાંથી બહાર. પ્લેઇંગ ટ્રેક આ ફિલ્ટરમાં નથી.</string>
+    <string name="balance_right">છે
+અધિકાર</string>
+    <string name="from_start">છે
+શરૂઆતથી</string>
+    <string name="hold_mark">છે
+સ્થાન રાખો</string>
+    <string name="go_mark">છે
+સ્થળ પર જાઓ</string>
+    <string name="mark_saved">જગ્યા રાખી છે</string>
+    <string name="mark_missing">છે
+જગ્યા રાખી નથી</string>
+    <string name="mark_back">છે
+સ્થળ પર પાછા</string>
+    <string name="outro">છે
+અંત છોડો</string>
+    <string name="broken_track">છે
+ %1$s રમી શક્યું નથી</string>
+    <string name="play_next">છે
+આગળ પ્લેબેક શરૂ કરો</string>
+    <string name="move_end">છે
+અંત સુધી</string>
+    <string name="keep_list">છે
+યાદી સાચવો</string>
+    <string name="bring_list">છે
+યાદી લાવો</string>
+    <string name="playlists">છે
+પ્લેલિસ્ટ્સ</string>
+    <string name="pl_save">છે
+પ્લેલિસ્ટ સાચવો</string>
+    <string name="pl_open">છે
+પ્લેલિસ્ટ ખોલો</string>
+    <string name="pl_delete">છે
+પ્લેલિસ્ટ કાઢી નાખો</string>
+    <string name="pl_name">છે
+નામ</string>
+    <string name="pl_saved">છે
+પ્લેલિસ્ટ સાચવ્યું</string>
+    <string name="pl_opened">છે
+%1$d ટ્રેક ઉમેર્યા. પ્લેબેક પોતે જ શરૂ થતું નથી.</string>
+    <string name="pl_removed">પ્લેલિસ્ટ કાઢી નાખ્યું</string>
+    <string name="pl_empty">છે
+કોઈ પ્લેલિસ્ટ નથી</string>
+    <string name="pl_limit">છે
+પહેલેથી જ 12 પ્લેલિસ્ટ છે</string>
+    <string name="kept_done">છે
+યાદી સાચવી</string>
+    <string name="brought">છે
+%1$d ઉમેર્યું</string>
+    <string name="remain">છે
+બાકી સમય બતાવો</string>
+    <string name="plays">છે
+નાટકો: %1$d</string>
+    <string name="undo_clear">છે
+પૂર્વવત્ કરો સાફ કરો</string>
+    <string name="intro">છે
+પ્રસ્તાવના છોડો</string>
+    <string name="detail">છે
+વિઝ્યુલાઇઝર વિગતો</string>
+    <string name="detail_low">છે
+નીચું</string>
+    <string name="detail_mid">છે
+સામાન્ય</string>
+    <string name="detail_high">છે
+ઉચ્ચ</string>
+    <string name="sleep_left">છે
+%1$d મિનિટમાં અટકે છે</string>
+    <string name="time_menu">છે
+ટાઈમર</string>
+    <string name="cat_time">છે
+ટાઈમર</string>
+    <string name="sleep_15">15 મિનિટ</string>
+    <string name="sleep_30">છે
+30 મિનિટ</string>
+    <string name="sleep_60">છે
+60 મિનિટ</string>
+    <string name="cb_sleep_end">છે
+ટ્રેકના અંતે રોકો</string>
+    <string name="cb_sleep_quiet">છે
+છેલ્લી સેકંડમાં વોલ્યુમ ઓછું કરો</string>
+    <string name="cat_fx">છે
+પ્રક્રિયા</string>
+    <string name="process_menu">છે
+પ્રક્રિયા</string>
+    <string name="cb_loud">છે
+સામાન્ય ટ્રેકને મોટેથી બનાવો</string>
+    <string name="cb_loud_note">છે
+શીર્ષક હેઠળ અસર સાંકળ બતાવો</string>
+    <string name="loud_off">છે
+બંધ</string>
+    <string name="loud_low">છે
+પ્રકાશ</string>
+    <string name="loud_mid">છે
+મધ્યમ</string>
+    <string name="loud_high">છે
+મજબૂત</string>
+    <string name="fx_body">છે
+TarsosDSP GPL છે અને તેમાં શામેલ નથી. ExoPlayer પ્લેબેકને બદલતું નથી, તેથી બરાબરી અને DSD રહે છે. તરંગ પહેલેથી ઉપયોગ કરે છે તે વિશ્લેષણમાંથી સ્તરની ગણતરી કરવામાં આવે છે.</string>
+    <string name="analyze_menu">છે
+વિશ્લેષણ</string>
+    <string name="cb_probe">છે
+સ્તર બતાવો</string>
+    <string name="cb_probe_hz">આવર્તન પણ બતાવો</string>
+    <string name="probe_level">છે
+માત્ર સ્તર</string>
+    <string name="probe_freq">છે
+સ્તર અને આવર્તન</string>
+    <string name="probe_db">છે
+સ્તર %1$d dB</string>
+    <string name="probe_both">છે
+સ્તર %1$d dB · %2$d Hz</string>
+    <string name="cb_spectrum">છે
+સ્પેક્ટ્રમ બતાવો: નીચા, મધ્ય, ઉચ્ચ</string>
+    <string name="spectrum_menu">છે
+સ્પેક્ટ્રમ</string>
+    <string name="spectrum_line">છે
+નિમ્ન %1$d · મધ્ય %2$d · ઉચ્ચ %3$d · કેન્દ્ર %4$d Hz</string>
+    <string name="jlayer_body">છે
+JLayer માત્ર MP3 ને ડીકોડ કરે છે અને ફાઇલને બીજી વાર વાંચશે. આ સ્પેક્ટ્રમ વગાડતા ઑડિઓમાંથી આવે છે, તેથી તે બરાબરી પણ સાંભળે છે.</string>
+    <string name="volume_menu">છે
+વોલ્યુમ</string>
+    <string name="vol_25">છે
+25%</string>
+    <string name="vol_50">છે
+50%</string>
+    <string name="vol_75">છે
+75%</string>
+    <string name="vol_100">છે
+100%</string>
+    <string name="cb_vol_route">છે
+દરેક આઉટપુટ માટે વોલ્યુમ યાદ રાખો</string>
+    <string name="cb_speaker_soft">છે
+સ્પીકર પર, અડધા નીચે રહો</string>
+    <string name="cb_hires">દર અને બીટ ઊંડાઈ બતાવો</string>
+    <string name="cb_lossless">છે
+લોસલેસ ફોર્મેટ્સની તુલના કરો</string>
+    <string name="lossless_note">છે
+FLAC અને ALAC ખોટા અને WAV કરતાં નાના છે. WAV સાદો અવાજ અને મોટો છે. DSD એ એક અલગ પ્રકારની ફાઇલ છે અને અહીં સામાન્ય અવાજ બની જાય છે. MQA એન્ડ્રોઇડ પર ખુલ્યું નથી.</string>
+    <string name="cat_order">છે
+ઓર્ડર</string>
+    <string name="cat_gesture">છે
+હાવભાવ</string>
+    <string name="cat_session">છે
+સત્ર</string>
+    <string name="cat_energy">છે
+શક્તિ</string>
+    <string name="energy_menu">છે
+પાવર મેનુ</string>
+    <string name="energy_note">છે
+બધા બંધ. લાંબો ટ્રેક આગામી DSD અથવા AAC ગીત પર લાગુ થાય છે. સમયની બાજુની બૅટરી અને 20 ટકાથી ઓછું ફ્રોઝન વિઝ્યુલાઇઝર માત્ર ત્યારે જ શરૂ થાય છે જો તમે તેને તપાસો.</string>
+    <string name="cb_long">છે
+DSD અને AAC માટે લાંબો ટ્રેક, લગભગ 500 ms</string>
+    <string name="cb_show_bat">છે
+સમયની બાજુમાં બેટરી બતાવો</string>
+    <string name="cb_save_draw">છે
+20 ટકા બેટરી હેઠળ, વિઝ્યુલાઇઝર બંધ કરો</string>
+    <string name="cb_smooth">છે
+મેનુ પંક્તિઓ વધુ સરળતાથી દાખલ થાય છે</string>
+    <string name="cb_trim">છે
+DSD પછી, નહિ વપરાયેલ મેમરી છોડો</string>
+    <string name="cat_guard">છે
+સલામતી</string>
+    <string name="guard_menu">છે
+સલામતી મેનુ</string>
+    <string name="guard_note">બધા બંધ. પુનરાવર્તન અને શફલ નળને અવગણી શકે છે. જો તમે તેને તપાસો તો જ અંત શીર્ષકની બાજુમાં દેખાય છે.</string>
+    <string name="cb_lock_repeat">છે
+પુનરાવર્તન બટનને લોક કરો</string>
+    <string name="cb_lock_shuffle">છે
+શફલ બટન લૉક કરો</string>
+    <string name="cb_show_ext">છે
+શીર્ષકની બાજુમાં અંત બતાવો</string>
+    <string name="cat_find">છે
+શોધો</string>
+    <string name="find_menu">છે
+શોધ મેનૂ</string>
+    <string name="find_note">છે
+બધા બંધ. શોધ ગમે ત્યાં ટેક્સ્ટ શોધે છે અને કેપિટલ્સને અવગણે છે. શરૂઆત પર ચોક્કસ જીત. અવગણના ગુણ અને નવો ઓર્ડર ફક્ત ત્યારે જ શરૂ થાય છે જો તમે તેને તપાસો. પછી ટ્રેક કાઉન્ટ એ પણ બતાવે છે કે કેટલી પંક્તિઓ મેળ ખાતી હતી.</string>
+    <string name="cb_seek_case">છે
+કેપિટલ મેચ કરો</string>
+    <string name="cb_seek_start">છે
+જો શીર્ષક આ રીતે શરૂ થાય તો જ</string>
+    <string name="cb_seek_exact">છે
+માત્ર સમગ્ર શીર્ષક</string>
+    <string name="cb_seek_fold">છે
+ઉચ્ચારો અવગણો</string>
+    <string name="cb_seek_rank">છે
+શરૂઆતથી મેચ વધે છે</string>
+    <string name="cat_genre">છે
+શૈલી</string>
+    <string name="genre_menu">છે
+શૈલી મેનુ</string>
+    <string name="genre_note">છે
+બધા બંધ. FLAC પહેલેથી જ રમે છે. ફક્ત FLAC અને શીર્ષકમાંની શૈલી સૂચિને ફિલ્ટર કરે છે. પ્લેઇંગ ટ્રેક રહે છે. જો તમે તેને તપાસો તો જ શૈલી, સાધન, ટૅગ શીર્ષક અને પ્રકાશક કોડેકની બાજુમાં દેખાય છે. યાદીમાં નામ બદલાતું નથી.</string>
+    <string name="cb_only_flac">છે
+માત્ર FLAC ફાઇલો</string>
+    <string name="cb_genre_only">માત્ર શૈલી સાથેના શીર્ષકો</string>
+    <string name="cb_show_genre">છે
+ટ્રેક શૈલી બતાવો</string>
+    <string name="cb_show_title">છે
+ટૅગમાંથી શીર્ષક બતાવો</string>
+    <string name="cb_show_pub">છે
+પ્રકાશકને બતાવો</string>
+    <string name="cat_end">છે
+અંત</string>
+    <string name="cat_driver">છે
+ડ્રાઈવર</string>
+    <string name="driver_note">છે
+બધા બંધ. DSD બફર લગભગ 80 ms રહે છે. જ્યાં સુધી તમે એક તપાસો નહીં ત્યાં સુધી કંઈપણ બદલાતું નથી.</string>
+    <string name="cb_driver_note">છે
+બતાવો કે ડ્રાઇવર કેટલા મિલીસેકન્ડમાં અવાજ ધરાવે છે</string>
+    <string name="cb_dsd_hold">છે
+જો ડ્રાઈવર બફર ખૂબ નાનું હોય તો DSD ટ્રેકને અવગણો</string>
+    <string name="cb_spatial_off">છે
+આગલા ટ્રેક પરથી અવકાશી અવાજ બંધ કરો</string>
+    <string name="driver_menu">છે
+ડ્રાઇવર મેનૂ</string>
+    <string name="dsd_kept">છે
+તમે તેને સાંભળો તે પહેલાં ડ્રાઇવર %1$d ms માટે અવાજને પકડી રાખે છે.</string>
+    <string name="end_menu">છે
+સમાપ્તિ મેનુ</string>
+    <string name="end_note">છે
+બધા બંધ. યાદી હજુ પણ છેલ્લા ટ્રેક પર અટકે છે. નોટિસ માત્ર એક સંદેશ દર્શાવે છે. રીટર્ન પસંદગીને પ્રથમ ટ્રેક પર ખસેડે છે અને તેને શરૂ કરતું નથી. રિપ્લે પ્રથમ ટ્રેકથી ફરીથી શરૂ થાય છે, અને જ્યારે ઓછામાં ઓછા બે હોય ત્યારે જ.</string>
+    <string name="cb_end_note">છે
+જ્યારે સૂચિ સમાપ્ત થાય ત્યારે કહો</string>
+    <string name="cb_end_rewind">છે
+પ્રથમ ટ્રેક પર પાછા ફરો</string>
+    <string name="cb_end_again">શરૂઆતથી સૂચિને ફરીથી ચલાવો</string>
+    <string name="end_done">છે
+સૂચિ સમાપ્ત થઈ ગઈ છે</string>
+    <string name="form_bad">છે
+ટેક્સ્ટ ખાલી છે, ખૂબ લાંબુ છે અથવા નવી લાઇન છે</string>
+    <string name="form_long">છે
+ટેક્સ્ટ ખૂબ લાંબુ છે</string>
+    <string name="form_empty">છે
+નામ લખો</string>
+    <string name="form_mark">છે
+અક્ષરો, અંકો અને સરળ ગુણનો ઉપયોગ કરો</string>
+    <string name="session_menu">છે
+સત્ર મેનુ</string>
+    <string name="session_note">છે
+બધા બંધ. જો તમે તેને ચાલુ કરો તો જ મોનો, વાઇબ્રેશન અને મોટો સમય શરૂ થાય છે.</string>
+    <string name="cb_mono">છે
+મોનો, બંને કાન સરખા</string>
+    <string name="cb_haptic">છે
+જ્યારે ગીત બદલાય ત્યારે ટૂંકા વાઇબ્રેશન</string>
+    <string name="cb_large_time">છે
+શીર્ષક હેઠળ મોટો સમય</string>
+    <string name="cb_pace">છે
+ડીકોડ સમય માપો</string>
+    <string name="pace_note">છે
+ઑડિયોટ્રેક 16-બીટ પર લગભગ 200 ms ધરાવે છે, 500 નહીં. લીન ન્યૂનતમ કરતાં બમણું રહે છે. માપન ચાલુ સાથે, લાઇન સીપીયુ અને બેટરી બતાવે છે, વધુમાં વધુ એકવાર દરેક 500 ms. બંધ, બેમાંથી કોઈ વાંચવામાં આવતું નથી.</string>
+    <string name="cb_wave_tap">છે
+થોભાવવા અથવા ચલાવવા માટે વિઝ્યુલાઈઝરને ટેપ કરો</string>
+    <string name="cb_wave_swipe">છે
+વિઝ્યુલાઇઝરને સ્વાઇપ કરો: આગળ ડાબે, જમણે પાછળ</string>
+    <string name="cb_wave_double">છે
+સ્ટાર બદલવા માટે વિઝ્યુલાઇઝરને બે વાર ટેપ કરો</string>
+    <string name="cb_wave_hold">બુકમાર્ક સાચવવા માટે વિઝ્યુલાઈઝરને પકડી રાખો</string>
+    <string name="cb_wave_volume">છે
+વોલ્યુમ માટે વિઝ્યુલાઇઝરને ઉપર અથવા નીચે સ્વાઇપ કરો</string>
+    <string name="cb_wave_two">છે
+વિઝ્યુલાઇઝર પરની બે આંગળીઓ ટ્રેકને છોડી દે છે</string>
+    <string name="phrase_pause">છે
+વિરામ માટે શબ્દસમૂહ, છોડવા માટે ખાલી</string>
+    <string name="phrase_play">છે
+નાટક માટે શબ્દસમૂહ</string>
+    <string name="phrase_next">છે
+આગામી ટ્રેક માટે શબ્દસમૂહ</string>
+    <string name="phrase_prev">છે
+પાછળ માટે શબ્દસમૂહ</string>
+    <string name="voice_phrases">છે
+તમારા શબ્દસમૂહો</string>
+    <string name="voice_timeout">છે
+મેં પૂરતું સાંભળ્યું નહીં. ફરી કહો.</string>
+    <string name="voice_busy">છે
+ઓળખાણ વ્યસ્ત છે. ફરી પ્રયાસ કરો.</string>
+    <string name="cb_skip_toast">છે
+જ્યારે તમે છોડો ત્યારે શીર્ષક કહો</string>
+    <string name="cb_title_copy">છે
+શીર્ષકને કૉપિ કરવા માટે તેને લાંબા સમય સુધી દબાવો</string>
+    <string name="cb_soft">છે
+નરમ થીમ, હજુ પણ ઘેરી</string>
+    <string name="cb_dark">છે
+ડાર્ક મોડ</string>
+    <string name="cb_lean_buffer">છે
+AAC અને DSD માટે ટૂંકા બફર. MP3 એ જ રહે છે</string>
+    <string name="cb_voice">છે
+એક વૉઇસ આદેશની મંજૂરી આપો</string>
+    <string name="cb_voice_gesture">એક ટૂંકો અવાજ થોભો અથવા વાગે છે. બે અવાજો આગલા ટ્રેક પર જાય છે</string>
+    <string name="voice_gesture_note">છે
+વૉઇસ હાવભાવ ઓળખ શરૂ કરતું નથી. તે ટૂંકા અવાજને માપે છે અને જ્યારે તમે બહાર નીકળો છો ત્યારે અટકી જાય છે.</string>
+    <string name="cb_battery">છે
+15 ટકા હેઠળ વૉઇસ હાવભાવ લાંબા સમય સુધી રાહ જુએ છે. સંગીત રહે છે</string>
+    <string name="battery_note">છે
+બંધ, અવાજ એ જ રહે છે. 15 ટકાથી ઓછી અને ચાર્જ ન થતાં, વૉઇસ હાવભાવ ઓછી વાર માપે છે.</string>
+    <string name="cb_note_actions">છે
+સૂચનામાં પાછળ, વિરામ અને આગળ છે</string>
+    <string name="voice_listen">છે
+આદેશ માટે સાંભળો</string>
+    <string name="voice_off">છે
+વૉઇસ કમાન્ડ બંધ છે</string>
+    <string name="voice_miss">છે
+સમજાયું નહીં. થોભો, રમો, આગળ કે પાછલો કહો.</string>
+    <string name="gesture_menu">છે
+હાવભાવ મેનુ</string>
+    <string name="gesture_lib">છે
+હાવભાવ ફોન ડિટેક્ટરનો ઉપયોગ કરે છે. આકારની લાઇબ્રેરી એપ્લિકેશનને વધુ ભારે બનાવશે અને સ્કીપને ઝડપી બનાવશે નહીં.</string>
+    <string name="voice_pace">છે
+મૌનની રાહ જોયા વિના, શબ્દસમૂહ સાંભળતાની સાથે જ ઓળખ અટકી જાય છે.</string>
+    <string name="cb_unique">છે
+સૂચિમાં પહેલેથી જ શીર્ષક ઉમેરશો નહીં</string>
+    <string name="cb_halt">છે
+વર્તમાન ગીત પછી રોકો</string>
+    <string name="cb_sort_restart">છે
+સૉર્ટ કર્યા પછી, પ્રથમથી પ્રારંભ કરો</string>
+    <string name="order_menu">છે
+ઓર્ડર મેનુ</string>
+    <string name="menu_sort">છે
+નામ પ્રમાણે સૉર્ટ કરો</string>
+    <string name="menu_reverse">યાદી ઉલટાવી</string>
+    <string name="menu_dedupe">છે
+પુનરાવર્તિત શીર્ષકો દૂર કરો</string>
+    <string name="menu_halt">છે
+આ ગીત પછી થોભો</string>
+    <string name="hires_line">છે
+ %1$d Hz · %2$d બીટ</string>
+    <string name="hires_rate">છે
+ %1$d Hz</string>
+    <string name="hires_mark">છે
+હાય-રેસ</string>
+    <string name="resume">છે
+તમે જ્યાં છોડ્યું હતું ત્યાં ચાલુ રાખો</string>
+    <string name="jump_back">છે
+10 સેકન્ડ પાછળ</string>
+    <string name="jump_fwd">છે
+10 સેકન્ડ ફોરવર્ડ કરો</string>
+    <string name="all">છે
+બધા</string>
+    <string name="only_fav">છે
+માત્ર મનપસંદ</string>
+    <string name="version_label">છે
+સંસ્કરણ 1.8.6</string>
+    <string name="fav">છે
+મનપસંદ</string>
+    <string name="unfav">છે
+નાપસંદ</string>
+    <string name="color">છે
+રંગ</string>
+    <string name="color_silver">છે
+ચાંદી</string>
+    <string name="color_mist">ઝાકળ</string>
+    <string name="color_amber">છે
+અંબર</string>
+    <string name="color_teal">છે
+ટીલ</string>
+    <string name="color_rose">છે
+ગુલાબ</string>
+    <string name="color_blue">છે
+વાદળી</string>
+    <string name="repeat_off">છે
+\n બંધનું પુનરાવર્તન કરો</string>
+    <string name="repeat_all">છે
+\n કતારનું પુનરાવર્તન કરો</string>
+    <string name="repeat_one">છે
+\n ટ્રેકનું પુનરાવર્તન કરો</string>
+    <string name="repeat_list">છે
+કતાર</string>
+    <string name="repeat_track">છે
+ટ્રેક</string>
+    <string name="capture_body">છે
+એન્ડ્રોઇડ માઇક્રોફોન માટે પૂછે છે જેથી સ્ક્રીન પર સંગીત દોરી શકાય. કંઈપણ રેકોર્ડ કરવામાં આવ્યું નથી અને કંઈપણ ફોન છોડતું નથી.</string>
+    <string name="eq">છે
+બરાબરી</string>
+    <string name="eq_off">છે
+બરાબરી બંધ છે. અવાજ યથાવત રહે છે.</string>
+    <string name="eq_need">છે
+ટ્રેક પ્લેબેક શરૂ કરો, પછી બેન્ડ્સ સમાયોજિત કરો.</string>
+    <string name="eq_missing">છે
+આ ફોનમાં કોઈ બરાબરી નથી. સંગીત સામાન્ય રહે છે.</string>
+    <string name="bass">છે
+બાસ</string>
+    <string name="space">અવકાશ</string>
+    <string name="echo">છે
+પડઘો</string>
+    <string name="echo_off">છે
+કોઈ પડઘો નથી</string>
+    <string name="echo_small">છે
+નાનો ઓરડો</string>
+    <string name="echo_medium">છે
+મધ્યમ રૂમ</string>
+    <string name="echo_large">છે
+મોટો ઓરડો</string>
+    <string name="echo_hall">છે
+હોલ</string>
+    <string name="preset_flat">છે
+ફ્લેટ</string>
+    <string name="preset_pop">છે
+પૉપ</string>
+    <string name="preset_rock">છે
+રોક</string>
+    <string name="preset_jazz">છે
+જાઝ</string>
+    <string name="preset_dance">છે
+ડાન્સ</string>
+    <string name="preset_vocal">છે
+વોકલ</string>
+    <string name="preset_classic">છે
+ક્લાસિકલ</string>
+    <string name="preset_bass">છે
+બાસ</string>
+    <string name="preset_treble">છે
+ટ્રબલ</string>
+    <string name="mic">માઇક્રોફોન</string>
+    <string name="menu">છે
+કતાર</string>
+    <string name="close">છે
+બંધ કરો</string>
+    <string name="hub">છે
+મેનુ</string>
+    <string name="back_page">છે
+પાછળ</string>
+    <string name="switch_hint">છે
+સ્વીચ સેટિંગને ચાલુ અથવા બંધ કરે છે. તે ટ્રેક પસંદ કરતું નથી.</string>
+    <string name="box_hint">છે
+બૉક્સ ફક્ત સૂચિમાંના ટ્રૅક્સને ચિહ્નિત કરે છે. તે સેટિંગમાં ફેરફાર કરતું નથી.</string>
+    <string name="control_hint">છે
+સેટિંગ્સમાં એક સ્વિચ વિકલ્પને ચાલુ અથવા બંધ કરે છે. સૂચિમાં એક બોક્સ ફક્ત ટ્રેકને ચિહ્નિત કરે છે.</string>
+    <string name="motion">છે
+સંક્રમણ</string>
+    <string name="motion_slide">છે
+સ્લાઇડ</string>
+    <string name="motion_fade">છે
+ફેડ</string>
+    <string name="motion_rise">છે
+ઉદય</string>
+    <string name="motion_line">છે
+ %1$s · સામગ્રી 3 ધોરણ \n %2$s %3$s દાખલ કરો , %4$d ms \n બહાર નીકળો %5$s %6$s , %7$d ms</string>
+    <string name="less_motion">છે
+ઘટાડો ગતિ</string>
+    <string name="a11y_note">છે
+8 ડીપી ગ્રીડ, 48 ડીપી લક્ષ્ય. ઘેરા પૃષ્ઠભૂમિ પર હળવો ટેક્સ્ટ. TalkBack લેબલ વાંચે છે.</string>
+    <string name="type_note">છે
+શીર્ષક 22 sp, ભૂમિકા શીર્ષક-મોટી. મોટું: 28 sp, હેડલાઇન-મધ્યમ. લાઇન 14 sp, શરીર-માધ્યમ. મોટું: 16 sp, શરીર-મોટા. લેબલ્સ 12 અને 14 sp.</string>
+    <string name="contrast_note">ટેક્સ્ટ %1$s :1 %2$s. માધ્યમિક %3$s :1 %4$s . બાર %5$s :1 %6$s . વિભાજક %7$s :1 %8$s . ટોનલ ચિપ %9$s :1, %10$s :1 %11$s રૂપરેખા.</string>
+    <string name="hue_note">છે
+એક્સેંટ %1$d °. પૂરક %2$s %3$d °, %4$s :1 %5$s પર છે. સોનું %6$d ° પર બેસે છે અને ચેતવણી રહે છે. ભૂલ %7$d ° પર છે, એક અર્થપૂર્ણ ભૂમિકા, %8$s :1 %9$s.</string>
+    <string name="text_note">છે
+ટીલ પર, ડાર્ક ટેક્સ્ટ %1$s :1 છે. લેબલ્સ %2$s :1 પર રહે છે, જેમાં કોઈ ફેડ નથી. DSD ઉચ્ચારમાંથી %3$d ° બેસે છે.</string>
+    <string name="access_note">છે
+Android લક્ષ્ય %1$d dp છે. WCAG 2.2 %2$d px માટે પૂછે છે. ફોકસ રૂપરેખાનો ઉપયોગ કરે છે, %3$s :1. પૃષ્ઠ ફોકસને પાછળ ખસેડે છે.</string>
+    <string name="toggle_on">છે
+ %1$s, ચાલુ</string>
+    <string name="toggle_off">છે
+ %1$s, બંધ</string>
+    <string name="curve_note">છે
+અડધા સમયે: સ્ટાન્ડર્ડ ડીસીલેરેટ %1$d %% , ભારપૂર્વક %2$d %% , જૂના M2 વળાંક %3$d %% . ભાર મોટી ક્ષણો માટે છે. આ સ્ક્રીન સ્ટાન્ડર્ડ પર રહે છે.</string>
+    <string name="seek_hint">છે
+તમે ખેંચ્યા વિના, બટનો સાથે કૂદી શકો છો.</string>
+    <string name="seek_name">છે
+ટ્રેક સ્થિતિ</string>
+    <string name="pick_hint">છે
+બુકમાર્ક ટ્રેક</string>
+    <string name="now_playing">છે
+ %1$s, રમી રહ્યું છે</string>
+    <string name="color_on">છે
+ %1$s , પસંદ કરેલ</string>
+    <string name="color_state">છે
+પસંદ કરેલ</string>
+    <string name="playing_state">છે
+રમતા</string>
+    <string name="state_on">છે
+પર</string>
+    <string name="state_off">છે
+બંધ</string>
+    <string name="talk_note">TalkBack: નામ, ભૂમિકા, રાજ્ય, ઓર્ડર. બોક્સ શીર્ષક કહે છે, સામાન્ય લેબલ નથી. પસંદ કરેલ રંગ કહે છે કે તે પસંદ થયેલ છે.</string>
+    <string name="voice_note">છે
+ax DevTools વેબ પૃષ્ઠો વાંચે છે, APK નહીં. વૉઇસઓવર નામ, રાજ્ય અને સંકેતને અલગ કરે છે. અહીં નિયંત્રણ એ જ કરે છે.</string>
+    <string name="spin_note">છે
+ટ્રે પર ડ્રોપડાઉન ટેક્સ્ટ 15.8:1 છે. શોધ સંકેત 6.2:1 છે. ચેકબોક્સ 13.3:1 છે. TalkBack સૂચિ સાથે લેબલ વાંચે છે.</string>
+    <string name="button_note">છે
+પસંદ કરેલ ફિલ્ટર અને શ્રેણી \"ચાલુ\" કહે છે. અન્ય બટનો સંપૂર્ણ વિપરીત રહે છે, તેમાં કોઈ ઝાંખા નથી.</string>
+    <string name="keys_note">છે
+11 sp પુનરાવર્તિત ટેક્સ્ટ 11.2:1 છે. 12 sp લેબલ 6.6:1 છે. ભૂલ લખાણ 5.5:1 છે. બટન પંક્તિ પર ડાબે અને જમણે રહો.</string>
+    <string name="dpad_note">છે
+બાર પર ડી-પેડ તેની કિંમત બદલે છે. નીચે આગળના બાર પર ખસે છે. ટ્રેક પરનો ઉચ્ચાર 3.1:1 છે. શીટ પરનો ટ્રેક 3.3:1 છે.</string>
+    <string name="wcag_note">છે
+WCAG 2.1 ટેક્સ્ટ માટે 4.5:1 અને ઘટકો માટે 3:1 પૂછે છે. બાર હળવા વાયોલેટ છે, ટ્રેક પર 4.8:1. પ્લે બટન તેના ઉચ્ચારને જાળવી રાખે છે. 6.6:1 લેબલ AA પાસ કરે છે, AAA નહીં.</string>
+    <string name="queue">છે
+કતાર</string>
+    <string name="settings">છે
+સેટિંગ્સ</string>
+    <string name="search">છે
+કતાર શોધો</string>
+    <string name="clear">છે
+કતાર સાફ કરો</string>
+    <string name="clear_body">છે
+એપ્લિકેશનમાંની સૂચિ સાફ થઈ ગઈ છે. ગીતો ફોન પર જ રહે છે.</string>
+    <string name="vol">છે
+વોલ્યુમ</string>
+    <string name="sens">છે
+સંવેદનશીલતા</string>
+    <string name="speed">છે
+ઝડપ</string>
+    <string name="sleep">છે
+સ્લીપ ટાઈમર</string>
+    <string name="wake">સ્ક્રીન ચાલુ રાખો</string>
+    <string name="battery">છે
+બેટરી બચાવો</string>
+    <string name="language">છે
+ભાષા</string>
+    <string name="wizard_title">છે
+ભાષા પસંદ કરો</string>
+    <string name="wizard_pick">છે
+સૂચિમાં એક ભાષા પર ટિક કરો. યાદી આલ્ફાબેટીકલ છે. તમે તેને ભાષા બટનથી પછીથી બદલી શકો છો.</string>
+    <string name="wizard_ready_title">છે
+તૈયાર છે</string>
+    <string name="wizard_ready">છે
+સંગીત ફોન પર રહે છે. ત્યાં કોઈ એકાઉન્ટ નથી અને કંઈપણ મોકલવામાં આવતું નથી. તમે ભાષા બટનથી કોઈપણ સમયે ભાષા બદલી શકો છો.</string>
+    <string name="wizard_go">છે
+ચાલુ રાખો</string>
+    <string name="about">છે
+વિશે</string>
+    <string name="bars">છે
+સાઉન્ડ બાર</string>
+    <string name="circle">છે
+વર્તુળ</string>
+    <string name="rings">છે
+સાઉન્ડ રિંગ્સ</string>
+    <string name="saved">છે
+જ્યાં તમે તેને છોડી દીધું ત્યાં ચાલુ રાખો</string>
+    <string name="about_body">છે
+ફાઈલો ફોન પર રહે છે. માઇક્રોફોન ચાલુ હોય ત્યારે જ વાંચવામાં આવે છે. ત્યાં કોઈ એકાઉન્ટ નથી અને કોઈ ડેટા મોકલવામાં આવતો નથી. જ્યારે સ્ક્રીન બંધ હોય ત્યારે સંગીત ચાલુ રહે છે.</string>
+    <string name="mic_body">છે
+જ્યારે માઇક્રોફોન ચાલુ હોય ત્યારે જ હેલોવિન અવાજ ખેંચે છે. કંઈપણ સાચવ્યું નથી અને કંઈપણ ફોન છોડતું નથી.</string>
+    <string name="allow">છે
+પરવાનગી આપે છે</string>
+    <string name="not_now">અત્યારે નહિ</string>
+    <string name="live">છે
+જીવંત</string>
+    <string name="remove">છે
+દૂર કરો</string>
+    <string name="d_cb_done">છે
+ટ્રેકની ગણતરી ત્યારે જ થાય છે જ્યારે તે અંત સુધી પહોંચે છે, જ્યારે તમે તેને છોડો ત્યારે નહીં.</string>
+    <string name="d_cb_hold">છે
+એક નાનો વિક્ષેપ પોતે જ ફરીથી ટ્રેક શરૂ કરતું નથી.</string>
+    <string name="d_cb_no_place">છે
+જ્યારે તમે તેને ફરીથી ખોલો છો, ત્યારે ટ્રેક શરૂઆતથી શરૂ થાય છે.</string>
+    <string name="d_unplug">છે
+જ્યારે તમે હેડફોનને અનપ્લગ કરો છો ત્યારે સંગીત વિરામ લે છે.</string>
+    <string name="d_stay">છે
+તૂટેલા ટ્રેક આગળ જવાને બદલે સ્ક્રીન પર રહે છે.</string>
+    <string name="d_remain">છે
+શીર્ષક હેઠળ તમે જુઓ છો કે શું બાકી છે, શું પસાર થયું નથી.</string>
+    <string name="d_resume">છે
+આગલી વખતે તમે જ્યાં રોક્યા ત્યાંથી આગળ વધો.</string>
+    <string name="d_fav_next">છે
+આગળ માત્ર તારાંકિત ટ્રેક પર જાય છે.</string>
+    <string name="d_cb_follow">છે
+સૂચિ પોતાની મેળે ચાલતી પંક્તિ પર જાય છે.</string>
+    <string name="d_cb_mark">છે
+જ્યારે ટ્રેક શરૂ થાય છે, ત્યારે તેનું બોક્સ ચેક કરવામાં આવે છે.</string>
+    <string name="d_cb_hide_played">છે
+પસાર કરેલી પંક્તિઓ અદૃશ્ય થઈ જાય છે. છેલ્લું દૃશ્યમાન રહે છે.</string>
+    <string name="d_cb_pin">છે
+પ્લેઇંગ ટ્રેક યાદીમાં રહે છે.</string>
+    <string name="d_cb_keep_search">છે
+જ્યારે તમે સૂચિ બંધ કરો છો ત્યારે શોધ ટેક્સ્ટ રહે છે.</string>
+    <string name="d_cb_back_track">જે ટ્રેક ચાલી રહ્યો છે તેના પર સૂચિ ખુલે છે.</string>
+    <string name="d_cb_unique">છે
+સૂચિમાં પહેલેથી જ એક શીર્ષક ફરીથી ઉમેરવામાં આવતું નથી.</string>
+    <string name="d_battery">છે
+બેટરી બચાવવા માટે વિઝ્યુલાઈઝર અને કેટલીક તપાસ ઓછી વાર ચાલે છે.</string>
+    <string name="d_cb_thick">છે
+વિઝ્યુલાઈઝર બાર વધુ પહોળા અને જોવામાં સરળ છે.</string>
+    <string name="d_cb_calm">છે
+વિઝ્યુલાઈઝર ઓછું ફરે છે.</string>
+    <string name="d_cb_mirror">છે
+બાર મધ્યમાંથી વધે છે, નીચેથી નહીં.</string>
+    <string name="d_cb_still">છે
+કોઈ સિગ્નલ વિના, વિઝ્યુલાઈઝર સ્થિર રહે છે.</string>
+    <string name="d_cb_soft">છે
+પૃષ્ઠભૂમિ શ્યામ રહે છે, પરંતુ ઓછી કાળી.</string>
+    <string name="d_cb_dark">છે
+કાળી પૃષ્ઠભૂમિ અને પ્રકાશ ટેક્સ્ટ. બંધ, પૃષ્ઠભૂમિ શ્યામ રહે છે, માત્ર થોડી હળવા.</string>
+    <string name="d_wake">છે
+જ્યારે સંગીત ચાલે છે ત્યારે સ્ક્રીન ચાલુ રહે છે.</string>
+    <string name="d_dim_pause">છે
+જ્યારે થોભાવવામાં આવે છે, ત્યારે પેનલ વધુ ઘેરી બને છે.</string>
+    <string name="d_cb_clock">છે
+શીર્ષકની બાજુમાં ફોન ઘડિયાળ દેખાય છે.</string>
+    <string name="d_cb_lock">છે
+જ્યારે તમે તેને ખેંચો છો ત્યારે ટાઇમ બાર કૂદકો મારતો નથી.</string>
+    <string name="d_cb_big">છે
+શીર્ષક અને પેનલ ટેક્સ્ટ મોટા થાય છે.</string>
+    <string name="d_cb_less_motion">છે
+લાંબી એનિમેશન વિના પંક્તિઓ દેખાય છે.</string>
+    <string name="d_cb_smooth">છે
+મેનુ પંક્તિઓ વધુ સરળતાથી દાખલ થાય છે.</string>
+    <string name="d_cb_trim">DSD ટ્રેક પછી, નહિ વપરાયેલ મેમરી રીલીઝ થાય છે.</string>
+    <string name="d_eq">છે
+વર્તમાન ટ્રેક માટે ફોન બરાબરી ચાલુ કરે છે.</string>
+    <string name="d_cb_eqlock">છે
+જ્યાં સુધી તમે આને બંધ ન કરો ત્યાં સુધી બેન્ડ્સ મૂકવામાં આવે છે.</string>
+    <string name="d_cb_eqwire">છે
+બરાબરી ફક્ત હેડફોન અથવા બ્લૂટૂથ પર લાગુ થાય છે, સ્પીકર પર નહીં.</string>
+    <string name="d_cb_eq_warn">છે
+જો બરાબરી લાગુ ન કરી શકે, તો શીર્ષક હેઠળ એક લીટી દેખાય છે.</string>
+    <string name="d_cb_focus">છે
+જો અન્ય એપ્લિકેશન અવાજ લે છે, તો તમે તેને સ્ક્રીન પર જોશો.</string>
+    <string name="d_cb_note">છે
+દરેક નવો ટ્રેક શીર્ષક સાથે ટૂંકો સંદેશ બતાવે છે.</string>
+    <string name="d_cb_confirm">છે
+ચેક કરેલ ટ્રેક કાઢી નાખતા પહેલા, એપ્લિકેશન પૂછે છે.</string>
+    <string name="d_cb_keep">છે
+કાઢી નાખવાથી પ્લેઇંગ ટ્રેક તેની જગ્યાએ રહે છે.</string>
+    <string name="d_cb_hide">છે
+ચેકબોક્સ સૂચિમાં છુપાયેલા છે.</string>
+    <string name="d_cb_clear">છે
+જ્યારે ટ્રેક શરૂ થાય છે, ત્યારે જૂના ચેક ક્લિયર થાય છે.</string>
+    <string name="d_cb_one">છે
+તમે માત્ર એક જ ટ્રેક તપાસી શકો છો.</string>
+    <string name="d_cb_same">છે
+સમાન ફાઇલ પ્રકારના ટ્રૅક્સ પણ તપાસવામાં આવે છે.</string>
+    <string name="d_cb_speaker">છે
+જ્યારે ધ્વનિ સ્પીકરમાં પાછો આવે છે, ત્યારે ટ્રેક થોભાવે છે.</string>
+    <string name="d_cb_route_note">છે
+સૂચના કહે છે કે શું તમે સ્પીકર, હેડફોન અથવા USB સાંભળો છો.</string>
+    <string name="d_cb_vol_route">છે
+દરેક આઉટપુટ તેનું પોતાનું વોલ્યુમ રાખે છે.</string>
+    <string name="d_cb_speaker_soft">સ્પીકર પર, વોલ્યુમ અડધાથી નીચે રહે છે.</string>
+    <string name="d_cb_gap">છે
+બે ટ્રેક વચ્ચે એક શાંત સેકન્ડ છે.</string>
+    <string name="d_cb_mix">છે
+ટ્રેકનો અંત આગામી એકની શરૂઆતમાં ભળે છે.</string>
+    <string name="d_cb_reuse">છે
+તે જ ખેલાડી બંધ કર્યા વિના આગલા ટ્રેક પર જાય છે.</string>
+    <string name="d_cb_lean">છે
+જ્યારે તમે ટ્રેકને મિશ્રિત કરતા નથી, ત્યારે ચેક ઓછી વાર ચાલે છે.</string>
+    <string name="d_cb_noduck">છે
+બીજી એપ હવે મ્યુઝિક વોલ્યૂમ ઘટાડતી નથી.</string>
+    <string name="d_cb_lean_buffer">છે
+AAC અને DSD ટૂંકા બફર સાથે શરૂ થાય છે. MP3 બદલાતું નથી.</string>
+    <string name="d_cb_battery">છે
+15 ટકા બેટરી હેઠળ, વૉઇસ હાવભાવ લાંબા સમય સુધી રાહ જુએ છે. સંગીત એ જ વગાડે છે.</string>
+    <string name="d_cb_hires">છે
+શીર્ષક હેઠળ તમે દર અને બીટ ઊંડાઈ જુઓ છો, જ્યારે ફાઇલમાં તે હોય છે.</string>
+    <string name="d_cb_lossless">છે
+શીર્ષક હેઠળ FLAC, WAV, DSD અને MQA ની ટૂંકી સરખામણી દેખાય છે.</string>
+    <string name="d_cb_kind_row">છે
+સૂચિમાં, ફાઇલ ફોર્મેટ શીર્ષકની બાજુમાં બતાવે છે.</string>
+    <string name="d_cb_kind">છે
+શીર્ષક હેઠળ તે કહે છે કે શું ફોન ફાઇલને સીધી ચલાવે છે અથવા તેને કન્વર્ટ કરે છે.</string>
+    <string name="d_cb_kind_note">છે
+સૂચના ટ્રેક ફોર્મેટ પણ બતાવે છે.</string>
+    <string name="d_cb_menu_close">છે
+તમે ચેક કરેલ ટ્રેક શરૂ કર્યા પછી, સૂચિ બંધ થાય છે.</string>
+    <string name="d_cb_auto_mark">છે
+જ્યારે તમે ટ્રેક બદલો છો, ત્યારે ચિહ્નિત સ્થાન સાચવવામાં આવે છે.</string>
+    <string name="d_cb_mark_note">છે
+ચિહ્નિત સ્થાન શીર્ષક હેઠળ દેખાય છે.</string>
+    <string name="d_cb_fav_done">જ્યારે ટ્રેક સમાપ્ત થાય છે, ત્યારે તેને સ્ટાર મળે છે.</string>
+    <string name="d_cb_fav_note">છે
+સૂચના બતાવે છે કે શું ટ્રેક તારાંકિત છે.</string>
+    <string name="d_cb_sleep_end">છે
+સુનિશ્ચિત સ્ટોપ ટ્રેકના અંતની રાહ જુએ છે.</string>
+    <string name="d_cb_sleep_quiet">છે
+છેલ્લી સેકંડમાં, વોલ્યુમ પોતે જ ઘટે છે.</string>
+    <string name="d_cb_halt">છે
+આ ટ્રેક પછી, સૂચિ અટકી જાય છે.</string>
+    <string name="d_cb_loud">છે
+સામાન્ય ટ્રેક વધુ સમાન વોલ્યુમમાં લાવવામાં આવે છે.</string>
+    <string name="d_cb_loud_note">છે
+શીર્ષક હેઠળ તમે જુઓ છો કે શું બરાબરી અથવા મોટેથી વોલ્યુમ ચાલુ છે.</string>
+    <string name="d_cb_probe">છે
+તમે ધ્વનિ સ્તર જુઓ છો, માત્ર વિઝ્યુલાઇઝર જ નહીં.</string>
+    <string name="d_cb_probe_hz">છે
+સ્તરની બાજુમાં એક આવર્તન દેખાય છે.</string>
+    <string name="d_cb_spectrum">છે
+તમે ત્રણ બેન્ડ જુઓ છો: નીચા, મધ્યમ અને ઉચ્ચ.</string>
+    <string name="d_cb_sort_restart">છે
+તમે સૂચિને સૉર્ટ કર્યા પછી, પ્રથમ ટ્રેક શરૂ થાય છે.</string>
+    <string name="d_cb_wave_tap">છે
+વિઝ્યુલાઇઝર પર એક ટૅપ થોભાવે છે અથવા ચલાવે છે.</string>
+    <string name="d_cb_wave_swipe">છે
+ડાબે સ્વાઇપ કરો: આગલો ટ્રેક. જમણે: પાછળ.</string>
+    <string name="d_cb_wave_double">છે
+વિઝ્યુલાઈઝર પર બે ટેપ સ્ટાર ઉમેરો અથવા દૂર કરો.</string>
+    <string name="d_cb_wave_hold">છે
+જો તમે વિઝ્યુલાઈઝરને પકડી રાખો છો, તો તમે ટ્રેકમાં સ્થાન સાચવો છો.</string>
+    <string name="d_cb_wave_volume">છે
+ઉપર સ્વાઇપ કરવાથી વોલ્યુમ વધે છે. તેને નીચે ઉતારે છે.</string>
+    <string name="d_cb_wave_two">વિઝ્યુલાઇઝર પરની બે આંગળીઓ ટ્રેકને છોડી દે છે.</string>
+    <string name="d_cb_skip_toast">છે
+જ્યારે તમે છોડો છો, ત્યારે નવું શીર્ષક દેખાય છે.</string>
+    <string name="d_cb_title_copy">છે
+શીર્ષક પર લાંબી પ્રેસ તેની નકલ કરે છે.</string>
+    <string name="d_cb_voice">છે
+તમે એક આદેશ કહી શકો છો, જેમ કે થોભો અથવા આગળ.</string>
+    <string name="d_cb_voice_gesture">છે
+એક ટૂંકો અવાજ થોભો ટૉગલ કરે છે. બે અવાજો આગલા ટ્રેક પર જાય છે.</string>
+    <string name="d_cb_note_actions">છે
+સૂચનાથી તમે પાછા જઈ શકો છો, થોભો અને આગળ જઈ શકો છો.</string>
+    <string name="d_cb_mono">છે
+બંને કાન સમાન અવાજ મેળવે છે.</string>
+    <string name="d_cb_haptic">છે
+જ્યારે ટ્રેક બદલાય છે ત્યારે ફોન થોડા સમય માટે વાઇબ્રેટ થાય છે.</string>
+    <string name="d_cb_large_time">છે
+શીર્ષક હેઠળ સમય મોટો લખવામાં આવ્યો છે.</string>
+    <string name="d_cb_pace">છે
+તમે જુઓ કે ટ્રેક ખોલવામાં કેટલો સમય લાગ્યો.</string>
+    <string name="d_cb_long">છે
+DSD અને AAC લગભગ 500 ms ના બફર માટે પૂછે છે. MP3 બદલાતું નથી.</string>
+    <string name="d_cb_show_bat">છે
+બેટરી ટકા સમયની બાજુમાં દેખાય છે.</string>
+    <string name="d_cb_save_draw">છે
+20 ટકા બેટરી હેઠળ, વિઝ્યુલાઈઝર બંધ થઈ જાય છે. અવાજ રહે છે.</string>
+    <string name="d_cb_lock_repeat">છે
+પુનરાવર્તન બટન હવે બદલી શકાશે નહીં.</string>
+    <string name="d_cb_lock_shuffle">છે
+શફલ બટન હવે બદલી શકાશે નહીં.</string>
+    <string name="d_cb_show_ext">છે
+અંત, જેમ કે FLAC, શીર્ષકની બાજુમાં બતાવે છે.</string>
+    <string name="d_cb_seek_case">શોધ કેપિટલ અને નાના અક્ષરોને અલગ ગણે છે.</string>
+    <string name="d_cb_seek_start">છે
+ટાઈપ કરેલા લખાણથી શરૂ થતા શીર્ષકો જ શોધે છે.</string>
+    <string name="d_cb_seek_exact">છે
+ફક્ત સંપૂર્ણ ટાઇપ કરેલ શીર્ષક શોધે છે.</string>
+    <string name="d_cb_seek_fold">છે
+ă અને a એ સમાન અક્ષર તરીકે શોધાય છે.</string>
+    <string name="d_cb_seek_rank">છે
+શીર્ષકો કે જે ટેક્સ્ટથી શરૂ થાય છે તે સૂચિમાં વધે છે.</string>
+    <string name="d_cb_only_flac">છે
+સૂચિમાં ફક્ત FLAC ફાઇલો જ રહે છે.</string>
+    <string name="d_cb_genre_only">છે
+ફક્ત તે જ ટ્રૅક્સ કે જેની શૈલી હોય તે સૂચિમાં રહે છે.</string>
+    <string name="d_cb_show_genre">છે
+ટૅગમાંથી શૈલી શીર્ષક હેઠળ દેખાય છે.</string>
+    <string name="d_cb_show_title">છે
+ટૅગમાંથી શીર્ષક ફાઇલના નામ હેઠળ દેખાય છે.</string>
+    <string name="d_cb_show_pub">છે
+ટૅગમાંથી પ્રકાશક શીર્ષક હેઠળ દેખાય છે.</string>
+    <string name="d_cb_end_note">છે
+જ્યારે સૂચિ સમાપ્ત થાય છે, ત્યારે એક સૂચના દેખાય છે.</string>
+    <string name="d_cb_end_rewind">છે
+અંતે, સૂચિ પ્રથમ ટ્રેક પર પાછી આવે છે અને રાહ જુએ છે.</string>
+    <string name="d_cb_end_again">છે
+અંતે, સૂચિ ફરીથી શરૂ થાય છે અને રમવાનું ચાલુ રાખે છે.</string>
+    <string name="d_cb_driver_note">છે
+DSD માટે તમે જુઓ છો કે તમે તેને સાંભળતા પહેલા ડ્રાઇવર કેટલા મિલીસેકન્ડમાં ધ્વનિ ધરાવે છે.</string>
+    <string name="d_cb_dsd_hold">છે
+જો ડ્રાઈવર બફર ખૂબ નાનું હોય, તો DSD ટ્રેક છોડવામાં આવે છે.</string>
+    <string name="d_cb_spatial_off">છે
+આગલા ટ્રેક પરથી, ફોન અવકાશી અવાજ બંધ છે.</string>
+    <string name="d_jumps">જ્યારે તમે પાછળ અથવા આગળ દબાવો ત્યારે તમે ટ્રેકમાં કેટલું દૂર જાઓ છો તે પસંદ કરો.</string>
+    <string name="d_intros">છે
+નવો ટ્રૅક પ્રથમ સેકન્ડને છોડી શકે છે.</string>
+    <string name="d_outros">છે
+ટ્રેક અંત પહેલા થોડી સેકન્ડો બંધ કરી શકે છે.</string>
+    <string name="d_motions">છે
+પંક્તિઓ કેવી રીતે દાખલ થાય તે પસંદ કરો: સ્લાઇડ, ફેડ અથવા ઉદય.</string>
+    <string name="d_speeds">છે
+ટ્રેક સ્પીડમાં ફેરફાર કરે છે. 1× સામાન્ય ગતિ છે.</string>
+    <string name="d_sleeps">છે
+સંગીત કેટલો સમય બંધ થાય તે પસંદ કરો.</string>
+    <string name="d_details">છે
+વિઝ્યુલાઈઝર કેટલું સરસ છે તે પસંદ કરો.</string>
+    <string name="d_eq_presets">છે
+બેન્ડનો તૈયાર સેટ પસંદ કરો: ફ્લેટ, રોક, વૉઇસ અને અન્ય.</string>
+    <string name="d_color">છે
+વિઝ્યુલાઇઝર રંગ પસંદ કરો. ચિહ્નિત બટન એ ઉપયોગમાં લેવાતો રંગ છે.</string>
+    <string name="d_queue">છે
+લોડ કરેલા ટ્રેક્સની સૂચિ ખોલે છે.</string>
+    <string name="d_settings">છે
+સ્વિચ શ્રેણીઓ ખોલે છે.</string>
+    <string name="d_play_menu">છે
+બુકમાર્ક કરો, રીસ્ટાર્ટ કરો, સ્લીપ કરો અને ફેવરિટ પર જાઓ.</string>
+    <string name="d_time_menu">છે
+સંગીત કેટલી મિનિટો પછી બંધ થાય છે તે પસંદ કરો.</string>
+    <string name="d_process_menu">છે
+પસંદ કરો કે કેટલા સામાન્ય ટ્રેક બૂસ્ટ થાય છે, અથવા મોનો.</string>
+    <string name="d_volume_menu">છે
+ઝડપી વોલ્યુમ પગલાં: એક ક્વાર્ટર, અડધા, ત્રણ ક્વાર્ટર અથવા સંપૂર્ણ.</string>
+    <string name="d_analyze_menu">છે
+સ્તર, આવર્તન અથવા અવાજના ત્રણ બેન્ડ.</string>
+    <string name="d_fav_menu">મનપસંદ પર જાઓ અથવા સ્ટાર્સ ઉમેરો અને દૂર કરો.</string>
+    <string name="d_list_menu">છે
+પ્લેબેક શરૂ કરો, ખસેડો, કૉપિ કરો અથવા ચેક કરેલ ટ્રૅક્સને સૉર્ટ કરો.</string>
+    <string name="d_order_menu">છે
+પુનરાવર્તિત શીર્ષકોને સૉર્ટ કરો, રિવર્સ કરો અથવા દૂર કરો.</string>
+    <string name="d_pace_menu">છે
+ટ્રેક ખોલવામાં કેટલો સમય લાગ્યો તે બતાવે છે.</string>
+    <string name="d_fault_menu">છે
+તે ટ્રેક જુઓ જે શરૂ થયા નથી અને તમે તેને દૂર કરી શકો છો.</string>
+    <string name="d_playlists">છે
+સૂચિ સાચવો, તેને ખોલો અથવા કાઢી નાખો.</string>
+    <string name="d_gesture_menu">છે
+વિઝ્યુલાઇઝર પર ટેપ અને સ્વાઇપ કરો.</string>
+    <string name="d_session_menu">છે
+મોનો, કંપન, મોટો સમય અને ખુલ્લા સમયનું માપ.</string>
+    <string name="d_energy_menu">છે
+લાંબી બફર, બેટરી અને જ્યારે બેટરી ઓછી હોય ત્યારે વિઝ્યુલાઇઝર બંધ કરવું.</string>
+    <string name="d_guard_menu">છે
+લૉક રિપીટ કરો, લૉક શફલ કરો અને ફાઇલનો અંત બતાવો.</string>
+    <string name="d_find_menu">છે
+ટેક્સ્ટ કેવી રીતે શીર્ષકો શોધે છે.</string>
+    <string name="d_genre_menu">છે
+ફિલ્ટર કરે છે અને શૈલી, શીર્ષક અને પ્રકાશક દર્શાવે છે.</string>
+    <string name="d_end_menu">છે
+જ્યારે સૂચિ અંત સુધી પહોંચે ત્યારે શું થાય છે.</string>
+    <string name="d_driver_menu">છે
+ડ્રાઇવર બફર અને અવકાશી અવાજ.</string>
+    <string name="d_cat_play">છે
+રેઝ્યૂમે, હેડફોન્સ, ભૂલો અને મનપસંદ.</string>
+    <string name="d_cat_list">છે
+સૂચિ કેવી રીતે ફરે છે અને ફિલ્ટર કરે છે.</string>
+    <string name="d_cat_draw">વિઝ્યુલાઇઝરનો આકાર અને શાંત.</string>
+    <string name="d_cat_screen">છે
+સ્ક્રીન, ટેક્સ્ટ અને ઘડિયાળ.</string>
+    <string name="d_cat_eq">છે
+બરાબરી અને તેના બેન્ડ.</string>
+    <string name="d_cat_app">છે
+સંદેશાઓ, ધ્યાન કેન્દ્રિત કરો અને સૂચિ બંધ કરો.</string>
+    <string name="d_cat_pick">છે
+ટ્રેક તપાસી રહ્યા છીએ અને કાઢી રહ્યા છીએ.</string>
+    <string name="d_cat_out">છે
+સ્પીકર, હેડફોન, USB અને દરેક પર વોલ્યુમ.</string>
+    <string name="d_cat_gap">છે
+થોભો અને ટ્રેક વચ્ચે ક્રોસફેડ.</string>
+    <string name="d_cat_kind">છે
+ફાઇલ ફોર્મેટ, શીર્ષક હેઠળ અથવા સૂચિમાં.</string>
+    <string name="d_cat_mark">છે
+ટ્રેકમાં સાચવેલી જગ્યા.</string>
+    <string name="d_cat_fav">છે
+તારાઓ અને તેમની સૂચના.</string>
+    <string name="d_cat_time">છે
+સુનિશ્ચિત સ્ટોપ અને અંતે વોલ્યુમ.</string>
+    <string name="d_cat_fx">છે
+મોટેથી વોલ્યુમ, સ્તર અને સ્પેક્ટ્રમ.</string>
+    <string name="d_cat_order">છે
+સૉર્ટ કર્યા પછી સૂચિ શું કરે છે.</string>
+    <string name="d_cat_gesture">છે
+વિઝ્યુલાઇઝર પર ટેપ્સ.</string>
+    <string name="d_cat_session">છે
+મોનો, વાઇબ્રેશન અને બતાવેલ સમય.</string>
+    <string name="d_cat_energy">છે
+બફર, બેટરી અને વિઝ્યુલાઇઝર.</string>
+    <string name="d_cat_guard">લૉક કરેલા બટનો અને ફાઇલનો અંત.</string>
+    <string name="d_cat_find">છે
+શીર્ષકો શોધવા માટેના નિયમો.</string>
+    <string name="d_cat_genre">છે
+ટેગ અને પ્રકાશક તરફથી શૈલી, શીર્ષક.</string>
+    <string name="d_cat_end">છે
+સૂચિનો અંત.</string>
+    <string name="d_cat_driver">છે
+ડ્રાઇવર કેટલો સમય અવાજ અને અવકાશી અવાજ ધરાવે છે.</string>
+    <string name="d_hold_mark">છે
+તમે અત્યારે જે સ્થાન પર છો તેને યાદ રાખો.</string>
+    <string name="d_go_mark">છે
+સાચવેલી જગ્યાએ કૂદકો મારે છે.</string>
+    <string name="d_clear_mark">છે
+સાચવેલી જગ્યા સાફ કરે છે.</string>
+    <string name="d_copy_time">છે
+વર્તમાન સમય અને લંબાઈની નકલ કરે છે.</string>
+    <string name="d_from_start">છે
+ટ્રેક શરૂઆતથી શરૂ થાય છે.</string>
+    <string name="d_sleep_off">છે
+સુનિશ્ચિત સ્ટોપને રદ કરે છે.</string>
+    <string name="d_next_fav">છે
+આગલા તારાંકિત ટ્રેક પર જાઓ.</string>
+    <string name="d_loud_off">છે
+અવાજ ટ્રેક વોલ્યુમ પર રહે છે.</string>
+    <string name="d_loud_low">છે
+શાંત ટ્રેકને થોડો બૂસ્ટ કરે છે.</string>
+    <string name="d_loud_mid">છે
+સામાન્ય ટ્રેકને મધ્યમ સ્તર સુધી બૂસ્ટ કરે છે.</string>
+    <string name="d_loud_high">છે
+સામાન્ય ટ્રેકને સૌથી વધુ બુસ્ટ કરે છે.</string>
+    <string name="d_sleep_15">સંગીત 15 મિનિટમાં બંધ થાય છે.</string>
+    <string name="d_sleep_30">છે
+સંગીત 30 મિનિટમાં બંધ થાય છે.</string>
+    <string name="d_sleep_60">છે
+સંગીત 60 મિનિટમાં બંધ થાય છે.</string>
+    <string name="d_pick_favs">છે
+પહેલાથી જ સ્ટાર ધરાવતા ટ્રેકને તપાસે છે.</string>
+    <string name="d_fav_picks">છે
+ચકાસાયેલ ટ્રેક પર સ્ટાર્સ.</string>
+    <string name="d_unfav_picks">છે
+ચેક કરેલ ટ્રેકમાંથી સ્ટાર દૂર કરે છે.</string>
+    <string name="d_menu_play_picks">છે
+પ્રથમ ચેક કરેલ ટ્રેક શરૂ કરે છે.</string>
+    <string name="d_menu_up">છે
+ચેક કરેલ ટ્રેકને એક પંક્તિ ઉપર ખસેડે છે.</string>
+    <string name="d_menu_down">છે
+ચેક કરેલ ટ્રેકને એક પંક્તિ નીચે ખસેડે છે.</string>
+    <string name="d_menu_after">છે
+ચકાસાયેલ ટ્રેકને વગાડતા ટ્રેક પછી તરત જ મૂકે છે.</string>
+    <string name="d_menu_copy">છે
+વગાડતા ટ્રેકના શીર્ષકની નકલ કરે છે.</string>
+    <string name="d_menu_kind">છે
+યાદીમાં માત્ર એક જ પ્રકારના ટ્રેક છોડે છે.</string>
+    <string name="d_back_track">છે
+પ્લેઇંગ ટ્રેક પર સૂચિ ખોલે છે.</string>
+    <string name="d_menu_sort">છે
+A થી Z શીર્ષકોને સૉર્ટ કરે છે.</string>
+    <string name="d_menu_reverse">છે
+સૂચિ ક્રમને ઉલટાવે છે.</string>
+    <string name="d_menu_halt">છે
+આ ટ્રેક પછી, સૂચિ અટકી જાય છે.</string>
+    <string name="d_menu_dedupe">બે વાર દેખાતા શીર્ષકોને દૂર કરે છે.</string>
+    <string name="d_pl_save">છે
+વર્તમાન સૂચિને નામ હેઠળ સાચવે છે.</string>
+    <string name="d_pl_open">છે
+સાચવેલ સૂચિમાંથી ટ્રેકને કતારમાં મૂકે છે.</string>
+    <string name="d_pl_delete">છે
+સાચવેલી સૂચિ કાઢી નાખે છે. ગીતો ફોન પર જ રહે છે.</string>
+    <string name="d_fault_clear">છે
+જે ટ્રેક શરૂ થયો નથી તેની સૂચના સાફ કરે છે.</string>
+    <string name="d_fault_drop">છે
+જે ટ્રેક શરૂ થયા નથી તે યાદીમાંથી દૂર કરે છે.</string>
+    <string name="d_fault_log">છે
+શા માટે ટ્રેક શરૂ ન થયા તે બતાવે છે.</string>
+    <string name="d_probe_level">છે
+બતાવે છે કે હવે અવાજ કેટલો મોટો છે.</string>
+    <string name="d_probe_freq">છે
+સ્તર અને આવર્તન બતાવે છે.</string>
+    <string name="d_spectrum_menu">છે
+નીચા, મધ્યમ અને ઉચ્ચ બતાવે છે.</string>
+    <string name="d_voice_listen">છે
+હવે એક બોલાયેલ આદેશ સાંભળો.</string>
+    <string name="d_voice_phrases">છે
+તે સમજે તેવા શબ્દસમૂહો બતાવે છે.</string>
+    <string name="d_vol_25">છે
+વોલ્યુમને એક ક્વાર્ટર પર સેટ કરે છે.</string>
+    <string name="d_vol_50">છે
+વોલ્યુમ અડધા પર સેટ કરે છે.</string>
+    <string name="d_vol_75">છે
+વોલ્યુમને ત્રણ ક્વાર્ટર પર સેટ કરે છે.</string>
+    <string name="d_vol_100">છે
+એપ્લિકેશનમાં પસંદ કરેલ મહત્તમ પર વોલ્યુમ સેટ કરે છે.</string>
+    <string name="d_move_up">ટ્રેકને એક પંક્તિ ઉપર ખસેડે છે.</string>
+    <string name="d_move_down">છે
+ટ્રેકને એક પંક્તિ નીચે ખસેડે છે.</string>
+    <string name="d_fav">છે
+આ ટ્રેકને સ્ટાર્સ.</string>
+    <string name="d_unfav">છે
+આ ટ્રેકમાંથી સ્ટાર દૂર કરે છે.</string>
+    <string name="d_play_next">છે
+આ ટ્રેક જે ચાલી રહ્યો છે તેના પછી તરત જ આવે છે.</string>
+    <string name="d_move_end">છે
+ટ્રેકને સૂચિના અંતમાં ખસેડે છે.</string>
+    <string name="d_copy_name">છે
+ટ્રેકના નામની નકલ કરે છે.</string>
+    <string name="d_pick_same">છે
+સમાન પ્રકારના ટ્રેક્સ તપાસે છે.</string>
+    <string name="d_remove">છે
+સૂચિમાંથી ટ્રેક દૂર કરે છે. ફાઇલ ફોન પર જ રહે છે.</string>
+    <string name="d_pl_open_row">છે
+આ સૂચિમાંથી ટ્રેકને કતારમાં ઉમેરે છે.</string>
+    <string name="d_pl_delete_row">છે
+આ સૂચિ કાઢી નાખે છે. ગીતો ફોન પર જ રહે છે.</string>
+</resources>

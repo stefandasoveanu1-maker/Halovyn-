@@ -1,0 +1,51 @@
+name: SonarQube
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: halovyn-sonar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scaneaza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compilare
+        run: |
+          mkdir -p ci/out
+          find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > ci/sources.txt
+          javac --release 17 -encoding UTF-8 -d ci/out @ci/sources.txt
+      - name: Verifică tokenul
+        id: sonar
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -n "$SONAR_TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=SonarQube::Lipsește SONAR_TOKEN. Scanarea SAST este pregătită și pornește după ce secretul este adăugat."
+          fi
+      - name: SonarQube
+        if: steps.sonar.outputs.ready == 'true'
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

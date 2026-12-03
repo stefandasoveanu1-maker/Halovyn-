@@ -9,6 +9,7 @@ Player pentru muzica salvată pe telefon. Pachetul este `app.halovyn.visualizer`
 - `ci/weekly.sh` — testele Java, fără Android SDK
 - `ci/static.sh` — SpotBugs pe nucleu; urcarea pică doar la probleme grave
 - `.github/workflows/weekly.yml` — aceleași teste la fiecare urcare pe `main`, în fiecare luni și în prima zi a lunii
+- `.github/workflows/codeql.yml` — CodeQL pe sursa Java, fără Android SDK, la fiecare urcare și în fiecare luni
 
 ## Nu este în depozit
 

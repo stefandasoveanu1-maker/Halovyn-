@@ -1,0 +1,33 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: halovyn-codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analizeaza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: java
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:java"

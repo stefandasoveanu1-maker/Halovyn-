@@ -9,3 +9,7 @@
 -keepclasseswithmembernames class app.halovyn.visualizer.NativeMix {
     native <methods>;
 }
+
+-keepclasseswithmembernames class app.halovyn.visualizer.NativeCore {
+    native <methods>;
+}

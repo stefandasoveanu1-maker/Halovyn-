@@ -138,10 +138,10 @@ class AacPlayback {
         extractor = MediaExtractor()
         extractor!!.setDataSource(source!!.getFileDescriptor())
         var track: Int = -1
-        var format: MediaFormat = null
+        var format: MediaFormat? = null
         for (i in 0 until extractor!!.getTrackCount()) {
             var candidate: MediaFormat = extractor!!.getTrackFormat(i)
-            var mime: String = candidate.getString(MediaFormat.KEY_MIME)
+            var mime: String = candidate.getString(MediaFormat.KEY_MIME) ?: ""
             if (mime != null && (mime.equals("audio/mp4a-latm") || mime.equals("audio/aac"))) {
                 track = i
                 format = candidate
@@ -158,7 +158,7 @@ class AacPlayback {
         if (!format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) {
             format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, AacSpan.inputBytes())
         }
-        var mime: String = format.getString(MediaFormat.KEY_MIME)
+        var mime: String = format.getString(MediaFormat.KEY_MIME) ?: ""
         var name: String = AacProbe.hardware(mime)
         codec = if (name == null) MediaCodec.createDecoderByType(mime) else MediaCodec.createByCodecName(name)
         codec!!.configure(format, null, null, 0)
@@ -194,7 +194,7 @@ class AacPlayback {
                 var `in`: Int = codec!!.dequeueInputBuffer(8000)
                 if (`in` >= 0) {
                     pace.beginIn(watch)
-                    var buffer: ByteBuffer = codec!!.getInputBuffer(`in`)
+                    var buffer: ByteBuffer? = codec!!.getInputBuffer(`in`)
                     var size: Int = if (buffer == null) -1 else extractor!!.readSampleData(buffer, 0)
                     if (size < 0) {
                         codec!!.queueInputBuffer(`in`, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
@@ -221,7 +221,7 @@ class AacPlayback {
     if (!outputReady) {
         openTrack(rate, channels)
     }
-    var buffer: ByteBuffer = codec!!.getOutputBuffer(out)
+    var buffer: ByteBuffer? = codec!!.getOutputBuffer(out)
     if (buffer != null && info.size > 0 && audio != null && ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG)) == 0) {
         pace.beginOut(watch)
         buffer.position(info.offset)

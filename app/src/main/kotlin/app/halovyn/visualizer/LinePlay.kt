@@ -57,7 +57,7 @@ class LinePlay {
     }
     private fun watch(player: ExoPlayer) {
         player.addListener(object : Player.Listener {
-    override fun onMediaItemTransition(item: MediaItem, reason: Int) {
+    override fun onMediaItemTransition(item: MediaItem?, reason: Int) {
         if (player !== main() || blending || !alive) {
             return
         }
@@ -268,7 +268,7 @@ class LinePlay {
         this.main().setRepeatMode(exo)
         this.main().setVolume(this.blendGain)
     }
-    fun sync(uris: List<Uri>?, index: Int, play: Boolean, fromStart: Boolean) {
+    fun sync(uris: kotlin.collections.List<Uri>?, index: Int, play: Boolean, fromStart: Boolean) {
         this.cancelBlend()
         var nextItems: ArrayList<MediaItem> = ArrayList<MediaItem>()
         var nextKeys: ArrayList<String> = ArrayList<String>()

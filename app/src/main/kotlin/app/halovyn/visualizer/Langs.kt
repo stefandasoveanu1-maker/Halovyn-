@@ -39,7 +39,7 @@ object Langs {
         if (code == null) {
             return "ro-RO"
         }
-        var best: Tongue = null
+        var best: Tongue? = null
         for (tongue in ALL) {
             if (tongue.code.equals(code)) {
                 return tongue.speech

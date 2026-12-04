@@ -3,7 +3,7 @@ package app.halovyn.visualizer
 import java.util.ArrayList
 
 object PickList {
-    @JvmStatic fun merge(clip: Array<String>, data: String, extra: Array<String>): Array<String> {
+    @JvmStatic fun merge(clip: Array<String>?, data: String?, extra: Array<String>?): Array<String> {
         var out: ArrayList<String> = ArrayList()
         add(out, clip)
         add(out, data)

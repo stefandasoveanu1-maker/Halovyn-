@@ -24,13 +24,14 @@ object AacProbe {
                 }
                 return read >= 8 && (head[4]).toInt() == ('f').code && (head[5]).toInt() == ('t').code && (head[6]).toInt() == ('y').code && (head[7]).toInt() == ('p').code
         }
+        return false
         } catch (ignored: Exception) {
             return false
         }
     }
     @JvmStatic fun hardware(mime: String): String {
         var list: MediaCodecList = MediaCodecList(MediaCodecList.REGULAR_CODECS)
-        var software: String = null
+        var software: String? = null
         for (info in list.getCodecInfos()) {
             if (info.isEncoder() || !supports(info, mime)) {
                 continue
@@ -42,7 +43,7 @@ object AacProbe {
                 software = info.getName()
             }
         }
-        return software
+        return software ?: ""
     }
     @JvmStatic private fun supports(info: MediaCodecInfo, mime: String): Boolean {
         for (type in info.getSupportedTypes()) {

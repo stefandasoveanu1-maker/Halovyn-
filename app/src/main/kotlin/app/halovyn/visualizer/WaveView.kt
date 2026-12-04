@@ -68,8 +68,8 @@ class WaveView : View {
         push(bands)
     }
     override fun onDraw(canvas: Canvas) {
-        var w: Float = getWidth()
-        var h: Float = getHeight()
+        var w: Float = getWidth().toFloat()
+        var h: Float = getHeight().toFloat()
         if (w < (2).toFloat() || h < (2).toFloat()) {
             return
         }
@@ -78,7 +78,7 @@ class WaveView : View {
         }
         paint.setColor(0xFF050506.toInt())
         paint.setAlpha(255)
-        canvas.drawRect(0, 0, w, h, paint)
+        canvas.drawRect(0f, 0f, w, h, paint)
         paint.setColor(color)
         if (mode == 1) {
             drawCircle(canvas, w, h)
@@ -126,7 +126,7 @@ class WaveView : View {
         var words: Array<String> = (hint.split(" ".toRegex())).toTypedArray()
         var line: StringBuilder = StringBuilder()
         for (i in 0 until words.size) {
-            var next: String? = if (line.length == 0) words[i] else line + " " + words[i]
+            var next: String? = if (line.length == 0) words[i] else line.toString() + " " + words[i]
             if (line.length > 0 && paint.measureText(next) > max) {
                 lines.add(line.toString())
                 line = StringBuilder(words[i])

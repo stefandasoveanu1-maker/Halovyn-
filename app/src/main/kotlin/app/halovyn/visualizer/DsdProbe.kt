@@ -20,6 +20,7 @@ object DsdProbe {
                 }
                 return (mark[0]).toInt() == ('D').code && (mark[1]).toInt() == ('S').code && (mark[2]).toInt() == ('D').code && (mark[3]).toInt() == (' ').code || (mark[0]).toInt() == ('F').code && (mark[1]).toInt() == ('R').code && (mark[2]).toInt() == ('M').code && (mark[3]).toInt() == ('8').code
         }
+        return false
         } catch (ignored: Exception) {
             return false
         }

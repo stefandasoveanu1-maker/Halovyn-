@@ -49,11 +49,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: "9.1.0"
       - name: Compilare
-        run: |
-          mkdir -p ci/out
-          find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > ci/sources.txt
-          javac --release 17 -encoding UTF-8 -d ci/out @ci/sources.txt
+        run: gradle :core:classes --no-daemon
       - name: Creează tokenul
         run: python3 ci/sonar-boot.py
       - name: SonarQube

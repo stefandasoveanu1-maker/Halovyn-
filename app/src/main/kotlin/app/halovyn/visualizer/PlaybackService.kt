@@ -69,9 +69,9 @@ import org.json.JSONObject
 class PlaybackService : Service() {
     private val scratch = SoundMath.Scratch()
     private val binder = Local()
-    private val tracks = ArrayList()
-    private val names = ArrayList()
-    private val history = ArrayList()
+    private val tracks = ArrayList<android.net.Uri>()
+    private val names = ArrayList<String>()
+    private val history = ArrayList<Int>()
     private val bands = FloatArray(48)
     private val handler = Handler(Looper.getMainLooper())
     private val random = Random()
@@ -248,8 +248,8 @@ class PlaybackService : Service() {
     private var hiresRate: Int = 0
     private var hiresBits: Int = 0
     private var favCache: HashSet<String>? = null
-    private val undoTracks = ArrayList()
-    private val undoNames = ArrayList()
+    private val undoTracks = ArrayList<android.net.Uri>()
+    private val undoNames = ArrayList<String>()
     private var mixPlayer: MediaPlayer? = null
     private var mixFd: ParcelFileDescriptor? = null
     private var mixing: Boolean = false
@@ -264,7 +264,7 @@ class PlaybackService : Service() {
     private var route = ""
     private var routeRank: Int = 0
     private var routeType = 2
-    fun onCreate() {
+    override fun onCreate() {
         super.onCreate()
         this.prefs = this.getSharedPreferences("halovyn", 0)
         try {
@@ -275,10 +275,10 @@ class PlaybackService : Service() {
             this.shuffle = this.prefs!!.getBoolean("shuffle", false)
             this.repeat = this.prefs!!.getInt("repeat", 0)
             this.eqOn = this.prefs!!.getBoolean("eq", false)
-            this.presetId = this.prefs!!.getString("preset", "flat")
+            this.presetId = this.prefs!!.getString("preset", "flat") ?: "flat"
             this.bassLevel = this.prefs!!.getInt("bass", 0)
             this.spaceLevel = this.prefs!!.getInt("space", 0)
-            this.reverbPreset = (this.prefs!!.getInt("reverb", 0)).toShort()
+            this.reverbPreset = this.prefs!!.getInt("reverb", 0)
             this.heard = this.prefs!!.getInt("heard", 0)
             this.refreshProbeFlags()
             this.loadFaultFile()
@@ -338,7 +338,7 @@ class PlaybackService : Service() {
     this@PlaybackService.line!!.seekTo(pos)
     this@PlaybackService.emit()
 } else if (this@PlaybackService.player != null) {
-    this@PlaybackService.player!!.seekTo(((pos).toInt()).toLong())
+    this@PlaybackService.player!!.seekTo(pos.toInt())
 }
     }
     override fun onSkipToQueueItem(id: Long) {
@@ -368,14 +368,13 @@ class PlaybackService : Service() {
     }
 })
     }
-    fun onBind(intent: Intent): IBinder {
+    override fun onBind(intent: Intent): IBinder {
         return this.binder
     }
-    fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         this.holdForeground()
         try {
-            var action: String? = null
-            var string2: String = run { action = if (intent == null) null else intent.getAction(); action }
+            val action = if (intent == null) null else intent.action
             if (ACTION_PAUSE.equals(action)) {
                 this.pause()
                 return 2
@@ -503,7 +502,7 @@ class PlaybackService : Service() {
             return ""
         }
         var uri: android.net.Uri = this.tracks.get(this.index)
-        return NameEnd.ext(if (uri == null) "" else String.valueOf(uri.getLastPathSegment()))
+        return NameEnd.ext(uri.getLastPathSegment() ?: "")
     }
     fun position(): Int {
         if (this.dsd != null && this.dsd!!.active()) {
@@ -600,13 +599,8 @@ class PlaybackService : Service() {
         }
     }
     fun faultLines(): Array<String> {
-        var items: java.util.List<FaultLog.Item> = this.faults.items()
-        var lines: Array<String?> = arrayOfNulls<String>(items.size)
-        for (i in 0 until items.size) {
-            var item: FaultLog.Item = items.get(i)
-            lines[i] = item.line()
-        }
-        return lines
+        val items = this.faults.items()
+        return Array(items.size) { i -> items.get(i).line() ?: "" }
     }
     fun clearFaultLog() {
         this.faults.clear()
@@ -692,7 +686,7 @@ class PlaybackService : Service() {
     this.aac!!.seek(pos)
 } else if (this.player != null) {
     try {
-        this.player!!.seekTo((pos).toLong())
+        this.player!!.seekTo(pos)
     } catch (ignored: IllegalStateException) {
         return false
     }
@@ -786,7 +780,7 @@ class PlaybackService : Service() {
             return
         }
         try {
-            this.player!!.seekTo((this.loopA).toLong())
+            this.player!!.seekTo(this.loopA)
         } catch (illegalStateException: IllegalStateException) {
         }
     }
@@ -796,7 +790,7 @@ class PlaybackService : Service() {
         if (total < 2) {
             return
         }
-        var current: Uri = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        var current: Uri? = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
         i = total - 1
         while (i > 0) {
             var swap: Int = this.random.nextInt(i + 1)
@@ -811,7 +805,7 @@ class PlaybackService : Service() {
         if (current != null) {
             i = 0
             while (i < this.tracks.size) {
-                if (!this.tracks.get(i).equals(current as Any)) {
+                if (!(this.tracks.get(i).equals(current as Any))) {
                     continue
                 }
                 this.index = i
@@ -827,7 +821,7 @@ class PlaybackService : Service() {
             return
         }
         try {
-            this.player!!.seekTo((0).toLong())
+            this.player!!.seekTo(0)
         } catch (illegalStateException: IllegalStateException) {
         }
         this.emit()
@@ -838,7 +832,7 @@ class PlaybackService : Service() {
     fun restored(): Boolean {
         return this.restored
     }
-    fun names(): List<String> {
+    fun names(): kotlin.collections.List<String> {
         return this.names
     }
     fun trackKey(at: Int): String {
@@ -847,11 +841,11 @@ class PlaybackService : Service() {
         }
         return this.tracks.get(at).toString()
     }
-    fun removeKeys(keys: Set<String>?) {
+    fun removeKeys(keys: kotlin.collections.Collection<String>?) {
         if (keys == null || keys.isEmpty() || this.tracks.isEmpty()) {
             return
         }
-        var current: Uri = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
+        var current: Uri? = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
         var currentGone: Boolean = current != null && keys.contains(current.toString())
         var oldIndex: Int = this.index
         var nextTracks: ArrayList<Uri> = ArrayList<Uri>()
@@ -890,12 +884,12 @@ class PlaybackService : Service() {
         this.saveQueue()
         this.emit()
     }
-    fun placeKeys(keys: Set<String>?, top: Boolean) {
+    fun placeKeys(keys: kotlin.collections.Collection<String>?, top: Boolean) {
         var i: Int = 0
         if (keys == null || keys.isEmpty() || this.tracks.size < 2) {
             return
         }
-        var current: Uri = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
+        var current: Uri? = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
         var chosenTracks: ArrayList<Uri> = ArrayList<Uri>()
         var chosenNames: ArrayList<String> = ArrayList<String>()
         var otherTracks: ArrayList<Uri> = ArrayList<Uri>()
@@ -930,7 +924,7 @@ class PlaybackService : Service() {
         if (current != null) {
             i = 0
             while (i < this.tracks.size) {
-                if (!this.tracks.get(i).equals(current as Any)) {
+                if (!(this.tracks.get(i).equals(current as Any))) {
                     continue
                 }
                 this.index = i
@@ -941,7 +935,7 @@ class PlaybackService : Service() {
         this.saveQueue()
         this.emit()
     }
-    fun favoriteKeys(keys: Set<String>?) {
+    fun favoriteKeys(keys: kotlin.collections.Collection<String>?) {
         if (keys == null || keys.isEmpty()) {
             return
         }
@@ -959,7 +953,7 @@ class PlaybackService : Service() {
         this.favCache = favs
         this.emit()
     }
-    fun dropFavoriteKeys(keys: Set<String>?) {
+    fun dropFavoriteKeys(keys: kotlin.collections.Collection<String>?) {
         if (keys == null || keys.isEmpty()) {
             return
         }
@@ -1074,11 +1068,17 @@ class PlaybackService : Service() {
         return false
     }
     private fun favorites(): HashSet<String> {
-        if (this.favCache == null) {
-            var saved: Set<String> = this.prefs!!.getStringSet("favs", HashSet<String>())
-            this.favCache = HashSet<String>(saved)
+        val cached = this.favCache
+        if (cached != null) {
+            return cached
         }
-        return this.favCache
+        val saved = this.prefs!!.getStringSet("favs", HashSet<String>())
+        val next = HashSet<String>()
+        if (saved != null) {
+            next.addAll(saved)
+        }
+        this.favCache = next
+        return next
     }
     fun toggleFavorite(name: String?) {
         if (name == null) {
@@ -1097,7 +1097,7 @@ class PlaybackService : Service() {
             this.toggleFavoriteAt(found)
         }
     }
-    fun add(uris: List<Uri>) {
+    fun add(uris: kotlin.collections.Collection<Uri>) {
         var from: Int = this.tracks.size
         for (uri in uris) {
             if (uri == null) {
@@ -1155,7 +1155,7 @@ class PlaybackService : Service() {
         this@PlaybackService.handler.post({ 
     if (this@PlaybackService.repeat == 1 && this@PlaybackService.tracks.size > 0) {
         this@PlaybackService.playIndex(0, false)
-        return
+        return@post
     }
     this@PlaybackService.pause()
 })
@@ -1248,12 +1248,12 @@ class PlaybackService : Service() {
     }
     } catch (cursor2: Exception) {
     }
-    var list: ArrayList = ArrayList(albums)
+    var list: ArrayList<String> = ArrayList(albums)
     Collections.sort(list, { a, b -> a.compareTo(b, ignoreCase = true) })
     if (list.size > 120) {
         list = ArrayList(list.subList(0, 120))
     }
-    var shown: ArrayList = list
+    var shown: ArrayList<String> = list
     this.handler.post({ done.accept(shown) })
 }, "halovyn-albums")
         scan.setDaemon(true)
@@ -1264,17 +1264,10 @@ class PlaybackService : Service() {
     var found: ArrayList<Uri> = ArrayList<Uri>()
     var labels: ArrayList<String> = ArrayList<String>()
     try {
-        var stringArray: Array<String>? = null
+        val stringArray: Array<String>? = if (album == null) null else arrayOf(album)
         var contentResolver: ContentResolver = this.getContentResolver()
-        var stringArray2: Array<String?> = arrayOf("_id", "title", "artist")
+        var stringArray2: Array<String> = arrayOf("_id", "title", "artist")
         var string2: String = PlaybackService.musicWhere() + (if (album == null) "" else " AND album=?")
-        if (album == null) {
-            stringArray = null
-        } else {
-            var stringArray3: Array<String?> = arrayOfNulls<String>(1)
-            stringArray = stringArray3
-            stringArray3[0] = album
-        }
         contentResolver.query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, stringArray2, string2, stringArray, "title COLLATE NOCASE ASC")?.use { cursor ->
                 if (cursor != null) {
                     var idCol: Int = cursor.getColumnIndexOrThrow("_id")
@@ -1282,14 +1275,14 @@ class PlaybackService : Service() {
                     var artistCol: Int = cursor.getColumnIndexOrThrow("artist")
                     var seen: Int = 0
                     while (cursor.moveToNext() && seen < 4000) {
-                        var artist: String? = null
                         ++seen
                         var title: String = cursor.getString(titleCol)
                         if (title == null || title.trim().isEmpty()) {
                             title = "Pies\u0103"
                         }
-                        if ((run { artist = cursor.getString(artistCol); artist }) != null && !artist.isEmpty() && !artist.equals("<unknown>", ignoreCase = true)) {
-                            title = title + " \u2014 " + artist
+                        val artistName = cursor.getString(artistCol)
+                        if (!artistName.isNullOrEmpty() && !artistName.equals("<unknown>", ignoreCase = true)) {
+                            title = title + " \u2014 " + artistName
                         }
                         var id: Long = cursor.getLong(idCol)
                         found.add(ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI as Uri, (id).toLong()))
@@ -1370,8 +1363,8 @@ class PlaybackService : Service() {
         var label: String = if (this.index < this.names.size) this.names.get(this.index) else ""
         var track: Uri = this.tracks.get(this.index)
         if (!OpenKind.dsd(label)) {
-            var path: String = track.getLastPathSegment()
-            if (OpenKind.dsd(path)) {
+            val path = track.lastPathSegment
+            if (path != null && OpenKind.dsd(path)) {
                 label = path
             }
         }
@@ -1381,8 +1374,8 @@ class PlaybackService : Service() {
             this.openLine()
             return
         }
-        var mqaName: Boolean = OpenKind.mqa(label) || OpenKind.mqa(track.getLastPathSegment())
-        var kept: MediaPlayer = null
+        var mqaName: Boolean = OpenKind.mqa(label) || OpenKind.mqa(track.lastPathSegment ?: "")
+        var kept: MediaPlayer? = null
         if (!dsdName && this.prefs!!.getBoolean("reusePlayer", false) && this.player != null) {
             kept = this.player
             this.player = null
@@ -1396,10 +1389,10 @@ class PlaybackService : Service() {
                 this.aac!!.stop()
             }
             try {
-                kept.reset()
+                kept!!.reset()
             } catch (bad: RuntimeException) {
                 try {
-                    kept.release()
+                    kept!!.release()
                 } catch (ignored: RuntimeException) {
                 }
                 kept = null
@@ -1415,19 +1408,19 @@ class PlaybackService : Service() {
         this.hiresBits = 0
         this.emit()
         this.handler.removeCallbacks(this.loadWatch)
-        var reuse: MediaPlayer = kept
+        var reuse: MediaPlayer? = kept
         var wantMqa: Boolean = mqaName
         var miss: Int = this.sourceMiss
         var songName: String = label
         var open: Thread = Thread({ 
     var dsd: Boolean = dsdName && DsdProbe.likely(this@PlaybackService as Context, track)
     var path: String = ""
-    var fd: ParcelFileDescriptor = null
+    var fd: ParcelFileDescriptor? = null
     var length: Long = -1L
     if (!dsd) {
         try {
             var song: java.io.File = SongCopy.ensure(this@PlaybackService as Context, track, songName)
-            if (song != null && song.isFile() && (song.length).toLong() > 0L) {
+            if (song != null && song.isFile() && (song.length()).toLong() > 0L) {
                 path = song.getAbsolutePath()
             }
         } catch (ignored: Exception) {
@@ -1444,7 +1437,7 @@ class PlaybackService : Service() {
         }
     }
     var songPath: String = path
-    var opened: ParcelFileDescriptor = fd
+    var opened: ParcelFileDescriptor? = fd
     var size: Long = length
     var dsdFile: Boolean = dsd!!
     this@PlaybackService.handler.post({ this@PlaybackService.finishOpen(token, reuse, track, dsdFile, wantMqa, miss, opened, size, songPath) })
@@ -1513,7 +1506,7 @@ class PlaybackService : Service() {
             this.player!!.setOnPreparedListener(this::prepared)
             this.player!!.setOnCompletionListener({ mp -> this.handler.post({ 
     if (token != this.playGeneration || mp !== this.player) {
-        return
+        return@post
     }
     try {
         mp.setLooping(false)
@@ -1527,20 +1520,20 @@ class PlaybackService : Service() {
             this.player!!.setOnErrorListener({ mp, what, extra -> 
     this.handler.post({ 
     if (token != this.playGeneration || mp !== this.player) {
-        return
+        return@post
     }
     this.handler.removeCallbacks(this.loadWatch)
     if (this.sourceMiss < 1 && (extra == 0 || what === MediaPlayer.MEDIA_ERROR_UNKNOWN)) {
         this.sourceMiss++
         this.playIndex(this.index, false)
-        return
+        return@post
     }
     this.sourceMiss = 0
     this.pendingCode = if (extra === MediaPlayer.MEDIA_ERROR_IO) "gone" else "decode"
     this.pendingDetail = "MediaPlayer extra=" + (extra).toString()
     this.skipBroken()
 })
-    return true
+    return@setOnErrorListener true
 })
             this.player!!.prepareAsync()
             this.handler.postDelayed(this.loadWatch, 4000L)
@@ -1564,15 +1557,15 @@ class PlaybackService : Service() {
         }
         this.emit()
     }
-    private val loadWatch = { 
+    private val loadWatch = Runnable { 
     if (!this.loading) {
-        return
+        return@Runnable
     }
     var at: Int = this.index
     if (this.sourceMiss < 1 && at >= 0 && at < this.tracks.size) {
         this.sourceMiss++
         this.playIndex(at, false)
-        return
+        return@Runnable
     }
     this.loading = false
     this.emit()
@@ -1582,7 +1575,7 @@ class PlaybackService : Service() {
     var yes: Boolean = MqaProbe.likely(this@PlaybackService as Context, track)
     this@PlaybackService.handler.post({ 
     if (!yes || token != this@PlaybackService.playGeneration) {
-        return
+        return@post
     }
     this@PlaybackService.codecNote = "mqa"
     this@PlaybackService.emit()
@@ -1599,7 +1592,7 @@ class PlaybackService : Service() {
         var rateScan: Thread = Thread({ 
     var rate: Int = 0
     var bits: Int = 0
-    var fd: ParcelFileDescriptor = null
+    var fd: ParcelFileDescriptor? = null
     try {
         fd = this@PlaybackService.getContentResolver().openFileDescriptor(uri, "r")
         if (fd != null) {
@@ -1624,7 +1617,7 @@ class PlaybackService : Service() {
     var foundBits: Int = bits
     this@PlaybackService.handler.post({ 
     if (token != this@PlaybackService.playGeneration) {
-        return
+        return@post
     }
     this@PlaybackService.hiresRate = foundRate
     this@PlaybackService.hiresBits = foundBits
@@ -1663,12 +1656,12 @@ class PlaybackService : Service() {
         var atStart: Boolean = this.fromZero
         this.fromZero = false
         if (!atStart && this.prefs!!.getBoolean("resume", true) && saved > 4000 && duration > saved + 3000) {
-            mp.seekTo((saved).toLong())
+            mp.seekTo(saved)
             this.restored = true
         } else {
             var intro: Int = this.prefs!!.getInt("intro", 0)
             if (intro > 0 && duration > intro + 3000) {
-                mp.seekTo((intro).toLong())
+                mp.seekTo(intro)
             }
         }
         this.pushVolume()
@@ -1779,7 +1772,7 @@ class PlaybackService : Service() {
         var tool: String = ""
         var tagged: String = ""
         var pub: String = ""
-        var fd: ParcelFileDescriptor = null
+        var fd: ParcelFileDescriptor? = null
         try {
             fd = this.getContentResolver().openFileDescriptor(this.tracks.get(this.index), "r")
             if (fd != null) {
@@ -1886,7 +1879,7 @@ class PlaybackService : Service() {
         if (!this.prefs!!.getBoolean("hires", false) || this.index < 0 || this.index >= this.tracks.size) {
             return
         }
-        var fd: ParcelFileDescriptor = null
+        var fd: ParcelFileDescriptor? = null
         try {
             fd = this.getContentResolver().openFileDescriptor(this.tracks.get(this.index), "r")
             if (fd == null) {
@@ -2158,7 +2151,7 @@ class PlaybackService : Service() {
         }
         if (this.player != null) {
             try {
-                this.player!!.seekTo((0).toLong())
+                this.player!!.seekTo(0)
                 if (!this.player!!.isPlaying()) {
                     this.startPlayer()
                 }
@@ -2196,7 +2189,7 @@ class PlaybackService : Service() {
         if (duration <= 0) {
             return
         }
-        this.player!!.seekTo((((Math.max(0.0f, Math.min(1.0f, ratio)) * (duration).toFloat())).toInt()).toLong())
+        this.player!!.seekTo(((Math.max(0.0f, Math.min(1.0f, ratio)) * duration.toFloat())).toInt())
     }
     fun nudge(delta: Int) {
         if (this.dsd != null && this.dsd!!.active()) {
@@ -2235,7 +2228,7 @@ class PlaybackService : Service() {
             next = duration
         }
         try {
-            this.player!!.seekTo((next).toLong())
+            this.player!!.seekTo(next)
         } catch (illegalStateException: IllegalStateException) {
         }
         this.emit()
@@ -2327,22 +2320,22 @@ class PlaybackService : Service() {
         if (total < 2) {
             return
         }
-        var current: Uri = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        var current: Uri? = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
         var order: Array<Int?> = arrayOfNulls<Int>(total)
         for (i in 0 until total) {
             order[i] = i
         }
         Arrays.sort(order, { a, b -> 
-    var cmp: Int = this.names.get((a).toInt()).compareToIgnoreCase(this.names.get((b).toInt()))
-    return if (ascending) cmp else -cmp
+    var cmp: Int = this.names.get((a)!!.toInt())!!.compareTo(this.names.get((b)!!.toInt())!!, ignoreCase = true)
+    return@sort if (ascending) cmp else -cmp
 })
         var nextTracks: ArrayList<Uri> = ArrayList<Uri>()
         var nextNames: ArrayList<String> = ArrayList<String>()
         var nextIndex: Int = this.index
         for (i in 0 until total) {
-            nextTracks.add(this.tracks.get(order[i]))
-            nextNames.add(this.names.get(order[i]))
-            if (current == null || !this.tracks.get(order[i]).equals(current as Any)) {
+            nextTracks.add(this.tracks.get(order[i]!!))
+            nextNames.add(this.names.get(order[i]!!))
+            if (current == null || !(this.tracks.get(order[i]!!).equals(current as Any))) {
                 continue
             }
             nextIndex = i
@@ -2363,25 +2356,25 @@ class PlaybackService : Service() {
         if (total < 2) {
             return
         }
-        var current: Uri = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        var current: Uri? = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
         var order: Array<Int?> = arrayOfNulls<Int>(total)
         for (i in 0 until total) {
             order[i] = i
         }
         Arrays.sort(order, { a, b -> 
-    var cmp: Int = this.artistKey(this.names.get((a).toInt())).compareToIgnoreCase(this.artistKey(this.names.get((b).toInt())))
+    var cmp: Int = this.artistKey(this.names.get((a)!!.toInt())!!).compareTo(this.artistKey(this.names.get((b)!!.toInt())!!), ignoreCase = true)
     if (cmp == 0) {
-        cmp = this.names.get((a).toInt()).compareToIgnoreCase(this.names.get((b).toInt()))
+        cmp = this.names.get((a)!!.toInt())!!.compareTo(this.names.get((b)!!.toInt())!!, ignoreCase = true)
     }
-    return cmp
+    return@sort cmp
 })
         var nextTracks: ArrayList<Uri> = ArrayList<Uri>()
         var nextNames: ArrayList<String> = ArrayList<String>()
         var nextIndex: Int = this.index
         for (i in 0 until total) {
-            nextTracks.add(this.tracks.get(order[i]))
-            nextNames.add(this.names.get(order[i]))
-            if (current == null || !this.tracks.get(order[i]).equals(current as Any)) {
+            nextTracks.add(this.tracks.get(order[i]!!))
+            nextNames.add(this.names.get(order[i]!!))
+            if (current == null || !(this.tracks.get(order[i]!!).equals(current as Any))) {
                 continue
             }
             nextIndex = i
@@ -2411,7 +2404,7 @@ class PlaybackService : Service() {
         }
         var edit: SharedPreferences.Editor = this.prefs!!.edit()
         var cleared: Int = 0
-        for (key in this.prefs!!.getAll().keySet()) {
+        for (key in this.prefs!!.getAll().keys) {
             if (!key.startsWith("pos:") || key.equals(keep)) {
                 continue
             }
@@ -2428,12 +2421,12 @@ class PlaybackService : Service() {
         if (total < 2) {
             return
         }
-        var current: Uri = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        var current: Uri? = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
         Collections.reverse(this.tracks)
         Collections.reverse(this.names)
         if (current != null) {
             for (i in 0 until this.tracks.size) {
-                if (!this.tracks.get(i).equals(current as Any)) {
+                if (!(this.tracks.get(i).equals(current as Any))) {
                     continue
                 }
                 this.index = i
@@ -2465,7 +2458,7 @@ class PlaybackService : Service() {
             return
         }
     }
-    fun nudgeKeys(keys: Set<String>?, direction: Int) {
+    fun nudgeKeys(keys: kotlin.collections.Collection<String>?, direction: Int) {
         if (keys == null || keys.isEmpty() || this.tracks.size < 2) {
             return
         }
@@ -2489,7 +2482,7 @@ class PlaybackService : Service() {
         this.saveQueue()
         this.emit()
     }
-    fun keysAfterCurrent(keys: Set<String>?) {
+    fun keysAfterCurrent(keys: kotlin.collections.Collection<String>?) {
         if (keys == null || keys.isEmpty() || this.index < 0) {
             return
         }
@@ -2608,14 +2601,14 @@ class PlaybackService : Service() {
             for (uri in this.tracks) {
                 have.add(uri.toString())
             }
-            for (i in 0 until array.length) {
+            for (i in 0 until array.length()) {
                 var raw: String = array.getString(i)
                 if (!have.add(raw)) {
                     continue
                 }
                 var uri: Uri = Uri.parse(raw as String)
                 this.tracks.add(uri)
-                var saved: String = if (i < savedNames.length) savedNames.optString(i, "") else ""
+                var saved: String = if (i < savedNames.length()) savedNames.optString(i, "") else ""
                 this.names.add(if (saved.isEmpty()) this.displayName(uri) else saved)
                 ++added
             }
@@ -2631,21 +2624,21 @@ class PlaybackService : Service() {
     fun playlistNames(): Array<String> {
         var all: JSONObject = this.readLists()
         var found: ArrayList<String> = ArrayList<String>()
-        var keys: Iterator = all.keys()
+        val keys = all.keys()
         while (keys.hasNext() && found.size < 12) {
-            found.add(keys.next() as String)
+            found.add(keys.next())
         }
         Collections.sort(found, { a, b -> a.compareTo(b, ignoreCase = true) })
         return found.toArray(arrayOfNulls<String>(0))
     }
     fun savePlaylist(raw: String): Int {
-        var name: String = FormCheck.list(raw)
+        var name: String? = FormCheck.list(raw)
         if (name == null || name.isEmpty() || this.tracks.isEmpty()) {
             return 0
         }
         try {
             var all: JSONObject = this.readLists()
-            if (!all.has(name) && all.length >= 12) {
+            if (!all.has(name) && all.length() >= 12) {
                 return -1
             }
             var uris: JSONArray = JSONArray()
@@ -2681,7 +2674,7 @@ class PlaybackService : Service() {
             for (uri in this.tracks) {
                 have.add(uri.toString())
             }
-            for (i in 0 until uris.length) {
+            for (i in 0 until uris.length()) {
                 var raw: String = uris.optString(i, "")
                 if (raw.isEmpty() || !have.add(raw)) {
                     continue
@@ -2721,7 +2714,7 @@ class PlaybackService : Service() {
     }
     fun dedupe() {
         var i: Int = 0
-        var current: Uri = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
+        var current: Uri? = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
         var currentName: String = if (this.index >= 0 && this.index < this.names.size) this.names.get(this.index) else ""
         var nextTracks: ArrayList<Uri> = ArrayList<Uri>()
         var nextNames: ArrayList<String> = ArrayList<String>()
@@ -2762,6 +2755,9 @@ class PlaybackService : Service() {
 }
         this.saveQueue()
         this.emit()
+    }
+    fun removeAt(at: Int) {
+        remove(at)
     }
     fun remove(at: Int) {
         if (at < 0 || at >= this.tracks.size) {
@@ -2853,7 +2849,7 @@ class PlaybackService : Service() {
             return
         }
         if (this.repeat == 2 && this.tracks.size <= 1 && this.player != null && this.index >= 0) {
-            this.player!!.seekTo((0).toLong())
+            this.player!!.seekTo(0)
             this.startPlayer()
             return
         }
@@ -3105,7 +3101,7 @@ class PlaybackService : Service() {
         this.presetId = "flat"
         this.bassLevel = 0
         this.spaceLevel = 0
-        this.reverbPreset = (0).toShort()
+        this.reverbPreset = 0
         this.prefs!!.edit().putBoolean("eq", false).putString("preset", "flat").putString("bands", "").putInt("bass", 0).putInt("space", 0).putInt("reverb", 0).apply()
         this.releaseEffects()
         this.applyLoudness()
@@ -3147,12 +3143,12 @@ class PlaybackService : Service() {
             }
         }
     }
-    fun reverb(): Short {
+    fun reverb(): Int {
         return this.reverbPreset
     }
-    fun setReverb(preset: Short) {
+    fun setReverb(preset: Int) {
         this.reverbPreset = preset
-        this.prefs!!.edit().putInt("reverb", (preset).toInt()).apply()
+        this.prefs!!.edit().putInt("reverb", preset).apply()
         if (this.player != null) {
             this.applyEffects()
         }
@@ -3302,7 +3298,7 @@ class PlaybackService : Service() {
             this.mixing = true
             var token: Int = ++this.mixToken
             var incoming: MediaPlayer = MediaPlayer()
-            var fd: ParcelFileDescriptor = null
+            var fd: ParcelFileDescriptor? = null
             try {
                 fd = this.getContentResolver().openFileDescriptor(this.tracks.get(next), "r")
                 if (fd == null) {
@@ -3319,7 +3315,7 @@ class PlaybackService : Service() {
                 incoming.setOnPreparedListener({ mp -> this.handler.post({ this.rampMix(token, next, mp) }) })
                 incoming.setOnErrorListener({ mp, what, extra -> 
     this.handler.post({ this.cancelMix(true) })
-    return true
+    return@setOnErrorListener true
 })
                 incoming.prepareAsync()
                 this.mixPlayer = incoming
@@ -3331,7 +3327,7 @@ class PlaybackService : Service() {
                 } catch (runtimeException: RuntimeException) {
                 }
                 if (fd == null) {
-                    return@block7
+                    return
                 }
                 try {
                     fd.close()
@@ -3371,8 +3367,8 @@ class PlaybackService : Service() {
         if (token != this.mixToken || incoming !== this.mixPlayer) {
             return
         }
-        var old: MediaPlayer = this.player
-        var opened: ParcelFileDescriptor = this.mixFd
+        var old: MediaPlayer? = this.player
+        var opened: ParcelFileDescriptor? = this.mixFd
         this.mixPlayer = null
         this.mixFd = null
         this.mixing = false
@@ -3398,19 +3394,19 @@ class PlaybackService : Service() {
         incoming.setOnErrorListener({ mp, what, extra -> 
     this.handler.post({ 
     if (mp !== this.player) {
-        return
+        return@post
     }
     if (this.sourceMiss < 1 && (extra == 0 || what === MediaPlayer.MEDIA_ERROR_UNKNOWN)) {
         this.sourceMiss++
         this.playIndex(this.index, false)
-        return
+        return@post
     }
     this.sourceMiss = 0
     this.pendingCode = if (extra === MediaPlayer.MEDIA_ERROR_IO) "gone" else "decode"
     this.pendingDetail = "MediaPlayer extra=" + (extra).toString()
     this.skipBroken()
 })
-    return true
+    return@setOnErrorListener true
 })
         this.mixHandoff = true
         this.handler.post({ 
@@ -3440,7 +3436,7 @@ class PlaybackService : Service() {
         this.finishWaiting = false
         ++this.mixToken
         this.mixing = false
-        var extra: MediaPlayer = this.mixPlayer
+        var extra: MediaPlayer? = this.mixPlayer
         this.mixPlayer = null
         if (extra != null) {
             try {
@@ -3498,7 +3494,7 @@ class PlaybackService : Service() {
             }
             if ((this.reverbPreset).toInt() != 0) {
                 this.reverb = PresetReverb(0, session)
-                this.reverb!!.setPreset(this.reverbPreset)
+                this.reverb!!.setPreset(this.reverbPreset.toShort())
                 this.reverb!!.setEnabled(true)
                 this.player!!.attachAuxEffect(this.reverb!!.getId())
                 this.player!!.setAuxEffectSendLevel(1.0f)
@@ -3576,16 +3572,16 @@ class PlaybackService : Service() {
         this.prefs!!.edit().putString("bands", saved.toString()).apply()
     }
     fun keepCurve(): Boolean {
-        var saved: String = this.prefs!!.getString("bands", "")
-        if (saved.isEmpty()) {
+        val saved = this.prefs!!.getString("bands", "")
+        if (saved.isNullOrEmpty()) {
             return false
         }
         this.prefs!!.edit().putString("curve", saved).apply()
         return true
     }
     fun loadCurve(): Boolean {
-        var saved: String = this.prefs!!.getString("curve", "")
-        if (saved.isEmpty()) {
+        val saved = this.prefs!!.getString("curve", "")
+        if (saved.isNullOrEmpty()) {
             return false
         }
         this.prefs!!.edit().putString("bands", saved).apply()
@@ -3601,7 +3597,7 @@ class PlaybackService : Service() {
         }
         var edit: SharedPreferences.Editor = this.prefs!!.edit()
         var removed: Int = 0
-        for (key in this.prefs!!.getAll().keySet()) {
+        for (key in this.prefs!!.getAll().keys) {
             var cut: Int = if (key.startsWith("pos:")) 4 else (if (key.startsWith("mark:")) 5 else (if (key.startsWith("loopA:") || key.startsWith("loopB:")) 6 else 0))
             if (cut == 0 || live.contains(key.substring(cut))) {
                 continue
@@ -3618,17 +3614,17 @@ class PlaybackService : Service() {
         if (this.equalizer == null) {
             return
         }
-        var saved: String = this.prefs!!.getString("bands", "")
-        if (saved.isEmpty()) {
+        val saved = this.prefs!!.getString("bands", "")
+        if (saved.isNullOrEmpty()) {
             return
         }
-        var parts: Array<String> = (saved.split(",".toRegex())).toTypedArray()
+        val parts = saved.split(",").toTypedArray()
         var range: ShortArray = this.equalizer!!.getBandLevelRange()
         var count: Short = this.equalizer!!.getNumberOfBands()
         var i: Short = (0).toShort()
         while (i < count && (i).toInt() < parts.size) {
             try {
-                var level: Short = java.lang.Short.parseShort(parts[i])
+                var level: Short = java.lang.Short.parseShort(parts[i.toInt()])
                 if (level < range[0]) {
                     level = range[0]
                 }
@@ -3636,7 +3632,6 @@ class PlaybackService : Service() {
                     level = range[1]
                 }
                 this.equalizer!!.setBandLevel(i, level)
-                continue
             } catch (numberFormatException: NumberFormatException) {
             }
             i = (((i).toInt() + 1)).toShort()
@@ -3744,14 +3739,14 @@ class PlaybackService : Service() {
                 while (p < end && p * 2 + 1 < fft.size) {
                     var re: Float = (fft[p * 2]).toFloat()
                     var im: Float = (fft[p * 2 + 1]).toFloat()
-                    mag += (Math.sqrt(re * re + im * im)).toFloat()
+                    mag += Math.sqrt((re * re + im * im).toDouble()).toFloat()
                     ++count
                     ++p
                 }
                 if (count > 0) {
                     mag /= (count).toFloat()
                 }
-                this.bands[i] = Math.max(0.0f, Math.min(1.0f, ((Math.log1p(mag) / LOG96)).toFloat() * boost))
+                this.bands[i] = Math.max(0.0f, Math.min(1.0f, (Math.log1p(mag.toDouble()) / LOG96.toDouble()).toFloat() * boost))
             }
         }
         if (!this.probeOn && !this.spectrumOn) {
@@ -3879,11 +3874,11 @@ class PlaybackService : Service() {
     }
     private fun restoreFile(): Boolean {
         var file: java.io.File = java.io.File(this.getFilesDir(), "queue.json")
-        if (!file.isFile() || (file.length).toLong() <= 0L || (file.length).toLong() > 8000000L) {
+        if (!file.isFile() || (file.length()).toLong() <= 0L || (file.length()).toLong() > 8000000L) {
             return false
         }
         try {
-            var len: Int = (file.length).toInt()
+            var len: Int = (file.length()).toInt()
             var raw: ByteArray = ByteArray(len)
             var off: Int = 0
             java.io.FileInputStream(file)?.use { `in` ->
@@ -3903,10 +3898,10 @@ class PlaybackService : Service() {
             }
             this.tracks.clear()
             this.names.clear()
-            for (i in 0 until array.length) {
+            for (i in 0 until array.length()) {
                 var uri: Uri = Uri.parse(array.getString(i) as String)
                 this.tracks.add(uri)
-                var saved: String = if (i < savedNames.length) savedNames.optString(i, "") else ""
+                var saved: String = if (i < savedNames.length()) savedNames.optString(i, "") else ""
                 this.names.add(if (saved.isEmpty()) this.displayName(uri) else saved)
             }
             this.index = Math.min(obj.optInt("i", -1), this.tracks.size - 1)
@@ -3924,10 +3919,10 @@ class PlaybackService : Service() {
         try {
             var array: JSONArray = JSONArray(this.prefs!!.getString("queue", "[]"))
             var savedNames: JSONArray = JSONArray(this.prefs!!.getString("names", "[]"))
-            for (i in 0 until array.length) {
+            for (i in 0 until array.length()) {
                 var uri: Uri = Uri.parse(array.getString(i) as String)
                 this.tracks.add(uri)
-                var saved: String = if (i < savedNames.length) savedNames.optString(i, "") else ""
+                var saved: String = if (i < savedNames.length()) savedNames.optString(i, "") else ""
                 this.names.add(if (saved.isEmpty()) this.displayName(uri) else saved)
             }
             this.index = Math.min(this.prefs!!.getInt("index", -1), this.tracks.size - 1)
@@ -3939,15 +3934,16 @@ class PlaybackService : Service() {
     private fun displayName(uri: Uri): String {
         try {
         this.getContentResolver().query(uri, arrayOf("_display_name"), null, null, null)?.use { cursor2222 ->
-                var name: String? = null
-                if (cursor2222 != null && cursor2222.moveToFirst() && (run { name = cursor2222.getString(0); name }) != null && !name.isEmpty()) {
-                    var string2: String = name
-                    return string2
+                if (cursor2222.moveToFirst()) {
+                    val shown = cursor2222.getString(0)
+                    if (!shown.isNullOrEmpty()) {
+                        return shown
+                    }
                 }
         }
         } catch (cursor2222: RuntimeException) {
         }
-        var last: String = uri.getLastPathSegment()
+        var last: String? = uri.getLastPathSegment()
         if (last == null) {
             return "Pies\u0103"
         }
@@ -4014,10 +4010,10 @@ class PlaybackService : Service() {
                 builder.addAction(17301541, this.getString(R.string.prev) as CharSequence, this.prevIntent())
                 builder.addAction(if (this.isPlaying()) 17301539 else 17301540, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
                 builder.addAction(17301538, this.getString(R.string.next) as CharSequence, this.nextIntent())
-                style.setShowActionsInCompactView(intArrayOf(0, 1, 2))
+                style.setShowActionsInCompactView(0, 1, 2)
             } else {
                 builder.addAction(if (this.isPlaying()) 17301539 else 17301540, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
-                style.setShowActionsInCompactView(intArrayOf(0))
+                style.setShowActionsInCompactView(0)
             }
             builder.setStyle(style as Notification.Style)
         }
@@ -4030,25 +4026,25 @@ class PlaybackService : Service() {
         if (this.pausePi == null) {
             this.pausePi = this.serviceIntent(1, ACTION_PAUSE)
         }
-        return this.pausePi
+        return this.pausePi!!
     }
     private fun playIntent(): PendingIntent {
         if (this.playPi == null) {
             this.playPi = this.serviceIntent(4, ACTION_PLAY)
         }
-        return this.playPi
+        return this.playPi!!
     }
     private fun prevIntent(): PendingIntent {
         if (this.prevPi == null) {
             this.prevPi = this.serviceIntent(2, ACTION_PREV)
         }
-        return this.prevPi
+        return this.prevPi!!
     }
     private fun nextIntent(): PendingIntent {
         if (this.nextPi == null) {
             this.nextPi = this.serviceIntent(3, ACTION_NEXT)
         }
-        return this.nextPi
+        return this.nextPi!!
     }
     private fun serviceIntent(code: Int, action: String): PendingIntent {
         var intent: Intent = Intent(this as Context, PlaybackService::class.java)
@@ -4089,7 +4085,7 @@ class PlaybackService : Service() {
         var from: Int = Math.max(0, this.index - 12)
         var to: Int = Math.min(this.tracks.size, from + 24)
         for (i in from until to) {
-            var description: MediaDescription = MediaDescription.Builder().setTitle(this.names.get(i) as CharSequence).setMediaId(String.valueOf(i)).build()
+            var description: MediaDescription = MediaDescription.Builder().setTitle(this.names.get(i) as CharSequence).setMediaId(i.toString()).build()
             items.add(MediaSession.QueueItem(description, (i).toLong()))
         }
         this.session!!.setQueue(items)
@@ -4220,7 +4216,7 @@ class PlaybackService : Service() {
         }
         this.releaseVisualizer()
         this.releaseEffects()
-        var old: MediaPlayer = this.player
+        var old: MediaPlayer? = this.player
         this.player = null
         if (old != null) {
             try {
@@ -4244,7 +4240,7 @@ class PlaybackService : Service() {
         }
         this.sourceFd = null
     }
-    fun onTrimMemory(level: Int) {
+    override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         var skin: Int = OemPace.skin(Build.MANUFACTURER, Build.BRAND)
         if (MemoryTrim.dropUndo(level) || OemPace.earlyTrim(skin, level)) {
@@ -4270,7 +4266,7 @@ class PlaybackService : Service() {
             this.history.removeAt(0)
         }
     }
-    fun onLowMemory() {
+    override fun onLowMemory() {
         super.onLowMemory()
         this.onTrimMemory(80)
     }
@@ -4330,7 +4326,7 @@ class PlaybackService : Service() {
         if (this.batFilter == null) {
             this.batFilter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
         }
-        var sticky: Intent = if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) this.registerReceiver(null, this.batFilter, 4) else this.registerReceiver(null, this.batFilter)
+        var sticky: Intent? = if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) this.registerReceiver(null, this.batFilter, 4) else this.registerReceiver(null, this.batFilter)
         if (sticky == null) {
             return
         }
@@ -4340,7 +4336,7 @@ class PlaybackService : Service() {
         this.batPct = BatWatch.percent(level, scale)
         this.batCharge = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
     }
-    fun onDestroy() {
+    override fun onDestroy() {
         this.remember(true)
         this.prefs!!.edit().putInt("heard", this.heard).apply()
         this.handler.removeCallbacksAndMessages(null)
@@ -4362,13 +4358,13 @@ class PlaybackService : Service() {
         }
         super.onDestroy()
     }
-    fun onTaskRemoved(rootIntent: Intent) {
+    override fun onTaskRemoved(rootIntent: Intent) {
         this.pause()
         this.stopSelf()
         super.onTaskRemoved(rootIntent)
     }
 
-    class Local : Binder {
+    inner class Local : Binder() {
         fun service(): PlaybackService {
             return this@PlaybackService
         }
@@ -4394,7 +4390,7 @@ class PlaybackService : Service() {
             return "(is_music!=0 OR mime_type IN ('audio/flac','audio/x-flac','application/flac','application/x-flac','audio/wav','audio/x-wav','audio/aiff','audio/x-aiff','audio/alac')) AND duration>5000"
         }
         @JvmStatic private fun kindOf(name: String): String {
-            var dot: Int = name.lastIndexOf(46)
+            var dot: Int = name.lastIndexOf('.')
             if (dot < 0 || dot >= name.length - 1) {
                 return ""
             }

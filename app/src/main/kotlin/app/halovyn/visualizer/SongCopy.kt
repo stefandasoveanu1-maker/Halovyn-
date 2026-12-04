@@ -16,7 +16,7 @@ object SongCopy {
         }
         if ("file".equals(uri.getScheme()) && uri.getPath() != null) {
             var direct: File = File(uri.getPath())
-            if (direct.isFile() && (direct.length).toLong() > 0L) {
+            if (direct.isFile() && (direct.length()).toLong() > 0L) {
                 return direct
             }
         }
@@ -26,7 +26,7 @@ object SongCopy {
                 throw IOException("dir")
             }
             var out: File = File(dir, SongName.file(uri.toString()) + SongName.ext(name))
-            if (out.isFile() && (out.length).toLong() > 0L) {
+            if (out.isFile() && (out.length()).toLong() > 0L) {
                 return out
             }
             var part: File = File(dir, (out.getName()).toString() + ".part")

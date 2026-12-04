@@ -62,7 +62,12 @@ if [ -f "$ROOT/ci/baseline.txt" ]; then
   set -- $(cat "$ROOT/ci/baseline.txt")
 fi
 if [ -d core/src/main/kotlin ]; then
-  printf '%s\n' "Profil: nucleul Kotlin" "Verdict: teste core" > "$ROOT/ci/test.out"
+  if ! "$GRADLE_BIN" :app:checkQueueFilterTest :app:checkPaceContractTest --no-daemon > "$ROOT/ci/test.out" 2>&1; then
+    note "Teste: eșuat"
+    note "Detaliu: $(tail -n 1 "$ROOT/ci/test.out" 2>/dev/null || echo necunoscut)"
+    save
+    exit 1
+  fi
 elif ! java -cp "$ROOT/ci/out" app.halovyn.visualizer.QueueFilterTest "$@" > "$ROOT/ci/test.out" 2>&1; then
   note "Teste: eșuat"
   note "Detaliu: $(tail -n 1 "$ROOT/ci/test.out" 2>/dev/null || echo necunoscut)"

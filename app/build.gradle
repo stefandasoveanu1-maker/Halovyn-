@@ -108,14 +108,13 @@ dependencies {
     implementation project(":core")
 }
 
-def rulesOut = layout.buildDirectory.dir("intermediates/javac/debugUnitTest/compileDebugUnitTestJavaWithJavac/classes")
 def kotlinOut = layout.buildDirectory.dir("tmp/kotlin-classes/debugUnitTest")
 
 ["QueueFilterTest", "PaceContractTest"].each { String name ->
     tasks.register("check${name}", JavaExec) {
         group = "verification"
         dependsOn "compileDebugUnitTestKotlin", ":core:classes"
-        classpath = files(kotlinOut, rulesOut, project(":core").sourceSets.main.output)
+        classpath = files(kotlinOut, configurations.named("debugUnitTestRuntimeClasspath"))
         mainClass = "app.halovyn.visualizer.${name}"
     }
 }

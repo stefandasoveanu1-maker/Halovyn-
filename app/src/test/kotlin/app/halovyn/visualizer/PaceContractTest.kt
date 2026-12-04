@@ -26,7 +26,7 @@ object PaceContractTest {
         var slow: Int = ProfileMark.slowest(times)
         check(slow >= 0 && slow < names.size, "cel mai lent")
         check(ProfileMark.slowest(longArrayOf((1).toLong(), (9).toLong(), (3).toLong())) == 1 && ProfileMark.slowest(longArrayOf((4).toLong(), (4).toLong())) == 0 && ProfileMark.slowest(null) == -1, "ordine")
-        check(ProfileMark.drift(18, 9) == 9 && "prima măsură".equals(ProfileMark.driftLine(times, null, names)), "prima bază")
+        check(ProfileMark.drift(18, 9) == 9L && "prima măsură".equals(ProfileMark.driftLine(times, null, names)), "prima bază")
         check("8/16 MB · peak 12 · native 3 · freed 2".equals(HeapMark.profile((8L shl 20), (16L shl 20), (12L shl 20), (3L shl 20), (2L shl 20))), "text memorie")
         var kept: String = HeapMark.profile((8L shl 20), (16L shl 20), (12L shl 20), (3L shl 20), (2L shl 20))
         check(same(kept, HeapMark.profile((8L shl 20), (16L shl 20), (12L shl 20), (3L shl 20), (2L shl 20))), "cache")
@@ -56,7 +56,7 @@ object PaceContractTest {
         check(!RamPace.keepNames(false) && RamPace.keepNames(true) && "ecran închis, lista eliberată".equals(RamPace.note(false)), "ram")
         check("redare 32 ms, pauză 1200 ms, deschidere 80 ms, listă 12".equals(OemPace.watch()), "miui")
         if (!failures.isEmpty()) {
-            throw AssertionError(String.join("; ", failures))
+            throw AssertionError(failures.joinToString("; "))
         }
         System.out.println("Profil: piele " + (skin).toString() + " ms, memorie " + (heap).toString() + " ms, gc " + (gc).toString() + " ms, linie " + (line).toString() + " ms")
         System.out.println("Verdict: " + (ProfileMark.verdict(names[slow], times[slow], 800)).toString())
@@ -81,7 +81,7 @@ object PaceContractTest {
         System.out.println("Baza: " + (skin).toString() + " " + (heap).toString() + " " + (gc).toString() + " " + (line).toString())
     }
     private var measured: Int = 0
-    private val failures = java.util.ArrayList()
+    private val failures = java.util.ArrayList<String>()
     @JvmStatic private fun check(ok: Boolean, name: String) {
         if (!ok) {
             failures.add(name)

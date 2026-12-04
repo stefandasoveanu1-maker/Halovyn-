@@ -387,7 +387,7 @@ class DsdPlayback {
         info.interleaved = true
         info.block = 4096
         var raw: Boolean = false
-        var guard: Long = (channel.size).toLong()
+        var guard: Long = (channel.size()).toLong()
         while ((channel.position() + 12).toLong() <= guard) {
             var chunk: ByteArray = ByteArray(12)
             if (!readFully(channel, chunk)) {

@@ -30,6 +30,7 @@ object MqaProbe {
                         return false
                 }
         }
+        return false
         } catch (ignored: Exception) {
             return false
         }
@@ -64,7 +65,7 @@ object MqaProbe {
     }
     @JvmStatic private fun wav(channel: FileChannel): Boolean {
         channel.position(12)
-        var end: Long = (Math.min(channel.size, 262144)).toLong()
+        var end: Long = (Math.min(channel.size(), 262144)).toLong()
         while ((channel.position() + 8).toLong() <= end) {
             var head: ByteArray = ByteArray(8)
             if (!read(channel, head)) {

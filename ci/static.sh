@@ -23,7 +23,17 @@ if [ ! -x "$TOOL/bin/spotbugs" ]; then
   rm -f "$ARCHIVE"
 fi
 
-if [ ! -d "$OUT" ] || [ -z "$(find "$OUT" -name '*.class' -print -quit)" ]; then
+if [ -d core/src/main/kotlin ]; then
+  GRADLE_BIN="${GRADLE:-gradle}"
+  if [ ! -x "$GRADLE_BIN" ] && [ -x /tmp/gradle-9.1.0/bin/gradle ]; then
+    GRADLE_BIN=/tmp/gradle-9.1.0/bin/gradle
+  fi
+  if ! "$GRADLE_BIN" :core:classes --no-daemon; then
+    echo "Analiză: compilarea nucleului Kotlin a eșuat"
+    exit 1
+  fi
+  OUT="$ROOT/core/build/classes/kotlin/main"
+elif [ ! -d "$OUT" ] || [ -z "$(find "$OUT" -name '*.class' -print -quit)" ]; then
   mkdir -p "$OUT"
   find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > "$SOURCES"
   if ! javac --release 17 -encoding UTF-8 -d "$OUT" @"$SOURCES"; then

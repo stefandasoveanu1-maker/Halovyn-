@@ -6,3 +6,6 @@
 -dontwarn kotlin.**
 -dontwarn kotlinx.**
 
+-keepclasseswithmembernames class app.halovyn.visualizer.NativeMix {
+    native <methods>;
+}

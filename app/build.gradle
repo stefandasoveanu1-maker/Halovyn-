@@ -5,6 +5,7 @@ plugins {
 android {
     namespace = "app.halovyn.visualizer"
     compileSdk = 36
+    ndkVersion = "29.0.14206865"
 
     defaultConfig {
         applicationId = "app.halovyn.visualizer"
@@ -12,6 +13,14 @@ android {
         targetSdk = 36
         versionCode = 77
         versionName = "1.9.0"
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+        }
     }
 
     compileOptions {
@@ -39,6 +48,16 @@ android {
             shrinkResources = false
             crunchPngs = true
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            ndk {
+                debugSymbolLevel "FULL"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.31.6"
         }
     }
 

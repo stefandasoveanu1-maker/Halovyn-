@@ -1212,6 +1212,58 @@
                     android:textColor="#F4F4F5" />
 
                 <TextView
+                    android:id="@+id/mix_time_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/mix_time"
+                    android:textColor="#9A9AA3"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:id="@+id/mix_time_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/mix_3"
+                        style="@style/TextControl"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/mix_6"
+                        style="@style/TextControl"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/mix_9"
+                        style="@style/TextControl"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/mix_12"
+                        style="@style/TextControl"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <TextView
                     android:id="@+id/sec_pace"
                     style="@style/Section"
                     android:text="@string/cat_pace" />

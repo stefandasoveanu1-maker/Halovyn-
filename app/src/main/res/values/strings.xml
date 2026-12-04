@@ -46,6 +46,9 @@
     <string name="pace_menu">Meniu ritm</string>
     <string name="cb_gap">O secundă între piese</string>
     <string name="cb_mix">Amestecă sfârșitul în piesa următoare</string>
+    <string name="mix_time">Timp de amestec</string>
+    <string name="mix_sec">%1$d secunde</string>
+    <string name="d_mix_time">Câte secunde se suprapun piesele. Nu rămâne liniște între ele.</string>
     <string name="cb_no_place">Nu ține minte locul din piesă</string>
     <string name="cb_still">Desen nemișcat când nu e semnal</string>
     <string name="cb_eq_warn">Spune dacă egalizatorul nu intră</string>

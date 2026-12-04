@@ -45,6 +45,9 @@
     <string name="pace_menu">Pace menu</string>
     <string name="cb_gap">One second between tracks</string>
     <string name="cb_mix">Blend the ending into the next track</string>
+    <string name="mix_time">Crossfade</string>
+    <string name="mix_sec">%1$d seconds</string>
+    <string name="d_mix_time">How many seconds the tracks overlap, so there is no silence between them.</string>
     <string name="cb_no_place">Do not remember the place in the track</string>
     <string name="cb_still">Keep the drawing still when there is no signal</string>
     <string name="cb_eq_warn">Say when the equalizer does not apply</string>

@@ -1,0 +1,5381 @@
+package app.halovyn.visualizer
+
+import android.Manifest
+import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
+import android.content.ServiceConnection
+import android.content.SharedPreferences
+import android.content.pm.PackageManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.res.ColorStateList
+import android.content.res.Configuration
+import android.hardware.usb.UsbConstants
+import android.hardware.usb.UsbDevice
+import android.hardware.usb.UsbManager
+import android.view.Gravity
+import android.widget.FrameLayout
+import android.graphics.drawable.GradientDrawable
+import android.media.AudioFormat
+import android.media.AudioRecord
+import android.media.MediaRecorder
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.IBinder
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import android.text.Editable
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextWatcher
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.BaseAdapter
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.CompoundButton
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.SeekBar
+import android.widget.Spinner
+import android.widget.Switch
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import java.util.ArrayList
+import java.util.HashSet
+import java.util.Locale
+import android.app.Activity
+
+class MainActivity : Activity() {
+    private var askedCapture: Boolean = false
+    private var waveGestures: GestureDetector? = null
+    private var ear: SpeechRecognizer? = null
+    private var twoStart: Float = 0f
+    private var twoDown: Boolean = false
+    private var gestureSent: Boolean = false
+    private var voiceDone: Boolean = false
+    private var gestureX: Float = 0f
+    private var gestureY: Float = 0f
+    private var gestureAt: Long = 0L
+    private var twoAt: Long = 0L
+    private var voiceMic: AudioRecord? = null
+    private var voiceThread: Thread? = null
+    private var voiceHold: Boolean = false
+    private var voiceGap: Int = 0
+    private var batteryTick: Runnable? = null
+    private var voiceWasLoud: Boolean = false
+    private var voiceBurst: Long = 0L
+    private val connection = object : ServiceConnection() {
+    override fun onServiceConnected(name: ComponentName, binder: IBinder) {
+        try {
+            player = (binder as PlaybackService.Local).service()
+            player!!.addListener(refresh)
+            player!!.lowCapture(BatteryPace.leanCapture(prefs!!.getBoolean("battery", false), batPct, batCharging))
+            if (ownsPlayback()) {
+                player!!.visuals(true)
+            }
+            if (isPage()) {
+                applyPage(pageName())
+            }
+            render()
+        } catch (ignored: Throwable) {
+        }
+    }
+    override fun onServiceDisconnected(name: ComponentName) {
+        player = null
+    }
+}
+    private var player: PlaybackService? = null
+    private var bound: Boolean = false
+    private val refresh = this::render
+    private var prefs: SharedPreferences? = null
+    private var wave: WaveView? = null
+    private var title: TextView? = null
+    private var sub: TextView? = null
+    private var empty: TextView? = null
+    private var seek: SeekBar? = null
+    private var seeking: Boolean = false
+    private var micOn: Boolean = false
+    private var queueMark: Long = 0L
+    private var queueHeld: Boolean = false
+    private var told = ""
+    private var loadingLibrary: Boolean = false
+    private var sleepLeftView: TextView? = null
+    private var playsView: TextView? = null
+    private var heardView: TextView? = null
+    private var memoryView: TextView? = null
+    private var stateView: TextView? = null
+    private var upcomingView: TextView? = null
+    private var routeView: TextView? = null
+    private val usbAsked = java.util.HashSet()
+    private var usbListening: Boolean = false
+    private var dolbyPhone: Boolean? = null
+    private val usbPermit = object : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+    }
+}
+    private var codecView: TextView? = null
+    private var lastRoute = "\0"
+    private var roomAsked: Boolean = false
+    private var roomCached = ""
+    private var lastCodec = "\0"
+    private var lastUpcoming = "\0"
+    private var stateBg: GradientDrawable? = null
+    private var lastState = ""
+    private var notedTitle: String? = null
+    private var followed = -2
+    private var clockView: TextView? = null
+    private var clockMinute = -1
+    private var lastMemory = ""
+    private var lastSleep = "\0"
+    private var lastPlays = -1
+    private var lastHeard = -1
+    private var drawTick: Int = 0
+    private var lastShownPos = -1000
+    private var lastSeekBar = -1
+    private var batteryPref: Boolean = false
+    private var powerSave: Boolean = false
+    private var powerSeenAt: Long = 0L
+    private var wantProbe: Boolean = false
+    private var wantHz: Boolean = false
+    private var wantSpectrum: Boolean = false
+    private var lastShownDur = -1
+    private var lastPlace = ""
+    private val searchTask = this::fillQueue
+    private val picked = HashSet()
+    private var mic: AudioRecord? = null
+    private var micThread: Thread? = null
+    private var mode: Int = 0
+    private var color: Int = 0
+    private val ui = android.os.Handler(android.os.Looper.getMainLooper())
+    private val clock = object : Runnable() {
+    override fun run() {
+        try {
+            paintTime()
+            if (player != null && player!!.takeEnded()) {
+                Toast.makeText(this@MainActivity, R.string.end_done, Toast.LENGTH_SHORT).show()
+            }
+            var active: Boolean = micOn || (player != null && player!!.isPlaying())
+            if (wave != null) {
+                var denied: String = getString(R.string.wave_denied)
+                var hint: String = WaveHint.pick(active, captureDenied, getString(R.string.wave_idle), denied, denied)
+                if (!hint.equals(wave!!.hint)) {
+                    wave!!.hint = hint
+                    wave!!.setContentDescription(hint)
+                    wave!!.invalidate()
+                }
+                wave!!.playing = active
+                if (active && player != null && !micOn) {
+                    player!!.loopIfNeeded()
+                    wave!!.push(player!!.bands())
+                } else if (!active) {
+    wave!!.rest()
+}
+            }
+            if (sleepLeftView == null) {
+                sleepLeftView = findViewById(R.id.sleep_left)
+            }
+            var left: Int = if (player == null) 0 else player!!.sleepLeft()
+            var sleepText: String = if (left > 0) getString(R.string.sleep_left, left) else ""
+            if (!sleepText.equals(lastSleep)) {
+                lastSleep = sleepText
+                if (sleepLeftView != null) {
+                    sleepLeftView!!.setText(sleepText)
+                }
+                paintSleep(left)
+            }
+            if (FramePace.meter(wantProbe || wantSpectrum, active, drawTick)) {
+                paintProbe()
+            }
+            paintVolume()
+            var saver: Boolean = batteryPref
+            if (!saver && android.os.Build.VERSION.SDK_INT >= 34) {
+                var now: Long = android.os.SystemClock.elapsedRealtime()
+                if (now - powerSeenAt > 5000L) {
+                    powerSeenAt = now
+                    var power: android.os.PowerManager = getSystemService(POWER_SERVICE) as android.os.PowerManager
+                    powerSave = power != null && power.isPowerSaveMode()
+                }
+                saver = powerSave
+            }
+            var pipOn: Boolean = pipWanted()
+            if (pipOn != pipArmed) {
+                pipArmed = pipOn
+                armPip()
+            }
+            ui.postDelayed(this, OemPace.drawMs(RamPace.drawMs(active, saver, miui, heapMb, batPct, batCharging), active, oem))
+        } catch (ignored: Throwable) {
+            ui.postDelayed(this, 400)
+        }
+    }
+}
+    private val pageTick = object : Runnable() {
+    override fun run() {
+        render()
+        ui.postDelayed(this, 700)
+    }
+}
+    open protected fun isPage(): Boolean {
+        return false
+    }
+    open protected fun ownsPlayback(): Boolean {
+        return true
+    }
+    private var entered: Boolean = false
+    private var wizardOpen: Boolean = false
+    private var captureDenied: Boolean = false
+    private var applying: Boolean = false
+    private var shownPage = ""
+    private val pages = java.util.ArrayDeque()
+    private fun pageName(): String {
+        if (!isPage()) {
+            return if (shownPage == null) "" else shownPage
+        }
+        var page: String = if (getIntent() == null) null else getIntent().getStringExtra("page")
+        return if (page == null) "" else page
+    }
+    private fun openPage(page: String?) {
+        if (page == null || page.isEmpty() || applying || wizardOpen) {
+            return
+        }
+        var sheet: View = findViewById(R.id.sheet)
+        if (sheet == null) {
+            return
+        }
+        if (!isPage()) {
+            if (page.equals(shownPage) && sheet.getVisibility() === View.VISIBLE) {
+                return
+            }
+            if (shownPage != null && !shownPage.isEmpty() && !shownPage.equals(page)) {
+                pages.addLast(shownPage)
+            }
+            while (pages.size > 12) {
+                pages.removeFirst()
+            }
+            shownPage = page!!
+            try {
+                applyPage(page!!)
+            } catch (error: Throwable) {
+                shownPage = ""
+                applying = false
+                closeSheet()
+            }
+            return
+        }
+        if (page.equals(pageName())) {
+            return
+        }
+        var prev: String = pageName()
+        if (prev != null && !prev.isEmpty() && !prev.equals(page)) {
+            pages.addLast(prev)
+        }
+        while (pages.size > 12) {
+            pages.removeFirst()
+        }
+        getIntent().putExtra("page", page)
+        try {
+            applyPage(page!!)
+        } catch (error: Throwable) {
+            Toast.makeText(this, "Meniu: " + (error.javaClass.simpleName).toString(), Toast.LENGTH_LONG).show()
+        }
+    }
+    protected fun slide(open: Boolean) {
+        var kind: Int = motionKind()
+        var enter: Int = R.anim.page_in
+        var exit: Int = R.anim.page_out
+        if (kind == MotionPace.FADE) {
+            enter = R.anim.fade_in
+            exit = R.anim.fade_out
+        } else if (kind == MotionPace.RISE) {
+    enter = R.anim.rise_in
+    exit = R.anim.rise_out
+} else if (!open) {
+    enter = R.anim.page_back_in
+    exit = R.anim.page_back_out
+}
+        overridePendingTransition(enter, exit)
+    }
+    private fun motionKind(): Int {
+        if (prefs != null && prefs!!.getBoolean("lessMotion", false)) {
+            return MotionPace.FADE
+        }
+        return MotionPace.kind(if (prefs == null) MotionPace.SLIDE else prefs!!.getInt("motion", MotionPace.SLIDE))
+    }
+    override fun attachBaseContext(newBase: Context) {
+        try {
+            var prefs: SharedPreferences = newBase.getSharedPreferences("halovyn", MODE_PRIVATE)
+            var code: String = LangHold.keep(prefs!!.getString("lang", ""), "ro")
+            var locale: Locale = Locale.forLanguageTag(code)
+            var config: Configuration = Configuration(newBase.getResources().getConfiguration())
+            config.setLocale(locale)
+            config.uiMode = (((config.uiMode and (Configuration.UI_MODE_NIGHT_MASK).inv())) or Configuration.UI_MODE_NIGHT_YES)
+            super.attachBaseContext(newBase.createConfigurationContext(config))
+        } catch (ignored: Throwable) {
+            super.attachBaseContext(newBase)
+        }
+    }
+    override fun onCreate(savedInstanceState: Bundle) {
+        super.onCreate(savedInstanceState)
+        try {
+            setContentView(R.layout.activity_main)
+            fitWindow()
+        } catch (failed: Throwable) {
+            var plain: TextView = TextView(this)
+            plain.setText("Halovyn")
+            plain.setTextColor(0xFFF4F4F5.toInt())
+            plain.setBackgroundColor(0xFF07070B.toInt())
+            plain.setGravity(Gravity.CENTER)
+            setContentView(plain)
+            return
+        }
+        try {
+            prefs = getSharedPreferences("halovyn", MODE_PRIVATE)
+            oem = OemPace.skin(android.os.Build.MANUFACTURER, android.os.Build.BRAND)
+            miui = oem == OemPace.MIUI
+            var manager: android.app.ActivityManager = getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager
+            if (manager != null) {
+                heapMb = RamPace.budget(manager.getMemoryClass())
+            }
+            batteryTick = { 
+    var battery: Intent? = stickyBattery()
+    var pct: Int = 100
+    var charge: Boolean = false
+    if (battery != null) {
+        pct = BatteryPace.percent(battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1), battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100))
+        var status: Int = battery.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
+        charge = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
+        batC = BatWatch.celsius(battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0))
+    }
+    voiceGap = BatteryPace.voiceSleepMs(prefs!!.getBoolean("batterySaver", false), pct, charge)
+    batPct = pct
+    batCharging = charge
+    batSeen = pct
+    batChargeSeen = charge
+    batSeenAt = android.os.SystemClock.elapsedRealtime()
+    if (batCells == null) {
+        batCells = getSystemService(BATTERY_SERVICE) as android.os.BatteryManager
+    }
+    if (batCells != null) {
+        batMa = BatWatch.milliAmps(batCells!!.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CURRENT_NOW))
+    }
+    if (charge || batAnchor < 0 || pct > batAnchor) {
+        batAnchor = pct
+        batAnchorAt = batSeenAt
+        batDrain = 0
+    } else {
+        batDrain = BatWatch.perHour(batAnchor, pct, batSeenAt - batAnchorAt)
+    }
+    var heap: Runtime = Runtime.getRuntime()
+    var used: Long = HeapMark.usedBytes(heap.totalMemory(), heap.freeMemory())
+    var max: Long = heap.maxMemory()
+    if (used > peakUsed) {
+        peakUsed = used
+    }
+    var level: Int = if (miui) 10 else 15
+    used = noteGc(level, batSeenAt, used, max)
+    if (used > peakUsed) {
+        peakUsed = used
+    }
+    var usedMb: Long = HeapMark.mega(used)
+    var maxMb: Long = HeapMark.mega(max)
+    if (usedMb != ramUsed || maxMb != ramMax) {
+        ramUsed = usedMb
+        ramMax = maxMb
+        ramLine = HeapMark.line(used, max)
+    }
+    if (pct != shownPct || charge != shownCharge || batMa != shownMa || batDrain != shownDrain || batC != shownC) {
+        shownPct = pct
+        shownCharge = charge
+        shownMa = batMa
+        shownDrain = batDrain
+        shownC = batC
+        batLine = BatWatch.tail(pct, charge, batMa, batDrain, batC)
+    }
+    var cpuNow: Long = android.os.Process.getElapsedCpuTime()
+    var cpu: Int = CpuWatch.percent(cpuNow, batSeenAt, cpuAt, wallAt)
+    if (cpu != -2) {
+        if (cpu >= 0) {
+            cpuPct = cpu
+        }
+        cpuAt = cpuNow
+        wallAt = batSeenAt
+    }
+    if (cpuPct != shownCpu) {
+        shownCpu = cpuPct
+        cpuLine = PerfMark.cpu(cpuPct)
+    }
+    var nativeBytes: Long = android.os.Debug.getNativeHeapAllocatedSize()
+    var nativeMb: Long = HeapMark.mega(nativeBytes)
+    var freedBytes: Long = if (lastFreed < 0L) 0L else lastFreed
+    var freedMb: Long = HeapMark.mega(freedBytes)
+    var peakMb: Long = HeapMark.mega(peakUsed)
+    if (HeapMark.moved(usedMb, maxMb, peakMb, nativeMb, freedMb, profileUsed, profileMax, shownPeak, shownNative, shownFreed)) {
+        profileUsed = usedMb
+        profileMax = maxMb
+        shownPeak = peakMb
+        shownNative = nativeMb
+        shownFreed = freedMb
+        profileLine = HeapMark.profile(used, max, peakUsed, nativeBytes, freedBytes)
+    }
+    if (profileLine !== perfProfile || cpuLine !== perfCpu) {
+        perfProfile = profileLine
+        perfCpu = cpuLine
+        perfLine = PerfMark.line(profileLine, cpuLine)
+    }
+    var lean: Boolean = BatteryPace.leanCapture(prefs!!.getBoolean("battery", false), pct, charge)
+    if (player != null && lean != shownLean) {
+        shownLean = lean
+        player!!.lowCapture(lean)
+    }
+    ui.postDelayed(batteryTick, BatteryPace.pollMs(miui, pct, charge))
+}
+            mode = prefs!!.getInt("mode", 0)
+            color = prefs!!.getInt("color", COLORS[0])
+            wave = findViewById(R.id.wave)
+            title = findViewById(R.id.title)
+            sub = findViewById(R.id.sub)
+            empty = findViewById(R.id.empty)
+            seek = findViewById(R.id.seek)
+            if (seek != null) {
+                speak(seek!!, getString(R.string.seek_name), "", getString(R.string.seek_hint))
+            }
+            if (wave != null) {
+                wave!!.mode = mode
+                wave!!.detail = RamPace.detail(prefs!!.getInt("detail", 1), heapMb, miui)
+                wave!!.color = color
+                wave!!.battery = prefs!!.getBoolean("battery", false)
+            }
+            bindClicks()
+            buildJumps()
+            leanLists()
+            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), { view, insets -> 
+    var bars: androidx.core.graphics.Insets = insets.getInsets((WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()))
+    var status: Int = 0
+    var nav: Int = 0
+    var statusId: Int = getResources().getIdentifier("status_bar_height", "dimen", "android")
+    var navId: Int = getResources().getIdentifier("navigation_bar_height", "dimen", "android")
+    if (statusId > 0) {
+        status = getResources().getDimensionPixelSize(statusId)
+    }
+    if (navId > 0) {
+        nav = getResources().getDimensionPixelSize(navId)
+    }
+    var capV: Int = dp(80)
+    var capH: Int = dp(48)
+    var top: Int = Math.max(bars.top, status)
+    var bottom: Int = Math.max(bars.bottom, nav)
+    if (bottom < dp(24)) {
+        bottom = dp(48)
+    }
+    view.setPadding(Math.min(Math.max(0, bars.left), capH), Math.min(Math.max(0, top), capV), Math.min(Math.max(0, bars.right), capH), Math.min(bottom, capV))
+    view.post(this::fitScroll)
+    return insets
+})
+            if (isPage()) {
+                applyPage(pageName())
+            }
+            ui.postDelayed({ 
+    if (!isFinishing() && !isDestroyed()) {
+        explainAll(findViewById(R.id.stage))
+    }
+}, 5000)
+            if (Build.VERSION.SDK_INT >= 33) {
+                try {
+                    getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackInvoked)
+                } catch (ignored: Throwable) {
+                }
+            }
+        } catch (ignored: Throwable) {
+        }
+    }
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (MemoryTrim.dropCache(level) || OemPace.earlyTrim(oem, level)) {
+            CacheHold.forget()
+            dropQueue()
+            choiceDetail = null
+            explainQueue.clear()
+            walkQueue.clear()
+            favoriteBuf = BooleanArray(0)
+            nameBuf = arrayOfNulls<String>(0)
+            releaseSettings()
+            var now: Long = android.os.SystemClock.elapsedRealtime()
+            var runtime: Runtime = Runtime.getRuntime()
+            var used: Long = runtime.totalMemory() - runtime.freeMemory()
+            noteGc(level, now, used, runtime.maxMemory())
+        }
+    }
+    override fun onLowMemory() {
+        super.onLowMemory()
+        onTrimMemory(80)
+    }
+    private fun releaseSettings() {
+        if (!settingsReady || wizardOpen || applying) {
+            return
+        }
+        var sheet: View = findViewById(R.id.sheet)
+        var settings: View = findViewById(R.id.settings_page)
+        if (settings == null) {
+            settingsReady = false
+            return
+        }
+        if (sheet != null && sheet.getVisibility() === View.VISIBLE && settings.getVisibility() === View.VISIBLE) {
+            return
+        }
+        var parent: android.view.ViewParent = settings.getParent()
+        if (!(parent is android.view.ViewGroup)) {
+            return
+        }
+        var group: android.view.ViewGroup = parent as android.view.ViewGroup
+        var index: Int = group.indexOfChild(settings)
+        var params: android.view.ViewGroup.LayoutParams = settings.getLayoutParams()
+        group.removeView(settings)
+        try {
+            var stub: android.view.ViewStub = android.view.ViewStub(this)
+            stub.setId(R.id.settings_stub)
+            stub.setInflatedId(R.id.settings_page)
+            stub.setLayoutResource(R.layout.settings_body)
+            if (params != null) {
+                group.addView(stub, index, params)
+            } else {
+                group.addView(stub, index)
+            }
+            settingsReady = false
+        } catch (ignored: RuntimeException) {
+            group.addView(settings, index)
+        }
+    }
+    override fun onStart() {
+        super.onStart()
+        try {
+            if (!bound) {
+                var root: View = findViewById(R.id.root)
+                if (root != null) {
+                    root.post(this::connectPlayer)
+                } else {
+                    ui.post(this::connectPlayer)
+                }
+            } else if (player != null) {
+    player!!.addListener(refresh)
+    if (ownsPlayback()) {
+        player!!.visuals(true)
+    }
+    if (isPage()) {
+        applyPage(pageName())
+    }
+    render()
+}
+            ui.post(if (ownsPlayback()) clock else pageTick)
+            applyVoiceGesture()
+            ui.removeCallbacks(batteryTick)
+            ui.postDelayed(batteryTick, 8000)
+            listenUsb()
+            askUsb()
+            fitPane()
+            var pane: View = findViewById(R.id.root)
+            if (pane != null) {
+                pane.post({ 
+    fitPane()
+    armPip()
+})
+            }
+        } catch (ignored: Throwable) {
+        }
+    }
+    private fun leanLists() {
+        if (!OemPace.heavy(oem) && !RamPace.leanCache(heapMb, miui)) {
+            return
+        }
+        var menu: android.widget.ListView = findViewById(R.id.menu_list)
+        var rows: android.widget.ListView = findViewById(R.id.list)
+        if (menu != null) {
+            menu.setScrollingCacheEnabled(false)
+        }
+        if (rows != null) {
+            rows.setScrollingCacheEnabled(false)
+        }
+    }
+    private fun connectPlayer() {
+        if (bound || isFinishing()) {
+            return
+        }
+        try {
+            var intent: Intent = Intent(this, PlaybackService::class.java)
+            startService(intent)
+            bindService(intent, connection, BIND_AUTO_CREATE)
+            bound = true
+        } catch (ignored: Throwable) {
+            bound = false
+        }
+    }
+    override fun onResume() {
+        super.onResume()
+        if (!wizardOpen) {
+            ui.postDelayed(this::openWizard, 2500)
+        }
+    }
+    override fun onBackPressed() {
+        goBack()
+    }
+    private fun onBackInvoked() {
+        goBack()
+    }
+    private fun goBack() {
+        if (isFinishing() || wizardOpen) {
+            return
+        }
+        var sheet: View = findViewById(R.id.sheet)
+        var open: Boolean = sheet != null && sheet.getVisibility() === View.VISIBLE
+        if (open && !pages.isEmpty()) {
+            var prev: String = pages.removeLast()
+            if (isPage() && getIntent() != null) {
+                getIntent().putExtra("page", prev)
+            } else {
+                shownPage = prev
+            }
+            try {
+                applyPage(prev)
+            } catch (ignored: Throwable) {
+                closeSheet()
+            }
+            return
+        }
+        if (open) {
+            pages.clear()
+            if (isPage()) {
+                finish()
+            } else {
+                closeSheet()
+            }
+            return
+        }
+        if (isPage()) {
+            finish()
+            return
+        }
+        moveTaskToBack(true)
+    }
+    private fun safePage(page: String) {
+        try {
+            openPage(page)
+        } catch (ignored: Throwable) {
+            closeSheet()
+        }
+    }
+    override fun onStop() {
+        ui.removeCallbacks(clock)
+        ui.removeCallbacks(pageTick)
+        ui.removeCallbacks(batteryTick)
+        releaseLists()
+        stopMic()
+        stopVoiceGesture()
+        if (usbListening) {
+            unregisterReceiver(usbPermit)
+            usbListening = false
+        }
+        if (ownsPlayback() && player != null) {
+            player!!.visuals(false)
+        }
+        super.onStop()
+    }
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        fitPane()
+        armPip()
+    }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        askUsb()
+        fitPane()
+    }
+    override fun onDestroy() {
+        ui.removeCallbacks(clock)
+        ui.removeCallbacks(pageTick)
+        ui.removeCallbacks(batteryTick)
+        stopMic()
+        stopEar()
+        stopVoiceGesture()
+        if (player != null) {
+            player!!.removeListener(refresh)
+        }
+        if (bound) {
+            unbindService(connection)
+            bound = false
+        }
+        super.onDestroy()
+    }
+    private fun fitWindow() {
+        if (Build.VERSION.SDK_INT < 35) {
+            return
+        }
+        try {
+            var window: android.view.Window = getWindow()
+            if (window == null || window.peekDecorView() == null) {
+                return
+            }
+            androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        } catch (ignored: Throwable) {
+        }
+    }
+    private fun askNotes() {
+        if (isPage() || prefs!!.getBoolean("askedNotes", false)) {
+            return
+        }
+        if (!ApiFloor.askNotifications(Build.VERSION.SDK_INT)) {
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) === PackageManager.PERMISSION_GRANTED) {
+            return
+        }
+        prefs!!.edit().putBoolean("askedNotes", true).apply()
+        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTES)
+    }
+    private fun tap(id: Int, listener: View.OnClickListener) {
+        click(findViewById(id), listener)
+    }
+    private fun click(view: View?, listener: View.OnClickListener?) {
+        if (view == null || listener == null) {
+            return
+        }
+        view.setOnClickListener({ v -> ui.post({ 
+    if (isFinishing() || isDestroyed()) {
+        return
+    }
+    listener.onClick(v)
+}) })
+    }
+    private fun later(listener: android.widget.AdapterView.OnItemClickListener?): android.widget.AdapterView.OnItemClickListener {
+        return { parent, view, position, id -> ui.post({ 
+    if (isFinishing() || isDestroyed() || listener == null) {
+        return
+    }
+    listener.onItemClick(parent, view, position, id)
+}) }
+    }
+    private var settingsReady: Boolean = false
+    private var miui: Boolean = false
+    private var oem: Int = 0
+    private var heapMb = 256
+    private var batPct = 100
+    private var batCharging: Boolean = false
+    private var shownLean: Boolean = false
+    private var batMa: Int = 0
+    private var batC: Int = 0
+    private var batDrain: Int = 0
+    private var batLine = ""
+    private var batAnchor = -1
+    private var batAnchorAt: Long = 0L
+    private var lastGcAt: Long = 0L
+    private var lastFreed = -1L
+    private var lastGcUsed: Long = 0L
+    private var peakUsed: Long = 0L
+    private var profileLine = ""
+    private var profileUsed = -1L
+    private var profileMax = -1L
+    private var shownPeak = -1L
+    private var shownNative = -1L
+    private var shownFreed = -1L
+    private var shownPct = -2
+    private var shownCharge: Boolean = false
+    private var shownMa = -1
+    private var shownDrain = -1
+    private var shownC = -1
+    private var shownCpu = Int.MIN_VALUE
+    private var perfProfile = ""
+    private var perfCpu = ""
+    private var ramLine = ""
+    private var ramUsed = -1
+    private var ramMax = -1
+    private var cpuAt: Long = 0L
+    private var wallAt: Long = 0L
+    private var cpuPct = -1
+    private var cpuLine = ""
+    private var perfLine = ""
+    private var headLine = "Halovyn"
+    private var headIndex = Int.MIN_VALUE
+    private var headCount = -1
+    private var headRestored: Boolean = false
+    private var headBatOn: Boolean = false
+    private var headRamOn: Boolean = false
+    private var headCpuOn: Boolean = false
+    private var headBat = ""
+    private var headRam = ""
+    private var headCpu = ""
+    private var batCells: android.os.BatteryManager? = null
+    private var favoriteBuf = BooleanArray(0)
+    private var nameBuf = arrayOfNulls<String>(0)
+    private fun ensureSettings() {
+        if (settingsReady) {
+            return
+        }
+        var stub: View = findViewById(R.id.settings_stub)
+        if (stub is android.view.ViewStub) {
+            try {
+                (stub as android.view.ViewStub).inflate()
+            } catch (ignored: Throwable) {
+                return
+            }
+        }
+        if (findViewById(R.id.settings_page) == null) {
+            return
+        }
+        settingsReady = true
+        try {
+            bindClicks()
+            buildColors()
+            buildSpeeds()
+            buildSleep()
+            buildDetails()
+            buildIntros()
+            buildOutros()
+            buildMotions()
+            buildEq()
+            paintModes()
+            chainRow(intArrayOf(R.id.cat_tab_play, R.id.cat_tab_list, R.id.cat_tab_draw, R.id.cat_tab_screen, R.id.cat_tab_eq, R.id.cat_tab_app, R.id.cat_tab_pick, R.id.cat_tab_out, R.id.cat_tab_gap, R.id.cat_tab_kind, R.id.cat_tab_mark, R.id.cat_tab_fav, R.id.cat_tab_time, R.id.cat_tab_fx, R.id.cat_tab_order, R.id.cat_tab_gesture))
+            explainAll(findViewById(R.id.settings_page))
+        } catch (ignored: Throwable) {
+            settingsReady = false
+        }
+    }
+    private fun bindClicks() {
+        tap(R.id.play, { v -> 
+    askNotes()
+    if (player != null) {
+        player!!.toggle()
+    }
+})
+        tap(R.id.prev, { v -> 
+    if (player != null) {
+        player!!.previous()
+    }
+    saySkip()
+})
+        tap(R.id.next, { v -> 
+    if (player != null) {
+        player!!.next()
+    }
+    saySkip()
+})
+        tap(R.id.shuffle, { v -> 
+    if (player != null && !prefs!!.getBoolean(PrefKeys.LOCK_SHUFFLE, false)) {
+        player!!.setShuffle(!player!!.shuffle())
+    }
+})
+        tap(R.id.repeat, { v -> 
+    if (player != null && !prefs!!.getBoolean(PrefKeys.LOCK_REPEAT, false)) {
+        player!!.setRepeat((player!!.repeatMode() + 1) % 3)
+    }
+})
+        tap(R.id.sleep_15, { v -> armSleep(15) })
+        tap(R.id.sleep_30, { v -> armSleep(30) })
+        tap(R.id.sleep_60, { v -> armSleep(60) })
+        tap(R.id.sleep_cancel, { v -> armSleep(0) })
+        tap(R.id.fav, { v -> 
+    if (player != null) {
+        player!!.toggleFavorite()
+    }
+})
+        tap(R.id.add, { v -> openFiles() })
+        tap(R.id.mic!!, { v -> askMic() })
+        tap(R.id.menu, { v -> 
+    if (!wizardOpen) {
+        safePage("hub")
+    }
+})
+        tap(R.id.play_menu, { v -> playMenu() })
+        tap(R.id.time_menu, { v -> timeMenu() })
+        tap(R.id.back, { v -> goBack() })
+        var catTabs: IntArray = intArrayOf(R.id.cat_tab_play, R.id.cat_tab_list, R.id.cat_tab_draw, R.id.cat_tab_screen, R.id.cat_tab_eq, R.id.cat_tab_app, R.id.cat_tab_pick, R.id.cat_tab_out, R.id.cat_tab_gap, R.id.cat_tab_kind, R.id.cat_tab_mark, R.id.cat_tab_fav, R.id.cat_tab_time, R.id.cat_tab_fx, R.id.cat_tab_order, R.id.cat_tab_gesture, R.id.cat_tab_session, R.id.cat_tab_energy, R.id.cat_tab_guard, R.id.cat_tab_find, R.id.cat_tab_genre, R.id.cat_tab_end)
+        for (i in 0 until catTabs.size) {
+            var tab: Int = i
+            var tabView: View = findViewById(catTabs[i])
+            if (tabView != null) {
+                click(tabView, { v -> showCategory(tab) })
+            }
+        }
+        bindCheck(R.id.cb_done, "countDone")
+        bindCheck(R.id.cb_follow, "followRow")
+        bindCheck(R.id.cb_thick, "thickBars", { checked -> 
+    if (wave != null) {
+        wave!!.thick = checked
+        wave!!.invalidate()
+    }
+})
+        bindCheck(R.id.cb_clock, "showClock")
+        bindCheck(R.id.cb_eqlock, "eqLock")
+        bindCheck(R.id.cb_note, "trackNote")
+        bindCheck(R.id.cb_confirm, "confirmPick")
+        bindCheck(R.id.cb_keep, "keepCurrent")
+        bindCheck(R.id.cb_hide, "hidePicks", { checked -> fillQueue() })
+        bindCheck(R.id.cb_hold, "noResume")
+        bindCheck(R.id.cb_mark, "markPlay")
+        bindCheck(R.id.cb_calm, "calmWave", { checked -> 
+    if (wave != null) {
+        wave!!.calm = checked
+        wave!!.invalidate()
+    }
+})
+        bindCheck(R.id.cb_lock, "lockSeek")
+        bindCheck(R.id.cb_eqwire, "eqWire", { checked -> 
+    if (player != null) {
+        player!!.effects()
+    }
+})
+        bindCheck(R.id.cb_clear, "clearPicks")
+        bindCheck(R.id.cb_speaker, "speakerPause")
+        bindCheck(R.id.cb_gap, "gap")
+        if (!prefs!!.contains("mix")) {
+            prefs!!.edit().putBoolean("mix", true).apply()
+        }
+        bindCheck(R.id.cb_mix, "mix")
+        paintMixTime()
+        tap(R.id.mix_3, { v -> chooseMix(3) })
+        tap(R.id.mix_6, { v -> chooseMix(6) })
+        tap(R.id.mix_9, { v -> chooseMix(9) })
+        tap(R.id.mix_12, { v -> chooseMix(12) })
+        bindCheck(R.id.cb_hide_played, "hidePlayed", { checked -> fillQueue() })
+        var pin: CompoundButton = findViewById(R.id.cb_pin)
+        if (pin != null) {
+            pin.setChecked(prefs!!.getBoolean("pinTrack", true))
+            pin.setOnCheckedChangeListener({ button, checked -> 
+    prefs!!.edit().putBoolean("pinTrack", checked).apply()
+    fillQueue()
+})
+        }
+        bindCheck(R.id.cb_keep_search, "keepSearch")
+        bindCheck(R.id.cb_back_track, "backToTrack")
+        bindCheck(R.id.cb_mirror, "mirrorBars", { checked -> 
+    if (wave != null) {
+        wave!!.mirror = checked
+        wave!!.invalidate()
+    }
+})
+        bindCheck(R.id.cb_big, "bigText", { checked -> applyText() })
+        bindCheck(R.id.cb_one, "onePick")
+        bindCheck(R.id.cb_route_note, "routeNote")
+        bindCheck(R.id.cb_no_place, "noPlace")
+        bindCheck(R.id.cb_still, "stillWave", { checked -> 
+    if (wave != null) {
+        wave!!.still = checked
+        wave!!.invalidate()
+    }
+})
+        bindCheck(R.id.cb_eq_warn, "eqWarn", { checked -> paintCodec() })
+        bindCheck(R.id.cb_same, "sameKind")
+        bindCheck(R.id.cb_kind_row, "kindRow", { checked -> fillQueue() })
+        bindCheck(R.id.cb_kind, "kindAll", { checked -> 
+    lastCodec = "\0"
+    paintCodec()
+})
+        bindCheck(R.id.cb_kind_note, "kindNote")
+        bindCheck(R.id.cb_hires, "hires", { checked -> 
+    if (player != null) {
+        player!!.readHiRes()
+    }
+    lastCodec = "\0"
+    paintCodec()
+})
+        bindCheck(R.id.cb_lossless, "losslessNote", { checked -> 
+    lastCodec = "\0"
+    paintCodec()
+})
+        bindCheck(R.id.cb_unique, "uniqueAdd")
+        bindCheck(R.id.cb_halt, "haltOnce")
+        bindCheck(R.id.cb_sort_restart, "sortRestart")
+        bindCheck(R.id.cb_focus, "focusNote")
+        bindCheck(R.id.cb_menu_close, "menuClose")
+        bindCheck(R.id.cb_auto_mark, "autoMark")
+        bindCheck(R.id.cb_mark_note, "markNote", { checked -> 
+    lastCodec = "\0"
+    paintCodec()
+})
+        bindCheck(R.id.cb_fav_done, "favDone")
+        bindCheck(R.id.cb_fav_note, "favNote")
+        bindCheck(R.id.cb_sleep_end, "sleepEnd")
+        bindCheck(R.id.cb_sleep_quiet, "sleepQuiet")
+        bindCheck(R.id.cb_loud, "loud", { checked -> 
+    if (player != null) {
+        player!!.setLoud(checked, if (checked) Math.max(1, prefs!!.getInt("loudMb", 200) / 200) else 0)
+    }
+    lastCodec = "\0"
+    paintCodec()
+})
+        bindCheck(R.id.cb_loud_note, "loudNote", { checked -> 
+    lastCodec = "\0"
+    paintCodec()
+})
+        bindCheck(R.id.cb_probe, "probe", { checked -> 
+    wantProbe = checked
+    if (player != null) {
+        player!!.setProbe()
+    }
+    paintProbe()
+})
+        bindCheck(R.id.cb_probe_hz, "probeHz", { checked -> 
+    wantHz = checked
+    paintProbe()
+})
+        bindCheck(R.id.cb_spectrum, "spectrum", { checked -> 
+    wantSpectrum = checked
+    if (player != null) {
+        player!!.setProbe()
+    }
+    paintProbe()
+})
+        bindCheck(R.id.cb_vol_route, "volRoute")
+        bindCheck(R.id.cb_speaker_soft, "speakerSoft")
+        bindCheck(R.id.cb_reuse, "reusePlayer")
+        bindCheck(R.id.cb_lean, "leanTick")
+        bindCheck(R.id.cb_noduck, "noDuck")
+        bindCheck(R.id.cb_wave_tap, "waveTap", { checked -> applyGestures() })
+        bindCheck(R.id.cb_wave_swipe, "waveSwipe", { checked -> applyGestures() })
+        bindCheck(R.id.cb_wave_double, "waveDouble", { checked -> applyGestures() })
+        bindCheck(R.id.cb_wave_hold, "waveHold", { checked -> applyGestures() })
+        bindCheck(R.id.cb_wave_volume, "waveVolume", { checked -> applyGestures() })
+        bindCheck(R.id.cb_wave_two, "waveTwo", { checked -> applyGestures() })
+        bindCheck(R.id.cb_skip_toast, "skipToast")
+        bindCheck(R.id.cb_title_copy, "titleCopy")
+        if (!prefs!!.contains("darkMode")) {
+            prefs!!.edit().putBoolean("darkMode", true).apply()
+        }
+        bindCheck(R.id.cb_dark, "darkMode", { checked -> applyTheme() })
+        bindCheck(R.id.cb_soft, "softTheme", { checked -> applyTheme() })
+        bindCheck(R.id.cb_lean_buffer, "leanBuffer")
+        bindCheck(R.id.cb_battery, "batterySaver", { checked -> 
+    voiceGap = BatteryPace.voiceSleepMs(checked, batteryPercent(), charging())
+    ui.removeCallbacks(batteryTick)
+    ui.post(batteryTick)
+})
+        bindCheck(R.id.cb_voice, "voiceCmd")
+        bindCheck(R.id.cb_voice_gesture, "voiceGesture", { checked -> applyVoiceGesture() })
+        bindCheck(R.id.cb_note_actions, "noteActions", { checked -> 
+    if (player != null) {
+        player!!.refreshNote()
+    }
+})
+        bindCheck(R.id.cb_mono, "monoMix", { checked -> 
+    if (player != null) {
+        player!!.refreshMix()
+    }
+})
+        bindCheck(R.id.cb_haptic, "hapticSkip")
+        bindCheck(R.id.cb_large_time, "largeTime", { checked -> paintTime() })
+        bindCheck(R.id.cb_pace, PrefKeys.PACE)
+        bindCheck(R.id.cb_long, PrefKeys.LONG_TRACK)
+        bindCheck(R.id.cb_show_bat, PrefKeys.SHOW_BAT, { checked -> paintTime() })
+        bindCheck(R.id.cb_show_ram, PrefKeys.SHOW_RAM, { checked -> paintTime() })
+        bindCheck(R.id.cb_save_draw, PrefKeys.SAVE_DRAW, { checked -> applySaveDraw() })
+        bindCheck(R.id.cb_smooth, PrefKeys.SMOOTH_ROWS)
+        bindCheck(R.id.cb_trim, PrefKeys.TRIM_CACHE)
+        bindCheck(R.id.cb_lock_repeat, PrefKeys.LOCK_REPEAT, { checked -> render() })
+        bindCheck(R.id.cb_lock_shuffle, PrefKeys.LOCK_SHUFFLE, { checked -> render() })
+        bindCheck(R.id.cb_show_ext, PrefKeys.SHOW_EXT, { checked -> render() })
+        bindCheck(R.id.cb_seek_case, PrefKeys.SEEK_CASE, { checked -> 
+    dropQueue()
+    fillQueue()
+})
+        bindCheck(R.id.cb_seek_start, PrefKeys.SEEK_START, { checked -> 
+    dropQueue()
+    fillQueue()
+})
+        bindCheck(R.id.cb_seek_exact, PrefKeys.SEEK_EXACT, { checked -> 
+    dropQueue()
+    fillQueue()
+})
+        bindCheck(R.id.cb_seek_fold, PrefKeys.SEEK_FOLD, { checked -> 
+    dropQueue()
+    fillQueue()
+})
+        bindCheck(R.id.cb_seek_rank, PrefKeys.SEEK_RANK, { checked -> 
+    dropQueue()
+    fillQueue()
+})
+        bindCheck(R.id.cb_only_flac, PrefKeys.ONLY_FLAC, { checked -> 
+    dropQueue()
+    fillQueue()
+})
+        bindCheck(R.id.cb_genre_only, PrefKeys.GENRE_ONLY, { checked -> 
+    dropQueue()
+    fillQueue()
+})
+        bindCheck(R.id.cb_show_genre, PrefKeys.SHOW_GENRE, { checked -> 
+    lastCodec = "\0"
+    paintCodec()
+})
+        bindCheck(R.id.cb_show_title, PrefKeys.SHOW_TITLE, { checked -> 
+    lastCodec = "\0"
+    paintCodec()
+})
+        bindCheck(R.id.cb_show_pub, PrefKeys.SHOW_PUB, { checked -> 
+    lastCodec = "\0"
+    paintCodec()
+})
+        bindCheck(R.id.cb_end_note, PrefKeys.END_NOTE)
+        bindCheck(R.id.cb_end_rewind, PrefKeys.END_REWIND)
+        bindCheck(R.id.cb_end_again, PrefKeys.END_AGAIN)
+        bindCheck(R.id.cb_driver_note, PrefKeys.DRIVER_NOTE)
+        bindCheck(R.id.cb_dsd_hold, PrefKeys.DSD_HOLD)
+        bindCheck(R.id.cb_spatial_off, PrefKeys.SPATIAL_OFF)
+        tap(R.id.end_menu, { v -> endMenu() })
+        tap(R.id.driver_menu, { v -> driverMenu() })
+        tap(R.id.genre_menu, { v -> genreMenu() })
+        tap(R.id.guard_menu, { v -> guardMenu() })
+        tap(R.id.find_menu, { v -> findMenu() })
+        tap(R.id.gesture_menu, { v -> gestureMenu() })
+        tap(R.id.session_menu, { v -> sessionMenu() })
+        tap(R.id.energy_menu, { v -> energyMenu() })
+        applyGestures()
+        applyTheme()
+        bindPhrases()
+        if (title != null) {
+            title!!.setOnLongClickListener({ v -> 
+    if (!prefs!!.getBoolean("titleCopy", false)) {
+        return false
+    }
+    copyTitle(title!!.getText().toString())
+    return true
+})
+        }
+        tap(R.id.pace_menu, { v -> paceMenu() })
+        tap(R.id.volume_menu, { v -> volumeMenu() })
+        tap(R.id.process_menu, { v -> processMenu() })
+        tap(R.id.analyze_menu, { v -> analyzeMenu() })
+        if (wave != null) {
+            wave!!.still = prefs!!.getBoolean("stillWave", false)
+        }
+        applySaveDraw()
+        if (wave != null) {
+            wave!!.mirror = prefs!!.getBoolean("mirrorBars", false)
+        }
+        applyText()
+        if (wave != null) {
+            wave!!.calm = prefs!!.getBoolean("calmWave", false)
+        }
+        if (wave != null) {
+            wave!!.thick = prefs!!.getBoolean("thickBars", false)
+        }
+        tap(R.id.clear, { v -> showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.clear).setMessage(R.string.clear_body).setPositiveButton(R.string.clear, { dialog, which -> 
+    if (player != null) {
+        player!!.clear()
+    }
+}).setNegativeButton(R.string.not_now, null)) })
+        tap(R.id.mode_bars, { v -> setMode(0) })
+        tap(R.id.mode_circle, { v -> setMode(1) })
+        tap(R.id.mode_rings, { v -> setMode(2) })
+        tap(R.id.about, { v -> showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.about).setMessage(R.string.about_body).setPositiveButton(R.string.close, null)) })
+        tap(R.id.language, { v -> chooseLanguage() })
+        tap(R.id.back10, { v -> 
+    if (player != null) {
+        player!!.nudge(-jumpMs())
+    }
+})
+        tap(R.id.fwd10, { v -> 
+    if (player != null) {
+        player!!.nudge(jumpMs())
+    }
+})
+        tap(R.id.filter_all, { v -> 
+    prefs!!.edit().putBoolean("favOnly", false).apply()
+    fillQueue()
+})
+        tap(R.id.filter_fav, { v -> 
+    prefs!!.edit().putBoolean("favOnly", true).apply()
+    fillQueue()
+})
+        tap(R.id.sort_name, { v -> 
+    if (player != null) {
+        player!!.sortByName(true)
+    }
+})
+        tap(R.id.sort_artist, { v -> 
+    if (player != null) {
+        player!!.sortByArtist()
+    }
+})
+        tap(R.id.sort_za, { v -> 
+    if (player != null) {
+        player!!.sortByName(false)
+    }
+})
+        tap(R.id.dedupe, { v -> 
+    if (player != null) {
+        player!!.dedupe()
+    }
+})
+        tap(R.id.to_top, { v -> 
+    if (player != null) {
+        player!!.bringToTop()
+    }
+})
+        tap(R.id.reverse, { v -> 
+    if (player != null) {
+        player!!.reverse()
+    }
+})
+        tap(R.id.mix, { v -> 
+    if (player != null) {
+        player!!.shuffleOrder()
+    }
+})
+        tap(R.id.list_menu, { v -> queueMenu() })
+        tap(R.id.order_menu, { v -> orderMenu() })
+        tap(R.id.mark_a, { v -> 
+    if (player == null) {
+        return
+    }
+    player!!.markA()
+    Toast.makeText(this, R.string.loop_set, Toast.LENGTH_SHORT).show()
+})
+        tap(R.id.mark_b, { v -> 
+    if (player == null) {
+        return
+    }
+    player!!.markB()
+    Toast.makeText(this, R.string.loop_set, Toast.LENGTH_SHORT).show()
+})
+        tap(R.id.loop_off, { v -> 
+    if (player != null) {
+        player!!.clearLoop()
+    }
+})
+        tap(R.id.reveal, { v -> revealCurrent() })
+        tap(R.id.fault_retry, { v -> 
+    if (player == null) {
+        return
+    }
+    var at: Int = player!!.faultIndex()
+    if (at >= 0) {
+        player!!.playIndex(at, false)
+    }
+})
+        tap(R.id.fault_hide, { v -> 
+    if (player != null) {
+        player!!.clearFault()
+    }
+})
+        tap(R.id.fault_menu, { v -> faultMenu() })
+        tap(R.id.off_list, { v -> 
+    prefs!!.edit().putBoolean("favOnly", false).apply()
+    (findViewById(R.id.search) as EditText).setText("")
+    fillQueue()
+})
+        tap(R.id.pick_all, { v -> pickVisible(true) })
+        tap(R.id.pick_none, { v -> pickVisible(false) })
+        tap(R.id.pick_fav, { v -> 
+    if (player == null || picked.isEmpty()) {
+        return
+    }
+    player!!.favoriteKeys(HashSet(picked))
+    fillQueue()
+})
+        tap(R.id.pick_remove, { v -> askRemovePicked() })
+        tap(R.id.pick_top, { v -> placePicked(true) })
+        tap(R.id.pick_end, { v -> placePicked(false) })
+        tap(R.id.pick_invert, { v -> invertPicked() })
+        tap(R.id.pick_from, { v -> pickFromCurrent() })
+        tap(R.id.library, { v -> openLibrary() })
+        tap(R.id.undo_clear, { v -> 
+    if (player != null) {
+        player!!.undoClear()
+    }
+})
+        tap(R.id.keep_list, { v -> 
+    if (player == null) {
+        return
+    }
+    player!!.keepList()
+    Toast.makeText(this, R.string.kept_done, Toast.LENGTH_SHORT).show()
+})
+        tap(R.id.bring_list, { v -> 
+    if (player == null) {
+        return
+    }
+    var added: Int = player!!.bringKept()
+    Toast.makeText(this, getString(R.string.brought, added), Toast.LENGTH_SHORT).show()
+})
+        tap(R.id.playlists, { v -> playlistMenu() })
+        var remain: Switch = findViewById(R.id.remain)
+        if (remain != null) {
+            remain.setChecked(prefs!!.getBoolean("remain", false))
+            remain.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("remain", checked).apply() })
+        }
+        tap(R.id.eq_reset, { v -> 
+    if (player != null) {
+        player!!.resetEq()
+    }
+    buildEq()
+})
+        tap(R.id.keep_curve, { v -> 
+    var saved: Boolean = player != null && player!!.keepCurve()
+    Toast.makeText(this, if (saved) R.string.curve_saved else R.string.curve_empty, Toast.LENGTH_SHORT).show()
+})
+        tap(R.id.load_curve, { v -> 
+    var loaded: Boolean = player != null && player!!.loadCurve()
+    Toast.makeText(this, if (loaded) R.string.curve_loaded else R.string.curve_empty, Toast.LENGTH_SHORT).show()
+    if (loaded) {
+        buildEq()
+    }
+})
+        tap(R.id.copy_title, { v -> 
+    if (player == null) {
+        return
+    }
+    var clips: ClipboardManager = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+    if (clips == null) {
+        return
+    }
+    clips.setPrimaryClip(ClipData.newPlainText("Halovyn", player!!.title()))
+    Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show()
+})
+        tap(R.id.trim_marks, { v -> 
+    if (player == null) {
+        return
+    }
+    Toast.makeText(this, getString(R.string.trimmed, player!!.trimMarks()), Toast.LENGTH_SHORT).show()
+})
+        var stay: Switch = findViewById(R.id.stay)
+        if (stay != null) {
+            stay.setChecked(prefs!!.getBoolean("stay", false))
+            stay.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("stay", checked).apply() })
+        }
+        var dimPause: Switch = findViewById(R.id.dim_pause)
+        if (dimPause != null) {
+            dimPause.setChecked(prefs!!.getBoolean("dimPause", false))
+            dimPause.setOnCheckedChangeListener({ button, checked -> 
+    prefs!!.edit().putBoolean("dimPause", checked).apply()
+    applyGlow()
+})
+        }
+        var glow: SeekBar = findViewById(R.id.glow)
+        if (glow != null) {
+            glow.setProgress(prefs!!.getInt("glow", 100))
+            glow.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+    override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
+        if (!fromUser) {
+            return
+        }
+        prefs!!.edit().putInt("glow", progress).apply()
+        applyGlow()
+    }
+    override fun onStartTrackingTouch(bar: SeekBar) {
+    }
+    override fun onStopTrackingTouch(bar: SeekBar) {
+    }
+})
+        }
+        var resume: Switch = findViewById(R.id.resume)
+        if (resume != null) {
+            resume.setChecked(prefs!!.getBoolean("resume", true))
+            resume.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("resume", checked).apply() })
+        }
+        var favNext: Switch = findViewById(R.id.fav_next)
+        if (favNext != null) {
+            favNext.setChecked(prefs!!.getBoolean("favNext", false))
+            favNext.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("favNext", checked).apply() })
+        }
+        tap(R.id.forget, { v -> 
+    if (player == null) {
+        return
+    }
+    player!!.forgetPlaces()
+    Toast.makeText(this, R.string.forget_done, Toast.LENGTH_SHORT).show()
+})
+        if (seek != null) {
+            seek!!.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+    override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
+        if (fromUser && player != null && !prefs!!.getBoolean("lockSeek", false)) {
+            player!!.seekRatio((progress).toFloat() / 1000f)
+        }
+    }
+    override fun onStartTrackingTouch(bar: SeekBar) {
+        seeking = true
+    }
+    override fun onStopTrackingTouch(bar: SeekBar) {
+        seeking = false
+    }
+})
+        }
+        var volume: SeekBar = findViewById(R.id.volume)
+        if (volume != null) {
+            volume.setProgress(Math.round(prefs!!.getFloat("volume", 1f) * 100))
+            volume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+    override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
+        if (fromUser && player != null) {
+            player!!.setVolume((progress).toFloat() / 100f)
+        }
+    }
+    override fun onStartTrackingTouch(bar: SeekBar) {
+    }
+    override fun onStopTrackingTouch(bar: SeekBar) {
+    }
+})
+        }
+        var balance: SeekBar = findViewById(R.id.balance)
+        var balanceValue: TextView = findViewById(R.id.balance_value)
+        if (balance != null && balanceValue != null) {
+            var savedBalance: Int = prefs!!.getInt("balance", 0)
+            balance.setProgress(savedBalance + 100)
+            balanceValue.setText(balanceText(savedBalance))
+            balance.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+    override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
+        var value: Int = progress - 100
+        balanceValue.setText(balanceText(value))
+        if (fromUser && player != null) {
+            player!!.setBalance(value)
+        }
+    }
+    override fun onStartTrackingTouch(bar: SeekBar) {
+    }
+    override fun onStopTrackingTouch(bar: SeekBar) {
+    }
+})
+        }
+        tap(R.id.restart, { v -> 
+    if (player != null) {
+        player!!.restart()
+    }
+})
+        tap(R.id.center, { v -> 
+    prefs!!.edit().putInt("balance", 0).apply()
+    (findViewById(R.id.balance) as SeekBar).setProgress(100)
+    (findViewById(R.id.balance_value) as TextView).setText(balanceText(0))
+    if (player != null) {
+        player!!.setBalance(0)
+    }
+})
+        var unplug: Switch = findViewById(R.id.unplug)
+        if (unplug != null) {
+            unplug.setChecked(prefs!!.getBoolean("unplug", false))
+            unplug.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("unplug", checked).apply() })
+        }
+        tap(R.id.plain, { v -> 
+    if (player != null) {
+        player!!.plainPlayback()
+    } else {
+        prefs!!.edit().putFloat("speed", 1f).putInt("balance", 0).putInt("intro", 0).putInt("outro", 0).putBoolean("remain", false).apply()
+    }
+    (findViewById(R.id.balance) as SeekBar).setProgress(100)
+    (findViewById(R.id.balance_value) as TextView).setText(balanceText(0))
+    (findViewById(R.id.remain) as Switch).setChecked(false)
+    buildSpeeds()
+    buildIntros()
+    buildOutros()
+})
+        tap(R.id.hold_mark, { v -> 
+    if (player == null) {
+        return
+    }
+    player!!.holdMark()
+    Toast.makeText(this, R.string.mark_saved, Toast.LENGTH_SHORT).show()
+})
+        tap(R.id.go_mark, { v -> 
+    if (player == null) {
+        return
+    }
+    var found: Boolean = player!!.goToMark()
+    Toast.makeText(this, if (found) R.string.mark_back else R.string.mark_missing, Toast.LENGTH_SHORT).show()
+})
+        var sensitivity: SeekBar = findViewById(R.id.sensitivity)
+        if (sensitivity != null) {
+            sensitivity.setProgress(Math.round((prefs!!.getFloat("sens", 1.15f) - 0.45f) / 1.85f * (100).toFloat()))
+            sensitivity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+    override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
+        if (fromUser && player != null) {
+            player!!.setSensitivity(0.45f + (progress).toFloat() / 100f * 1.85f)
+        }
+    }
+    override fun onStartTrackingTouch(bar: SeekBar) {
+    }
+    override fun onStopTrackingTouch(bar: SeekBar) {
+    }
+})
+        }
+        var wake: Switch = findViewById(R.id.wake)
+        if (wake != null) {
+            wake.setChecked(prefs!!.getBoolean("wake", false))
+            wake.setOnCheckedChangeListener({ button, checked -> 
+    prefs!!.edit().putBoolean("wake", checked).apply()
+    applyWake()
+})
+        }
+        batteryPref = prefs!!.getBoolean("battery", false)
+        wantProbe = prefs!!.getBoolean("probe", false)
+        wantHz = prefs!!.getBoolean("probeHz", false)
+        wantSpectrum = prefs!!.getBoolean("spectrum", false)
+        var battery: Switch = findViewById(R.id.battery)
+        if (battery != null) {
+            battery.setChecked(prefs!!.getBoolean("battery", false))
+            battery.setOnCheckedChangeListener({ button, checked -> 
+    prefs!!.edit().putBoolean("battery", checked).apply()
+    batteryPref = checked
+    if (wave != null) {
+        wave!!.battery = checked
+    }
+    if (player != null && player!!.isPlaying()) {
+        player!!.visuals(false)
+        player!!.visuals(true)
+    }
+})
+        }
+        var search: EditText = findViewById(R.id.search)
+        if (search != null && search.getTag() == null) {
+            search.setTag("1")
+            search.addTextChangedListener(object : TextWatcher() {
+    override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
+    }
+    override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+        ui.removeCallbacks(searchTask)
+        ui.postDelayed(searchTask, 140)
+    }
+    override fun afterTextChanged(s: Editable) {
+    }
+})
+            var memory: UiMemory = UiMemory.unpack(prefs!!.getString("ui", ""))
+            if (prefs!!.getBoolean("keepSearch", false) && !memory.search.isEmpty()) {
+                search.setText(memory.search)
+            }
+        }
+    }
+    private fun applyPage(pageIn: String?) {
+        var page = pageIn
+        if (applying) {
+            return
+        }
+        applying = true
+        try {
+            if (page == null || page.isEmpty()) {
+                page = "hub"
+            }
+            if (page.startsWith("cat:")) {
+                ensureSettings()
+            }
+            if (isPage() && getIntent() != null) {
+                getIntent().putExtra("page", page)
+            } else {
+                shownPage = page!!
+            }
+            var stage: View = findViewById(R.id.stage)
+            if (stage != null) {
+                stage.setVisibility(View.GONE)
+            }
+            var sheet: View = findViewById(R.id.sheet)
+            var back: Button = findViewById(R.id.back)
+            if (sheet == null || back == null) {
+                return
+            }
+            sheet.setVisibility(View.VISIBLE)
+            parkGo()
+            back.setText(R.string.back_page)
+            click(back, { v -> goBack() })
+            hide(R.id.queue_page)
+            hide(R.id.settings_page)
+            hide(R.id.menu_page)
+            var shownId: Int = R.id.menu_page
+            if ("queue".equals(page)) {
+                shownId = R.id.queue_page
+            } else if (page.startsWith("cat:")) {
+    shownId = R.id.settings_page
+}
+            onlyPage(shownId)
+            if ("queue".equals(page)) {
+                findViewById(R.id.queue_page).setVisibility(View.VISIBLE)
+                fillQueue()
+                if (getIntent().getBooleanExtra("reveal", false)) {
+                    scrollToCurrent()
+                }
+            } else if (page.startsWith("cat:")) {
+    var settings: View = findViewById(R.id.settings_page)
+    if (settings == null) {
+        return
+    }
+    settings.setVisibility(View.VISIBLE)
+    var tabs: View = findViewById(R.id.cat_tabs)
+    if (tabs != null) {
+        tabs.setVisibility(View.GONE)
+    }
+    var which: Int = 0
+    try {
+        which = java.lang.Integer.parseInt(page.substring(4))
+    } catch (ignored: NumberFormatException) {
+    }
+    showCategory(which)
+} else if ("settings".equals(page)) {
+    fillSettingsHome()
+} else if ("menu:play".equals(page)) {
+    playMenu()
+} else if ("menu:time".equals(page)) {
+    timeMenu()
+} else if ("menu:process".equals(page)) {
+    processMenu()
+} else if ("menu:volume".equals(page)) {
+    volumeMenu()
+} else if ("menu:analyze".equals(page)) {
+    analyzeMenu()
+} else if ("menu:fav".equals(page)) {
+    favMenu()
+} else if ("menu:list".equals(page)) {
+    queueMenu()
+} else if ("menu:order".equals(page)) {
+    orderMenu()
+} else if ("menu:pace".equals(page)) {
+    paceMenu()
+} else if ("menu:gesture".equals(page)) {
+    gestureMenu()
+} else if ("menu:session".equals(page)) {
+    sessionMenu()
+} else if ("menu:energy".equals(page)) {
+    energyMenu()
+} else if ("menu:guard".equals(page)) {
+    guardMenu()
+} else if ("menu:find".equals(page)) {
+    findMenu()
+} else if ("menu:genre".equals(page)) {
+    genreMenu()
+} else if ("menu:end".equals(page)) {
+    endMenu()
+} else if ("menu:driver".equals(page)) {
+    driverMenu()
+} else if ("menu:fault".equals(page)) {
+    faultMenu()
+} else if ("menu:log".equals(page)) {
+    showFaultLog()
+} else if ("menu:playlist".equals(page)) {
+    playlistMenu()
+} else if ("menu:plopen".equals(page)) {
+    pickPlaylist(true)
+} else if ("menu:pldel".equals(page)) {
+    pickPlaylist(false)
+} else if (page.startsWith("track:")) {
+    trackMenu(trackAt(page!!))
+} else {
+    fillHub()
+}
+            entered = true
+            try {
+                markPage()
+            } catch (ignored: Throwable) {
+            }
+        } finally {
+            applying = false
+        }
+    }
+    private fun hide(id: Int) {
+        var view: View = findViewById(id)
+        if (view != null) {
+            view.setVisibility(View.GONE)
+        }
+    }
+    private fun onlyPage(show: Int) {
+        var ids: IntArray = intArrayOf(R.id.menu_page, R.id.queue_page, R.id.settings_page)
+        for (id in ids) {
+            var view: View = findViewById(id)
+            if (view == null) {
+                continue
+            }
+            var on: Boolean = id == show
+            view.setVisibility(if (on) View.VISIBLE else View.GONE)
+            var raw: ViewGroup.LayoutParams = view.getLayoutParams()
+            if (raw is LinearLayout.LayoutParams) {
+                var lp: LinearLayout.LayoutParams = raw as LinearLayout.LayoutParams
+                lp.width = LinearLayout.LayoutParams.MATCH_PARENT
+                lp.height = 0
+                lp.weight = if (on) 1f else 0f
+                view.setLayoutParams(lp)
+            }
+        }
+    }
+    private fun closeSheet() {
+        parkGo()
+        findViewById(R.id.sheet).setVisibility(View.GONE)
+        var stage: View = findViewById(R.id.stage)
+        if (stage != null) {
+            stage.setVisibility(View.VISIBLE)
+            stage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO)
+        }
+        if (!isPage()) {
+            shownPage = ""
+        }
+        pages.clear()
+    }
+    private fun markPage() {
+        var stage: View = findViewById(R.id.stage)
+        if (stage != null) {
+            stage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS)
+        }
+        var sheet: View = findViewById(R.id.sheet)
+        var name: CharSequence = getString(R.string.hub)
+        var menuTitle: TextView = findViewById(R.id.menu_title)
+        if (findViewById(R.id.menu_page).getVisibility() === View.VISIBLE && menuTitle.getText().length > 0) {
+            name = menuTitle.getText()
+        } else if (findViewById(R.id.queue_page).getVisibility() === View.VISIBLE) {
+    name = getString(R.string.queue)
+} else if (findViewById(R.id.settings_page).getVisibility() === View.VISIBLE) {
+    name = getString(R.string.settings)
+}
+        if (Build.VERSION.SDK_INT >= 28 && name != null) {
+            sheet.setAccessibilityPaneTitle(name)
+        }
+    }
+    private fun trackAt(page: String): Int {
+        try {
+            return java.lang.Integer.parseInt(page.substring(6))
+        } catch (ignored: NumberFormatException) {
+            return -1
+        }
+    }
+    private fun showDialog(builder: AlertDialog.Builder) {
+        try {
+            var dialog: AlertDialog = builder.create()
+            dialog.setOnShowListener({ shown -> 
+    var ink: Int = 0xFFC4B5FD.toInt()
+    for (which in intArrayOf(AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_NEUTRAL)) {
+        var button: Button = dialog.getButton(which)
+        if (button == null) {
+            continue
+        }
+        button.setTextColor(ink)
+        button.setAllCaps(false)
+    }
+})
+            dialog.show()
+        } catch (ignored: Throwable) {
+        }
+    }
+    private var choiceDetail: Array<String>? = null
+    private fun showChoices(title: String, items: Array<String>, action: java.util.function.IntConsumer) {
+        showChoices(title!!, items, null, action)
+    }
+    private fun showNamed(title: String, names: IntArray, action: java.util.function.IntConsumer) {
+        var items: Array<String?> = arrayOfNulls<String>(names.size)
+        var detail: Array<String?> = arrayOfNulls<String>(names.size)
+        for (i in 0 until names.size) {
+            try {
+                items[i] = getString(names[i])
+            } catch (ignored: Throwable) {
+                items[i] = ""
+            }
+            detail[i] = ""
+            try {
+                var hint: Int = getResources().getIdentifier("d_" + (getResources().getResourceEntryName(names[i])).toString(), "string", getPackageName())
+                if (hint != 0) {
+                    detail[i] = getString(hint)
+                }
+            } catch (ignored: Throwable) {
+            }
+        }
+        showChoices(title!!, items, detail, action)
+    }
+    private fun showChoices(title: String?, items: Array<String>?, detail: Array<String>, action: java.util.function.IntConsumer?) {
+        choiceDetail = detail
+        onlyPage(R.id.menu_page)
+        var heading: TextView = findViewById(R.id.menu_title)
+        var list: ListView = findViewById(R.id.menu_list)
+        var note: View = findViewById(R.id.menu_note)
+        if (heading == null || list == null || items == null || action == null) {
+            return
+        }
+        heading.setText(if (title == null) "" else title)
+        if (note != null) {
+            note.setVisibility(View.GONE)
+        }
+        list.setLayoutAnimation(null)
+        list.setDivider(android.graphics.drawable.ColorDrawable(0))
+        list.setDividerHeight(((8 * getResources().getDisplayMetrics().density)).toInt())
+        list.setSelector(android.R.color.transparent)
+        list.setAdapter(object : BaseAdapter() {
+    override fun getCount(): Int {
+        return items.size
+    }
+    override fun getItem(position: Int): Any {
+        return items[position]!!
+    }
+    override fun getItemId(position: Int): Long {
+        return (position).toLong()
+    }
+    override fun getView(position: Int, convert: View, parent: ViewGroup): View {
+        try {
+            var label: TextView = if (convert is TextView) convert as TextView else TextView(this@MainActivity)
+            var line: String? = if (position >= 0 && position < items.size) items[position] else ""
+            var extra: String? = if (choiceDetail != null && position < choiceDetail!!.size && choiceDetail[position] != null) choiceDetail[position] else ""
+            label.setText(twoLines(line, extra))
+            label.setContentDescription(if (extra.isEmpty()) line else line + ". " + extra)
+            label.setTextColor(0xFFF4F4F5.toInt())
+            label.setTextSize(16)
+            label.setBackgroundResource(R.drawable.bg_row)
+            var pad: Int = ((16 * getResources().getDisplayMetrics().density)).toInt()
+            label.setPadding(pad, pad, pad, pad)
+            return label
+        } catch (ignored: Throwable) {
+            return View(this@MainActivity)
+        }
+    }
+})
+        list.setOnItemClickListener(later({ parent, view, position, id -> 
+    try {
+        if (position >= 0 && position < items.size) {
+            action.accept(position)
+        }
+    } catch (ignored: Throwable) {
+    }
+}))
+    }
+    private fun fillHub() {
+        var pages: Array<String> = arrayOf("queue", "settings", "menu:play", "menu:time", "menu:process", "menu:volume", "menu:analyze", "menu:fav", "menu:list", "menu:order", "menu:pace", "menu:fault", "menu:playlist", "menu:gesture", "menu:session", "menu:energy", "menu:guard", "menu:find", "menu:genre", "menu:end", "menu:driver")
+        showNamed(getString(R.string.hub), intArrayOf(R.string.queue, R.string.settings, R.string.play_menu, R.string.time_menu, R.string.process_menu, R.string.volume_menu, R.string.analyze_menu, R.string.fav_menu, R.string.list_menu, R.string.order_menu, R.string.pace_menu, R.string.fault_menu, R.string.playlists, R.string.gesture_menu, R.string.session_menu, R.string.energy_menu, R.string.guard_menu, R.string.find_menu, R.string.genre_menu, R.string.end_menu, R.string.driver_menu), { which -> openPage(pages[which]!!) })
+        var note: TextView = findViewById(R.id.menu_note)
+        note.setText(R.string.control_hint)
+        note.setVisibility(View.VISIBLE)
+    }
+    private fun fillSettingsHome() {
+        var names: IntArray = intArrayOf(R.string.cat_play, R.string.cat_list, R.string.cat_draw, R.string.cat_screen, R.string.cat_eq, R.string.cat_app, R.string.cat_pick, R.string.cat_out, R.string.cat_gap, R.string.cat_kind, R.string.cat_mark, R.string.cat_fav, R.string.cat_time, R.string.cat_fx, R.string.cat_order, R.string.cat_gesture, R.string.cat_session, R.string.cat_energy, R.string.cat_guard, R.string.cat_find, R.string.cat_genre, R.string.cat_end, R.string.cat_driver)
+        showNamed(getString(R.string.settings), names, { which -> openPage("cat:" + (which).toString()) })
+        var note: TextView = findViewById(R.id.menu_note)
+        note.setText(R.string.switch_hint)
+        note.setVisibility(View.VISIBLE)
+    }
+    private fun showSheet(queue: Boolean) {
+        openPage(if (queue) "queue" else "settings")
+    }
+    private fun saveUi(queue: Boolean) {
+        var search: EditText = findViewById(R.id.search)
+        var text: String = if (prefs!!.getBoolean("keepSearch", false) && search != null) search.getText().toString() else ""
+        prefs!!.edit().putString("ui", UiMemory(prefs!!.getInt("settingsTab", 0), if (queue) "queue" else "settings", text).pack()).apply()
+    }
+    private fun scrollToCurrent() {
+        if (player == null) {
+            return
+        }
+        var list: ListView = findViewById(R.id.list)
+        for (i in 0 until list.getCount()) {
+            if (String.valueOf(list.getItemAtPosition(i)).startsWith("▶")) {
+                list.setSelection(i)
+                return
+            }
+        }
+    }
+    private fun showCategory(whichIn: Int) {
+        var which = whichIn
+        ensureSettings()
+        if (which < 0 || which > 22) {
+            which = 0
+        }
+        prefs!!.edit().putInt("settingsTab", which).apply()
+        var column: LinearLayout = findViewById(R.id.settings_column)
+        if (column == null) {
+            return
+        }
+        var headers: IntArray = intArrayOf(R.id.sec_play, R.id.sec_list, R.id.sec_draw, R.id.sec_screen, R.id.sec_eq, R.id.sec_app, R.id.sec_pick, R.id.sec_out, R.id.sec_gap, R.id.sec_kind, R.id.sec_mark, R.id.sec_fav, R.id.sec_time, R.id.sec_fx, R.id.sec_order, R.id.sec_gesture, R.id.sec_session, R.id.sec_energy, R.id.sec_guard, R.id.sec_find, R.id.sec_genre, R.id.sec_end, R.id.sec_driver)
+        var tabs: IntArray = intArrayOf(R.id.cat_tab_play, R.id.cat_tab_list, R.id.cat_tab_draw, R.id.cat_tab_screen, R.id.cat_tab_eq, R.id.cat_tab_app, R.id.cat_tab_pick, R.id.cat_tab_out, R.id.cat_tab_gap, R.id.cat_tab_kind, R.id.cat_tab_mark, R.id.cat_tab_fav, R.id.cat_tab_time, R.id.cat_tab_fx, R.id.cat_tab_order, R.id.cat_tab_gesture, R.id.cat_tab_session, R.id.cat_tab_energy, R.id.cat_tab_guard, R.id.cat_tab_find, R.id.cat_tab_genre, R.id.cat_tab_end, R.id.cat_tab_driver)
+        var starts: IntArray = IntArray(headers.size)
+        for (i in 0 until column.getChildCount()) {
+            var id: Int = column.getChildAt(i).getId()
+            for (section in 0 until headers.size) {
+                if (id == headers[section]) {
+                    starts[section] = i
+                }
+            }
+        }
+        var from: Int = starts[which]
+        var to: Int = if (which == headers.size - 1) column.getChildCount() else starts[which + 1]
+        if (to < from) {
+            to = column.getChildCount()
+        }
+        for (i in 0 until column.getChildCount()) {
+            column.getChildAt(i).setVisibility(if (i >= from && i < to) View.VISIBLE else View.GONE)
+        }
+        for (section in 0 until tabs.size) {
+            markButton(tabs[section], section == which)
+        }
+        if (which == 4) {
+            buildEq()
+        }
+    }
+    private fun applyGlow() {
+        if (wave == null) {
+            return
+        }
+        var level: Float = prefs!!.getInt("glow", 100) / 100f
+        var dim: Boolean = prefs!!.getBoolean("dimPause", false) && player != null && !player!!.isPlaying() && !micOn
+        wave!!.setAlpha(if (dim) level * 0.35f else level)
+    }
+    private fun dropQueue() {
+        queueHeld = false
+    }
+    private fun releaseLists() {
+        if (RamPace.keepNames(false)) {
+            return
+        }
+        nameBuf = arrayOfNulls<String>(0)
+        favoriteBuf = BooleanArray(0)
+        queueHeld = false
+        explainQueue.clear()
+        walkQueue.clear()
+        CacheHold.forget()
+    }
+    private fun fillQueue() {
+        if (player == null) {
+            return
+        }
+        var search: EditText = findViewById(R.id.search)
+        if (search == null) {
+            return
+        }
+        var query: String = search.getText().toString().trim()
+        var fromStart: Boolean = prefs!!.getBoolean(PrefKeys.SEEK_START, false)
+        var exact: Boolean = prefs!!.getBoolean(PrefKeys.SEEK_EXACT, false)
+        var matchCase: Boolean = prefs!!.getBoolean(PrefKeys.SEEK_CASE, false)
+        var fold: Boolean = prefs!!.getBoolean(PrefKeys.SEEK_FOLD, false)
+        var rank: Boolean = prefs!!.getBoolean(PrefKeys.SEEK_RANK, false)
+        var labels: ArrayList<String> = ArrayList()
+        var indexes: ArrayList<Int> = ArrayList()
+        var names: java.util.List<String> = player!!.names()
+        var favOnly: Boolean = prefs!!.getBoolean("favOnly", false)
+        markButton(R.id.filter_all, !favOnly)
+        markButton(R.id.filter_fav, favOnly)
+        var favorites: Int = 0
+        for (i in 0 until names.size) {
+            if (player!!.isFavoriteAt(i)) {
+                favorites++
+            }
+        }
+        findViewById(R.id.undo_clear).setVisibility(if (player!!.canUndo()) View.VISIBLE else View.GONE)
+        var count: Int = names.size
+        if (favoriteBuf.size != count) {
+            favoriteBuf = BooleanArray(count)
+        }
+        if (nameBuf.size != count) {
+            nameBuf = arrayOfNulls<String>(count)
+        }
+        var favorite: BooleanArray = favoriteBuf
+        var nameList: Array<String> = nameBuf
+        for (i in 0 until names.size) {
+            nameList[i] = names.get(i)
+            favorite[i] = player!!.isFavoriteAt(i)
+        }
+        var visible: IntArray = QueueFilter.visible(names.size, player!!.index(), favorite, nameList, query, favOnly, prefs!!.getBoolean("hidePlayed", false), prefs!!.getBoolean("pinTrack", true), fromStart, exact, matchCase, fold, rank)
+        for (i in visible) {
+            var name: String = names.get(i)
+            if (i != player!!.index() && prefs!!.getBoolean(PrefKeys.ONLY_FLAC, false) && !FlacWeight.flac(name)) {
+                continue
+            }
+            if (i != player!!.index() && prefs!!.getBoolean(PrefKeys.GENRE_ONLY, false) && GenreRead.word(name).isEmpty()) {
+                continue
+            }
+            labels.add((if (i == player!!.index()) "▶ " else "") + ((i + 1)).toString() + ". " + name + kindSuffix(name) + (if (player!!.isFavoriteAt(i)) "  ★" else ""))
+            indexes.add(i)
+        }
+        var countLine: String = getString(R.string.queue_count, names.size, favorites)
+        if ((fold || rank) && !query.isEmpty()) {
+            countLine = countLine + "  ·  " + (labels.size).toString()
+        } else if (prefs!!.getBoolean(PrefKeys.ONLY_FLAC, false) || prefs!!.getBoolean(PrefKeys.GENRE_ONLY, false)) {
+    countLine = countLine + "  ·  " + (labels.size).toString()
+}
+        (findViewById(R.id.queue_count) as TextView).setText(countLine)
+        var shown: Boolean = false
+        for (at in indexes) {
+            if (at == player!!.index()) {
+                shown = true
+            }
+        }
+        findViewById(R.id.off_list).setVisibility(if (player!!.index() >= 0 && !shown) View.VISIBLE else View.GONE)
+        var mark: Long = QueueMark.start(names.size, player!!.index(), favOnly, query)
+        mark = QueueMark.mix(mark, if (fromStart) 1 else 0)
+        mark = QueueMark.mix(mark, if (exact) 1 else 0)
+        mark = QueueMark.mix(mark, if (matchCase) 1 else 0)
+        mark = QueueMark.mix(mark, if (fold) 1 else 0)
+        mark = QueueMark.mix(mark, if (rank) 1 else 0)
+        mark = QueueMark.mix(mark, if (prefs!!.getBoolean(PrefKeys.ONLY_FLAC, false)) 1 else 0)
+        mark = QueueMark.mix(mark, if (prefs!!.getBoolean(PrefKeys.GENRE_ONLY, false)) 1 else 0)
+        mark = QueueMark.mix(mark, if (prefs!!.getBoolean("hidePicks", false)) 1 else 0)
+        mark = QueueMark.mix(mark, if (prefs!!.getBoolean("hidePlayed", false)) 1 else 0)
+        mark = QueueMark.mix(mark, if (prefs!!.getBoolean("kindRow", false)) 1 else 0)
+        for (label in labels) {
+            mark = QueueMark.mix(mark, label.hashCode())
+        }
+        if (queueHeld && mark == queueMark) {
+            return
+        }
+        queueHeld = true
+        queueMark = mark
+        var list: ListView = findViewById(R.id.list)
+        list.setAdapter(object : BaseAdapter() {
+    override fun getCount(): Int {
+        return labels.size
+    }
+    override fun getItem(position: Int): Any {
+        return labels.get(position)
+    }
+    override fun getItemId(position: Int): Long {
+        return indexes.get(position)
+    }
+    override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
+        var row: View? = if (convert != null) convert else getLayoutInflater().inflate(R.layout.track_row, parent, false)
+        var label: TextView = row.findViewById(R.id.label)
+        var box: CheckBox = row.findViewById(R.id.pick)
+        var at: Int = indexes.get(position)
+        var key: String = player!!.trackKey(at)
+        label.setText(labels.get(position))
+        speak(label, labels.get(position), if (at == player!!.index()) getString(R.string.playing_state) else "", "")
+        var hide: Boolean = prefs!!.getBoolean("hidePicks", false)
+        box.setVisibility(if (hide) View.GONE else View.VISIBLE)
+        speak(box, labels.get(position), "", getString(R.string.pick_hint))
+        box.setOnCheckedChangeListener(null)
+        box.setChecked(picked.contains(key))
+        box.setOnCheckedChangeListener({ button, checked -> 
+    if (checked) {
+        if (prefs!!.getBoolean("onePick", false)) {
+            picked.clear()
+        }
+        picked.add(key)
+        if (prefs!!.getBoolean("sameKind", false) && !prefs!!.getBoolean("onePick", false)) {
+            pickSameKind(at)
+        }
+        if (prefs!!.getBoolean("onePick", false) || prefs!!.getBoolean("sameKind", false)) {
+            ui.post({ 
+    dropQueue()
+    fillQueue()
+})
+        }
+    } else {
+        picked.remove(key)
+    }
+    paintPicked()
+})
+        return row
+    }
+})
+        list.setOnItemClickListener(later({ parent, view, position, id -> 
+    player!!.playIndex(indexes.get(position), true)
+    if (prefs!!.getBoolean("clearPicks", false)) {
+        picked.clear()
+        paintPicked()
+    }
+    if (isPage()) {
+        finish()
+    } else {
+        closeSheet()
+    }
+}))
+        list.setOnItemLongClickListener({ parent, view, position, id -> 
+    ui.post({ 
+    if (isFinishing() || isDestroyed()) {
+        return
+    }
+    var at: Int = indexes.get(position)
+    trackMenu(at)
+})
+    return true
+})
+        paintPicked()
+    }
+    private fun playMenu() {
+        if (!"menu:play".equals(pageName())) {
+            openPage("menu:play")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        showNamed(getString(R.string.play_menu), intArrayOf(R.string.hold_mark, R.string.go_mark, R.string.clear_mark, R.string.copy_time, R.string.from_start, R.string.sleep_off, R.string.next_fav, R.string.time_menu, R.string.process_menu, R.string.volume_menu, R.string.cb_reuse, R.string.cb_lean, R.string.cb_noduck, R.string.gesture_menu), { which -> 
+    if (which == 0) {
+        player!!.holdMark()
+        Toast.makeText(this, R.string.mark_saved, Toast.LENGTH_SHORT).show()
+    } else if (which == 1) {
+    var found: Boolean = player!!.goToMark()
+    Toast.makeText(this, if (found) R.string.mark_back else R.string.mark_missing, Toast.LENGTH_SHORT).show()
+} else if (which == 2) {
+    player!!.clearMark()
+    lastCodec = "\0"
+    paintCodec()
+} else if (which == 3) {
+    copyTitle(clock(player!!.position()) + " / " + clock(player!!.duration()))
+} else if (which == 4) {
+    player!!.restart()
+} else if (which == 5) {
+    player!!.sleep(0)
+} else if (which == 6) {
+    player!!.nextFavorite()
+} else if (which == 7) {
+    timeMenu()
+} else if (which == 8) {
+    processMenu()
+} else if (which == 9) {
+    volumeMenu()
+} else if (which == 10) {
+    flipCheck("reusePlayer", R.id.cb_reuse)
+} else if (which == 11) {
+    flipCheck("leanTick", R.id.cb_lean)
+} else if (which == 12) {
+    flipCheck("noDuck", R.id.cb_noduck)
+} else {
+    gestureMenu()
+}
+})
+    }
+    private fun processMenu() {
+        if (!"menu:process".equals(pageName())) {
+            openPage("menu:process")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        showNamed(getString(R.string.process_menu), intArrayOf(R.string.loud_off, R.string.loud_low, R.string.loud_mid, R.string.loud_high, R.string.cb_mono), { which -> 
+    if (which == 4) {
+        flipCheck("monoMix", R.id.cb_mono)
+        return
+    }
+    player!!.setLoud(which > 0, which)
+    (findViewById(R.id.cb_loud) as CompoundButton).setChecked(which > 0)
+    lastCodec = "\0"
+    paintCodec()
+})
+    }
+    private fun timeMenu() {
+        if (!"menu:time".equals(pageName())) {
+            openPage("menu:time")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        showNamed(if (player!!.sleepLeft() > 0) getString(R.string.sleep_left, player!!.sleepLeft()) else getString(R.string.time_menu), intArrayOf(R.string.sleep_15, R.string.sleep_30, R.string.sleep_60, R.string.sleep_off, R.string.cb_large_time), { which -> 
+    if (which == 0) {
+        player!!.sleep(15)
+    } else if (which == 1) {
+    player!!.sleep(30)
+} else if (which == 2) {
+    player!!.sleep(60)
+} else if (which == 3) {
+    player!!.sleep(0)
+} else {
+    flipCheck("largeTime", R.id.cb_large_time)
+}
+})
+    }
+    private fun favMenu() {
+        if (!"menu:fav".equals(pageName())) {
+            openPage("menu:fav")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        showNamed(getString(R.string.fav_menu), intArrayOf(R.string.next_fav, R.string.pick_favs, R.string.fav_picks, R.string.unfav_picks), { which -> 
+    if (which == 0) {
+        player!!.nextFavorite()
+    } else if (which == 1) {
+    pickFavorites()
+} else if (which == 2) {
+    player!!.favoriteKeys(picked)
+    fillQueue()
+} else {
+    player!!.dropFavoriteKeys(picked)
+    fillQueue()
+}
+})
+    }
+    private fun pickFavorites() {
+        if (player == null) {
+            return
+        }
+        var list: ListView = findViewById(R.id.list)
+        for (i in 0 until list.getCount()) {
+            var row: Int = (list.getItemIdAtPosition(i)).toInt()
+            if (row < 0 || row >= player!!.names().size || !player!!.isFavoriteAt(row)) {
+                continue
+            }
+            var key: String = player!!.trackKey(row)
+            if (!key.isEmpty()) {
+                picked.add(key)
+            }
+        }
+        dropQueue()
+        fillQueue()
+    }
+    private fun trackMenu(at: Int) {
+        var page: String = "track:" + (at).toString()
+        if (!page.equals(pageName())) {
+            openPage(page)
+            return
+        }
+        if (player == null || at < 0 || at >= player!!.names().size) {
+            return
+        }
+        var name: String = player!!.names().get(at)
+        var fav: Boolean = player!!.isFavoriteAt(at)
+        showChoices(name, arrayOf(getString(R.string.move_up), getString(R.string.move_down), getString(if (fav) R.string.unfav else R.string.fav), getString(R.string.play_next), getString(R.string.move_end), getString(R.string.copy_name), getString(R.string.pick_same), getString(R.string.remove)), arrayOf(getString(R.string.d_move_up), getString(R.string.d_move_down), getString(if (fav) R.string.d_unfav else R.string.d_fav), getString(R.string.d_play_next), getString(R.string.d_move_end), getString(R.string.d_copy_name), getString(R.string.d_pick_same), getString(R.string.d_remove)), { which -> 
+    if (which == 0) {
+        player!!.move(at, at - 1)
+    } else if (which == 1) {
+    player!!.move(at, at + 1)
+} else if (which == 2) {
+    player!!.toggleFavoriteAt(at)
+} else if (which == 3) {
+    player!!.playNext(at)
+} else if (which == 4) {
+    player!!.moveToEnd(at)
+} else if (which == 5) {
+    copyTitle(name)
+} else if (which == 6) {
+    picked.add(player!!.trackKey(at))
+    pickSameKind(at)
+    dropQueue()
+    fillQueue()
+} else {
+    player!!.removeAt(at)
+}
+})
+    }
+    private fun queueMenu() {
+        if (!"menu:list".equals(pageName())) {
+            openPage("menu:list")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        showNamed(getString(R.string.list_menu), intArrayOf(R.string.menu_play_picks, R.string.menu_up, R.string.menu_down, R.string.menu_after, R.string.menu_copy, R.string.menu_kind, R.string.back_track, R.string.menu_sort, R.string.menu_reverse, R.string.menu_halt), { which -> 
+    if (which == 0) {
+        playFirstPicked()
+    } else if (which == 1) {
+    player!!.nudgeKeys(picked, -1)
+} else if (which == 2) {
+    player!!.nudgeKeys(picked, 1)
+} else if (which == 3) {
+    player!!.keysAfterCurrent(picked)
+} else if (which == 4) {
+    copyTitle(player!!.title())
+} else if (which == 5) {
+    confirmKeepKind()
+} else if (which == 6) {
+    returnToTrack()
+} else if (which == 7) {
+    player!!.sortByName()
+} else if (which == 8) {
+    player!!.reverse()
+} else {
+    armHalt()
+}
+    fillQueue()
+})
+    }
+    private fun orderMenu() {
+        if (!"menu:order".equals(pageName())) {
+            openPage("menu:order")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        showNamed(getString(R.string.order_menu), intArrayOf(R.string.menu_sort, R.string.menu_reverse, R.string.menu_dedupe, R.string.menu_halt), { which -> 
+    if (which == 0) {
+        player!!.sortByName()
+    } else if (which == 1) {
+    player!!.reverse()
+} else if (which == 2) {
+    player!!.dedupe()
+} else {
+    armHalt()
+}
+    fillQueue()
+})
+    }
+    private fun armHalt() {
+        prefs!!.edit().putBoolean("haltOnce", true).apply()
+        var halt: CompoundButton = findViewById(R.id.cb_halt)
+        if (halt is CompoundButton && !halt.isChecked()) {
+            halt.setChecked(true)
+        }
+    }
+    private fun playFirstPicked() {
+        if (player == null) {
+            return
+        }
+        var list: ListView = findViewById(R.id.list)
+        for (i in 0 until list.getCount()) {
+            var key: String = player!!.trackKey((list.getItemIdAtPosition(i)).toInt())
+            if (picked.contains(key)) {
+                player!!.playKey(key)
+                if (prefs!!.getBoolean("menuClose", false)) {
+                    if (isPage()) {
+                        finish()
+                    } else {
+                        closeSheet()
+                    }
+                }
+                return
+            }
+        }
+    }
+    private fun confirmKeepKind() {
+        if (player == null) {
+            return
+        }
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setMessage(R.string.menu_kind_body).setPositiveButton(R.string.menu_kind, { dialog, which -> 
+    player!!.keepCurrentKind()
+    fillQueue()
+}).setNegativeButton(R.string.not_now, null))
+    }
+    private fun copyTitle(name: String?) {
+        var clipboard: ClipboardManager = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+        if (clipboard == null || name == null) {
+            return
+        }
+        clipboard.setPrimaryClip(ClipData.newPlainText("Halovyn", name))
+    }
+    private fun paintPicked() {
+        var count: TextView = findViewById(R.id.pick_count)
+        if (count != null) {
+            count.setText(getString(R.string.picked, picked.size))
+        }
+    }
+    private fun pickVisible(on: Boolean) {
+        if (player == null) {
+            return
+        }
+        var list: ListView = findViewById(R.id.list)
+        if (!on) {
+            picked.clear()
+        } else {
+            for (i in 0 until list.getCount()) {
+                var key: String = player!!.trackKey((list.getItemIdAtPosition(i)).toInt())
+                if (!key.isEmpty()) {
+                    picked.add(key)
+                }
+            }
+        }
+        for (i in 0 until list.getChildCount()) {
+            var row: View = list.getChildAt(i)
+            var box: CheckBox = row.findViewById(R.id.pick)
+            var pos: Int = list.getPositionForView(row)
+            if (box == null || pos < 0) {
+                continue
+            }
+            var key: String = player!!.trackKey((list.getItemIdAtPosition(pos)).toInt())
+            box.setOnCheckedChangeListener(null)
+            box.setChecked(on && picked.contains(key))
+            box.setOnCheckedChangeListener({ button, checked -> 
+    if (checked) {
+        picked.add(key)
+    } else {
+        picked.remove(key)
+    }
+    paintPicked()
+})
+        }
+        paintPicked()
+    }
+    private fun playlistMenu() {
+        if (!"menu:playlist".equals(pageName())) {
+            openPage("menu:playlist")
+            return
+        }
+        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_delete), { which -> 
+    if (which == 0) {
+        askPlaylistName()
+    } else if (which == 1) {
+    pickPlaylist(true)
+} else {
+    pickPlaylist(false)
+}
+})
+    }
+    private fun askPlaylistName() {
+        if (player == null) {
+            return
+        }
+        var input: EditText = EditText(this)
+        input.setHint(R.string.pl_name)
+        input.setTextColor(0xFFF4F4F5.toInt())
+        input.setHintTextColor(0xFF9A9AA3.toInt())
+        var fieldPad: Int = ((12 * getResources().getDisplayMetrics().density)).toInt()
+        input.setPadding(fieldPad, fieldPad, fieldPad, fieldPad)
+        input.setBackgroundResource(R.drawable.bg_tray)
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.pl_save).setView(input).setPositiveButton(R.string.pl_save, { dialog, which -> 
+    var raw: String = input.getText().toString()
+    var why: Int = FormCheck.why(raw, FormCheck.LIST, false)
+    if (why != FormCheck.OK) {
+        Toast.makeText(this, formMessage(why), Toast.LENGTH_SHORT).show()
+        return
+    }
+    var saved: Int = player!!.savePlaylist(FormCheck.list(raw))
+    var message: Int = if (saved > 0) R.string.pl_saved else if (saved < 0) R.string.pl_limit else R.string.library_empty
+    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+}).setNegativeButton(R.string.not_now, null))
+    }
+    private fun pickPlaylist(open: Boolean) {
+        var page: String = if (open) "menu:plopen" else "menu:pldel"
+        if (!page.equals(pageName())) {
+            openPage(page)
+            return
+        }
+        if (player == null) {
+            return
+        }
+        var names: Array<String> = player!!.playlistNames()
+        if (names.size == 0) {
+            Toast.makeText(this, R.string.pl_empty, Toast.LENGTH_SHORT).show()
+            return
+        }
+        var detail: Array<String?> = arrayOfNulls<String>(names.size)
+        java.util.Arrays.fill(detail, getString(if (open) R.string.d_pl_open_row else R.string.d_pl_delete_row))
+        showChoices(getString(if (open) R.string.pl_open else R.string.pl_delete), names, detail, { which -> 
+    var name: String? = names[which]
+    if (open) {
+        var added: Int = player!!.openPlaylist(name)
+        Toast.makeText(this, getString(R.string.pl_opened, added), Toast.LENGTH_SHORT).show()
+    } else if (player!!.deletePlaylist(name)) {
+    Toast.makeText(this, R.string.pl_removed, Toast.LENGTH_SHORT).show()
+}
+})
+    }
+    private fun returnToTrack() {
+        prefs!!.edit().putBoolean("favOnly", false).apply()
+        var search: EditText = findViewById(R.id.search)
+        if (search != null) {
+            search.setText("")
+        }
+        revealCurrent()
+    }
+    private fun revealCurrent() {
+        if (player == null) {
+            return
+        }
+        if (isPage() && "queue".equals(pageName())) {
+            fillQueue()
+            scrollToCurrent()
+            return
+        }
+        var intent: Intent = Intent(this, PageActivity::class.java)
+        intent.putExtra("page", "queue")
+        intent.putExtra("reveal", true)
+        startActivity(intent)
+        slide(true)
+    }
+    private fun balanceText(value: Int): String {
+        if (value < -8) {
+            return getString(R.string.balance_left)
+        }
+        if (value > 8) {
+            return getString(R.string.balance_right)
+        }
+        return getString(R.string.balance_mid)
+    }
+    private fun jumpMs(): Int {
+        return prefs!!.getInt("jump", 10) * 1000
+    }
+    private fun fillSpinner(row: LinearLayout?, labels: Array<String>?, selectedIn: Int, pick: java.util.function.IntConsumer) {
+        var selected = selectedIn
+        if (row == null || labels == null || labels.size == 0) {
+            return
+        }
+        row.removeAllViews()
+        var spinner: Spinner = Spinner(this, Spinner.MODE_DROPDOWN)
+        var width: Int = if (row.getLayoutParams() != null && row.getLayoutParams().width == ViewGroup.LayoutParams.MATCH_PARENT) ViewGroup.LayoutParams.MATCH_PARENT else dp(320)
+        spinner.setLayoutParams(LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.WRAP_CONTENT))
+        spinner.setMinimumHeight(dp(48))
+        spinner.setBackgroundResource(R.drawable.bg_tray)
+        spinner.setPopupBackgroundResource(R.color.sheet)
+        var adapter: ArrayAdapter<String> = ArrayAdapter(this, R.layout.spin_item, android.R.id.text1, labels)
+        adapter.setDropDownViewResource(R.layout.spin_item)
+        spinner.setAdapter(adapter)
+        if (selected < 0 || selected >= labels.size) {
+            selected = 0
+        }
+        var keep: Int = selected
+        spinner.setOnItemSelectedListener(object : AdapterView.OnItemSelectedListener() {
+    private var shown = keep
+    override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
+        if (position == shown) {
+            return
+        }
+        shown = position
+        pick.accept(position)
+    }
+    override fun onNothingSelected(parent: AdapterView<*>) {
+    }
+})
+        spinner.setSelection(selected)
+        row.addView(spinner)
+        linkLabel(row!!, spinner)
+        if (row.getId() !== View.NO_ID) {
+            var hint: Int = getResources().getIdentifier("d_" + (getResources().getResourceEntryName(row.getId())).toString(), "string", getPackageName())
+            if (hint != 0) {
+                var note: TextView = TextView(this)
+                note.setText(hint)
+                note.setTextColor(0xFFB7B8C2.toInt())
+                note.setTextSize(13)
+                note.setPadding(0, dp(4), 0, 0)
+                row.addView(note)
+                spinner.setContentDescription(getString(hint))
+            }
+        }
+    }
+    private fun chainRow(ids: IntArray) {
+        for (i in 0 until ids.size) {
+            var view: View = findViewById(ids[i])
+            if (view == null) {
+                continue
+            }
+            if (i > 0) {
+                view.setNextFocusLeftId(ids[i - 1])
+            }
+            if (i + 1 < ids.size) {
+                view.setNextFocusRightId(ids[i + 1])
+            }
+        }
+    }
+    private fun chainColumn(column: ViewGroup) {
+        var previous: Int = View.NO_ID
+        for (i in 0 until column.getChildCount()) {
+            var child: View = column.getChildAt(i)
+            if (!(child is SeekBar)) {
+                continue
+            }
+            if (previous != View.NO_ID) {
+                child.setNextFocusUpId(previous)
+                column.findViewById(previous).setNextFocusDownId(child.getId())
+            }
+            previous = child.getId()
+        }
+    }
+    private fun linkLabel(row: View, field: View) {
+        if (!(row.getParent() is ViewGroup)) {
+            return
+        }
+        var parent: ViewGroup = row.getParent() as ViewGroup
+        var index: Int = parent.indexOfChild(row)
+        if (index <= 0 || !(parent.getChildAt(index - 1) is TextView)) {
+            return
+        }
+        var label: TextView = parent.getChildAt(index - 1) as TextView
+        if (field.getId() === View.NO_ID) {
+            field.setId(View.generateViewId())
+        }
+        label.setLabelFor(field.getId())
+        label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO)
+    }
+    private fun buildJumps() {
+        var current: Int = prefs!!.getInt("jump", 10)
+        var back: Button = findViewById(R.id.back10)
+        var fwd: Button = findViewById(R.id.fwd10)
+        if (back != null) {
+            back.setText(getString(R.string.jump_back).replace("10", String.valueOf(current)))
+        }
+        if (fwd != null) {
+            fwd.setText(getString(R.string.jump_fwd).replace("10", String.valueOf(current)))
+        }
+        var values: IntArray = intArrayOf(5, 10, 15, 30)
+        var labels: Array<String> = arrayOf("5s", "10s", "15s", "30s")
+        var selected: Int = 1
+        for (i in 0 until values.size) {
+            if (values[i] == current) {
+                selected = i
+            }
+        }
+        fillSpinner(findViewById(R.id.jumps), labels, selected, { index -> 
+    var seconds: Int = values[index]
+    prefs!!.edit().putInt("jump", seconds).apply()
+    (findViewById(R.id.back10) as Button).setText(getString(R.string.jump_back).replace("10", String.valueOf(seconds)))
+    (findViewById(R.id.fwd10) as Button).setText(getString(R.string.jump_fwd).replace("10", String.valueOf(seconds)))
+})
+    }
+    private fun buildIntros() {
+        var current: Int = prefs!!.getInt("intro", 0)
+        var values: IntArray = intArrayOf(0, 5000, 10000, 15000)
+        var labels: Array<String> = arrayOf("0s", "5s", "10s", "15s")
+        var selected: Int = 0
+        for (i in 0 until values.size) {
+            if (values[i] == current) {
+                selected = i
+            }
+        }
+        fillSpinner(findViewById(R.id.intros), labels, selected, { index -> prefs!!.edit().putInt("intro", values[index]).apply() })
+    }
+    private fun buildOutros() {
+        var current: Int = prefs!!.getInt("outro", 0)
+        var values: IntArray = intArrayOf(0, 5000, 10000, 15000)
+        var labels: Array<String> = arrayOf("0s", "5s", "10s", "15s")
+        var selected: Int = 0
+        for (i in 0 until values.size) {
+            if (values[i] == current) {
+                selected = i
+            }
+        }
+        fillSpinner(findViewById(R.id.outros), labels, selected, { index -> prefs!!.edit().putInt("outro", values[index]).apply() })
+    }
+    private fun buildColors() {
+        var row: LinearLayout = findViewById(R.id.colors)
+        if (row == null) {
+            return
+        }
+        row.removeAllViews()
+        for (i in 0 until COLORS.size) {
+            var swatch: Int = COLORS[i]
+            var dot: Button = Button(this)
+            var params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(48))
+            params.setMarginEnd(dp(6))
+            dot.setLayoutParams(params)
+            dot.setMinWidth(0)
+            dot.setMinimumWidth(0)
+            dot.setMinHeight(dp(48))
+            var pad: Int = dp(12)
+            dot.setPadding(pad, 0, pad, 0)
+            dot.setId(View.generateViewId())
+            dot.setText(COLOR_NAMES[i])
+            dot.setTextSize(12)
+            dot.setAllCaps(false)
+            speak(dot, getString(COLOR_NAMES[i]), if (swatch == color) getString(R.string.color_state) else "", getString(R.string.d_color))
+            var ink: Int = Contrast.ink(swatch)
+            dot.setTextColor(ink)
+            var shape: android.graphics.drawable.GradientDrawable = android.graphics.drawable.GradientDrawable()
+            shape.setCornerRadius(dp(14))
+            shape.setColor(swatch)
+            if (swatch == color) {
+                shape.setStroke(dp(2), ink)
+            }
+            dot.setBackground(shape)
+            click(dot, { v -> 
+    color = swatch
+    prefs!!.edit().putInt("color", color).apply()
+    wave!!.color = color
+    buildColors()
+})
+            row.addView(dot)
+        }
+        for (i in 0 until row.getChildCount()) {
+            var dot: View = row.getChildAt(i)
+            if (i > 0) {
+                dot.setNextFocusLeftId(row.getChildAt(i - 1).getId())
+            }
+            if (i + 1 < row.getChildCount()) {
+                dot.setNextFocusRightId(row.getChildAt(i + 1).getId())
+            }
+            dot.setNextFocusUpId(R.id.mode_rings)
+        }
+        if (row.getChildCount() > 0) {
+            findViewById(R.id.mode_rings).setNextFocusDownId(row.getChildAt(0).getId())
+        }
+    }
+    private fun buildMotions() {
+        var labels: Array<String> = arrayOf(getString(R.string.motion_slide), getString(R.string.motion_fade), getString(R.string.motion_rise))
+        var selected: Int = MotionPace.kind(prefs!!.getInt("motion", MotionPace.SLIDE))
+        fillSpinner(findViewById(R.id.motions), labels, selected, { index -> 
+    prefs!!.edit().putInt("motion", index).apply()
+    paintMotion()
+})
+        var less: Switch = findViewById(R.id.cb_less_motion)
+        if (less != null) {
+            less.setOnCheckedChangeListener(null)
+            less.setChecked(prefs!!.getBoolean("lessMotion", false))
+            less.setOnCheckedChangeListener({ button, checked -> 
+    prefs!!.edit().putBoolean("lessMotion", checked).apply()
+    paintMotion()
+})
+        }
+        paintMotion()
+        paintContrast()
+        paintHue()
+    }
+    private fun paintMotion() {
+        var note: TextView = findViewById(R.id.motion_note)
+        if (note == null) {
+            return
+        }
+        var kind: Int = motionKind()
+        var name: String = if (kind == MotionPace.FADE) getString(R.string.motion_fade) else if (kind == MotionPace.RISE) getString(R.string.motion_rise) else getString(R.string.motion_slide)
+        note.setText(getString(R.string.motion_line, name, MotionPace.token(kind, true), MotionPace.css(MotionPace.curve(kind, true)), MotionPace.enterMs(kind), MotionPace.token(kind, false), MotionPace.css(MotionPace.curve(kind, false)), MotionPace.exitMs(kind)))
+        note.append("\n")
+        note.append(getString(R.string.curve_note, MotionPace.percent(MotionPace.ENTER), MotionPace.percent(MotionPace.EMPH_ENTER), MotionPace.percent(MotionPace.LEGACY)))
+    }
+    private fun paintContrast() {
+        var note: TextView = findViewById(R.id.contrast_note)
+        if (note == null) {
+            return
+        }
+        var text: Double = Contrast.ratio(0xF4F4F5, 0x14141A)
+        var muted: Double = Contrast.ratio(0x9A9AA3, 0x14141A)
+        var track: Double = Contrast.ratio(0x66666A, 0x14141A)
+        var rule: Double = Contrast.ratio(0x66666A, 0x101014)
+        var tone: Double = Contrast.ratio(0x36343B, 0x101014)
+        var edge: Double = Contrast.ratio(0x8E8E98, 0x36343B)
+        note.setText(getString(R.string.contrast_note, one(text), Contrast.grade(text), one(muted), Contrast.grade(muted), one(track), Contrast.grade(track), one(rule), Contrast.grade(rule), one(tone), one(edge), Contrast.grade(edge)))
+    }
+    private fun paintHue() {
+        var note: TextView = findViewById(R.id.hue_note)
+        if (note == null) {
+            return
+        }
+        var accent: Int = 0xC4B5FD
+        var opposite: Int = Hue.complement(accent)
+        var oppositeRatio: Double = Contrast.ratio(opposite, 0x101014)
+        var errorRatio: Double = Contrast.ratio(0xF2C6C6, 0x2A1818)
+        note.setText(getString(R.string.hue_note, Hue.degrees(accent), Hue.hex(opposite), Hue.degrees(opposite), one(oppositeRatio), Contrast.grade(oppositeRatio), Hue.apart(0xE7C56A, accent), Hue.apart(0xF2C6C6, accent), one(errorRatio), Contrast.grade(errorRatio)))
+        paintText()
+    }
+    private fun paintText() {
+        var note: TextView = findViewById(R.id.text_note)
+        if (note == null) {
+            return
+        }
+        note.setText(getString(R.string.text_note, one(Contrast.ratio(0x111113, 0xFF38BAAE.toInt())), one(Contrast.ratio(0xFFF4F4F5.toInt(), 0xFF36343B.toInt())), Hue.apart(0xFF7DDE92.toInt(), 0xFFC4B5FD.toInt())))
+        paintAccess()
+    }
+    private fun paintAccess() {
+        var note: TextView = findViewById(R.id.access_note)
+        if (note == null) {
+            return
+        }
+        var edge: Double = Contrast.ratio(0xC4B5FD, 0x36343B)
+        note.setText(getString(R.string.access_note, AccessRule.ANDROID_TARGET_DP, AccessRule.WCAG_TARGET_PX, one(edge)))
+    }
+    private fun curve(kind: Int, enter: Boolean): android.view.animation.Interpolator {
+        try {
+            var bezier: FloatArray = MotionPace.curve(kind, enter)
+            return android.view.animation.PathInterpolator(bezier[0], bezier[1], bezier[2], bezier[3])
+        } catch (ignored: Throwable) {
+            return android.view.animation.LinearInterpolator()
+        }
+    }
+    private fun buildSpeeds() {
+        var current: Float = prefs!!.getFloat("speed", 1f)
+        var labels: Array<String?> = arrayOfNulls<String>(SPEEDS.size)
+        var selected: Int = 1
+        for (i in 0 until SPEEDS.size) {
+            labels[i] = if (SPEEDS[i] == 1f) "1×" else (SPEEDS[i]).toString() + "×"
+            if (SPEEDS[i] == current) {
+                selected = i
+            }
+        }
+        fillSpinner(findViewById(R.id.speeds), labels, selected, { index -> 
+    prefs!!.edit().putFloat("speed", SPEEDS[index]).apply()
+    if (player != null) {
+        player!!.setSpeed(SPEEDS[index])
+    }
+})
+    }
+    private fun buildSleep() {
+        var labels: Array<String?> = arrayOfNulls<String>(SLEEPS.size)
+        for (i in 0 until SLEEPS.size) {
+            labels[i] = if (SLEEPS[i] == 0) "Off" else (SLEEPS[i]).toString() + " min"
+        }
+        fillSpinner(findViewById(R.id.sleeps), labels, 0, { index -> 
+    if (player != null) {
+        player!!.sleep(SLEEPS[index])
+    }
+})
+    }
+    private fun buildDetails() {
+        var current: Int = prefs!!.getInt("detail", 1)
+        var values: IntArray = intArrayOf(0, 1, 2)
+        var labels: Array<String> = arrayOf(getString(R.string.detail_low), getString(R.string.detail_mid), getString(R.string.detail_high))
+        var selected: Int = 1
+        for (i in 0 until values.size) {
+            if (values[i] == current) {
+                selected = i
+            }
+        }
+        fillSpinner(findViewById(R.id.details), labels, selected, { index -> 
+    prefs!!.edit().putInt("detail", values[index]).apply()
+    if (wave != null) {
+        wave!!.detail = RamPace.detail(values[index], heapMb, miui)
+        wave!!.invalidate()
+    }
+})
+    }
+    private fun buildEq() {
+        var eq: Switch = findViewById(R.id.eq)
+        if (eq == null) {
+            return
+        }
+        var on: Boolean = if (player != null) player!!.eqOn() else prefs!!.getBoolean("eq", false)
+        eq.setOnCheckedChangeListener(null)
+        eq.setChecked(on)
+        eq.setOnCheckedChangeListener({ button, checked -> 
+    if (player != null) {
+        player!!.setEq(checked)
+    } else {
+        prefs!!.edit().putBoolean("eq", checked).apply()
+    }
+    buildEq()
+})
+        var status: TextView = findViewById(R.id.eq_status)
+        if (status == null) {
+            return
+        }
+        if (!on) {
+            status.setText(R.string.eq_off)
+        } else if (player != null && player!!.eqMissing()) {
+    status.setText(R.string.eq_missing)
+} else if (player == null || player!!.bandCount() == 0) {
+    status.setText(R.string.eq_need)
+} else {
+    status.setText("")
+}
+        var presets: LinearLayout = findViewById(R.id.eq_presets)
+        var current: String = if (player != null) player!!.preset() else prefs!!.getString("preset", "flat")
+        var labels: Array<String?> = arrayOfNulls<String>(PRESETS.size)
+        var presetAt: Int = 0
+        for (i in 0 until PRESETS.size) {
+            labels[i] = getString(PRESET_NAMES[i])
+            if (PRESETS[i].equals(current)) {
+                presetAt = i
+            }
+        }
+        fillSpinner(presets, labels, presetAt, { index -> 
+    var id: String? = PRESETS[index]
+    if (player != null) {
+        player!!.setPreset(id)
+    } else {
+        prefs!!.edit().putString("preset", id).apply()
+    }
+})
+        var bands: LinearLayout = findViewById(R.id.eq_bands)
+        bands.removeAllViews()
+        var count: Int = if (player == null) 0 else player!!.bandCount()
+        for (i in 0 until count) {
+            var label: TextView = TextView(this)
+            label.setText(player!!.bandLabel(i))
+            label.setTextColor(0xFF9A9AA3.toInt())
+            bands.addView(label)
+            var bar: SeekBar = SeekBar(this)
+            bar.setId(View.generateViewId())
+            bar.setMax(100)
+            bar.setMinimumHeight(dp(48))
+            bar.setContentDescription(player!!.bandLabel(i))
+            bar.setProgress(player!!.bandProgress(i))
+            bar.setProgressTintList(ColorStateList.valueOf(0xFFF4F4F5.toInt()))
+            bar.setProgressBackgroundTintList(ColorStateList.valueOf(0xFF66666A.toInt()))
+            bar.setThumbTintList(ColorStateList.valueOf(0xFFF4F4F5.toInt()))
+            var band: Int = i
+            bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+    override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+        if (fromUser && player != null) {
+            if (prefs!!.getBoolean("eqLock", false)) {
+                seekBar.setProgress(player!!.bandProgress(band))
+            } else {
+                player!!.setBand(band, progress)
+            }
+        }
+    }
+    override fun onStartTrackingTouch(seekBar: SeekBar) {
+    }
+    override fun onStopTrackingTouch(seekBar: SeekBar) {
+    }
+})
+            bands.addView(bar)
+        }
+        chainColumn(bands)
+        var bass: SeekBar = findViewById(R.id.bass)
+        bass.setOnSeekBarChangeListener(null)
+        bass.setProgress(if (player != null) player!!.bass() else prefs!!.getInt("bass", 0) / 10)
+        bass.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+    override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+        if (fromUser && player != null) {
+            player!!.setBass(progress)
+        } else if (fromUser) {
+    prefs!!.edit().putInt("bass", progress * 10).apply()
+}
+    }
+    override fun onStartTrackingTouch(seekBar: SeekBar) {
+    }
+    override fun onStopTrackingTouch(seekBar: SeekBar) {
+    }
+})
+        var space: SeekBar = findViewById(R.id.space)
+        space.setOnSeekBarChangeListener(null)
+        space.setProgress(if (player != null) player!!.space() else prefs!!.getInt("space", 0) / 10)
+        space.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+    override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+        if (fromUser && player != null) {
+            player!!.setSpace(progress)
+        } else if (fromUser) {
+    prefs!!.edit().putInt("space", progress * 10).apply()
+}
+    }
+    override fun onStartTrackingTouch(seekBar: SeekBar) {
+    }
+    override fun onStopTrackingTouch(seekBar: SeekBar) {
+    }
+})
+        var echoes: LinearLayout = findViewById(R.id.echoes)
+        echoes.removeAllViews()
+        var echoValues: IntArray = intArrayOf(0, 1, 2, 3, 5)
+        var echoNames: IntArray = intArrayOf(R.string.echo_off, R.string.echo_small, R.string.echo_medium, R.string.echo_large, R.string.echo_hall)
+        var selected: Short = if (player != null) player!!.reverb() else (prefs!!.getInt("reverb", 0)).toShort()
+        for (i in 0 until echoValues.size) {
+            var value: Short = (echoValues[i]).toShort()
+            var button: Button = Button(this)
+            button.setId(View.generateViewId())
+            button.setText(echoNames[i])
+            button.setAllCaps(false)
+            button.setTextColor(0xFFF4F4F5.toInt())
+            button.setMinHeight(dp(48))
+            button.setMinimumHeight(dp(48))
+            var chosen: Boolean = value == selected
+            var shape: android.graphics.drawable.GradientDrawable = android.graphics.drawable.GradientDrawable()
+            shape.setCornerRadius(dp(14))
+            shape.setColor(if (chosen) 0xFF3A3348.toInt() else 0xFF36343B.toInt())
+            shape.setStroke(if (chosen) dp(2) else 0, 0xFFC4B5FD.toInt())
+            button.setBackground(shape)
+            speak(button, getString(echoNames[i]), if (chosen) getString(R.string.state_on) else "", "")
+            click(button, { v -> 
+    if (player != null) {
+        player!!.setReverb(value)
+    } else {
+        prefs!!.edit().putInt("reverb", value).apply()
+    }
+    buildEq()
+})
+            echoes.addView(button)
+        }
+        for (i in 0 until echoes.getChildCount()) {
+            var button: View = echoes.getChildAt(i)
+            if (i > 0) {
+                button.setNextFocusLeftId(echoes.getChildAt(i - 1).getId())
+            }
+            if (i + 1 < echoes.getChildCount()) {
+                button.setNextFocusRightId(echoes.getChildAt(i + 1).getId())
+            }
+        }
+    }
+    private fun setMode(next: Int) {
+        mode = next
+        prefs!!.edit().putInt("mode", mode).apply()
+        if (wave != null) {
+            wave!!.mode = mode
+            wave!!.postInvalidateOnAnimation()
+        }
+        paintModes()
+    }
+    private fun paintModes() {
+        paintChoice(R.id.mode_bars, mode == 0, false)
+        paintChoice(R.id.mode_circle, mode == 1, false)
+        paintChoice(R.id.mode_rings, mode == 2, false)
+    }
+    private fun paintMode(id: Int, on: Boolean) {
+        paintChoice(id, on, false)
+    }
+    private fun markButton(id: Int, on: Boolean) {
+        var view: View = findViewById(id)
+        if (view == null) {
+            return
+        }
+        view.setAlpha(1f)
+        paintChoice(id, on, false)
+    }
+    private fun paintChoice(id: Int, on: Boolean, both: Boolean) {
+        var view: TextView = findViewById(id)
+        if (view == null) {
+            return
+        }
+        var shape: android.graphics.drawable.GradientDrawable = android.graphics.drawable.GradientDrawable()
+        shape.setCornerRadius(14f * getResources().getDisplayMetrics().density)
+        shape.setColor(if (on) 0xFF3A3348.toInt() else 0xFF36343B.toInt())
+        shape.setStroke(if (on) dp(2) else 0, 0xFFC4B5FD.toInt())
+        view.setBackground(shape)
+        view.setTextColor(0xFFF4F4F5.toInt())
+        if (Build.VERSION.SDK_INT >= 26) {
+            view.setDefaultFocusHighlightEnabled(true)
+        }
+        view.setOnFocusChangeListener({ v, focused -> shape.setStroke(if ((on || focused)) dp(2) else 0, 0xFFC4B5FD.toInt()) })
+        var state: String = if (on) getString(R.string.state_on) else if (both) getString(R.string.state_off) else ""
+        speak(view, view.getText().toString(), state, "")
+    }
+    private fun speak(view: View?, name: String, state: String?, hint: String?) {
+        if (view == null) {
+            return
+        }
+        view.setContentDescription(name)
+        if (Build.VERSION.SDK_INT >= 30) {
+            view.setStateDescription(if (state == null) "" else state)
+        }
+        if (view.getAccessibilityDelegate() != null) {
+            return
+        }
+        view.setAccessibilityDelegate(object : View.AccessibilityDelegate() {
+    override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(host, info)
+        info.setContentDescription(host.getContentDescription())
+        if (Build.VERSION.SDK_INT >= 26 && hint != null && !hint.isEmpty()) {
+            info.setHintText(hint)
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            info.setStateDescription(host.getStateDescription())
+        }
+    }
+})
+    }
+    private fun paintToggle(id: Int, on: Boolean) {
+        var view: View = findViewById(id)
+        if (view == null) {
+            return
+        }
+        view.setAlpha(1f)
+        paintChoice(id, on, true)
+    }
+    private fun openFiles() {
+        var intent: Intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+        intent.addCategory(Intent.CATEGORY_OPENABLE)
+        intent.setType("audio/*")
+        intent.putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("audio/*", "audio/flac", "audio/x-flac", "application/flac", "application/x-flac", "audio/mpeg", "audio/mp4", "audio/aac", "audio/ogg", "audio/wav", "audio/x-wav", "audio/aiff", "audio/x-aiff", "audio/alac", "audio/dsd", "audio/x-dsf", "audio/x-dff", "application/dsd"))
+        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+        intent.addFlags((Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION))
+        startActivityForResult(intent, PICK)
+    }
+    private fun libraryAllowed(): Boolean {
+        var permission: String = if (ApiFloor.readAudio(Build.VERSION.SDK_INT)) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
+        return ContextCompat.checkSelfPermission(this, permission) === PackageManager.PERMISSION_GRANTED
+    }
+    private fun openLibrary() {
+        if (player == null) {
+            return
+        }
+        if (!libraryAllowed()) {
+            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.library_title).setMessage(R.string.library_body).setPositiveButton(R.string.allow, { dialog, which -> ActivityCompat.requestPermissions(this, arrayOf(if (ApiFloor.readAudio(Build.VERSION.SDK_INT)) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE), LIBRARY) }).setNegativeButton(R.string.not_now, null))
+            return
+        }
+        chooseLibrary()
+    }
+    private fun chooseLibrary() {
+        if (player == null || loadingLibrary) {
+            return
+        }
+        loadingLibrary = true
+        player!!.libraryAlbums({ albums -> 
+    loadingLibrary = false
+    if (albums.isEmpty()) {
+        Toast.makeText(this, R.string.library_empty, Toast.LENGTH_SHORT).show()
+        return
+    }
+    var items: Array<CharSequence?> = arrayOfNulls<CharSequence>(albums.size + 1)
+    items[0] = getString(R.string.library_all)
+    for (i in 0 until albums.size) {
+        items[i + 1] = albums.get(i)
+    }
+    showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.library_pick).setItems(items, { dialog, which -> loadLibrary(if (which == 0) null else albums.get(which - 1)) }).setNegativeButton(R.string.not_now, null))
+})
+    }
+    private fun loadLibrary(album: String) {
+        if (player == null || loadingLibrary) {
+            return
+        }
+        loadingLibrary = true
+        player!!.addLibrary(album, { added -> 
+    loadingLibrary = false
+    Toast.makeText(this, if (added > 0) getString(R.string.library_added, added) else getString(R.string.library_empty), Toast.LENGTH_SHORT).show()
+})
+    }
+    override fun onActivityResult(request: Int, result: Int, data: Intent?) {
+        super.onActivityResult(request, result, data!!)
+        if (request != PICK || result != RESULT_OK || data == null || player == null) {
+            return
+        }
+        var clip: ArrayList<String> = ArrayList()
+        if (data.getClipData() != null) {
+            var set: ClipData = data.getClipData()
+            for (i in 0 until set.getItemCount()) {
+                var uri: Uri = set.getItemAt(i).getUri()
+                if (uri == null && set.getItemAt(i).getIntent() != null) {
+                    uri = set.getItemAt(i).getIntent().getData()
+                }
+                if (uri != null) {
+                    clip.add(uri.toString())
+                }
+            }
+        }
+        var extra: ArrayList<String> = ArrayList()
+        for (uri in streamUris(data!!)) {
+            if (uri != null) {
+                extra.add(uri.toString())
+            }
+        }
+        var picked: Array<String> = PickList.merge(clip.toArray(arrayOfNulls<String>(0)), if (data.getData() == null) null else data.getData().toString(), extra.toArray(arrayOfNulls<String>(0)))
+        var uris: ArrayList<Uri> = ArrayList()
+        for (raw in picked) {
+            uris.add(Uri.parse(raw))
+        }
+        player!!.add(uris)
+        closeSheet()
+    }
+    private fun streamUris(data: Intent): ArrayList<Uri> {
+        var out: ArrayList<Uri> = ArrayList()
+        try {
+            var list: ArrayList<Uri> = data.getParcelableArrayListExtra(Intent.EXTRA_STREAM)
+            if (list != null) {
+                out.addAll(list)
+            } else {
+                var one: Uri = data.getParcelableExtra(Intent.EXTRA_STREAM)
+                if (one != null) {
+                    out.add(one)
+                }
+            }
+        } catch (ignored: RuntimeException) {
+        }
+        return out
+    }
+    private fun askCapture() {
+        if (askedCapture || micOn) {
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) === PackageManager.PERMISSION_GRANTED) {
+            return
+        }
+        askedCapture = true
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setMessage(R.string.capture_body).setPositiveButton(R.string.allow, { dialog, which -> ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), CAPTURE) }).setNegativeButton(R.string.not_now, { dialog, which -> captureDenied = true }))
+    }
+    private fun askMic() {
+        if (micOn) {
+            stopMic()
+            applyVoiceGesture()
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !== PackageManager.PERMISSION_GRANTED) {
+            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.mic).setMessage(R.string.mic_body).setPositiveButton(R.string.allow, { dialog, which -> ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), MIC) }).setNegativeButton(R.string.not_now, null))
+            return
+        }
+        startMic()
+    }
+    override fun onRequestPermissionsResult(request: Int, permissions: Array<String>, results: IntArray) {
+        super.onRequestPermissionsResult(request, permissions, results)
+        if (request == MIC) {
+            if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+                startMic()
+            } else {
+                sayMicDenied()
+            }
+        }
+        if (request == CAPTURE) {
+            captureDenied = results.size == 0 || results[0] != PackageManager.PERMISSION_GRANTED
+            if (!captureDenied && player != null) {
+                player!!.visuals(true)
+            } else {
+                sayMicDenied()
+            }
+        }
+        if (request == LIBRARY) {
+            if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+                chooseLibrary()
+            } else {
+                Toast.makeText(this, R.string.library_denied, Toast.LENGTH_SHORT).show()
+            }
+        }
+        if (request == VOICE) {
+            if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+                hearCommand()
+            } else {
+                sayMicDenied()
+            }
+        }
+        if (request == GESTURE) {
+            if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+                applyVoiceGesture()
+            } else {
+                (findViewById(R.id.cb_voice_gesture) as CompoundButton).setChecked(false)
+                sayMicDenied()
+            }
+        }
+    }
+    private fun sayMicDenied() {
+        Toast.makeText(this, R.string.mic_denied, Toast.LENGTH_LONG).show()
+    }
+    private val micLock = Any()
+    private fun startMic() {
+        stopVoiceGesture()
+        if (player != null && player!!.isPlaying()) {
+            player!!.pause()
+        }
+        synchronized(micLock) {
+            if (micOn) {
+                return
+            }
+            micOn = true
+        }
+        var boost: Float = if (player == null) 1.15f else player!!.sensitivity()
+        micThread = Thread({ runMic(boost) }, "halovyn-mic")
+        micThread!!.setDaemon(true)
+        micThread!!.start()
+    }
+    private fun runMic(boost: Float) {
+        var rate: Int = 44100
+        var min: Int = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        if (min <= 0) {
+            synchronized(micLock) {
+                micOn = false
+            }
+            return
+        }
+        var record: AudioRecord? = null
+        try {
+            record = AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, min * 2)
+        } catch (ignored: SecurityException) {
+            synchronized(micLock) {
+                micOn = false
+            }
+            return
+        }
+        if (record.getState() !== AudioRecord.STATE_INITIALIZED) {
+            record.release()
+            synchronized(micLock) {
+                micOn = false
+            }
+            return
+        }
+        synchronized(micLock) {
+            if (!micOn) {
+                record.release()
+                return
+            }
+            mic = record
+        }
+        try {
+            record.startRecording()
+        } catch (ignored: IllegalStateException) {
+            stopMic()
+            return
+        }
+        ui.post(this::render)
+        var buffer: ShortArray = ShortArray(2048)
+        var next: FloatArray = FloatArray(48)
+        while (micOn && record.getRecordingState() === AudioRecord.RECORDSTATE_RECORDING) {
+            var read: Int = record.read(buffer, 0, buffer.size)
+            if (read <= 0) {
+                continue
+            }
+            var chunk: Int = Math.max(1, read / next.size)
+            for (i in 0 until next.size) {
+                var sum: Double = (0).toDouble()
+                var from: Int = i * chunk
+                var to: Int = Math.min(read, from + chunk)
+                for (s in from until to) {
+                    sum += (buffer[s]).toDouble() * (buffer[s]).toDouble()
+                }
+                var rms: Float = (Math.sqrt(sum / (Math.max(1, to - from)).toDouble())).toFloat() / 8000f * boost
+                next[i] = Math.max(0f, Math.min(1f, rms))
+            }
+            if (wave != null) {
+                wave!!.push(next)
+            }
+            var gap: Int = BatteryPace.micGapMs(true, batPct, batCharging, prefs!!.getBoolean("batterySaver", false))
+            if (gap > 0) {
+                try {
+                    Thread.sleep(gap)
+                } catch (ignored: InterruptedException) {
+                    Thread.currentThread().interrupt()
+                    return
+                }
+            }
+        }
+    }
+    private fun stopMic() {
+        var current: AudioRecord? = null
+        synchronized(micLock) {
+            micOn = false
+            current = mic!!
+            mic = null
+        }
+        if (current == null) {
+            return
+        }
+        try {
+            current.stop()
+        } catch (ignored: IllegalStateException) {
+        }
+        current.release()
+    }
+    private fun render() {
+        if (player == null || title == null || empty == null) {
+            return
+        }
+        try {
+            var starting: Boolean = player!!.phase() == 1 && !player!!.isPlaying()
+            var playing: Boolean = player!!.isPlaying()
+            title!!.setText(NameEnd.show(player!!.title(), player!!.fileEnd(), prefs!!.getBoolean(PrefKeys.SHOW_EXT, false)))
+            if (!starting) {
+                (findViewById(R.id.play) as Button).setText(if (playing) R.string.pause else R.string.play)
+                (findViewById(R.id.fav) as Button).setText(if (player!!.favorite()) R.string.unfav else R.string.fav)
+            }
+            noteTrack()
+            markPlaying()
+            empty!!.setVisibility(if (!micOn && player!!.count() == 0) View.VISIBLE else View.GONE)
+            var repeat: Int = player!!.repeatMode()
+            (findViewById(R.id.repeat) as Button).setText(if (repeat == 1) R.string.repeat_all else if (repeat == 2) R.string.repeat_one else R.string.repeat_off)
+            paintHalt()
+            if (playing) {
+                askCapture()
+            }
+            findViewById(R.id.shuffle).setAlpha(1f)
+            findViewById(R.id.repeat).setAlpha(1f)
+            findViewById(R.id.mic).setAlpha(1f)
+            paintToggle(R.id.shuffle, player!!.shuffle())
+            paintToggle(R.id.repeat, repeat != 0)
+            paintToggle(R.id.mic!!, micOn)
+            if (prefs!!.getBoolean(PrefKeys.LOCK_SHUFFLE, false)) {
+                findViewById(R.id.shuffle).setAlpha(0.45f)
+            }
+            if (prefs!!.getBoolean(PrefKeys.LOCK_REPEAT, false)) {
+                findViewById(R.id.repeat).setAlpha(0.45f)
+            }
+            applyWake()
+            applyGlow()
+            if (!starting) {
+                paintState()
+                paintFault()
+                paintTime()
+            }
+            if (findViewById(R.id.queue_page) != null && findViewById(R.id.queue_page).getVisibility() === View.VISIBLE) {
+                fillQueue()
+            }
+            followRow()
+        } catch (ignored: Throwable) {
+        }
+    }
+    private fun chooseMix(sec: Int) {
+        prefs!!.edit().putInt("mixSec", sec).putBoolean("mix", true).apply()
+        var box: CompoundButton = findViewById(R.id.cb_mix)
+        if (box != null && !box.isChecked()) {
+            box.setChecked(true)
+        }
+        paintMixTime()
+    }
+    private fun paintMixTime() {
+        var ids: IntArray = intArrayOf(R.id.mix_3, R.id.mix_6, R.id.mix_9, R.id.mix_12)
+        var secs: IntArray = intArrayOf(3, 6, 9, 12)
+        var chosen: Int = prefs!!.getInt("mixSec", 6)
+        if (chosen != 3 && chosen != 6 && chosen != 9 && chosen != 12) {
+            chosen = 6
+        }
+        var hint: String = getString(R.string.d_mix_time)
+        for (i in 0 until ids.size) {
+            var button: Button = findViewById(ids[i])
+            if (button == null) {
+                continue
+            }
+            var label: String = getString(R.string.mix_sec, secs[i])
+            button.setText(label)
+            button.setContentDescription((getString(R.string.mix_time)).toString() + ". " + label + ". " + hint)
+            paintChoice(ids[i], secs[i] == chosen, true)
+        }
+    }
+    private fun paintHalt() {
+        if (!settingsReady) {
+            return
+        }
+        var box: View = findViewById(R.id.cb_halt)
+        if (!(box is CompoundButton)) {
+            return
+        }
+        var halt: CompoundButton = box as CompoundButton
+        var armed: Boolean = prefs!!.getBoolean("haltOnce", false)
+        if (halt.isChecked() != armed) {
+            halt.setChecked(armed)
+        }
+    }
+    private var lastFault = ""
+    private fun paintFault() {
+        if (player == null) {
+            return
+        }
+        var box: LinearLayout = findViewById(R.id.fault_box)
+        var name: String = player!!.faultName()
+        if (name.isEmpty()) {
+            if (box.getVisibility() !== View.GONE) {
+                box.setVisibility(View.GONE)
+            }
+            lastFault = ""
+            return
+        }
+        var code: String = player!!.faultCode()
+        var detail: String = player!!.faultDetail()
+        var stamp: String = name + "\n" + code + "\n" + detail
+        if (stamp.equals(lastFault) && box.getVisibility() === View.VISIBLE) {
+            return
+        }
+        lastFault = stamp
+        var reason: Int = if ("open".equals(code)) R.string.fault_open else if ("gone".equals(code)) R.string.fault_gone else if ("decode".equals(code)) R.string.fault_decode else if ("dsd".equals(code)) R.string.fault_dsd else if ("aac".equals(code)) R.string.fault_aac else if ("start".equals(code)) R.string.fault_start else if ("focus".equals(code)) R.string.fault_focus else R.string.fault_read
+        (findViewById(R.id.fault_title) as TextView).setText(getString(R.string.fault_title, name))
+        (findViewById(R.id.fault_reason) as TextView).setText(if (detail.isEmpty()) getString(reason) else (getString(reason)).toString() + "\n" + detail)
+        box.setVisibility(View.VISIBLE)
+    }
+    private fun gestureMenu() {
+        if (!"menu:gesture".equals(pageName())) {
+            openPage("menu:gesture")
+            return
+        }
+        showNamed(getString(R.string.gesture_menu), intArrayOf(R.string.cb_wave_tap, R.string.cb_wave_swipe, R.string.cb_wave_double, R.string.cb_wave_hold, R.string.cb_wave_volume, R.string.cb_wave_two, R.string.cb_skip_toast, R.string.cb_title_copy, R.string.cb_soft, R.string.cb_voice, R.string.cb_note_actions, R.string.cb_voice_gesture, R.string.cb_haptic, R.string.voice_phrases, R.string.voice_listen), { which -> 
+    if (which == 0) {
+        flipCheck("waveTap", R.id.cb_wave_tap)
+    } else if (which == 1) {
+    flipCheck("waveSwipe", R.id.cb_wave_swipe)
+} else if (which == 2) {
+    flipCheck("waveDouble", R.id.cb_wave_double)
+} else if (which == 3) {
+    flipCheck("waveHold", R.id.cb_wave_hold)
+} else if (which == 4) {
+    flipCheck("waveVolume", R.id.cb_wave_volume)
+} else if (which == 5) {
+    flipCheck("waveTwo", R.id.cb_wave_two)
+} else if (which == 6) {
+    flipCheck("skipToast", R.id.cb_skip_toast)
+} else if (which == 7) {
+    flipCheck("titleCopy", R.id.cb_title_copy)
+} else if (which == 8) {
+    flipCheck("softTheme", R.id.cb_soft)
+} else if (which == 9) {
+    flipCheck("voiceCmd", R.id.cb_voice)
+} else if (which == 10) {
+    flipCheck("noteActions", R.id.cb_note_actions)
+} else if (which == 11) {
+    flipCheck("voiceGesture", R.id.cb_voice_gesture)
+} else if (which == 12) {
+    flipCheck("hapticSkip", R.id.cb_haptic)
+} else if (which == 13) {
+    openPage("cat:15")
+} else {
+    hearCommand()
+}
+})
+    }
+    private fun applyGestures() {
+        if (wave == null) {
+            return
+        }
+        var tap: Boolean = prefs!!.getBoolean("waveTap", false)
+        var swipe: Boolean = prefs!!.getBoolean("waveSwipe", false)
+        var doubled: Boolean = prefs!!.getBoolean("waveDouble", false)
+        var hold: Boolean = prefs!!.getBoolean("waveHold", false)
+        var volume: Boolean = prefs!!.getBoolean("waveVolume", false)
+        var two: Boolean = prefs!!.getBoolean("waveTwo", false)
+        if (!tap && !swipe && !doubled && !hold && !volume && !two) {
+            wave!!.setOnTouchListener(null)
+            wave!!.setOnClickListener(null)
+            wave!!.setClickable(false)
+            return
+        }
+        if (waveGestures == null) {
+            waveGestures = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+    override fun onDown(event: MotionEvent): Boolean {
+        return true
+    }
+    override fun onSingleTapConfirmed(event: MotionEvent): Boolean {
+        if (!prefs!!.getBoolean("waveTap", false) || player == null) {
+            return false
+        }
+        player!!.toggle()
+        return true
+    }
+    override fun onDoubleTap(event: MotionEvent): Boolean {
+        if (!prefs!!.getBoolean("waveDouble", false) || player == null) {
+            return false
+        }
+        player!!.toggleFavorite()
+        return true
+    }
+    override fun onLongPress(event: MotionEvent) {
+        if (!prefs!!.getBoolean("waveHold", false) || player == null) {
+            return
+        }
+        player!!.holdMark()
+        Toast.makeText(this@MainActivity, R.string.mark_saved, Toast.LENGTH_SHORT).show()
+    }
+    override fun onFling(start: MotionEvent?, end: MotionEvent?, velocityX: Float, velocityY: Float): Boolean {
+        if (gestureSent || player == null || start == null || end == null) {
+            return gestureSent
+        }
+        var kind: Int = GestureRead.fling(end.getX() - start.getX(), end.getY() - start.getY(), dp(64))
+        if (applyKind(kind, false)) {
+            gestureSent = true
+            return true
+        }
+        return false
+    }
+})
+        }
+        wave!!.setClickable(true)
+        wave!!.setOnClickListener(null)
+        wave!!.setOnTouchListener({ view, event -> 
+    var action: Int = event.getActionMasked()
+    if (action == MotionEvent.ACTION_DOWN) {
+        gestureSent = false
+        gestureX = event.getX()
+        gestureY = event.getY()
+        gestureAt = event.getEventTime()
+    }
+    if (prefs!!.getBoolean("waveTwo", false) && player != null) {
+        if (action == MotionEvent.ACTION_POINTER_DOWN && event.getPointerCount() >= 2) {
+            twoDown = true
+            twoStart = event.getX(0)
+            twoAt = event.getEventTime()
+        } else if (twoDown && (action == MotionEvent.ACTION_POINTER_UP || action == MotionEvent.ACTION_UP)) {
+    var dx: Float = event.getX(0) - twoStart
+    var dt: Float = Math.max(1f, (event.getEventTime() - twoAt).toFloat())
+    twoDown = false
+    var kind: Int = GestureRead.early(dx, 0f, dp(64), Math.abs(dx) / dt * 1000f)
+    if (!gestureSent && applyKind(kind, true)) {
+        gestureSent = true
+    }
+    return true
+}
+    }
+    if (action == MotionEvent.ACTION_UP && !gestureSent) {
+        var dt: Float = Math.max(1f, (event.getEventTime() - gestureAt).toFloat())
+        var dx: Float = event.getX() - gestureX
+        var dy: Float = event.getY() - gestureY
+        var speed: Float = (((Math.hypot((dx).toDouble(), (dy).toDouble()) / dt).toDouble() * 1000.0)).toFloat()
+        if (applyKind(GestureRead.early(dx, dy, dp(64), speed), false)) {
+            gestureSent = true
+        }
+    }
+    return waveGestures!!.onTouchEvent(event)
+})
+    }
+    private fun applyKind(kind: Int, two: Boolean): Boolean {
+        if (player == null || kind == GestureRead.NONE) {
+            return false
+        }
+        if (kind == GestureRead.NEXT || kind == GestureRead.PREV) {
+            if (two) {
+                if (!prefs!!.getBoolean("waveTwo", false)) {
+                    return false
+                }
+            } else if (!prefs!!.getBoolean("waveSwipe", false)) {
+    return false
+}
+            if (kind == GestureRead.NEXT) {
+                player!!.next()
+            } else {
+                player!!.previous()
+            }
+            saySkip()
+            return true
+        }
+        if (!two && (kind == GestureRead.UP || kind == GestureRead.DOWN) && prefs!!.getBoolean("waveVolume", false)) {
+            player!!.setVolume(player!!.volume() + (if (kind == GestureRead.UP) 0.08f else -0.08f))
+            return true
+        }
+        return false
+    }
+    private fun applyTheme() {
+        var soft: Boolean = prefs!!.getBoolean("softTheme", false) || !prefs!!.getBoolean("darkMode", true)
+        var root: View = findViewById(R.id.root)
+        var sheet: View = findViewById(R.id.sheet)
+        var playerBox: View = findViewById(R.id.player)
+        if (root != null) {
+            root.setBackgroundColor(if (soft) 0xFF16131C.toInt() else 0xFF07070B.toInt())
+        }
+        if (sheet != null) {
+            sheet.setBackgroundColor(if (soft) 0xFF1C1824.toInt() else 0xFF101014.toInt())
+        }
+        if (playerBox == null) {
+            return
+        }
+        if (!soft) {
+            playerBox.setBackgroundResource(R.drawable.bg_panel)
+            return
+        }
+        var panel: GradientDrawable = GradientDrawable()
+        panel.setColor(0xFF262230.toInt())
+        panel.setCornerRadii(floatArrayOf((dp(28)).toFloat(), (dp(28)).toFloat(), (dp(28)).toFloat(), (dp(28)).toFloat(), (0).toFloat(), (0).toFloat(), (0).toFloat(), (0).toFloat()))
+        playerBox.setBackground(panel)
+    }
+    private fun applyVoiceGesture() {
+        if (!prefs!!.getBoolean("voiceGesture", false) || isPage() || micOn) {
+            stopVoiceGesture()
+            return
+        }
+        if (voiceHold) {
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !== PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), GESTURE)
+            return
+        }
+        var rate: Int = 8000
+        var min: Int = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        if (min <= 0) {
+            return
+        }
+        try {
+            voiceMic = AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, 320 * 2))
+        } catch (ignored: SecurityException) {
+            return
+        }
+        if (voiceMic!!.getState() !== AudioRecord.STATE_INITIALIZED) {
+            voiceMic!!.release()
+            voiceMic = null
+            return
+        }
+        voiceHold = true
+        voiceWasLoud = false
+        voiceBurst = (0).toLong()
+        voiceGap = BatteryPace.voiceSleepMs(prefs!!.getBoolean("batterySaver", false), batteryPercent(), charging())
+        voiceMic!!.startRecording()
+        var record: AudioRecord? = voiceMic
+        voiceThread = Thread({ 
+    var buffer: ShortArray = ShortArray(320)
+    while (voiceHold && record.getRecordingState() === AudioRecord.RECORDSTATE_RECORDING) {
+        var read: Int = record.read(buffer, 0, buffer.size)
+        if (read <= 0) {
+            continue
+        }
+        var sum: Double = (0).toDouble()
+        for (i in 0 until read) {
+            sum += (buffer[i]).toDouble() * (buffer[i]).toDouble()
+        }
+        var rms: Double = Math.sqrt(sum / (read).toDouble())
+        var loud: Boolean = VoiceGesture.loud(rms, 2200)
+        var kind: Int = VoiceGesture.hear(loud, voiceWasLoud, android.os.SystemClock.uptimeMillis(), voiceBurst, 700)
+        voiceWasLoud = loud
+        if (kind == VoiceGesture.TAP) {
+            voiceBurst = android.os.SystemClock.uptimeMillis()
+        } else if (kind == VoiceGesture.SKIP) {
+    voiceBurst = (0).toLong()
+}
+        if (kind != VoiceGesture.NONE) {
+            ui.post({ 
+    if (player == null) {
+        return
+    }
+    if (kind == VoiceGesture.SKIP) {
+        player!!.next()
+        saySkip()
+    } else {
+        player!!.toggle()
+    }
+})
+        }
+        var gap: Int = voiceGap
+        if (gap > 0) {
+            try {
+                Thread.sleep(gap)
+            } catch (ignored: InterruptedException) {
+                Thread.currentThread().interrupt()
+                return
+            }
+        }
+    }
+}, "halovyn-voice")
+        voiceThread!!.setDaemon(true)
+        voiceThread!!.start()
+    }
+    private fun stopVoiceGesture() {
+        voiceHold = false
+        if (voiceMic == null) {
+            return
+        }
+        try {
+            voiceMic!!.stop()
+        } catch (ignored: IllegalStateException) {
+        }
+        voiceMic!!.release()
+        voiceMic = null
+    }
+    private fun hearCommand() {
+        if (!prefs!!.getBoolean("voiceCmd", false)) {
+            Toast.makeText(this, R.string.voice_off, Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !== PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), VOICE)
+            return
+        }
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            Toast.makeText(this, R.string.voice_miss, Toast.LENGTH_SHORT).show()
+            return
+        }
+        stopVoiceGesture()
+        voiceDone = false
+        if (ear == null) {
+            try {
+                ear = SpeechRecognizer.createSpeechRecognizer(this)
+            } catch (ignored: RuntimeException) {
+                Toast.makeText(this, R.string.voice_miss, Toast.LENGTH_SHORT).show()
+                return
+            }
+        }
+        try {
+            ear!!.stopListening()
+        } catch (ignored: RuntimeException) {
+        }
+        ear!!.setRecognitionListener(object : RecognitionListener() {
+    override fun onReadyForSpeech(params: Bundle) {
+    }
+    override fun onBeginningOfSpeech() {
+    }
+    override fun onRmsChanged(rmsdB: Float) {
+    }
+    override fun onBufferReceived(buffer: ByteArray) {
+    }
+    override fun onEndOfSpeech() {
+    }
+    override fun onError(error: Int) {
+        if (voiceDone) {
+            applyVoiceGesture()
+            return
+        }
+        var kind: String = Hear.error(error)
+        var text: Int = if ("timeout".equals(kind)) R.string.voice_timeout else if ("busy".equals(kind)) R.string.voice_busy else R.string.voice_miss
+        Toast.makeText(this@MainActivity, text, Toast.LENGTH_SHORT).show()
+        applyVoiceGesture()
+    }
+    override fun onResults(results: Bundle) {
+        if (voiceDone) {
+            applyVoiceGesture()
+            return
+        }
+        var act: Int = readAct(results)
+        if (act == Hear.NONE) {
+            Toast.makeText(this@MainActivity, R.string.voice_miss, Toast.LENGTH_SHORT).show()
+        } else {
+            acceptVoice(act)
+        }
+        applyVoiceGesture()
+    }
+    override fun onPartialResults(partialResults: Bundle) {
+        var act: Int = readAct(partialResults)
+        if (act != Hear.NONE) {
+            acceptVoice(act)
+        }
+    }
+    override fun onEvent(eventType: Int, params: Bundle) {
+    }
+})
+        var intent: Intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, voiceLocale())
+        intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, Hear.guesses())
+        intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+        intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, Hear.minSpeechMs())
+        intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, Hear.silenceMs())
+        intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, Hear.possibleMs())
+        intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+        try {
+            ear!!.startListening(intent)
+        } catch (ignored: RuntimeException) {
+            Toast.makeText(this, R.string.voice_miss, Toast.LENGTH_SHORT).show()
+            stopEar()
+        }
+    }
+    private fun readAct(results: Bundle?): Int {
+        if (results == null) {
+            return Hear.NONE
+        }
+        var heard: ArrayList<String> = results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+        var scores: FloatArray = results.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)
+        if (heard == null) {
+            return Hear.NONE
+        }
+        for (i in 0 until heard.size) {
+            var score: Float = if (scores != null && i < scores.size) scores[i] else 0f
+            if (!Hear.sure(score)) {
+                continue
+            }
+            var act: Int = Hear.act(heard.get(i), phrase("phrasePause"), phrase("phrasePlay"), phrase("phraseNext"), phrase("phrasePrev"))
+            if (act != Hear.NONE) {
+                return act
+            }
+        }
+        return Hear.NONE
+    }
+    private fun acceptVoice(act: Int) {
+        if (voiceDone || act == Hear.NONE) {
+            return
+        }
+        voiceDone = true
+        runVoice(act)
+        try {
+            if (ear != null) {
+                ear!!.stopListening()
+            }
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    private fun runVoice(act: Int) {
+        if (player == null || act == Hear.NONE) {
+            return
+        }
+        if (act == Hear.PAUSE) {
+            player!!.pause()
+        } else if (act == Hear.PLAY) {
+    player!!.toggle()
+} else if (act == Hear.NEXT) {
+    player!!.next()
+    saySkip()
+} else if (act == Hear.PREV) {
+    player!!.previous()
+    saySkip()
+}
+    }
+    private fun phrase(key: String): String {
+        return prefs!!.getString(key, "")
+    }
+    private fun bindPhrases() {
+        watchPhrase(R.id.phrase_pause, "phrasePause")
+        watchPhrase(R.id.phrase_play, "phrasePlay")
+        watchPhrase(R.id.phrase_next, "phraseNext")
+        watchPhrase(R.id.phrase_prev, "phrasePrev")
+    }
+    private fun watchPhrase(id: Int, key: String) {
+        var view: View = findViewById(id)
+        if (!(view is EditText)) {
+            return
+        }
+        if (view.getTag(id) != null) {
+            return
+        }
+        view.setTag(id, Boolean.TRUE)
+        var field: EditText = view as EditText
+        field.setText(prefs!!.getString(key, ""))
+        field.addTextChangedListener(object : TextWatcher() {
+    override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
+    }
+    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+        var raw: String = if (s == null) "" else s.toString()
+        var why: Int = FormCheck.why(raw, FormCheck.PHRASE, true)
+        if (why != FormCheck.OK) {
+            field.setError(field.getContext().getString(formMessage(why)))
+            return
+        }
+        field.setError(null)
+        prefs!!.edit().putString(key, FormCheck.phrase(raw)).apply()
+    }
+    override fun afterTextChanged(s: Editable) {
+    }
+})
+    }
+    private fun formMessage(why: Int): Int {
+        if (why == FormCheck.LONG) {
+            return R.string.form_long
+        }
+        if (why == FormCheck.EMPTY) {
+            return R.string.form_empty
+        }
+        return R.string.form_mark
+    }
+    private fun stopEar() {
+        if (ear == null) {
+            return
+        }
+        ear!!.destroy()
+        ear = null
+    }
+    private fun applyWaveTap() {
+        applyGestures()
+    }
+    private fun stickyBattery(): Intent? {
+        try {
+            var filter: IntentFilter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+            if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) {
+                return registerReceiver(null, filter, 4)
+            }
+            return registerReceiver(null, filter)
+        } catch (ignored: Throwable) {
+            return null
+        }
+    }
+    private fun batteryPercent(): Int {
+        var battery: Intent? = stickyBattery()
+        if (battery == null) {
+            return 100
+        }
+        return BatteryPace.percent(battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1), battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100))
+    }
+    private fun charging(): Boolean {
+        var battery: Intent? = stickyBattery()
+        if (battery == null) {
+            return false
+        }
+        var status: Int = battery.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
+        return status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
+    }
+    private var hapticIndex = Int.MIN_VALUE
+    private var lastSession = SessionState.read(null)
+    private var batSeenAt: Long = 0L
+    private var batSeen = -1
+    private var batChargeSeen: Boolean = false
+    private fun freshBat(): Int {
+        var now: Long = android.os.SystemClock.elapsedRealtime()
+        if (batSeen < 0 || now - batSeenAt > 30000L) {
+            batSeen = batteryPercent()
+            batChargeSeen = charging()
+            batSeenAt = now
+        }
+        return batSeen
+    }
+    private fun applySaveDraw() {
+        if (wave == null || prefs == null) {
+            return
+        }
+        var still: Boolean = prefs!!.getBoolean("stillWave", false)
+        if (prefs!!.getBoolean(PrefKeys.SAVE_DRAW, false)) {
+            freshBat()
+            if (batSeen < 20 && !batChargeSeen) {
+                still = true
+            }
+        }
+        wave!!.still = still
+    }
+    private fun energyMenu() {
+        if (!"menu:energy".equals(pageName())) {
+            openPage("menu:energy")
+            return
+        }
+        showNamed(getString(R.string.energy_menu), intArrayOf(R.string.cb_long, R.string.cb_show_bat, R.string.cb_show_ram, R.string.cb_save_draw), { which -> 
+    if (which == 0) {
+        flipCheck(PrefKeys.LONG_TRACK, R.id.cb_long)
+    } else if (which == 1) {
+    flipCheck(PrefKeys.SHOW_BAT, R.id.cb_show_bat)
+} else if (which == 2) {
+    flipCheck(PrefKeys.SHOW_RAM, R.id.cb_show_ram)
+} else {
+    flipCheck(PrefKeys.SAVE_DRAW, R.id.cb_save_draw)
+}
+})
+    }
+    private fun endMenu() {
+        if (!"menu:end".equals(pageName())) {
+            openPage("menu:end")
+            return
+        }
+        showNamed(getString(R.string.end_menu), intArrayOf(R.string.cb_end_note, R.string.cb_end_rewind, R.string.cb_end_again), { which -> 
+    if (which == 0) {
+        flipCheck(PrefKeys.END_NOTE, R.id.cb_end_note)
+    } else if (which == 1) {
+    flipCheck(PrefKeys.END_REWIND, R.id.cb_end_rewind)
+} else {
+    flipCheck(PrefKeys.END_AGAIN, R.id.cb_end_again)
+}
+})
+    }
+    private fun driverMenu() {
+        if (!"menu:driver".equals(pageName())) {
+            openPage("menu:driver")
+            return
+        }
+        showNamed(getString(R.string.driver_menu), intArrayOf(R.string.cb_driver_note, R.string.cb_dsd_hold, R.string.cb_spatial_off), { which -> 
+    if (which == 0) {
+        flipCheck(PrefKeys.DRIVER_NOTE, R.id.cb_driver_note)
+    } else if (which == 1) {
+    flipCheck(PrefKeys.DSD_HOLD, R.id.cb_dsd_hold)
+} else {
+    flipCheck(PrefKeys.SPATIAL_OFF, R.id.cb_spatial_off)
+}
+})
+    }
+    private fun genreMenu() {
+        if (!"menu:genre".equals(pageName())) {
+            openPage("menu:genre")
+            return
+        }
+        showNamed(getString(R.string.genre_menu), intArrayOf(R.string.cb_only_flac, R.string.cb_genre_only, R.string.cb_show_genre, R.string.cb_show_title, R.string.cb_show_pub), { which -> 
+    if (which == 0) {
+        flipCheck(PrefKeys.ONLY_FLAC, R.id.cb_only_flac)
+    } else if (which == 1) {
+    flipCheck(PrefKeys.GENRE_ONLY, R.id.cb_genre_only)
+} else if (which == 2) {
+    flipCheck(PrefKeys.SHOW_GENRE, R.id.cb_show_genre)
+} else if (which == 3) {
+    flipCheck(PrefKeys.SHOW_TITLE, R.id.cb_show_title)
+} else {
+    flipCheck(PrefKeys.SHOW_PUB, R.id.cb_show_pub)
+}
+})
+    }
+    private fun findMenu() {
+        if (!"menu:find".equals(pageName())) {
+            openPage("menu:find")
+            return
+        }
+        showNamed(getString(R.string.find_menu), intArrayOf(R.string.cb_seek_case, R.string.cb_seek_start, R.string.cb_seek_exact, R.string.cb_seek_fold, R.string.cb_seek_rank), { which -> 
+    if (which == 0) {
+        flipCheck(PrefKeys.SEEK_CASE, R.id.cb_seek_case)
+    } else if (which == 1) {
+    flipCheck(PrefKeys.SEEK_START, R.id.cb_seek_start)
+} else if (which == 2) {
+    flipCheck(PrefKeys.SEEK_EXACT, R.id.cb_seek_exact)
+} else if (which == 3) {
+    flipCheck(PrefKeys.SEEK_FOLD, R.id.cb_seek_fold)
+} else {
+    flipCheck(PrefKeys.SEEK_RANK, R.id.cb_seek_rank)
+}
+})
+    }
+    private fun guardMenu() {
+        if (!"menu:guard".equals(pageName())) {
+            openPage("menu:guard")
+            return
+        }
+        showNamed(getString(R.string.guard_menu), intArrayOf(R.string.cb_lock_repeat, R.string.cb_lock_shuffle, R.string.cb_show_ext), { which -> 
+    if (which == 0) {
+        flipCheck(PrefKeys.LOCK_REPEAT, R.id.cb_lock_repeat)
+    } else if (which == 1) {
+    flipCheck(PrefKeys.LOCK_SHUFFLE, R.id.cb_lock_shuffle)
+} else {
+    flipCheck(PrefKeys.SHOW_EXT, R.id.cb_show_ext)
+}
+})
+    }
+    private fun sessionMenu() {
+        if (!"menu:session".equals(pageName())) {
+            openPage("menu:session")
+            return
+        }
+        showNamed(getString(R.string.session_menu), intArrayOf(R.string.cb_mono, R.string.cb_haptic, R.string.cb_large_time, R.string.cb_pace), { which -> 
+    if (which == 0) {
+        flipCheck("monoMix", R.id.cb_mono)
+    } else if (which == 1) {
+    flipCheck("hapticSkip", R.id.cb_haptic)
+} else if (which == 2) {
+    flipCheck("largeTime", R.id.cb_large_time)
+} else {
+    flipCheck(PrefKeys.PACE, R.id.cb_pace)
+}
+})
+    }
+    private fun paintSession() {
+        if (player == null || sub == null) {
+            return
+        }
+        var session: SessionState = SessionState.read({ key -> prefs!!.getBoolean(key, false) })
+        if (session !== lastSession) {
+            lastSession = session
+            sub!!.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, if (session.largeTime) 18 else 13)
+        }
+        if (!session.haptic) {
+            hapticIndex = player!!.index()
+            return
+        }
+        var index: Int = player!!.index()
+        var previous: Int = hapticIndex
+        hapticIndex = index
+        if (previous == Int.MIN_VALUE || previous == index || index < 0) {
+            return
+        }
+        var vibrator: android.os.Vibrator = getSystemService(VIBRATOR_SERVICE) as android.os.Vibrator
+        if (vibrator == null || !vibrator.hasVibrator()) {
+            return
+        }
+        if (ApiFloor.vibrateOneShot(android.os.Build.VERSION.SDK_INT)) {
+            vibrator.vibrate(android.os.VibrationEffect.createOneShot(18, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
+        } else {
+            vibrator.vibrate(18)
+        }
+    }
+    private fun saySkip() {
+        if (!prefs!!.getBoolean("skipToast", false) || player == null) {
+            return
+        }
+        var at: Int = player!!.index()
+        var names: java.util.List<String> = player!!.names()
+        if (at < 0 || at >= names.size) {
+            return
+        }
+        Toast.makeText(this, names.get(at), Toast.LENGTH_SHORT).show()
+    }
+    private fun paceMenu() {
+        if (!"menu:pace".equals(pageName())) {
+            openPage("menu:pace")
+            return
+        }
+        showNamed(getString(R.string.pace_menu), intArrayOf(R.string.cb_reuse, R.string.cb_lean, R.string.cb_noduck, R.string.cb_lean_buffer, R.string.cb_battery), { which -> 
+    if (which == 0) {
+        flipCheck("reusePlayer", R.id.cb_reuse)
+    } else if (which == 1) {
+    flipCheck("leanTick", R.id.cb_lean)
+} else if (which == 2) {
+    flipCheck("noDuck", R.id.cb_noduck)
+} else if (which == 3) {
+    flipCheck("leanBuffer", R.id.cb_lean_buffer)
+} else {
+    flipCheck("batterySaver", R.id.cb_battery)
+}
+})
+    }
+    private fun flipCheck(key: String, id: Int) {
+        var next: Boolean = !prefs!!.getBoolean(key, false)
+        var box: CompoundButton = findViewById(id)
+        if (box == null) {
+            prefs!!.edit().putBoolean(key, next).apply()
+            return
+        }
+        box.setChecked(next)
+    }
+    private fun noteGc(level: Int, now: Long, used: Long, max: Long): Long {
+        return used
+    }
+    private fun head(count: Int): String {
+        var index: Int = player!!.index()
+        var restored: Boolean = player!!.restored()
+        var batOn: Boolean = prefs!!.getBoolean(PrefKeys.SHOW_BAT, false)
+        var ramOn: Boolean = prefs!!.getBoolean(PrefKeys.SHOW_RAM, false)
+        var cpuOn: Boolean = prefs!!.getBoolean(PrefKeys.PACE, false)
+        if (index == headIndex && count == headCount && restored == headRestored && batOn == headBatOn && ramOn == headRamOn && cpuOn == headCpuOn && batLine === headBat && ramLine === headRam && cpuLine === headCpu) {
+            return headLine
+        }
+        headIndex = index
+        headCount = count
+        headRestored = restored
+        headBatOn = batOn
+        headRamOn = ramOn
+        headCpuOn = cpuOn
+        headBat = batLine
+        headRam = ramLine
+        headCpu = cpuLine
+        var place: String = if (count > 1) ((index + 1)).toString() + " / " + (count).toString() else "Halovyn"
+        if (batOn && batLine != null && !batLine.isEmpty()) {
+            place = place + " · " + batLine
+        }
+        if (ramOn && ramLine != null && !ramLine.isEmpty()) {
+            place = place + " · " + ramLine
+        }
+        if (cpuOn && cpuLine != null && !cpuLine.isEmpty()) {
+            place = place + " · " + cpuLine
+        }
+        if (restored) {
+            place = place + " · " + (getString(R.string.saved)).toString()
+        }
+        headLine = place
+        return headLine
+    }
+    private fun faultMenu() {
+        if (!"menu:fault".equals(pageName())) {
+            openPage("menu:fault")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        showNamed(getString(R.string.fault_menu), intArrayOf(R.string.fault_drop, R.string.fault_log, R.string.fault_clear), { which -> 
+    if (which == 0) {
+        player!!.dropFault()
+        fillQueue()
+    } else if (which == 1) {
+    showFaultLog()
+} else {
+    player!!.clearFaultLog()
+}
+})
+    }
+    private fun showFaultLog() {
+        if (!"menu:log".equals(pageName())) {
+            openPage("menu:log")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        var lines: Array<String> = player!!.faultLines()
+        if (lines.size == 0) {
+            Toast.makeText(this, R.string.fault_none, Toast.LENGTH_SHORT).show()
+            return
+        }
+        showChoices(getString(R.string.fault_log), lines, { which -> 
+})
+    }
+    private fun paintTime() {
+        if (player == null) {
+            return
+        }
+        if (player!!.phase() == 1 && !player!!.isPlaying()) {
+            return
+        }
+        if (micOn) {
+            sub!!.setText(R.string.live)
+            sub!!.setVisibility(View.VISIBLE)
+            paintClock()
+            paintRoute()
+            paintCodec()
+            paintUpcoming()
+            paintState()
+            return
+        }
+        var count: Int = player!!.count()
+        var place: String = head(count)
+        var pos: Int = player!!.position()
+        var dur: Int = player!!.duration()
+        if (PlayPace.redrawTime(pos, dur, place, lastShownPos, lastShownDur, lastPlace)) {
+            lastShownPos = pos
+            lastShownDur = dur
+            lastPlace = place
+            var shown: String = if (prefs!!.getBoolean("remain", false) && dur > pos) clock(dur - pos) else clock(pos)
+            if (prefs!!.getBoolean("remain", false) && dur > pos) {
+                shown = "-" + shown
+            }
+            sub!!.setText(place + "   " + shown + " / " + clock(dur))
+            sub!!.setVisibility(View.VISIBLE)
+        }
+        if (!seeking && dur > 0) {
+            var bar: Int = pos * 1000 / dur
+            if (bar != lastSeekBar) {
+                lastSeekBar = bar
+                seek!!.setProgress(bar)
+            }
+        }
+        if (((drawTick++ and 7)) != 0) {
+            return
+        }
+        applySaveDraw()
+        paintSession()
+        paintClock()
+        paintRoute()
+        paintCodec()
+        paintUpcoming()
+        paintState()
+        if (playsView == null) {
+            playsView = findViewById(R.id.plays)
+        }
+        var plays: Int = prefs!!.getInt("plays", 0)
+        if (playsView != null && plays != lastPlays) {
+            lastPlays = plays
+            playsView!!.setText(getString(R.string.plays, plays))
+        }
+        if (heardView == null) {
+            heardView = findViewById(R.id.heard)
+        }
+        var minutes: Int = player!!.heard() / 60
+        if (heardView != null && minutes != lastHeard) {
+            lastHeard = minutes
+            heardView!!.setText(getString(R.string.heard, minutes))
+        }
+        if (memoryView == null) {
+            memoryView = findViewById(R.id.memory)
+        }
+        if (memoryView != null && perfLine != null && !perfLine.equals(lastMemory)) {
+            lastMemory = perfLine
+            memoryView!!.setText(getString(R.string.memory, perfLine))
+        }
+    }
+    private fun chooseLanguage() {
+        showLanguage(false)
+    }
+    private fun openWizard() {
+        try {
+            if (isPage() || isFinishing() || "2".equals(prefs!!.getString("wizardStep", ""))) {
+                return
+            }
+            if ("lang".equals(prefs!!.getString("wizardStep", ""))) {
+                showWizardReady()
+            } else {
+                showLanguage(true)
+            }
+        } catch (ignored: Throwable) {
+            wizardOpen = false
+            prefs!!.edit().putString("wizardStep", "2").apply()
+        }
+    }
+    private fun systemTongue(): String {
+        var locale: java.util.Locale = android.os.LocaleList.getDefault().get(0)
+        var tag: String = locale.toLanguageTag()
+        var lang: String = locale.getLanguage()
+        if ("iw".equals(lang)) {
+            lang = "he"
+        }
+        if ("in".equals(lang)) {
+            lang = "id"
+        }
+        if ("no".equals(lang) || "nn".equals(lang)) {
+            lang = "nb"
+        }
+        if ("tl".equals(lang)) {
+            lang = "fil"
+        }
+        var tongues: Array<Langs.Tongue> = Langs.all()
+        for (tongue in tongues) {
+            if (tag.equals(tongue.code, ignoreCase = true) || tag.startsWith((tongue.code).toString() + "-")) {
+                return tongue.code
+            }
+        }
+        for (tongue in tongues) {
+            if (tongue.code.equals(lang, ignoreCase = true)) {
+                return tongue.code
+            }
+        }
+        return "ro"
+    }
+    private fun applyTongue(tongue: Langs.Tongue, wizard: Boolean) {
+        var previous: String = prefs!!.getString("lang", "ro")
+        var edit: android.content.SharedPreferences.Editor = prefs!!.edit().putString("lang", tongue.code)
+        if (wizard) {
+            edit.putBoolean("langPicked", true).putString("wizardStep", "lang")
+        }
+        edit.commit()
+        if (!tongue.code.equals(previous)) {
+            recreate()
+        } else if (wizard) {
+    showWizardReady()
+}
+    }
+    private fun showLanguage(wizard: Boolean) {
+        var tongues: Array<Langs.Tongue> = Langs.all()
+        var chosen: String = if (prefs!!.contains("lang")) prefs!!.getString("lang", "ro") else systemTongue()
+        var pick: IntArray = intArrayOf(0)
+        for (i in 0 until tongues.size) {
+            if (tongues[i].code.equals(chosen)) {
+                pick[0] = i
+            }
+        }
+        wizardOpen = wizard
+        try {
+            onlyPage(R.id.menu_page)
+            var stage: View = findViewById(R.id.stage)
+            if (stage != null) {
+                stage.setVisibility(View.GONE)
+            }
+            findViewById(R.id.sheet).setVisibility(View.VISIBLE)
+            hide(R.id.queue_page)
+            hide(R.id.settings_page)
+            findViewById(R.id.menu_page).setVisibility(View.VISIBLE)
+            (findViewById(R.id.menu_title) as TextView).setText(if (wizard) "Alege limba\nChoose a language" else getString(R.string.language))
+            var note: TextView = findViewById(R.id.menu_note)
+            note.setText(R.string.wizard_pick)
+            note.setVisibility(View.VISIBLE)
+            if (wizard) {
+                paintPickNote(tongues[pick[0]].code)
+            }
+            var back: Button = findViewById(R.id.back)
+            if (back != null) {
+                back.setVisibility(View.GONE)
+            }
+            var go: Button = findViewById(R.id.wizard_go)
+            if (go != null) {
+                go.setVisibility(View.VISIBLE)
+            }
+            click(if (go != null) go else back, { v -> 
+    wizardOpen = false
+    parkGo()
+    applyTongue(tongues[pick[0]]!!, wizard)
+})
+            paintGo(tongues[pick[0]].code)
+            var list: ListView = findViewById(R.id.menu_list)
+            list.setLayoutAnimation(null)
+            list.setDivider(android.graphics.drawable.ColorDrawable(0))
+            list.setDividerHeight(((4 * getResources().getDisplayMetrics().density)).toInt())
+            list.setSelector(android.R.color.transparent)
+            list.setCacheColorHint(0)
+            var adapter: BaseAdapter = object : BaseAdapter() {
+    override fun getCount(): Int {
+        return tongues.size
+    }
+    override fun getItem(position: Int): Any {
+        return tongues[position]!!
+    }
+    override fun getItemId(position: Int): Long {
+        return (position).toLong()
+    }
+    override fun getView(position: Int, convert: View, parent: ViewGroup): View {
+        var on: Boolean = position == pick[0]
+        var spoken: String = tongues[position].row()
+        try {
+            var row: View = if (convert is ViewGroup) convert else getLayoutInflater().inflate(R.layout.track_row, parent, false)
+            var label: TextView = row.findViewById(R.id.label)
+            var box: CheckBox = row.findViewById(R.id.pick)
+            if (label == null || box == null) {
+                throw IllegalStateException("row")
+            }
+            label.setText(spoken)
+            var widthDp: Int = getResources().getConfiguration().screenWidthDp
+            label.setTextSize(if (widthDp < 340) 14f else if (widthDp >= 840) 18f else 16f)
+            label.setMaxLines(2)
+            label.setEllipsize(android.text.TextUtils.TruncateAt.END)
+            var pad: Int = dp(if (widthDp < 360) 6 else 8)
+            label.setPadding(0, pad, pad, pad)
+            box.setClickable(false)
+            box.setFocusable(false)
+            box.setChecked(on)
+            row.setContentDescription(spoken)
+            return row
+        } catch (ignored: Throwable) {
+            var label: TextView = if (convert is TextView) convert as TextView else TextView(this@MainActivity)
+            label.setText((if (on) "☑  " else "☐  ") + spoken)
+            label.setMaxLines(2)
+            label.setEllipsize(android.text.TextUtils.TruncateAt.END)
+            label.setTextColor(0xFFF4F4F5.toInt())
+            label.setTextSize(16)
+            var pad: Int = ((16 * getResources().getDisplayMetrics().density)).toInt()
+            label.setPadding(pad, pad, pad, pad)
+            label.setContentDescription(spoken)
+            return label
+        }
+    }
+}
+            list.setAdapter(adapter)
+            list.setOnItemClickListener(later({ parent, view, position, id -> 
+    pick[0] = position
+    adapter.notifyDataSetChanged()
+    paintGo(tongues[position].code)
+    if (wizard) {
+        paintPickNote(tongues[position].code)
+    }
+}))
+            list.post({ list.setSelection(pick[0]) })
+        } catch (ignored: Throwable) {
+            wizardOpen = false
+            closeSheet()
+        }
+    }
+    private fun showWizardReady() {
+        wizardOpen = true
+        try {
+            onlyPage(R.id.menu_page)
+            var stage: View = findViewById(R.id.stage)
+            if (stage != null) {
+                stage.setVisibility(View.GONE)
+            }
+            findViewById(R.id.sheet).setVisibility(View.VISIBLE)
+            hide(R.id.queue_page)
+            hide(R.id.settings_page)
+            findViewById(R.id.menu_page).setVisibility(View.VISIBLE)
+            (findViewById(R.id.menu_title) as TextView).setText(R.string.wizard_ready_title)
+            var note: TextView = findViewById(R.id.menu_note)
+            note.setText(R.string.wizard_ready)
+            note.setVisibility(View.VISIBLE)
+            var list: ListView = findViewById(R.id.menu_list)
+            list.setAdapter(object : BaseAdapter() {
+    override fun getCount(): Int {
+        return 0
+    }
+    override fun getItem(position: Int): Any {
+        return null
+    }
+    override fun getItemId(position: Int): Long {
+        return (position).toLong()
+    }
+    override fun getView(position: Int, convert: View, parent: ViewGroup): View {
+        return View(this@MainActivity)
+    }
+})
+            var back: Button = findViewById(R.id.back)
+            if (back != null) {
+                back.setVisibility(View.GONE)
+            }
+            var go: Button = findViewById(R.id.wizard_go)
+            if (go != null) {
+                go.setVisibility(View.VISIBLE)
+                go.setText(R.string.wizard_go)
+            }
+            click(if (go != null) go else back, { v -> 
+    wizardOpen = false
+    parkGo()
+    prefs!!.edit().putBoolean("wizardDone", true).putString("wizardStep", "2").commit()
+    closeSheet()
+})
+        } catch (ignored: Throwable) {
+            wizardOpen = false
+            prefs!!.edit().putBoolean("wizardDone", true).putString("wizardStep", "2").commit()
+            closeSheet()
+        }
+    }
+    private fun paintPickNote(code: String?) {
+        var note: TextView = findViewById(R.id.menu_note)
+        if (note == null || code == null) {
+            return
+        }
+        var line: String = tongueLine(code!!, R.string.wizard_pick)
+        var english: String = tongueLine("en", R.string.wizard_pick)
+        note.setText(if ("en".equals(code) || line.equals(english)) line else line + "\n" + english)
+    }
+    private fun armSleep(minutes: Int) {
+        if (player == null) {
+            return
+        }
+        player!!.sleep(minutes)
+        var left: Int = player!!.sleepLeft()
+        lastSleep = if (left > 0) getString(R.string.sleep_left, left) else ""
+        paintSleep(left)
+    }
+    private fun paintSleep(left: Int) {
+        var chip: TextView = findViewById(R.id.player_sleep)
+        if (chip != null) {
+            chip.setText(if (left > 0) getString(R.string.sleep_left, left) else "")
+            chip.setVisibility(if (left > 0) View.VISIBLE else View.GONE)
+        }
+        var cancel: Button = findViewById(R.id.sleep_cancel)
+        if (cancel != null) {
+            cancel.setVisibility(if (left > 0) View.VISIBLE else View.GONE)
+        }
+        var chosen: Int = if (player == null) 0 else player!!.sleepMinutes()
+        markSleep(R.id.sleep_15, chosen == 15)
+        markSleep(R.id.sleep_30, chosen == 30)
+        markSleep(R.id.sleep_60, chosen == 60)
+    }
+    private fun markSleep(id: Int, on: Boolean) {
+        var button: Button = findViewById(id)
+        if (button != null) {
+            button.setTextColor(if (on) 0xFFC4B5FD.toInt() else 0xFFF4F4F5.toInt())
+        }
+    }
+    private fun paintGo(code: String?) {
+        var go: Button = findViewById(R.id.wizard_go)
+        if (go == null || code == null) {
+            return
+        }
+        var label: String = tongueLine(code!!, R.string.wizard_go)
+        go.setText(label)
+        go.setContentDescription(label)
+        go.setVisibility(View.VISIBLE)
+    }
+    private fun parkGo() {
+        var go: Button = findViewById(R.id.wizard_go)
+        var back: Button = findViewById(R.id.back)
+        if (go != null) {
+            go.setVisibility(View.GONE)
+        }
+        if (back != null) {
+            back.setVisibility(View.VISIBLE)
+        }
+    }
+    private fun tongueLine(code: String, res: Int): String {
+        try {
+            var config: android.content.res.Configuration = android.content.res.Configuration(getResources().getConfiguration())
+            config.setLocale(java.util.Locale.forLanguageTag(code))
+            return createConfigurationContext(config).getString(res)
+        } catch (ignored: RuntimeException) {
+            return getString(res)
+        }
+    }
+    private fun voiceLocale(): String {
+        return Langs.speech(prefs!!.getString("lang", "ro"))
+    }
+    private fun twoLines(title: String, extra: String?): CharSequence {
+        if (extra == null || extra.isEmpty()) {
+            return title!!
+        }
+        var span: SpannableString = SpannableString(title + "\n" + extra)
+        var at: Int = title!!.length + 1
+        span.setSpan(RelativeSizeSpan(0.82f), at, span.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        span.setSpan(ForegroundColorSpan(0xFFB7B8C2.toInt()), at, span.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        return span
+    }
+    private val explainQueue = java.util.ArrayList()
+    private val walkQueue = java.util.ArrayList()
+    private fun explainAll(root: View?) {
+        if (root == null) {
+            return
+        }
+        explainQueue.clear()
+        walkQueue.clear()
+        walkQueue.add(root!!)
+        ui.post(this::explainWalk)
+    }
+    private fun explainWalk() {
+        var left: Int = OemPace.walkBudget(oem)
+        while (left > 0 && !walkQueue.isEmpty()) {
+            var node: View = walkQueue.removeAt(walkQueue.size - 1)
+            if (node is CompoundButton) {
+                explainQueue.add(node as CompoundButton)
+            }
+            if (node is ViewGroup) {
+                var group: ViewGroup = node as ViewGroup
+                var i: Int = group.getChildCount() - 1
+                while (i >= 0) {
+                    walkQueue.add(group.getChildAt(i))
+                    i--
+                }
+            }
+            left--
+        }
+        if (!walkQueue.isEmpty()) {
+            ui.post(this::explainWalk)
+        } else if (!explainQueue.isEmpty()) {
+    ui.post(this::explainStep)
+}
+    }
+    private fun explainStep() {
+        var left: Int = OemPace.explainBudget(oem)
+        while (left > 0 && !explainQueue.isEmpty()) {
+            explain(explainQueue.removeAt(explainQueue.size - 1))
+            left--
+        }
+        if (!explainQueue.isEmpty()) {
+            ui.post(this::explainStep)
+        }
+    }
+    private fun explain(box: CompoundButton) {
+        if (box.getId() === View.NO_ID || "1".equals(String.valueOf(box.getTag()))) {
+            return
+        }
+        var hint: Int = getResources().getIdentifier("d_" + (getResources().getResourceEntryName(box.getId())).toString(), "string", getPackageName())
+        if (hint == 0) {
+            return
+        }
+        var title: String = box.getText().toString()
+        var extra: String = getString(hint)
+        box.setText(twoLines(title!!, extra))
+        box.setContentDescription(title + ". " + extra)
+        box.setTag("1")
+    }
+    private fun bindCheck(id: Int, key: String) {
+        bindCheck(id, key, null)
+    }
+    private fun bindCheck(id: Int, key: String, after: java.util.function.Consumer<Boolean>?) {
+        var box: CompoundButton = findViewById(id)
+        if (box == null) {
+            return
+        }
+        box.setChecked(prefs!!.getBoolean(key, false))
+        box.setOnCheckedChangeListener({ button, checked -> 
+    prefs!!.edit().putBoolean(key, checked).apply()
+    if (after != null) {
+        after.accept(checked)
+    }
+})
+    }
+    private fun askRemovePicked() {
+        if (player == null || picked.isEmpty()) {
+            return
+        }
+        if (prefs!!.getBoolean("confirmPick", false)) {
+            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.pick_remove).setMessage(R.string.confirm_pick).setPositiveButton(R.string.pick_remove, { dialog, which -> removePicked() }).setNegativeButton(R.string.not_now, null))
+        } else {
+            removePicked()
+        }
+    }
+    private fun removePicked() {
+        if (player == null || picked.isEmpty()) {
+            return
+        }
+        var drop: HashSet<String> = HashSet(picked)
+        if (prefs!!.getBoolean("keepCurrent", false)) {
+            drop.remove(player!!.trackKey(player!!.index()))
+        }
+        picked.clear()
+        player!!.removeKeys(drop)
+        fillQueue()
+    }
+    private fun followRow() {
+        if (player == null || !prefs!!.getBoolean("followRow", false)) {
+            return
+        }
+        var page: View = findViewById(R.id.queue_page)
+        if (page == null || page.getVisibility() !== View.VISIBLE) {
+            return
+        }
+        if (followed == player!!.index()) {
+            return
+        }
+        followed = player!!.index()
+        var list: ListView = findViewById(R.id.list)
+        for (i in 0 until list.getCount()) {
+            if (list.getItemIdAtPosition(i) === player!!.index()) {
+                list.setSelection(i)
+                return
+            }
+        }
+    }
+    private fun markPlaying() {
+        if (player == null || micOn || !player!!.isPlaying() || !prefs!!.getBoolean("markPlay", false)) {
+            return
+        }
+        var key: String = player!!.trackKey(player!!.index())
+        if (key.isEmpty() || !picked.add(key)) {
+            return
+        }
+        paintPicked()
+        var page: View = findViewById(R.id.queue_page)
+        if (page != null && page.getVisibility() === View.VISIBLE) {
+            dropQueue()
+            fillQueue()
+        }
+    }
+    private fun noteTrack() {
+        if (player == null || micOn || !prefs!!.getBoolean("trackNote", false)) {
+            return
+        }
+        var name: String = player!!.title()
+        if (notedTitle == null) {
+            notedTitle = name
+            return
+        }
+        if (name.equals(notedTitle) || !player!!.isPlaying()) {
+            return
+        }
+        notedTitle = name
+        Toast.makeText(this, name, Toast.LENGTH_SHORT).show()
+    }
+    private fun paintClock() {
+        if (clockView == null) {
+            clockView = findViewById(R.id.clock_face)
+        }
+        if (!prefs!!.getBoolean("showClock", false)) {
+            if (clockView!!.getVisibility() !== View.GONE) {
+                clockView!!.setVisibility(View.GONE)
+            }
+            return
+        }
+        if (clockView!!.getVisibility() !== View.VISIBLE) {
+            clockView!!.setVisibility(View.VISIBLE)
+        }
+        var minute: Long = System.currentTimeMillis() / 60000L
+        if (minute == clockMinute) {
+            return
+        }
+        clockMinute = minute
+        clockView!!.setText(android.text.format.DateFormat.format("HH:mm", minute * 60000L))
+    }
+    private fun paintRoute() {
+        if (player == null) {
+            return
+        }
+        if (routeView == null) {
+            routeView = findViewById(R.id.route)
+        }
+        var name: String = player!!.outputName()
+        var line: String = if (name.isEmpty()) "" else getString(R.string.route, name)
+        if (!roomAsked) {
+            roomAsked = true
+            var room: Thread = Thread({ 
+    var note: String = roomNote()
+    roomCached = if (note == null) "" else note
+    ui.post({ lastRoute = "\0" })
+}, "halovyn-room")
+            room.setDaemon(true)
+            room.start()
+        }
+        var room: String = roomCached
+        if (!room.isEmpty()) {
+            line = if (line.isEmpty()) room else line + "\n" + room
+        }
+        if (line.equals(lastRoute)) {
+            return
+        }
+        lastRoute = line
+        showLine(routeView!!, line)
+        if (getString(R.string.route_usb).contentEquals(name)) {
+            askUsb()
+        }
+    }
+    private fun askUsb() {
+        var usb: UsbManager = getSystemService(USB_SERVICE) as UsbManager
+        if (usb == null) {
+            return
+        }
+        for (device in usb.getDeviceList().values()) {
+            if (!audioUsb(device)) {
+                continue
+            }
+            var key: String = device.getDeviceName()
+            if (!usbAsked.add(key) || usb.hasPermission(device)) {
+                continue
+            }
+            var flags: Int = PendingIntent.FLAG_UPDATE_CURRENT
+            if (Build.VERSION.SDK_INT >= 31) {
+                flags = (flags or PendingIntent.FLAG_MUTABLE)
+            }
+            var grant: Intent = Intent(USB_GRANT).setPackage(getPackageName())
+            var pending: PendingIntent = PendingIntent.getBroadcast(this, 7, grant, flags)
+            usb.requestPermission(device, pending)
+        }
+    }
+    private fun listenUsb() {
+        if (usbListening) {
+            return
+        }
+        var filter: IntentFilter = IntentFilter(USB_GRANT)
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(usbPermit, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(usbPermit, filter)
+        }
+        usbListening = true
+    }
+    private fun fitPane() {
+        var stage: View = findViewById(R.id.stage)
+        var root: View = findViewById(R.id.root)
+        if (stage == null || !(stage.getLayoutParams() is FrameLayout.LayoutParams)) {
+            return
+        }
+        var lp: FrameLayout.LayoutParams = stage.getLayoutParams() as FrameLayout.LayoutParams
+        var density: Float = getResources().getDisplayMetrics().density
+        if (density <= 0f) {
+            return
+        }
+        var windowPx: Int = if (root != null && root.getWidth() > 0) root.getWidth() else getResources().getDisplayMetrics().widthPixels
+        var windowH: Int = if (root != null && root.getHeight() > 0) root.getHeight() else getResources().getDisplayMetrics().heightPixels
+        var widthDp: Int = Math.round((windowPx).toFloat() / density)
+        var heightDp: Int = Math.round((windowH).toFloat() / density)
+        var wide: Boolean = PaneFit.column(widthDp, heightDp)
+        var next: Int = PaneFit.widthPx(windowPx, density, wide)
+        var gravity: Int = if (wide) Gravity.CENTER_HORIZONTAL else Gravity.TOP
+        if (lp.width == next && lp.gravity == gravity) {
+            return
+        }
+        lp.width = next
+        lp.gravity = gravity
+        stage.setLayoutParams(lp)
+        fitScroll()
+    }
+    private var inPip: Boolean = false
+    private var pipArmed: Boolean = false
+    private val pipWas = android.util.SparseIntArray()
+    private fun pipAllowed(): Boolean {
+        if (Build.VERSION.SDK_INT < 26 || isPage() || isFinishing()) {
+            return false
+        }
+        try {
+            return getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+        } catch (ignored: Throwable) {
+            return false
+        }
+    }
+    private fun pipWanted(): Boolean {
+        if (!pipAllowed() || wizardOpen || micOn || player == null || !player!!.isPlaying()) {
+            return false
+        }
+        var sheet: View = findViewById(R.id.sheet)
+        return sheet == null || sheet.getVisibility() !== View.VISIBLE
+    }
+    private fun armPip() {
+        if (!pipAllowed()) {
+            return
+        }
+        try {
+            setPictureInPictureParams(pipParams())
+        } catch (ignored: Throwable) {
+        }
+    }
+    private fun pipParams(): android.app.PictureInPictureParams {
+        var builder: android.app.PictureInPictureParams.Builder = android.app.PictureInPictureParams.Builder()
+        var smallest: Int = getResources().getConfiguration().smallestScreenWidthDp
+        var ratioW: Int = PipFit.width(smallest)
+        var ratioH: Int = PipFit.height(smallest)
+        if (!PipFit.legal(ratioW, ratioH)) {
+            ratioW = 16
+            ratioH = 9
+        }
+        builder.setAspectRatio(android.util.Rational(ratioW, ratioH))
+        var playing: Boolean = pipWanted()
+        if (Build.VERSION.SDK_INT >= 31) {
+            builder.setAutoEnterEnabled(playing)
+            builder.setSeamlessResizeEnabled(true)
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (smallest >= 600) {
+                builder.setExpandedAspectRatio(android.util.Rational(4, 3))
+            }
+            if (player != null) {
+                var shown: String = player!!.title()
+                if (shown != null && !shown.isEmpty()) {
+                    builder.setTitle(shown)
+                }
+            }
+        }
+        var anchor: View = findViewById(R.id.player)
+        if (anchor != null && anchor.isShown()) {
+            var from: android.graphics.Rect = android.graphics.Rect()
+            if (anchor.getGlobalVisibleRect(from) && from.width() > 1 && from.height() > 1) {
+                builder.setSourceRectHint(from)
+            }
+        }
+        var actions: ArrayList<android.app.RemoteAction> = ArrayList()
+        actions.add(pipAction(if (playing) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play, getString(if (playing) R.string.pause else R.string.play), if (playing) PlaybackService.ACTION_PAUSE else PlaybackService.ACTION_PLAY, 41))
+        actions.add(pipAction(android.R.drawable.ic_media_next, getString(R.string.next), PlaybackService.ACTION_NEXT, 42))
+        var max: Int = getMaxNumPictureInPictureActions()
+        if (max > 0 && actions.size > max) {
+            actions.subList(max, actions.size).clear()
+        }
+        builder.setActions(actions)
+        return builder.build()
+    }
+    private fun pipAction(icon: Int, name: String, action: String, code: Int): android.app.RemoteAction {
+        var intent: Intent = Intent(this, PlaybackService::class.java)
+        intent.setAction(action)
+        var flags: Int = PendingIntent.FLAG_UPDATE_CURRENT
+        if (Build.VERSION.SDK_INT >= 23) {
+            flags = (flags or PendingIntent.FLAG_IMMUTABLE)
+        }
+        var pending: PendingIntent = PendingIntent.getService(this, code, intent, flags)
+        return android.app.RemoteAction(android.graphics.drawable.Icon.createWithResource(this, icon), name, name, pending)
+    }
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (Build.VERSION.SDK_INT < 26 || Build.VERSION.SDK_INT >= 31) {
+            return
+        }
+        if (!pipWanted()) {
+            return
+        }
+        try {
+            if (isInPictureInPictureMode()) {
+                return
+            }
+            enterPictureInPictureMode(pipParams())
+        } catch (ignored: Throwable) {
+        }
+    }
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        try {
+            applyPip(isInPictureInPictureMode)
+        } catch (ignored: Throwable) {
+        }
+    }
+    private fun applyPip(on: Boolean) {
+        inPip = on
+        for (id in PIP_HIDE) {
+            var view: View = findViewById(id)
+            if (view == null) {
+                continue
+            }
+            if (on) {
+                pipWas.put(id, view.getVisibility())
+                view.setVisibility(View.GONE)
+            } else if (pipWas.indexOfKey(id) >= 0) {
+    view.setVisibility(pipWas.get(id))
+}
+        }
+        var scroll: android.widget.ScrollView = findViewById(R.id.player_scroll)
+        if (on) {
+            if (scroll != null) {
+                var lp: ViewGroup.LayoutParams = scroll.getLayoutParams()
+                lp.height = ViewGroup.LayoutParams.WRAP_CONTENT
+                scroll.setLayoutParams(lp)
+            }
+            return
+        }
+        pipWas.clear()
+        var root: View = findViewById(R.id.root)
+        if (root != null) {
+            root.post(this::fitScroll)
+        }
+    }
+    private var scrollTries: Int = 0
+    private fun fitScroll() {
+        if (inPip) {
+            return
+        }
+        var scroll: android.widget.ScrollView = findViewById(R.id.player_scroll)
+        if (scroll == null || scroll.getChildCount() == 0) {
+            return
+        }
+        var child: View = scroll.getChildAt(0)
+        var need: Int = child.getHeight()
+        if (need <= 0) {
+            if (scrollTries++ < 4) {
+                child.post(this::fitScroll)
+            }
+            return
+        }
+        scrollTries = 0
+        var cap: Int = if (scroll.getRootView() == null) need else ((scroll.getRootView().getHeight() * 0.72f)).toInt()
+        if (cap > 0 && need > cap) {
+            need = cap
+        }
+        var lp: android.view.ViewGroup.LayoutParams = scroll.getLayoutParams()
+        if (lp.height == need) {
+            return
+        }
+        lp.height = need
+        scroll.setLayoutParams(lp)
+    }
+    private fun roomNote(): String {
+        if (Build.VERSION.SDK_INT < 32) {
+            return ""
+        }
+        try {
+            var audio: android.media.AudioManager = getSystemService(AUDIO_SERVICE) as android.media.AudioManager
+            if (audio == null) {
+                return ""
+            }
+            var spatial: android.media.Spatializer = audio.getSpatializer()
+            var available: Boolean = spatial != null && spatial.isAvailable()
+            var enabled: Boolean = available && spatial.isEnabled()
+            var fits: Boolean = available && spatialFits(spatial)
+            var state: Int = RoomMark.state(true, available, enabled, fits)
+            var dolby: Boolean = dolbyOnPhone()
+            if (state == RoomMark.ON && dolby) {
+                return getString(R.string.atmos_fit)
+            }
+            if (state == RoomMark.ON) {
+                return getString(R.string.atmos_on)
+            }
+            if (state == RoomMark.BLOCKED) {
+                return getString(R.string.atmos_block)
+            }
+            if (state == RoomMark.OFF || dolby) {
+                return getString(R.string.atmos_off)
+            }
+        } catch (ignored: Throwable) {
+            return ""
+        }
+        return ""
+    }
+    private fun spatialFits(spatial: android.media.Spatializer): Boolean {
+        var format: android.media.AudioFormat = android.media.AudioFormat.Builder().setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_STEREO).setSampleRate(48000).build()
+        return spatial.canBeSpatialized(MusicOut.attributes(prefs!!.getBoolean(PrefKeys.SPATIAL_OFF, false)), format)
+    }
+    private fun dolbyOnPhone(): Boolean {
+        if (dolbyPhone != null) {
+            return dolbyPhone!!
+        }
+        var found: Boolean = false
+        try {
+            var list: Array<android.media.audiofx.AudioEffect.Descriptor> = android.media.audiofx.AudioEffect.queryEffects()
+            if (list != null) {
+                for (item in list) {
+                    if (item != null && (AtmosName.hit(item.name) || AtmosName.hit(item.implementor))) {
+                        found = true
+                        break
+                    }
+                }
+            }
+        } catch (ignored: Throwable) {
+            found = false
+        }
+        dolbyPhone = found
+        return found
+    }
+    private fun kindSuffix(name: String): String {
+        if (!prefs!!.getBoolean("kindRow", false)) {
+            return ""
+        }
+        var kind: String = kindOf(name)
+        return if (kind.isEmpty()) "" else "  ." + kind
+    }
+    private fun pickSameKind(at: Int) {
+        if (player == null || at < 0 || at >= player!!.names().size) {
+            return
+        }
+        var kind: String = kindOf(player!!.names().get(at))
+        if (kind.isEmpty()) {
+            return
+        }
+        var list: ListView = findViewById(R.id.list)
+        for (i in 0 until list.getCount()) {
+            var row: Int = (list.getItemIdAtPosition(i)).toInt()
+            if (row < 0 || row >= player!!.names().size || !kind.equals(kindOf(player!!.names().get(row)))) {
+                continue
+            }
+            var key: String = player!!.trackKey(row)
+            if (!key.isEmpty()) {
+                picked.add(key)
+            }
+        }
+    }
+    private var probeView: TextView? = null
+    private var lastProbe = "\0"
+    private var lastVolBar = -1
+    private fun paintVolume() {
+        if (player == null) {
+            return
+        }
+        var shown: Int = Math.round(player!!.volume() * 100)
+        if (shown == lastVolBar) {
+            return
+        }
+        lastVolBar = shown
+        (findViewById(R.id.volume) as SeekBar).setProgress(shown)
+    }
+    private fun volumeMenu() {
+        if (!"menu:volume".equals(pageName())) {
+            openPage("menu:volume")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        showNamed(getString(R.string.volume_menu), intArrayOf(R.string.vol_25, R.string.vol_50, R.string.vol_75, R.string.vol_100), { which -> 
+    player!!.setVolume(VolumeSteps.of(which))
+    paintVolume()
+})
+    }
+    private fun paintProbe() {
+        if (probeView == null) {
+            probeView = findViewById(R.id.probe_line)
+        }
+        if (probeView == null) {
+            return
+        }
+        if (!wantProbe && !wantSpectrum || player == null || player!!.probeDb() < -90) {
+            if (!lastProbe.isEmpty()) {
+                lastProbe = ""
+                showLine(probeView!!, "")
+            }
+            return
+        }
+        var line: String = ""
+        if (wantProbe) {
+            line = if (wantHz && player!!.probeHz() > 0) getString(R.string.probe_both, player!!.probeDb(), player!!.probeHz()) else getString(R.string.probe_db, player!!.probeDb())
+        }
+        if (wantSpectrum) {
+            var bands: String = getString(R.string.spectrum_line, player!!.probeLow(), player!!.probeMid(), player!!.probeHigh(), player!!.probeCenter())
+            line = if (line.isEmpty()) bands else line + "\n" + bands
+        }
+        if (line.equals(lastProbe)) {
+            return
+        }
+        lastProbe = line
+        showLine(probeView!!, line)
+    }
+    private fun analyzeMenu() {
+        if (!"menu:analyze".equals(pageName())) {
+            openPage("menu:analyze")
+            return
+        }
+        if (player == null) {
+            return
+        }
+        showNamed(getString(R.string.analyze_menu), intArrayOf(R.string.loud_off, R.string.probe_level, R.string.probe_freq, R.string.spectrum_menu), { which -> 
+    prefs!!.edit().putBoolean("probe", which == 1 || which == 2).putBoolean("probeHz", which == 2).putBoolean("spectrum", which == 3).apply()
+    wantProbe = which == 1 || which == 2
+    wantHz = which == 2
+    wantSpectrum = which == 3
+    (findViewById(R.id.cb_probe) as CompoundButton).setChecked(which == 1 || which == 2)
+    (findViewById(R.id.cb_probe_hz) as CompoundButton).setChecked(which == 2)
+    (findViewById(R.id.cb_spectrum) as CompoundButton).setChecked(which == 3)
+    player!!.setProbe()
+    paintProbe()
+})
+    }
+    private fun paintCodec() {
+        if (player == null) {
+            return
+        }
+        if (codecView == null) {
+            codecView = findViewById(R.id.codec_line)
+        }
+        var note: String = player!!.codecNote()
+        var rate: Int = player!!.codecRate()
+        var line: String = if ("dsd".equals(note) && rate > 0) getString(R.string.codec_dsd, rate) else if ("mqa".equals(note)) getString(R.string.codec_mqa) else ""
+        if ("dsd".equals(note) && rate > 0) {
+            var dac: Int = player!!.dacKind()
+            var which: Int = if (dac == DacPath.USB) R.string.codec_dac_usb else if (dac == DacPath.BT) R.string.codec_dac_bt else R.string.codec_dac_phone
+            line = line + "\n" + (getString(which)).toString()
+            if (player!!.driverShort()) {
+                line = line + "\n" + (getString(R.string.dsd_driver)).toString()
+            }
+            if (prefs!!.getBoolean(PrefKeys.DRIVER_NOTE, false) && player!!.driverMs() > 0) {
+                line = line + "\n" + (getString(R.string.dsd_kept, player!!.driverMs())).toString()
+            }
+        }
+        if (line.isEmpty() && prefs!!.getBoolean("kindAll", false) && !micOn) {
+            var fit: Int = CodecFit.of(player!!.title())
+            var kind: String = kindOf(player!!.title())
+            if (fit == CodecFit.DSD) {
+                line = getString(R.string.codec_dsd_short)
+            } else if (fit == CodecFit.MQA) {
+    line = getString(R.string.codec_mqa)
+} else if (!kind.isEmpty() && fit == CodecFit.PHONE) {
+    line = getString(R.string.codec_phone, kind)
+} else if (!kind.isEmpty()) {
+    line = getString(R.string.codec_unknown, kind)
+}
+        }
+        if ("dsd".equals(note) && prefs!!.getBoolean("eqWarn", false) && player!!.eqOn()) {
+            line = line + "\n" + (getString(R.string.eq_dsd)).toString()
+        }
+        if (prefs!!.getBoolean("loudNote", false)) {
+            line = (if (line.isEmpty()) "" else line + "\n") + (AudioChain.chain(player!!.eqOn(), player!!.loudOn())).toString()
+        }
+        if (prefs!!.getBoolean("losslessNote", false)) {
+            line = if (line.isEmpty()) getString(R.string.lossless_note) else line + "\n" + (getString(R.string.lossless_note)).toString()
+        }
+        if (prefs!!.getBoolean("hires", false) && player!!.hiresRate() > 0) {
+            var spec: String = if (player!!.hiresBits() > 0) getString(R.string.hires_line, player!!.hiresRate(), player!!.hiresBits()) else getString(R.string.hires_rate, player!!.hiresRate())
+            if (player!!.hiresRate() >= 88200 || player!!.hiresBits() >= 24) {
+                spec = (getString(R.string.hires_mark)).toString() + " " + spec
+            }
+            line = if (line.isEmpty()) spec else line + "\n" + spec
+        }
+        if (prefs!!.getBoolean(PrefKeys.SHOW_GENRE, false) || prefs!!.getBoolean(PrefKeys.SHOW_TITLE, false) || prefs!!.getBoolean(PrefKeys.SHOW_PUB, false)) {
+            var genre: String = player!!.flacGenre()
+            if (!genre.isEmpty()) {
+                line = if (line.isEmpty()) genre else line + "\n" + genre
+            }
+        }
+        if (prefs!!.getBoolean("markNote", false)) {
+            var mark: Int = player!!.markAt()
+            if (mark > 0) {
+                line = (if (line.isEmpty()) "" else line + "\n") + (getString(R.string.mark_at, clock(mark))).toString()
+            }
+        }
+        if (line.equals(lastCodec)) {
+            return
+        }
+        lastCodec = line
+        showLine(codecView!!, line)
+    }
+    private fun paintUpcoming() {
+        if (player == null) {
+            return
+        }
+        if (upcomingView == null) {
+            upcomingView = findViewById(R.id.upcoming)
+        }
+        var next: String = if (micOn) "" else player!!.nextTitle()
+        var line: String = if (next.isEmpty()) "" else if ("\u0001".equals(next)) getString(R.string.next_shuffle) else getString(R.string.next_up, next)
+        if (line.equals(lastUpcoming)) {
+            return
+        }
+        lastUpcoming = line
+        showLine(upcomingView!!, line)
+    }
+    private fun placePicked(top: Boolean) {
+        if (player == null || picked.isEmpty()) {
+            return
+        }
+        player!!.placeKeys(HashSet(picked), top)
+        fillQueue()
+    }
+    private fun applyText() {
+        var big: Boolean = prefs!!.getBoolean("bigText", false)
+        if (title != null) {
+            title!!.setTextSize(TypeScale.titleSp(big))
+        }
+        if (sub != null) {
+            sub!!.setTextSize(TypeScale.bodySp(big))
+        }
+    }
+    private fun pickFromCurrent() {
+        if (player == null) {
+            return
+        }
+        var list: ListView = findViewById(R.id.list)
+        var fromHere: Boolean = false
+        for (i in 0 until list.getCount()) {
+            var at: Int = (list.getItemIdAtPosition(i)).toInt()
+            if (at >= player!!.index()) {
+                fromHere = true
+            }
+            if (!fromHere) {
+                continue
+            }
+            var key: String = player!!.trackKey(at)
+            if (!key.isEmpty()) {
+                picked.add(key)
+            }
+        }
+        dropQueue()
+        fillQueue()
+    }
+    private fun invertPicked() {
+        if (player == null) {
+            return
+        }
+        var list: ListView = findViewById(R.id.list)
+        var next: HashSet<String> = HashSet()
+        for (i in 0 until list.getCount()) {
+            var key: String = player!!.trackKey((list.getItemIdAtPosition(i)).toInt())
+            if (!key.isEmpty() && !picked.contains(key)) {
+                next.add(key)
+            }
+        }
+        picked.clear()
+        picked.addAll(next)
+        dropQueue()
+        fillQueue()
+    }
+    private fun paintState() {
+        if (player == null) {
+            return
+        }
+        if (stateView == null) {
+            stateView = findViewById(R.id.state)
+        }
+        if (stateBg == null) {
+            stateBg = GradientDrawable()
+            stateBg!!.setCornerRadius(dp(12))
+            stateView!!.setBackground(stateBg)
+        }
+        var phase: Int = if (micOn) -1 else player!!.phase()
+        var text: Int = if (phase < 0) R.string.live else if (phase == 2) R.string.state_playing else if (phase == 1) R.string.state_loading else if (phase == 5) R.string.state_dsd else if (phase == 4) R.string.state_aac else if (phase == 3) R.string.state_paused else R.string.state_empty
+        var label: String = getString(text)
+        if (label.equals(lastState)) {
+            return
+        }
+        lastState = label
+        stateView!!.setText(label)
+        stateView!!.setContentDescription(label)
+        stateView!!.setVisibility(View.VISIBLE)
+        var bg: Int = if (phase < 0 || phase == 2) 0xFFD6F25A.toInt() else if (phase == 1) 0xFF3A3A20.toInt() else if (phase == 5) 0xFF7DDE92.toInt() else if (phase == 4) 0xFF8FD3FF.toInt() else 0xFF2C2C31.toInt()
+        var fg: Int = Contrast.ink(bg)
+        stateBg!!.setColor(bg)
+        stateView!!.setTextColor(fg)
+    }
+    private fun applyWake() {
+        var on: Boolean = prefs!!.getBoolean("wake", false) && player != null && player!!.isPlaying()
+        if (on) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+    private fun dp(value: Int): Int {
+        return Math.round(value * getResources().getDisplayMetrics().density)
+    }
+    companion object {
+        private const val PICK = 4
+        private const val MIC = 5
+        private const val NOTES = 6
+        private const val CAPTURE = 8
+        private const val LIBRARY = 9
+        private const val VOICE = 11
+        private const val GESTURE = 13
+        private val COLORS = intArrayOf(0xFFD6D8E0.toInt(), 0xFFC4C6CE.toInt(), 0xFFD6844E.toInt(), 0xFF38BAAE.toInt(), 0xFFCE607A.toInt(), 0xFF608AD6.toInt())
+        private val COLOR_NAMES = intArrayOf(R.string.color_silver, R.string.color_mist, R.string.color_amber, R.string.color_teal, R.string.color_rose, R.string.color_blue)
+        private val PRESETS = arrayOf("flat", "pop", "rock", "jazz", "dance", "vocal", "classic", "bass", "treble")
+        private val PRESET_NAMES = intArrayOf(R.string.preset_flat, R.string.preset_pop, R.string.preset_rock, R.string.preset_jazz, R.string.preset_dance, R.string.preset_vocal, R.string.preset_classic, R.string.preset_bass, R.string.preset_treble)
+        private val SPEEDS = floatArrayOf(0.75f, 1f, 1.25f, 1.5f)
+        private val SLEEPS = intArrayOf(0, 15, 30, 45, 60)
+        private const val USB_GRANT = "app.halovyn.visualizer.USB_GRANT"
+        @JvmStatic private fun one(ratio: Double): String {
+            return String.format(java.util.Locale.US, "%.1f", ratio)
+        }
+        @JvmStatic private fun audioUsb(device: UsbDevice): Boolean {
+            if (device.getDeviceClass() === UsbConstants.USB_CLASS_AUDIO) {
+                return true
+            }
+            for (i in 0 until device.getInterfaceCount()) {
+                if (device.getInterface(i).getInterfaceClass() === UsbConstants.USB_CLASS_AUDIO) {
+                    return true
+                }
+            }
+            return false
+        }
+        private val PIP_HIDE = intArrayOf(R.id.wave_frame, R.id.shuffle_row, R.id.mode_row, R.id.color_label, R.id.color_row, R.id.tool_row, R.id.more_row)
+        @JvmStatic private fun kindOf(name: String): String {
+            var dot: Int = name.lastIndexOf('.')
+            if (dot < 0 || dot >= name.length - 1 || name.length - dot > 6) {
+                return ""
+            }
+            return name.substring(dot + 1).uppercase(Locale.ROOT)
+        }
+        @JvmStatic private fun clock(ms: Int): String {
+            var seconds: Int = Math.max(0, ms / 1000)
+            return (seconds / 60).toString() + ":" + (String.format(Locale.US, "%02d", seconds % 60)).toString()
+        }
+        @JvmStatic private fun showLine(view: TextView?, line: String?) {
+            if (view == null) {
+                return
+            }
+            var empty: Boolean = line == null || line.isEmpty()
+            view.setText(if (empty) "" else line)
+            var next: Int = if (empty) View.GONE else View.VISIBLE
+            if (view.getVisibility() != next) {
+                view.setVisibility(next)
+            }
+        }
+    }
+}

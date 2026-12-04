@@ -1,5 +1,6 @@
 plugins {
     id "com.android.application"
+    id "org.jetbrains.kotlin.android"
 }
 
 android {
@@ -11,7 +12,7 @@ android {
         applicationId = "app.halovyn.visualizer"
         minSdk = 24
         targetSdk = 36
-        versionCode = 77
+        versionCode = 78
         versionName = "1.9.0"
         externalNativeBuild {
             cmake {
@@ -26,6 +27,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
     }
 
     signingConfigs {
@@ -74,6 +79,23 @@ android {
     }
 }
 
+def releaseApk = layout.buildDirectory.file("outputs/apk/release/app-release.apk")
+def buildTools = new File(android.sdkDirectory, "build-tools").listFiles().findAll { it.directory }.max { it.name }
+
+tasks.register("verifyReleaseAlignment", Exec) {
+    group = "verification"
+    description = "Verifica semnatura v2/v3 si alinierea automata de 16 KB."
+    inputs.file(releaseApk)
+    executable "bash"
+    args "-lc", "set -e; \"${buildTools}/zipalign\" -c -P 16 4 \"${releaseApk.get().asFile.absolutePath}\"; \"${buildTools}/apksigner\" verify --min-sdk-version 24 \"${releaseApk.get().asFile.absolutePath}\"; echo 'Semnatura si aliniere 16 KB: OK'"
+}
+
+tasks.configureEach { task ->
+    if (task.name == "assembleRelease") {
+        task.finalizedBy("verifyReleaseAlignment")
+    }
+}
+
 dependencies {
     implementation "androidx.core:core:1.15.0"
     implementation "androidx.media3:media3-exoplayer:1.4.1"
@@ -81,12 +103,13 @@ dependencies {
 }
 
 def rulesOut = layout.buildDirectory.dir("intermediates/javac/debugUnitTest/compileDebugUnitTestJavaWithJavac/classes")
+def kotlinOut = layout.buildDirectory.dir("tmp/kotlin-classes/debugUnitTest")
 
 ["QueueFilterTest", "PaceContractTest"].each { String name ->
     tasks.register("check${name}", JavaExec) {
         group = "verification"
-        dependsOn "compileDebugUnitTestJavaWithJavac", ":core:classes"
-        classpath = files(rulesOut, project(":core").sourceSets.main.output)
+        dependsOn "compileDebugUnitTestKotlin", ":core:classes"
+        classpath = files(kotlinOut, rulesOut, project(":core").sourceSets.main.output)
         mainClass = "app.halovyn.visualizer.${name}"
     }
 }

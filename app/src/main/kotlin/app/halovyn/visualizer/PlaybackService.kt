@@ -1,0 +1,4404 @@
+package app.halovyn.visualizer
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.ContentResolver
+import android.content.ContentUris
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
+import android.content.SharedPreferences
+import android.database.Cursor
+import android.media.AudioAttributes
+import android.media.AudioDeviceCallback
+import android.media.AudioDeviceInfo
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaDescription
+import android.media.MediaMetadata
+import android.media.MediaPlayer
+import android.media.audiofx.AudioEffect
+import android.media.audiofx.BassBoost
+import android.media.audiofx.Equalizer
+import android.media.audiofx.LoudnessEnhancer
+import android.media.audiofx.PresetReverb
+import android.media.audiofx.Virtualizer
+import android.media.audiofx.Visualizer
+import android.media.session.MediaSession
+import android.media.session.PlaybackState
+import android.net.Uri
+import android.os.Binder
+import android.os.Build
+import android.os.Debug
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.ParcelFileDescriptor
+import android.os.PowerManager
+import android.provider.MediaStore
+import app.halovyn.visualizer.AacPlayback
+import app.halovyn.visualizer.AacProbe
+import app.halovyn.visualizer.AudioChain
+import app.halovyn.visualizer.DsdPlayback
+import app.halovyn.visualizer.DsdProbe
+import app.halovyn.visualizer.MainActivity
+import app.halovyn.visualizer.MqaProbe
+import app.halovyn.visualizer.R
+import app.halovyn.visualizer.SoundMath
+import app.halovyn.visualizer.VolumeSteps
+import java.util.ArrayList
+import java.util.Arrays
+import java.io.FileInputStream
+import java.util.Collections
+import java.util.HashSet
+import java.util.Iterator
+import java.util.List
+import java.util.Locale
+import java.util.Random
+import java.util.Set
+import java.util.function.Consumer
+import java.util.function.IntConsumer
+import org.json.JSONArray
+import org.json.JSONObject
+
+class PlaybackService : Service() {
+    private val scratch = SoundMath.Scratch()
+    private val binder = Local()
+    private val tracks = ArrayList()
+    private val names = ArrayList()
+    private val history = ArrayList()
+    private val bands = FloatArray(48)
+    private val handler = Handler(Looper.getMainLooper())
+    private val random = Random()
+    private var player: MediaPlayer? = null
+    private var line: LinePlay? = null
+    private var visualizer: Visualizer? = null
+    private var equalizer: Equalizer? = null
+    private var loudness: LoudnessEnhancer? = null
+    private var bassBoost: BassBoost? = null
+    private var virtualizer: Virtualizer? = null
+    private var reverb: PresetReverb? = null
+    private var session: MediaSession? = null
+    private var wake: PowerManager.WakeLock? = null
+    private var focusRequest: Any? = null
+    private val focusListener = this::onFocus
+    private var prefs: SharedPreferences? = null
+    private val listeners = java.util.ArrayList<Runnable>()
+    private var index = -1
+    private var shuffle: Boolean = false
+    private var repeat: Int = 0
+    private var speed = 1.0f
+    private var volume = 1.0f
+    private val mp3Pace = PaceMark()
+    private val flacPace = PaceMark()
+    private var timingFlac: Boolean = false
+    private var lastPace = ""
+    private var flacStage = ""
+    private var cpuAt: Long = 0L
+    private var wallAt: Long = 0L
+    private var cpuPct = -1
+    private var batPct = -1
+    private var batCharge: Boolean = false
+    private var batFilter: IntentFilter? = null
+    private val mixEars = FloatArray(2)
+    private var balance: Int = 0
+    private var duck = 1.0f
+    private var sensitivity = 1.15f
+    private var outroSent: Boolean = false
+    private var restored: Boolean = false
+    private var problem = ""
+    private var faultName = ""
+    private var faultCode = ""
+    private var faultKey = ""
+    private var pendingCode = "read"
+    private var pendingDetail = ""
+    private var faultDetail = ""
+    private val faults = FaultLog()
+    private var savedQueue = ""
+    private var shownTitle = ""
+    private var shownPlaying: Boolean = false
+    private var channelReady: Boolean = false
+    private var openPi: PendingIntent? = null
+    private var pausePi: PendingIntent? = null
+    private var playPi: PendingIntent? = null
+    private var prevPi: PendingIntent? = null
+    private var nextPi: PendingIntent? = null
+    private var loopA = -1
+    private var loopB = -1
+    private var heard: Int = 0
+    private var heardAnchor: Long = 0L
+    private var heardCarry: Long = 0L
+    private var showVisuals: Boolean = false
+    private var lowCapture: Boolean = false
+    private var probeDb = -100
+    private var probeHz: Int = 0
+    private var probeLow: Int = 0
+    private var probeMid: Int = 0
+    private var probeHigh: Int = 0
+    private var probeCenter: Int = 0
+    private var probeOn: Boolean = false
+    private var spectrumOn: Boolean = false
+    private var resumeAfterFocus: Boolean = false
+    private var eqOn: Boolean = false
+    private var eqMissing: Boolean = false
+    private var presetId = "flat"
+    private var bassLevel: Int = 0
+    private var spaceLevel: Int = 0
+    private var reverbPreset = 0
+    private var sleepMinutes: Int = 0
+    private var sleepUntil: Long = 0L
+    private var sleepAfterTrack: Boolean = false
+    private var sleepGain = 1.0f
+    private val unplug = object : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (this@PlaybackService.prefs == null || !this@PlaybackService.prefs!!.getBoolean("unplug", false)) {
+            return
+        }
+        if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
+            this@PlaybackService.pause()
+        }
+    }
+}
+    private val sleepTask = this::sleepFired
+    private val tick = object : Runnable() {
+    override fun run() {
+        var began: Long = android.os.SystemClock.elapsedRealtime()
+        this@PlaybackService.remember(false)
+        var playing: Boolean = this@PlaybackService.isPlaying()
+        if (playing) {
+            this@PlaybackService.loopIfNeeded()
+        }
+        if (playing && this@PlaybackService.wake != null && !this@PlaybackService.wake!!.isHeld() && DozePace.hold(true)) {
+            this@PlaybackService.wake!!.acquire(DozePace.holdMs())
+        }
+        var outroOn: Boolean = this@PlaybackService.prefs!!.getInt("outro", 0) > 0
+        var mixOn: Boolean = this@PlaybackService.prefs!!.getBoolean("mix", true)
+        var now: Long = android.os.SystemClock.elapsedRealtime()
+        var quiet: Boolean = this@PlaybackService.prefs!!.getBoolean("sleepQuiet", false)
+        var pulse: NativeCore.Pulse = NativeCore.pulse(this@PlaybackService.heard, this@PlaybackService.heardCarry, this@PlaybackService.heardAnchor, now, playing, this@PlaybackService.sleepUntil, quiet)
+        var beforeHeard: Int = this@PlaybackService.heard
+        this@PlaybackService.heard = pulse.mark.heard
+        this@PlaybackService.heardCarry = pulse.mark.carry
+        this@PlaybackService.heardAnchor = pulse.mark.anchor
+        if (beforeHeard / 30 != this@PlaybackService.heard / 30 && this@PlaybackService.prefs != null) {
+            this@PlaybackService.prefs!!.edit().putInt("heard", this@PlaybackService.heard).apply()
+        }
+        var fading: Boolean = pulse.fading
+        var visible: Boolean = this@PlaybackService.showVisuals || this@PlaybackService.hearProbe()
+        var lean: Boolean = BackPace.lean(visible, this@PlaybackService.prefs!!.getBoolean("leanTick", false))
+        var step: Int = PlayPace.stepMs(lean && visible, !visible, outroOn, mixOn, fading)
+        if (playing) {
+            this@PlaybackService.advanceIfEnded()
+        } else {
+            this@PlaybackService.lastPos = -1
+        }
+        if (PlayPace.needClock(outroOn, mixOn)) {
+            var outro: Int = this@PlaybackService.prefs!!.getInt("outro", 0)
+            var pos: Int = this@PlaybackService.position()
+            var duration: Int = this@PlaybackService.duration()
+            if (!this@PlaybackService.outroSent && outroOn && playing && duration > outro + 8000 && duration - pos <= outro) {
+                this@PlaybackService.outroSent = true
+                this@PlaybackService.next()
+            }
+            if (mixOn) {
+                this@PlaybackService.maybeMix()
+            }
+        }
+        if (playing) {
+            this@PlaybackService.pulseSession()
+        }
+        if (pulse.gain != this@PlaybackService.sleepGain) {
+            this@PlaybackService.sleepGain = pulse.gain
+            this@PlaybackService.pushVolume()
+        }
+        if (pulse.due) {
+            this@PlaybackService.handler.removeCallbacks(this@PlaybackService.sleepTask)
+            this@PlaybackService.sleepFired()
+            if (!this@PlaybackService.isPlaying()) {
+                return
+            }
+        }
+        var delay: Int = PerfPace.delay(step, android.os.SystemClock.elapsedRealtime() - began, outroOn || mixOn || fading)
+        if (BackPace.clock(playing)) {
+            this@PlaybackService.handler.postDelayed(this as Runnable, (delay).toLong())
+        }
+    }
+}
+    private var loading: Boolean = false
+    private var sourceFd: ParcelFileDescriptor? = null
+    private var broken: Int = 0
+    private var startMiss: Int = 0
+    private var playGeneration: Int = 0
+    private var endConsumed: Boolean = false
+    private var fromZero: Boolean = false
+    private var lastPos = -1
+    private var aacTried: Boolean = false
+    private var sourceMiss: Int = 0
+    private var fromSkip: Boolean = false
+    private var aac: AacPlayback? = null
+    private var dsd: DsdPlayback? = null
+    private var startedAt: Long = 0L
+    private var gapTicket: Int = 0
+    private var codecNote = ""
+    private var hiresRate: Int = 0
+    private var hiresBits: Int = 0
+    private var favCache: HashSet<String>? = null
+    private val undoTracks = ArrayList()
+    private val undoNames = ArrayList()
+    private var mixPlayer: MediaPlayer? = null
+    private var mixFd: ParcelFileDescriptor? = null
+    private var mixing: Boolean = false
+    private var finishWaiting: Boolean = false
+    private var mixHandoff: Boolean = false
+    private var mixToken: Int = 0
+    private var remembered = -1
+    private var rememberedAt = -1
+    private var rememberedKey = ""
+    private var sessionQueue = ""
+    private var routes: AudioDeviceCallback? = null
+    private var route = ""
+    private var routeRank: Int = 0
+    private var routeType = 2
+    fun onCreate() {
+        super.onCreate()
+        this.prefs = this.getSharedPreferences("halovyn", 0)
+        try {
+            this.volume = this.prefs!!.getFloat("volume", 1.0f)
+            this.balance = this.prefs!!.getInt("balance", 0)
+            this.speed = this.prefs!!.getFloat("speed", 1.0f)
+            this.sensitivity = this.prefs!!.getFloat("sens", 1.15f)
+            this.shuffle = this.prefs!!.getBoolean("shuffle", false)
+            this.repeat = this.prefs!!.getInt("repeat", 0)
+            this.eqOn = this.prefs!!.getBoolean("eq", false)
+            this.presetId = this.prefs!!.getString("preset", "flat")
+            this.bassLevel = this.prefs!!.getInt("bass", 0)
+            this.spaceLevel = this.prefs!!.getInt("space", 0)
+            this.reverbPreset = (this.prefs!!.getInt("reverb", 0)).toShort()
+            this.heard = this.prefs!!.getInt("heard", 0)
+            this.refreshProbeFlags()
+            this.loadFaultFile()
+        } catch (ignored: RuntimeException) {
+            this.tracks.clear()
+            this.names.clear()
+            this.index = -1
+        }
+        var pm: PowerManager = this.getSystemService("power") as PowerManager
+        try {
+            if (pm != null) {
+                this.wake = pm.newWakeLock(LockPace.kind(), "halovyn:playback")
+                this.wake!!.setReferenceCounted(false)
+            }
+            this.session = MediaSession(this as Context, "Halovyn")
+            this.session!!.setCallback(object : MediaSession.Callback() {
+    override fun onPlay() {
+        if (this@PlaybackService.dsd != null && this@PlaybackService.dsd!!.active()) {
+            if (!this@PlaybackService.dsd!!.playing()) {
+                this@PlaybackService.resumeDsd()
+            }
+            return
+        }
+        if (this@PlaybackService.aac != null && this@PlaybackService.aac!!.active()) {
+            if (!this@PlaybackService.aac!!.playing()) {
+                this@PlaybackService.resumeAac()
+            }
+            return
+        }
+        if (this@PlaybackService.line != null && this@PlaybackService.line!!.active()) {
+            if (!this@PlaybackService.isPlaying()) {
+                this@PlaybackService.startPlayer()
+            }
+            return
+        }
+        if (this@PlaybackService.player != null && !this@PlaybackService.isPlaying()) {
+            this@PlaybackService.startPlayer()
+        } else if (this@PlaybackService.index >= 0) {
+    this@PlaybackService.playIndex(this@PlaybackService.index, false)
+}
+    }
+    override fun onPause() {
+        this@PlaybackService.pause()
+    }
+    override fun onSkipToNext() {
+        this@PlaybackService.next()
+    }
+    override fun onSkipToPrevious() {
+        this@PlaybackService.previous()
+    }
+    override fun onSeekTo(pos: Long) {
+        if (this@PlaybackService.dsd != null && this@PlaybackService.dsd!!.active()) {
+            this@PlaybackService.dsd!!.seek((pos).toInt())
+        } else if (this@PlaybackService.aac != null && this@PlaybackService.aac!!.active()) {
+    this@PlaybackService.aac!!.seek((pos).toInt())
+} else if (this@PlaybackService.line != null && this@PlaybackService.line!!.active()) {
+    this@PlaybackService.line!!.seekTo(pos)
+    this@PlaybackService.emit()
+} else if (this@PlaybackService.player != null) {
+    this@PlaybackService.player!!.seekTo(((pos).toInt()).toLong())
+}
+    }
+    override fun onSkipToQueueItem(id: Long) {
+        var at: Int = (id).toInt()
+        if (at >= 0 && at < this@PlaybackService.tracks.size) {
+            this@PlaybackService.playIndex(at, true)
+        }
+    }
+})
+            this.session!!.setFlags(3)
+            this.session!!.setPlaybackToLocal(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC).build())
+            this.session!!.setActive(true)
+        } catch (ignored: Throwable) {
+        }
+        this.holdForeground()
+        this.handler.post({ 
+    try {
+        this.restoreQueue()
+        var noisy: IntentFilter = IntentFilter("android.media.AUDIO_BECOMING_NOISY")
+        if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) {
+            this.registerReceiver(this.unplug, noisy, 4)
+        } else {
+            this.registerReceiver(this.unplug, noisy)
+        }
+        this.watchRoute()
+    } catch (ignored: Throwable) {
+    }
+})
+    }
+    fun onBind(intent: Intent): IBinder {
+        return this.binder
+    }
+    fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        this.holdForeground()
+        try {
+            var action: String? = null
+            var string2: String = run { action = if (intent == null) null else intent.getAction(); action }
+            if (ACTION_PAUSE.equals(action)) {
+                this.pause()
+                return 2
+            }
+            if (ACTION_PLAY.equals(action)) {
+                this.show(this.title())
+                if (this.aac != null && this.aac!!.active()) {
+                    this.resumeAac()
+                } else if (this.player != null && !this.player!!.isPlaying()) {
+    this.startPlayer()
+} else if (this.index >= 0) {
+    this.playIndex(this.index, false)
+}
+                return 2
+            }
+            if (ACTION_NEXT.equals(action)) {
+                this.next()
+                return 2
+            }
+            if (ACTION_PREV.equals(action)) {
+                this.previous()
+                return 2
+            }
+        } catch (ignored: Throwable) {
+        }
+        return 2
+    }
+    private fun holdForeground() {
+        var note: Notification? = null
+        try {
+            note = this.build(this.title())
+        } catch (ignored: RuntimeException) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                var manager: NotificationManager = this.getSystemService("notification") as NotificationManager
+                if (manager != null && !this.channelReady) {
+                    manager.createNotificationChannel(NotificationChannel(CHANNEL, "Redare" as CharSequence, 2))
+                    this.channelReady = true
+                }
+            }
+            var plain: Notification.Builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this as Context, CHANNEL) else Notification.Builder(this as Context)
+            note = plain.setSmallIcon(17301540).setContentTitle("Halovyn" as CharSequence).setOngoing(true).build()
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                this.startForeground(7, note, 2)
+            } else {
+                this.startForeground(7, note)
+            }
+        } catch (ignored: Throwable) {
+            try {
+                this.startForeground(7, note)
+            } catch (again: Throwable) {
+            }
+        }
+    }
+    fun addListener(listener: Runnable?) {
+        if (listener == null) {
+            return
+        }
+        this.listeners.remove(listener!!)
+        this.listeners.add(listener!!)
+    }
+    fun removeListener(listener: Runnable) {
+        this.listeners.remove(listener)
+    }
+    fun setListener(listener: Runnable?) {
+        this.listeners.clear()
+        if (listener != null) {
+            this.listeners.add(listener!!)
+        }
+    }
+    fun phase(): Int {
+        if (this.dsd != null && this.dsd!!.active() && this.dsd!!.playing()) {
+            return 5
+        }
+        if (this.aac != null && this.aac!!.active() && this.aac!!.playing()) {
+            return 4
+        }
+        if (this.isPlaying()) {
+            return 2
+        }
+        if (this.loading) {
+            return 1
+        }
+        if (this.index >= 0 || this.player != null || this.aac != null && this.aac!!.active() || this.dsd != null && this.dsd!!.active()) {
+            return 3
+        }
+        return 0
+    }
+    fun isPlaying(): Boolean {
+        if (this.dsd != null && this.dsd!!.playing()) {
+            return true
+        }
+        if (this.aac != null && this.aac!!.playing()) {
+            return true
+        }
+        if (this.line != null && this.line!!.playing()) {
+            return true
+        }
+        return this.player != null && this.player!!.isPlaying()
+    }
+    fun index(): Int {
+        return this.index
+    }
+    fun count(): Int {
+        return this.tracks.size
+    }
+    fun title(): String {
+        if (this.index < 0 || this.index >= this.names.size) {
+            return this.getString(R.string.load)
+        }
+        var name: String = this.names.get(this.index)
+        var count: Int = this.tracks.size
+        if (count > 1 && this.index >= 0) {
+            return ((this.index + 1)).toString() + "/" + (count).toString() + " · " + name
+        }
+        return name
+    }
+    fun fileEnd(): String {
+        var fromName: String = NameEnd.ext(this.title())
+        if (!fromName.isEmpty()) {
+            return fromName
+        }
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return ""
+        }
+        var uri: android.net.Uri = this.tracks.get(this.index)
+        return NameEnd.ext(if (uri == null) "" else String.valueOf(uri.getLastPathSegment()))
+    }
+    fun position(): Int {
+        if (this.dsd != null && this.dsd!!.active()) {
+            return this.dsd!!.position()
+        }
+        if (this.aac != null && this.aac!!.active()) {
+            return this.aac!!.position()
+        }
+        if (this.line != null && this.line!!.active()) {
+            return this.line!!.position()
+        }
+        if (this.player == null) {
+            return 0
+        }
+        try {
+            return this.player!!.getCurrentPosition()
+        } catch (ignored: IllegalStateException) {
+            return 0
+        }
+    }
+    fun duration(): Int {
+        if (this.dsd != null && this.dsd!!.active()) {
+            return this.dsd!!.duration()
+        }
+        if (this.aac != null && this.aac!!.active()) {
+            return this.aac!!.duration()
+        }
+        if (this.line != null && this.line!!.active()) {
+            return this.line!!.duration()
+        }
+        if (this.player == null) {
+            return 0
+        }
+        try {
+            return this.player!!.getDuration()
+        } catch (ignored: IllegalStateException) {
+            return 0
+        }
+    }
+    fun shuffle(): Boolean {
+        return this.shuffle
+    }
+    fun repeatMode(): Int {
+        return this.repeat
+    }
+    fun volume(): Float {
+        return this.volume
+    }
+    fun balance(): Int {
+        return this.balance
+    }
+    fun setBalance(value: Int) {
+        this.balance = Math.max(-100, Math.min(100, value))
+        this.prefs!!.edit().putInt("balance", this.balance).apply()
+        this.pushVolume()
+    }
+    fun problem(): String {
+        return if (this.problem == null) "" else this.problem
+    }
+    fun faultName(): String {
+        return if (this.faultName == null) "" else this.faultName
+    }
+    fun faultCode(): String {
+        return if (this.faultCode == null || this.faultCode.isEmpty()) "read" else this.faultCode
+    }
+    fun faultDetail(): String {
+        return if (this.faultDetail == null) "" else this.faultDetail
+    }
+    fun faultIndex(): Int {
+        if (this.faultKey == null || this.faultKey.isEmpty()) {
+            return -1
+        }
+        for (i in 0 until this.tracks.size) {
+            if (!this.faultKey.equals(this.tracks.get(i).toString())) {
+                continue
+            }
+            return i
+        }
+        return -1
+    }
+    fun clearFault() {
+        this.faultName = ""
+        this.faultCode = ""
+        this.faultKey = ""
+        this.problem = ""
+        this.faultDetail = ""
+        this.emit()
+    }
+    fun dropFault() {
+        var at: Int = this.faultIndex()
+        this.clearFault()
+        if (at >= 0) {
+            this.removeAt(at)
+        }
+    }
+    fun faultLines(): Array<String> {
+        var items: java.util.List<FaultLog.Item> = this.faults.items()
+        var lines: Array<String?> = arrayOfNulls<String>(items.size)
+        for (i in 0 until items.size) {
+            var item: FaultLog.Item = items.get(i)
+            lines[i] = item.line()
+        }
+        return lines
+    }
+    fun clearFaultLog() {
+        this.faults.clear()
+        this.saveFaultFile()
+        this.clearFault()
+    }
+    private fun loadFaultFile() {
+        var file: java.io.File = java.io.File(this.getFilesDir(), "fault.log")
+        if (!file.isFile()) {
+            return
+        }
+        try {
+        java.io.BufferedReader(java.io.InputStreamReader(java.io.FileInputStream(file), java.nio.charset.StandardCharsets.UTF_8))?.use { reader ->
+                var text: StringBuilder = StringBuilder()
+                var line: String? = null
+                var rows: Int = 0
+                while ((run { line = reader.readLine(); line }) != null && rows < 4) {
+                    text.append(line).append('\n')
+                    ++rows
+                }
+                this.faults.load(text.toString())
+        }
+        } catch (ignored: Exception) {
+        }
+    }
+    private fun saveFaultFile() {
+        var file: java.io.File = java.io.File(this.getFilesDir(), "fault.log")
+        try {
+        java.io.FileOutputStream(file, false)?.use { out ->
+                out.write(this.faults.pack().toByteArray(java.nio.charset.StandardCharsets.UTF_8))
+        }
+        } catch (ignored: Exception) {
+        }
+    }
+    private fun rememberFault() {
+        this.faultCode = if (this.pendingCode == null || this.pendingCode.isEmpty()) "read" else this.pendingCode
+        this.faultName = this.title()
+        this.faultKey = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index).toString() else ""
+        this.problem = this.faultName
+        this.faultDetail = if (this.pendingDetail == null) "" else this.pendingDetail
+        this.faults.add(this.faultCode, this.faultName, this.faultDetail)
+        this.saveFaultFile()
+        this.pendingCode = "read"
+        this.pendingDetail = ""
+    }
+    private fun clearFaultIfCurrent() {
+        if (this.faultKey == null || this.faultKey.isEmpty() || this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        if (!this.faultKey.equals(this.tracks.get(this.index).toString())) {
+            return
+        }
+        this.faultName = ""
+        this.faultCode = ""
+        this.faultKey = ""
+        this.problem = ""
+        this.faultDetail = ""
+    }
+    fun holdMark() {
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        if (!(this.player != null || this.aac != null && this.aac!!.active() || this.dsd != null && this.dsd!!.active())) {
+            return
+        }
+        var pos: Int = this.position()
+        if (pos < 1000) {
+            return
+        }
+        this.prefs!!.edit().putInt("mark:" + (this.tracks.get(this.index)).toString(), pos).apply()
+    }
+    fun goToMark(): Boolean {
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return false
+        }
+        var pos: Int = this.prefs!!.getInt("mark:" + (this.tracks.get(this.index)).toString(), -1)
+        if (pos < 1000) {
+            return false
+        }
+        if (this.dsd != null && this.dsd!!.active()) {
+            this.dsd!!.seek(pos)
+        } else if (this.aac != null && this.aac!!.active()) {
+    this.aac!!.seek(pos)
+} else if (this.player != null) {
+    try {
+        this.player!!.seekTo((pos).toLong())
+    } catch (ignored: IllegalStateException) {
+        return false
+    }
+} else {
+    return false
+}
+        this.emit()
+        return true
+    }
+    fun clearMark() {
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        this.prefs!!.edit().remove("mark:" + (this.tracks.get(this.index)).toString()).apply()
+    }
+    fun markAt(): Int {
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return -1
+        }
+        return this.prefs!!.getInt("mark:" + (this.tracks.get(this.index)).toString(), -1)
+    }
+    private fun addHeard(playing: Boolean) {
+        var mark: HeardClock.Mark = NativeCore.heard(this.heard, this.heardCarry, this.heardAnchor, android.os.SystemClock.elapsedRealtime(), playing)
+        var before: Int = this.heard
+        this.heard = mark.heard
+        this.heardCarry = mark.carry
+        this.heardAnchor = mark.anchor
+        if (before / 30 != this.heard / 30 && this.prefs != null) {
+            this.prefs!!.edit().putInt("heard", this.heard).apply()
+        }
+    }
+    fun heard(): Int {
+        return this.heard
+    }
+    private fun loadLoop() {
+        this.loopA = -1
+        this.loopB = -1
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        var key: String = this.tracks.get(this.index).toString()
+        this.loopA = this.prefs!!.getInt("loopA:" + key, -1)
+        this.loopB = this.prefs!!.getInt("loopB:" + key, -1)
+    }
+    fun markA() {
+        if (this.player == null || this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        this.loopA = this.position()
+        this.prefs!!.edit().putInt("loopA:" + (this.tracks.get(this.index)).toString(), this.loopA).apply()
+    }
+    fun markB() {
+        if (this.player == null || this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        this.loopB = this.position()
+        this.prefs!!.edit().putInt("loopB:" + (this.tracks.get(this.index)).toString(), this.loopB).apply()
+    }
+    fun clearLoop() {
+        this.loopA = -1
+        this.loopB = -1
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        var key: String = this.tracks.get(this.index).toString()
+        this.prefs!!.edit().remove("loopA:" + key).remove("loopB:" + key).apply()
+    }
+    fun loopIfNeeded() {
+        if (this.dsd != null && this.dsd!!.active()) {
+            if (this.loopA < 0 || this.loopB < this.loopA + 800) {
+                return
+            }
+            if (this.dsd!!.position() >= this.loopB) {
+                this.dsd!!.seek(this.loopA)
+            }
+            return
+        }
+        if (this.aac != null && this.aac!!.active()) {
+            if (this.loopA < 0 || this.loopB < this.loopA + 800) {
+                return
+            }
+            if (this.aac!!.position() >= this.loopB) {
+                this.aac!!.seek(this.loopA)
+            }
+            return
+        }
+        if (this.loopA < 0 || this.loopB < this.loopA + 800 || this.player == null || !this.isPlaying()) {
+            return
+        }
+        if (this.position() < this.loopB) {
+            return
+        }
+        try {
+            this.player!!.seekTo((this.loopA).toLong())
+        } catch (illegalStateException: IllegalStateException) {
+        }
+    }
+    fun shuffleOrder() {
+        var i: Int = 0
+        var total: Int = this.tracks.size
+        if (total < 2) {
+            return
+        }
+        var current: Uri = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        i = total - 1
+        while (i > 0) {
+            var swap: Int = this.random.nextInt(i + 1)
+            var uri: Uri = this.tracks.get(i)
+            this.tracks.set(i, this.tracks.get(swap))
+            this.tracks.set(swap, uri)
+            var name: String = this.names.get(i)
+            this.names.set(i, this.names.get(swap))
+            this.names.set(swap, name)
+            --i
+        }
+        if (current != null) {
+            i = 0
+            while (i < this.tracks.size) {
+                if (!this.tracks.get(i).equals(current as Any)) {
+                    continue
+                }
+                this.index = i
+                break
+                ++i
+            }
+        }
+        this.saveQueue()
+        this.emit()
+    }
+    fun restart() {
+        if (this.player == null) {
+            return
+        }
+        try {
+            this.player!!.seekTo((0).toLong())
+        } catch (illegalStateException: IllegalStateException) {
+        }
+        this.emit()
+    }
+    fun speed(): Float {
+        return this.speed
+    }
+    fun restored(): Boolean {
+        return this.restored
+    }
+    fun names(): List<String> {
+        return this.names
+    }
+    fun trackKey(at: Int): String {
+        if (at < 0 || at >= this.tracks.size) {
+            return ""
+        }
+        return this.tracks.get(at).toString()
+    }
+    fun removeKeys(keys: Set<String>?) {
+        if (keys == null || keys.isEmpty() || this.tracks.isEmpty()) {
+            return
+        }
+        var current: Uri = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
+        var currentGone: Boolean = current != null && keys.contains(current.toString())
+        var oldIndex: Int = this.index
+        var nextTracks: ArrayList<Uri> = ArrayList<Uri>()
+        var nextNames: ArrayList<String> = ArrayList<String>()
+        var nextIndex: Int = -1
+        for (i in 0 until this.tracks.size) {
+            if (keys.contains(this.tracks.get(i).toString())) {
+                continue
+            }
+            if (current != null && this.tracks.get(i).equals(current as Any)) {
+                nextIndex = nextTracks.size
+            }
+            nextTracks.add(this.tracks.get(i))
+            nextNames.add(this.names.get(i))
+        }
+        if (nextTracks.size == this.tracks.size) {
+            return
+        }
+        this.tracks.clear()
+        this.tracks.addAll(nextTracks)
+        this.names.clear()
+        this.names.addAll(nextNames)
+        if (this.tracks.isEmpty()) {
+            this.index = -1
+            this.pause()
+            this.releasePlayer()
+            this.saveQueue()
+            this.emit()
+            return
+        }
+        if (currentGone) {
+            this.playIndex(Math.min(Math.max(oldIndex, 0), this.tracks.size - 1), false)
+            return
+        }
+        this.index = nextIndex
+        this.saveQueue()
+        this.emit()
+    }
+    fun placeKeys(keys: Set<String>?, top: Boolean) {
+        var i: Int = 0
+        if (keys == null || keys.isEmpty() || this.tracks.size < 2) {
+            return
+        }
+        var current: Uri = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
+        var chosenTracks: ArrayList<Uri> = ArrayList<Uri>()
+        var chosenNames: ArrayList<String> = ArrayList<String>()
+        var otherTracks: ArrayList<Uri> = ArrayList<Uri>()
+        var otherNames: ArrayList<String> = ArrayList<String>()
+        i = 0
+        while (i < this.tracks.size) {
+            if (keys.contains(this.tracks.get(i).toString())) {
+                chosenTracks.add(this.tracks.get(i))
+                chosenNames.add(this.names.get(i))
+                continue
+            }
+            otherTracks.add(this.tracks.get(i))
+            otherNames.add(this.names.get(i))
+            ++i
+        }
+        if (chosenTracks.isEmpty() || otherTracks.isEmpty()) {
+            return
+        }
+        this.tracks.clear()
+        this.names.clear()
+        if (top) {
+            this.tracks.addAll(chosenTracks)
+            this.names.addAll(chosenNames)
+            this.tracks.addAll(otherTracks)
+            this.names.addAll(otherNames)
+        } else {
+            this.tracks.addAll(otherTracks)
+            this.names.addAll(otherNames)
+            this.tracks.addAll(chosenTracks)
+            this.names.addAll(chosenNames)
+        }
+        if (current != null) {
+            i = 0
+            while (i < this.tracks.size) {
+                if (!this.tracks.get(i).equals(current as Any)) {
+                    continue
+                }
+                this.index = i
+                break
+                ++i
+            }
+        }
+        this.saveQueue()
+        this.emit()
+    }
+    fun favoriteKeys(keys: Set<String>?) {
+        if (keys == null || keys.isEmpty()) {
+            return
+        }
+        var favs: HashSet<String> = HashSet<String>(this.favorites())
+        for (i in 0 until this.tracks.size) {
+            if (!keys.contains(this.tracks.get(i).toString())) {
+                continue
+            }
+            favs.add(this.tracks.get(i).toString())
+            if (i < this.names.size) {
+                favs.remove(this.names.get(i))
+            }
+        }
+        this.prefs!!.edit().putStringSet("favs", favs).apply()
+        this.favCache = favs
+        this.emit()
+    }
+    fun dropFavoriteKeys(keys: Set<String>?) {
+        if (keys == null || keys.isEmpty()) {
+            return
+        }
+        var favs: HashSet<String> = HashSet<String>(this.favorites())
+        for (i in 0 until this.tracks.size) {
+            if (!keys.contains(this.tracks.get(i).toString())) {
+                continue
+            }
+            favs.remove(this.tracks.get(i).toString())
+            if (i < this.names.size) {
+                favs.remove(this.names.get(i))
+            }
+        }
+        this.prefs!!.edit().putStringSet("favs", favs).apply()
+        this.favCache = favs
+        this.emit()
+    }
+    fun rememberFavorite() {
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        var favs: HashSet<String> = HashSet<String>(this.favorites())
+        var id: String = this.tracks.get(this.index).toString()
+        if (favs.add(id)) {
+            if (this.index < this.names.size) {
+                favs.remove(this.names.get(this.index))
+            }
+            this.prefs!!.edit().putStringSet("favs", favs).apply()
+            this.favCache = favs
+        }
+    }
+    fun nextFavorite() {
+        var total: Int = this.tracks.size
+        if (total == 0) {
+            return
+        }
+        var start: Int = if (this.index < 0) 0 else this.index + 1
+        for (step in 0 until total) {
+            var at: Int = (start + step) % total
+            if (!this.isFavoriteAt(at)) {
+                continue
+            }
+            this.playIndex(at, true)
+            return
+        }
+    }
+    fun favorite(): Boolean {
+        return this.isFavoriteAt(this.index)
+    }
+    fun bands(): FloatArray {
+        return this.bands
+    }
+    fun toggleFavorite() {
+        this.toggleFavoriteAt(this.index)
+    }
+    fun isFavoriteAt(at: Int): Boolean {
+        if (at < 0 || at >= this.tracks.size) {
+            return false
+        }
+        var id: String = this.tracks.get(at).toString()
+        var favs: HashSet<String> = this.favorites()
+        if (favs.contains(id)) {
+            return true
+        }
+        if (at >= this.names.size) {
+            return false
+        }
+        var name: String = this.names.get(at)
+        if (name == null || name.isEmpty() || !favs.contains(name)) {
+            return false
+        }
+        var same: Int = 0
+        for (i in 0 until this.names.size) {
+            if (name.equals(this.names.get(i))) {
+                same++
+            }
+        }
+        if (same != 1) {
+            return false
+        }
+        favs.remove(name)
+        favs.add(id)
+        this.prefs!!.edit().putStringSet("favs", HashSet<String>(favs)).apply()
+        this.favCache = favs
+        return true
+    }
+    fun toggleFavoriteAt(at: Int) {
+        if (at < 0 || at >= this.tracks.size) {
+            return
+        }
+        var id: String = this.tracks.get(at).toString()
+        var favs: HashSet<String> = HashSet<String>(this.favorites())
+        if (at < this.names.size) {
+            favs.remove(this.names.get(at))
+        }
+        if (!favs.add(id)) {
+            favs.remove(id)
+        }
+        this.prefs!!.edit().putStringSet("favs", favs).apply()
+        this.favCache = favs
+        this.emit()
+    }
+    fun isFavorite(name: String?): Boolean {
+        if (name == null || name.isEmpty()) {
+            return false
+        }
+        for (i in 0 until this.names.size) {
+            if (name.equals(this.names.get(i)) && this.isFavoriteAt(i)) {
+                return true
+            }
+        }
+        return false
+    }
+    private fun favorites(): HashSet<String> {
+        if (this.favCache == null) {
+            var saved: Set<String> = this.prefs!!.getStringSet("favs", HashSet<String>())
+            this.favCache = HashSet<String>(saved)
+        }
+        return this.favCache
+    }
+    fun toggleFavorite(name: String?) {
+        if (name == null) {
+            return
+        }
+        var found: Int = -1
+        var same: Int = 0
+        for (i in 0 until this.names.size) {
+            if (!name.equals(this.names.get(i))) {
+                continue
+            }
+            same++
+            found = i
+        }
+        if (same == 1) {
+            this.toggleFavoriteAt(found)
+        }
+    }
+    fun add(uris: List<Uri>) {
+        var from: Int = this.tracks.size
+        for (uri in uris) {
+            if (uri == null) {
+                continue
+            }
+            try {
+                this.getContentResolver().takePersistableUriPermission(uri, 1)
+            } catch (securityException: SecurityException) {
+            }
+            var label: String = this.displayName(uri)
+            if (this.prefs!!.getBoolean("uniqueAdd", false)) {
+                var exists: Boolean = false
+                var key: String = uri.toString()
+                for (i in 0 until this.tracks.size) {
+                    if (key.equals(this.tracks.get(i).toString())) {
+                        exists = true
+                        break
+                    }
+                }
+                if (exists) {
+                    continue
+                }
+            }
+            this.tracks.add(uri)
+            this.names.add(label)
+        }
+        var added: Int = this.tracks.size - from
+        this.saveQueue()
+        if (added > 0 && !this.isPlaying()) {
+            this.fromZero = true
+            this.endConsumed = false
+            this.playIndex(from, false)
+        } else if (added > 0 && this.line != null && this.line!!.active()) {
+    this.line!!.sync(this.tracks, this.index, true, false)
+    this.emit()
+} else {
+    this.emit()
+}
+    }
+    private fun openLine() {
+        if (this.aac != null) {
+            this.aac!!.stop()
+        }
+        if (this.dsd != null) {
+            this.dsd!!.stop()
+        }
+        this.loading = false
+        this.handler.removeCallbacks(this.loadWatch)
+        if (this.line == null) {
+            this.line = LinePlay(this, object : LinePlay.Sink() {
+    override fun moved(index: Int) {
+        this@PlaybackService.handler.post({ this@PlaybackService.onLineMove(index) })
+    }
+    override fun ended() {
+        this@PlaybackService.handler.post({ 
+    if (this@PlaybackService.repeat == 1 && this@PlaybackService.tracks.size > 0) {
+        this@PlaybackService.playIndex(0, false)
+        return
+    }
+    this@PlaybackService.pause()
+})
+    }
+    override fun ready() {
+        this@PlaybackService.handler.post({ 
+    this@PlaybackService.loading = false
+    this@PlaybackService.attachVisualizer()
+    this@PlaybackService.pushVolume()
+    this@PlaybackService.emit()
+})
+    }
+    override fun failed() {
+        this@PlaybackService.handler.post({ 
+    var next: Int = this@PlaybackService.index + 1
+    if (next >= 0 && next < this@PlaybackService.tracks.size && this@PlaybackService.broken < this@PlaybackService.tracks.size) {
+        this@PlaybackService.broken++
+        this@PlaybackService.playIndex(next, false)
+    } else {
+        this@PlaybackService.broken = 0
+        this@PlaybackService.pendingCode = "decode"
+        this@PlaybackService.pause()
+    }
+})
+    }
+})
+        }
+        this.line!!.repeat(this.repeat)
+        this.line!!.speed(this.speed)
+        this.line!!.sync(this.tracks, this.index, true, this.fromZero)
+        this.fromZero = false
+        this.askFocus()
+        this.armTick()
+        this.show(this.title())
+        this.pushVolume()
+        this.emit()
+    }
+    private fun onLineMove(index: Int) {
+        if (index < 0 || index >= this.tracks.size || index == this.index) {
+            this.show(this.title())
+            this.emit()
+            return
+        }
+        this.index = index
+        this.lastPos = -1
+        this.broken = 0
+        this.saveQueue()
+        this.show(this.title())
+        this.emit()
+    }
+    private fun warm(uris: java.util.List<Uri>?) {
+        if (uris == null || uris.isEmpty()) {
+            return
+        }
+        var copy: ArrayList<Uri> = ArrayList<Uri>(uris)
+        var labels: ArrayList<String> = ArrayList<String>()
+        for (uri in copy) {
+            var at: Int = this.tracks.indexOf(uri)
+            labels.add(if (at >= 0 && at < this.names.size) this.names.get(at) else "")
+        }
+        var copyJob: Thread = Thread({ 
+    for (i in 0 until copy.size) {
+        try {
+            SongCopy.ensure(this@PlaybackService as Context, copy.get(i), labels.get(i))
+        } catch (ignored: Exception) {
+        }
+    }
+}, "halovyn-copy")
+        copyJob.setDaemon(true)
+        copyJob.start()
+    }
+    fun addLibrary(done: IntConsumer) {
+        this.addLibrary(null, done)
+    }
+    fun libraryAlbums(done: Consumer<ArrayList<String>>) {
+        var scan: Thread = Thread({ 
+    var albums: HashSet<String> = HashSet<String>()
+    try {
+    this.getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, arrayOf("album"), PlaybackService.musicWhere(), null, null)?.use { cursor2 ->
+            if (cursor2 != null) {
+                var albumCol: Int = cursor2.getColumnIndexOrThrow("album")
+                while (cursor2.moveToNext() && albums.size < 2000) {
+                    var album: String = cursor2.getString(albumCol)
+                    if (album == null || album.trim().isEmpty() || album.equals("<unknown>", ignoreCase = true)) {
+                        continue
+                    }
+                    albums.add(album.trim())
+                }
+            }
+    }
+    } catch (cursor2: Exception) {
+    }
+    var list: ArrayList = ArrayList(albums)
+    Collections.sort(list, { a, b -> a.compareTo(b, ignoreCase = true) })
+    if (list.size > 120) {
+        list = ArrayList(list.subList(0, 120))
+    }
+    var shown: ArrayList = list
+    this.handler.post({ done.accept(shown) })
+}, "halovyn-albums")
+        scan.setDaemon(true)
+        scan.start()
+    }
+    fun addLibrary(album: String?, done: IntConsumer?) {
+        var shelf: Thread = Thread({ 
+    var found: ArrayList<Uri> = ArrayList<Uri>()
+    var labels: ArrayList<String> = ArrayList<String>()
+    try {
+        var stringArray: Array<String>? = null
+        var contentResolver: ContentResolver = this.getContentResolver()
+        var stringArray2: Array<String?> = arrayOf("_id", "title", "artist")
+        var string2: String = PlaybackService.musicWhere() + (if (album == null) "" else " AND album=?")
+        if (album == null) {
+            stringArray = null
+        } else {
+            var stringArray3: Array<String?> = arrayOfNulls<String>(1)
+            stringArray = stringArray3
+            stringArray3[0] = album
+        }
+        contentResolver.query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, stringArray2, string2, stringArray, "title COLLATE NOCASE ASC")?.use { cursor ->
+                if (cursor != null) {
+                    var idCol: Int = cursor.getColumnIndexOrThrow("_id")
+                    var titleCol: Int = cursor.getColumnIndexOrThrow("title")
+                    var artistCol: Int = cursor.getColumnIndexOrThrow("artist")
+                    var seen: Int = 0
+                    while (cursor.moveToNext() && seen < 4000) {
+                        var artist: String? = null
+                        ++seen
+                        var title: String = cursor.getString(titleCol)
+                        if (title == null || title.trim().isEmpty()) {
+                            title = "Pies\u0103"
+                        }
+                        if ((run { artist = cursor.getString(artistCol); artist }) != null && !artist.isEmpty() && !artist.equals("<unknown>", ignoreCase = true)) {
+                            title = title + " \u2014 " + artist
+                        }
+                        var id: Long = cursor.getLong(idCol)
+                        found.add(ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI as Uri, (id).toLong()))
+                        labels.add(title.trim())
+                    }
+                }
+        }
+    } catch (exception: Exception) {
+    }
+    this.handler.post({ 
+    var added: Int = 0
+    var from: Int = this.tracks.size
+    var playing: Boolean = this.isPlaying()
+    var have: HashSet<String> = HashSet<String>()
+    for (uri in this.tracks) {
+        have.add(uri.toString())
+    }
+    for (i in 0 until found.size) {
+        if (!have.add((found.get(i) as Uri).toString())) {
+            continue
+        }
+        this.tracks.add(found.get(i) as Uri)
+        this.names.add(labels.get(i) as String)
+        ++added
+    }
+    if (added > 0) {
+        this.saveQueue()
+        if (!playing) {
+            this.fromZero = true
+            this.endConsumed = false
+            this.playIndex(from, false)
+        } else if (this.line != null && this.line!!.active()) {
+    this.line!!.sync(this.tracks, this.index, true, false)
+    this.emit()
+} else {
+    this.emit()
+}
+    }
+    if (done != null) {
+        done.accept(added)
+    }
+})
+}, "halovyn-library")
+        shelf.setDaemon(true)
+        shelf.start()
+    }
+    fun playIndex(next: Int, remember: Boolean) {
+        ++this.gapTicket
+        this.finishWaiting = false
+        this.cancelMix(false)
+        if (next < 0 || next >= this.tracks.size) {
+            return
+        }
+        if (!this.fromSkip) {
+            this.broken = 0
+        }
+        if (remember && this.index >= 0 && next != this.index) {
+            this.history.add(this.index)
+            if (this.history.size > 40) {
+                this.history.removeAt(0)
+            }
+        }
+        if (this.prefs!!.getBoolean("autoMark", false) && this.index >= 0 && next != this.index) {
+            this.holdMark()
+        }
+        if (next != this.index) {
+            this.sourceMiss = 0
+        }
+        this.index = next
+        this.lastPos = -1
+        if (this.fromZero && this.index >= 0 && this.index < this.tracks.size) {
+            this.prefs!!.edit().remove("pos:" + (this.tracks.get(this.index)).toString()).apply()
+        }
+        this.restored = false
+        this.outroSent = false
+        this.aacTried = false
+        this.loadLoop()
+        var label: String = if (this.index < this.names.size) this.names.get(this.index) else ""
+        var track: Uri = this.tracks.get(this.index)
+        if (!OpenKind.dsd(label)) {
+            var path: String = track.getLastPathSegment()
+            if (OpenKind.dsd(path)) {
+                label = path
+            }
+        }
+        var dsdName: Boolean = OpenKind.dsd(label)
+        if (!dsdName) {
+            this.releasePlayer()
+            this.openLine()
+            return
+        }
+        var mqaName: Boolean = OpenKind.mqa(label) || OpenKind.mqa(track.getLastPathSegment())
+        var kept: MediaPlayer = null
+        if (!dsdName && this.prefs!!.getBoolean("reusePlayer", false) && this.player != null) {
+            kept = this.player
+            this.player = null
+            this.releaseVisualizer()
+            this.releaseEffects()
+            this.cancelMix(false)
+            if (this.dsd != null) {
+                this.dsd!!.stop()
+            }
+            if (this.aac != null) {
+                this.aac!!.stop()
+            }
+            try {
+                kept.reset()
+            } catch (bad: RuntimeException) {
+                try {
+                    kept.release()
+                } catch (ignored: RuntimeException) {
+                }
+                kept = null
+            }
+            this.closeSource()
+        } else {
+            this.releasePlayer()
+        }
+        this.loading = true
+        var token: Int = ++this.playGeneration
+        this.codecNote = ""
+        this.hiresRate = 0
+        this.hiresBits = 0
+        this.emit()
+        this.handler.removeCallbacks(this.loadWatch)
+        var reuse: MediaPlayer = kept
+        var wantMqa: Boolean = mqaName
+        var miss: Int = this.sourceMiss
+        var songName: String = label
+        var open: Thread = Thread({ 
+    var dsd: Boolean = dsdName && DsdProbe.likely(this@PlaybackService as Context, track)
+    var path: String = ""
+    var fd: ParcelFileDescriptor = null
+    var length: Long = -1L
+    if (!dsd) {
+        try {
+            var song: java.io.File = SongCopy.ensure(this@PlaybackService as Context, track, songName)
+            if (song != null && song.isFile() && (song.length).toLong() > 0L) {
+                path = song.getAbsolutePath()
+            }
+        } catch (ignored: Exception) {
+        }
+        if (path.isEmpty()) {
+            try {
+                fd = this@PlaybackService.getContentResolver().openFileDescriptor(track, "r")
+                if (fd != null) {
+                    length = fd.getStatSize()
+                }
+            } catch (ignored: Exception) {
+                fd = null
+            }
+        }
+    }
+    var songPath: String = path
+    var opened: ParcelFileDescriptor = fd
+    var size: Long = length
+    var dsdFile: Boolean = dsd!!
+    this@PlaybackService.handler.post({ this@PlaybackService.finishOpen(token, reuse, track, dsdFile, wantMqa, miss, opened, size, songPath) })
+}, "halovyn-open")
+        open.setDaemon(true)
+        open.start()
+    }
+    private fun finishOpen(token: Int, kept: MediaPlayer?, track: Uri, dsdFile: Boolean, mqaName: Boolean, miss: Int, fdIn: ParcelFileDescriptor?, length: Long, songPath: String?) {
+        var fd = fdIn
+        if (token != this.playGeneration) {
+            closeLoose(fd!!)
+            if (kept != null) {
+                try {
+                    kept.release()
+                } catch (ignored: RuntimeException) {
+                }
+            }
+            return
+        }
+        if (dsdFile && this.startDsd(token)) {
+            closeLoose(fd!!)
+            if (kept != null) {
+                try {
+                    kept.release()
+                } catch (ignored: RuntimeException) {
+                }
+            }
+            this.handler.removeCallbacks(this.loadWatch)
+            return
+        }
+        this.player = if (kept != null) kept else MediaPlayer()!!
+        if (kept != null) {
+            try {
+                this.player!!.reset()
+            } catch (ignored: RuntimeException) {
+            }
+        }
+        this.player!!.setLooping(false)
+        this.player!!.setScreenOnWhilePlaying(false)
+        this.player!!.setAudioAttributes(this.music())
+        this.player!!.setWakeMode(this as Context, 1)
+        try {
+            this.closeSource()
+            if (songPath != null && !songPath.isEmpty()) {
+                closeLoose(fd!!)
+                fd = null
+                this.player!!.setDataSource(songPath)
+            } else if (fd != null) {
+    var copy: ParcelFileDescriptor? = fd
+    try {
+        copy = fd.dup()
+        closeLoose(fd!!)
+    } catch (ignored: Exception) {
+        copy = fd!!
+    }
+    this.sourceFd = copy
+    if (length > 0L) {
+        this.player!!.setDataSource(copy.getFileDescriptor(), 0L, length)
+    } else {
+        this.player!!.setDataSource(copy.getFileDescriptor())
+    }
+} else {
+    this.player!!.setDataSource(this as Context, track)
+}
+            this.player!!.setLooping(false)
+            this.player!!.setOnPreparedListener(this::prepared)
+            this.player!!.setOnCompletionListener({ mp -> this.handler.post({ 
+    if (token != this.playGeneration || mp !== this.player) {
+        return
+    }
+    try {
+        mp.setLooping(false)
+        if (mp.isPlaying()) {
+            mp.pause()
+        }
+    } catch (ignored: IllegalStateException) {
+    }
+    this.finished()
+}) })
+            this.player!!.setOnErrorListener({ mp, what, extra -> 
+    this.handler.post({ 
+    if (token != this.playGeneration || mp !== this.player) {
+        return
+    }
+    this.handler.removeCallbacks(this.loadWatch)
+    if (this.sourceMiss < 1 && (extra == 0 || what === MediaPlayer.MEDIA_ERROR_UNKNOWN)) {
+        this.sourceMiss++
+        this.playIndex(this.index, false)
+        return
+    }
+    this.sourceMiss = 0
+    this.pendingCode = if (extra === MediaPlayer.MEDIA_ERROR_IO) "gone" else "decode"
+    this.pendingDetail = "MediaPlayer extra=" + (extra).toString()
+    this.skipBroken()
+})
+    return true
+})
+            this.player!!.prepareAsync()
+            this.handler.postDelayed(this.loadWatch, 4000L)
+            var watch: Boolean = this.prefs!!.getBoolean(PrefKeys.PACE, false)
+            this.timingFlac = watch && FlacWeight.flac(this.title())
+            if (this.timingFlac) {
+                this.flacPace.begin(true)
+            } else {
+                this.mp3Pace.begin(watch)
+            }
+            if (watch) {
+                this.lastPace = if (this.timingFlac) "flac" else "mp3"
+            }
+            if (mqaName) {
+                this.noteMqa(token, track)
+            }
+            this.show(this.title())
+        } catch (denied: Exception) {
+            this.handler.removeCallbacks(this.loadWatch)
+            this.fail(denied)
+        }
+        this.emit()
+    }
+    private val loadWatch = { 
+    if (!this.loading) {
+        return
+    }
+    var at: Int = this.index
+    if (this.sourceMiss < 1 && at >= 0 && at < this.tracks.size) {
+        this.sourceMiss++
+        this.playIndex(at, false)
+        return
+    }
+    this.loading = false
+    this.emit()
+}
+    private fun noteMqa(token: Int, track: Uri) {
+        var probe: Thread = Thread({ 
+    var yes: Boolean = MqaProbe.likely(this@PlaybackService as Context, track)
+    this@PlaybackService.handler.post({ 
+    if (!yes || token != this@PlaybackService.playGeneration) {
+        return
+    }
+    this@PlaybackService.codecNote = "mqa"
+    this@PlaybackService.emit()
+})
+}, "halovyn-mqa")
+        probe.setDaemon(true)
+        probe.start()
+    }
+    private fun noteHiRes(token: Int) {
+        if (!this.prefs!!.getBoolean("hires", false) || this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        var uri: Uri = this.tracks.get(this.index)
+        var rateScan: Thread = Thread({ 
+    var rate: Int = 0
+    var bits: Int = 0
+    var fd: ParcelFileDescriptor = null
+    try {
+        fd = this@PlaybackService.getContentResolver().openFileDescriptor(uri, "r")
+        if (fd != null) {
+            var head: ByteArray = ByteArray(128)
+            var n: Int = java.io.FileInputStream(fd.getFileDescriptor()).read(head)
+            var info: HiRes.Info = HiRes.read(head, n)
+            rate = info.rate
+            bits = info.bits
+        }
+    } catch (ignored: Exception) {
+        rate = 0
+        bits = 0
+    } finally {
+        if (fd != null) {
+            try {
+                fd.close()
+            } catch (ignored: Exception) {
+            }
+        }
+    }
+    var foundRate: Int = rate
+    var foundBits: Int = bits
+    this@PlaybackService.handler.post({ 
+    if (token != this@PlaybackService.playGeneration) {
+        return
+    }
+    this@PlaybackService.hiresRate = foundRate
+    this@PlaybackService.hiresBits = foundBits
+    if (this@PlaybackService.timingFlac && foundRate > 0) {
+        var useBits: Int = if (foundBits >= 24) foundBits else 16
+        this@PlaybackService.flacStage = FlacWeight.note(foundRate, 2, useBits)
+    }
+    this@PlaybackService.emit()
+})
+}, "halovyn-rate")
+        rateScan.setDaemon(true)
+        rateScan.start()
+    }
+    private fun prepared(mp: MediaPlayer) {
+        if (mp !== this.player) {
+            return
+        }
+        try {
+            mp.setLooping(false)
+        } catch (ignored: IllegalStateException) {
+        }
+        if (this.timingFlac) {
+            this.flacPace.end(this.prefs!!.getBoolean(PrefKeys.PACE, false))
+        } else {
+            this.mp3Pace.end(this.prefs!!.getBoolean(PrefKeys.PACE, false))
+        }
+        this.handler.removeCallbacks(this.loadWatch)
+        if (this.timingFlac) {
+            this.flacStage = FlacWeight.note(44100, 2, 16)
+        }
+        var saved: Int = 0
+        if (this.index >= 0 && this.index < this.tracks.size) {
+            saved = this.prefs!!.getInt("pos:" + (this.tracks.get(this.index)).toString(), 0)
+        }
+        var duration: Int = mp.getDuration()
+        var atStart: Boolean = this.fromZero
+        this.fromZero = false
+        if (!atStart && this.prefs!!.getBoolean("resume", true) && saved > 4000 && duration > saved + 3000) {
+            mp.seekTo((saved).toLong())
+            this.restored = true
+        } else {
+            var intro: Int = this.prefs!!.getInt("intro", 0)
+            if (intro > 0 && duration > intro + 3000) {
+                mp.seekTo((intro).toLong())
+            }
+        }
+        this.pushVolume()
+        this.broken = 0
+        this.sourceMiss = 0
+        this.problem = ""
+        if (!this.prefs!!.getBoolean("countDone", false)) {
+            this.prefs!!.edit().putInt("plays", this.prefs!!.getInt("plays", 0) + 1).apply()
+        }
+        this.startPlayer()
+        this.noteHiRes(this.playGeneration)
+        this.emit()
+    }
+    private fun skipBroken() {
+        if (!this.aacTried && this.index >= 0 && this.index < this.tracks.size && AacProbe.likely(this as Context, this.tracks.get(this.index))) {
+            this.aacTried = true
+            this.problem = ""
+            this.releasePlayer()
+            if (this.startAac()) {
+                return
+            }
+        }
+        this.aacTried = false
+        this.rememberFault()
+        if (this.prefs!!.getBoolean("stay", false)) {
+            this.broken = 0
+            this.pause()
+            return
+        }
+        ++this.broken
+        var next: Int = this.index + 1
+        if (this.broken <= this.tracks.size && next >= 0 && next < this.tracks.size) {
+            this.fromSkip = true
+            this.playIndex(next, false)
+            this.fromSkip = false
+        } else {
+            this.broken = 0
+            this.pause()
+        }
+    }
+    private fun startPlayer() {
+        if (this.line != null && this.line!!.active()) {
+            this.startedAt = System.currentTimeMillis()
+            this.askFocus()
+            this.line!!.play()
+            this.loading = false
+            this.armTick()
+            this.show(this.title())
+            this.emit()
+            return
+        }
+        if (this.player == null) {
+            return
+        }
+        this.startedAt = System.currentTimeMillis()
+        this.askFocus()
+        try {
+            this.player!!.setLooping(false)
+            this.player!!.start()
+        } catch (ignored: IllegalStateException) {
+            if (this.startMiss < 1 && this.index >= 0) {
+                ++this.startMiss
+                this.playIndex(this.index, false)
+            } else {
+                this.pendingCode = "start"
+                this.skipBroken()
+            }
+            return
+        }
+        this.startMiss = 0
+        this.loading = false
+        this.handler.removeCallbacks(this.loadWatch)
+        this.clearFaultIfCurrent()
+        if (this.speed != 1.0f) {
+            this.applySpeed()
+        }
+        this.applyEffects()
+        if (this.showVisuals || this.hearProbe()) {
+            this.attachVisualizer()
+        }
+        this.show(this.title())
+        this.armTick()
+        if (this.wake != null && !this.wake!!.isHeld() && DozePace.hold(true)) {
+            this.wake!!.acquire(DozePace.holdMs())
+        }
+        this.emit()
+    }
+    fun codecNote(): String {
+        return if (this.codecNote == null) "" else this.codecNote
+    }
+    private var genreIndex = Int.MIN_VALUE
+    private var genreMask = 0
+    private var genreLine = ""
+    fun flacGenre(): String {
+        var genreOn: Boolean = this.prefs!!.getBoolean(PrefKeys.SHOW_GENRE, false)
+        var titleOn: Boolean = this.prefs!!.getBoolean(PrefKeys.SHOW_TITLE, false)
+        var pubOn: Boolean = this.prefs!!.getBoolean(PrefKeys.SHOW_PUB, false)
+        if ((!genreOn && !titleOn && !pubOn) || this.loading || this.index < 0 || this.index >= this.tracks.size) {
+            return ""
+        }
+        var mask: Int = (((if (genreOn) 1 else 0) or (if (titleOn) 2 else 0)) or (if (pubOn) 4 else 0))
+        if (this.genreIndex == this.index && this.genreMask == mask) {
+            return this.genreLine
+        }
+        this.genreIndex = this.index
+        this.genreMask = mask
+        this.genreLine = ""
+        var tool: String = ""
+        var tagged: String = ""
+        var pub: String = ""
+        var fd: ParcelFileDescriptor = null
+        try {
+            fd = this.getContentResolver().openFileDescriptor(this.tracks.get(this.index), "r")
+            if (fd != null) {
+                var head: ByteArray = ByteArray(8192)
+                var `in`: FileInputStream = FileInputStream(fd.getFileDescriptor())
+                var n: Int = `in`.read(head)
+                tagged = GenreRead.titleId3(head, n)
+                pub = GenreRead.publisherId3(head, n)
+                if (genreOn) {
+                    this.genreLine = GenreRead.fromFlac(head, n)
+                    if (this.genreLine.isEmpty()) {
+                        this.genreLine = GenreRead.fromId3(head, n)
+                    }
+                    if (this.genreLine.isEmpty()) {
+                        this.genreLine = GenreRead.fromMp4(head, n)
+                    }
+                    tool = GenreRead.toolId3(head, n)
+                    if (tool.isEmpty()) {
+                        tool = GenreRead.toolMp4(head, n)
+                    }
+                }
+                if (genreOn && (this.genreLine.isEmpty() || tool.isEmpty())) {
+                    var size: Long = fd.getStatSize()
+                    var want: Int = if (size > (8192).toLong()) 8192 else (size).toInt()
+                    if (want >= 32 && (this.genreLine.isEmpty() || tool.isEmpty())) {
+                        `in`.getChannel().position(size - (want).toLong())
+                        var tail: ByteArray = ByteArray(want)
+                        var got: Int = `in`.read(tail)
+                        if (this.genreLine.isEmpty()) {
+                            this.genreLine = GenreRead.fromApe(tail, got)
+                        }
+                        if (this.genreLine.isEmpty()) {
+                            this.genreLine = GenreRead.fromMp4(tail, got)
+                        }
+                        if (tool.isEmpty()) {
+                            tool = GenreRead.toolMp4(tail, got)
+                        }
+                        if (this.genreLine.isEmpty() && got >= 128) {
+                            var end: ByteArray = ByteArray(128)
+                            System.arraycopy(tail, got - 128, end, 0, 128)
+                            this.genreLine = GenreRead.fromId3v1(end, 128)
+                        }
+                    }
+                    if (this.genreLine.isEmpty() && tool.isEmpty() && GenreRead.mp4(this.title()) && size > (8192).toLong()) {
+                        var wide: Int = if (size > (65536).toLong()) 65536 else (size).toInt()
+                        var more: ByteArray = ByteArray(wide)
+                        `in`.getChannel().position(0)
+                        var got: Int = `in`.read(more)
+                        this.genreLine = GenreRead.fromMp4(more, got)
+                        tool = GenreRead.toolMp4(more, got)
+                        if (this.genreLine.isEmpty() || tool.isEmpty()) {
+                            `in`.getChannel().position(size - (wide).toLong())
+                            got = `in`.read(more)
+                            if (this.genreLine.isEmpty()) {
+                                this.genreLine = GenreRead.fromMp4(more, got)
+                            }
+                            if (tool.isEmpty()) {
+                                tool = GenreRead.toolMp4(more, got)
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (ignored: Exception) {
+            this.genreLine = ""
+            tool = ""
+            tagged = ""
+            pub = ""
+        } finally {
+            if (fd != null) {
+                try {
+                    fd.close()
+                } catch (ignored: Exception) {
+                }
+            }
+        }
+        if (!genreOn) {
+            this.genreLine = ""
+            tool = ""
+        }
+        if (genreOn && this.genreLine.isEmpty()) {
+            this.genreLine = GenreRead.word(this.title())
+        }
+        if (genreOn && !tool.isEmpty()) {
+            this.genreLine = if (this.genreLine.isEmpty()) tool else this.genreLine + "\n" + tool
+        }
+        if (titleOn && !tagged.isEmpty()) {
+            this.genreLine = if (this.genreLine.isEmpty()) tagged else this.genreLine + "\n" + tagged
+        }
+        if (pubOn && !pub.isEmpty()) {
+            this.genreLine = if (this.genreLine.isEmpty()) pub else this.genreLine + "\n" + pub
+        }
+        return this.genreLine
+    }
+    fun hiresRate(): Int {
+        return this.hiresRate
+    }
+    fun hiresBits(): Int {
+        return this.hiresBits
+    }
+    fun readHiRes() {
+        this.hiresRate = 0
+        this.hiresBits = 0
+        if (!this.prefs!!.getBoolean("hires", false) || this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        var fd: ParcelFileDescriptor = null
+        try {
+            fd = this.getContentResolver().openFileDescriptor(this.tracks.get(this.index), "r")
+            if (fd == null) {
+                return
+            }
+            var head: ByteArray = ByteArray(128)
+            var n: Int = FileInputStream(fd.getFileDescriptor()).read(head)
+            var info: HiRes.Info = HiRes.read(head, n)
+            this.hiresRate = info.rate
+            this.hiresBits = info.bits
+        } catch (exception: Exception) {
+            this.hiresRate = 0
+            this.hiresBits = 0
+        } finally {
+            if (fd != null) {
+                try {
+                    fd.close()
+                } catch (exception: Exception) {
+                }
+            }
+        }
+    }
+    fun codecRate(): Int {
+        if (this.dsd != null && this.dsd!!.pcmRate() > 0) {
+            return this.dsd!!.pcmRate()
+        }
+        return 0
+    }
+    fun driverShort(): Boolean {
+        return this.dsd != null && this.dsd!!.driverShort()
+    }
+    fun driverMs(): Int {
+        return if (this.dsd == null) 0 else this.dsd!!.driverMs()
+    }
+    private fun music(): AudioAttributes {
+        return MusicOut.attributes(this.prefs!!.getBoolean(PrefKeys.SPATIAL_OFF, false))
+    }
+    private fun startDsd(token: Int): Boolean {
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return false
+        }
+        if (this.dsd == null) {
+            this.dsd = DsdPlayback()
+        }
+        this.dsd!!.lean(this.prefs!!.getBoolean(PrefKeys.LEAN_BUFFER, false))
+        this.dsd!!.wide(this.prefs!!.getBoolean(PrefKeys.LONG_TRACK, false))
+        this.dsd!!.trim(this.prefs!!.getBoolean(PrefKeys.TRIM_CACHE, false))
+        this.dsd!!.watch(this.prefs!!.getBoolean(PrefKeys.PACE, false))
+        this.dsd!!.hold(this.prefs!!.getBoolean(PrefKeys.DSD_HOLD, false))
+        this.dsd!!.spatialOff(this.prefs!!.getBoolean(PrefKeys.SPATIAL_OFF, false))
+        this.dsd!!.start(this as Context, this.tracks.get(this.index), { this.handler.post({ 
+    if (token == this.playGeneration) {
+        this.onDsdEnd()
+    }
+}) }, { this.handler.post({ 
+    if (token == this.playGeneration) {
+        this.onDsdError()
+    }
+}) })
+        this.codecNote = "dsd"
+        this.loading = false
+        this.handler.removeCallbacks(this.loadWatch)
+        this.clearFaultIfCurrent()
+        this.askFocus()
+        this.show(this.title())
+        this.armTick()
+        if (this.wake != null && !this.wake!!.isHeld() && DozePace.hold(true)) {
+            this.wake!!.acquire(DozePace.holdMs())
+        }
+        this.pushVolume()
+        this.emit()
+        return true
+    }
+    private fun resumeDsd() {
+        if (this.dsd == null) {
+            return
+        }
+        this.dsd!!.resume()
+        this.askFocus()
+        this.show(this.title())
+        this.armTick()
+        if (this.wake != null && !this.wake!!.isHeld() && DozePace.hold(true)) {
+            this.wake!!.acquire(DozePace.holdMs())
+        }
+        this.emit()
+    }
+    private fun onDsdEnd() {
+        this.finished()
+    }
+    private fun onDsdError() {
+        this.pendingCode = "dsd"
+        this.skipBroken()
+    }
+    private fun startAac(): Boolean {
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return false
+        }
+        if (this.aac == null) {
+            this.aac = AacPlayback()
+        }
+        this.aac!!.lean(this.prefs!!.getBoolean(PrefKeys.LEAN_BUFFER, false))
+        this.aac!!.wide(this.prefs!!.getBoolean(PrefKeys.LONG_TRACK, false))
+        this.aac!!.watch(this.prefs!!.getBoolean(PrefKeys.PACE, false))
+        this.aac!!.spatialOff(this.prefs!!.getBoolean(PrefKeys.SPATIAL_OFF, false))
+        this.ears(this.sleepGain)
+        this.aac!!.volume(this.mixEars[0], this.mixEars[1])
+        this.aac!!.start(this as Context, this.tracks.get(this.index), { this.handler.post(this::onAacEnd) }, { this.handler.post(this::onAacError) })
+        this.loading = false
+        this.handler.removeCallbacks(this.loadWatch)
+        this.clearFaultIfCurrent()
+        this.askFocus()
+        this.show(this.title())
+        this.armTick()
+        if (this.wake != null && !this.wake!!.isHeld() && DozePace.hold(true)) {
+            this.wake!!.acquire(DozePace.holdMs())
+        }
+        this.emit()
+        return true
+    }
+    private fun resumeAac() {
+        if (this.aac == null) {
+            return
+        }
+        this.aac!!.resume()
+        this.askFocus()
+        this.show(this.title())
+        this.armTick()
+        if (this.wake != null && !this.wake!!.isHeld() && DozePace.hold(true)) {
+            this.wake!!.acquire(DozePace.holdMs())
+        }
+        this.emit()
+    }
+    private fun onAacEnd() {
+        this.aacTried = false
+        this.finished()
+    }
+    private fun onAacError() {
+        if (!this.aacTried) {
+            return
+        }
+        this.pendingCode = "aac"
+        this.skipBroken()
+    }
+    private fun askFocus() {
+        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        if (audio == null) {
+            return
+        }
+        var granted: Int = 0
+        if (Build.VERSION.SDK_INT >= 26) {
+            if (!(this.focusRequest is AudioFocusRequest)) {
+                this.focusRequest = AudioFocusRequest.Builder(1).setAudioAttributes(this.music()).setOnAudioFocusChangeListener(this.focusListener, this.handler).setWillPauseWhenDucked(false).build()
+            }
+            granted = audio.requestAudioFocus(this.focusRequest as AudioFocusRequest)
+        } else {
+            granted = audio.requestAudioFocus(this.focusListener, 3, 1)
+        }
+        if (granted != 1 && this.prefs!!.getBoolean("focusNote", false)) {
+            this.pendingCode = "focus"
+            this.pendingDetail = "AudioFocus"
+            this.rememberFault()
+            this.emit()
+        }
+    }
+    private fun dropFocus() {
+        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        if (audio == null) {
+            return
+        }
+        if (Build.VERSION.SDK_INT >= 26 && this.focusRequest is AudioFocusRequest) {
+            audio.abandonAudioFocusRequest(this.focusRequest as AudioFocusRequest)
+        } else if (Build.VERSION.SDK_INT < 26) {
+    audio.abandonAudioFocus(this.focusListener)
+}
+    }
+    private fun fail(error: Throwable) {
+        this.pendingCode = ErrorText.code(error)
+        this.pendingDetail = ErrorText.of(error)
+        this.skipBroken()
+    }
+    fun toggle() {
+        if (this.isPlaying()) {
+            this.pause()
+        } else if (this.aac != null && this.aac!!.active()) {
+    this.resumeAac()
+} else if (this.dsd != null && this.dsd!!.active()) {
+    this.resumeDsd()
+} else if (this.line != null && this.line!!.active()) {
+    this.startPlayer()
+} else if (this.player != null) {
+    this.startPlayer()
+} else if (this.index >= 0) {
+    this.playIndex(this.index, false)
+}
+    }
+    private fun armTick() {
+        this.addHeard(true)
+        var visible: Boolean = this.showVisuals || this.hearProbe()
+        var outro: Boolean = this.prefs!!.getInt("outro", 0) > 0
+        var mix: Boolean = this.prefs!!.getBoolean("mix", true)
+        var fading: Boolean = NativeCore.fading(this.sleepUntil, android.os.SystemClock.elapsedRealtime(), this.prefs!!.getBoolean("sleepQuiet", false))
+        var lean: Boolean = visible && this.prefs!!.getBoolean("leanTick", false)
+        var step: Int = PlayPace.stepMs(lean, !visible, outro, mix, fading)
+        this.handler.removeCallbacks(this.tick)
+        this.handler.postDelayed(this.tick, (step).toLong())
+    }
+    fun pause() {
+        ++this.gapTicket
+        this.finishWaiting = false
+        this.cancelMix(true)
+        this.remember(true)
+        this.loading = false
+        this.handler.removeCallbacks(this.loadWatch)
+        if (this.dsd != null && this.dsd!!.active()) {
+            this.dsd!!.pause()
+        } else if (this.aac != null && this.aac!!.active()) {
+    this.aac!!.pause()
+} else if (this.line != null && this.line!!.active()) {
+    this.line!!.pause()
+} else if (this.player != null && this.player!!.isPlaying()) {
+    this.player!!.pause()
+}
+        this.releaseVisualizer()
+        this.addHeard(false)
+        this.handler.removeCallbacks(this.tick)
+        if (this.wake != null && this.wake!!.isHeld()) {
+            this.wake!!.release()
+        }
+        this.shownPlaying = false
+        this.shownTitle = ""
+        try {
+            this.stopForeground(2)
+        } catch (runtimeException: RuntimeException) {
+        }
+        this.dropFocus()
+        this.emit()
+    }
+    fun next() {
+        var count: Int = this.tracks.size
+        if (count == 0) {
+            return
+        }
+        this.fromZero = true
+        this.endConsumed = false
+        this.lastPos = -1
+        if (count == 1) {
+            this.restartHere()
+            return
+        }
+        this.playIndex(NativeCore.skip(this.index, count, 1), true)
+    }
+    fun previous() {
+        var count: Int = this.tracks.size
+        if (count == 0) {
+            return
+        }
+        this.fromZero = true
+        this.endConsumed = false
+        this.lastPos = -1
+        if (count == 1) {
+            this.restartHere()
+            return
+        }
+        this.playIndex(NativeCore.skip(this.index, count, -1), false)
+    }
+    private fun restartHere() {
+        if (this.index < 0) {
+            this.index = 0
+        }
+        if (this.player != null) {
+            try {
+                this.player!!.seekTo((0).toLong())
+                if (!this.player!!.isPlaying()) {
+                    this.startPlayer()
+                }
+            } catch (ignored: IllegalStateException) {
+                this.playIndex(this.index, false)
+            }
+            this.emit()
+            return
+        }
+        this.playIndex(Math.max(this.index, 0), false)
+    }
+    fun seekRatio(ratio: Float) {
+        if (this.dsd != null && this.dsd!!.active()) {
+            var duration: Int = this.dsd!!.duration()
+            if (duration > 0) {
+                this.dsd!!.seek(((Math.max(0.0f, Math.min(1.0f, ratio)) * (duration).toFloat())).toInt())
+            }
+            return
+        }
+        if (this.aac != null && this.aac!!.active()) {
+            var duration: Int = this.aac!!.duration()
+            if (duration > 0) {
+                this.aac!!.seek(((Math.max(0.0f, Math.min(1.0f, ratio)) * (duration).toFloat())).toInt())
+            }
+            return
+        }
+        if (this.line != null && this.line!!.active()) {
+            this.line!!.seekRatio(ratio)
+            return
+        }
+        if (this.player == null) {
+            return
+        }
+        var duration: Int = this.duration()
+        if (duration <= 0) {
+            return
+        }
+        this.player!!.seekTo((((Math.max(0.0f, Math.min(1.0f, ratio)) * (duration).toFloat())).toInt()).toLong())
+    }
+    fun nudge(delta: Int) {
+        if (this.dsd != null && this.dsd!!.active()) {
+            var duration: Int = this.dsd!!.duration()
+            var next: Int = this.dsd!!.position() + delta
+            if (next < 0) {
+                next = 0
+            }
+            if (duration > 0 && next > duration) {
+                next = duration
+            }
+            this.dsd!!.seek(next)
+            return
+        }
+        if (this.aac != null && this.aac!!.active()) {
+            var duration: Int = this.aac!!.duration()
+            var next: Int = this.aac!!.position() + delta
+            if (next < 0) {
+                next = 0
+            }
+            if (duration > 0 && next > duration) {
+                next = duration
+            }
+            this.aac!!.seek(next)
+            return
+        }
+        if (this.player == null) {
+            return
+        }
+        var duration: Int = this.duration()
+        var next: Int = this.position() + delta
+        if (next < 0) {
+            next = 0
+        }
+        if (duration > 0 && next > duration) {
+            next = duration
+        }
+        try {
+            this.player!!.seekTo((next).toLong())
+        } catch (illegalStateException: IllegalStateException) {
+        }
+        this.emit()
+    }
+    fun setVolume(value: Float) {
+        this.volume = Math.max(0.0f, Math.min(1.0f, value))
+        var edit: SharedPreferences.Editor = this.prefs!!.edit().putFloat("volume", this.volume)
+        if (this.prefs!!.getBoolean("volRoute", false) && this.routeRank > 0) {
+            edit.putFloat(this.volKey(this.routeRank), this.volume)
+        }
+        edit.apply()
+        this.pushVolume()
+    }
+    fun refreshMix() {
+        this.pushVolume()
+    }
+    private fun volKey(rank: Int): String {
+        return "vol:" + (rank).toString()
+    }
+    fun setSpeed(value: Float) {
+        this.speed = value
+        this.prefs!!.edit().putFloat("speed", this.speed).apply()
+        this.applySpeed()
+    }
+    fun setRepeat(mode: Int) {
+        this.repeat = mode
+        this.prefs!!.edit().putInt("repeat", mode).apply()
+        if (this.line != null) {
+            this.line!!.repeat(mode)
+        }
+        this.emit()
+    }
+    fun setShuffle(on: Boolean) {
+        this.shuffle = on
+        this.prefs!!.edit().putBoolean("shuffle", on).apply()
+        this.emit()
+    }
+    fun setSensitivity(value: Float) {
+        this.sensitivity = value
+        this.prefs!!.edit().putFloat("sens", value).apply()
+    }
+    fun sensitivity(): Float {
+        return this.sensitivity
+    }
+    fun sleep(minutes: Int) {
+        this.sleepMinutes = minutes
+        this.sleepAfterTrack = false
+        this.sleepGain = 1.0f
+        this.handler.removeCallbacks(this.sleepTask)
+        if (minutes > 0) {
+            this.sleepUntil = NativeCore.until(android.os.SystemClock.elapsedRealtime(), minutes)
+            this.handler.postDelayed(this.sleepTask, (minutes).toLong() * 60000L)
+        } else {
+            this.sleepUntil = 0L
+            this.pushVolume()
+        }
+    }
+    private fun sleepFired() {
+        this.sleepUntil = 0L
+        this.sleepMinutes = 0
+        this.sleepGain = 1.0f
+        this.pushVolume()
+        if (this.prefs!!.getBoolean("sleepEnd", false) && this.isPlaying()) {
+            this.sleepAfterTrack = true
+            this.emit()
+            return
+        }
+        this.pause()
+    }
+    private fun fadeSleep() {
+        var next: Float = NativeCore.gain(this.sleepUntil, android.os.SystemClock.elapsedRealtime(), this.prefs!!.getBoolean("sleepQuiet", false))
+        if (next == this.sleepGain) {
+            return
+        }
+        this.sleepGain = next
+        this.pushVolume()
+    }
+    fun sleepMinutes(): Int {
+        return this.sleepMinutes
+    }
+    fun sleepLeft(): Int {
+        return NativeCore.minutesLeft(this.sleepUntil, android.os.SystemClock.elapsedRealtime())
+    }
+    fun sortByName() {
+        this.sortByName(true)
+    }
+    fun sortByName(ascending: Boolean) {
+        var total: Int = this.tracks.size
+        if (total < 2) {
+            return
+        }
+        var current: Uri = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        var order: Array<Int?> = arrayOfNulls<Int>(total)
+        for (i in 0 until total) {
+            order[i] = i
+        }
+        Arrays.sort(order, { a, b -> 
+    var cmp: Int = this.names.get((a).toInt()).compareToIgnoreCase(this.names.get((b).toInt()))
+    return if (ascending) cmp else -cmp
+})
+        var nextTracks: ArrayList<Uri> = ArrayList<Uri>()
+        var nextNames: ArrayList<String> = ArrayList<String>()
+        var nextIndex: Int = this.index
+        for (i in 0 until total) {
+            nextTracks.add(this.tracks.get(order[i]))
+            nextNames.add(this.names.get(order[i]))
+            if (current == null || !this.tracks.get(order[i]).equals(current as Any)) {
+                continue
+            }
+            nextIndex = i
+        }
+        this.tracks.clear()
+        this.tracks.addAll(nextTracks)
+        this.names.clear()
+        this.names.addAll(nextNames)
+        this.index = nextIndex
+        this.saveQueue()
+        this.emit()
+        if (this.prefs!!.getBoolean("sortRestart", false) && !this.tracks.isEmpty()) {
+            this.playIndex(0, true)
+        }
+    }
+    fun sortByArtist() {
+        var total: Int = this.tracks.size
+        if (total < 2) {
+            return
+        }
+        var current: Uri = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        var order: Array<Int?> = arrayOfNulls<Int>(total)
+        for (i in 0 until total) {
+            order[i] = i
+        }
+        Arrays.sort(order, { a, b -> 
+    var cmp: Int = this.artistKey(this.names.get((a).toInt())).compareToIgnoreCase(this.artistKey(this.names.get((b).toInt())))
+    if (cmp == 0) {
+        cmp = this.names.get((a).toInt()).compareToIgnoreCase(this.names.get((b).toInt()))
+    }
+    return cmp
+})
+        var nextTracks: ArrayList<Uri> = ArrayList<Uri>()
+        var nextNames: ArrayList<String> = ArrayList<String>()
+        var nextIndex: Int = this.index
+        for (i in 0 until total) {
+            nextTracks.add(this.tracks.get(order[i]))
+            nextNames.add(this.names.get(order[i]))
+            if (current == null || !this.tracks.get(order[i]).equals(current as Any)) {
+                continue
+            }
+            nextIndex = i
+        }
+        this.tracks.clear()
+        this.tracks.addAll(nextTracks)
+        this.names.clear()
+        this.names.addAll(nextNames)
+        this.index = nextIndex
+        this.saveQueue()
+        this.emit()
+    }
+    private fun artistKey(name: String): String {
+        var at: Int = name.lastIndexOf(" \u2014 ")
+        if (at >= 0 && at + 3 < name.length) {
+            return name.substring(at + 3)
+        }
+        return name
+    }
+    fun forgetPlaces(): Int {
+        return this.forgetPlaces(false)
+    }
+    private fun forgetPlaces(keepCurrent: Boolean): Int {
+        var keep: String = ""
+        if (keepCurrent && this.index >= 0 && this.index < this.tracks.size) {
+            keep = "pos:" + (this.tracks.get(this.index)).toString()
+        }
+        var edit: SharedPreferences.Editor = this.prefs!!.edit()
+        var cleared: Int = 0
+        for (key in this.prefs!!.getAll().keySet()) {
+            if (!key.startsWith("pos:") || key.equals(keep)) {
+                continue
+            }
+            edit.remove(key)
+            ++cleared
+        }
+        if (cleared > 0) {
+            edit.apply()
+        }
+        return cleared
+    }
+    fun reverse() {
+        var total: Int = this.tracks.size
+        if (total < 2) {
+            return
+        }
+        var current: Uri = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        Collections.reverse(this.tracks)
+        Collections.reverse(this.names)
+        if (current != null) {
+            for (i in 0 until this.tracks.size) {
+                if (!this.tracks.get(i).equals(current as Any)) {
+                    continue
+                }
+                this.index = i
+                break
+            }
+        }
+        this.saveQueue()
+        this.emit()
+    }
+    fun plainPlayback() {
+        this.speed = 1.0f
+        this.balance = 0
+        this.prefs!!.edit().putFloat("speed", 1.0f).putInt("balance", 0).putInt("intro", 0).putInt("outro", 0).putBoolean("remain", false).apply()
+        if (this.player != null && this.isPlaying()) {
+            this.applySpeed()
+        }
+        this.pushVolume()
+        this.emit()
+    }
+    fun playKey(key: String?) {
+        if (key == null || key.isEmpty()) {
+            return
+        }
+        for (i in 0 until this.tracks.size) {
+            if (!key.equals(this.tracks.get(i).toString())) {
+                continue
+            }
+            this.playIndex(i, true)
+            return
+        }
+    }
+    fun nudgeKeys(keys: Set<String>?, direction: Int) {
+        if (keys == null || keys.isEmpty() || this.tracks.size < 2) {
+            return
+        }
+        if (direction < 0) {
+            for (i in 1 until this.tracks.size) {
+                if (!keys.contains(this.tracks.get(i).toString()) || keys.contains(this.tracks.get(i - 1).toString())) {
+                    continue
+                }
+                this.swap(i, i - 1)
+            }
+        } else {
+            var i: Int = this.tracks.size - 2
+            while (i >= 0) {
+                if (!keys.contains(this.tracks.get(i).toString()) || keys.contains(this.tracks.get(i + 1).toString())) {
+                    continue
+                }
+                this.swap(i, i + 1)
+                --i
+            }
+        }
+        this.saveQueue()
+        this.emit()
+    }
+    fun keysAfterCurrent(keys: Set<String>?) {
+        if (keys == null || keys.isEmpty() || this.index < 0) {
+            return
+        }
+        var order: ArrayList<String> = ArrayList<String>()
+        for (i in 0 until this.tracks.size) {
+            if (i == this.index || !keys.contains(this.tracks.get(i).toString())) {
+                continue
+            }
+            order.add(this.tracks.get(i).toString())
+        }
+        var n: Int = order.size - 1
+        block1@ while (n >= 0) {
+            var key: String = order.get(n) as String
+            for (i in 0 until this.tracks.size) {
+                if (!key.equals(this.tracks.get(i).toString())) {
+                    continue
+                }
+                this.playNext(i)
+                continue@block1
+            }
+            --n
+        }
+    }
+    fun keepCurrentKind() {
+        if (this.index < 0 || this.index >= this.names.size) {
+            return
+        }
+        var kind: String = PlaybackService.kindOf(this.names.get(this.index))
+        if (kind.isEmpty()) {
+            return
+        }
+        var drop: HashSet<String> = HashSet<String>()
+        for (i in 0 until this.names.size) {
+            if (kind.equals(PlaybackService.kindOf(this.names.get(i)))) {
+                continue
+            }
+            drop.add(this.tracks.get(i).toString())
+        }
+        this.removeKeys(drop)
+    }
+    private fun swap(a: Int, b: Int) {
+        var uri: Uri = this.tracks.get(a)
+        this.tracks.set(a, this.tracks.get(b))
+        this.tracks.set(b, uri)
+        var name: String = this.names.get(a)
+        this.names.set(a, this.names.get(b))
+        this.names.set(b, name)
+        if (this.index == a) {
+            this.index = b
+        } else if (this.index == b) {
+    this.index = a
+}
+    }
+    fun bringToTop() {
+        if (this.index <= 0 || this.index >= this.tracks.size) {
+            return
+        }
+        var current: Uri = this.tracks.removeAt(this.index)
+        var name: String = this.names.removeAt(this.index)
+        this.tracks.add(0, current)
+        this.names.add(0, name)
+        this.index = 0
+        this.saveQueue()
+        this.emit()
+    }
+    fun move(from: Int, to: Int) {
+        if (from < 0 || to < 0 || from >= this.tracks.size || to >= this.tracks.size || from == to) {
+            return
+        }
+        var track: Uri = this.tracks.removeAt(from)
+        var name: String = this.names.removeAt(from)
+        this.tracks.add(to, track)
+        this.names.add(to, name)
+        if (this.index == from) {
+            this.index = to
+        } else if (from < this.index && to >= this.index) {
+    --this.index
+} else if (from > this.index && to <= this.index) {
+    ++this.index
+}
+        this.saveQueue()
+        this.emit()
+    }
+    fun playNext(at: Int) {
+        var dest: Int = 0
+        if (at < 0 || at >= this.tracks.size || at == this.index) {
+            return
+        }
+        var n: Int = run { dest = if (this.index < 0) 0 else this.index + 1; dest }
+        if (at < dest) {
+            --dest
+        }
+        this.move(at, dest)
+    }
+    fun moveToEnd(at: Int) {
+        if (at < 0 || at >= this.tracks.size - 1) {
+            return
+        }
+        this.move(at, this.tracks.size - 1)
+    }
+    fun keepList() {
+        var array: JSONArray = JSONArray()
+        var savedNames: JSONArray = JSONArray()
+        for (i in 0 until this.tracks.size) {
+            array.put(this.tracks.get(i).toString() as Any)
+            savedNames.put(this.names.get(i) as Any)
+        }
+        this.prefs!!.edit().putString("kept", array.toString()).putString("keptNames", savedNames.toString()).apply()
+    }
+    fun bringKept(): Int {
+        var added: Int = 0
+        try {
+            var array: JSONArray = JSONArray(this.prefs!!.getString("kept", "[]"))
+            var savedNames: JSONArray = JSONArray(this.prefs!!.getString("keptNames", "[]"))
+            var have: HashSet<String> = HashSet<String>()
+            for (uri in this.tracks) {
+                have.add(uri.toString())
+            }
+            for (i in 0 until array.length) {
+                var raw: String = array.getString(i)
+                if (!have.add(raw)) {
+                    continue
+                }
+                var uri: Uri = Uri.parse(raw as String)
+                this.tracks.add(uri)
+                var saved: String = if (i < savedNames.length) savedNames.optString(i, "") else ""
+                this.names.add(if (saved.isEmpty()) this.displayName(uri) else saved)
+                ++added
+            }
+        } catch (ignored: Exception) {
+            return 0
+        }
+        if (added > 0) {
+            this.saveQueue()
+            this.emit()
+        }
+        return added
+    }
+    fun playlistNames(): Array<String> {
+        var all: JSONObject = this.readLists()
+        var found: ArrayList<String> = ArrayList<String>()
+        var keys: Iterator = all.keys()
+        while (keys.hasNext() && found.size < 12) {
+            found.add(keys.next() as String)
+        }
+        Collections.sort(found, { a, b -> a.compareTo(b, ignoreCase = true) })
+        return found.toArray(arrayOfNulls<String>(0))
+    }
+    fun savePlaylist(raw: String): Int {
+        var name: String = FormCheck.list(raw)
+        if (name == null || name.isEmpty() || this.tracks.isEmpty()) {
+            return 0
+        }
+        try {
+            var all: JSONObject = this.readLists()
+            if (!all.has(name) && all.length >= 12) {
+                return -1
+            }
+            var uris: JSONArray = JSONArray()
+            var labels: JSONArray = JSONArray()
+            var limit: Int = Math.min(this.tracks.size, 300)
+            for (i in 0 until limit) {
+                uris.put(this.tracks.get(i).toString() as Any)
+                labels.put(this.names.get(i) as Any)
+            }
+            var one: JSONObject = JSONObject()
+            one.put("u", uris as Any)
+            one.put("n", labels as Any)
+            all.put(name, one as Any)
+            this.prefs!!.edit().putString("lists", all.toString()).apply()
+            return 1
+        } catch (ignored: Exception) {
+            return 0
+        }
+    }
+    fun openPlaylist(name: String): Int {
+        var added: Int = 0
+        try {
+            var one: JSONObject = this.readLists().optJSONObject(name)
+            if (one == null) {
+                return 0
+            }
+            var uris: JSONArray = one.optJSONArray("u")
+            var labels: JSONArray = one.optJSONArray("n")
+            if (uris == null) {
+                return 0
+            }
+            var have: HashSet<String> = HashSet<String>()
+            for (uri in this.tracks) {
+                have.add(uri.toString())
+            }
+            for (i in 0 until uris.length) {
+                var raw: String = uris.optString(i, "")
+                if (raw.isEmpty() || !have.add(raw)) {
+                    continue
+                }
+                this.tracks.add(Uri.parse(raw as String))
+                var label: String = if (labels == null) "" else labels.optString(i, "")
+                this.names.add(if (label.isEmpty()) this.displayName(Uri.parse(raw as String)) else label)
+                ++added
+            }
+        } catch (ignored: Exception) {
+            return 0
+        }
+        if (added > 0) {
+            this.saveQueue()
+            this.emit()
+        }
+        return added
+    }
+    fun deletePlaylist(name: String): Boolean {
+        try {
+            var all: JSONObject = this.readLists()
+            if (all.remove(name) == null) {
+                return false
+            }
+            this.prefs!!.edit().putString("lists", all.toString()).apply()
+            return true
+        } catch (ignored: Exception) {
+            return false
+        }
+    }
+    private fun readLists(): JSONObject {
+        try {
+            return JSONObject(this.prefs!!.getString("lists", "{}"))
+        } catch (ignored: Exception) {
+            return JSONObject()
+        }
+    }
+    fun dedupe() {
+        var i: Int = 0
+        var current: Uri = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
+        var currentName: String = if (this.index >= 0 && this.index < this.names.size) this.names.get(this.index) else ""
+        var nextTracks: ArrayList<Uri> = ArrayList<Uri>()
+        var nextNames: ArrayList<String> = ArrayList<String>()
+        var seen: HashSet<String> = HashSet<String>()
+        var nextIndex: Int = -1
+        i = 0
+        while (i < this.tracks.size) {
+            var key: String = this.names.get(i).lowercase(Locale.ROOT)
+            if (!seen.add(key)) {
+                continue
+            }
+            if (current != null && this.tracks.get(i).equals(current as Any)) {
+                nextIndex = nextTracks.size
+            }
+            nextTracks.add(this.tracks.get(i))
+            nextNames.add(this.names.get(i))
+            ++i
+        }
+        if (nextIndex < 0) {
+            i = 0
+            while (i < nextNames.size) {
+                if (!(nextNames.get(i) as String).equals(currentName, ignoreCase = true)) {
+                    continue
+                }
+                nextIndex = i
+                break
+                ++i
+            }
+        }
+        this.tracks.clear()
+        this.tracks.addAll(nextTracks)
+        this.names.clear()
+        this.names.addAll(nextNames)
+        if (nextIndex >= 0) {
+            this.index = nextIndex
+        } else if (this.index >= this.tracks.size) {
+    this.index = this.tracks.size - 1
+}
+        this.saveQueue()
+        this.emit()
+    }
+    fun remove(at: Int) {
+        if (at < 0 || at >= this.tracks.size) {
+            return
+        }
+        var current: Boolean = at == this.index
+        this.tracks.removeAt(at)
+        this.names.removeAt(at)
+        if (this.tracks.isEmpty()) {
+            this.index = -1
+            this.pause()
+            this.releasePlayer()
+        } else if (current) {
+    this.playIndex(Math.min(at, this.tracks.size - 1), false)
+} else if (at < this.index) {
+    --this.index
+}
+        this.saveQueue()
+        this.emit()
+    }
+    fun clear() {
+        this.undoTracks.clear()
+        this.undoNames.clear()
+        this.undoTracks.addAll(this.tracks)
+        this.undoNames.addAll(this.names)
+        this.pause()
+        this.releasePlayer()
+        this.tracks.clear()
+        this.names.clear()
+        this.history.clear()
+        this.index = -1
+        this.saveQueue()
+        this.emit()
+    }
+    fun canUndo(): Boolean {
+        return !this.undoTracks.isEmpty() && this.tracks.isEmpty()
+    }
+    fun undoClear() {
+        if (!this.canUndo()) {
+            return
+        }
+        this.tracks.addAll(this.undoTracks)
+        this.names.addAll(this.undoNames)
+        this.undoTracks.clear()
+        this.undoNames.clear()
+        this.index = if (this.tracks.isEmpty()) -1 else 0
+        this.saveQueue()
+        this.emit()
+    }
+    private var ended: Boolean = false
+    fun takeEnded(): Boolean {
+        if (!this.ended) {
+            return false
+        }
+        this.ended = false
+        return true
+    }
+    private fun finished() {
+        if (this.endConsumed) {
+            return
+        }
+        if (this.mixHandoff) {
+            this.mixHandoff = false
+            return
+        }
+        this.endConsumed = true
+        if (this.prefs!!.getBoolean("countDone", false)) {
+            this.prefs!!.edit().putInt("plays", this.prefs!!.getInt("plays", 0) + 1).apply()
+        }
+        if (this.prefs!!.getBoolean("favDone", false)) {
+            this.rememberFavorite()
+        }
+        if (this.sleepAfterTrack) {
+            this.sleepAfterTrack = false
+            this.pause()
+            return
+        }
+        if (this.prefs!!.getBoolean("haltOnce", false)) {
+            this.prefs!!.edit().putBoolean("haltOnce", false).apply()
+            this.pause()
+            return
+        }
+        if (this.repeat == 2 && this.tracks.size <= 1 && this.index >= 0 && this.dsd != null && this.dsd!!.active()) {
+            this.dsd!!.seek(0)
+            return
+        }
+        if (this.repeat == 2 && this.tracks.size <= 1 && this.index >= 0 && this.aac != null && this.aac!!.active()) {
+            this.aac!!.seek(0)
+            return
+        }
+        if (this.repeat == 2 && this.tracks.size <= 1 && this.player != null && this.index >= 0) {
+            this.player!!.seekTo((0).toLong())
+            this.startPlayer()
+            return
+        }
+        var next: Int = NativeCore.after(this.index, this.tracks.size, if (this.repeat == 1) 1 else 0)
+        this.fromZero = true
+        if (this.mixing) {
+            this.finishWaiting = true
+            return
+        }
+        if (next < 0) {
+            var end: Int = EndQueue.action(this.prefs!!.getBoolean(PrefKeys.END_AGAIN, false), this.prefs!!.getBoolean(PrefKeys.END_REWIND, false), this.tracks.size)
+            if (this.prefs!!.getBoolean(PrefKeys.END_NOTE, false)) {
+                this.ended = true
+            }
+            if (end == EndQueue.AGAIN) {
+                this.playIndex(0, false)
+                return
+            }
+            this.pause()
+            if (end == EndQueue.REWIND) {
+                this.index = 0
+                this.emit()
+            }
+        } else if (this.prefs!!.getBoolean("gap", false)) {
+    var ticket: Int = ++this.gapTicket
+    var at: Int = next
+    this.handler.postDelayed({ 
+    if (ticket == this.gapTicket) {
+        this.playIndex(at, true)
+    }
+}, 1000L)
+} else {
+    this.playIndex(next, true)
+}
+    }
+    private fun advanceIfEnded() {
+        if (this.line != null && this.line!!.active()) {
+            return
+        }
+        var duration: Int = this.duration()
+        var pos: Int = this.position()
+        if (duration > 2000 && pos > 800 && pos < duration - 800) {
+            this.endConsumed = false
+        }
+        if (this.endConsumed || this.loading || this.repeat == 2 || this.tracks.size < 2 || this.index < 0) {
+            if (pos >= 0) {
+                this.lastPos = pos
+            }
+            return
+        }
+        var atEnd: Boolean = duration > 2000 && pos >= duration - 400
+        var restarted: Boolean = duration > 2000 && this.lastPos > duration - 2000 && this.lastPos > 2000 && pos >= 0 && pos < 800
+        if (pos >= 0) {
+            this.lastPos = pos
+        }
+        if (atEnd || restarted) {
+            this.finished()
+        }
+    }
+    private fun following(wrap: Boolean): Int {
+        var next: Int = 0
+        var total: Int = this.tracks.size
+        if (total == 0) {
+            return -1
+        }
+        var favoritesOnly: Boolean = this.prefs!!.getBoolean("favNext", false)
+        if (!favoritesOnly) {
+            if (this.shuffle && total > 1) {
+                var next2: Int = this.random.nextInt(total)
+                if (next2 == this.index) {
+                    next2 = (next2 + 1) % total
+                }
+                return next2
+            }
+            var next3: Int = this.index + 1
+            if (next3 < total) {
+                return next3
+            }
+            return if (wrap) 0 else -1
+        }
+        if (this.shuffle && total > 1) {
+            var pool: ArrayList<Int> = ArrayList<Int>()
+            for (i in 0 until total) {
+                if (i == this.index || !this.isFavoriteAt(i)) {
+                    continue
+                }
+                pool.add(i)
+            }
+            if (!pool.isEmpty()) {
+                return pool.get(this.random.nextInt(pool.size)) as Int
+            }
+        }
+        for (step in 1..total) {
+            var next4: Int = this.index + step
+            if (next4 >= total) {
+                if (!wrap) {
+                    return -1
+                }
+                next4 %= total
+            }
+            if (next4 == this.index) {
+                break
+            }
+            if (!this.isFavoriteAt(next4)) {
+                continue
+            }
+            return next4
+        }
+        if (this.shuffle && total > 1) {
+            next = this.random.nextInt(total)
+            if (next == this.index) {
+                next = (next + 1) % total
+            }
+            return next
+        }
+        next = this.index + 1
+        if (next < total) {
+            return next
+        }
+        return if (wrap) 0 else -1
+    }
+    private fun applySpeed() {
+        if (this.line != null && this.line!!.active()) {
+            this.line!!.speed(this.speed)
+            return
+        }
+        if (this.player == null || Build.VERSION.SDK_INT < 23) {
+            return
+        }
+        try {
+            this.player!!.setPlaybackParams(this.player!!.getPlaybackParams().setSpeed(this.speed))
+        } catch (illegalStateException: IllegalStateException) {
+        }
+    }
+    fun lowCapture(on: Boolean) {
+        if (this.lowCapture == on) {
+            return
+        }
+        this.lowCapture = on
+        if (this.visualizer != null && (this.showVisuals || this.hearProbe())) {
+            this.attachVisualizer()
+        }
+    }
+    fun visuals(on: Boolean) {
+        this.showVisuals = on
+        if ((on || this.hearProbe()) && this.isPlaying()) {
+            this.attachVisualizer()
+        } else {
+            this.releaseVisualizer()
+        }
+    }
+    fun setProbe() {
+        this.refreshProbeFlags()
+        if ((this.showVisuals || this.hearProbe()) && this.isPlaying()) {
+            this.attachVisualizer()
+        } else if (!this.showVisuals) {
+    this.releaseVisualizer()
+}
+        if (!this.hearProbe()) {
+            this.probeDb = -100
+            this.probeHz = 0
+            this.probeLow = 0
+            this.probeMid = 0
+            this.probeHigh = 0
+            this.probeCenter = 0
+        }
+    }
+    private fun refreshProbeFlags() {
+        this.probeOn = this.prefs!!.getBoolean("probe", false)
+        this.spectrumOn = this.prefs!!.getBoolean("spectrum", false)
+    }
+    private fun hearProbe(): Boolean {
+        return this.probeOn || this.spectrumOn
+    }
+    fun probeDb(): Int {
+        return this.probeDb
+    }
+    fun probeHz(): Int {
+        return this.probeHz
+    }
+    fun probeLow(): Int {
+        return this.probeLow
+    }
+    fun probeMid(): Int {
+        return this.probeMid
+    }
+    fun probeHigh(): Int {
+        return this.probeHigh
+    }
+    fun probeCenter(): Int {
+        return this.probeCenter
+    }
+    fun eqOn(): Boolean {
+        return this.eqOn
+    }
+    fun eqMissing(): Boolean {
+        return this.eqMissing
+    }
+    fun preset(): String {
+        return this.presetId
+    }
+    fun bandCount(): Int {
+        return if (this.equalizer == null) 0 else (this.equalizer!!.getNumberOfBands()).toInt()
+    }
+    fun bandLabel(band: Int): String {
+        if (this.equalizer == null || band < 0 || band >= this.equalizer!!.getNumberOfBands()) {
+            return ""
+        }
+        var hz: Int = this.equalizer!!.getCenterFreq((band).toShort()) / 1000
+        if (hz >= 1000) {
+            return (hz / 1000).toString() + " kHz"
+        }
+        return (hz).toString() + " Hz"
+    }
+    fun bandProgress(band: Int): Int {
+        if (this.equalizer == null) {
+            return 50
+        }
+        var range: ShortArray = this.equalizer!!.getBandLevelRange()
+        var level: Short = this.equalizer!!.getBandLevel((band).toShort())
+        if (range[1] == range[0]) {
+            return 50
+        }
+        return Math.round(((level - range[0])).toFloat() * 100.0f / ((range[1] - range[0])).toFloat())
+    }
+    fun setBand(band: Int, progress: Int) {
+        if (this.equalizer == null) {
+            return
+        }
+        this.presetId = "manual"
+        this.prefs!!.edit().putString("preset", this.presetId).apply()
+        var range: ShortArray = this.equalizer!!.getBandLevelRange()
+        var level: Short = (((range[0]).toFloat() + ((range[1] - range[0])).toFloat() * ((progress).toFloat() / 100.0f))).toInt().toShort()
+        try {
+            this.equalizer!!.setBandLevel((band).toShort(), level)
+            this.saveBands()
+        } catch (runtimeException: RuntimeException) {
+        }
+    }
+    fun setEq(on: Boolean) {
+        this.eqOn = on
+        this.prefs!!.edit().putBoolean("eq", on).apply()
+        if (this.player != null) {
+            this.applyEffects()
+        }
+    }
+    fun resetEq() {
+        this.eqOn = false
+        this.presetId = "flat"
+        this.bassLevel = 0
+        this.spaceLevel = 0
+        this.reverbPreset = (0).toShort()
+        this.prefs!!.edit().putBoolean("eq", false).putString("preset", "flat").putString("bands", "").putInt("bass", 0).putInt("space", 0).putInt("reverb", 0).apply()
+        this.releaseEffects()
+        this.applyLoudness()
+    }
+    fun setPreset(id: String?) {
+        this.presetId = if (id == null) "flat" else id
+        this.prefs!!.edit().putString("preset", this.presetId).apply()
+        if (this.eqOn && this.player != null) {
+            this.applyEffects()
+        }
+    }
+    fun bass(): Int {
+        return this.bassLevel / 10
+    }
+    fun setBass(percent: Int) {
+        this.bassLevel = Math.max(0, Math.min(100, percent)) * 10
+        this.prefs!!.edit().putInt("bass", this.bassLevel).apply()
+        if (this.bassBoost != null) {
+            try {
+                if (this.bassBoost!!.getStrengthSupported()) {
+                    this.bassBoost!!.setStrength((this.bassLevel).toShort())
+                }
+                this.bassBoost!!.setEnabled(this.eqOn && this.bassLevel > 0)
+            } catch (runtimeException: RuntimeException) {
+            }
+        }
+    }
+    fun space(): Int {
+        return this.spaceLevel / 10
+    }
+    fun setSpace(percent: Int) {
+        this.spaceLevel = Math.max(0, Math.min(100, percent)) * 10
+        this.prefs!!.edit().putInt("space", this.spaceLevel).apply()
+        if (this.virtualizer != null) {
+            try {
+                this.virtualizer!!.setStrength((this.spaceLevel).toShort())
+                this.virtualizer!!.setEnabled(this.eqOn && this.spaceLevel > 0)
+            } catch (runtimeException: RuntimeException) {
+            }
+        }
+    }
+    fun reverb(): Short {
+        return this.reverbPreset
+    }
+    fun setReverb(preset: Short) {
+        this.reverbPreset = preset
+        this.prefs!!.edit().putInt("reverb", (preset).toInt()).apply()
+        if (this.player != null) {
+            this.applyEffects()
+        }
+    }
+    private fun onFocus(change: Int) {
+        if (System.currentTimeMillis() - this.startedAt < 1200L && change != 1) {
+            return
+        }
+        if (change == 1) {
+            this.duck = 1.0f
+            this.pushVolume()
+            if (this.resumeAfterFocus) {
+                this.resumeAfterFocus = false
+                if (this.dsd != null && this.dsd!!.active()) {
+                    if (!this.dsd!!.playing()) {
+                        this.resumeDsd()
+                    }
+                } else if (!this.prefs!!.getBoolean("noResume", false) && this.player != null && !this.player!!.isPlaying()) {
+    this.startPlayer()
+}
+            }
+        } else if (change == -1) {
+    this.resumeAfterFocus = false
+    this.duck = 1.0f
+    if (this.isPlaying()) {
+        this.pause()
+    }
+} else if (change == -2) {
+    this.resumeAfterFocus = this.isPlaying()
+    if (this.isPlaying()) {
+        if (this.player == null || this.dsd != null && this.dsd!!.active() || this.aac != null && this.aac!!.active()) {
+            this.pause()
+        } else {
+            this.player!!.pause()
+            this.releaseVisualizer()
+            this.emit()
+        }
+    }
+} else if (change == -3) {
+    if (this.prefs!!.getBoolean("noDuck", false)) {
+        return
+    }
+    this.duck = 0.3f
+    this.pushVolume()
+}
+    }
+    private fun pushVolume() {
+        if (this.mixing) {
+            return
+        }
+        if (this.dsd != null && this.dsd!!.active()) {
+            this.ears(this.sleepGain)
+            this.dsd!!.volume(this.mixEars[0], this.mixEars[1])
+            return
+        }
+        if (this.aac != null && this.aac!!.active()) {
+            this.ears(this.sleepGain)
+            this.aac!!.volume(this.mixEars[0], this.mixEars[1])
+            return
+        }
+        if (this.line != null && this.line!!.active()) {
+            if (this.line!!.blending()) {
+                return
+            }
+            this.ears(this.sleepGain)
+            this.line!!.volume((this.mixEars[0] + this.mixEars[1]) / 2f)
+            return
+        }
+        if (this.player == null) {
+            return
+        }
+        this.pushVolumeScaled(this.player, this.sleepGain)
+    }
+    private fun ears(sleep: Float) {
+        var mono: Boolean = this.prefs != null && this.prefs!!.getBoolean(PrefKeys.MONO, false)
+        EarGain.write(this.volume, this.duck, sleep, this.balance, mono, this.mixEars)
+    }
+    private fun pushVolumeScaled(target: MediaPlayer?, gain: Float) {
+        if (target == null) {
+            return
+        }
+        this.ears(gain)
+        target.setVolume(this.mixEars[0], this.mixEars[1])
+    }
+    private fun maybeMix() {
+        if (!this.isPlaying()) {
+            return
+        }
+        if (this.aac != null && this.aac!!.active()) {
+            return
+        }
+        if (this.dsd != null && this.dsd!!.active()) {
+            return
+        }
+        if (this.line != null && this.line!!.active()) {
+            if (this.line!!.blending()) {
+                return
+            }
+            var window: Int = this.mixWindow()
+            var duration: Int = this.duration()
+            var left: Int = duration - this.position()
+            if (duration < window + 2000 || !NativeCore.mixStart(left, window)) {
+                return
+            }
+            var next: Int = NativeCore.mixNext(this.index, this.tracks.size, this.repeat)
+            if (next < 0) {
+                return
+            }
+            this.ears(this.sleepGain)
+            var gain: Float = (this.mixEars[0] + this.mixEars[1]) / 2f
+            this.line!!.blend(next, window, gain, { this.handler.post({ 
+    this.index = next
+    this.lastPos = -1
+    this.broken = 0
+    this.saveQueue()
+    this.show(this.title())
+    this.emit()
+}) })
+            return
+        }
+        if (this.mixing || this.repeat == 2 || this.player == null) {
+            return
+        }
+        var duration: Int = this.duration()
+        var left: Int = duration - this.position()
+        if (duration < 8000 || left > 2200 || left < 500) {
+            return
+        }
+        var next: Int = this.following(this.repeat == 1)
+        if (next < 0 || next == this.index) {
+            return
+        }
+        this.beginMix(next)
+    }
+    private fun mixWindow(): Int {
+        var sec: Int = if (this.prefs == null) 6 else this.prefs!!.getInt("mixSec", 6)
+        if (sec < 3) {
+            sec = 3
+        }
+        if (sec > 12) {
+            sec = 12
+        }
+        return sec * 1000
+    }
+    private fun beginMix(next: Int) {
+        block7@ run {
+            this.mixing = true
+            var token: Int = ++this.mixToken
+            var incoming: MediaPlayer = MediaPlayer()
+            var fd: ParcelFileDescriptor = null
+            try {
+                fd = this.getContentResolver().openFileDescriptor(this.tracks.get(next), "r")
+                if (fd == null) {
+                    throw IllegalStateException("no-fd")
+                }
+                incoming.setAudioAttributes(this.music())
+                var length: Long = fd.getStatSize()
+                if (length > (0).toLong()) {
+                    incoming.setDataSource(fd.getFileDescriptor(), 0, length)
+                } else {
+                    incoming.setDataSource(fd.getFileDescriptor())
+                }
+                var opened: ParcelFileDescriptor = fd
+                incoming.setOnPreparedListener({ mp -> this.handler.post({ this.rampMix(token, next, mp) }) })
+                incoming.setOnErrorListener({ mp, what, extra -> 
+    this.handler.post({ this.cancelMix(true) })
+    return true
+})
+                incoming.prepareAsync()
+                this.mixPlayer = incoming
+                this.mixFd = opened
+            } catch (ignored: Exception) {
+                this.mixing = false
+                try {
+                    incoming.release()
+                } catch (runtimeException: RuntimeException) {
+                }
+                if (fd == null) {
+                    return@block7
+                }
+                try {
+                    fd.close()
+                } catch (exception: Exception) {
+                }
+            }
+        }
+    }
+    private fun rampMix(token: Int, next: Int, incoming: MediaPlayer) {
+        if (token != this.mixToken || this.player == null) {
+            this.cancelMix(true)
+            return
+        }
+        try {
+            incoming.start()
+        } catch (ignored: IllegalStateException) {
+            this.cancelMix(true)
+            return
+        }
+        this.rampStep(token, next, incoming, 0)
+    }
+    private fun rampStep(token: Int, next: Int, incoming: MediaPlayer, step: Int) {
+        if (token != this.mixToken || this.player == null || incoming !== this.mixPlayer) {
+            this.cancelMix(true)
+            return
+        }
+        var t: Float = (step).toFloat() / 8.0f
+        this.pushVolumeScaled(this.player, (Math.cos((t).toDouble() * Math.PI / 2.0)).toFloat())
+        this.pushVolumeScaled(incoming, (Math.sin((t).toDouble() * Math.PI / 2.0)).toFloat())
+        if (step >= 8) {
+            this.finishMix(token, next, incoming)
+            return
+        }
+        this.handler.postDelayed({ this.rampStep(token, next, incoming, step + 1) }, 120L)
+    }
+    private fun finishMix(token: Int, next: Int, incoming: MediaPlayer) {
+        if (token != this.mixToken || incoming !== this.mixPlayer) {
+            return
+        }
+        var old: MediaPlayer = this.player
+        var opened: ParcelFileDescriptor = this.mixFd
+        this.mixPlayer = null
+        this.mixFd = null
+        this.mixing = false
+        this.player = incoming
+        this.closeSource()
+        this.sourceFd = opened
+        if (this.index >= 0 && next != this.index) {
+            this.history.add(this.index)
+            if (this.history.size > 40) {
+                this.history.removeAt(0)
+            }
+        }
+        this.index = next
+        this.restored = false
+        this.outroSent = false
+        this.aacTried = false
+        this.loadLoop()
+        incoming.setOnCompletionListener({ mp -> this.handler.post({ 
+    if (mp === this.player) {
+        this.finished()
+    }
+}) })
+        incoming.setOnErrorListener({ mp, what, extra -> 
+    this.handler.post({ 
+    if (mp !== this.player) {
+        return
+    }
+    if (this.sourceMiss < 1 && (extra == 0 || what === MediaPlayer.MEDIA_ERROR_UNKNOWN)) {
+        this.sourceMiss++
+        this.playIndex(this.index, false)
+        return
+    }
+    this.sourceMiss = 0
+    this.pendingCode = if (extra === MediaPlayer.MEDIA_ERROR_IO) "gone" else "decode"
+    this.pendingDetail = "MediaPlayer extra=" + (extra).toString()
+    this.skipBroken()
+})
+    return true
+})
+        this.mixHandoff = true
+        this.handler.post({ 
+    this.mixHandoff = false
+})
+        if (old != null) {
+            try {
+                old.setOnCompletionListener(null)
+                old.setOnErrorListener(null)
+                old.release()
+            } catch (runtimeException: RuntimeException) {
+            }
+        }
+        if (this.speed != 1.0f) {
+            this.applySpeed()
+        }
+        this.applyEffects()
+        if (this.showVisuals || this.hearProbe()) {
+            this.attachVisualizer()
+        }
+        this.pushVolume()
+        this.show(this.title())
+        this.emit()
+    }
+    private fun cancelMix(restore: Boolean) {
+        var ended: Boolean = this.finishWaiting
+        this.finishWaiting = false
+        ++this.mixToken
+        this.mixing = false
+        var extra: MediaPlayer = this.mixPlayer
+        this.mixPlayer = null
+        if (extra != null) {
+            try {
+                extra.release()
+            } catch (runtimeException: RuntimeException) {
+            }
+        }
+        if (this.mixFd != null) {
+            try {
+                this.mixFd!!.close()
+            } catch (exception: Exception) {
+            }
+            this.mixFd = null
+        }
+        if (restore) {
+            this.pushVolume()
+        }
+        if (ended && restore) {
+            this.handler.post(this::finished)
+        }
+    }
+    fun effects() {
+        if (this.player != null) {
+            this.applyEffects()
+        }
+    }
+    private fun applyEffects() {
+        this.releaseEffects()
+        if (this.player == null) {
+            return
+        }
+        this.applyLoudness()
+        if (!this.eqOn) {
+            return
+        }
+        if (this.prefs!!.getBoolean("eqWire", false) && this.routeRank > 0 && this.routeRank <= 10) {
+            return
+        }
+        var session: Int = this.player!!.getAudioSessionId()
+        try {
+            this.equalizer = Equalizer(0, session)
+            this.equalizer!!.setEnabled(true)
+            this.paintPreset()
+            if (this.bassLevel > 0) {
+                this.bassBoost = BassBoost(0, session)
+                if (this.bassBoost!!.getStrengthSupported()) {
+                    this.bassBoost!!.setStrength((this.bassLevel).toShort())
+                }
+                this.bassBoost!!.setEnabled(true)
+            }
+            if (this.spaceLevel > 0) {
+                this.virtualizer = Virtualizer(0, session)
+                this.virtualizer!!.setStrength((this.spaceLevel).toShort())
+                this.virtualizer!!.setEnabled(true)
+            }
+            if ((this.reverbPreset).toInt() != 0) {
+                this.reverb = PresetReverb(0, session)
+                this.reverb!!.setPreset(this.reverbPreset)
+                this.reverb!!.setEnabled(true)
+                this.player!!.attachAuxEffect(this.reverb!!.getId())
+                this.player!!.setAuxEffectSendLevel(1.0f)
+            }
+            this.eqMissing = false
+        } catch (ignored: RuntimeException) {
+            this.eqMissing = true
+            this.releaseEffects()
+            this.applyLoudness()
+        }
+    }
+    private fun applyLoudness() {
+        this.releaseEffect(this.loudness as AudioEffect)
+        this.loudness = null
+        if (this.player == null || !this.prefs!!.getBoolean("loud", false)) {
+            return
+        }
+        try {
+            var effect: LoudnessEnhancer = LoudnessEnhancer(this.player!!.getAudioSessionId())
+            effect.setTargetGain(this.prefs!!.getInt("loudMb", AudioChain.millibels(1)))
+            effect.setEnabled(true)
+            this.loudness = effect
+        } catch (ignored: RuntimeException) {
+            this.loudness = null
+        }
+    }
+    fun setLoud(on: Boolean, choice: Int) {
+        this.prefs!!.edit().putBoolean("loud", on).putInt("loudMb", AudioChain.millibels(choice)).apply()
+        if (this.player != null) {
+            this.applyLoudness()
+        }
+    }
+    fun loudOn(): Boolean {
+        return this.prefs!!.getBoolean("loud", false)
+    }
+    private fun paintPreset() {
+        if (this.equalizer == null) {
+            return
+        }
+        if ("manual".equals(this.presetId)) {
+            this.restoreBands()
+            return
+        }
+        var curve: ShortArray = this.curve(this.presetId)
+        var bands: Short = this.equalizer!!.getNumberOfBands()
+        var range: ShortArray = this.equalizer!!.getBandLevelRange()
+        var i: Short = (0).toShort()
+        while (i < bands) {
+            var from: Int = Math.min(curve.size - 1, (i).toInt() * curve.size / Math.max(1, (bands).toInt()))
+            var level: Short = curve[from]
+            if (level < range[0]) {
+                level = range[0]
+            }
+            if (level > range[1]) {
+                level = range[1]
+            }
+            this.equalizer!!.setBandLevel(i, level)
+            i = (((i).toInt() + 1)).toShort()
+        }
+    }
+    private fun saveBands() {
+        if (this.equalizer == null) {
+            return
+        }
+        var saved: StringBuilder = StringBuilder()
+        var count: Short = this.equalizer!!.getNumberOfBands()
+        var i: Short = (0).toShort()
+        while (i < count) {
+            if ((i).toInt() > 0) {
+                saved.append(',')
+            }
+            saved.append(this.equalizer!!.getBandLevel(i))
+            i = (((i).toInt() + 1)).toShort()
+        }
+        this.prefs!!.edit().putString("bands", saved.toString()).apply()
+    }
+    fun keepCurve(): Boolean {
+        var saved: String = this.prefs!!.getString("bands", "")
+        if (saved.isEmpty()) {
+            return false
+        }
+        this.prefs!!.edit().putString("curve", saved).apply()
+        return true
+    }
+    fun loadCurve(): Boolean {
+        var saved: String = this.prefs!!.getString("curve", "")
+        if (saved.isEmpty()) {
+            return false
+        }
+        this.prefs!!.edit().putString("bands", saved).apply()
+        if (this.equalizer != null) {
+            this.restoreBands()
+        }
+        return true
+    }
+    fun trimMarks(): Int {
+        var live: HashSet<String> = HashSet<String>()
+        for (uri in this.tracks) {
+            live.add(uri.toString())
+        }
+        var edit: SharedPreferences.Editor = this.prefs!!.edit()
+        var removed: Int = 0
+        for (key in this.prefs!!.getAll().keySet()) {
+            var cut: Int = if (key.startsWith("pos:")) 4 else (if (key.startsWith("mark:")) 5 else (if (key.startsWith("loopA:") || key.startsWith("loopB:")) 6 else 0))
+            if (cut == 0 || live.contains(key.substring(cut))) {
+                continue
+            }
+            edit.remove(key)
+            ++removed
+        }
+        if (removed > 0) {
+            edit.apply()
+        }
+        return removed
+    }
+    private fun restoreBands() {
+        if (this.equalizer == null) {
+            return
+        }
+        var saved: String = this.prefs!!.getString("bands", "")
+        if (saved.isEmpty()) {
+            return
+        }
+        var parts: Array<String> = (saved.split(",".toRegex())).toTypedArray()
+        var range: ShortArray = this.equalizer!!.getBandLevelRange()
+        var count: Short = this.equalizer!!.getNumberOfBands()
+        var i: Short = (0).toShort()
+        while (i < count && (i).toInt() < parts.size) {
+            try {
+                var level: Short = java.lang.Short.parseShort(parts[i])
+                if (level < range[0]) {
+                    level = range[0]
+                }
+                if (level > range[1]) {
+                    level = range[1]
+                }
+                this.equalizer!!.setBandLevel(i, level)
+                continue
+            } catch (numberFormatException: NumberFormatException) {
+            }
+            i = (((i).toInt() + 1)).toShort()
+        }
+    }
+    private fun curve(id: String): ShortArray {
+        if ("pop".equals(id)) {
+            return shortArrayOf((-100).toShort(), (200).toShort(), (400).toShort(), (200).toShort(), (-100).toShort())
+        }
+        if ("rock".equals(id)) {
+            return shortArrayOf((400).toShort(), (200).toShort(), (-100).toShort(), (200).toShort(), (500).toShort())
+        }
+        if ("jazz".equals(id)) {
+            return shortArrayOf((300).toShort(), (150).toShort(), (-100).toShort(), (200).toShort(), (350).toShort())
+        }
+        if ("dance".equals(id)) {
+            return shortArrayOf((500).toShort(), (300).toShort(), (0).toShort(), (200).toShort(), (100).toShort())
+        }
+        if ("vocal".equals(id)) {
+            return shortArrayOf((-200).toShort(), (100).toShort(), (450).toShort(), (300).toShort(), (-100).toShort())
+        }
+        if ("classic".equals(id)) {
+            return shortArrayOf((400).toShort(), (200).toShort(), (0).toShort(), (200).toShort(), (400).toShort())
+        }
+        if ("bass".equals(id)) {
+            return shortArrayOf((600).toShort(), (400).toShort(), (100).toShort(), (0).toShort(), (-100).toShort())
+        }
+        if ("treble".equals(id)) {
+            return shortArrayOf((-100).toShort(), (0).toShort(), (100).toShort(), (400).toShort(), (600).toShort())
+        }
+        return shortArrayOf((0).toShort(), (0).toShort(), (0).toShort(), (0).toShort(), (0).toShort())
+    }
+    private fun releaseEffects() {
+        if (this.player != null) {
+            try {
+                this.player!!.setAuxEffectSendLevel(0.0f)
+            } catch (runtimeException: RuntimeException) {
+            }
+        }
+        this.releaseEffect(this.equalizer as AudioEffect)
+        this.releaseEffect(this.bassBoost as AudioEffect)
+        this.releaseEffect(this.virtualizer as AudioEffect)
+        this.releaseEffect(this.reverb as AudioEffect)
+        this.releaseEffect(this.loudness as AudioEffect)
+        this.equalizer = null
+        this.bassBoost = null
+        this.virtualizer = null
+        this.reverb = null
+        this.loudness = null
+    }
+    private fun releaseEffect(effect: AudioEffect?) {
+        if (effect == null) {
+            return
+        }
+        try {
+            effect.setEnabled(false)
+            effect.release()
+        } catch (runtimeException: RuntimeException) {
+        }
+    }
+    private fun attachVisualizer() {
+        this.releaseVisualizer()
+        var session: Int = 0
+        if (this.line != null && this.line!!.session() != 0) {
+            session = this.line!!.session()
+        } else if (this.player != null) {
+    session = this.player!!.getAudioSessionId()
+}
+        if (session == 0) {
+            return
+        }
+        try {
+            this.visualizer = Visualizer(session)
+            var range: IntArray = Visualizer.getCaptureSizeRange()
+            var lean: Boolean = BatteryPace.leanCapture(this.prefs!!.getBoolean("battery", false), if (this.lowCapture) 0 else 100, false)
+            this.visualizer!!.setCaptureSize(NativePace.captureSize(range[0], range[1]))
+            var rate: Int = Math.max(1000, Visualizer.getMaxCaptureRate() / BatteryPace.captureDiv(lean))
+            this.visualizer!!.setDataCaptureListener(object : Visualizer.OnDataCaptureListener() {
+    override fun onWaveFormDataCapture(visualizer: Visualizer, waveform: ByteArray, samplingRate: Int) {
+    }
+    override fun onFftDataCapture(visualizer: Visualizer, fft: ByteArray, samplingRate: Int) {
+        this@PlaybackService.readFft(fft, samplingRate)
+    }
+}, rate, false, true)
+            if (this.visualizer!!.setEnabled(true) != 0) {
+                this.releaseVisualizer()
+            }
+        } catch (ignored: RuntimeException) {
+            this.releaseVisualizer()
+        }
+    }
+    private fun readFft(fft: ByteArray?, samplingRate: Int) {
+        if (fft == null || fft.size < 4) {
+            return
+        }
+        if (this.showVisuals) {
+            var boost: Float = 0.65f + this.sensitivity * 0.95f
+            var pairs: Int = fft.size / 2
+            for (i in 0 until this.bands.size) {
+                var start: Int = 1 + i * (pairs - 1) / this.bands.size
+                var end: Int = 1 + (i + 1) * (pairs - 1) / this.bands.size
+                var mag: Float = 0.0f
+                var count: Int = 0
+                var p: Int = start
+                while (p < end && p * 2 + 1 < fft.size) {
+                    var re: Float = (fft[p * 2]).toFloat()
+                    var im: Float = (fft[p * 2 + 1]).toFloat()
+                    mag += (Math.sqrt(re * re + im * im)).toFloat()
+                    ++count
+                    ++p
+                }
+                if (count > 0) {
+                    mag /= (count).toFloat()
+                }
+                this.bands[i] = Math.max(0.0f, Math.min(1.0f, ((Math.log1p(mag) / LOG96)).toFloat() * boost))
+            }
+        }
+        if (!this.probeOn && !this.spectrumOn) {
+            return
+        }
+        SoundMath.fill(fft, samplingRate, this.spectrumOn, this.scratch)
+        this.probeDb = this.scratch.db
+        this.probeHz = this.scratch.hz
+        if (this.spectrumOn) {
+            this.probeLow = this.scratch.low
+            this.probeMid = this.scratch.mid
+            this.probeHigh = this.scratch.high
+            this.probeCenter = this.scratch.center
+        }
+    }
+    fun nextTitle(): String {
+        var next: Int = 0
+        if (this.tracks.size < 2 || this.index < 0 || this.index >= this.names.size) {
+            return ""
+        }
+        if (this.shuffle) {
+            return "\u0001"
+        }
+        if (this.prefs!!.getBoolean("favNext", false)) {
+            for (step in 1..this.tracks.size) {
+                var at: Int = this.index + step
+                if (at >= this.tracks.size) {
+                    if (this.repeat != 1) {
+                        return ""
+                    }
+                    at %= this.tracks.size
+                }
+                if (at == this.index) {
+                    return ""
+                }
+                if (!this.isFavoriteAt(at)) {
+                    continue
+                }
+                return this.names.get(at)
+            }
+        }
+        if ((run { next = this.index + 1; next }) >= this.tracks.size) {
+            if (this.repeat != 1) {
+                return ""
+            }
+            next = 0
+        }
+        if (next == this.index) {
+            return ""
+        }
+        return this.names.get(next)
+    }
+    private fun remember(force: Boolean) {
+        if (this.prefs!!.getBoolean("noPlace", false)) {
+            return
+        }
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        if (!(this.player != null || this.aac != null && this.aac!!.active() || this.dsd != null && this.dsd!!.active())) {
+            return
+        }
+        var pos: Int = this.position()
+        var away: Boolean = !this.showVisuals && !this.hearProbe()
+        var gap: Int = PlayPace.placeGap(away)
+        if (!force && this.index == this.rememberedAt && Math.abs(pos - this.remembered) < gap) {
+            return
+        }
+        var key: String = this.tracks.get(this.index).toString()
+        if (!force && key.equals(this.rememberedKey) && Math.abs(pos - this.remembered) < gap) {
+            return
+        }
+        this.remembered = pos
+        this.rememberedAt = this.index
+        this.rememberedKey = key
+        var edit: SharedPreferences.Editor = this.prefs!!.edit()
+        if (this.duration() > 8000 && pos > 4000 && this.duration() - pos > 4000) {
+            edit.putInt("pos:" + key, pos)
+        } else {
+            edit.remove("pos:" + key)
+        }
+        edit.apply()
+    }
+    private fun saveQueue() {
+        var array: JSONArray = JSONArray()
+        var savedNames: JSONArray = JSONArray()
+        for (i in 0 until this.tracks.size) {
+            array.put(this.tracks.get(i).toString() as Any)
+            savedNames.put(this.names.get(i) as Any)
+        }
+        var stamp: String = (array).toString() + "\n" + (savedNames).toString() + "\n" + (this.index).toString()
+        if (!this.tracks.isEmpty()) {
+            this.undoTracks.clear()
+            this.undoNames.clear()
+        }
+        if (stamp.equals(this.savedQueue)) {
+            return
+        }
+        this.savedQueue = stamp
+        this.writeQueueFile(array.toString(), savedNames.toString(), this.index)
+        this.prefs!!.edit().putString("queue", array.toString()).putString("names", savedNames.toString()).putInt("index", this.index).apply()
+    }
+    private fun writeQueueFile(uris: String, names: String, index: Int) {
+        var dir: java.io.File = this.getFilesDir()
+        var tmp: java.io.File = java.io.File(dir, "queue.json.tmp")
+        var file: java.io.File = java.io.File(dir, "queue.json")
+        try {
+            var obj: JSONObject = JSONObject()
+            obj.put("u", JSONArray(uris))
+            obj.put("n", JSONArray(names))
+            obj.put("i", index)
+            var raw: ByteArray = obj.toString().toByteArray(java.nio.charset.StandardCharsets.UTF_8)
+            java.io.FileOutputStream(tmp, false)?.use { out ->
+                    out.write(raw)
+            }
+            if (!tmp.renameTo(file)) {
+                java.io.FileOutputStream(file, false)?.use { out ->
+                        out.write(raw)
+                }
+                tmp.delete()
+            }
+        } catch (ignored: Exception) {
+            tmp.delete()
+        }
+    }
+    private fun restoreFile(): Boolean {
+        var file: java.io.File = java.io.File(this.getFilesDir(), "queue.json")
+        if (!file.isFile() || (file.length).toLong() <= 0L || (file.length).toLong() > 8000000L) {
+            return false
+        }
+        try {
+            var len: Int = (file.length).toInt()
+            var raw: ByteArray = ByteArray(len)
+            var off: Int = 0
+            java.io.FileInputStream(file)?.use { `in` ->
+                    while (off < len) {
+                        var n: Int = `in`.read(raw, off, len - off)
+                        if (n < 0) {
+                            break
+                        }
+                        off += n
+                    }
+            }
+            var obj: JSONObject = JSONObject(String(raw, 0, off, java.nio.charset.StandardCharsets.UTF_8))
+            var array: JSONArray = obj.getJSONArray("u")
+            var savedNames: JSONArray = obj.optJSONArray("n")
+            if (savedNames == null) {
+                savedNames = JSONArray()
+            }
+            this.tracks.clear()
+            this.names.clear()
+            for (i in 0 until array.length) {
+                var uri: Uri = Uri.parse(array.getString(i) as String)
+                this.tracks.add(uri)
+                var saved: String = if (i < savedNames.length) savedNames.optString(i, "") else ""
+                this.names.add(if (saved.isEmpty()) this.displayName(uri) else saved)
+            }
+            this.index = Math.min(obj.optInt("i", -1), this.tracks.size - 1)
+            return true
+        } catch (ignored: Exception) {
+            this.tracks.clear()
+            this.names.clear()
+            return false
+        }
+    }
+    private fun restoreQueue() {
+        if (this.restoreFile()) {
+            return
+        }
+        try {
+            var array: JSONArray = JSONArray(this.prefs!!.getString("queue", "[]"))
+            var savedNames: JSONArray = JSONArray(this.prefs!!.getString("names", "[]"))
+            for (i in 0 until array.length) {
+                var uri: Uri = Uri.parse(array.getString(i) as String)
+                this.tracks.add(uri)
+                var saved: String = if (i < savedNames.length) savedNames.optString(i, "") else ""
+                this.names.add(if (saved.isEmpty()) this.displayName(uri) else saved)
+            }
+            this.index = Math.min(this.prefs!!.getInt("index", -1), this.tracks.size - 1)
+        } catch (ignored: Exception) {
+            this.tracks.clear()
+            this.names.clear()
+        }
+    }
+    private fun displayName(uri: Uri): String {
+        try {
+        this.getContentResolver().query(uri, arrayOf("_display_name"), null, null, null)?.use { cursor2222 ->
+                var name: String? = null
+                if (cursor2222 != null && cursor2222.moveToFirst() && (run { name = cursor2222.getString(0); name }) != null && !name.isEmpty()) {
+                    var string2: String = name
+                    return string2
+                }
+        }
+        } catch (cursor2222: RuntimeException) {
+        }
+        var last: String = uri.getLastPathSegment()
+        if (last == null) {
+            return "Pies\u0103"
+        }
+        var string2: String = last
+        return string2
+    }
+    fun refreshNote() {
+        this.show(this.title())
+    }
+    private fun show(title: String) {
+        var playing: Boolean = this.isPlaying()
+        if (title.equals(this.shownTitle) && playing == this.shownPlaying) {
+            return
+        }
+        this.shownTitle = title
+        this.shownPlaying = playing
+        this.startService(Intent(this as Context, PlaybackService::class.java))
+        var note: Notification = this.build(title)
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                this.startForeground(7, note, 2)
+            } else {
+                this.startForeground(7, note)
+            }
+        } catch (ignored: Throwable) {
+            try {
+                this.startForeground(7, note)
+            } catch (again: Throwable) {
+            }
+        }
+    }
+    private fun build(title: String?): Notification {
+        var manager: NotificationManager = this.getSystemService("notification") as NotificationManager
+        if (Build.VERSION.SDK_INT >= 26 && manager != null && !this.channelReady) {
+            var channel: NotificationChannel = NotificationChannel(CHANNEL, "Redare" as CharSequence, 2)
+            channel.setShowBadge(false)
+            manager.createNotificationChannel(channel)
+            this.channelReady = true
+        }
+        if (this.openPi == null) {
+            var open: Intent = Intent(this as Context, MainActivity::class.java)
+            open.setFlags(0x24000000)
+            this.openPi = PendingIntent.getActivity(this as Context, (0).toInt(), open as Intent, (0xC000000).toInt())
+        }
+        var toggle: PendingIntent = if (this.isPlaying()) this.pauseIntent() else this.playIntent()
+        var builder: Notification.Builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this as Context, CHANNEL) else Notification.Builder(this as Context)
+        var shown: String = if (title == null) "Halovyn" else title
+        if (this.prefs != null && this.prefs!!.getBoolean("favNote", false) && this.favorite()) {
+            shown = "\u2605 " + shown
+        }
+        if (this.prefs != null && this.prefs!!.getBoolean("routeNote", false) && this.route != null && !this.route.isEmpty()) {
+            shown = shown + " \u00b7 " + this.route
+        }
+        if (this.prefs != null && this.prefs!!.getBoolean("kindNote", false)) {
+            var kind: String = if ("dsd".equals(this.codecNote)) "DSD" else if ("mqa".equals(this.codecNote)) "MQA" else PlaybackService.kindOf(if (title == null) "" else title)
+            if (!kind.isEmpty()) {
+                shown = shown + " \u00b7 " + kind
+            }
+        }
+        builder.setSmallIcon(17301540).setContentTitle("Halovyn" as CharSequence).setContentText(shown as CharSequence).setOngoing(this.isPlaying()).setOnlyAlertOnce(true).setContentIntent(this.openPi)
+        if (this.session != null) {
+            var style: Notification.MediaStyle = Notification.MediaStyle().setMediaSession(this.session!!.getSessionToken())
+            if (this.prefs != null && this.prefs!!.getBoolean("noteActions", false)) {
+                builder.addAction(17301541, this.getString(R.string.prev) as CharSequence, this.prevIntent())
+                builder.addAction(if (this.isPlaying()) 17301539 else 17301540, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
+                builder.addAction(17301538, this.getString(R.string.next) as CharSequence, this.nextIntent())
+                style.setShowActionsInCompactView(intArrayOf(0, 1, 2))
+            } else {
+                builder.addAction(if (this.isPlaying()) 17301539 else 17301540, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
+                style.setShowActionsInCompactView(intArrayOf(0))
+            }
+            builder.setStyle(style as Notification.Style)
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            builder.setForegroundServiceBehavior(1)
+        }
+        return builder.build()
+    }
+    private fun pauseIntent(): PendingIntent {
+        if (this.pausePi == null) {
+            this.pausePi = this.serviceIntent(1, ACTION_PAUSE)
+        }
+        return this.pausePi
+    }
+    private fun playIntent(): PendingIntent {
+        if (this.playPi == null) {
+            this.playPi = this.serviceIntent(4, ACTION_PLAY)
+        }
+        return this.playPi
+    }
+    private fun prevIntent(): PendingIntent {
+        if (this.prevPi == null) {
+            this.prevPi = this.serviceIntent(2, ACTION_PREV)
+        }
+        return this.prevPi
+    }
+    private fun nextIntent(): PendingIntent {
+        if (this.nextPi == null) {
+            this.nextPi = this.serviceIntent(3, ACTION_NEXT)
+        }
+        return this.nextPi
+    }
+    private fun serviceIntent(code: Int, action: String): PendingIntent {
+        var intent: Intent = Intent(this as Context, PlaybackService::class.java)
+        intent.setAction(action)
+        return PendingIntent.getService(this as Context, (code).toInt(), intent as Intent, (0xC000000).toInt())
+    }
+    private fun emit() {
+        this.pulseSession()
+        var copy: java.util.ArrayList<Runnable> = java.util.ArrayList<Runnable>(this.listeners)
+        this.handler.post({ 
+    for (i in 0 until copy.size) {
+        copy.get(i).run()
+    }
+})
+    }
+    private fun pulseSession() {
+        if (this.session == null) {
+            return
+        }
+        var live: Boolean = this.line != null && this.line!!.active()
+        var loaded: Boolean = this.index >= 0 || live || this.player != null || this.aac != null && this.aac!!.active() || this.dsd != null && this.dsd!!.active()
+        var state: Int = if (this.loading && !this.isPlaying()) PlaybackState.STATE_BUFFERING else (if (this.isPlaying()) PlaybackState.STATE_PLAYING else (if (loaded) PlaybackState.STATE_PAUSED else PlaybackState.STATE_STOPPED))
+        var actions: Long = ((((((((PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE) or PlaybackState.ACTION_PLAY_PAUSE) or PlaybackState.ACTION_SKIP_TO_NEXT) or PlaybackState.ACTION_SKIP_TO_PREVIOUS) or PlaybackState.ACTION_SEEK_TO) or PlaybackState.ACTION_SKIP_TO_QUEUE_ITEM) or PlaybackState.ACTION_STOP)).toLong()
+        this.session!!.setPlaybackState(PlaybackState.Builder().setActions(actions).setState(state, (this.position()).toLong(), if (this.isPlaying()) this.speed else 0f).build())
+        this.session!!.setMetadata(MediaMetadata.Builder().putString("android.media.metadata.TITLE", this.title()).putString("android.media.metadata.ARTIST", this.artistOf(this.title())).putLong("android.media.metadata.DURATION", (Math.max(0, this.duration())).toLong()).putLong("android.media.metadata.TRACK_NUMBER", (this.index).toLong() + 1L).putLong("android.media.metadata.NUM_TRACKS", (this.tracks.size).toLong()).build())
+        this.publishQueue()
+    }
+    private fun publishQueue() {
+        if (this.session == null) {
+            return
+        }
+        var stamp: String = (this.tracks.size).toString() + ":" + (this.index).toString()
+        if (stamp.equals(this.sessionQueue)) {
+            return
+        }
+        this.sessionQueue = stamp
+        var items: ArrayList<MediaSession.QueueItem> = ArrayList<MediaSession.QueueItem>()
+        var from: Int = Math.max(0, this.index - 12)
+        var to: Int = Math.min(this.tracks.size, from + 24)
+        for (i in from until to) {
+            var description: MediaDescription = MediaDescription.Builder().setTitle(this.names.get(i) as CharSequence).setMediaId(String.valueOf(i)).build()
+            items.add(MediaSession.QueueItem(description, (i).toLong()))
+        }
+        this.session!!.setQueue(items)
+        this.session!!.setQueueTitle(this.getString(R.string.queue_title) as CharSequence)
+    }
+    private fun artistOf(name: String): String {
+        var cut: Int = name.indexOf(" - ")
+        if (cut <= 0) {
+            return ""
+        }
+        return name.substring(0, cut)
+    }
+    fun outputName(): String {
+        return this.route
+    }
+    fun dacKind(): Int {
+        return DacPath.kind(this.routeType)
+    }
+    private fun watchRoute() {
+        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        if (audio == null) {
+            return
+        }
+        this.routes = object : AudioDeviceCallback() {
+    override fun onAudioDevicesAdded(added: Array<AudioDeviceInfo>) {
+        this@PlaybackService.refreshRoute()
+    }
+    override fun onAudioDevicesRemoved(removed: Array<AudioDeviceInfo>) {
+        this@PlaybackService.refreshRoute()
+    }
+}
+        audio.registerAudioDeviceCallback(this.routes, this.handler)
+        this.refreshRoute()
+    }
+    private fun refreshRoute() {
+        var capped: Float = 0f
+        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        if (audio == null) {
+            return
+        }
+        var best: Int = 0
+        var chosenType: Int = 2
+        var next: String = ""
+        for (info in audio.getDevices(2)) {
+            var score: Int = this.routeScore(info.getType())
+            if (score <= best) {
+                continue
+            }
+            best = score
+            next = this.routeName(info.getType())
+            chosenType = info.getType()
+        }
+        if (next.equals(this.route) && best == this.routeRank && chosenType == this.routeType) {
+            return
+        }
+        var previous: Int = this.routeRank
+        if (previous > 0 && this.prefs!!.getBoolean("volRoute", false)) {
+            this.prefs!!.edit().putFloat(this.volKey(previous), this.volume).apply()
+        }
+        this.route = next
+        this.routeRank = best
+        this.routeType = chosenType
+        var moved: Boolean = false
+        if (best > 0 && this.prefs!!.getBoolean("volRoute", false) && this.prefs!!.contains(this.volKey(best))) {
+            this.volume = this.prefs!!.getFloat(this.volKey(best), this.volume)
+            moved = true
+        }
+        if (best <= 10 && previous > 10 && this.prefs!!.getBoolean("speakerSoft", false) && (run { capped = VolumeSteps.capSpeaker(this.volume); capped }) != this.volume) {
+            this.volume = capped
+            moved = true
+        }
+        if (moved) {
+            var edit: SharedPreferences.Editor = this.prefs!!.edit().putFloat("volume", this.volume)
+            if (this.prefs!!.getBoolean("volRoute", false) && best > 0) {
+                edit.putFloat(this.volKey(best), this.volume)
+            }
+            edit.apply()
+            this.pushVolume()
+        }
+        if (previous >= 20 && best <= 10 && this.prefs!!.getBoolean("speakerPause", false) && this.isPlaying()) {
+            this.pause()
+        } else if (this.player != null && this.isPlaying()) {
+    this.applyEffects()
+}
+        this.emit()
+    }
+    private fun routeScore(type: Int): Int {
+        if (type == 8 || type == 26 || type == 27) {
+            return 30
+        }
+        if (type == 4 || type == 3 || UsbAudio.output(type)) {
+            return 20
+        }
+        if (type == 2) {
+            return 10
+        }
+        return 0
+    }
+    private fun routeName(type: Int): String {
+        if (this.routeScore(type) >= 30) {
+            return this.getString(R.string.route_bt)
+        }
+        if (UsbAudio.output(type)) {
+            return this.getString(R.string.route_usb)
+        }
+        if (this.routeScore(type) >= 20) {
+            return this.getString(R.string.route_wire)
+        }
+        return this.getString(R.string.route_speaker)
+    }
+    private fun releaseVisualizer() {
+        if (this.visualizer != null) {
+            try {
+                this.visualizer!!.setEnabled(false)
+                this.visualizer!!.release()
+            } catch (runtimeException: RuntimeException) {
+            }
+            this.visualizer = null
+        }
+    }
+    private fun releasePlayer() {
+        this.cancelMix(false)
+        if (this.dsd != null) {
+            this.dsd!!.stop()
+        }
+        if (this.aac != null) {
+            this.aac!!.stop()
+        }
+        this.releaseVisualizer()
+        this.releaseEffects()
+        var old: MediaPlayer = this.player
+        this.player = null
+        if (old != null) {
+            try {
+                old.reset()
+            } catch (runtimeException: RuntimeException) {
+            }
+            try {
+                old.release()
+            } catch (runtimeException: RuntimeException) {
+            }
+        }
+        this.closeSource()
+    }
+    private fun closeSource() {
+        if (this.sourceFd == null) {
+            return
+        }
+        try {
+            this.sourceFd!!.close()
+        } catch (exception: Exception) {
+        }
+        this.sourceFd = null
+    }
+    fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        var skin: Int = OemPace.skin(Build.MANUFACTURER, Build.BRAND)
+        if (MemoryTrim.dropUndo(level) || OemPace.earlyTrim(skin, level)) {
+            if (!this.tracks.isEmpty()) {
+                this.undoTracks.clear()
+                this.undoNames.clear()
+            }
+        }
+        if (MemoryTrim.dropCache(level) || OemPace.earlyTrim(skin, level)) {
+            this.favCache = null
+        }
+        if (MemoryTrim.dropIdleBuffers(level, this.isPlaying()) && this.dsd != null) {
+            this.dsd!!.freeIdle()
+        }
+        if (MemoryTrim.dropIdleBuffers(level, this.isPlaying())) {
+            this.forgetPlaces(true)
+        }
+        if (MemoryTrim.dropVisualizer(level, this.isPlaying())) {
+            this.releaseVisualizer()
+        }
+        var keep: Int = MemoryTrim.historyKeep(level, this.history.size)
+        while (this.history.size > keep) {
+            this.history.removeAt(0)
+        }
+    }
+    fun onLowMemory() {
+        super.onLowMemory()
+        this.onTrimMemory(80)
+    }
+    fun memoryLabel(): String {
+        var runtime: Runtime = Runtime.getRuntime()
+        var used: Long = HeapMark.mega(HeapMark.usedBytes(runtime.totalMemory(), runtime.freeMemory()))
+        var max: Long = HeapMark.mega(runtime.maxMemory())
+        var nativeMb: Long = HeapMark.mega(Debug.getNativeHeapAllocatedSize())
+        var base: String = (used).toString() + " / " + (max).toString() + " MB \u00b7 " + (nativeMb).toString()
+        if (!this.prefs!!.getBoolean(PrefKeys.PACE, false)) {
+            this.wallAt = (0).toLong()
+            this.cpuPct = -1
+            this.batPct = -1
+            return base
+        }
+        var cpu: Long = android.os.Process.getElapsedCpuTime()
+        var now: Long = android.os.SystemClock.elapsedRealtime()
+        var pct: Int = CpuWatch.percent(cpu, now, this.cpuAt, this.wallAt)
+        if (pct != -2) {
+            if (pct >= 0) {
+                this.cpuPct = pct
+            }
+            this.cpuAt = cpu
+            this.wallAt = now
+            this.readBattery()
+        }
+        if (this.cpuPct >= 0) {
+            base = base + " \u00b7 cpu " + (this.cpuPct).toString() + "%"
+        }
+        var bat: String = BatWatch.note(this.batPct, this.batCharge)
+        if (!bat.isEmpty()) {
+            base = base + " \u00b7 " + bat
+        }
+        var mark: String = ""
+        if (this.dsd != null && this.dsd!!.active()) {
+            mark = this.dsd!!.paceLabel()
+        } else if (this.aac != null && this.aac!!.active()) {
+    mark = this.aac!!.paceLabel()
+} else if ("flac".equals(this.lastPace)) {
+    var time: String = this.flacPace.label()
+    var body: String = if (this.flacStage == null) "" else this.flacStage
+    if (!time.isEmpty()) {
+        body = if (body.isEmpty()) time else body + " \u00b7 " + time
+    }
+    if (!body.isEmpty()) {
+        mark = "flac " + body
+    }
+} else {
+    var mp3: String = this.mp3Pace.label()
+    if (!mp3.isEmpty()) {
+        mark = "mp3 " + mp3
+    }
+}
+        return if (mark.isEmpty()) base else base + " \u00b7 " + mark
+    }
+    private fun readBattery() {
+        if (this.batFilter == null) {
+            this.batFilter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+        }
+        var sticky: Intent = if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) this.registerReceiver(null, this.batFilter, 4) else this.registerReceiver(null, this.batFilter)
+        if (sticky == null) {
+            return
+        }
+        var level: Int = sticky.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        var scale: Int = sticky.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+        var status: Int = sticky.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
+        this.batPct = BatWatch.percent(level, scale)
+        this.batCharge = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
+    }
+    fun onDestroy() {
+        this.remember(true)
+        this.prefs!!.edit().putInt("heard", this.heard).apply()
+        this.handler.removeCallbacksAndMessages(null)
+        try {
+            this.unregisterReceiver(this.unplug)
+        } catch (illegalArgumentException: IllegalArgumentException) {
+        }
+        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        if (audio != null && this.routes != null) {
+            audio.unregisterAudioDeviceCallback(this.routes)
+        }
+        this.dropFocus()
+        this.releasePlayer()
+        if (this.session != null) {
+            this.session!!.release()
+        }
+        if (this.wake != null && this.wake!!.isHeld()) {
+            this.wake!!.release()
+        }
+        super.onDestroy()
+    }
+    fun onTaskRemoved(rootIntent: Intent) {
+        this.pause()
+        this.stopSelf()
+        super.onTaskRemoved(rootIntent)
+    }
+
+    class Local : Binder {
+        fun service(): PlaybackService {
+            return this@PlaybackService
+        }
+    }
+    companion object {
+        const val ACTION_PAUSE = "pause"
+        const val ACTION_PLAY = "play"
+        const val ACTION_NEXT = "next"
+        const val ACTION_PREV = "prev"
+        private const val CHANNEL = "halovyn.play"
+        private const val NOTE = 7
+        private val LOG96 = (Math.log(96.0)).toFloat()
+        @JvmStatic private fun closeLoose(fd: ParcelFileDescriptor?) {
+            if (fd == null) {
+                return
+            }
+            try {
+                fd.close()
+            } catch (ignored: Exception) {
+            }
+        }
+        @JvmStatic private fun musicWhere(): String {
+            return "(is_music!=0 OR mime_type IN ('audio/flac','audio/x-flac','application/flac','application/x-flac','audio/wav','audio/x-wav','audio/aiff','audio/x-aiff','audio/alac')) AND duration>5000"
+        }
+        @JvmStatic private fun kindOf(name: String): String {
+            var dot: Int = name.lastIndexOf(46)
+            if (dot < 0 || dot >= name.length - 1) {
+                return ""
+            }
+            return name.substring(dot + 1).uppercase(Locale.ROOT)
+        }
+    }
+}

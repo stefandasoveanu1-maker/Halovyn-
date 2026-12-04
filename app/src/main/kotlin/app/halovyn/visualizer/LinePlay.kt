@@ -1,0 +1,319 @@
+package app.halovyn.visualizer
+
+import android.content.Context
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.ExoPlayer
+import java.util.ArrayList
+import java.util.List
+
+class LinePlay {
+    constructor(context: Context, sink: Sink) {
+        this.sink = sink
+        this.first = this.build(context)
+        this.second = this.build(context)
+        this.watch(this.first)
+        this.watch(this.second)
+    }
+
+    interface Sink {
+        fun moved(index: Int)
+        fun ended()
+        fun ready()
+        fun failed()
+    }
+    private val first: ExoPlayer
+    private val second: ExoPlayer
+    private val keys = ArrayList<String>()
+    private val items = ArrayList<MediaItem>()
+    private val sink: Sink
+    private val clock = Handler(Looper.getMainLooper())
+    private var primaryFirst = true
+    private var alive: Boolean = false
+    private var blending: Boolean = false
+    private var blendReady: Boolean = false
+    private var mainEnded: Boolean = false
+    private var blendStart: Long = 0L
+    private var rampStart: Long = 0L
+    private var blendMs: Int = 0
+    private var blendAt = -1
+    private var blendGain = 1f
+    private var blendDone: Runnable? = null
+    private fun build(context: Context): ExoPlayer {
+        var load: DefaultLoadControl = DefaultLoadControl.Builder().setBufferDurationsMs(1000, 8000, 250, 500).setPrioritizeTimeOverSizeThresholds(true).setBackBuffer(1500, false).build()
+        var player: ExoPlayer = ExoPlayer.Builder(context).setLoadControl(load).build()
+        player.setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), false)
+        player.setHandleAudioBecomingNoisy(false)
+        player.setWakeMode(C.WAKE_MODE_NONE)
+        return player
+    }
+    private fun watch(player: ExoPlayer) {
+        player.addListener(object : Player.Listener() {
+    override fun onMediaItemTransition(item: MediaItem, reason: Int) {
+        if (player !== main() || blending || !alive) {
+            return
+        }
+        sink.moved(player.getCurrentMediaItemIndex())
+    }
+    override fun onPlaybackStateChanged(state: Int) {
+        if (!alive) {
+            return
+        }
+        if (blending && player === side() && state == Player.STATE_READY) {
+            blendReady = true
+            rampStart = SystemClock.elapsedRealtime()
+            if (mainEnded) {
+                blendMs = Math.min(blendMs, 400)
+            }
+            return
+        }
+        if (blending && player === main() && state == Player.STATE_ENDED) {
+            mainEnded = true
+            if (blendReady) {
+                blendMs = Math.min(blendMs, 400)
+            }
+            return
+        }
+        if (player !== main() || blending) {
+            return
+        }
+        if (state == Player.STATE_READY) {
+            sink.ready()
+        }
+        if (state == Player.STATE_ENDED) {
+            sink.ended()
+        }
+    }
+    override fun onPlayerError(error: PlaybackException) {
+        if (!alive) {
+            return
+        }
+        if (blending && player === side()) {
+            cancelBlend()
+            return
+        }
+        if (player !== main()) {
+            return
+        }
+        sink.failed()
+    }
+})
+    }
+    private fun main(): ExoPlayer {
+        return if (this.primaryFirst) this.first else this.second
+    }
+    private fun side(): ExoPlayer {
+        return if (this.primaryFirst) this.second else this.first
+    }
+    fun active(): Boolean {
+        return this.alive && this.main().getMediaItemCount() > 0
+    }
+    fun playing(): Boolean {
+        return this.active() && (this.main().isPlaying() || (this.blending && this.side().isPlaying()))
+    }
+    fun blending(): Boolean {
+        return this.blending
+    }
+    fun position(): Int {
+        var pos: Long = this.main().getCurrentPosition()
+        if (pos < 0L || pos > (Int.MAX_VALUE).toLong()) {
+            return 0
+        }
+        return (pos).toInt()
+    }
+    fun duration(): Int {
+        var dur: Long = this.main().getDuration()
+        if (dur <= 0L || dur > (Int.MAX_VALUE).toLong()) {
+            return 0
+        }
+        return (dur).toInt()
+    }
+    fun session(): Int {
+        return this.main().getAudioSessionId()
+    }
+    fun volume(gain: Float) {
+        if (this.blending) {
+            return
+        }
+        this.main().setVolume(Math.max(0f, Math.min(1f, gain)))
+    }
+    fun speed(value: Float) {
+        var speed: Float = if (value <= 0f) 1f else value
+        this.first.setPlaybackSpeed(speed)
+        this.second.setPlaybackSpeed(speed)
+    }
+    private var repeatMode: Int = 0
+    fun repeat(mode: Int) {
+        this.repeatMode = mode
+        var exo: Int = if (mode == 1) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
+        this.first.setRepeatMode(exo)
+        this.second.setRepeatMode(exo)
+    }
+    fun play() {
+        this.main().play()
+    }
+    fun pause() {
+        this.cancelBlend()
+        this.main().pause()
+    }
+    fun seekTo(posIn: Long) {
+        var pos = posIn
+        this.cancelBlend()
+        if (pos < 0L) {
+            pos = 0L
+        }
+        this.main().seekTo(pos)
+    }
+    fun seekRatio(ratio: Float) {
+        this.cancelBlend()
+        var dur: Int = this.duration()
+        if (dur <= 0) {
+            return
+        }
+        this.main().seekTo(((Math.max(0f, Math.min(1f, ratio)) * (dur).toFloat())).toLong())
+    }
+    fun blend(index: Int, ms: Int, gain: Float, done: Runnable) {
+        if (this.blending || index < 0 || index >= this.items.size || ms < 500) {
+            return
+        }
+        this.blending = true
+        this.blendReady = false
+        this.mainEnded = false
+        this.blendAt = index
+        this.blendMs = ms
+        this.blendGain = Math.max(0f, Math.min(1f, gain))
+        this.blendDone = done
+        this.blendStart = SystemClock.elapsedRealtime()
+        this.rampStart = this.blendStart
+        this.main().setRepeatMode(Player.REPEAT_MODE_OFF)
+        var incoming: ExoPlayer = this.side()
+        incoming.setMediaItems(ArrayList<MediaItem>(this.items), index, 0L)
+        incoming.setVolume(0f)
+        incoming.prepare()
+        incoming.play()
+        this.clock.removeCallbacks(this.blendTick)
+        this.clock.post(this.blendTick)
+    }
+    private val blendTick = object : Runnable() {
+    override fun run() {
+        if (!blending) {
+            return
+        }
+        if (!blendReady && SystemClock.elapsedRealtime() - blendStart > 3000L) {
+            blendReady = true
+            rampStart = SystemClock.elapsedRealtime()
+        }
+        if (!blendReady) {
+            clock.postDelayed(this, 40L)
+            return
+        }
+        var t: Float = (((SystemClock.elapsedRealtime() - rampStart)).toFloat() / (Math.max(1, blendMs)).toFloat()).toFloat()
+        if (t > 1f) {
+            t = 1f
+        }
+        var outGain: Float = 0f
+        var inGain: Float = 0f
+        var pair: FloatArray = NativeMix.pair()
+        if (NativeMix.fill(t, pair)) {
+            outGain = blendGain * pair[0]
+            inGain = blendGain * pair[1]
+        } else {
+            var angle: Double = (t * Math.PI).toDouble() / 2.0
+            outGain = blendGain * (Math.cos(angle)).toFloat()
+            inGain = blendGain * (Math.sin(angle)).toFloat()
+        }
+        main().setVolume(outGain)
+        side().setVolume(inGain)
+        if (t < 1f) {
+            clock.postDelayed(this, 80L)
+            return
+        }
+        var old: ExoPlayer = main()
+        primaryFirst = !primaryFirst
+        old.setVolume(0f)
+        old.pause()
+        old.stop()
+        main().setVolume(blendGain)
+        blending = false
+        var done: Runnable? = blendDone
+        blendDone = null
+        if (done != null) {
+            done.run()
+        }
+        sink.ready()
+    }
+}
+    private fun cancelBlend() {
+        this.clock.removeCallbacks(this.blendTick)
+        if (!this.blending) {
+            return
+        }
+        this.blending = false
+        this.blendReady = false
+        this.mainEnded = false
+        this.blendDone = null
+        var extra: ExoPlayer = this.side()
+        extra.setVolume(0f)
+        extra.pause()
+        extra.stop()
+        var exo: Int = if (this.repeatMode == 1) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
+        this.main().setRepeatMode(exo)
+        this.main().setVolume(this.blendGain)
+    }
+    fun sync(uris: List<Uri>?, index: Int, play: Boolean, fromStart: Boolean) {
+        this.cancelBlend()
+        var nextItems: ArrayList<MediaItem> = ArrayList<MediaItem>()
+        var nextKeys: ArrayList<String> = ArrayList<String>()
+        if (uris != null) {
+            for (uri in uris) {
+                if (uri == null) {
+                    continue
+                }
+                nextKeys.add(uri.toString())
+                nextItems.add(MediaItem.fromUri(uri))
+            }
+        }
+        if (nextItems.isEmpty()) {
+            this.alive = false
+            this.keys.clear()
+            this.items.clear()
+            this.first.stop()
+            this.second.stop()
+            this.first.clearMediaItems()
+            this.second.clearMediaItems()
+            return
+        }
+        var at: Int = index
+        if (at < 0 || at >= nextItems.size) {
+            at = 0
+        }
+        var same: Boolean = nextKeys.equals(this.keys)
+        this.keys.clear()
+        this.keys.addAll(nextKeys)
+        this.items.clear()
+        this.items.addAll(nextItems)
+        this.alive = true
+        var player: ExoPlayer = this.main()
+        if (!same) {
+            var pos: Long = 0L
+            if (!fromStart && player.getCurrentMediaItemIndex() == at) {
+                pos = Math.max(0L, (player.getCurrentPosition()).toLong())
+            }
+            player.setMediaItems(ArrayList<MediaItem>(this.items), at, pos)
+            player.prepare()
+        } else if (fromStart || player.getCurrentMediaItemIndex() != at) {
+    player.seekTo(at, 0L)
+}
+        if (play) {
+            player.play()
+        }
+    }
+}

@@ -1,0 +1,568 @@
+package app.halovyn.visualizer
+
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioTrack
+import android.net.Uri
+import android.os.ParcelFileDescriptor
+import android.os.Process
+import java.io.FileInputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.nio.channels.FileChannel
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
+
+class DsdPlayback {
+    private val quit = AtomicBoolean()
+    private val paused = AtomicBoolean()
+    private val seekTo = AtomicInteger(-1)
+    private var position: Int = 0
+    private var duration: Int = 0
+    private var pcmRate: Int = 0
+    private var active: Boolean = false
+    private var driverShort: Boolean = false
+    private var left = 1f
+    private var right = 1f
+    private var thread: Thread? = null
+    private var audio: AudioTrack? = null
+    private var source: ParcelFileDescriptor? = null
+    private var lean: Boolean = false
+    private var wide: Boolean = false
+    private var watch: Boolean = false
+    private var trim: Boolean = false
+    private var hold: Boolean = false
+    private var spatialOff: Boolean = false
+    private var driverMs: Int = 0
+    private val cache = SoundCache()
+    private val pace = PaceMark()
+    private var stage = ""
+    fun lean(on: Boolean) {
+        this.lean = on
+    }
+    fun wide(on: Boolean) {
+        this.wide = on
+    }
+    fun trim(on: Boolean) {
+        this.trim = on
+    }
+    fun freeIdle() {
+        cache.tighten(active)
+    }
+    fun watch(on: Boolean) {
+        this.watch = on
+    }
+    fun hold(on: Boolean) {
+        this.hold = on
+    }
+    fun spatialOff(on: Boolean) {
+        this.spatialOff = on
+    }
+    fun paceLabel(): String {
+        var time: String = pace.label()
+        if (stage.isEmpty()) {
+            return time
+        }
+        return if (time.isEmpty()) stage else stage + " · " + time
+    }
+    fun active(): Boolean {
+        return active
+    }
+    fun playing(): Boolean {
+        return active && !paused.get()
+    }
+    fun position(): Int {
+        return position
+    }
+    fun duration(): Int {
+        return duration
+    }
+    fun pcmRate(): Int {
+        return pcmRate
+    }
+    fun driverShort(): Boolean {
+        return driverShort
+    }
+    fun driverMs(): Int {
+        return driverMs
+    }
+    fun pause() {
+        paused.set(true)
+        var track: AudioTrack? = audio
+        if (track != null) {
+            track.pause()
+        }
+    }
+    fun resume() {
+        paused.set(false)
+        var track: AudioTrack? = audio
+        if (track != null) {
+            track.play()
+        }
+    }
+    fun seek(ms: Int) {
+        seekTo.set(Math.max(0, ms))
+    }
+    fun volume(leftGain: Float, rightGain: Float) {
+        left = leftGain
+        right = rightGain
+        var track: AudioTrack? = audio
+        if (track != null) {
+            track.setStereoVolume(leftGain, rightGain)
+        }
+    }
+    fun start(context: Context, uri: Uri, onEnd: Runnable, onError: Runnable) {
+        stop()
+        quit.set(false)
+        paused.set(false)
+        seekTo.set(-1)
+        position = 0
+        duration = 0
+        thread = Thread({ 
+    try {
+        Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO)
+    } catch (ignored: IllegalArgumentException|SecurityException) {
+    }
+    var ended: Boolean = false
+    try {
+        ended = decode(context, uri)
+    } catch (ignored: Exception) {
+        ended = false
+    } finally {
+        release()
+        active = false
+        if (!quit.get()) {
+            if (ended) {
+                onEnd.run()
+            } else {
+                onError.run()
+            }
+        }
+    }
+}, "halovyn-dsd")
+        thread!!.setDaemon(true)
+        thread!!.start()
+    }
+    fun stop() {
+        quit.set(true)
+        var running: Thread? = thread
+        var track: AudioTrack? = audio
+        if (track != null) {
+            try {
+                track.pause()
+                track.flush()
+            } catch (ignored: IllegalStateException) {
+            }
+        }
+        if (running != null) {
+            running.interrupt()
+            try {
+                running.join(400)
+            } catch (ignored: InterruptedException) {
+                Thread.currentThread().interrupt()
+            }
+        }
+        thread = null
+        release()
+    }
+    private fun decode(context: Context, uri: Uri): Boolean {
+        driverShort = false
+        driverMs = 0
+        source = context.getContentResolver().openFileDescriptor(uri, "r")
+        if (source == null) {
+            return false
+        }
+        var stream: FileInputStream = FileInputStream(source!!.getFileDescriptor())
+        var channel: FileChannel = stream.getChannel()
+        var mark: ByteArray = ByteArray(4)
+        if (channel.read(ByteBuffer.wrap(mark)) != 4) {
+            return false
+        }
+        channel.position(0)
+        var info: Stream? = if ((mark[0]).toInt() == ('D').code) openDsf(channel) else openDff(channel)
+        if (info == null || info.channels < 1 || info.channels > 2) {
+            return false
+        }
+        var mask: Int = if (info.channels == 1) AudioFormat.CHANNEL_OUT_MONO else AudioFormat.CHANNEL_OUT_STEREO
+        var outRate: Int = openable(info.rate, mask)
+        if (outRate == 0) {
+            return false
+        }
+        var step: Int = info.rate / outRate
+        pcmRate = outRate
+        duration = (Math.min((Int.MAX_VALUE).toLong(), info.samples * 1000L / info.rate)).toInt()
+        var min: Int = AudioTrack.getMinBufferSize(outRate, mask, AudioFormat.ENCODING_PCM_16BIT)
+        var floor: Int = AudioBuffer.deviceMin(min)
+        var fit: IntArray = fit(outRate, info.channels, floor)
+        audio = buildTrack(outRate, mask, fit[1])
+        if (audio!!.getState() !== AudioTrack.STATE_INITIALIZED) {
+            dropAudio()
+            var second: Int = DsdRate.fallback(info.rate, outRate)
+            if (second == 0 || !DsdRate.plays(AudioTrack.getMinBufferSize(second, mask, AudioFormat.ENCODING_PCM_16BIT))) {
+                return false
+            }
+            outRate = second
+            step = info.rate / outRate
+            pcmRate = outRate
+            duration = (Math.min((Int.MAX_VALUE).toLong(), info.samples * 1000L / info.rate)).toInt()
+            min = AudioTrack.getMinBufferSize(outRate, mask, AudioFormat.ENCODING_PCM_16BIT)
+            floor = AudioBuffer.deviceMin(min)
+            fit = fit(outRate, info.channels, floor)
+            audio = buildTrack(outRate, mask, fit[1])
+            if (audio!!.getState() !== AudioTrack.STATE_INITIALIZED) {
+                return false
+            }
+        }
+        var chunk: Int = fit[0]
+        var sized: Int = fit[1]
+        audio!!.setStereoVolume(left, right)
+        var keptFrames: Int = 0
+        try {
+            keptFrames = audio!!.getBufferSizeInFrames()
+        } catch (ignored: IllegalStateException) {
+            keptFrames = 0
+        }
+        var kept: Int = DriverFit.kept(keptFrames, info.channels)
+        driverMs = DriverMs.of(kept, info.channels, outRate)
+        driverShort = !DriverFit.holds(floor, kept, info.channels * 2)
+        if (driverShort && hold) {
+            dropAudio()
+            return false
+        }
+        if (keptFrames > 0 && keptFrames < chunk) {
+            chunk = Math.max(1, keptFrames)
+        }
+        audio!!.play()
+        active = true
+        if (watch) {
+            stage = (PcmWeight.note(outRate, info.channels, chunk * info.channels, sized, lean)).toString() + " · " + (DsdSum.note(step)).toString() + " · " + (TrackLag.note(sized, info.channels, outRate, chunk)).toString() + " · " + (JitterSpan.note(sized, info.channels, outRate, chunk)).toString() + " · " + (AlsaConf.note(256, 2, outRate)).toString() + " · " + (AndroidCpu.note()).toString()
+        }
+        var groupSize: Int = info.block * info.channels
+        var group: ByteArray = cache.bytes(groupSize)
+        var pcm: ShortArray = cache.pcm(chunk * info.channels)
+        var level: ShortArray = DsdLevel.table(step)
+        var pair: IntArray = IntArray(2)
+        var held: LongArray = longArrayOf((-1).toLong())
+        while (!quit.get() && info.bitPos < info.samples) {
+            var jump: Int = seekTo.getAndSet(-1)
+            if (jump >= 0) {
+                info.bitPos = Math.min((info.samples).toLong(), (jump).toLong() * (info.rate).toLong() / 1000L)
+                held[0] = (-1).toLong()
+                if (audio != null) {
+                    audio!!.flush()
+                }
+            }
+            if (paused.get()) {
+                Thread.sleep(40)
+                continue
+            }
+            pace.begin(watch)
+            var frames: Int = 0
+            var blockBits: Long = (info.block).toLong() * 8L
+            while (frames < chunk && info.bitPos < info.samples) {
+                if (info.channels == 2 && fillPair(channel, info, group, groupSize, step, blockBits, held, pair)) {
+                    var at: Int = frames * 2
+                    pcm[at] = DsdLevel.at(level, pair[0])
+                    pcm[at + 1] = DsdLevel.at(level, pair[1])
+                } else {
+                    for (ch in 0 until info.channels) {
+                        var ones: Int = countOnes(channel, info, group, groupSize, ch, step, blockBits, held)
+                        if (ones < 0) {
+                            return false
+                        }
+                        pcm[frames * info.channels + ch] = DsdLevel.at(level, ones)
+                    }
+                }
+                info.bitPos += step
+                frames++
+            }
+            if (frames == 0) {
+                break
+            }
+            var off: Int = 0
+            var total: Int = frames * info.channels
+            while (off < total && !quit.get()) {
+                var wrote: Int = audio!!.write(pcm, off, total - off, AudioTrack.WRITE_BLOCKING)
+                if (wrote < 0) {
+                    return false
+                }
+                if (wrote == 0) {
+                    break
+                }
+                off += wrote
+            }
+            position = (Math.min((Int.MAX_VALUE).toLong(), info.bitPos * 1000L / info.rate)).toInt()
+            pace.end(watch)
+        }
+        return !quit.get()
+    }
+    private fun fillPair(channel: FileChannel, info: Stream, group: ByteArray, groupSize: Int, step: Int, blockBits: Long, held: LongArray, pair: IntArray): Boolean {
+        if (!DsdSum.fast(info.bitPos, step)) {
+            return false
+        }
+        var blockIndex: Long = info.bitPos / blockBits
+        if ((info.bitPos + step).toLong() > (blockIndex + 1L) * blockBits) {
+            return false
+        }
+        if (held[0] != blockIndex && !loadBlock(channel, info, groupSize, blockIndex)) {
+            return false
+        }
+        held[0] = blockIndex
+        return DsdSum.both(group, groupSize, info.interleaved, info.block, info.bitPos, step, blockBits, pair)
+    }
+    private fun countOnes(channel: FileChannel, info: Stream, group: ByteArray, groupSize: Int, ch: Int, step: Int, blockBits: Long, held: LongArray): Int {
+        var blockIndex: Long = info.bitPos / blockBits
+        if (DsdSum.fast(info.bitPos, step) && (info.bitPos + step).toLong() <= (blockIndex + 1L) * blockBits) {
+            if (held[0] != blockIndex && !loadBlock(channel, info, groupSize, blockIndex)) {
+                return -1
+            }
+            held[0] = blockIndex
+            var sum: Int = DsdSum.ones(group, groupSize, info.interleaved, info.channels, ch, info.block, info.bitPos, step, blockBits)
+            if (sum >= 0) {
+                return sum
+            }
+        }
+        var ones: Int = 0
+        var at: Long = info.bitPos
+        var end: Long = at + (step).toLong()
+        while (at < end) {
+            var index: Long = at / blockBits
+            if (held[0] != index) {
+                if (!loadBlock(channel, info, groupSize, index)) {
+                    return -1
+                }
+                held[0] = index
+            }
+            var stop: Long = Math.min(end, (index + 1L) * blockBits)
+            while (at < stop) {
+                var local: Int = ((at % blockBits)).toInt()
+                var offset: Int = if (info.interleaved) local / 8 * info.channels + ch else ch * info.block + local / 8
+                var bit: Int = if (info.msb) 7 - ((local and 7)) else (local and 7)
+                if (offset >= 0 && offset < groupSize && (((((group[offset]).toInt() shr bit)) and 1)) == 1) {
+                    ones++
+                }
+                at++
+            }
+        }
+        return ones
+    }
+    private fun loadBlock(channel: FileChannel, info: Stream, groupSize: Int, blockIndex: Long): Boolean {
+        channel.position(info.dataStart + blockIndex * (groupSize).toLong())
+        var window: ByteBuffer = cache.window()
+        window.limit(groupSize)
+        window.position(0)
+        return readWindow(channel, window)
+    }
+    private fun openDsf(channel: FileChannel): Stream? {
+        var head: ByteArray = ByteArray(92)
+        channel.position(0)
+        if (!readFully(channel, head)) {
+            return null
+        }
+        if (!ascii(head, 0, "DSD ") || !ascii(head, 28, "fmt ") || !ascii(head, 80, "data")) {
+            return null
+        }
+        var info: Stream = Stream()
+        info.channels = u32(head, 52)
+        info.rate = u32(head, 56)
+        info.samples = u64(head, 64)
+        info.block = u32(head, 72)
+        info.dataStart = 92
+        info.msb = false
+        info.interleaved = false
+        if (info.block < 64 || info.rate < 1000000 || info.samples <= 0) {
+            return null
+        }
+        return info
+    }
+    private fun openDff(channel: FileChannel): Stream? {
+        var lead: ByteArray = ByteArray(16)
+        channel.position(0)
+        if (!readFully(channel, lead) || !ascii(lead, 0, "FRM8") || !ascii(lead, 12, "DSD ")) {
+            return null
+        }
+        var info: Stream = Stream()
+        info.msb = true
+        info.interleaved = true
+        info.block = 4096
+        var raw: Boolean = false
+        var guard: Long = (channel.size).toLong()
+        while ((channel.position() + 12).toLong() <= guard) {
+            var chunk: ByteArray = ByteArray(12)
+            if (!readFully(channel, chunk)) {
+                return null
+            }
+            var id: String = String(chunk, 0, 4, java.nio.charset.StandardCharsets.US_ASCII)
+            var size: Long = u64be(chunk, 4)
+            var start: Long = channel.position()
+            if ("PROP".equals(id)) {
+                if (!readProp(channel, start + size, info)) {
+                    return null
+                }
+                raw = "DSD ".equals(info.compression)
+            } else if ("DSD ".equals(id)) {
+    info.dataStart = start
+    if (info.samples <= 0 && info.channels > 0) {
+        info.samples = size / info.channels * 8L
+    }
+    break
+}
+            var next: Long = start + size + ((size and 1L))
+            if (next <= start) {
+                return null
+            }
+            channel.position(next)
+        }
+        if (!raw || info.rate < 1000000 || info.channels < 1 || info.samples <= 0) {
+            return null
+        }
+        return info
+    }
+    private fun readProp(channel: FileChannel, end: Long, info: Stream): Boolean {
+        var kind: ByteArray = ByteArray(4)
+        if (!readFully(channel, kind) || !ascii(kind, 0, "SND ")) {
+            return false
+        }
+        while ((channel.position() + 12).toLong() <= end) {
+            var chunk: ByteArray = ByteArray(12)
+            if (!readFully(channel, chunk)) {
+                return false
+            }
+            var id: String = String(chunk, 0, 4, java.nio.charset.StandardCharsets.US_ASCII)
+            var size: Long = u64be(chunk, 4)
+            var start: Long = channel.position()
+            if ("FS  ".equals(id) && size >= (4).toLong()) {
+                var rate: ByteArray = ByteArray(4)
+                if (!readFully(channel, rate)) {
+                    return false
+                }
+                info.rate = (((((((rate[0]).toInt() and 255)) shl 24) or ((((rate[1]).toInt() and 255)) shl 16)) or ((((rate[2]).toInt() and 255)) shl 8)) or (((rate[3]).toInt() and 255)))
+            } else if ("CHNL".equals(id) && size >= (2).toLong()) {
+    var count: ByteArray = ByteArray(2)
+    if (!readFully(channel, count)) {
+        return false
+    }
+    info.channels = (((((count[0]).toInt() and 255)) shl 8) or (((count[1]).toInt() and 255)))
+} else if ("CMPR".equals(id) && size >= (4).toLong()) {
+    var name: ByteArray = ByteArray(4)
+    if (!readFully(channel, name)) {
+        return false
+    }
+    info.compression = String(name, java.nio.charset.StandardCharsets.US_ASCII)
+}
+            var next: Long = start + size + ((size and 1L))
+            if (next < channel.position()) {
+                next = channel.position()
+            }
+            channel.position(Math.min(end, next))
+        }
+        channel.position(end)
+        return true
+    }
+    private fun fit(outRate: Int, channels: Int, floor: Int): IntArray {
+        var trackBytes: Int = if (lean || wide) AudioBuffer.bytes(floor, outRate, channels, lean, wide) else DsdBuffer.track(floor, outRate, channels)
+        var chunk: Int = PcmChunk.frames(trackBytes, channels, lean)
+        return intArrayOf(chunk, Math.max(chunk * channels * 2, trackBytes))
+    }
+    private fun buildTrack(outRate: Int, mask: Int, sized: Int): AudioTrack {
+        return TrackTune.tune(AudioTrack.Builder().setAudioAttributes(MusicOut.attributes(spatialOff)).setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(outRate).setChannelMask(mask).build()).setBufferSizeInBytes(sized).setTransferMode(AudioTrack.MODE_STREAM)).build()
+    }
+    private fun dropAudio() {
+        var track: AudioTrack? = audio
+        audio = null
+        if (track == null) {
+            return
+        }
+        try {
+            track.release()
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    private fun release() {
+        var track: AudioTrack? = audio
+        audio = null
+        if (track != null) {
+            try {
+                track.release()
+            } catch (ignored: RuntimeException) {
+            }
+        }
+        if (source != null) {
+            try {
+                source!!.close()
+            } catch (ignored: Exception) {
+            }
+            source = null
+        }
+        if (trim) {
+            cache.trim()
+        }
+    }
+
+    class Stream {
+        var channels: Int = 0
+        var rate: Int = 0
+        var block: Int = 0
+        var samples: Long = 0L
+        var dataStart: Long = 0L
+        var bitPos: Long = 0L
+        var msb: Boolean = false
+        var interleaved: Boolean = false
+        var compression = ""
+    }
+    companion object {
+        @JvmStatic private fun openable(dsd: Int, mask: Int): Int {
+            var first: Int = DsdRate.prefer(dsd)
+            if (first == 0) {
+                return 0
+            }
+            var min: Int = AudioTrack.getMinBufferSize(first, mask, AudioFormat.ENCODING_PCM_16BIT)
+            if (DsdRate.plays(min)) {
+                return first
+            }
+            var second: Int = DsdRate.fallback(dsd, first)
+            if (second == 0) {
+                return 0
+            }
+            return if (DsdRate.plays(AudioTrack.getMinBufferSize(second, mask, AudioFormat.ENCODING_PCM_16BIT))) second else 0
+        }
+        @JvmStatic private fun readWindow(channel: FileChannel, buffer: ByteBuffer?): Boolean {
+            if (buffer == null) {
+                return false
+            }
+            while (buffer.hasRemaining()) {
+                if (channel.read(buffer) < 0) {
+                    return false
+                }
+            }
+            return true
+        }
+        @JvmStatic private fun readFully(channel: FileChannel, dest: ByteArray): Boolean {
+            var buffer: ByteBuffer = ByteBuffer.wrap(dest)
+            while (buffer.hasRemaining()) {
+                if (channel.read(buffer) < 0) {
+                    return false
+                }
+            }
+            return true
+        }
+        @JvmStatic private fun ascii(data: ByteArray, at: Int, text: String): Boolean {
+            for (i in 0 until text.length) {
+                if (data[at + i] != (text[i]).toByte()) {
+                    return false
+                }
+            }
+            return true
+        }
+        @JvmStatic private fun u32(data: ByteArray, at: Int): Int {
+            return ByteBuffer.wrap(data, at, 4).order(ByteOrder.LITTLE_ENDIAN).getInt()
+        }
+        @JvmStatic private fun u64(data: ByteArray, at: Int): Long {
+            return ByteBuffer.wrap(data, at, 8).order(ByteOrder.LITTLE_ENDIAN).getLong()
+        }
+        @JvmStatic private fun u64be(data: ByteArray, at: Int): Long {
+            return ByteBuffer.wrap(data, at, 8).order(ByteOrder.BIG_ENDIAN).getLong()
+        }
+    }
+}

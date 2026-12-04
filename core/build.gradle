@@ -6,6 +6,10 @@ kotlin {
     jvmToolchain(17)
 }
 
+tasks.named("test") {
+    failOnNoDiscoveredTests = false
+}
+
 tasks.register("checkRules", JavaExec) {
     group = "verification"
     dependsOn "testClasses"

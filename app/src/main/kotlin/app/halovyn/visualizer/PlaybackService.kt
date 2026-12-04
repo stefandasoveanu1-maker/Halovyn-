@@ -165,7 +165,7 @@ class PlaybackService : Service() {
     }
 }
     private val sleepTask = this::sleepFired
-    private val tick = object : Runnable() {
+    private val tick = object : Runnable {
     override fun run() {
         var began: Long = android.os.SystemClock.elapsedRealtime()
         this@PlaybackService.remember(false)
@@ -1147,7 +1147,7 @@ class PlaybackService : Service() {
         this.loading = false
         this.handler.removeCallbacks(this.loadWatch)
         if (this.line == null) {
-            this.line = LinePlay(this, object : LinePlay.Sink() {
+            this.line = LinePlay(this, object : LinePlay.Sink {
     override fun moved(index: Int) {
         this@PlaybackService.handler.post({ this@PlaybackService.onLineMove(index) })
     }
@@ -3714,7 +3714,7 @@ class PlaybackService : Service() {
             var lean: Boolean = BatteryPace.leanCapture(this.prefs!!.getBoolean("battery", false), if (this.lowCapture) 0 else 100, false)
             this.visualizer!!.setCaptureSize(NativePace.captureSize(range[0], range[1]))
             var rate: Int = Math.max(1000, Visualizer.getMaxCaptureRate() / BatteryPace.captureDiv(lean))
-            this.visualizer!!.setDataCaptureListener(object : Visualizer.OnDataCaptureListener() {
+            this.visualizer!!.setDataCaptureListener(object : Visualizer.OnDataCaptureListener {
     override fun onWaveFormDataCapture(visualizer: Visualizer, waveform: ByteArray, samplingRate: Int) {
     }
     override fun onFftDataCapture(visualizer: Visualizer, fft: ByteArray, samplingRate: Int) {

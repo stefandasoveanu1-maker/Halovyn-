@@ -94,7 +94,7 @@ class AacPlayback {
         thread = Thread({ 
     try {
         Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO)
-    } catch (ignored: IllegalArgumentException|SecurityException) {
+    } catch (ignored: Exception) {
     }
     var ended: Boolean = false
     try {

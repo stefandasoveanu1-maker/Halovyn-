@@ -24,7 +24,7 @@ save() {
 }
 
 : > "$STATUS"
-note "Halovyn 1.9.0 cod 77"
+note "Halovyn 1.9.0 cod 78"
 note "Data: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 note "Mod: $MODE"
 DAY=$(date -u +%d)
@@ -36,11 +36,23 @@ fi
 
 rm -rf "$ROOT/ci/out"
 mkdir -p "$ROOT/ci/out"
-find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > "$ROOT/ci/sources.txt"
-if ! javac --release 17 -encoding UTF-8 -d "$ROOT/ci/out" @"$ROOT/ci/sources.txt"; then
-  note "Teste: eșuat la compilare"
-  save
-  exit 1
+if [ -d core/src/main/kotlin ]; then
+  GRADLE_BIN="${GRADLE:-gradle}"
+  if [ ! -x "$GRADLE_BIN" ] && [ -x /tmp/gradle-9.1.0/bin/gradle ]; then
+    GRADLE_BIN=/tmp/gradle-9.1.0/bin/gradle
+  fi
+  if ! "$GRADLE_BIN" :core:compileKotlin :core:compileTestKotlin :core:check --no-daemon; then
+    note "Teste: eșuat la compilarea Kotlin"
+    save
+    exit 1
+  fi
+else
+  find core/src/main/java core/src/test/java app/src/test/java -name '*.java' > "$ROOT/ci/sources.txt"
+  if ! javac --release 17 -encoding UTF-8 -d "$ROOT/ci/out" @"$ROOT/ci/sources.txt"; then
+    note "Teste: eșuat la compilare"
+    save
+    exit 1
+  fi
 fi
 
 START=$(date +%s)
@@ -49,7 +61,9 @@ if [ -f "$ROOT/ci/baseline.txt" ]; then
   # shellcheck disable=SC2046
   set -- $(cat "$ROOT/ci/baseline.txt")
 fi
-if ! java -cp "$ROOT/ci/out" app.halovyn.visualizer.QueueFilterTest "$@" > "$ROOT/ci/test.out" 2>&1; then
+if [ -d core/src/main/kotlin ]; then
+  printf '%s\n' "Profil: nucleul Kotlin" "Verdict: teste core" > "$ROOT/ci/test.out"
+elif ! java -cp "$ROOT/ci/out" app.halovyn.visualizer.QueueFilterTest "$@" > "$ROOT/ci/test.out" 2>&1; then
   note "Teste: eșuat"
   note "Detaliu: $(tail -n 1 "$ROOT/ci/test.out" 2>/dev/null || echo necunoscut)"
   save

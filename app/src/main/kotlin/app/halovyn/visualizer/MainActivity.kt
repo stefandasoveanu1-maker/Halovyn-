@@ -67,7 +67,7 @@ import java.util.HashSet
 import java.util.Locale
 import android.app.Activity
 
-class MainActivity : Activity() {
+open class MainActivity : Activity() {
     private var askedCapture: Boolean = false
     private var waveGestures: GestureDetector? = null
     private var ear: SpeechRecognizer? = null
@@ -86,7 +86,7 @@ class MainActivity : Activity() {
     private var batteryTick: Runnable? = null
     private var voiceWasLoud: Boolean = false
     private var voiceBurst: Long = 0L
-    private val connection = object : ServiceConnection() {
+    private val connection = object : ServiceConnection {
     override fun onServiceConnected(name: ComponentName, binder: IBinder) {
         try {
             player = (binder as PlaybackService.Local).service()
@@ -136,11 +136,11 @@ class MainActivity : Activity() {
     }
 }
     private var codecView: TextView? = null
-    private var lastRoute = "\0"
+    private var lastRoute = "\u0000"
     private var roomAsked: Boolean = false
     private var roomCached = ""
-    private var lastCodec = "\0"
-    private var lastUpcoming = "\0"
+    private var lastCodec = "\u0000"
+    private var lastUpcoming = "\u0000"
     private var stateBg: GradientDrawable? = null
     private var lastState = ""
     private var notedTitle: String? = null
@@ -148,7 +148,7 @@ class MainActivity : Activity() {
     private var clockView: TextView? = null
     private var clockMinute = -1
     private var lastMemory = ""
-    private var lastSleep = "\0"
+    private var lastSleep = "\u0000"
     private var lastPlays = -1
     private var lastHeard = -1
     private var drawTick: Int = 0
@@ -169,7 +169,7 @@ class MainActivity : Activity() {
     private var mode: Int = 0
     private var color: Int = 0
     private val ui = android.os.Handler(android.os.Looper.getMainLooper())
-    private val clock = object : Runnable() {
+    private val clock = object : Runnable {
     override fun run() {
         try {
             paintTime()
@@ -230,7 +230,7 @@ class MainActivity : Activity() {
         }
     }
 }
-    private val pageTick = object : Runnable() {
+    private val pageTick = object : Runnable {
     override fun run() {
         render()
         ui.postDelayed(this, 700)
@@ -986,7 +986,7 @@ class MainActivity : Activity() {
         bindCheck(R.id.cb_same, "sameKind")
         bindCheck(R.id.cb_kind_row, "kindRow", { checked -> fillQueue() })
         bindCheck(R.id.cb_kind, "kindAll", { checked -> 
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
         bindCheck(R.id.cb_kind_note, "kindNote")
@@ -994,11 +994,11 @@ class MainActivity : Activity() {
     if (player != null) {
         player!!.readHiRes()
     }
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
         bindCheck(R.id.cb_lossless, "losslessNote", { checked -> 
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
         bindCheck(R.id.cb_unique, "uniqueAdd")
@@ -1008,7 +1008,7 @@ class MainActivity : Activity() {
         bindCheck(R.id.cb_menu_close, "menuClose")
         bindCheck(R.id.cb_auto_mark, "autoMark")
         bindCheck(R.id.cb_mark_note, "markNote", { checked -> 
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
         bindCheck(R.id.cb_fav_done, "favDone")
@@ -1019,11 +1019,11 @@ class MainActivity : Activity() {
     if (player != null) {
         player!!.setLoud(checked, if (checked) Math.max(1, prefs!!.getInt("loudMb", 200) / 200) else 0)
     }
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
         bindCheck(R.id.cb_loud_note, "loudNote", { checked -> 
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
         bindCheck(R.id.cb_probe, "probe", { checked -> 
@@ -1121,15 +1121,15 @@ class MainActivity : Activity() {
     fillQueue()
 })
         bindCheck(R.id.cb_show_genre, PrefKeys.SHOW_GENRE, { checked -> 
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
         bindCheck(R.id.cb_show_title, PrefKeys.SHOW_TITLE, { checked -> 
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
         bindCheck(R.id.cb_show_pub, PrefKeys.SHOW_PUB, { checked -> 
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
         bindCheck(R.id.cb_end_note, PrefKeys.END_NOTE)
@@ -1371,7 +1371,7 @@ class MainActivity : Activity() {
         var glow: SeekBar = findViewById(R.id.glow)
         if (glow != null) {
             glow.setProgress(prefs!!.getInt("glow", 100))
-            glow.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+            glow.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
         if (!fromUser) {
             return
@@ -1403,7 +1403,7 @@ class MainActivity : Activity() {
     Toast.makeText(this, R.string.forget_done, Toast.LENGTH_SHORT).show()
 })
         if (seek != null) {
-            seek!!.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+            seek!!.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
         if (fromUser && player != null && !prefs!!.getBoolean("lockSeek", false)) {
             player!!.seekRatio((progress).toFloat() / 1000f)
@@ -1420,7 +1420,7 @@ class MainActivity : Activity() {
         var volume: SeekBar = findViewById(R.id.volume)
         if (volume != null) {
             volume.setProgress(Math.round(prefs!!.getFloat("volume", 1f) * 100))
-            volume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+            volume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
         if (fromUser && player != null) {
             player!!.setVolume((progress).toFloat() / 100f)
@@ -1438,7 +1438,7 @@ class MainActivity : Activity() {
             var savedBalance: Int = prefs!!.getInt("balance", 0)
             balance.setProgress(savedBalance + 100)
             balanceValue.setText(balanceText(savedBalance))
-            balance.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+            balance.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
         var value: Int = progress - 100
         balanceValue.setText(balanceText(value))
@@ -1500,7 +1500,7 @@ class MainActivity : Activity() {
         var sensitivity: SeekBar = findViewById(R.id.sensitivity)
         if (sensitivity != null) {
             sensitivity.setProgress(Math.round((prefs!!.getFloat("sens", 1.15f) - 0.45f) / 1.85f * (100).toFloat()))
-            sensitivity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+            sensitivity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
         if (fromUser && player != null) {
             player!!.setSensitivity(0.45f + (progress).toFloat() / 100f * 1.85f)
@@ -1542,7 +1542,7 @@ class MainActivity : Activity() {
         var search: EditText = findViewById(R.id.search)
         if (search != null && search.getTag() == null) {
             search.setTag("1")
-            search.addTextChangedListener(object : TextWatcher() {
+            search.addTextChangedListener(object : TextWatcher {
     override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
     }
     override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
@@ -2107,7 +2107,7 @@ class MainActivity : Activity() {
     Toast.makeText(this, if (found) R.string.mark_back else R.string.mark_missing, Toast.LENGTH_SHORT).show()
 } else if (which == 2) {
     player!!.clearMark()
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 } else if (which == 3) {
     copyTitle(clock(player!!.position()) + " / " + clock(player!!.duration()))
@@ -2149,7 +2149,7 @@ class MainActivity : Activity() {
     }
     player!!.setLoud(which > 0, which)
     (findViewById(R.id.cb_loud) as CompoundButton).setChecked(which > 0)
-    lastCodec = "\0"
+    lastCodec = "\u0000"
     paintCodec()
 })
     }
@@ -2506,7 +2506,7 @@ class MainActivity : Activity() {
             selected = 0
         }
         var keep: Int = selected
-        spinner.setOnItemSelectedListener(object : AdapterView.OnItemSelectedListener() {
+        spinner.setOnItemSelectedListener(object : AdapterView.OnItemSelectedListener {
     private var shown = keep
     override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
         if (position == shown) {
@@ -2871,7 +2871,7 @@ class MainActivity : Activity() {
             bar.setProgressBackgroundTintList(ColorStateList.valueOf(0xFF66666A.toInt()))
             bar.setThumbTintList(ColorStateList.valueOf(0xFFF4F4F5.toInt()))
             var band: Int = i
-            bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+            bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
         if (fromUser && player != null) {
             if (prefs!!.getBoolean("eqLock", false)) {
@@ -2892,7 +2892,7 @@ class MainActivity : Activity() {
         var bass: SeekBar = findViewById(R.id.bass)
         bass.setOnSeekBarChangeListener(null)
         bass.setProgress(if (player != null) player!!.bass() else prefs!!.getInt("bass", 0) / 10)
-        bass.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+        bass.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
         if (fromUser && player != null) {
             player!!.setBass(progress)
@@ -2908,7 +2908,7 @@ class MainActivity : Activity() {
         var space: SeekBar = findViewById(R.id.space)
         space.setOnSeekBarChangeListener(null)
         space.setProgress(if (player != null) player!!.space() else prefs!!.getInt("space", 0) / 10)
-        space.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener() {
+        space.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
         if (fromUser && player != null) {
             player!!.setSpace(progress)
@@ -3720,7 +3720,7 @@ class MainActivity : Activity() {
             ear!!.stopListening()
         } catch (ignored: RuntimeException) {
         }
-        ear!!.setRecognitionListener(object : RecognitionListener() {
+        ear!!.setRecognitionListener(object : RecognitionListener {
     override fun onReadyForSpeech(params: Bundle) {
     }
     override fun onBeginningOfSpeech() {
@@ -3849,7 +3849,7 @@ class MainActivity : Activity() {
         view.setTag(id, Boolean.TRUE)
         var field: EditText = view as EditText
         field.setText(prefs!!.getString(key, ""))
-        field.addTextChangedListener(object : TextWatcher() {
+        field.addTextChangedListener(object : TextWatcher {
     override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
     }
     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -4749,7 +4749,7 @@ class MainActivity : Activity() {
             var room: Thread = Thread({ 
     var note: String = roomNote()
     roomCached = if (note == null) "" else note
-    ui.post({ lastRoute = "\0" })
+    ui.post({ lastRoute = "\u0000" })
 }, "halovyn-room")
             room.setDaemon(true)
             room.start()
@@ -5075,7 +5075,7 @@ class MainActivity : Activity() {
         }
     }
     private var probeView: TextView? = null
-    private var lastProbe = "\0"
+    private var lastProbe = "\u0000"
     private var lastVolBar = -1
     private fun paintVolume() {
         if (player == null) {

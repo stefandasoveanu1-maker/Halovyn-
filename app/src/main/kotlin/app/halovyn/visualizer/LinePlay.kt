@@ -56,7 +56,7 @@ class LinePlay {
         return player
     }
     private fun watch(player: ExoPlayer) {
-        player.addListener(object : Player.Listener() {
+        player.addListener(object : Player.Listener {
     override fun onMediaItemTransition(item: MediaItem, reason: Int) {
         if (player !== main() || blending || !alive) {
             return
@@ -202,7 +202,7 @@ class LinePlay {
         this.clock.removeCallbacks(this.blendTick)
         this.clock.post(this.blendTick)
     }
-    private val blendTick = object : Runnable() {
+    private val blendTick = object : Runnable {
     override fun run() {
         if (!blending) {
             return

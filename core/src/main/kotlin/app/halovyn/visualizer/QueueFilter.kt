@@ -1,13 +1,13 @@
 package app.halovyn.visualizer
 
 object QueueFilter {
-    @JvmStatic fun visible(count: Int, current: Int, favorite: BooleanArray, names: Array<String>, query: String, favOnly: Boolean, hidePlayed: Boolean, pin: Boolean): IntArray {
+    @JvmStatic fun visible(count: Int, current: Int, favorite: BooleanArray?, names: Array<out String?>?, query: String?, favOnly: Boolean, hidePlayed: Boolean, pin: Boolean): IntArray {
         return visible(count, current, favorite, names, query, favOnly, hidePlayed, pin, false, false, false)
     }
-    @JvmStatic fun visible(count: Int, current: Int, favorite: BooleanArray, names: Array<String>, query: String, favOnly: Boolean, hidePlayed: Boolean, pin: Boolean, fromStart: Boolean, exact: Boolean, matchCase: Boolean): IntArray {
+    @JvmStatic fun visible(count: Int, current: Int, favorite: BooleanArray?, names: Array<out String?>?, query: String?, favOnly: Boolean, hidePlayed: Boolean, pin: Boolean, fromStart: Boolean, exact: Boolean, matchCase: Boolean): IntArray {
         return visible(count, current, favorite, names, query, favOnly, hidePlayed, pin, fromStart, exact, matchCase, false, false)
     }
-    @JvmStatic fun visible(count: Int, current: Int, favorite: BooleanArray?, names: Array<String>?, query: String?, favOnly: Boolean, hidePlayed: Boolean, pin: Boolean, fromStart: Boolean, exact: Boolean, matchCase: Boolean, fold: Boolean, rank: Boolean): IntArray {
+    @JvmStatic fun visible(count: Int, current: Int, favorite: BooleanArray?, names: Array<out String?>?, query: String?, favOnly: Boolean, hidePlayed: Boolean, pin: Boolean, fromStart: Boolean, exact: Boolean, matchCase: Boolean, fold: Boolean, rank: Boolean): IntArray {
         var needle: String = if (query == null) "" else query
         if (fold) {
             needle = TextFind.fold(needle)
@@ -50,19 +50,19 @@ object QueueFilter {
             }
             var out: IntArray = IntArray(at)
             System.arraycopy(with, 0, out, 0, at)
-            return finish(out, names!!, needle, matchCase, fold, rank)
+            return finish(out, names, needle, matchCase, fold, rank)
         }
         var out: IntArray = IntArray(size)
         System.arraycopy(found, 0, out, 0, size)
-        return finish(out, names!!, needle, matchCase, fold, rank)
+        return finish(out, names, needle, matchCase, fold, rank)
     }
-    @JvmStatic private fun finish(out: IntArray, names: Array<String>, needle: String, matchCase: Boolean, fold: Boolean, rank: Boolean): IntArray {
+    @JvmStatic private fun finish(out: IntArray, names: Array<out String?>?, needle: String, matchCase: Boolean, fold: Boolean, rank: Boolean): IntArray {
         if (rank && !needle.isEmpty() && out.size > 1) {
             return order(out, names, needle, matchCase, fold)
         }
         return out
     }
-    @JvmStatic private fun order(rows: IntArray, names: Array<String>?, needle: String, matchCase: Boolean, fold: Boolean): IntArray {
+    @JvmStatic private fun order(rows: IntArray, names: Array<out String?>?, needle: String, matchCase: Boolean, fold: Boolean): IntArray {
         var first: IntArray = IntArray(rows.size)
         var rest: IntArray = IntArray(rows.size)
         var head: Int = 0

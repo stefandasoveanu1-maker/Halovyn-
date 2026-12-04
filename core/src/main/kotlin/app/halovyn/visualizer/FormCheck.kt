@@ -10,14 +10,14 @@ object FormCheck {
     const val LONG = 2
     const val MARK = 3
     private val TEXT = Pattern.compile("[\\p{L}\\p{N} .,'’\\-+&()/!?]*")
-    @JvmStatic fun phrase(raw: String): String? {
+    @JvmStatic fun phrase(raw: String?): String? {
         return clean(raw, PHRASE)
     }
-    @JvmStatic fun list(raw: String): String? {
+    @JvmStatic fun list(raw: String?): String? {
         return clean(raw, LIST)
     }
-    @JvmStatic fun clean(raw: String, max: Int): String? {
-        if (why(raw, max, true) != OK) {
+    @JvmStatic fun clean(raw: String?, max: Int): String? {
+        if (raw == null || why(raw, max, true) != OK) {
             return null
         }
         return raw.trim()

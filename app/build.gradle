@@ -33,22 +33,28 @@ android {
         jvmTarget = "17"
     }
 
+    def keystore = System.getenv("AURA_KEYSTORE")
+
     signingConfigs {
         release {
-            storeFile = file(System.getenv("AURA_KEYSTORE"))
-            storePassword = System.getenv("AURA_STORE_PASS")
-            keyAlias = "aura"
-            keyPassword = System.getenv("AURA_KEY_PASS")
-            v1SigningEnabled = false
-            v2SigningEnabled = true
-            enableV3Signing = true
-            enableV4Signing = true
+            if (keystore) {
+                storeFile = file(keystore)
+                storePassword = System.getenv("AURA_STORE_PASS")
+                keyAlias = "aura"
+                keyPassword = System.getenv("AURA_KEY_PASS")
+                v1SigningEnabled = false
+                v2SigningEnabled = true
+                enableV3Signing = true
+                enableV4Signing = true
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.release
+            if (keystore) {
+                signingConfig = signingConfigs.release
+            }
             minifyEnabled = true
             shrinkResources = false
             crunchPngs = true

@@ -10,7 +10,7 @@ android {
         applicationId = "app.halovyn.visualizer"
         minSdk = 24
         targetSdk = 36
-        versionCode = 77
+        versionCode = 78
         versionName = "1.9.0"
     }
 

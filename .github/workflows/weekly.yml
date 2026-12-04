@@ -45,6 +45,17 @@ jobs:
           export PATH="$SDK/cmdline-tools/latest/bin:$SDK/cmdline-tools/16.0/bin:$PATH"
           yes | sdkmanager --licenses >/dev/null || true
           sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+      - name: Teste native
+        run: |
+          set -euo pipefail
+          if ! command -v g++ >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends g++
+          fi
+          g++ -std=c++17 -O2 -I app/src/main/cpp app/src/main/cpp/native_rules_test.cpp -o /tmp/native_rules_test
+          g++ -std=c++17 -O2 -I app/src/main/cpp app/src/main/cpp/native_extra_test.cpp -o /tmp/native_extra_test
+          /tmp/native_rules_test
+          /tmp/native_extra_test
       - name: Teste și profil
         run: bash ci/weekly.sh --teste
       - name: Analiză statică

@@ -101,20 +101,23 @@ def alert(text, issues):
 
 def main():
     wait_report()
+    gate = call("/api/qualitygates/project_status?projectKey=Halovyn")
+    gate_status = ((gate.get("projectStatus") or {}).get("status")) or "NONE"
+    print(f"prag: {gate_status}")
     data = call(
         f"/api/issues/search?componentKeys={PROJECT}&resolved=false&ps=100&types=BUG,VULNERABILITY"
     )
     issues = data.get("issues") or []
     bugs = [item for item in issues if item.get("type") == "BUG"]
     vulns = [item for item in issues if item.get("type") == "VULNERABILITY"]
-    lines = [f"SonarQube: {len(bugs)} bug-uri, {len(vulns)} vulnerabilități"]
+    lines = [f"SonarQube: prag {gate_status}, {len(bugs)} bug-uri, {len(vulns)} vulnerabilități"]
     for item in issues:
         lines.append(
             f"  {item.get('type')} {item.get('severity')} {item.get('component')}:{item.get('line')} {item.get('message')}"
         )
         place(item)
     if not issues:
-        print("::notice::SonarQube: 0 bug-uri, 0 vulnerabilități")
+        print(f"::notice::SonarQube: prag {gate_status}, 0 bug-uri, 0 vulnerabilități")
     text = "\n".join(lines)
     print(text)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

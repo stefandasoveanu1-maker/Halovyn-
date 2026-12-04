@@ -64,6 +64,7 @@ def main():
     token = json.loads(body)["token"]
     print(f"::add-mask::{token}")
     print(f"::add-mask::{password}")
+    configure(password)
     if not ENV_FILE:
         raise SystemExit("GITHUB_ENV lipsește")
     with open(ENV_FILE, "a", encoding="utf-8") as handle:
@@ -71,6 +72,75 @@ def main():
         handle.write(f"SONAR_HOST_URL={BASE}\n")
         handle.write(f"SONAR_ADMIN_PASSWORD={password}\n")
     print("Tokenul de analiză a fost creat.")
+
+
+def admin(path, form, password):
+    return call(path, form, user="admin", password=password)
+
+
+def configure(password):
+    status, body = admin(
+        "/api/projects/create",
+        {"project": "Halovyn", "name": "Halovyn"},
+        password,
+    )
+    if status not in (200, 204) and "already exists" not in body:
+        print(f"proiectul nu a putut fi creat ({status}) {body[:180]}")
+    profiles = []
+    deadline = time.time() + 90
+    while time.time() < deadline:
+        status, body = call(
+            "/api/qualityprofiles/search?language=kotlin",
+            user="admin",
+            password=password,
+        )
+        if status == 200:
+            profiles = json.loads(body).get("profiles") or []
+            if profiles:
+                break
+        time.sleep(3)
+    names = {item.get("name") for item in profiles}
+    chosen = next(
+        (name for name in ("Sonar way comprehensive", "Sonar way", "Sonar way core") if name in names),
+        None,
+    )
+    if chosen:
+        status, body = admin(
+            "/api/qualityprofiles/add_project",
+            {"language": "kotlin", "project": "Halovyn", "qualityProfile": chosen},
+            password,
+        )
+        print(f"profil Kotlin: {chosen} ({status})")
+    else:
+        print("niciun profil Kotlin nu este gata; rămâne profilul implicit")
+    status, body = admin("/api/qualitygates/create", {"name": "Halovyn"}, password)
+    if status not in (200, 204) and "already exists" not in body and "errors" not in body:
+        print(f"pragul nu a putut fi creat ({status}) {body[:180]}")
+    status, body = call("/api/qualitygates/show?name=Halovyn", user="admin", password=password)
+    if status != 200:
+        print(f"pragul Halovyn nu poate fi citit ({status})")
+        return
+    gate = json.loads(body)
+    gate_id = str(gate.get("id"))
+    existing = {item.get("metric") for item in gate.get("conditions") or []}
+    for metric in ("vulnerabilities", "new_vulnerabilities", "software_quality_security_issues"):
+        if metric in existing:
+            print(f"condiție {metric}: există deja")
+            break
+        status, body = admin(
+            "/api/qualitygates/create_condition",
+            {"gateId": gate_id, "metric": metric, "op": "GT", "error": "0"},
+            password,
+        )
+        print(f"condiție {metric}: {status} {body[:120]}")
+        if status in (200, 204):
+            break
+    status, body = admin(
+        "/api/qualitygates/select",
+        {"gateName": "Halovyn", "projectKey": "Halovyn"},
+        password,
+    )
+    print(f"prag pe proiect: {status}")
 
 
 if __name__ == "__main__":

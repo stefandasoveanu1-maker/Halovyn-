@@ -52,8 +52,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: "9.1.0"
+      - name: Platformă Android
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          export ANDROID_HOME="$SDK"
+          export PATH="$SDK/cmdline-tools/latest/bin:$SDK/cmdline-tools/16.0/bin:$PATH"
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
       - name: Compilare
-        run: sh ci/gradle-retry.sh :core:classes --no-daemon
+        run: sh ci/gradle-retry.sh :core:classes :app:compileReleaseKotlin --no-daemon
       - name: Creează tokenul
         run: python3 ci/sonar-boot.py
       - name: SonarQube

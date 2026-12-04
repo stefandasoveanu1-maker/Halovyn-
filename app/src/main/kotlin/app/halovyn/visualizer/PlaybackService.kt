@@ -59,7 +59,7 @@ import java.util.HashSet
 import java.util.Iterator
 import java.util.List
 import java.util.Locale
-import java.util.Random
+import java.security.SecureRandom
 import java.util.Set
 import java.util.function.Consumer
 import java.util.function.IntConsumer
@@ -74,7 +74,7 @@ class PlaybackService : Service() {
     private val history = ArrayList<Int>()
     private val bands = FloatArray(48)
     private val handler = Handler(Looper.getMainLooper())
-    private val random = Random()
+    private val random = SecureRandom()
     private var player: MediaPlayer? = null
     private var line: LinePlay? = null
     private var visualizer: Visualizer? = null
@@ -803,14 +803,11 @@ class PlaybackService : Service() {
             --i
         }
         if (current != null) {
-            i = 0
-            while (i < this.tracks.size) {
-                if (!(this.tracks.get(i).equals(current as Any))) {
-                    continue
+            for (at in this.tracks.indices) {
+                if (this.tracks.get(at).equals(current)) {
+                    this.index = at
+                    break
                 }
-                this.index = i
-                break
-                ++i
             }
         }
         this.saveQueue()
@@ -894,16 +891,14 @@ class PlaybackService : Service() {
         var chosenNames: ArrayList<String> = ArrayList<String>()
         var otherTracks: ArrayList<Uri> = ArrayList<Uri>()
         var otherNames: ArrayList<String> = ArrayList<String>()
-        i = 0
-        while (i < this.tracks.size) {
-            if (keys.contains(this.tracks.get(i).toString())) {
-                chosenTracks.add(this.tracks.get(i))
-                chosenNames.add(this.names.get(i))
-                continue
+        for (at in this.tracks.indices) {
+            if (keys.contains(this.tracks.get(at).toString())) {
+                chosenTracks.add(this.tracks.get(at))
+                chosenNames.add(this.names.get(at))
+            } else {
+                otherTracks.add(this.tracks.get(at))
+                otherNames.add(this.names.get(at))
             }
-            otherTracks.add(this.tracks.get(i))
-            otherNames.add(this.names.get(i))
-            ++i
         }
         if (chosenTracks.isEmpty() || otherTracks.isEmpty()) {
             return
@@ -922,14 +917,11 @@ class PlaybackService : Service() {
             this.names.addAll(chosenNames)
         }
         if (current != null) {
-            i = 0
-            while (i < this.tracks.size) {
-                if (!(this.tracks.get(i).equals(current as Any))) {
-                    continue
+            for (at in this.tracks.indices) {
+                if (this.tracks.get(at).equals(current)) {
+                    this.index = at
+                    break
                 }
-                this.index = i
-                break
-                ++i
             }
         }
         this.saveQueue()
@@ -2720,28 +2712,23 @@ class PlaybackService : Service() {
         var nextNames: ArrayList<String> = ArrayList<String>()
         var seen: HashSet<String> = HashSet<String>()
         var nextIndex: Int = -1
-        i = 0
-        while (i < this.tracks.size) {
-            var key: String = this.names.get(i).lowercase(Locale.ROOT)
+        for (at in this.tracks.indices) {
+            var key: String = this.names.get(at).lowercase(Locale.ROOT)
             if (!seen.add(key)) {
                 continue
             }
-            if (current != null && this.tracks.get(i).equals(current as Any)) {
+            if (current != null && this.tracks.get(at).equals(current)) {
                 nextIndex = nextTracks.size
             }
-            nextTracks.add(this.tracks.get(i))
-            nextNames.add(this.names.get(i))
-            ++i
+            nextTracks.add(this.tracks.get(at))
+            nextNames.add(this.names.get(at))
         }
         if (nextIndex < 0) {
-            i = 0
-            while (i < nextNames.size) {
-                if (!(nextNames.get(i) as String).equals(currentName, ignoreCase = true)) {
-                    continue
+            for (at in nextNames.indices) {
+                if (nextNames.get(at).equals(currentName, ignoreCase = true)) {
+                    nextIndex = at
+                    break
                 }
-                nextIndex = i
-                break
-                ++i
             }
         }
         this.tracks.clear()

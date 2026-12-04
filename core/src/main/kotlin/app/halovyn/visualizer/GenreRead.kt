@@ -85,6 +85,7 @@ object GenreRead {
             }
             var line: String = String(head, at, len, java.nio.charset.StandardCharsets.UTF_8)
             at += len
+            i++
             var cut: Int = line.indexOf('=')
             if (cut <= 0) {
                 continue
@@ -97,7 +98,6 @@ object GenreRead {
                 continue
             }
             return value
-            i++
         }
         return ""
     }

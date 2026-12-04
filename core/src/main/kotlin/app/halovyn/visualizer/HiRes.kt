@@ -31,12 +31,11 @@ object HiRes {
     @JvmStatic private fun wav(head: ByteArray, n: Int): Info {
         var i: Int = 12
         while (i + 24 < n) {
-            if ((head[i]).toInt() != ('f').code || (head[i + 1]).toInt() != ('m').code || (head[i + 2]).toInt() != ('t').code || (head[i + 3]).toInt() != (' ').code) {
-                continue
+            if ((head[i]).toInt() == ('f').code && (head[i + 1]).toInt() == ('m').code && (head[i + 2]).toInt() == ('t').code && (head[i + 3]).toInt() == (' ').code) {
+                var rate: Int = le(head, i + 12)
+                var bits: Int = if (n > i + 22) ((((head[i + 22]).toInt() and 0xff)) or (((((head[i + 23]).toInt() and 0xff)) shl 8))) else 0
+                return Info(rate, bits)
             }
-            var rate: Int = le(head, i + 12)
-            var bits: Int = if (n > i + 22) ((((head[i + 22]).toInt() and 0xff)) or (((((head[i + 23]).toInt() and 0xff)) shl 8))) else 0
-            return Info(rate, bits)
             i++
         }
         return Info(0, 0)

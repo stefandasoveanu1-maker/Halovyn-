@@ -9,7 +9,7 @@ import urllib.request
 
 BASE = os.environ.get("SONAR_HOST_URL", "http://127.0.0.1:9000")
 TOKEN = os.environ["SONAR_TOKEN"]
-PROJECT = "Halovyn"
+PROJECT = os.environ.get("SONAR_PROJECT", "Halovyn")
 TITLE = "SonarQube: alerte deschise"
 
 
@@ -110,7 +110,13 @@ def main():
     issues = data.get("issues") or []
     bugs = [item for item in issues if item.get("type") == "BUG"]
     vulns = [item for item in issues if item.get("type") == "VULNERABILITY"]
-    lines = [f"SonarQube: prag {gate_status}, {len(bugs)} bug-uri, {len(vulns)} vulnerabilități"]
+    smells = call(
+        f"/api/issues/search?componentKeys={PROJECT}&resolved=false&ps=1&types=CODE_SMELL"
+    )
+    smell_count = smells.get("total") or 0
+    lines = [
+        f"SonarQube: prag {gate_status}, {len(bugs)} bug-uri, {len(vulns)} vulnerabilități, {smell_count} mirosuri"
+    ]
     for item in issues:
         lines.append(
             f"  {item.get('type')} {item.get('severity')} {item.get('component')}:{item.get('line')} {item.get('message')}"

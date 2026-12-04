@@ -78,6 +78,47 @@ def admin(path, form, password):
     return call(path, form, user="admin", password=password)
 
 
+def tune(password, profile_key):
+    """Oprește mirosurile minore. Bug-urile și vulnerabilitățile rămân toate pornite."""
+    stopped = 0
+    page = 1
+    while page <= 20:
+        status, body = call(
+            "/api/rules/search?languages=kotlin&types=CODE_SMELL"
+            f"&severities=INFO,MINOR&activation=true&qprofile={urllib.parse.quote(profile_key)}"
+            f"&ps=500&p={page}",
+            user="admin",
+            password=password,
+        )
+        if status != 200:
+            print(f"căutare reguli: {status} {body[:160]}")
+            return stopped
+        rules = json.loads(body).get("rules") or []
+        if not rules:
+            break
+        for rule in rules:
+            if rule.get("severity") not in ("INFO", "MINOR"):
+                continue
+            tags = set(rule.get("tags") or [])
+            if tags & {"security", "owasp", "cwe"}:
+                continue
+            key = rule.get("key")
+            if not key:
+                continue
+            status, _body = admin(
+                "/api/qualityprofiles/deactivate_rule",
+                {"key": profile_key, "rule": key},
+                password,
+            )
+            if status in (200, 204):
+                stopped += 1
+        if len(rules) < 500:
+            break
+        page += 1
+    print(f"reguli de zgomot oprite: {stopped}")
+    return stopped
+
+
 def configure(password):
     status, body = admin(
         "/api/projects/create",
@@ -99,18 +140,32 @@ def configure(password):
             if profiles:
                 break
         time.sleep(3)
-    names = {item.get("name") for item in profiles}
+    by_name = {item.get("name"): item for item in profiles}
     chosen = next(
-        (name for name in ("Sonar way comprehensive", "Sonar way", "Sonar way core") if name in names),
+        (name for name in ("Sonar way comprehensive", "Sonar way", "Sonar way core") if name in by_name),
         None,
     )
     if chosen:
+        source_key = by_name[chosen].get("key")
         status, body = admin(
-            "/api/qualityprofiles/add_project",
-            {"language": "kotlin", "project": "Halovyn", "qualityProfile": chosen},
+            "/api/qualityprofiles/copy",
+            {"fromKey": source_key, "toName": "Halovyn"},
             password,
         )
-        print(f"profil Kotlin: {chosen} ({status})")
+        print(f"copie profil: {status} {body[:160]}")
+        target = chosen
+        if status in (200, 201):
+            copied = json.loads(body)
+            profile_key = copied.get("key") or (copied.get("profile") or {}).get("key")
+            if profile_key:
+                tune(password, profile_key)
+                target = "Halovyn"
+        status, body = admin(
+            "/api/qualityprofiles/add_project",
+            {"language": "kotlin", "project": "Halovyn", "qualityProfile": target},
+            password,
+        )
+        print(f"profil Kotlin: {target} ({status})")
     else:
         print("niciun profil Kotlin nu este gata; rămâne profilul implicit")
     status, body = admin("/api/qualitygates/create", {"name": "Halovyn"}, password)
@@ -121,7 +176,6 @@ def configure(password):
         print(f"pragul Halovyn nu poate fi citit ({status})")
         return
     gate = json.loads(body)
-    gate_id = str(gate.get("id"))
     existing = {item.get("metric") for item in gate.get("conditions") or []}
     for metric in ("vulnerabilities", "new_vulnerabilities", "software_quality_security_issues"):
         if metric in existing:

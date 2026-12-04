@@ -16,7 +16,7 @@ Player pentru muzica salvată pe telefon. Pachetul este `app.halovyn.visualizer`
 - `.github/workflows/weekly.yml` — testele la fiecare urcare pe `main`, în fiecare luni și în prima zi a lunii
 - `.github/workflows/codeql.yml` — CodeQL pe sursă, fără Android SDK, la fiecare urcare și în fiecare luni
 - `.github/dependabot.yml` — verifică luni Gradle și acțiunile GitHub și deschide actualizări
-- `.github/workflows/sonar.yml` — pornește SonarQube, pune profilul Kotlin și pragul Halovyn, scanează nucleul și aplicația, apoi deschide o alertă. Jobul pică doar la vulnerabilități, nu la bug-uri.
+- `.github/workflows/sonar.yml` — pornește SonarQube cu profilul Halovyn (fără mirosurile minore; bug-urile și vulnerabilitățile rămân). Jobul pică doar la vulnerabilități. SonarCloud preia analiza când în depozit există secretul `SONAR_TOKEN` și variabila `SONAR_ORGANIZATION`.
 
 ## Nu este în depozit
 

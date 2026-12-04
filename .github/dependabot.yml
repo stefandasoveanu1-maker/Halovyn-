@@ -10,6 +10,10 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - dependencies
+    ignore:
+      # AGP 9.1+ cere Gradle 9.6. Proiectul rămâne pe Gradle 9.1 și AGP 9.0.1.
+      - dependency-name: "com.android.application"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

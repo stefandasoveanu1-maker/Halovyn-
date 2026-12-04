@@ -3211,7 +3211,7 @@ class PlaybackService : Service() {
     }
     private fun ears(sleep: Float) {
         var mono: Boolean = this.prefs != null && this.prefs!!.getBoolean(PrefKeys.MONO, false)
-        EarGain.write(this.volume, this.duck, sleep, this.balance, mono, this.mixEars)
+        NativePcm.write(this.volume, this.duck, sleep, this.balance, mono, this.mixEars)
     }
     private fun pushVolumeScaled(target: MediaPlayer?, gain: Float) {
         if (target == null) {
@@ -4140,7 +4140,7 @@ class PlaybackService : Service() {
             this.volume = this.prefs!!.getFloat(this.volKey(best), this.volume)
             moved = true
         }
-        if (best <= 10 && previous > 10 && this.prefs!!.getBoolean("speakerSoft", false) && (run { capped = VolumeSteps.capSpeaker(this.volume); capped }) != this.volume) {
+        if (best <= 10 && previous > 10 && this.prefs!!.getBoolean("speakerSoft", false) && (run { capped = NativePcm.capSpeaker(this.volume); capped }) != this.volume) {
             this.volume = capped
             moved = true
         }

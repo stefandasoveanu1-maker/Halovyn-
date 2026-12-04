@@ -245,7 +245,7 @@ class AacPlayback {
         }
         var mask: Int = if (channels == 1) AudioFormat.CHANNEL_OUT_MONO else AudioFormat.CHANNEL_OUT_STEREO
         var min: Int = AudioTrack.getMinBufferSize(rate, mask, AudioFormat.ENCODING_PCM_16BIT)
-        var trackBytes: Int = AudioBuffer.bytes(AudioBuffer.deviceMin(min), rate, channels, lean, wide)
+        var trackBytes: Int = NativePcm.bytes(AudioBuffer.deviceMin(min), rate, channels, lean, wide)
         if (watch) {
             stage = (PcmWeight.note(rate, channels, 0, trackBytes, lean)).toString() + " · " + (JitterSpan.note(trackBytes, channels, rate, 0)).toString() + " · " + (AlsaConf.note(256, 2, rate)).toString() + " · " + (AndroidCpu.note()).toString()
         }

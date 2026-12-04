@@ -298,7 +298,7 @@ class DsdPlayback {
         return !quit.get()
     }
     private fun fillPair(channel: FileChannel, info: Stream, group: ByteArray, groupSize: Int, step: Int, blockBits: Long, held: LongArray, pair: IntArray): Boolean {
-        if (!DsdSum.fast(info.bitPos, step)) {
+        if (!NativeDsd.fast(info.bitPos, step)) {
             return false
         }
         var blockIndex: Long = info.bitPos / blockBits
@@ -309,16 +309,16 @@ class DsdPlayback {
             return false
         }
         held[0] = blockIndex
-        return DsdSum.both(group, groupSize, info.interleaved, info.block, info.bitPos, step, blockBits, pair)
+        return NativeDsd.both(group, groupSize, info.interleaved, info.block, info.bitPos, step, blockBits, pair)
     }
     private fun countOnes(channel: FileChannel, info: Stream, group: ByteArray, groupSize: Int, ch: Int, step: Int, blockBits: Long, held: LongArray): Int {
         var blockIndex: Long = info.bitPos / blockBits
-        if (DsdSum.fast(info.bitPos, step) && (info.bitPos + step).toLong() <= (blockIndex + 1L) * blockBits) {
+        if (NativeDsd.fast(info.bitPos, step) && (info.bitPos + step).toLong() <= (blockIndex + 1L) * blockBits) {
             if (held[0] != blockIndex && !loadBlock(channel, info, groupSize, blockIndex)) {
                 return -1
             }
             held[0] = blockIndex
-            var sum: Int = DsdSum.ones(group, groupSize, info.interleaved, info.channels, ch, info.block, info.bitPos, step, blockBits)
+            var sum: Int = NativeDsd.sum(group, groupSize, info.interleaved, info.channels, ch, info.block, info.bitPos, step, blockBits)
             if (sum >= 0) {
                 return sum
             }
@@ -461,8 +461,8 @@ class DsdPlayback {
         return true
     }
     private fun fit(outRate: Int, channels: Int, floor: Int): IntArray {
-        var trackBytes: Int = if (lean || wide) AudioBuffer.bytes(floor, outRate, channels, lean, wide) else DsdBuffer.track(floor, outRate, channels)
-        var chunk: Int = PcmChunk.frames(trackBytes, channels, lean)
+        var trackBytes: Int = if (lean || wide) NativePcm.bytes(floor, outRate, channels, lean, wide) else NativeDsd.track(floor, outRate, channels)
+        var chunk: Int = NativePcm.frames(trackBytes, channels, lean)
         return intArrayOf(chunk, Math.max(chunk * channels * 2, trackBytes))
     }
     private fun buildTrack(outRate: Int, mask: Int, sized: Int): AudioTrack {

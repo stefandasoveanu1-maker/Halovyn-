@@ -13,3 +13,11 @@
 -keepclasseswithmembernames class app.halovyn.visualizer.NativeCore {
     native <methods>;
 }
+
+-keepclasseswithmembernames class app.halovyn.visualizer.NativePcm {
+    native <methods>;
+}
+
+-keepclasseswithmembernames class app.halovyn.visualizer.NativeDsd {
+    native <methods>;
+}

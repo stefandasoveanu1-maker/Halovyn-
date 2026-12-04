@@ -5105,7 +5105,7 @@ open class MainActivity : Activity() {
             return
         }
         showNamed(getString(R.string.volume_menu), intArrayOf(R.string.vol_25, R.string.vol_50, R.string.vol_75, R.string.vol_100), { which -> 
-    player!!.setVolume(VolumeSteps.of(which))
+    player!!.setVolume(NativePcm.of(which))
     paintVolume()
 })
     }

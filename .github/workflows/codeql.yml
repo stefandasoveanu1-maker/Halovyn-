@@ -46,7 +46,7 @@ jobs:
           languages: java
           build-mode: manual
       - name: Compilează Kotlin
-        run: gradle :core:compileKotlin :app:compileReleaseKotlin --no-daemon
+        run: sh ci/gradle-retry.sh :core:compileKotlin :app:compileReleaseKotlin --no-daemon
       - uses: github/codeql-action/analyze@v4
         with:
           category: "/language:java"

@@ -2,7 +2,7 @@ name: Compilare Kotlin
 
 on:
   push:
-    branches: [main, cod-78]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -30,7 +30,7 @@ jobs:
         with:
           gradle-version: "9.1.0"
       - name: Compilează și rulează testele din nucleu
-        run: gradle :core:compileKotlin :core:compileTestKotlin :core:check --no-daemon
+        run: sh ci/gradle-retry.sh :core:compileKotlin :core:compileTestKotlin :core:check --no-daemon
 
   aplicatie:
     name: Aplicația Kotlin
@@ -58,4 +58,4 @@ jobs:
           yes | sdkmanager --licenses >/dev/null || true
           sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
       - name: Compilează aplicația
-        run: gradle :app:compileReleaseKotlin --no-daemon
+        run: sh ci/gradle-retry.sh :app:compileReleaseKotlin --no-daemon

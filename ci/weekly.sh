@@ -41,7 +41,7 @@ if [ -d core/src/main/kotlin ]; then
   if [ ! -x "$GRADLE_BIN" ] && [ -x /tmp/gradle-9.1.0/bin/gradle ]; then
     GRADLE_BIN=/tmp/gradle-9.1.0/bin/gradle
   fi
-  if ! "$GRADLE_BIN" :core:compileKotlin :core:compileTestKotlin :core:check --no-daemon; then
+  if ! GRADLE="$GRADLE_BIN" sh "$ROOT/ci/gradle-retry.sh" :core:compileKotlin :core:compileTestKotlin :core:check --no-daemon; then
     note "Teste: eșuat la compilarea Kotlin"
     save
     exit 1
@@ -62,7 +62,7 @@ if [ -f "$ROOT/ci/baseline.txt" ]; then
   set -- $(cat "$ROOT/ci/baseline.txt")
 fi
 if [ -d core/src/main/kotlin ]; then
-  if ! "$GRADLE_BIN" :app:checkQueueFilterTest :app:checkPaceContractTest --no-daemon > "$ROOT/ci/test.out" 2>&1; then
+  if ! GRADLE="$GRADLE_BIN" sh "$ROOT/ci/gradle-retry.sh" :app:checkQueueFilterTest :app:checkPaceContractTest --no-daemon > "$ROOT/ci/test.out" 2>&1; then
     note "Teste: eșuat"
     note "Detaliu: $(tail -n 1 "$ROOT/ci/test.out" 2>/dev/null || echo necunoscut)"
     save

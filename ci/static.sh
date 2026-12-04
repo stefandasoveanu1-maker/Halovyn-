@@ -28,7 +28,7 @@ if [ -d core/src/main/kotlin ]; then
   if [ ! -x "$GRADLE_BIN" ] && [ -x /tmp/gradle-9.1.0/bin/gradle ]; then
     GRADLE_BIN=/tmp/gradle-9.1.0/bin/gradle
   fi
-  if ! "$GRADLE_BIN" :core:classes --no-daemon; then
+  if ! GRADLE="$GRADLE_BIN" sh "$ROOT/ci/gradle-retry.sh" :core:classes --no-daemon; then
     echo "Analiză: compilarea nucleului Kotlin a eșuat"
     exit 1
   fi

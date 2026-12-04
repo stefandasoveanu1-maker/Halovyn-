@@ -53,7 +53,7 @@ jobs:
         with:
           gradle-version: "9.1.0"
       - name: Compilare
-        run: gradle :core:classes --no-daemon
+        run: sh ci/gradle-retry.sh :core:classes --no-daemon
       - name: Creează tokenul
         run: python3 ci/sonar-boot.py
       - name: SonarQube

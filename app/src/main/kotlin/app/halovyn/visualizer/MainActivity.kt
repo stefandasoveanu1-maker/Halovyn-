@@ -3098,36 +3098,39 @@ open class MainActivity : Activity() {
 })
     }
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
-        super.onActivityResult(request, result, data!!)
+        super.onActivityResult(request, result, data)
         if (request != PICK || result != RESULT_OK || data == null || player == null) {
             return
         }
-        var clip: ArrayList<String> = ArrayList()
-        val set = data.clipData
-        if (set != null) {
-            for (i in 0 until set.itemCount) {
-                var uri: Uri? = set.getItemAt(i).uri
-                if (uri == null) {
-                    uri = set.getItemAt(i).intent?.data
+        try {
+            var clip: ArrayList<String> = ArrayList()
+            val set = data.clipData
+            if (set != null) {
+                for (i in 0 until set.itemCount) {
+                    var uri: Uri? = set.getItemAt(i).uri
+                    if (uri == null) {
+                        uri = set.getItemAt(i).intent?.data
+                    }
+                    if (uri != null) {
+                        clip.add(uri.toString())
+                    }
                 }
+            }
+            var extra: ArrayList<String> = ArrayList()
+            for (uri in streamUris(data)) {
                 if (uri != null) {
-                    clip.add(uri.toString())
+                    extra.add(uri.toString())
                 }
             }
-        }
-        var extra: ArrayList<String> = ArrayList()
-        for (uri in streamUris(data!!)) {
-            if (uri != null) {
-                extra.add(uri.toString())
+            var picked: Array<String> = PickList.merge(clip.toTypedArray(), data.data?.toString(), extra.toTypedArray())
+            var uris: ArrayList<Uri> = ArrayList()
+            for (raw in picked) {
+                uris.add(Uri.parse(raw))
             }
+            player!!.add(uris)
+            closeSheet()
+        } catch (ignored: Throwable) {
         }
-        var picked: Array<String> = PickList.merge(clip.toTypedArray(), data.data?.toString() ?: "", extra.toTypedArray())
-        var uris: ArrayList<Uri> = ArrayList()
-        for (raw in picked) {
-            uris.add(Uri.parse(raw))
-        }
-        player!!.add(uris)
-        closeSheet()
     }
     private fun streamUris(data: Intent): ArrayList<Uri> {
         var out: ArrayList<Uri> = ArrayList()
@@ -3302,17 +3305,15 @@ open class MainActivity : Activity() {
         var current: AudioRecord? = null
         synchronized(micLock) {
             micOn = false
-            current = mic!!
+            current = mic
             mic = null
         }
-        if (current == null) {
-            return
-        }
+        val record = current ?: return
         try {
-            current.stop()
+            record.stop()
         } catch (ignored: IllegalStateException) {
         }
-        current.release()
+        record.release()
     }
     private fun render() {
         if (player == null || title == null || empty == null) {

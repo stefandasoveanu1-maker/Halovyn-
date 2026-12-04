@@ -1440,7 +1440,7 @@ class PlaybackService : Service() {
     private fun finishOpen(token: Int, kept: MediaPlayer?, track: Uri, dsdFile: Boolean, mqaName: Boolean, miss: Int, fdIn: ParcelFileDescriptor?, length: Long, songPath: String?) {
         var fd = fdIn
         if (token != this.playGeneration) {
-            closeLoose(fd!!)
+            closeLoose(fd)
             if (kept != null) {
                 try {
                     kept.release()
@@ -1450,7 +1450,7 @@ class PlaybackService : Service() {
             return
         }
         if (dsdFile && this.startDsd(token)) {
-            closeLoose(fd!!)
+            closeLoose(fd)
             if (kept != null) {
                 try {
                     kept.release()
@@ -1474,14 +1474,14 @@ class PlaybackService : Service() {
         try {
             this.closeSource()
             if (songPath != null && !songPath.isEmpty()) {
-                closeLoose(fd!!)
+                closeLoose(fd)
                 fd = null
                 this.player!!.setDataSource(songPath)
             } else if (fd != null) {
     var copy: ParcelFileDescriptor? = fd
     try {
         copy = fd.dup()
-        closeLoose(fd!!)
+        closeLoose(fd)
     } catch (ignored: Exception) {
         copy = fd!!
     }

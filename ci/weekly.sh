@@ -24,7 +24,7 @@ save() {
 }
 
 : > "$STATUS"
-note "Halovyn 1.9.0 cod 78"
+note "Halovyn 1.9.0 cod 79"
 note "Data: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 note "Mod: $MODE"
 DAY=$(date -u +%d)
@@ -134,7 +134,7 @@ note "$TELEFON"
 note "Durată teste: $((END - START)) s"
 if [ -d /workspace/folder ]; then
   {
-    echo "Halovyn 1.9.0 cod 77"
+    echo "Halovyn 1.9.0 cod 79"
     echo "Data: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
     echo "$BAT"
     echo "$CURENT"

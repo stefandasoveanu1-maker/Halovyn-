@@ -129,7 +129,7 @@ def configure(password):
             break
         status, body = admin(
             "/api/qualitygates/create_condition",
-            {"gateId": gate_id, "metric": metric, "op": "GT", "error": "0"},
+            {"gateName": "Halovyn", "metric": metric, "op": "GT", "error": "0"},
             password,
         )
         print(f"condiție {metric}: {status} {body[:120]}")

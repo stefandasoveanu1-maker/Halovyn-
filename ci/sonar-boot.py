@@ -79,44 +79,32 @@ def admin(path, form, password):
 
 
 def tune(password, profile_key):
-    """Oprește mirosurile minore. Bug-urile și vulnerabilitățile rămân toate pornite."""
-    stopped = 0
-    page = 1
-    while page <= 20:
-        status, body = call(
-            "/api/rules/search?languages=kotlin&types=CODE_SMELL"
-            f"&severities=INFO,MINOR&activation=true&qprofile={urllib.parse.quote(profile_key)}"
-            f"&ps=500&p={page}",
-            user="admin",
-            password=password,
+    """Oprește mirosurile de stil. Rămân bug-urile, vulnerabilitățile și regulile de securitate."""
+    status, body = admin(
+        "/api/qualityprofiles/deactivate_rules",
+        {"targetKey": profile_key, "types": "CODE_SMELL"},
+        password,
+    )
+    if status not in (200, 204):
+        status, body = admin(
+            "/api/qualityprofiles/deactivate_rules",
+            {"key": profile_key, "types": "CODE_SMELL"},
+            password,
         )
-        if status != 200:
-            print(f"căutare reguli: {status} {body[:160]}")
-            return stopped
-        rules = json.loads(body).get("rules") or []
-        if not rules:
-            break
-        for rule in rules:
-            if rule.get("severity") not in ("INFO", "MINOR"):
-                continue
-            tags = set(rule.get("tags") or [])
-            if tags & {"security", "owasp", "cwe"}:
-                continue
-            key = rule.get("key")
-            if not key:
-                continue
-            status, _body = admin(
-                "/api/qualityprofiles/deactivate_rule",
-                {"key": profile_key, "rule": key},
+    print(f"mirosuri oprite: {status} {body[:160]}")
+    for tags in ("security", "owasp", "cwe"):
+        status, body = admin(
+            "/api/qualityprofiles/activate_rules",
+            {"targetKey": profile_key, "types": "CODE_SMELL", "tags": tags},
+            password,
+        )
+        if status not in (200, 204):
+            status, body = admin(
+                "/api/qualityprofiles/activate_rules",
+                {"key": profile_key, "types": "CODE_SMELL", "tags": tags},
                 password,
             )
-            if status in (200, 204):
-                stopped += 1
-        if len(rules) < 500:
-            break
-        page += 1
-    print(f"reguli de zgomot oprite: {stopped}")
-    return stopped
+        print(f"reguli {tags} repornite: {status} {body[:120]}")
 
 
 def configure(password):

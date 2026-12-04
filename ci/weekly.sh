@@ -193,9 +193,8 @@ note "APK: $(wc -c < "$APK" | tr -d ' ') octeți"
 note "AAB: $(wc -c < "$AAB" | tr -d ' ') octeți"
 
 if [ -d /workspace/folder ]; then
-  cp -f "$APK" /workspace/folder/Halovyn-cod-72.apk
-  cp -f "$AAB" /workspace/folder/Halovyn-cod-72.aab
-  rm -f /workspace/folder/Halovyn-cod-71.apk /workspace/folder/Halovyn-cod-71.aab /workspace/folder/Halovyn-cod-70.apk /workspace/folder/Halovyn-cod-70.aab
+  cp -f "$APK" /workspace/folder/Halovyn-cod-73.apk
+  cp -f "$AAB" /workspace/folder/Halovyn-cod-73.aab
   save
 fi
 cat "$STATUS"

@@ -25,9 +25,10 @@ android {
             storePassword = System.getenv("AURA_STORE_PASS")
             keyAlias = "aura"
             keyPassword = System.getenv("AURA_KEY_PASS")
-            v1SigningEnabled = true
+            v1SigningEnabled = false
             v2SigningEnabled = true
             enableV3Signing = true
+            enableV4Signing = true
         }
     }
 
@@ -42,9 +43,15 @@ android {
     }
 
     bundle {
-        abi { enableSplit = false }
-        density { enableSplit = false }
-        language { enableSplit = false }
+        abi { enableSplit = true }
+        density { enableSplit = true }
+        language { enableSplit = true }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }
 }
 

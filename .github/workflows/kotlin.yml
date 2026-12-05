@@ -56,6 +56,6 @@ jobs:
           export ANDROID_HOME="$SDK"
           export PATH="$SDK/cmdline-tools/latest/bin:$SDK/cmdline-tools/16.0/bin:$PATH"
           yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
+          sdkmanager --install "platforms;android-37" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
       - name: Compilează aplicația
         run: sh ci/gradle-retry.sh :app:compileReleaseKotlin --no-daemon

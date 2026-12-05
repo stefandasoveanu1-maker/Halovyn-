@@ -15,8 +15,18 @@ concurrency:
 
 jobs:
   pornire:
-    name: Pornește aplicația pe Android 15
+    name: Pornește aplicația pe Android ${{ matrix.android }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 24
+            android: "7.0"
+          - api: 35
+            android: "15"
+          - api: 37
+            android: "17"
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -38,13 +48,13 @@ jobs:
           export ANDROID_HOME="$SDK"
           export PATH="$SDK/cmdline-tools/latest/bin:$SDK/cmdline-tools/16.0/bin:$PATH"
           yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
+          sdkmanager --install "platforms;android-37" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
       - name: Construiește APK-ul de depanare
         run: sh ci/gradle-retry.sh :app:assembleDebug --no-daemon
       - name: APK
         uses: actions/upload-artifact@v7
         with:
-          name: halovyn-debug-apk
+          name: halovyn-debug-apk-${{ matrix.api }}
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
           if-no-files-found: error
@@ -56,7 +66,7 @@ jobs:
       - name: Pornește aplicația pe emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           disable-animations: true
@@ -66,7 +76,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: halovyn-jurnal-emulator
+          name: halovyn-jurnal-emulator-${{ matrix.api }}
           path: ci/emulator-out
           retention-days: 14
           if-no-files-found: ignore

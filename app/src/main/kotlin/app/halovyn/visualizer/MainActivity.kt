@@ -179,7 +179,8 @@ open class MainActivity : Activity() {
             var active: Boolean = micOn || (player != null && player!!.isPlaying())
             if (wave != null) {
                 var denied: String = getString(R.string.wave_denied)
-                var hint: String = WaveHint.pick(active, captureDenied, getString(R.string.wave_idle), denied, denied)
+                var idleScreen: Boolean = !active && (player == null || player!!.count() == 0)
+                var hint: String = if (idleScreen) "" else WaveHint.pick(active, captureDenied, getString(R.string.wave_idle), denied, denied)
                 if (!hint.equals(wave!!.hint)) {
                     wave!!.hint = hint
                     wave!!.setContentDescription(hint)
@@ -256,8 +257,15 @@ open class MainActivity : Activity() {
         return if (page == null) "" else page
     }
     private fun openPage(page: String?) {
-        if (page == null || page.isEmpty() || applying || wizardOpen) {
+        if (page == null || page.isEmpty() || applying) {
             return
+        }
+        if (wizardOpen) {
+            var sheet: View? = findViewById(R.id.sheet)
+            if (sheet != null && sheet.visibility == View.VISIBLE) {
+                return
+            }
+            wizardOpen = false
         }
         var sheet: View = findViewById(R.id.sheet)
         if (sheet == null) {
@@ -340,6 +348,7 @@ open class MainActivity : Activity() {
         try {
             setContentView(R.layout.activity_main)
             fitWindow()
+            fitBars()
         } catch (failed: Throwable) {
             var plain: TextView = TextView(this)
             plain.setText("Halovyn")
@@ -470,29 +479,6 @@ open class MainActivity : Activity() {
             bindClicks()
             buildJumps()
             leanLists()
-            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), { view, insets -> 
-    var bars: androidx.core.graphics.Insets = insets.getInsets((WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()))
-    var status: Int = 0
-    var nav: Int = 0
-    var statusId: Int = getResources().getIdentifier("status_bar_height", "dimen", "android")
-    var navId: Int = getResources().getIdentifier("navigation_bar_height", "dimen", "android")
-    if (statusId > 0) {
-        status = getResources().getDimensionPixelSize(statusId)
-    }
-    if (navId > 0) {
-        nav = getResources().getDimensionPixelSize(navId)
-    }
-    var capV: Int = dp(80)
-    var capH: Int = dp(48)
-    var top: Int = Math.max(bars.top, status)
-    var bottom: Int = Math.max(bars.bottom, nav)
-    if (bottom < dp(24)) {
-        bottom = dp(48)
-    }
-    view.setPadding(Math.min(Math.max(0, bars.left), capH), Math.min(Math.max(0, top), capV), Math.min(Math.max(0, bars.right), capH), Math.min(bottom, capV))
-    view.post(this::fitScroll)
-    return@setOnApplyWindowInsetsListener insets
-})
             if (isPage()) {
                 applyPage(pageName())
             }
@@ -632,8 +618,8 @@ open class MainActivity : Activity() {
     }
     override fun onResume() {
         super.onResume()
-        if (!wizardOpen) {
-            ui.postDelayed(this::openWizard, 2500)
+        if (!wizardOpen && prefs != null && !prefs!!.getBoolean("wizardDone", false)) {
+            ui.post(this::openWizard)
         }
     }
     override fun onBackPressed() {
@@ -728,17 +714,22 @@ open class MainActivity : Activity() {
         super.onDestroy()
     }
     private fun fitWindow() {
-        if (Build.VERSION.SDK_INT < 35) {
+    }
+    private fun fitBars() {
+        var root: View? = findViewById(R.id.root)
+        if (root == null) {
             return
         }
-        try {
-            var window: android.view.Window = getWindow()
-            if (window == null || window.peekDecorView() == null) {
-                return
-            }
-            androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
-        } catch (ignored: Throwable) {
-        }
+        ViewCompat.setOnApplyWindowInsetsListener(root, { view, insets ->
+            var bars: androidx.core.graphics.Insets = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            var navId: Int = getResources().getIdentifier("navigation_bar_height", "dimen", "android")
+            var nav: Int = if (navId > 0) getResources().getDimensionPixelSize(navId) else dp(48)
+            var bottom: Int = Math.max(bars.bottom, nav)
+            view.setPadding(Math.max(0, bars.left), Math.max(0, bars.top), Math.max(0, bars.right), bottom)
+            view.post(this::fitScroll)
+            insets
+        })
+        ViewCompat.requestApplyInsets(root)
     }
     private fun askNotes() {
         if (isPage() || prefs!!.getBoolean("askedNotes", false)) {
@@ -760,12 +751,21 @@ open class MainActivity : Activity() {
         if (view == null || listener == null) {
             return
         }
-        view.setOnClickListener({ v -> ui.post({ 
-    if (isFinishing() || isDestroyed()) {
-        return@post
-    }
-    listener.onClick(v)
-}) })
+        view.setOnClickListener({ v ->
+            if (isFinishing() || isDestroyed()) {
+                return@setOnClickListener
+            }
+            if (wizardOpen) {
+                var sheet: View? = findViewById(R.id.sheet)
+                if (sheet == null || sheet.visibility != View.VISIBLE) {
+                    wizardOpen = false
+                }
+            }
+            try {
+                listener.onClick(v)
+            } catch (ignored: Throwable) {
+            }
+        })
     }
     private fun later(listener: android.widget.AdapterView.OnItemClickListener?): android.widget.AdapterView.OnItemClickListener {
         return android.widget.AdapterView.OnItemClickListener { parent, view, position, id ->
@@ -863,12 +863,18 @@ open class MainActivity : Activity() {
         }
     }
     private fun bindClicks() {
-        tap(R.id.play, { v -> 
-    askNotes()
-    if (player != null) {
-        player!!.toggle()
-    }
-})
+        tap(R.id.play, { v ->
+            askNotes()
+            var playing: PlaybackService? = player
+            if (playing == null || (playing.count() == 0 && !micOn)) {
+                if (playing == null) {
+                    connectPlayer()
+                }
+                openFiles()
+            } else {
+                playing.toggle()
+            }
+        })
         tap(R.id.prev, { v -> 
     if (player != null) {
         player!!.previous()
@@ -901,6 +907,7 @@ open class MainActivity : Activity() {
     }
 })
         tap(R.id.add, { v -> openFiles() })
+        tap(R.id.empty, { v -> openFiles() })
         tap(R.id.mic!!, { v -> askMic() })
         tap(R.id.menu, { v -> 
     if (!wizardOpen) {
@@ -4282,7 +4289,7 @@ open class MainActivity : Activity() {
     }
     private fun openWizard() {
         try {
-            if (isPage() || isFinishing() || "2".equals(prefs!!.getString("wizardStep", ""))) {
+            if (isPage() || isFinishing() || prefs == null || prefs!!.getBoolean("wizardDone", false)) {
                 return
             }
             if ("lang".equals(prefs!!.getString("wizardStep", ""))) {
@@ -4292,7 +4299,6 @@ open class MainActivity : Activity() {
             }
         } catch (ignored: Throwable) {
             wizardOpen = false
-            prefs!!.edit().putString("wizardStep", "2").apply()
         }
     }
     private fun systemTongue(): String {

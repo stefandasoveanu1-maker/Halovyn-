@@ -3979,10 +3979,31 @@ class PlaybackService : Service() {
         if (title.equals(this.shownTitle) && playing == this.shownPlaying) {
             return
         }
+        var note: Notification
+        try {
+            note = this.build(title)
+        } catch (ignored: RuntimeException) {
+            return
+        }
         this.shownTitle = title
         this.shownPlaying = playing
-        this.startService(Intent(this as Context, PlaybackService::class.java))
-        var note: Notification = this.build(title)
+        if (!playing) {
+            // Pe pauză nu mai promovăm serviciul în prim-plan: din fundal, Android 8+ refuză
+            // startService (IllegalStateException), iar Android 12+ refuză startForeground.
+            // Doar actualizăm notificarea existentă.
+            try {
+                var manager: NotificationManager? = this.getSystemService("notification") as? NotificationManager
+                if (manager != null) {
+                    manager.notify(7, note)
+                }
+            } catch (ignored: RuntimeException) {
+            }
+            return
+        }
+        try {
+            this.startService(Intent(this as Context, PlaybackService::class.java))
+        } catch (ignored: RuntimeException) {
+        }
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 this.startForeground(7, note, 2)
@@ -4358,16 +4379,36 @@ class PlaybackService : Service() {
         this.batCharge = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
     }
     override fun onDestroy() {
-        this.remember(true)
-        this.prefs!!.edit().putInt("heard", this.heard).apply()
+        try {
+            this.remember(true)
+            if (this.prefs != null) {
+                this.prefs!!.edit().putInt("heard", this.heard).apply()
+            }
+        } catch (ignored: RuntimeException) {
+        }
         this.handler.removeCallbacksAndMessages(null)
+        // Notificația rămasă după pauză (detașată) nu trebuie să supraviețuiască serviciului.
+        try {
+            this.stopForeground(1)
+        } catch (ignored: RuntimeException) {
+        }
+        try {
+            var notes: NotificationManager? = this.getSystemService("notification") as? NotificationManager
+            if (notes != null) {
+                notes.cancel(NOTE)
+            }
+        } catch (ignored: RuntimeException) {
+        }
         try {
             this.unregisterReceiver(this.unplug)
         } catch (illegalArgumentException: IllegalArgumentException) {
         }
         var audio: AudioManager? = this.getSystemService("audio") as? AudioManager
-        if (audio != null && this.routes != null) {
-            audio.unregisterAudioDeviceCallback(this.routes)
+        try {
+            if (audio != null && this.routes != null) {
+                audio.unregisterAudioDeviceCallback(this.routes)
+            }
+        } catch (ignored: RuntimeException) {
         }
         this.dropFocus()
         this.releasePlayer()

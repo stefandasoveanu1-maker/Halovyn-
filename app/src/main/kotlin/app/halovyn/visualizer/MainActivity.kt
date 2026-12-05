@@ -4947,8 +4947,12 @@ open class MainActivity : Activity() {
                 flags = (flags or PendingIntent.FLAG_MUTABLE)
             }
             var grant: Intent = Intent(USB_GRANT).setPackage(getPackageName())
-            var pending: PendingIntent = PendingIntent.getBroadcast(this, 7, grant, flags)
-            usb.requestPermission(device, pending)
+            try {
+                var pending: PendingIntent = PendingIntent.getBroadcast(this, 7, grant, flags)
+                usb.requestPermission(device, pending)
+            } catch (ignored: RuntimeException) {
+                // Unele ROM-uri (MIUI, EMUI, telefoane fără gazdă USB completă) aruncă aici.
+            }
         }
     }
     private fun listenUsb() {

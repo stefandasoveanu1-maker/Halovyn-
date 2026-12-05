@@ -62,7 +62,7 @@ if [ -f "$ROOT/ci/baseline.txt" ]; then
   set -- $(cat "$ROOT/ci/baseline.txt")
 fi
 if [ -d core/src/main/kotlin ]; then
-  if ! GRADLE="$GRADLE_BIN" sh "$ROOT/ci/gradle-retry.sh" :core:checkRules :app:checkQueueFilterTest :app:checkPaceContractTest --no-daemon > "$ROOT/ci/test.out" 2>&1; then
+  if ! GRADLE="$GRADLE_BIN" sh "$ROOT/ci/gradle-retry.sh" :core:checkRules :app:checkQueueFilterTest :app:checkPaceContractTest :app:checkPlayFixTest --no-daemon > "$ROOT/ci/test.out" 2>&1; then
     note "Teste: eșuat"
     note "Detaliu: $(tail -n 1 "$ROOT/ci/test.out" 2>/dev/null || echo necunoscut)"
     save

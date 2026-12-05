@@ -196,7 +196,7 @@ class DsdPlayback {
         var floor: Int = AudioBuffer.deviceMin(min)
         var fit: IntArray = fit(outRate, info.channels, floor)
         audio = buildTrack(outRate, mask, fit[1])
-        if (audio!!.getState() !== AudioTrack.STATE_INITIALIZED) {
+        if (audio!!.getState() != AudioTrack.STATE_INITIALIZED) {
             dropAudio()
             var second: Int = DsdRate.fallback(info.rate, outRate)
             if (second == 0 || !DsdRate.plays(AudioTrack.getMinBufferSize(second, mask, AudioFormat.ENCODING_PCM_16BIT))) {
@@ -210,7 +210,7 @@ class DsdPlayback {
             floor = AudioBuffer.deviceMin(min)
             fit = fit(outRate, info.channels, floor)
             audio = buildTrack(outRate, mask, fit[1])
-            if (audio!!.getState() !== AudioTrack.STATE_INITIALIZED) {
+            if (audio!!.getState() != AudioTrack.STATE_INITIALIZED) {
                 return false
             }
         }

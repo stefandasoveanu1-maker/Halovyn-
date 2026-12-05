@@ -3,6 +3,8 @@ plugins {
     id "org.jetbrains.kotlin.android"
 }
 
+def keystore = System.getenv("AURA_KEYSTORE")
+
 android {
     namespace = "app.halovyn.visualizer"
     compileSdk = 36
@@ -28,12 +30,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
-    def keystore = System.getenv("AURA_KEYSTORE")
 
     signingConfigs {
         release {
@@ -85,19 +81,32 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
 def releaseApk = layout.buildDirectory.file("outputs/apk/release/app-release.apk")
-def buildTools = new File(android.sdkDirectory, "build-tools").listFiles().findAll { it.directory }.max { it.name }
 
 tasks.register("verifyReleaseAlignment", Exec) {
     group = "verification"
-    description = "Verifica semnatura v2/v3 si alinierea automata de 16 KB."
+    description = "Verifică semnătura v2/v3 și alinierea de 16 KB."
     inputs.file(releaseApk)
     executable "bash"
-    args "-lc", "set -e; \"${buildTools}/zipalign\" -c -P 16 4 \"${releaseApk.get().asFile.absolutePath}\"; \"${buildTools}/apksigner\" verify --min-sdk-version 24 \"${releaseApk.get().asFile.absolutePath}\"; echo 'Semnatura si aliniere 16 KB: OK'"
+    doFirst {
+        def dirs = new File(android.sdkDirectory, "build-tools").listFiles()?.findAll { it.directory }
+        if (!dirs) {
+            throw new GradleException("Lipsește build-tools din Android SDK.")
+        }
+        def buildTools = dirs.max { it.name }
+        def apk = releaseApk.get().asFile.absolutePath
+        args "-lc", "set -e; \"${buildTools}/zipalign\" -c -P 16 4 \"${apk}\"; \"${buildTools}/apksigner\" verify --min-sdk-version 24 \"${apk}\"; echo 'Semnătură și aliniere 16 KB: OK'"
+    }
 }
 
 tasks.configureEach { task ->
-    if (task.name == "assembleRelease") {
+    if (task.name == "assembleRelease" && keystore) {
         task.finalizedBy("verifyReleaseAlignment")
     }
 }
@@ -110,7 +119,7 @@ dependencies {
 
 def kotlinOut = layout.buildDirectory.dir("tmp/kotlin-classes/debugUnitTest")
 
-["QueueFilterTest", "PaceContractTest"].each { String name ->
+["QueueFilterTest", "PaceContractTest", "PlayFixTest"].each { String name ->
     tasks.register("check${name}", JavaExec) {
         group = "verification"
         dependsOn "compileDebugUnitTestKotlin", ":core:classes"
@@ -120,5 +129,5 @@ def kotlinOut = layout.buildDirectory.dir("tmp/kotlin-classes/debugUnitTest")
 }
 
 tasks.named("check") {
-    dependsOn "checkQueueFilterTest", "checkPaceContractTest"
+    dependsOn "checkQueueFilterTest", "checkPaceContractTest", "checkPlayFixTest"
 }

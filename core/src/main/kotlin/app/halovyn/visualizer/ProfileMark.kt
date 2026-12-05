@@ -61,7 +61,7 @@ object ProfileMark {
         return now - before
     }
     @JvmStatic fun driftLine(now: LongArray?, before: LongArray?, names: Array<String>?): String {
-        if (now == null || before == null || names == null || now.size == 0 || now.size !== before.size || now.size != names.size) {
+        if (now == null || before == null || names == null || now.size == 0 || now.size != before.size || now.size != names.size) {
             return "prima măsură"
         }
         var text: String = ""

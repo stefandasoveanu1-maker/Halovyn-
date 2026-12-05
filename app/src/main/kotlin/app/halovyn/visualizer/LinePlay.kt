@@ -13,7 +13,6 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import java.util.ArrayList
-import java.util.List
 
 class LinePlay {
     constructor(context: Context, sink: Sink) {
@@ -268,15 +267,30 @@ class LinePlay {
         this.main().setRepeatMode(exo)
         this.main().setVolume(this.blendGain)
     }
+    fun stop() {
+        this.sync(null, 0, false, false)
+    }
+    fun release() {
+        this.cancelBlend()
+        this.clock.removeCallbacksAndMessages(null)
+        this.alive = false
+        this.keys.clear()
+        this.items.clear()
+        try {
+            this.first.release()
+        } catch (ignored: RuntimeException) {
+        }
+        try {
+            this.second.release()
+        } catch (ignored: RuntimeException) {
+        }
+    }
     fun sync(uris: kotlin.collections.List<Uri>?, index: Int, play: Boolean, fromStart: Boolean) {
         this.cancelBlend()
         var nextItems: ArrayList<MediaItem> = ArrayList<MediaItem>()
         var nextKeys: ArrayList<String> = ArrayList<String>()
         if (uris != null) {
             for (uri in uris) {
-                if (uri == null) {
-                    continue
-                }
                 nextKeys.add(uri.toString())
                 nextItems.add(MediaItem.fromUri(uri))
             }
@@ -296,6 +310,8 @@ class LinePlay {
             at = 0
         }
         var same: Boolean = nextKeys.equals(this.keys)
+        var playingAt: Int = this.main().getCurrentMediaItemIndex()
+        var playingKey: String? = if (this.alive && playingAt >= 0 && playingAt < this.keys.size) this.keys.get(playingAt) else null
         this.keys.clear()
         this.keys.addAll(nextKeys)
         this.items.clear()
@@ -304,14 +320,19 @@ class LinePlay {
         var player: ExoPlayer = this.main()
         if (!same) {
             var pos: Long = 0L
-            if (!fromStart && player.getCurrentMediaItemIndex() == at) {
+            if (!fromStart && playingKey != null && playingKey.equals(nextKeys.get(at))) {
                 pos = Math.max(0L, (player.getCurrentPosition()).toLong())
             }
             player.setMediaItems(ArrayList<MediaItem>(this.items), at, pos)
             player.prepare()
-        } else if (fromStart || player.getCurrentMediaItemIndex() != at) {
-    player.seekTo(at, 0L)
-}
+        } else {
+            if (fromStart || player.getCurrentMediaItemIndex() != at) {
+                player.seekTo(at, 0L)
+            }
+            if (player.getPlaybackState() == Player.STATE_IDLE) {
+                player.prepare()
+            }
+        }
         if (play) {
             player.play()
         }

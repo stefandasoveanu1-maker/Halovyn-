@@ -6,7 +6,6 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
-import java.io.OutputStream
 
 object SongCopy {
     private val LOCK = Any()
@@ -30,11 +29,10 @@ object SongCopy {
                 return out
             }
             var part: File = File(dir, (out.getName()).toString() + ".part")
-            context.getContentResolver().openInputStream(uri)?.use { `in` ->
-                    if (`in` == null) {
-                        throw IOException("stream")
-                    }
-                    FileOutputStream(part, false)?.use { raw ->
+            try {
+            val source: InputStream = context.getContentResolver().openInputStream(uri) ?: throw IOException("stream")
+            source.use { `in` ->
+                    FileOutputStream(part, false).use { raw ->
                             var buf: ByteArray = ByteArray(65536)
                             var n: Int = 0
                             var total: Long = 0L
@@ -46,6 +44,10 @@ object SongCopy {
                                 throw IOException("empty")
                             }
                     }
+            }
+            } catch (failed: IOException) {
+                part.delete()
+                throw failed
             }
             if (out.exists() && !out.delete()) {
                 throw IOException("replace")

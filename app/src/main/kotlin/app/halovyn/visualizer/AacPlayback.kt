@@ -141,7 +141,7 @@ class AacPlayback {
         var format: MediaFormat? = null
         for (i in 0 until extractor!!.getTrackCount()) {
             var candidate: MediaFormat = extractor!!.getTrackFormat(i)
-            var mime: String = candidate.getString(MediaFormat.KEY_MIME) ?: ""
+            var mime: String? = candidate.getString(MediaFormat.KEY_MIME) ?: ""
             if (mime != null && (mime.equals("audio/mp4a-latm") || mime.equals("audio/aac"))) {
                 track = i
                 format = candidate
@@ -159,7 +159,7 @@ class AacPlayback {
             format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, AacSpan.inputBytes())
         }
         var mime: String = format.getString(MediaFormat.KEY_MIME) ?: ""
-        var name: String = AacProbe.hardware(mime)
+        var name: String? = AacProbe.hardware(mime)
         codec = if (name == null) MediaCodec.createDecoderByType(mime) else MediaCodec.createByCodecName(name)
         codec!!.configure(format, null, null, 0)
         codec!!.start()
@@ -172,13 +172,13 @@ class AacPlayback {
         var channels: Int = if (format.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) format.getInteger(MediaFormat.KEY_CHANNEL_COUNT) else 2
         while (!quit.get()) {
             if (paused.get()) {
-                if (audio != null && audio!!.getPlayState() === AudioTrack.PLAYSTATE_PLAYING) {
+                if (audio != null && audio!!.getPlayState() == AudioTrack.PLAYSTATE_PLAYING) {
                     audio!!.pause()
                 }
                 sleep()
                 continue
             }
-            if (audio != null && audio!!.getPlayState() !== AudioTrack.PLAYSTATE_PLAYING) {
+            if (audio != null && audio!!.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) {
                 audio!!.play()
             }
             var jump: Int = seekTo.getAndSet(-1)

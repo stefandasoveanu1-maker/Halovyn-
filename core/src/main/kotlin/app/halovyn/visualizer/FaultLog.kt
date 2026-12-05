@@ -2,7 +2,6 @@ package app.halovyn.visualizer
 
 import java.util.ArrayList
 import java.util.Collections
-import java.util.List
 
 class FaultLog {
 
@@ -37,7 +36,7 @@ class FaultLog {
         }
     }
     fun items(): List<Item> {
-        return (Collections.unmodifiableList(items) as List<Item>)
+        return Collections.unmodifiableList(items)
     }
     fun clear() {
         items.clear()

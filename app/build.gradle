@@ -36,7 +36,7 @@ android {
             if (keystore) {
                 storeFile = file(keystore)
                 storePassword = System.getenv("AURA_STORE_PASS")
-                keyAlias = "aura"
+                keyAlias = System.getenv("AURA_KEY_ALIAS") ?: "aura"
                 keyPassword = System.getenv("AURA_KEY_PASS")
                 v1SigningEnabled = false
                 v2SigningEnabled = true

@@ -41,24 +41,29 @@ jobs:
           AURA_KEYSTORE_B64: ${{ secrets.AURA_KEYSTORE_B64 }}
           AURA_STORE_PASS: ${{ secrets.AURA_STORE_PASS }}
           AURA_KEY_PASS: ${{ secrets.AURA_KEY_PASS }}
-        run: |
-          set -euo pipefail
-          if [ -z "${AURA_KEYSTORE_B64}" ] || [ -z "${AURA_STORE_PASS}" ]; then
-            echo "::error::Lipsește cheia. Adaugă secretele AURA_KEYSTORE_B64, AURA_STORE_PASS și AURA_KEY_PASS în Settings → Secrets and variables → Actions."
-            exit 1
-          fi
-          printf '%s' "$AURA_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aura.jks"
-          echo "AURA_KEYSTORE=$RUNNER_TEMP/aura.jks" >> "$GITHUB_ENV"
-      - name: Construiește APK-ul și AAB-ul
-        env:
-          AURA_STORE_PASS: ${{ secrets.AURA_STORE_PASS }}
-          AURA_KEY_PASS: ${{ secrets.AURA_KEY_PASS }}
           AURA_KEY_ALIAS: ${{ secrets.AURA_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          if [ -z "${AURA_KEY_ALIAS}" ]; then unset AURA_KEY_ALIAS; fi
-          if [ -z "${AURA_KEY_PASS}" ]; then export AURA_KEY_PASS="$AURA_STORE_PASS"; fi
-          sh ci/gradle-retry.sh :app:assembleRelease :app:bundleRelease --no-daemon
+          KS="$RUNNER_TEMP/aura.jks"
+          if [ -n "${AURA_KEYSTORE_B64}" ] && [ -n "${AURA_STORE_PASS}" ]; then
+            printf '%s' "$AURA_KEYSTORE_B64" | base64 -d > "$KS"
+            echo "AURA_STORE_PASS=$AURA_STORE_PASS" >> "$GITHUB_ENV"
+            echo "AURA_KEY_PASS=${AURA_KEY_PASS:-$AURA_STORE_PASS}" >> "$GITHUB_ENV"
+            if [ -n "${AURA_KEY_ALIAS}" ]; then echo "AURA_KEY_ALIAS=$AURA_KEY_ALIAS" >> "$GITHUB_ENV"; fi
+            echo "CHEIE=aura" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Secretele cu cheia Aura lipsesc: semnez cu o cheie temporară, făcută doar pentru această construire."
+            PASS=$(openssl rand -hex 24)
+            echo "::add-mask::$PASS"
+            keytool -genkeypair -noprompt -keystore "$KS" -storetype PKCS12 -storepass "$PASS" -keypass "$PASS" \
+              -alias aura -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Halovyn, OU=Halovyn, O=Halovyn, C=RO"
+            echo "AURA_STORE_PASS=$PASS" >> "$GITHUB_ENV"
+            echo "AURA_KEY_PASS=$PASS" >> "$GITHUB_ENV"
+            echo "CHEIE=temporara" >> "$GITHUB_ENV"
+          fi
+          echo "AURA_KEYSTORE=$KS" >> "$GITHUB_ENV"
+      - name: Construiește APK-ul și AAB-ul
+        run: sh ci/gradle-retry.sh :app:assembleRelease :app:bundleRelease --no-daemon
       - name: Adună fișierele
         run: |
           set -euo pipefail
@@ -114,5 +119,9 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" out/* --clobber
           else
-            gh release create "$TAG" out/* --title "Halovyn $NAME cod $CODE" --notes-file ci/release-notes.md --target "$GITHUB_SHA"
+            cp ci/release-notes.md "$RUNNER_TEMP/note.md"
+            if [ "$CHEIE" = "temporara" ]; then
+              printf '\n%s\n' "Semnat cu o cheie nouă, nu cu cheia Aura a versiunilor 82–86: pe telefon dezinstalează întâi versiunea veche, apoi instalează acest APK. AAB-ul nu poate fi urcat pe Google Play fără cheia Aura." >> "$RUNNER_TEMP/note.md"
+            fi
+            gh release create "$TAG" out/* --title "Halovyn $NAME cod $CODE" --notes-file "$RUNNER_TEMP/note.md" --target "$GITHUB_SHA"
           fi

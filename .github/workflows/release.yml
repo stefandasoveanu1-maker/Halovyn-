@@ -78,8 +78,8 @@ jobs:
           SYM=$(find app/build/outputs -name 'native-debug-symbols.zip' | head -1)
           if [ -n "$SYM" ]; then cp "$SYM" "out/Halovyn-cod-$CODE-native-debug-symbols.zip"; fi
           git archive --format=zip --prefix=Halovyn/ -o "out/Halovyn-cod-$CODE-sursa.zip" HEAD
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort | tail -1)
-          "$BT/apksigner" verify --print-certs "out/Halovyn-cod-$CODE.apk" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          "$BT/apksigner" verify --min-sdk-version 24 --print-certs "out/Halovyn-cod-$CODE.apk" 2>&1 | grep -E 'certificate (DN|SHA-256)' || "$BT/apksigner" verify --min-sdk-version 24 -v "out/Halovyn-cod-$CODE.apk"
           ls -la out
       - name: Fișierele lansării
         uses: actions/upload-artifact@v7

@@ -19,3 +19,4 @@ ci/last-status.txt
 ci/test.out
 ci/sources.txt
 
+ci/__pycache__/

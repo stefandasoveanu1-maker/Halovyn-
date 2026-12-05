@@ -477,6 +477,8 @@ open class MainActivity : Activity() {
                 wave!!.battery = prefs!!.getBoolean("battery", false)
             }
             bindClicks()
+            buildColors()
+            paintModes()
             buildJumps()
             leanLists()
             if (isPage()) {
@@ -863,30 +865,9 @@ open class MainActivity : Activity() {
         }
     }
     private fun bindClicks() {
-        tap(R.id.play, { v ->
-            askNotes()
-            var playing: PlaybackService? = player
-            if (playing == null || (playing.count() == 0 && !micOn)) {
-                if (playing == null) {
-                    connectPlayer()
-                }
-                openFiles()
-            } else {
-                playing.toggle()
-            }
-        })
-        tap(R.id.prev, { v -> 
-    if (player != null) {
-        player!!.previous()
-    }
-    saySkip()
-})
-        tap(R.id.next, { v -> 
-    if (player != null) {
-        player!!.next()
-    }
-    saySkip()
-})
+        tap(R.id.play, { v -> playOrPick() })
+        tap(R.id.prev, { v -> skipOrPick(false) })
+        tap(R.id.next, { v -> skipOrPick(true) })
         tap(R.id.shuffle, { v -> 
     if (player != null && !prefs!!.getBoolean(PrefKeys.LOCK_SHUFFLE, false)) {
         player!!.setShuffle(!player!!.shuffle())
@@ -902,18 +883,16 @@ open class MainActivity : Activity() {
         tap(R.id.sleep_60, { v -> armSleep(60) })
         tap(R.id.sleep_cancel, { v -> armSleep(0) })
         tap(R.id.fav, { v -> 
-    if (player != null) {
+    if (player == null || player!!.count() == 0) {
+        openFiles()
+    } else {
         player!!.toggleFavorite()
     }
 })
         tap(R.id.add, { v -> openFiles() })
         tap(R.id.empty, { v -> openFiles() })
-        tap(R.id.mic!!, { v -> askMic() })
-        tap(R.id.menu, { v -> 
-    if (!wizardOpen) {
-        safePage("hub")
-    }
-})
+        tap(R.id.mic, { v -> askMic() })
+        tap(R.id.menu, { v -> safePage("hub") })
         tap(R.id.play_menu, { v -> playMenu() })
         tap(R.id.time_menu, { v -> timeMenu() })
         tap(R.id.back, { v -> goBack() })
@@ -1469,8 +1448,14 @@ open class MainActivity : Activity() {
 })
         tap(R.id.center, { v -> 
     prefs!!.edit().putInt("balance", 0).apply()
-    (findViewById(R.id.balance) as SeekBar).setProgress(100)
-    (findViewById(R.id.balance_value) as TextView).setText(balanceText(0))
+    var balanceBar: SeekBar? = findViewById(R.id.balance)
+    var balanceLabel: TextView? = findViewById(R.id.balance_value)
+    if (balanceBar != null) {
+        balanceBar.setProgress(100)
+    }
+    if (balanceLabel != null) {
+        balanceLabel.setText(balanceText(0))
+    }
     if (player != null) {
         player!!.setBalance(0)
     }
@@ -1486,9 +1471,18 @@ open class MainActivity : Activity() {
     } else {
         prefs!!.edit().putFloat("speed", 1f).putInt("balance", 0).putInt("intro", 0).putInt("outro", 0).putBoolean("remain", false).apply()
     }
-    (findViewById(R.id.balance) as SeekBar).setProgress(100)
-    (findViewById(R.id.balance_value) as TextView).setText(balanceText(0))
-    (findViewById(R.id.remain) as Switch).setChecked(false)
+    var balanceBar: SeekBar? = findViewById(R.id.balance)
+    var balanceLabel: TextView? = findViewById(R.id.balance_value)
+    var remainBox: Switch? = findViewById(R.id.remain)
+    if (balanceBar != null) {
+        balanceBar.setProgress(100)
+    }
+    if (balanceLabel != null) {
+        balanceLabel.setText(balanceText(0))
+    }
+    if (remainBox != null) {
+        remainBox.setChecked(false)
+    }
     buildSpeeds()
     buildIntros()
     buildOutros()
@@ -1855,9 +1849,11 @@ open class MainActivity : Activity() {
     private fun fillHub() {
         var pages: Array<String> = arrayOf("queue", "settings", "menu:play", "menu:time", "menu:process", "menu:volume", "menu:analyze", "menu:fav", "menu:list", "menu:order", "menu:pace", "menu:fault", "menu:playlist", "menu:gesture", "menu:session", "menu:energy", "menu:guard", "menu:find", "menu:genre", "menu:end", "menu:driver")
         showNamed(getString(R.string.hub), intArrayOf(R.string.queue, R.string.settings, R.string.play_menu, R.string.time_menu, R.string.process_menu, R.string.volume_menu, R.string.analyze_menu, R.string.fav_menu, R.string.list_menu, R.string.order_menu, R.string.pace_menu, R.string.fault_menu, R.string.playlists, R.string.gesture_menu, R.string.session_menu, R.string.energy_menu, R.string.guard_menu, R.string.find_menu, R.string.genre_menu, R.string.end_menu, R.string.driver_menu), { which -> openPage(pages[which]!!) })
-        var note: TextView = findViewById(R.id.menu_note)
-        note.setText(R.string.control_hint)
-        note.setVisibility(View.VISIBLE)
+        var note: TextView? = findViewById(R.id.menu_note)
+        if (note != null) {
+            note.setText(R.string.control_hint)
+            note.setVisibility(View.VISIBLE)
+        }
     }
     private fun fillSettingsHome() {
         var names: IntArray = intArrayOf(R.string.cat_play, R.string.cat_list, R.string.cat_draw, R.string.cat_screen, R.string.cat_eq, R.string.cat_app, R.string.cat_pick, R.string.cat_out, R.string.cat_gap, R.string.cat_kind, R.string.cat_mark, R.string.cat_fav, R.string.cat_time, R.string.cat_fx, R.string.cat_order, R.string.cat_gesture, R.string.cat_session, R.string.cat_energy, R.string.cat_guard, R.string.cat_find, R.string.cat_genre, R.string.cat_end, R.string.cat_driver)
@@ -3052,14 +3048,53 @@ open class MainActivity : Activity() {
         view.setAlpha(1f)
         paintChoice(id, on, true)
     }
+    private fun playOrPick() {
+        askNotes()
+        var playing: PlaybackService? = player
+        if (playing == null) {
+            connectPlayer()
+            openFiles()
+            return
+        }
+        if (playing.count() == 0 && !micOn) {
+            openFiles()
+            return
+        }
+        playing.toggle()
+    }
+    private fun skipOrPick(forward: Boolean) {
+        var playing: PlaybackService? = player
+        if (playing == null || playing.count() == 0) {
+            openFiles()
+            return
+        }
+        if (forward) {
+            playing.next()
+        } else {
+            playing.previous()
+        }
+        saySkip()
+    }
     private fun openFiles() {
-        var intent: Intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
-        intent.addCategory(Intent.CATEGORY_OPENABLE)
-        intent.setType("audio/*")
-        intent.putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("audio/*", "audio/flac", "audio/x-flac", "application/flac", "application/x-flac", "audio/mpeg", "audio/mp4", "audio/aac", "audio/ogg", "audio/wav", "audio/x-wav", "audio/aiff", "audio/x-aiff", "audio/alac", "audio/dsd", "audio/x-dsf", "audio/x-dff", "application/dsd"))
-        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-        intent.addFlags((Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION))
-        startActivityForResult(intent, PICK)
+        try {
+            var intent: Intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            intent.addCategory(Intent.CATEGORY_OPENABLE)
+            intent.setType("audio/*")
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("audio/*", "audio/flac", "audio/x-flac", "application/flac", "application/x-flac", "audio/mpeg", "audio/mp4", "audio/aac", "audio/ogg", "audio/wav", "audio/x-wav", "audio/aiff", "audio/x-aiff", "audio/alac", "audio/dsd", "audio/x-dsf", "audio/x-dff", "application/dsd"))
+            intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+            intent.addFlags((Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION))
+            startActivityForResult(intent, PICK)
+        } catch (failed: Throwable) {
+            try {
+                var fallback: Intent = Intent(Intent.ACTION_GET_CONTENT)
+                fallback.addCategory(Intent.CATEGORY_OPENABLE)
+                fallback.setType("audio/*")
+                fallback.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                startActivityForResult(Intent.createChooser(fallback, getString(R.string.load)), PICK)
+            } catch (again: Throwable) {
+                Toast.makeText(this, R.string.load, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
     private fun libraryAllowed(): Boolean {
         var permission: String = if (ApiFloor.readAudio(Build.VERSION.SDK_INT)) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
@@ -4514,12 +4549,17 @@ open class MainActivity : Activity() {
     }
     private fun armSleep(minutes: Int) {
         if (player == null) {
+            connectPlayer()
+            Toast.makeText(this, R.string.load, Toast.LENGTH_SHORT).show()
             return
         }
         player!!.sleep(minutes)
         var left: Int = player!!.sleepLeft()
         lastSleep = if (left > 0) getString(R.string.sleep_left, left) else ""
         paintSleep(left)
+        paintChoice(R.id.sleep_15, minutes == 15, true)
+        paintChoice(R.id.sleep_30, minutes == 30, true)
+        paintChoice(R.id.sleep_60, minutes == 60, true)
     }
     private fun paintSleep(left: Int) {
         var chip: TextView = findViewById(R.id.player_sleep)

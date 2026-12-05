@@ -1,8 +1,6 @@
 name: Lansare
 
 on:
-  push:
-    tags: ["cod-*"]
   workflow_dispatch:
 
 permissions:

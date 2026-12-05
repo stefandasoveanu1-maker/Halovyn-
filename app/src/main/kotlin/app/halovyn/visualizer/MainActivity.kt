@@ -1267,7 +1267,10 @@ open class MainActivity : Activity() {
         tap(R.id.fault_menu, { v -> faultMenu() })
         tap(R.id.off_list, { v -> 
     prefs!!.edit().putBoolean("favOnly", false).apply()
-    (findViewById(R.id.search) as EditText).setText("")
+    var search: EditText? = findViewById(R.id.search)
+    if (search != null) {
+        search.setText("")
+    }
     fillQueue()
 })
         tap(R.id.pick_all, { v -> pickVisible(true) })
@@ -1728,17 +1731,18 @@ open class MainActivity : Activity() {
         if (stage != null) {
             stage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS)
         }
-        var sheet: View = findViewById(R.id.sheet)
+        var sheet: View? = findViewById(R.id.sheet)
         var name: CharSequence = getString(R.string.hub)
-        var menuTitle: TextView = findViewById(R.id.menu_title)
-        if (findViewById<android.view.View>(R.id.menu_page).getVisibility() === View.VISIBLE && menuTitle.getText().length > 0) {
+        var menuTitle: TextView? = findViewById(R.id.menu_title)
+        var menuPage: View? = findViewById(R.id.menu_page)
+        if (menuPage != null && menuPage.getVisibility() === View.VISIBLE && menuTitle != null && menuTitle.getText().length > 0) {
             name = menuTitle.getText()
-        } else if (findViewById<android.view.View>(R.id.queue_page).getVisibility() === View.VISIBLE) {
+        } else if (findViewById<android.view.View>(R.id.queue_page) != null && findViewById<android.view.View>(R.id.queue_page).getVisibility() === View.VISIBLE) {
     name = getString(R.string.queue)
-} else if (findViewById<android.view.View>(R.id.settings_page).getVisibility() === View.VISIBLE) {
+} else if (findViewById<android.view.View>(R.id.settings_page) != null && findViewById<android.view.View>(R.id.settings_page).getVisibility() === View.VISIBLE) {
     name = getString(R.string.settings)
 }
-        if (Build.VERSION.SDK_INT >= 28 && name != null) {
+        if (sheet != null && Build.VERSION.SDK_INT >= 28 && name != null) {
             sheet.setAccessibilityPaneTitle(name)
         }
     }
@@ -1999,7 +2003,10 @@ open class MainActivity : Activity() {
         } else if (prefs!!.getBoolean(PrefKeys.ONLY_FLAC, false) || prefs!!.getBoolean(PrefKeys.GENRE_ONLY, false)) {
     countLine = countLine + "  ·  " + (labels.size).toString()
 }
-        (findViewById(R.id.queue_count) as TextView).setText(countLine)
+        var countView: TextView? = findViewById(R.id.queue_count)
+        if (countView != null) {
+            countView.setText(countLine)
+        }
         var shown: Boolean = false
         for (at in indexes) {
             if (at == player!!.index()) {
@@ -2155,7 +2162,10 @@ open class MainActivity : Activity() {
         return@showNamed
     }
     player!!.setLoud(which > 0, which)
-    (findViewById(R.id.cb_loud) as CompoundButton).setChecked(which > 0)
+    var loud: CompoundButton? = findViewById(R.id.cb_loud)
+    if (loud != null) {
+        loud.setChecked(which > 0)
+    }
     lastCodec = "\u0000"
     paintCodec()
 })
@@ -2610,8 +2620,14 @@ open class MainActivity : Activity() {
         fillSpinner(findViewById(R.id.jumps), labels, selected, { index -> 
     var seconds: Int = values[index]
     prefs!!.edit().putInt("jump", seconds).apply()
-    (findViewById(R.id.back10) as Button).setText(getString(R.string.jump_back).replace("10", seconds.toString()))
-    (findViewById(R.id.fwd10) as Button).setText(getString(R.string.jump_fwd).replace("10", seconds.toString()))
+    var back: Button? = findViewById(R.id.back10)
+    var fwd: Button? = findViewById(R.id.fwd10)
+    if (back != null) {
+        back.setText(getString(R.string.jump_back).replace("10", seconds.toString()))
+    }
+    if (fwd != null) {
+        fwd.setText(getString(R.string.jump_fwd).replace("10", seconds.toString()))
+    }
 })
     }
     private fun buildIntros() {
@@ -3247,7 +3263,10 @@ open class MainActivity : Activity() {
             if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
                 applyVoiceGesture()
             } else {
-                (findViewById(R.id.cb_voice_gesture) as CompoundButton).setChecked(false)
+                var voiceBox: CompoundButton? = findViewById(R.id.cb_voice_gesture)
+                if (voiceBox != null) {
+                    voiceBox.setChecked(false)
+                }
                 sayMicDenied()
             }
         }
@@ -3475,8 +3494,14 @@ open class MainActivity : Activity() {
         }
         lastFault = stamp
         var reason: Int = if ("open".equals(code)) R.string.fault_open else if ("gone".equals(code)) R.string.fault_gone else if ("decode".equals(code)) R.string.fault_decode else if ("dsd".equals(code)) R.string.fault_dsd else if ("aac".equals(code)) R.string.fault_aac else if ("start".equals(code)) R.string.fault_start else if ("focus".equals(code)) R.string.fault_focus else R.string.fault_read
-        (findViewById(R.id.fault_title) as TextView).setText(getString(R.string.fault_title, name))
-        (findViewById(R.id.fault_reason) as TextView).setText(if (detail.isEmpty()) getString(reason) else (getString(reason)).toString() + "\n" + detail)
+        var faultTitle: TextView? = findViewById(R.id.fault_title)
+        var faultReason: TextView? = findViewById(R.id.fault_reason)
+        if (faultTitle != null) {
+            faultTitle.setText(getString(R.string.fault_title, name))
+        }
+        if (faultReason != null) {
+            faultReason.setText(if (detail.isEmpty()) getString(reason) else (getString(reason)).toString() + "\n" + detail)
+        }
         box.setVisibility(View.VISIBLE)
     }
     private fun gestureMenu() {
@@ -4405,10 +4430,15 @@ open class MainActivity : Activity() {
             hide(R.id.queue_page)
             hide(R.id.settings_page)
             findViewById<android.view.View>(R.id.menu_page).setVisibility(View.VISIBLE)
-            (findViewById(R.id.menu_title) as TextView).setText(if (wizard) "Alege limba\nChoose a language" else getString(R.string.language))
-            var note: TextView = findViewById(R.id.menu_note)
-            note.setText(R.string.wizard_pick)
-            note.setVisibility(View.VISIBLE)
+            var heading: TextView? = findViewById(R.id.menu_title)
+            if (heading != null) {
+                heading.setText(if (wizard) "Alege limba\nChoose a language" else getString(R.string.language))
+            }
+            var note: TextView? = findViewById(R.id.menu_note)
+            if (note != null) {
+                note.setText(R.string.wizard_pick)
+                note.setVisibility(View.VISIBLE)
+            }
             if (wizard) {
                 paintPickNote(tongues[pick[0]].code)
             }
@@ -4505,10 +4535,15 @@ open class MainActivity : Activity() {
             hide(R.id.queue_page)
             hide(R.id.settings_page)
             findViewById<android.view.View>(R.id.menu_page).setVisibility(View.VISIBLE)
-            (findViewById(R.id.menu_title) as TextView).setText(R.string.wizard_ready_title)
-            var note: TextView = findViewById(R.id.menu_note)
-            note.setText(R.string.wizard_ready)
-            note.setVisibility(View.VISIBLE)
+            var heading: TextView? = findViewById(R.id.menu_title)
+            if (heading != null) {
+                heading.setText(R.string.wizard_ready_title)
+            }
+            var note: TextView? = findViewById(R.id.menu_note)
+            if (note != null) {
+                note.setText(R.string.wizard_ready)
+                note.setVisibility(View.VISIBLE)
+            }
             var list: ListView = findViewById(R.id.menu_list)
             list.setAdapter(object : BaseAdapter() {
     override fun getCount(): Int {
@@ -5148,7 +5183,10 @@ open class MainActivity : Activity() {
             return
         }
         lastVolBar = shown
-        (findViewById(R.id.volume) as SeekBar).setProgress(shown)
+        var volumeBar: SeekBar? = findViewById(R.id.volume)
+        if (volumeBar != null) {
+            volumeBar.setProgress(shown)
+        }
     }
     private fun volumeMenu() {
         if (!"menu:volume".equals(pageName())) {
@@ -5204,9 +5242,18 @@ open class MainActivity : Activity() {
     wantProbe = which == 1 || which == 2
     wantHz = which == 2
     wantSpectrum = which == 3
-    (findViewById(R.id.cb_probe) as CompoundButton).setChecked(which == 1 || which == 2)
-    (findViewById(R.id.cb_probe_hz) as CompoundButton).setChecked(which == 2)
-    (findViewById(R.id.cb_spectrum) as CompoundButton).setChecked(which == 3)
+    var probeBox: CompoundButton? = findViewById(R.id.cb_probe)
+    var hzBox: CompoundButton? = findViewById(R.id.cb_probe_hz)
+    var spectrumBox: CompoundButton? = findViewById(R.id.cb_spectrum)
+    if (probeBox != null) {
+        probeBox.setChecked(which == 1 || which == 2)
+    }
+    if (hzBox != null) {
+        hzBox.setChecked(which == 2)
+    }
+    if (spectrumBox != null) {
+        spectrumBox.setChecked(which == 3)
+    }
     player!!.setProbe()
     paintProbe()
 })

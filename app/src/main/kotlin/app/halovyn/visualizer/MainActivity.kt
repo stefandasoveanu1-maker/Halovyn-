@@ -1608,7 +1608,7 @@ open class MainActivity : Activity() {
             search.addTextChangedListener(object : TextWatcher {
     override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
     }
-    override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
         ui.removeCallbacks(searchTask)
         ui.postDelayed(searchTask, 140)
     }
@@ -1878,7 +1878,7 @@ open class MainActivity : Activity() {
     override fun getItemId(position: Int): Long {
         return (position).toLong()
     }
-    override fun getView(position: Int, convert: View, parent: ViewGroup): View {
+    override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
         try {
             var label: TextView = if (convert is TextView) convert as TextView else TextView(this@MainActivity)
             var line: String? = if (position >= 0 && position < items.size) items[position] else ""
@@ -2585,7 +2585,7 @@ open class MainActivity : Activity() {
         var keep: Int = selected
         spinner.setOnItemSelectedListener(object : AdapterView.OnItemSelectedListener {
     private var shown = keep
-    override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
+    override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
         if (position == shown) {
             return
         }
@@ -3870,13 +3870,13 @@ open class MainActivity : Activity() {
         } catch (ignored: RuntimeException) {
         }
         ear!!.setRecognitionListener(object : RecognitionListener {
-    override fun onReadyForSpeech(params: Bundle) {
+    override fun onReadyForSpeech(params: Bundle?) {
     }
     override fun onBeginningOfSpeech() {
     }
     override fun onRmsChanged(rmsdB: Float) {
     }
-    override fun onBufferReceived(buffer: ByteArray) {
+    override fun onBufferReceived(buffer: ByteArray?) {
     }
     override fun onEndOfSpeech() {
     }
@@ -3890,7 +3890,7 @@ open class MainActivity : Activity() {
         Toast.makeText(this@MainActivity, text, Toast.LENGTH_SHORT).show()
         applyVoiceGesture()
     }
-    override fun onResults(results: Bundle) {
+    override fun onResults(results: Bundle?) {
         if (voiceDone) {
             applyVoiceGesture()
             return
@@ -3903,13 +3903,13 @@ open class MainActivity : Activity() {
         }
         applyVoiceGesture()
     }
-    override fun onPartialResults(partialResults: Bundle) {
+    override fun onPartialResults(partialResults: Bundle?) {
         var act: Int = readAct(partialResults)
         if (act != Hear.NONE) {
             acceptVoice(act)
         }
     }
-    override fun onEvent(eventType: Int, params: Bundle) {
+    override fun onEvent(eventType: Int, params: Bundle?) {
     }
 })
         var intent: Intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
@@ -4537,7 +4537,7 @@ open class MainActivity : Activity() {
     override fun getItemId(position: Int): Long {
         return (position).toLong()
     }
-    override fun getView(position: Int, convert: View, parent: ViewGroup): View {
+    override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
         var on: Boolean = position == pick[0]
         var spoken: String = tongues[position].row()
         try {
@@ -4620,7 +4620,7 @@ open class MainActivity : Activity() {
     override fun getItemId(position: Int): Long {
         return (position).toLong()
     }
-    override fun getView(position: Int, convert: View, parent: ViewGroup): View {
+    override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
         return View(this@MainActivity)
     }
 })

@@ -4380,7 +4380,7 @@ class PlaybackService : Service() {
         }
         super.onDestroy()
     }
-    override fun onTaskRemoved(rootIntent: Intent) {
+    override fun onTaskRemoved(rootIntent: Intent?) {
         this.pause()
         this.stopSelf()
         super.onTaskRemoved(rootIntent)

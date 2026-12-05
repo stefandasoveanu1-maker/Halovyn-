@@ -29,6 +29,7 @@
         android:anyDensity="true" />
 
     <application
+        android:name=".HalovynApp"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -72,6 +73,12 @@
             android:parentActivityName=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode|locale|layoutDirection|fontScale|keyboardHidden|keyboard|navigation|touchscreen|colorMode"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CrashActivity"
+            android:exported="false"
+            android:process=":crash"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
         <service
             android:name=".PlaybackService"
             android:exported="false"

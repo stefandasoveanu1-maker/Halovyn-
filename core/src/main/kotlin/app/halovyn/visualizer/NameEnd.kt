@@ -23,16 +23,13 @@ object NameEnd {
         return end
     }
     @JvmStatic fun show(titleIn: String?, ext: String?, on: Boolean): String {
-        var title = titleIn
-        if (title == null) {
-            title = ""
-        }
+        var title: String = if (titleIn == null) "" else titleIn
         if (!on || ext == null || ext.isEmpty()) {
-            return title!!
+            return title
         }
         var low: String = title.lowercase(java.util.Locale.ROOT)
         if (low.endsWith("." + ext) || low.endsWith(" · " + ext)) {
-            return title!!
+            return title
         }
         return title + " · " + ext
     }

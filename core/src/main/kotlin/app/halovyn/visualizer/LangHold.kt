@@ -5,6 +5,6 @@ object LangHold {
         if (saved == null || saved.isEmpty()) {
             return if (fallback == null) "" else fallback
         }
-        return saved!!
+        return saved
     }
 }

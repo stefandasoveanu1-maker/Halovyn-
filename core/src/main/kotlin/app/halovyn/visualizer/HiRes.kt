@@ -18,13 +18,13 @@ object HiRes {
         }
         var n: Int = Math.min(length, head.size)
         if ((head[0]).toInt() == ('f').code && (head[1]).toInt() == ('L').code && (head[2]).toInt() == ('a').code && (head[3]).toInt() == ('C').code) {
-            return flac(head!!, n)
+            return flac(head, n)
         }
         if ((head[0]).toInt() == ('R').code && (head[1]).toInt() == ('I').code && (head[2]).toInt() == ('F').code && (head[3]).toInt() == ('F').code) {
-            return wav(head!!, n)
+            return wav(head, n)
         }
         if ((head[0]).toInt() == ('F').code && (head[1]).toInt() == ('O').code && (head[2]).toInt() == ('R').code && (head[3]).toInt() == ('M').code) {
-            return aiff(head!!, n)
+            return aiff(head, n)
         }
         return Info(0, 0)
     }

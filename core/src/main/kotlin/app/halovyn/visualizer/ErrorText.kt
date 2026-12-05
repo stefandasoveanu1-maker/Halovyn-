@@ -21,7 +21,10 @@ object ErrorText {
         }
         return type + ": " + message
     }
-    @JvmStatic fun code(error: Throwable): String {
+    @JvmStatic fun code(error: Throwable?): String {
+        if (error == null) {
+            return "open"
+        }
         if (error is SecurityException || error is FileNotFoundException) {
             return "gone"
         }

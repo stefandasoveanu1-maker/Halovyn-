@@ -6,7 +6,7 @@ object GenreRead {
         if (name == null || name.isEmpty()) {
             return ""
         }
-        var folded: String = TextFind.fold(name!!).lowercase(java.util.Locale.ROOT)
+        var folded: String = TextFind.fold(name).lowercase(java.util.Locale.ROOT)
         var plain: StringBuilder = StringBuilder(folded.length + 2)
         plain.append(' ')
         for (i in 0 until folded.length) {

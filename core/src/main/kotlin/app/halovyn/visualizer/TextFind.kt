@@ -1,7 +1,7 @@
 package app.halovyn.visualizer
 
 object TextFind {
-    @JvmStatic fun has(name: String, needle: String): Boolean {
+    @JvmStatic fun has(name: String?, needle: String?): Boolean {
         return hit(name, needle, false, false, false)
     }
     @JvmStatic fun hit(name: String?, needle: String?, fromStart: Boolean, exact: Boolean, matchCase: Boolean): Boolean {
@@ -33,10 +33,10 @@ object TextFind {
         }
         for (i in 0 until raw.length) {
             if (base(raw[i]) != raw[i]) {
-                return rewrite(raw!!)
+                return rewrite(raw)
             }
         }
-        return raw!!
+        return raw
     }
     @JvmStatic private fun rewrite(raw: String): String {
         var out: StringBuilder = StringBuilder(raw.length)

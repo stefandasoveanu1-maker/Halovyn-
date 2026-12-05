@@ -78,8 +78,8 @@ jobs:
           SYM=$(find app/build/outputs -name 'native-debug-symbols.zip' | head -1)
           if [ -n "$SYM" ]; then cp "$SYM" "out/Halovyn-cod-$CODE-native-debug-symbols.zip"; fi
           git archive --format=zip --prefix=Halovyn/ -o "out/Halovyn-cod-$CODE-sursa.zip" HEAD
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort | tail -1)
-          "$BT/apksigner" verify --print-certs "out/Halovyn-cod-$CODE.apk" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          "$BT/apksigner" verify --min-sdk-version 24 --print-certs "out/Halovyn-cod-$CODE.apk" 2>&1 | grep -E 'certificate (DN|SHA-256)' || "$BT/apksigner" verify --min-sdk-version 24 -v "out/Halovyn-cod-$CODE.apk"
           ls -la out
       - name: Fișierele lansării
         uses: actions/upload-artifact@v7
@@ -116,12 +116,17 @@ jobs:
         run: |
           set -euo pipefail
           TAG="cod-$CODE"
+          cp ci/release-notes.md "$RUNNER_TEMP/note.md"
+          if [ "$CHEIE" = "temporara" ]; then
+            printf '\n%s\n' "Semnat cu o cheie nouă, nu cu cheia Aura a versiunilor 82–86: pe telefon dezinstalează întâi versiunea veche, apoi instalează acest APK. AAB-ul nu poate fi urcat pe Google Play fără cheia Aura." >> "$RUNNER_TEMP/note.md"
+          fi
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/* --clobber
-          else
-            cp ci/release-notes.md "$RUNNER_TEMP/note.md"
-            if [ "$CHEIE" = "temporara" ]; then
-              printf '\n%s\n' "Semnat cu o cheie nouă, nu cu cheia Aura a versiunilor 82–86: pe telefon dezinstalează întâi versiunea veche, apoi instalează acest APK. AAB-ul nu poate fi urcat pe Google Play fără cheia Aura." >> "$RUNNER_TEMP/note.md"
+            if [ "$CHEIE" != "aura" ]; then
+              echo "::error::Lansarea $TAG există deja și nu o înlocuiesc cu fișiere semnate cu o cheie temporară."
+              exit 1
             fi
+            gh release upload "$TAG" out/* --clobber
+            gh release edit "$TAG" --notes-file "$RUNNER_TEMP/note.md"
+          else
             gh release create "$TAG" out/* --title "Halovyn $NAME cod $CODE" --notes-file "$RUNNER_TEMP/note.md" --target "$GITHUB_SHA"
           fi

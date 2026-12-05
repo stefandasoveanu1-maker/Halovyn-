@@ -264,6 +264,17 @@ class PlaybackService : Service() {
     private var route = ""
     private var routeRank: Int = 0
     private var routeType = 2
+    override fun attachBaseContext(newBase: Context) {
+        try {
+            var saved: SharedPreferences = newBase.getSharedPreferences("halovyn", 0)
+            var code: String = LangHold.keep(saved.getString("lang", ""), "ro")
+            var config: android.content.res.Configuration = android.content.res.Configuration(newBase.getResources().getConfiguration())
+            config.setLocale(Locale.forLanguageTag(code))
+            super.attachBaseContext(newBase.createConfigurationContext(config))
+        } catch (ignored: Throwable) {
+            super.attachBaseContext(newBase)
+        }
+    }
     override fun onCreate() {
         super.onCreate()
         this.prefs = this.getSharedPreferences("halovyn", 0)
@@ -287,7 +298,7 @@ class PlaybackService : Service() {
             this.names.clear()
             this.index = -1
         }
-        var pm: PowerManager = this.getSystemService("power") as PowerManager
+        var pm: PowerManager? = this.getSystemService("power") as? PowerManager
         try {
             if (pm != null) {
                 this.wake = pm.newWakeLock(LockPace.kind(), "halovyn:playback")
@@ -381,13 +392,9 @@ class PlaybackService : Service() {
             }
             if (ACTION_PLAY.equals(action)) {
                 this.show(this.title())
-                if (this.aac != null && this.aac!!.active()) {
-                    this.resumeAac()
-                } else if (this.player != null && !this.player!!.isPlaying()) {
-    this.startPlayer()
-} else if (this.index >= 0) {
-    this.playIndex(this.index, false)
-}
+                if (!this.isPlaying()) {
+                    this.toggle()
+                }
                 return 2
             }
             if (ACTION_NEXT.equals(action)) {
@@ -408,14 +415,14 @@ class PlaybackService : Service() {
             note = this.build(this.title())
         } catch (ignored: RuntimeException) {
             if (Build.VERSION.SDK_INT >= 26) {
-                var manager: NotificationManager = this.getSystemService("notification") as NotificationManager
+                var manager: NotificationManager? = this.getSystemService("notification") as? NotificationManager
                 if (manager != null && !this.channelReady) {
-                    manager.createNotificationChannel(NotificationChannel(CHANNEL, "Redare" as CharSequence, 2))
+                    manager.createNotificationChannel(NotificationChannel(CHANNEL, this.getString(R.string.play) as CharSequence, 2))
                     this.channelReady = true
                 }
             }
             var plain: Notification.Builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this as Context, CHANNEL) else Notification.Builder(this as Context)
-            note = plain.setSmallIcon(17301540).setContentTitle("Halovyn" as CharSequence).setOngoing(true).build()
+            note = plain.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Halovyn" as CharSequence).setOngoing(true).build()
         }
         try {
             if (Build.VERSION.SDK_INT >= 29) {
@@ -1013,7 +1020,7 @@ class PlaybackService : Service() {
         if (at >= this.names.size) {
             return false
         }
-        var name: String = this.names.get(at)
+        var name: String? = this.names.get(at)
         if (name == null || name.isEmpty() || !favs.contains(name)) {
             return false
         }
@@ -1146,11 +1153,8 @@ class PlaybackService : Service() {
     }
     override fun ended() {
         this@PlaybackService.handler.post({ 
-    if (this@PlaybackService.repeat == 1 && this@PlaybackService.tracks.size > 0) {
-        this@PlaybackService.playIndex(0, false)
-        return@post
-    }
-    this@PlaybackService.pause()
+    this@PlaybackService.endConsumed = false
+    this@PlaybackService.finished()
 })
     }
     override fun ready() {
@@ -1187,8 +1191,24 @@ class PlaybackService : Service() {
             this.emit()
             return true
         } catch (failed: Throwable) {
-            this.line = null
+            this.dropLine()
             return false
+        }
+    }
+    private fun stopLine() {
+        if (this.line == null) {
+            return
+        }
+        try {
+            this.line!!.stop()
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    private fun dropLine() {
+        var old: LinePlay? = this.line
+        this.line = null
+        if (old != null) {
+            old.release()
         }
     }
     private fun onLineMove(index: Int) {
@@ -1236,7 +1256,7 @@ class PlaybackService : Service() {
             if (cursor2 != null) {
                 var albumCol: Int = cursor2.getColumnIndexOrThrow("album")
                 while (cursor2.moveToNext() && albums.size < 2000) {
-                    var album: String = cursor2.getString(albumCol)
+                    var album: String? = cursor2.getString(albumCol)
                     if (album == null || album.trim().isEmpty() || album.equals("<unknown>", ignoreCase = true)) {
                         continue
                     }
@@ -1274,7 +1294,7 @@ class PlaybackService : Service() {
                     var seen: Int = 0
                     while (cursor.moveToNext() && seen < 4000) {
                         ++seen
-                        var title: String = cursor.getString(titleCol)
+                        var title: String? = cursor.getString(titleCol)
                         if (title == null || title.trim().isEmpty()) {
                             title = "Pies\u0103"
                         }
@@ -1373,6 +1393,7 @@ class PlaybackService : Service() {
                 return
             }
         }
+        this.stopLine()
         var mqaName: Boolean = OpenKind.mqa(label) || OpenKind.mqa(track.lastPathSegment ?: "")
         var kept: MediaPlayer? = null
         if (!dsdName && this.prefs!!.getBoolean("reusePlayer", false) && this.player != null) {
@@ -1418,7 +1439,7 @@ class PlaybackService : Service() {
     var length: Long = -1L
     if (!dsd) {
         try {
-            var song: java.io.File = SongCopy.ensure(this@PlaybackService as Context, track, songName)
+            var song: java.io.File? = SongCopy.ensure(this@PlaybackService as Context, track, songName)
             if (song != null && song.isFile() && (song.length()).toLong() > 0L) {
                 path = song.getAbsolutePath()
             }
@@ -1522,13 +1543,13 @@ class PlaybackService : Service() {
         return@post
     }
     this.handler.removeCallbacks(this.loadWatch)
-    if (this.sourceMiss < 1 && (extra == 0 || what === MediaPlayer.MEDIA_ERROR_UNKNOWN)) {
+    if (this.sourceMiss < 1 && (extra == 0 || what == MediaPlayer.MEDIA_ERROR_UNKNOWN)) {
         this.sourceMiss++
         this.playIndex(this.index, false)
         return@post
     }
     this.sourceMiss = 0
-    this.pendingCode = if (extra === MediaPlayer.MEDIA_ERROR_IO) "gone" else "decode"
+    this.pendingCode = if (extra == MediaPlayer.MEDIA_ERROR_IO) "gone" else "decode"
     this.pendingDetail = "MediaPlayer extra=" + (extra).toString()
     this.skipBroken()
 })
@@ -2023,7 +2044,7 @@ class PlaybackService : Service() {
         this.skipBroken()
     }
     private fun askFocus() {
-        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        var audio: AudioManager? = this.getSystemService("audio") as? AudioManager
         if (audio == null) {
             return
         }
@@ -2044,7 +2065,7 @@ class PlaybackService : Service() {
         }
     }
     private fun dropFocus() {
-        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        var audio: AudioManager? = this.getSystemService("audio") as? AudioManager
         if (audio == null) {
             return
         }
@@ -2660,12 +2681,12 @@ class PlaybackService : Service() {
     fun openPlaylist(name: String): Int {
         var added: Int = 0
         try {
-            var one: JSONObject = this.readLists().optJSONObject(name)
+            var one: JSONObject? = this.readLists().optJSONObject(name)
             if (one == null) {
                 return 0
             }
-            var uris: JSONArray = one.optJSONArray("u")
-            var labels: JSONArray = one.optJSONArray("n")
+            var uris: JSONArray? = one.optJSONArray("u")
+            var labels: JSONArray? = one.optJSONArray("n")
             if (uris == null) {
                 return 0
             }
@@ -3390,13 +3411,13 @@ class PlaybackService : Service() {
     if (mp !== this.player) {
         return@post
     }
-    if (this.sourceMiss < 1 && (extra == 0 || what === MediaPlayer.MEDIA_ERROR_UNKNOWN)) {
+    if (this.sourceMiss < 1 && (extra == 0 || what == MediaPlayer.MEDIA_ERROR_UNKNOWN)) {
         this.sourceMiss++
         this.playIndex(this.index, false)
         return@post
     }
     this.sourceMiss = 0
-    this.pendingCode = if (extra === MediaPlayer.MEDIA_ERROR_IO) "gone" else "decode"
+    this.pendingCode = if (extra == MediaPlayer.MEDIA_ERROR_IO) "gone" else "decode"
     this.pendingDetail = "MediaPlayer extra=" + (extra).toString()
     this.skipBroken()
 })
@@ -3501,7 +3522,7 @@ class PlaybackService : Service() {
         }
     }
     private fun applyLoudness() {
-        this.releaseEffect(this.loudness as AudioEffect)
+        this.releaseEffect(this.loudness)
         this.loudness = null
         if (this.player == null || !this.prefs!!.getBoolean("loud", false)) {
             return
@@ -3665,11 +3686,11 @@ class PlaybackService : Service() {
             } catch (runtimeException: RuntimeException) {
             }
         }
-        this.releaseEffect(this.equalizer as AudioEffect)
-        this.releaseEffect(this.bassBoost as AudioEffect)
-        this.releaseEffect(this.virtualizer as AudioEffect)
-        this.releaseEffect(this.reverb as AudioEffect)
-        this.releaseEffect(this.loudness as AudioEffect)
+        this.releaseEffect(this.equalizer)
+        this.releaseEffect(this.bassBoost)
+        this.releaseEffect(this.virtualizer)
+        this.releaseEffect(this.reverb)
+        this.releaseEffect(this.loudness)
         this.equalizer = null
         this.bassBoost = null
         this.virtualizer = null
@@ -3825,6 +3846,12 @@ class PlaybackService : Service() {
         edit.apply()
     }
     private fun saveQueue() {
+        if (this.line != null && this.line!!.active()) {
+            try {
+                this.line!!.sync(this.tracks, this.index, false, false)
+            } catch (ignored: RuntimeException) {
+            }
+        }
         var array: JSONArray = JSONArray()
         var savedNames: JSONArray = JSONArray()
         for (i in 0 until this.tracks.size) {
@@ -3886,7 +3913,7 @@ class PlaybackService : Service() {
             }
             var obj: JSONObject = JSONObject(String(raw, 0, off, java.nio.charset.StandardCharsets.UTF_8))
             var array: JSONArray = obj.getJSONArray("u")
-            var savedNames: JSONArray = obj.optJSONArray("n")
+            var savedNames: JSONArray? = obj.optJSONArray("n")
             if (savedNames == null) {
                 savedNames = JSONArray()
             }
@@ -3970,9 +3997,9 @@ class PlaybackService : Service() {
         }
     }
     private fun build(title: String?): Notification {
-        var manager: NotificationManager = this.getSystemService("notification") as NotificationManager
+        var manager: NotificationManager? = this.getSystemService("notification") as? NotificationManager
         if (Build.VERSION.SDK_INT >= 26 && manager != null && !this.channelReady) {
-            var channel: NotificationChannel = NotificationChannel(CHANNEL, "Redare" as CharSequence, 2)
+            var channel: NotificationChannel = NotificationChannel(CHANNEL, this.getString(R.string.play) as CharSequence, 2)
             channel.setShowBadge(false)
             manager.createNotificationChannel(channel)
             this.channelReady = true
@@ -3997,16 +4024,16 @@ class PlaybackService : Service() {
                 shown = shown + " \u00b7 " + kind
             }
         }
-        builder.setSmallIcon(17301540).setContentTitle("Halovyn" as CharSequence).setContentText(shown as CharSequence).setOngoing(this.isPlaying()).setOnlyAlertOnce(true).setContentIntent(this.openPi)
+        builder.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Halovyn" as CharSequence).setContentText(shown as CharSequence).setOngoing(this.isPlaying()).setOnlyAlertOnce(true).setContentIntent(this.openPi)
         if (this.session != null) {
             var style: Notification.MediaStyle = Notification.MediaStyle().setMediaSession(this.session!!.getSessionToken())
             if (this.prefs != null && this.prefs!!.getBoolean("noteActions", false)) {
-                builder.addAction(17301541, this.getString(R.string.prev) as CharSequence, this.prevIntent())
-                builder.addAction(if (this.isPlaying()) 17301539 else 17301540, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
-                builder.addAction(17301538, this.getString(R.string.next) as CharSequence, this.nextIntent())
+                builder.addAction(android.R.drawable.ic_media_previous, this.getString(R.string.prev) as CharSequence, this.prevIntent())
+                builder.addAction(if (this.isPlaying()) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
+                builder.addAction(android.R.drawable.ic_media_next, this.getString(R.string.next) as CharSequence, this.nextIntent())
                 style.setShowActionsInCompactView(0, 1, 2)
             } else {
-                builder.addAction(if (this.isPlaying()) 17301539 else 17301540, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
+                builder.addAction(if (this.isPlaying()) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
                 style.setShowActionsInCompactView(0)
             }
             builder.setStyle(style as Notification.Style)
@@ -4099,7 +4126,7 @@ class PlaybackService : Service() {
         return DacPath.kind(this.routeType)
     }
     private fun watchRoute() {
-        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        var audio: AudioManager? = this.getSystemService("audio") as? AudioManager
         if (audio == null) {
             return
         }
@@ -4116,7 +4143,7 @@ class PlaybackService : Service() {
     }
     private fun refreshRoute() {
         var capped: Float = 0f
-        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        var audio: AudioManager? = this.getSystemService("audio") as? AudioManager
         if (audio == null) {
             return
         }
@@ -4338,12 +4365,13 @@ class PlaybackService : Service() {
             this.unregisterReceiver(this.unplug)
         } catch (illegalArgumentException: IllegalArgumentException) {
         }
-        var audio: AudioManager = this.getSystemService("audio") as AudioManager
+        var audio: AudioManager? = this.getSystemService("audio") as? AudioManager
         if (audio != null && this.routes != null) {
             audio.unregisterAudioDeviceCallback(this.routes)
         }
         this.dropFocus()
         this.releasePlayer()
+        this.dropLine()
         if (this.session != null) {
             this.session!!.release()
         }

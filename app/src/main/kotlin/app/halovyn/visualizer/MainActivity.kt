@@ -103,6 +103,12 @@ open class MainActivity : Activity() {
                 wantLibrary = false
                 openLibrary()
             }
+            if (!pendingPicks.isEmpty()) {
+                var picks: ArrayList<Uri> = ArrayList(pendingPicks)
+                pendingPicks.clear()
+                player!!.add(picks)
+                closeSheet()
+            }
         } catch (ignored: Throwable) {
         }
     }
@@ -219,7 +225,7 @@ open class MainActivity : Activity() {
                 var now: Long = android.os.SystemClock.elapsedRealtime()
                 if (now - powerSeenAt > 5000L) {
                     powerSeenAt = now
-                    var power: android.os.PowerManager = getSystemService(POWER_SERVICE) as android.os.PowerManager
+                    var power: android.os.PowerManager? = getSystemService(POWER_SERVICE) as? android.os.PowerManager
                     powerSave = power != null && power.isPowerSaveMode()
                 }
                 saver = powerSave
@@ -249,6 +255,7 @@ open class MainActivity : Activity() {
     }
     private var entered: Boolean = false
     private var wantLibrary: Boolean = false
+    private val pendingPicks = ArrayList<Uri>()
     private var wizardOpen: Boolean = false
     private var captureDenied: Boolean = false
     private var applying: Boolean = false
@@ -272,12 +279,12 @@ open class MainActivity : Activity() {
             }
             wizardOpen = false
         }
-        var sheet: View = findViewById(R.id.sheet)
+        var sheet: View? = findViewById(R.id.sheet)
         if (sheet == null) {
             return
         }
         if (!isPage()) {
-            if (page.equals(shownPage) && sheet.getVisibility() === View.VISIBLE) {
+            if (page.equals(shownPage) && sheet.getVisibility() == View.VISIBLE) {
                 return
             }
             if (shownPage != null && !shownPage.isEmpty() && !shownPage.equals(page)) {
@@ -299,7 +306,7 @@ open class MainActivity : Activity() {
         if (page.equals(pageName())) {
             return
         }
-        var prev: String = pageName()
+        var prev: String? = pageName()
         if (prev != null && !prev.isEmpty() && !prev.equals(page)) {
             pages.addLast(prev)
         }
@@ -350,6 +357,12 @@ open class MainActivity : Activity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= 33) {
+            try {
+                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackInvoked)
+            } catch (ignored: Throwable) {
+            }
+        }
         try {
             setContentView(R.layout.activity_main)
             dressButtons(findViewById(android.R.id.content))
@@ -368,7 +381,7 @@ open class MainActivity : Activity() {
             prefs = getSharedPreferences("halovyn", MODE_PRIVATE)
             oem = OemPace.skin(android.os.Build.MANUFACTURER, android.os.Build.BRAND)
             miui = oem == OemPace.MIUI
-            var manager: android.app.ActivityManager = getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager
+            var manager: android.app.ActivityManager? = getSystemService(ACTIVITY_SERVICE) as? android.app.ActivityManager
             if (manager != null) {
                 heapMb = RamPace.budget(manager.getMemoryClass())
             }
@@ -389,7 +402,7 @@ open class MainActivity : Activity() {
     batChargeSeen = charge
     batSeenAt = android.os.SystemClock.elapsedRealtime()
     if (batCells == null) {
-        batCells = getSystemService(BATTERY_SERVICE) as android.os.BatteryManager
+        batCells = getSystemService(BATTERY_SERVICE) as? android.os.BatteryManager
     }
     if (batCells != null) {
         batMa = BatWatch.milliAmps(batCells!!.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CURRENT_NOW))
@@ -495,12 +508,6 @@ open class MainActivity : Activity() {
         explainAll(findViewById(R.id.stage))
     }
 }, 5000)
-            if (Build.VERSION.SDK_INT >= 33) {
-                try {
-                    getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackInvoked)
-                } catch (ignored: Throwable) {
-                }
-            }
         } catch (ignored: Throwable) {
         }
     }
@@ -529,13 +536,13 @@ open class MainActivity : Activity() {
         if (!settingsReady || wizardOpen || applying) {
             return
         }
-        var sheet: View = findViewById(R.id.sheet)
-        var settings: View = findViewById(R.id.settings_page)
+        var sheet: View? = findViewById(R.id.sheet)
+        var settings: View? = findViewById(R.id.settings_page)
         if (settings == null) {
             settingsReady = false
             return
         }
-        if (sheet != null && sheet.getVisibility() === View.VISIBLE && settings.getVisibility() === View.VISIBLE) {
+        if (sheet != null && sheet.getVisibility() == View.VISIBLE && settings.getVisibility() == View.VISIBLE) {
             return
         }
         var parent: android.view.ViewParent = settings.getParent()
@@ -544,7 +551,7 @@ open class MainActivity : Activity() {
         }
         var group: android.view.ViewGroup = parent as android.view.ViewGroup
         var index: Int = group.indexOfChild(settings)
-        var params: android.view.ViewGroup.LayoutParams = settings.getLayoutParams()
+        var params: android.view.ViewGroup.LayoutParams? = settings.getLayoutParams()
         group.removeView(settings)
         try {
             var stub: android.view.ViewStub = android.view.ViewStub(this)
@@ -565,7 +572,7 @@ open class MainActivity : Activity() {
         super.onStart()
         try {
             if (!bound) {
-                var root: View = findViewById(R.id.root)
+                var root: View? = findViewById(R.id.root)
                 if (root != null) {
                     root.post(this::connectPlayer)
                 } else {
@@ -588,7 +595,7 @@ open class MainActivity : Activity() {
             listenUsb()
             askUsb()
             fitPane()
-            var pane: View = findViewById(R.id.root)
+            var pane: View? = findViewById(R.id.root)
             if (pane != null) {
                 pane.post({ 
     fitPane()
@@ -602,8 +609,8 @@ open class MainActivity : Activity() {
         if (!OemPace.heavy(oem) && !RamPace.leanCache(heapMb, miui)) {
             return
         }
-        var menu: android.widget.ListView = findViewById(R.id.menu_list)
-        var rows: android.widget.ListView = findViewById(R.id.list)
+        var menu: android.widget.ListView? = findViewById(R.id.menu_list)
+        var rows: android.widget.ListView? = findViewById(R.id.list)
         if (menu != null) {
             menu.setScrollingCacheEnabled(false)
         }
@@ -617,9 +624,11 @@ open class MainActivity : Activity() {
         }
         try {
             var intent: Intent = Intent(this, PlaybackService::class.java)
-            startService(intent)
-            bindService(intent, connection, BIND_AUTO_CREATE)
-            bound = true
+            bound = bindService(intent, connection, BIND_AUTO_CREATE)
+            try {
+                startService(intent)
+            } catch (ignored: RuntimeException) {
+            }
         } catch (ignored: Throwable) {
             bound = false
         }
@@ -640,8 +649,8 @@ open class MainActivity : Activity() {
         if (isFinishing() || wizardOpen) {
             return
         }
-        var sheet: View = findViewById(R.id.sheet)
-        var open: Boolean = sheet != null && sheet.getVisibility() === View.VISIBLE
+        var sheet: View? = findViewById(R.id.sheet)
+        var open: Boolean = sheet != null && sheet.getVisibility() == View.VISIBLE
         if (open && !pages.isEmpty()) {
             var prev: String = pages.removeLast()
             if (isPage() && getIntent() != null) {
@@ -681,12 +690,17 @@ open class MainActivity : Activity() {
     override fun onStop() {
         ui.removeCallbacks(clock)
         ui.removeCallbacks(pageTick)
-        ui.removeCallbacks(batteryTick!!)
+        if (batteryTick != null) {
+            ui.removeCallbacks(batteryTick!!)
+        }
         releaseLists()
         stopMic()
         stopVoiceGesture()
         if (usbListening) {
-            unregisterReceiver(usbPermit)
+            try {
+                unregisterReceiver(usbPermit)
+            } catch (ignored: IllegalArgumentException) {
+            }
             usbListening = false
         }
         if (ownsPlayback() && player != null) {
@@ -708,7 +722,9 @@ open class MainActivity : Activity() {
     override fun onDestroy() {
         ui.removeCallbacks(clock)
         ui.removeCallbacks(pageTick)
-        ui.removeCallbacks(batteryTick!!)
+        if (batteryTick != null) {
+            ui.removeCallbacks(batteryTick!!)
+        }
         stopMic()
         stopEar()
         stopVoiceGesture()
@@ -716,7 +732,10 @@ open class MainActivity : Activity() {
             player!!.removeListener(refresh)
         }
         if (bound) {
-            unbindService(connection)
+            try {
+                unbindService(connection)
+            } catch (ignored: IllegalArgumentException) {
+            }
             bound = false
         }
         super.onDestroy()
@@ -746,7 +765,7 @@ open class MainActivity : Activity() {
         if (!ApiFloor.askNotifications(Build.VERSION.SDK_INT)) {
             return
         }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) === PackageManager.PERMISSION_GRANTED) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
             return
         }
         prefs!!.edit().putBoolean("askedNotes", true).apply()
@@ -865,7 +884,7 @@ open class MainActivity : Activity() {
         if (settingsReady) {
             return
         }
-        var stub: View = findViewById(R.id.settings_stub)
+        var stub: View? = findViewById(R.id.settings_stub)
         if (stub is android.view.ViewStub) {
             try {
                 (stub as android.view.ViewStub).inflate()
@@ -930,7 +949,7 @@ open class MainActivity : Activity() {
         var catTabs: IntArray = intArrayOf(R.id.cat_tab_play, R.id.cat_tab_list, R.id.cat_tab_draw, R.id.cat_tab_screen, R.id.cat_tab_eq, R.id.cat_tab_app, R.id.cat_tab_pick, R.id.cat_tab_out, R.id.cat_tab_gap, R.id.cat_tab_kind, R.id.cat_tab_mark, R.id.cat_tab_fav, R.id.cat_tab_time, R.id.cat_tab_fx, R.id.cat_tab_order, R.id.cat_tab_gesture, R.id.cat_tab_session, R.id.cat_tab_energy, R.id.cat_tab_guard, R.id.cat_tab_find, R.id.cat_tab_genre, R.id.cat_tab_end)
         for (i in 0 until catTabs.size) {
             var tab: Int = i
-            var tabView: View = findViewById(catTabs[i])
+            var tabView: View? = findViewById(catTabs[i])
             if (tabView != null) {
                 click(tabView, { v -> showCategory(tab) })
             }
@@ -976,7 +995,7 @@ open class MainActivity : Activity() {
         tap(R.id.mix_9, { v -> chooseMix(9) })
         tap(R.id.mix_12, { v -> chooseMix(12) })
         bindCheck(R.id.cb_hide_played, "hidePlayed", { checked -> fillQueue() })
-        var pin: CompoundButton = findViewById(R.id.cb_pin)
+        var pin: CompoundButton? = findViewById(R.id.cb_pin)
         if (pin != null) {
             pin.setChecked(prefs!!.getBoolean("pinTrack", true))
             pin.setOnCheckedChangeListener({ button, checked -> 
@@ -1339,7 +1358,7 @@ open class MainActivity : Activity() {
     Toast.makeText(this, getString(R.string.brought, added), Toast.LENGTH_SHORT).show()
 })
         tap(R.id.playlists, { v -> playlistMenu() })
-        var remain: Switch = findViewById(R.id.remain)
+        var remain: Switch? = findViewById(R.id.remain)
         if (remain != null) {
             remain.setChecked(prefs!!.getBoolean("remain", false))
             remain.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("remain", checked).apply() })
@@ -1365,7 +1384,7 @@ open class MainActivity : Activity() {
     if (player == null) {
         return@tap
     }
-    var clips: ClipboardManager = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+    var clips: ClipboardManager? = getSystemService(CLIPBOARD_SERVICE) as? ClipboardManager
     if (clips == null) {
         return@tap
     }
@@ -1378,12 +1397,12 @@ open class MainActivity : Activity() {
     }
     Toast.makeText(this, getString(R.string.trimmed, player!!.trimMarks()), Toast.LENGTH_SHORT).show()
 })
-        var stay: Switch = findViewById(R.id.stay)
+        var stay: Switch? = findViewById(R.id.stay)
         if (stay != null) {
             stay.setChecked(prefs!!.getBoolean("stay", false))
             stay.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("stay", checked).apply() })
         }
-        var dimPause: Switch = findViewById(R.id.dim_pause)
+        var dimPause: Switch? = findViewById(R.id.dim_pause)
         if (dimPause != null) {
             dimPause.setChecked(prefs!!.getBoolean("dimPause", false))
             dimPause.setOnCheckedChangeListener({ button, checked -> 
@@ -1391,7 +1410,7 @@ open class MainActivity : Activity() {
     applyGlow()
 })
         }
-        var glow: SeekBar = findViewById(R.id.glow)
+        var glow: SeekBar? = findViewById(R.id.glow)
         if (glow != null) {
             glow.setProgress(prefs!!.getInt("glow", 100))
             glow.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -1408,12 +1427,12 @@ open class MainActivity : Activity() {
     }
 })
         }
-        var resume: Switch = findViewById(R.id.resume)
+        var resume: Switch? = findViewById(R.id.resume)
         if (resume != null) {
             resume.setChecked(prefs!!.getBoolean("resume", true))
             resume.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("resume", checked).apply() })
         }
-        var favNext: Switch = findViewById(R.id.fav_next)
+        var favNext: Switch? = findViewById(R.id.fav_next)
         if (favNext != null) {
             favNext.setChecked(prefs!!.getBoolean("favNext", false))
             favNext.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("favNext", checked).apply() })
@@ -1440,7 +1459,7 @@ open class MainActivity : Activity() {
     }
 })
         }
-        var volume: SeekBar = findViewById(R.id.volume)
+        var volume: SeekBar? = findViewById(R.id.volume)
         if (volume != null) {
             volume.setProgress(Math.round(prefs!!.getFloat("volume", 1f) * 100))
             volume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -1455,8 +1474,8 @@ open class MainActivity : Activity() {
     }
 })
         }
-        var balance: SeekBar = findViewById(R.id.balance)
-        var balanceValue: TextView = findViewById(R.id.balance_value)
+        var balance: SeekBar? = findViewById(R.id.balance)
+        var balanceValue: TextView? = findViewById(R.id.balance_value)
         if (balance != null && balanceValue != null) {
             var savedBalance: Int = prefs!!.getInt("balance", 0)
             balance.setProgress(savedBalance + 100)
@@ -1494,7 +1513,7 @@ open class MainActivity : Activity() {
         player!!.setBalance(0)
     }
 })
-        var unplug: Switch = findViewById(R.id.unplug)
+        var unplug: Switch? = findViewById(R.id.unplug)
         if (unplug != null) {
             unplug.setChecked(prefs!!.getBoolean("unplug", false))
             unplug.setOnCheckedChangeListener({ button, checked -> prefs!!.edit().putBoolean("unplug", checked).apply() })
@@ -1535,7 +1554,7 @@ open class MainActivity : Activity() {
     var found: Boolean = player!!.goToMark()
     Toast.makeText(this, if (found) R.string.mark_back else R.string.mark_missing, Toast.LENGTH_SHORT).show()
 })
-        var sensitivity: SeekBar = findViewById(R.id.sensitivity)
+        var sensitivity: SeekBar? = findViewById(R.id.sensitivity)
         if (sensitivity != null) {
             sensitivity.setProgress(Math.round((prefs!!.getFloat("sens", 1.15f) - 0.45f) / 1.85f * (100).toFloat()))
             sensitivity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -1550,7 +1569,7 @@ open class MainActivity : Activity() {
     }
 })
         }
-        var wake: Switch = findViewById(R.id.wake)
+        var wake: Switch? = findViewById(R.id.wake)
         if (wake != null) {
             wake.setChecked(prefs!!.getBoolean("wake", false))
             wake.setOnCheckedChangeListener({ button, checked -> 
@@ -1562,7 +1581,7 @@ open class MainActivity : Activity() {
         wantProbe = prefs!!.getBoolean("probe", false)
         wantHz = prefs!!.getBoolean("probeHz", false)
         wantSpectrum = prefs!!.getBoolean("spectrum", false)
-        var battery: Switch = findViewById(R.id.battery)
+        var battery: Switch? = findViewById(R.id.battery)
         if (battery != null) {
             battery.setChecked(prefs!!.getBoolean("battery", false))
             battery.setOnCheckedChangeListener({ button, checked -> 
@@ -1577,7 +1596,7 @@ open class MainActivity : Activity() {
     }
 })
         }
-        var search: EditText = findViewById(R.id.search)
+        var search: EditText? = findViewById(R.id.search)
         if (search != null && search.getTag() == null) {
             search.setTag("1")
             search.addTextChangedListener(object : TextWatcher {
@@ -1614,12 +1633,12 @@ open class MainActivity : Activity() {
             } else {
                 shownPage = page!!
             }
-            var stage: View = findViewById(R.id.stage)
+            var stage: View? = findViewById(R.id.stage)
             if (stage != null) {
                 stage.setVisibility(View.GONE)
             }
-            var sheet: View = findViewById(R.id.sheet)
-            var back: Button = findViewById(R.id.back)
+            var sheet: View? = findViewById(R.id.sheet)
+            var back: Button? = findViewById(R.id.back)
             if (sheet == null || back == null) {
                 return
             }
@@ -1644,12 +1663,12 @@ open class MainActivity : Activity() {
                     scrollToCurrent()
                 }
             } else if (page.startsWith("cat:")) {
-    var settings: View = findViewById(R.id.settings_page)
+    var settings: View? = findViewById(R.id.settings_page)
     if (settings == null) {
         return
     }
     settings.setVisibility(View.VISIBLE)
-    var tabs: View = findViewById(R.id.cat_tabs)
+    var tabs: View? = findViewById(R.id.cat_tabs)
     if (tabs != null) {
         tabs.setVisibility(View.GONE)
     }
@@ -1720,7 +1739,7 @@ open class MainActivity : Activity() {
         }
     }
     private fun hide(id: Int) {
-        var view: View = findViewById(id)
+        var view: View? = findViewById(id)
         if (view != null) {
             view.setVisibility(View.GONE)
         }
@@ -1728,7 +1747,7 @@ open class MainActivity : Activity() {
     private fun onlyPage(show: Int) {
         var ids: IntArray = intArrayOf(R.id.menu_page, R.id.queue_page, R.id.settings_page)
         for (id in ids) {
-            var view: View = findViewById(id)
+            var view: View? = findViewById(id)
             if (view == null) {
                 continue
             }
@@ -1747,7 +1766,7 @@ open class MainActivity : Activity() {
     private fun closeSheet() {
         parkGo()
         findViewById<android.view.View>(R.id.sheet).setVisibility(View.GONE)
-        var stage: View = findViewById(R.id.stage)
+        var stage: View? = findViewById(R.id.stage)
         if (stage != null) {
             stage.setVisibility(View.VISIBLE)
             stage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO)
@@ -1758,19 +1777,19 @@ open class MainActivity : Activity() {
         pages.clear()
     }
     private fun markPage() {
-        var stage: View = findViewById(R.id.stage)
+        var stage: View? = findViewById(R.id.stage)
         if (stage != null) {
             stage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS)
         }
         var sheet: View? = findViewById(R.id.sheet)
-        var name: CharSequence = getString(R.string.hub)
+        var name: CharSequence? = getString(R.string.hub)
         var menuTitle: TextView? = findViewById(R.id.menu_title)
         var menuPage: View? = findViewById(R.id.menu_page)
-        if (menuPage != null && menuPage.getVisibility() === View.VISIBLE && menuTitle != null && menuTitle.getText().length > 0) {
+        if (menuPage != null && menuPage.getVisibility() == View.VISIBLE && menuTitle != null && menuTitle.getText().length > 0) {
             name = menuTitle.getText()
-        } else if (findViewById<android.view.View>(R.id.queue_page) != null && findViewById<android.view.View>(R.id.queue_page).getVisibility() === View.VISIBLE) {
+        } else if (findViewById<android.view.View>(R.id.queue_page) != null && findViewById<android.view.View>(R.id.queue_page).getVisibility() == View.VISIBLE) {
     name = getString(R.string.queue)
-} else if (findViewById<android.view.View>(R.id.settings_page) != null && findViewById<android.view.View>(R.id.settings_page).getVisibility() === View.VISIBLE) {
+} else if (findViewById<android.view.View>(R.id.settings_page) != null && findViewById<android.view.View>(R.id.settings_page).getVisibility() == View.VISIBLE) {
     name = getString(R.string.settings)
 }
         if (sheet != null && Build.VERSION.SDK_INT >= 28 && name != null) {
@@ -1790,7 +1809,7 @@ open class MainActivity : Activity() {
             dialog.setOnShowListener({ shown -> 
     var ink: Int = 0xFFC4B5FD.toInt()
     for (which in intArrayOf(AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_NEUTRAL)) {
-        var button: Button = dialog.getButton(which)
+        var button: Button? = dialog.getButton(which)
         if (button == null) {
             continue
         }
@@ -1829,9 +1848,9 @@ open class MainActivity : Activity() {
     private fun showChoices(title: String?, items: Array<out String?>?, detail: Array<String?>?, action: java.util.function.IntConsumer?) {
         choiceDetail = detail
         onlyPage(R.id.menu_page)
-        var heading: TextView = findViewById(R.id.menu_title)
-        var list: ListView = findViewById(R.id.menu_list)
-        var note: View = findViewById(R.id.menu_note)
+        var heading: TextView? = findViewById(R.id.menu_title)
+        var list: ListView? = findViewById(R.id.menu_list)
+        var note: View? = findViewById(R.id.menu_note)
         if (heading == null || list == null || items == null || action == null) {
             return
         }
@@ -1893,7 +1912,7 @@ open class MainActivity : Activity() {
     private fun fillSettingsHome() {
         var names: IntArray = intArrayOf(R.string.cat_play, R.string.cat_list, R.string.cat_draw, R.string.cat_screen, R.string.cat_eq, R.string.cat_app, R.string.cat_pick, R.string.cat_out, R.string.cat_gap, R.string.cat_kind, R.string.cat_mark, R.string.cat_fav, R.string.cat_time, R.string.cat_fx, R.string.cat_order, R.string.cat_gesture, R.string.cat_session, R.string.cat_energy, R.string.cat_guard, R.string.cat_find, R.string.cat_genre, R.string.cat_end, R.string.cat_driver)
         showNamed(getString(R.string.settings), names, { which -> openPage("cat:" + (which).toString()) })
-        var note: TextView = findViewById(R.id.menu_note)
+        val note: TextView = findViewById<TextView>(R.id.menu_note) ?: return
         note.setText(R.string.switch_hint)
         note.setVisibility(View.VISIBLE)
     }
@@ -1901,7 +1920,7 @@ open class MainActivity : Activity() {
         openPage(if (queue) "queue" else "settings")
     }
     private fun saveUi(queue: Boolean) {
-        var search: EditText = findViewById(R.id.search)
+        var search: EditText? = findViewById(R.id.search)
         var text: String = if (prefs!!.getBoolean("keepSearch", false) && search != null) search.getText().toString() else ""
         prefs!!.edit().putString("ui", UiMemory(prefs!!.getInt("settingsTab", 0), if (queue) "queue" else "settings", text).pack()).apply()
     }
@@ -1909,7 +1928,7 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        var list: ListView = findViewById(R.id.list)
+        val list: ListView = findViewById<ListView>(R.id.list) ?: return
         for (i in 0 until list.getCount()) {
             if ((list.getItemAtPosition(i).toString()).startsWith("▶")) {
                 list.setSelection(i)
@@ -1924,7 +1943,7 @@ open class MainActivity : Activity() {
             which = 0
         }
         prefs!!.edit().putInt("settingsTab", which).apply()
-        var column: LinearLayout = findViewById(R.id.settings_column)
+        var column: LinearLayout? = findViewById(R.id.settings_column)
         if (column == null) {
             return
         }
@@ -1980,7 +1999,7 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        var search: EditText = findViewById(R.id.search)
+        var search: EditText? = findViewById(R.id.search)
         if (search == null) {
             return
         }
@@ -2064,7 +2083,7 @@ open class MainActivity : Activity() {
         }
         queueHeld = true
         queueMark = mark
-        var list: ListView = findViewById(R.id.list)
+        val list: ListView = findViewById<ListView>(R.id.list) ?: return
         list.setAdapter(object : BaseAdapter() {
     override fun getCount(): Int {
         return labels.size
@@ -2077,8 +2096,8 @@ open class MainActivity : Activity() {
     }
     override fun getView(position: Int, convert: View?, parent: ViewGroup): View {
         val row = if (convert != null) convert else getLayoutInflater().inflate(R.layout.track_row, parent, false)
-        var label: TextView = row.findViewById(R.id.label)
-        var box: CheckBox = row.findViewById(R.id.pick)
+        val label: TextView = row.findViewById<TextView>(R.id.label) ?: return row
+        val box: CheckBox = row.findViewById<CheckBox>(R.id.pick) ?: return row
         var at: Int = indexes.get(position)
         var key: String = player!!.trackKey(at)
         label.setText(labels.get(position))
@@ -2249,7 +2268,7 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        var list: ListView = findViewById(R.id.list)
+        val list: ListView = findViewById<ListView>(R.id.list) ?: return
         for (i in 0 until list.getCount()) {
             var row: Int = (list.getItemIdAtPosition(i)).toInt()
             if (row < 0 || row >= player!!.names().size || !player!!.isFavoriteAt(row)) {
@@ -2362,7 +2381,7 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        var list: ListView = findViewById(R.id.list)
+        val list: ListView = findViewById<ListView>(R.id.list) ?: return
         for (i in 0 until list.getCount()) {
             var key: String = player!!.trackKey((list.getItemIdAtPosition(i)).toInt())
             if (picked.contains(key)) {
@@ -2388,14 +2407,14 @@ open class MainActivity : Activity() {
 }).setNegativeButton(R.string.not_now, null))
     }
     private fun copyTitle(name: String?) {
-        var clipboard: ClipboardManager = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+        var clipboard: ClipboardManager? = getSystemService(CLIPBOARD_SERVICE) as? ClipboardManager
         if (clipboard == null || name == null) {
             return
         }
         clipboard.setPrimaryClip(ClipData.newPlainText("Halovyn", name))
     }
     private fun paintPicked() {
-        var count: TextView = findViewById(R.id.pick_count)
+        var count: TextView? = findViewById(R.id.pick_count)
         if (count != null) {
             count.setText(getString(R.string.picked, picked.size))
         }
@@ -2404,7 +2423,7 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        var list: ListView = findViewById(R.id.list)
+        val list: ListView = findViewById<ListView>(R.id.list) ?: return
         if (!on) {
             picked.clear()
         } else {
@@ -2417,7 +2436,7 @@ open class MainActivity : Activity() {
         }
         for (i in 0 until list.getChildCount()) {
             var row: View = list.getChildAt(i)
-            var box: CheckBox = row.findViewById(R.id.pick)
+            var box: CheckBox? = row.findViewById(R.id.pick)
             var pos: Int = list.getPositionForView(row)
             if (box == null || pos < 0) {
                 continue
@@ -2502,7 +2521,7 @@ open class MainActivity : Activity() {
     }
     private fun returnToTrack() {
         prefs!!.edit().putBoolean("favOnly", false).apply()
-        var search: EditText = findViewById(R.id.search)
+        var search: EditText? = findViewById(R.id.search)
         if (search != null) {
             search.setText("")
         }
@@ -2573,7 +2592,7 @@ open class MainActivity : Activity() {
         spinner.setSelection(selected)
         row.addView(spinner)
         linkLabel(row!!, spinner)
-        if (row.getId() !== View.NO_ID) {
+        if (row.getId() != View.NO_ID) {
             var hint: Int = getResources().getIdentifier("d_" + (getResources().getResourceEntryName(row.getId())).toString(), "string", getPackageName())
             if (hint != 0) {
                 var note: TextView = TextView(this)
@@ -2588,7 +2607,7 @@ open class MainActivity : Activity() {
     }
     private fun chainRow(ids: IntArray) {
         for (i in 0 until ids.size) {
-            var view: View = findViewById(ids[i])
+            var view: View? = findViewById(ids[i])
             if (view == null) {
                 continue
             }
@@ -2624,7 +2643,7 @@ open class MainActivity : Activity() {
             return
         }
         var label: TextView = parent.getChildAt(index - 1) as TextView
-        if (field.getId() === View.NO_ID) {
+        if (field.getId() == View.NO_ID) {
             field.setId(View.generateViewId())
         }
         label.setLabelFor(field.getId())
@@ -2632,8 +2651,8 @@ open class MainActivity : Activity() {
     }
     private fun buildJumps() {
         var current: Int = prefs!!.getInt("jump", 10)
-        var back: Button = findViewById(R.id.back10)
-        var fwd: Button = findViewById(R.id.fwd10)
+        var back: Button? = findViewById(R.id.back10)
+        var fwd: Button? = findViewById(R.id.fwd10)
         if (back != null) {
             back.setText(getString(R.string.jump_back).replace("10", current.toString()))
         }
@@ -2686,7 +2705,7 @@ open class MainActivity : Activity() {
         fillSpinner(findViewById(R.id.outros), labels, selected, { index -> prefs!!.edit().putInt("outro", values[index]).apply() })
     }
     private fun buildColors() {
-        var row: LinearLayout = findViewById(R.id.colors)
+        var row: LinearLayout? = findViewById(R.id.colors)
         if (row == null) {
             return
         }
@@ -2745,7 +2764,7 @@ open class MainActivity : Activity() {
     prefs!!.edit().putInt("motion", index).apply()
     paintMotion()
 })
-        var less: Switch = findViewById(R.id.cb_less_motion)
+        var less: Switch? = findViewById(R.id.cb_less_motion)
         if (less != null) {
             less.setOnCheckedChangeListener(null)
             less.setChecked(prefs!!.getBoolean("lessMotion", false))
@@ -2759,7 +2778,7 @@ open class MainActivity : Activity() {
         paintHue()
     }
     private fun paintMotion() {
-        var note: TextView = findViewById(R.id.motion_note)
+        var note: TextView? = findViewById(R.id.motion_note)
         if (note == null) {
             return
         }
@@ -2770,7 +2789,7 @@ open class MainActivity : Activity() {
         note.append(getString(R.string.curve_note, MotionPace.percent(MotionPace.ENTER), MotionPace.percent(MotionPace.EMPH_ENTER), MotionPace.percent(MotionPace.LEGACY)))
     }
     private fun paintContrast() {
-        var note: TextView = findViewById(R.id.contrast_note)
+        var note: TextView? = findViewById(R.id.contrast_note)
         if (note == null) {
             return
         }
@@ -2783,7 +2802,7 @@ open class MainActivity : Activity() {
         note.setText(getString(R.string.contrast_note, one(text), Contrast.grade(text), one(muted), Contrast.grade(muted), one(track), Contrast.grade(track), one(rule), Contrast.grade(rule), one(tone), one(edge), Contrast.grade(edge)))
     }
     private fun paintHue() {
-        var note: TextView = findViewById(R.id.hue_note)
+        var note: TextView? = findViewById(R.id.hue_note)
         if (note == null) {
             return
         }
@@ -2795,7 +2814,7 @@ open class MainActivity : Activity() {
         paintText()
     }
     private fun paintText() {
-        var note: TextView = findViewById(R.id.text_note)
+        var note: TextView? = findViewById(R.id.text_note)
         if (note == null) {
             return
         }
@@ -2803,7 +2822,7 @@ open class MainActivity : Activity() {
         paintAccess()
     }
     private fun paintAccess() {
-        var note: TextView = findViewById(R.id.access_note)
+        var note: TextView? = findViewById(R.id.access_note)
         if (note == null) {
             return
         }
@@ -2865,7 +2884,7 @@ open class MainActivity : Activity() {
 })
     }
     private fun buildEq() {
-        var eq: Switch = findViewById(R.id.eq)
+        var eq: Switch? = findViewById(R.id.eq)
         if (eq == null) {
             return
         }
@@ -2880,7 +2899,7 @@ open class MainActivity : Activity() {
     }
     buildEq()
 })
-        var status: TextView = findViewById(R.id.eq_status)
+        var status: TextView? = findViewById(R.id.eq_status)
         if (status == null) {
             return
         }
@@ -2893,7 +2912,7 @@ open class MainActivity : Activity() {
 } else {
     status.setText("")
 }
-        var presets: LinearLayout = findViewById(R.id.eq_presets)
+        val presets: LinearLayout = findViewById<LinearLayout>(R.id.eq_presets) ?: return
         var current: String? = if (player != null) player!!.preset() else prefs!!.getString("preset", "flat")
         var labels: Array<String?> = arrayOfNulls<String>(PRESETS.size)
         var presetAt: Int = 0
@@ -2911,7 +2930,7 @@ open class MainActivity : Activity() {
         prefs!!.edit().putString("preset", id).apply()
     }
 })
-        var bands: LinearLayout = findViewById(R.id.eq_bands)
+        val bands: LinearLayout = findViewById<LinearLayout>(R.id.eq_bands) ?: return
         bands.removeAllViews()
         var count: Int = if (player == null) 0 else player!!.bandCount()
         for (i in 0 until count) {
@@ -2947,7 +2966,7 @@ open class MainActivity : Activity() {
             bands.addView(bar)
         }
         chainColumn(bands)
-        var bass: SeekBar = findViewById(R.id.bass)
+        val bass: SeekBar = findViewById<SeekBar>(R.id.bass) ?: return
         bass.setOnSeekBarChangeListener(null)
         bass.setProgress(if (player != null) player!!.bass() else prefs!!.getInt("bass", 0) / 10)
         bass.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -2963,7 +2982,7 @@ open class MainActivity : Activity() {
     override fun onStopTrackingTouch(seekBar: SeekBar) {
     }
 })
-        var space: SeekBar = findViewById(R.id.space)
+        val space: SeekBar = findViewById<SeekBar>(R.id.space) ?: return
         space.setOnSeekBarChangeListener(null)
         space.setProgress(if (player != null) player!!.space() else prefs!!.getInt("space", 0) / 10)
         space.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -2979,7 +2998,7 @@ open class MainActivity : Activity() {
     override fun onStopTrackingTouch(seekBar: SeekBar) {
     }
 })
-        var echoes: LinearLayout = findViewById(R.id.echoes)
+        val echoes: LinearLayout = findViewById<LinearLayout>(R.id.echoes) ?: return
         echoes.removeAllViews()
         var echoValues: IntArray = intArrayOf(0, 1, 2, 3, 5)
         var echoNames: IntArray = intArrayOf(R.string.echo_off, R.string.echo_small, R.string.echo_medium, R.string.echo_large, R.string.echo_hall)
@@ -3038,7 +3057,7 @@ open class MainActivity : Activity() {
         paintChoice(id, on, false)
     }
     private fun markButton(id: Int, on: Boolean) {
-        var view: View = findViewById(id)
+        var view: View? = findViewById(id)
         if (view == null) {
             return
         }
@@ -3046,7 +3065,7 @@ open class MainActivity : Activity() {
         paintChoice(id, on, false)
     }
     private fun paintChoice(id: Int, on: Boolean, both: Boolean) {
-        var view: TextView = findViewById(id)
+        var view: TextView? = findViewById(id)
         if (view == null) {
             return
         }
@@ -3088,7 +3107,7 @@ open class MainActivity : Activity() {
 })
     }
     private fun paintToggle(id: Int, on: Boolean) {
-        var view: View = findViewById(id)
+        var view: View? = findViewById(id)
         if (view == null) {
             return
         }
@@ -3146,7 +3165,7 @@ open class MainActivity : Activity() {
     }
     private fun libraryAllowed(): Boolean {
         var permission: String = if (ApiFloor.readAudio(Build.VERSION.SDK_INT)) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
-        return ContextCompat.checkSelfPermission(this, permission) === PackageManager.PERMISSION_GRANTED
+        return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
     }
     private fun openLibrary() {
         if (player == null) {
@@ -3193,7 +3212,7 @@ open class MainActivity : Activity() {
     }
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
         super.onActivityResult(request, result, data)
-        if (request != PICK || result != RESULT_OK || data == null || player == null) {
+        if (request != PICK || result != RESULT_OK || data == null) {
             return
         }
         try {
@@ -3221,6 +3240,10 @@ open class MainActivity : Activity() {
             for (raw in picked) {
                 uris.add(Uri.parse(raw))
             }
+            if (player == null) {
+                pendingPicks.addAll(uris)
+                return
+            }
             player!!.add(uris)
             closeSheet()
         } catch (ignored: Throwable) {
@@ -3246,7 +3269,7 @@ open class MainActivity : Activity() {
         if (askedCapture || micOn) {
             return
         }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) === PackageManager.PERMISSION_GRANTED) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             return
         }
         askedCapture = true
@@ -3258,7 +3281,7 @@ open class MainActivity : Activity() {
             applyVoiceGesture()
             return
         }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !== PackageManager.PERMISSION_GRANTED) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.mic).setMessage(R.string.mic_body).setPositiveButton(R.string.allow, { dialog, which -> ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), MIC) }).setNegativeButton(R.string.not_now, null))
             return
         }
@@ -3345,7 +3368,7 @@ open class MainActivity : Activity() {
             }
             return
         }
-        if (record.getState() !== AudioRecord.STATE_INITIALIZED) {
+        if (record.getState() != AudioRecord.STATE_INITIALIZED) {
             record.release()
             synchronized(micLock) {
                 micOn = false
@@ -3368,7 +3391,7 @@ open class MainActivity : Activity() {
         ui.post(this::render)
         var buffer: ShortArray = ShortArray(2048)
         var next: FloatArray = FloatArray(48)
-        while (micOn && record!!.getRecordingState() === AudioRecord.RECORDSTATE_RECORDING) {
+        while (micOn && record!!.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
             var read: Int = record!!.read(buffer, 0, buffer.size)
             if (read <= 0) {
                 continue
@@ -3461,7 +3484,7 @@ open class MainActivity : Activity() {
                 paintFault()
                 paintTime()
             }
-            if (findViewById<android.view.View>(R.id.queue_page) != null && findViewById<android.view.View>(R.id.queue_page).getVisibility() === View.VISIBLE) {
+            if (findViewById<android.view.View>(R.id.queue_page) != null && findViewById<android.view.View>(R.id.queue_page).getVisibility() == View.VISIBLE) {
                 fillQueue()
             }
             followRow()
@@ -3485,7 +3508,7 @@ open class MainActivity : Activity() {
         }
         var hint: String = getString(R.string.d_mix_time)
         for (i in 0 until ids.size) {
-            var button: Button = findViewById(ids[i])
+            var button: Button? = findViewById(ids[i])
             if (button == null) {
                 continue
             }
@@ -3516,7 +3539,7 @@ open class MainActivity : Activity() {
             return
         }
         if (name.isEmpty()) {
-            if (box.getVisibility() !== View.GONE) {
+            if (box.getVisibility() != View.GONE) {
                 box.setVisibility(View.GONE)
             }
             lastFault = ""
@@ -3525,7 +3548,7 @@ open class MainActivity : Activity() {
         var code: String = player!!.faultCode()
         var detail: String = player!!.faultDetail()
         var stamp: String = name + "\n" + code + "\n" + detail
-        if (stamp.equals(lastFault) && box.getVisibility() === View.VISIBLE) {
+        if (stamp.equals(lastFault) && box.getVisibility() == View.VISIBLE) {
             return
         }
         lastFault = stamp
@@ -3700,9 +3723,9 @@ open class MainActivity : Activity() {
     }
     private fun applyTheme() {
         var soft: Boolean = prefs!!.getBoolean("softTheme", false) || !prefs!!.getBoolean("darkMode", true)
-        var root: View = findViewById(R.id.root)
-        var sheet: View = findViewById(R.id.sheet)
-        var playerBox: View = findViewById(R.id.player)
+        var root: View? = findViewById(R.id.root)
+        var sheet: View? = findViewById(R.id.sheet)
+        var playerBox: View? = findViewById(R.id.player)
         if (root != null) {
             root.setBackgroundColor(if (soft) 0xFF16131C.toInt() else 0xFF07070B.toInt())
         }
@@ -3729,7 +3752,7 @@ open class MainActivity : Activity() {
         if (voiceHold) {
             return
         }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !== PackageManager.PERMISSION_GRANTED) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), GESTURE)
             return
         }
@@ -3743,7 +3766,7 @@ open class MainActivity : Activity() {
         } catch (ignored: SecurityException) {
             return
         }
-        if (voiceMic!!.getState() !== AudioRecord.STATE_INITIALIZED) {
+        if (voiceMic!!.getState() != AudioRecord.STATE_INITIALIZED) {
             voiceMic!!.release()
             voiceMic = null
             return
@@ -3756,7 +3779,7 @@ open class MainActivity : Activity() {
         var record: AudioRecord? = voiceMic
         voiceThread = Thread({ 
     var buffer: ShortArray = ShortArray(320)
-    while (voiceHold && record!!.getRecordingState() === AudioRecord.RECORDSTATE_RECORDING) {
+    while (voiceHold && record!!.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
         var read: Int = record!!.read(buffer, 0, buffer.size)
         if (read <= 0) {
             continue
@@ -3818,7 +3841,7 @@ open class MainActivity : Activity() {
             Toast.makeText(this, R.string.voice_off, Toast.LENGTH_SHORT).show()
             return
         }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) !== PackageManager.PERMISSION_GRANTED) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), VOICE)
             return
         }
@@ -4193,7 +4216,7 @@ open class MainActivity : Activity() {
         if (previous == Int.MIN_VALUE || previous == index || index < 0) {
             return
         }
-        var vibrator: android.os.Vibrator = getSystemService(VIBRATOR_SERVICE) as android.os.Vibrator
+        var vibrator: android.os.Vibrator? = getSystemService(VIBRATOR_SERVICE) as? android.os.Vibrator
         if (vibrator == null || !vibrator.hasVibrator()) {
             return
         }
@@ -4235,7 +4258,7 @@ open class MainActivity : Activity() {
     }
     private fun flipCheck(key: String, id: Int) {
         var next: Boolean = !prefs!!.getBoolean(key, false)
-        var box: CompoundButton = findViewById(id)
+        var box: CompoundButton? = findViewById(id)
         if (box == null) {
             prefs!!.edit().putBoolean(key, next).apply()
             return
@@ -4458,7 +4481,7 @@ open class MainActivity : Activity() {
         wizardOpen = wizard
         try {
             onlyPage(R.id.menu_page)
-            var stage: View = findViewById(R.id.stage)
+            var stage: View? = findViewById(R.id.stage)
             if (stage != null) {
                 stage.setVisibility(View.GONE)
             }
@@ -4478,11 +4501,11 @@ open class MainActivity : Activity() {
             if (wizard) {
                 paintPickNote(tongues[pick[0]].code)
             }
-            var back: Button = findViewById(R.id.back)
+            var back: Button? = findViewById(R.id.back)
             if (back != null) {
                 back.setVisibility(View.GONE)
             }
-            var go: Button = findViewById(R.id.wizard_go)
+            var go: Button? = findViewById(R.id.wizard_go)
             if (go != null) {
                 go.setVisibility(View.VISIBLE)
             }
@@ -4492,7 +4515,7 @@ open class MainActivity : Activity() {
     applyTongue(tongues[pick[0]]!!, wizard)
 })
             paintGo(tongues[pick[0]].code)
-            var list: ListView = findViewById(R.id.menu_list)
+            val list: ListView = findViewById<ListView>(R.id.menu_list) ?: return
             list.setLayoutAnimation(null)
             list.setDivider(android.graphics.drawable.ColorDrawable(0))
             list.setDividerHeight(((4 * getResources().getDisplayMetrics().density)).toInt())
@@ -4513,8 +4536,8 @@ open class MainActivity : Activity() {
         var spoken: String = tongues[position].row()
         try {
             var row: View = if (convert is ViewGroup) convert else getLayoutInflater().inflate(R.layout.track_row, parent, false)
-            var label: TextView = row.findViewById(R.id.label)
-            var box: CheckBox = row.findViewById(R.id.pick)
+            var label: TextView? = row.findViewById(R.id.label)
+            var box: CheckBox? = row.findViewById(R.id.pick)
             if (label == null || box == null) {
                 throw IllegalStateException("row")
             }
@@ -4563,7 +4586,7 @@ open class MainActivity : Activity() {
         wizardOpen = true
         try {
             onlyPage(R.id.menu_page)
-            var stage: View = findViewById(R.id.stage)
+            var stage: View? = findViewById(R.id.stage)
             if (stage != null) {
                 stage.setVisibility(View.GONE)
             }
@@ -4580,7 +4603,7 @@ open class MainActivity : Activity() {
                 note.setText(R.string.wizard_ready)
                 note.setVisibility(View.VISIBLE)
             }
-            var list: ListView = findViewById(R.id.menu_list)
+            val list: ListView = findViewById<ListView>(R.id.menu_list) ?: return
             list.setAdapter(object : BaseAdapter() {
     override fun getCount(): Int {
         return 0
@@ -4595,11 +4618,11 @@ open class MainActivity : Activity() {
         return View(this@MainActivity)
     }
 })
-            var back: Button = findViewById(R.id.back)
+            var back: Button? = findViewById(R.id.back)
             if (back != null) {
                 back.setVisibility(View.GONE)
             }
-            var go: Button = findViewById(R.id.wizard_go)
+            var go: Button? = findViewById(R.id.wizard_go)
             if (go != null) {
                 go.setVisibility(View.VISIBLE)
                 go.setText(R.string.wizard_go)
@@ -4617,7 +4640,7 @@ open class MainActivity : Activity() {
         }
     }
     private fun paintPickNote(code: String?) {
-        var note: TextView = findViewById(R.id.menu_note)
+        var note: TextView? = findViewById(R.id.menu_note)
         if (note == null || code == null) {
             return
         }
@@ -4640,12 +4663,12 @@ open class MainActivity : Activity() {
         paintChoice(R.id.sleep_60, minutes == 60, true)
     }
     private fun paintSleep(left: Int) {
-        var chip: TextView = findViewById(R.id.player_sleep)
+        var chip: TextView? = findViewById(R.id.player_sleep)
         if (chip != null) {
             chip.setText(if (left > 0) getString(R.string.sleep_left, left) else "")
             chip.setVisibility(if (left > 0) View.VISIBLE else View.GONE)
         }
-        var cancel: Button = findViewById(R.id.sleep_cancel)
+        var cancel: Button? = findViewById(R.id.sleep_cancel)
         if (cancel != null) {
             cancel.setVisibility(if (left > 0) View.VISIBLE else View.GONE)
         }
@@ -4655,13 +4678,13 @@ open class MainActivity : Activity() {
         markSleep(R.id.sleep_60, chosen == 60)
     }
     private fun markSleep(id: Int, on: Boolean) {
-        var button: Button = findViewById(id)
+        var button: Button? = findViewById(id)
         if (button != null) {
             button.setTextColor(if (on) 0xFFC4B5FD.toInt() else 0xFFF4F4F5.toInt())
         }
     }
     private fun paintGo(code: String?) {
-        var go: Button = findViewById(R.id.wizard_go)
+        var go: Button? = findViewById(R.id.wizard_go)
         if (go == null || code == null) {
             return
         }
@@ -4671,8 +4694,8 @@ open class MainActivity : Activity() {
         go.setVisibility(View.VISIBLE)
     }
     private fun parkGo() {
-        var go: Button = findViewById(R.id.wizard_go)
-        var back: Button = findViewById(R.id.back)
+        var go: Button? = findViewById(R.id.wizard_go)
+        var back: Button? = findViewById(R.id.back)
         if (go != null) {
             go.setVisibility(View.GONE)
         }
@@ -4747,7 +4770,7 @@ open class MainActivity : Activity() {
         }
     }
     private fun explain(box: CompoundButton) {
-        if (box.getId() === View.NO_ID || "1".equals((box.getTag()))) {
+        if (box.getId() == View.NO_ID || "1".equals((box.getTag()))) {
             return
         }
         var hint: Int = getResources().getIdentifier("d_" + (getResources().getResourceEntryName(box.getId())).toString(), "string", getPackageName())
@@ -4764,7 +4787,7 @@ open class MainActivity : Activity() {
         bindCheck(id, key, null)
     }
     private fun bindCheck(id: Int, key: String, after: java.util.function.Consumer<Boolean>?) {
-        var box: CompoundButton = findViewById(id)
+        var box: CompoundButton? = findViewById(id)
         if (box == null) {
             return
         }
@@ -4802,15 +4825,15 @@ open class MainActivity : Activity() {
         if (player == null || !prefs!!.getBoolean("followRow", false)) {
             return
         }
-        var page: View = findViewById(R.id.queue_page)
-        if (page == null || page.getVisibility() !== View.VISIBLE) {
+        var page: View? = findViewById(R.id.queue_page)
+        if (page == null || page.getVisibility() != View.VISIBLE) {
             return
         }
         if (followed == player!!.index()) {
             return
         }
         followed = player!!.index()
-        var list: ListView = findViewById(R.id.list)
+        val list: ListView = findViewById<ListView>(R.id.list) ?: return
         for (i in 0 until list.getCount()) {
             if (list.getItemIdAtPosition(i) == player!!.index().toLong()) {
                 list.setSelection(i)
@@ -4827,8 +4850,8 @@ open class MainActivity : Activity() {
             return
         }
         paintPicked()
-        var page: View = findViewById(R.id.queue_page)
-        if (page != null && page.getVisibility() === View.VISIBLE) {
+        var page: View? = findViewById(R.id.queue_page)
+        if (page != null && page.getVisibility() == View.VISIBLE) {
             dropQueue()
             fillQueue()
         }
@@ -4853,12 +4876,12 @@ open class MainActivity : Activity() {
             clockView = findViewById(R.id.clock_face)
         }
         if (!prefs!!.getBoolean("showClock", false)) {
-            if (clockView!!.getVisibility() !== View.GONE) {
+            if (clockView!!.getVisibility() != View.GONE) {
                 clockView!!.setVisibility(View.GONE)
             }
             return
         }
-        if (clockView!!.getVisibility() !== View.VISIBLE) {
+        if (clockView!!.getVisibility() != View.VISIBLE) {
             clockView!!.setVisibility(View.VISIBLE)
         }
         var minute: Long = System.currentTimeMillis() / 60000L
@@ -4880,7 +4903,7 @@ open class MainActivity : Activity() {
         if (!roomAsked) {
             roomAsked = true
             var room: Thread = Thread({ 
-    var note: String = roomNote()
+    var note: String? = roomNote()
     roomCached = if (note == null) "" else note
     ui.post({ lastRoute = "\u0000" })
 }, "halovyn-room")
@@ -4901,7 +4924,7 @@ open class MainActivity : Activity() {
         }
     }
     private fun askUsb() {
-        var usb: UsbManager = getSystemService(USB_SERVICE) as UsbManager
+        var usb: UsbManager? = getSystemService(USB_SERVICE) as? UsbManager
         if (usb == null) {
             return
         }
@@ -4935,8 +4958,8 @@ open class MainActivity : Activity() {
         usbListening = true
     }
     private fun fitPane() {
-        var stage: View = findViewById(R.id.stage)
-        var root: View = findViewById(R.id.root)
+        var stage: View? = findViewById(R.id.stage)
+        var root: View? = findViewById(R.id.root)
         if (stage == null || !(stage.getLayoutParams() is FrameLayout.LayoutParams)) {
             return
         }
@@ -4977,8 +5000,8 @@ open class MainActivity : Activity() {
         if (!pipAllowed() || wizardOpen || micOn || player == null || !player!!.isPlaying()) {
             return false
         }
-        var sheet: View = findViewById(R.id.sheet)
-        return sheet == null || sheet.getVisibility() !== View.VISIBLE
+        var sheet: View? = findViewById(R.id.sheet)
+        return sheet == null || sheet.getVisibility() != View.VISIBLE
     }
     private fun armPip() {
         if (!pipAllowed()) {
@@ -5009,13 +5032,13 @@ open class MainActivity : Activity() {
                 builder.setExpandedAspectRatio(android.util.Rational(4, 3))
             }
             if (player != null) {
-                var shown: String = player!!.title()
+                var shown: String? = player!!.title()
                 if (shown != null && !shown.isEmpty()) {
                     builder.setTitle(shown)
                 }
             }
         }
-        var anchor: View = findViewById(R.id.player)
+        var anchor: View? = findViewById(R.id.player)
         if (anchor != null && anchor.isShown()) {
             var from: android.graphics.Rect = android.graphics.Rect()
             if (anchor.getGlobalVisibleRect(from) && from.width() > 1 && from.height() > 1) {
@@ -5068,7 +5091,7 @@ open class MainActivity : Activity() {
     private fun applyPip(on: Boolean) {
         inPip = on
         for (id in PIP_HIDE) {
-            var view: View = findViewById(id)
+            var view: View? = findViewById(id)
             if (view == null) {
                 continue
             }
@@ -5079,7 +5102,7 @@ open class MainActivity : Activity() {
     view.setVisibility(pipWas.get(id))
 }
         }
-        var scroll: android.widget.ScrollView = findViewById(R.id.player_scroll)
+        var scroll: android.widget.ScrollView? = findViewById(R.id.player_scroll)
         if (on) {
             if (scroll != null) {
                 var lp: ViewGroup.LayoutParams = scroll.getLayoutParams()
@@ -5089,7 +5112,7 @@ open class MainActivity : Activity() {
             return
         }
         pipWas.clear()
-        var root: View = findViewById(R.id.root)
+        var root: View? = findViewById(R.id.root)
         if (root != null) {
             root.post(this::fitScroll)
         }
@@ -5099,7 +5122,7 @@ open class MainActivity : Activity() {
         if (inPip) {
             return
         }
-        var scroll: android.widget.ScrollView = findViewById(R.id.player_scroll)
+        var scroll: android.widget.ScrollView? = findViewById(R.id.player_scroll)
         if (scroll == null || scroll.getChildCount() == 0) {
             return
         }
@@ -5128,14 +5151,14 @@ open class MainActivity : Activity() {
             return ""
         }
         try {
-            var audio: android.media.AudioManager = getSystemService(AUDIO_SERVICE) as android.media.AudioManager
+            var audio: android.media.AudioManager? = getSystemService(AUDIO_SERVICE) as? android.media.AudioManager
             if (audio == null) {
                 return ""
             }
-            var spatial: android.media.Spatializer = audio.getSpatializer()
+            var spatial: android.media.Spatializer? = audio.getSpatializer()
             var available: Boolean = spatial != null && spatial.isAvailable()
-            var enabled: Boolean = available && spatial.isEnabled()
-            var fits: Boolean = available && spatialFits(spatial)
+            var enabled: Boolean = available && spatial!!.isEnabled()
+            var fits: Boolean = available && spatialFits(spatial!!)
             var state: Int = RoomMark.state(true, available, enabled, fits)
             var dolby: Boolean = dolbyOnPhone()
             if (state == RoomMark.ON && dolby) {
@@ -5165,7 +5188,7 @@ open class MainActivity : Activity() {
         }
         var found: Boolean = false
         try {
-            var list: Array<android.media.audiofx.AudioEffect.Descriptor> = android.media.audiofx.AudioEffect.queryEffects()
+            var list: Array<android.media.audiofx.AudioEffect.Descriptor>? = android.media.audiofx.AudioEffect.queryEffects()
             if (list != null) {
                 for (item in list) {
                     if (item != null && (AtmosName.hit(item.name) || AtmosName.hit(item.implementor))) {
@@ -5195,7 +5218,7 @@ open class MainActivity : Activity() {
         if (kind.isEmpty()) {
             return
         }
-        var list: ListView = findViewById(R.id.list)
+        val list: ListView = findViewById<ListView>(R.id.list) ?: return
         for (i in 0 until list.getCount()) {
             var row: Int = (list.getItemIdAtPosition(i)).toInt()
             if (row < 0 || row >= player!!.names().size || !kind.equals(kindOf(player!!.names().get(row)))) {
@@ -5397,7 +5420,7 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        var list: ListView = findViewById(R.id.list)
+        val list: ListView = findViewById<ListView>(R.id.list) ?: return
         var fromHere: Boolean = false
         for (i in 0 until list.getCount()) {
             var at: Int = (list.getItemIdAtPosition(i)).toInt()
@@ -5419,7 +5442,7 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        var list: ListView = findViewById(R.id.list)
+        val list: ListView = findViewById<ListView>(R.id.list) ?: return
         var next: HashSet<String> = HashSet<String>()
         for (i in 0 until list.getCount()) {
             var key: String = player!!.trackKey((list.getItemIdAtPosition(i)).toInt())
@@ -5492,11 +5515,11 @@ open class MainActivity : Activity() {
             return String.format(java.util.Locale.US, "%.1f", ratio)
         }
         @JvmStatic private fun audioUsb(device: UsbDevice): Boolean {
-            if (device.getDeviceClass() === UsbConstants.USB_CLASS_AUDIO) {
+            if (device.getDeviceClass() == UsbConstants.USB_CLASS_AUDIO) {
                 return true
             }
             for (i in 0 until device.getInterfaceCount()) {
-                if (device.getInterface(i).getInterfaceClass() === UsbConstants.USB_CLASS_AUDIO) {
+                if (device.getInterface(i).getInterfaceClass() == UsbConstants.USB_CLASS_AUDIO) {
                     return true
                 }
             }

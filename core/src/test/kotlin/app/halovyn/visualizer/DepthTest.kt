@@ -21,17 +21,17 @@ object DepthTest {
     }
 
     private fun manufacturers() {
-        val heavy = arrayOf(
-            arrayOf("Xiaomi", "Redmi", OemPace.MIUI),
-            arrayOf("POCO", "poco", OemPace.MIUI),
-            arrayOf("BlackShark", "blackshark", OemPace.MIUI),
-            arrayOf("samsung", "Samsung", OemPace.ONE_UI),
-            arrayOf("HUAWEI", "HONOR", OemPace.EMUI),
-            arrayOf("OPPO", "realme", OemPace.COLOR),
-            arrayOf("OnePlus", "oneplus", OemPace.COLOR),
-            arrayOf("vivo", "iQOO", OemPace.FUNTOUCH),
-            arrayOf("INFINIX", "TECNO", OemPace.TRANS),
-            arrayOf("itel", "itel", OemPace.TRANS)
+        val heavy = arrayOf<Array<Any>>(
+            arrayOf<Any>("Xiaomi", "Redmi", OemPace.MIUI),
+            arrayOf<Any>("POCO", "poco", OemPace.MIUI),
+            arrayOf<Any>("BlackShark", "blackshark", OemPace.MIUI),
+            arrayOf<Any>("samsung", "Samsung", OemPace.ONE_UI),
+            arrayOf<Any>("HUAWEI", "HONOR", OemPace.EMUI),
+            arrayOf<Any>("OPPO", "realme", OemPace.COLOR),
+            arrayOf<Any>("OnePlus", "oneplus", OemPace.COLOR),
+            arrayOf<Any>("vivo", "iQOO", OemPace.FUNTOUCH),
+            arrayOf<Any>("INFINIX", "TECNO", OemPace.TRANS),
+            arrayOf<Any>("itel", "itel", OemPace.TRANS)
         )
         for (row in heavy) {
             val skin = OemPace.skin(row[0] as String, row[1] as String)

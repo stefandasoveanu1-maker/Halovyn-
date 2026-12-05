@@ -99,6 +99,10 @@ open class MainActivity : Activity() {
                 applyPage(pageName())
             }
             render()
+            if (wantLibrary) {
+                wantLibrary = false
+                openLibrary()
+            }
         } catch (ignored: Throwable) {
         }
     }
@@ -244,6 +248,7 @@ open class MainActivity : Activity() {
         return true
     }
     private var entered: Boolean = false
+    private var wantLibrary: Boolean = false
     private var wizardOpen: Boolean = false
     private var captureDenied: Boolean = false
     private var applying: Boolean = false
@@ -3069,11 +3074,12 @@ open class MainActivity : Activity() {
         var playing: PlaybackService? = player
         if (playing == null) {
             connectPlayer()
-            openFiles()
+            wantLibrary = true
+            Toast.makeText(this, R.string.library_title, Toast.LENGTH_SHORT).show()
             return
         }
         if (playing.count() == 0 && !micOn) {
-            openFiles()
+            openLibrary()
             return
         }
         playing.toggle()
@@ -3118,6 +3124,9 @@ open class MainActivity : Activity() {
     }
     private fun openLibrary() {
         if (player == null) {
+            connectPlayer()
+            wantLibrary = true
+            Toast.makeText(this, R.string.library_title, Toast.LENGTH_SHORT).show()
             return
         }
         if (!libraryAllowed()) {
@@ -3131,6 +3140,7 @@ open class MainActivity : Activity() {
             return
         }
         loadingLibrary = true
+        Toast.makeText(this, R.string.library_title, Toast.LENGTH_SHORT).show()
         player!!.libraryAlbums({ albums -> 
     loadingLibrary = false
     if (albums.isEmpty()) {

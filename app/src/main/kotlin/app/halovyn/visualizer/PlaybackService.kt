@@ -1129,17 +1129,18 @@ class PlaybackService : Service() {
     this.emit()
 }
     }
-    private fun openLine() {
-        if (this.aac != null) {
-            this.aac!!.stop()
-        }
-        if (this.dsd != null) {
-            this.dsd!!.stop()
-        }
-        this.loading = false
-        this.handler.removeCallbacks(this.loadWatch)
-        if (this.line == null) {
-            this.line = LinePlay(this, object : LinePlay.Sink {
+    private fun openLine(): Boolean {
+        try {
+            if (this.aac != null) {
+                this.aac!!.stop()
+            }
+            if (this.dsd != null) {
+                this.dsd!!.stop()
+            }
+            this.loading = false
+            this.handler.removeCallbacks(this.loadWatch)
+            if (this.line == null) {
+                this.line = LinePlay(this, object : LinePlay.Sink {
     override fun moved(index: Int) {
         this@PlaybackService.handler.post({ this@PlaybackService.onLineMove(index) })
     }
@@ -1174,16 +1175,21 @@ class PlaybackService : Service() {
 })
     }
 })
+            }
+            this.line!!.repeat(this.repeat)
+            this.line!!.speed(this.speed)
+            this.line!!.sync(this.tracks, this.index, true, this.fromZero)
+            this.fromZero = false
+            this.askFocus()
+            this.armTick()
+            this.show(this.title())
+            this.pushVolume()
+            this.emit()
+            return true
+        } catch (failed: Throwable) {
+            this.line = null
+            return false
         }
-        this.line!!.repeat(this.repeat)
-        this.line!!.speed(this.speed)
-        this.line!!.sync(this.tracks, this.index, true, this.fromZero)
-        this.fromZero = false
-        this.askFocus()
-        this.armTick()
-        this.show(this.title())
-        this.pushVolume()
-        this.emit()
     }
     private fun onLineMove(index: Int) {
         if (index < 0 || index >= this.tracks.size || index == this.index) {
@@ -1363,8 +1369,9 @@ class PlaybackService : Service() {
         var dsdName: Boolean = OpenKind.dsd(label)
         if (!dsdName) {
             this.releasePlayer()
-            this.openLine()
-            return
+            if (this.openLine()) {
+                return
+            }
         }
         var mqaName: Boolean = OpenKind.mqa(label) || OpenKind.mqa(track.lastPathSegment ?: "")
         var kept: MediaPlayer? = null

@@ -352,6 +352,7 @@ open class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         try {
             setContentView(R.layout.activity_main)
+            dressButtons(findViewById(android.R.id.content))
             fitWindow()
             fitBars()
         } catch (failed: Throwable) {
@@ -751,6 +752,30 @@ open class MainActivity : Activity() {
         prefs!!.edit().putBoolean("askedNotes", true).apply()
         ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTES)
     }
+    private fun dressButtons(root: View?) {
+        if (root == null) {
+            return
+        }
+        if (root is Button) {
+            var play: Boolean = root.getId() == R.id.play
+            root.setAllCaps(false)
+            root.setMinHeight(dp(56))
+            root.setMinimumHeight(dp(56))
+            root.setTextSize(if (play) 18f else 15f)
+            if (play) {
+                root.setTextColor(0xFF10210A.toInt())
+                root.setBackgroundResource(R.drawable.play_bg)
+            } else if (root.getBackground() == null) {
+                root.setTextColor(0xFFF3F7EF.toInt())
+                root.setBackgroundResource(R.drawable.bg_chip)
+            }
+        }
+        if (root is ViewGroup) {
+            for (i in 0 until root.getChildCount()) {
+                dressButtons(root.getChildAt(i))
+            }
+        }
+    }
     private fun tap(id: Int, listener: View.OnClickListener) {
         click(findViewById(id), listener)
     }
@@ -865,6 +890,7 @@ open class MainActivity : Activity() {
             paintModes()
             chainRow(intArrayOf(R.id.cat_tab_play, R.id.cat_tab_list, R.id.cat_tab_draw, R.id.cat_tab_screen, R.id.cat_tab_eq, R.id.cat_tab_app, R.id.cat_tab_pick, R.id.cat_tab_out, R.id.cat_tab_gap, R.id.cat_tab_kind, R.id.cat_tab_mark, R.id.cat_tab_fav, R.id.cat_tab_time, R.id.cat_tab_fx, R.id.cat_tab_order, R.id.cat_tab_gesture))
             explainAll(findViewById(R.id.settings_page))
+            dressButtons(findViewById(R.id.settings_page))
         } catch (ignored: Throwable) {
             settingsReady = false
         }
@@ -3026,14 +3052,14 @@ open class MainActivity : Activity() {
         }
         var shape: android.graphics.drawable.GradientDrawable = android.graphics.drawable.GradientDrawable()
         shape.setCornerRadius(14f * getResources().getDisplayMetrics().density)
-        shape.setColor(if (on) 0xFF3A3348.toInt() else 0xFF36343B.toInt())
-        shape.setStroke(if (on) dp(2) else 0, 0xFFC4B5FD.toInt())
+        shape.setColor(if (on) 0xFFD6F25A.toInt() else 0xFF173024.toInt())
+        shape.setStroke(if (on) dp(2) else dp(1), if (on) 0xFF10210A.toInt() else 0xFF3D5C48.toInt())
         view.setBackground(shape)
-        view.setTextColor(0xFFF4F4F5.toInt())
+        view.setTextColor(if (on) 0xFF10210A.toInt() else 0xFFF3F7EF.toInt())
         if (Build.VERSION.SDK_INT >= 26) {
             view.setDefaultFocusHighlightEnabled(true)
         }
-        view.setOnFocusChangeListener({ v, focused -> shape.setStroke(if ((on || focused)) dp(2) else 0, 0xFFC4B5FD.toInt()) })
+        view.setOnFocusChangeListener({ v, focused -> shape.setStroke(if ((on || focused)) dp(2) else dp(1), if (on) 0xFF10210A.toInt() else 0xFFD6F25A.toInt()) })
         var state: String = if (on) getString(R.string.state_on) else if (both) getString(R.string.state_off) else ""
         speak(view, view.getText().toString(), state, "")
     }

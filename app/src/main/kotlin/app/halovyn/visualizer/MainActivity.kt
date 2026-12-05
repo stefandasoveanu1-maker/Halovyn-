@@ -2312,8 +2312,8 @@ open class MainActivity : Activity() {
     }
     private fun armHalt() {
         prefs!!.edit().putBoolean("haltOnce", true).apply()
-        var halt: CompoundButton = findViewById(R.id.cb_halt)
-        if (halt is CompoundButton && !halt.isChecked()) {
+        var halt: CompoundButton? = findViewById(R.id.cb_halt)
+        if (halt != null && !halt.isChecked()) {
             halt.setChecked(true)
         }
     }
@@ -3366,14 +3366,23 @@ open class MainActivity : Activity() {
             var playing: Boolean = player!!.isPlaying()
             title!!.setText(NameEnd.show(player!!.title(), player!!.fileEnd(), prefs!!.getBoolean(PrefKeys.SHOW_EXT, false)))
             if (!starting) {
-                (findViewById(R.id.play) as Button).setText(if (playing) R.string.pause else R.string.play)
-                (findViewById(R.id.fav) as Button).setText(if (player!!.favorite()) R.string.unfav else R.string.fav)
+                var playButton: Button? = findViewById(R.id.play)
+                var favButton: Button? = findViewById(R.id.fav)
+                if (playButton != null) {
+                    playButton.setText(if (playing) R.string.pause else R.string.play)
+                }
+                if (favButton != null) {
+                    favButton.setText(if (player!!.favorite()) R.string.unfav else R.string.fav)
+                }
             }
             noteTrack()
             markPlaying()
             empty!!.setVisibility(if (!micOn && player!!.count() == 0) View.VISIBLE else View.GONE)
             var repeat: Int = player!!.repeatMode()
-            (findViewById(R.id.repeat) as Button).setText(if (repeat == 1) R.string.repeat_all else if (repeat == 2) R.string.repeat_one else R.string.repeat_off)
+            var repeatButton: Button? = findViewById(R.id.repeat)
+            if (repeatButton != null) {
+                repeatButton.setText(if (repeat == 1) R.string.repeat_all else if (repeat == 2) R.string.repeat_one else R.string.repeat_off)
+            }
             paintHalt()
             if (playing) {
                 askCapture()
@@ -3406,7 +3415,7 @@ open class MainActivity : Activity() {
     }
     private fun chooseMix(sec: Int) {
         prefs!!.edit().putInt("mixSec", sec).putBoolean("mix", true).apply()
-        var box: CompoundButton = findViewById(R.id.cb_mix)
+        var box: CompoundButton? = findViewById(R.id.cb_mix)
         if (box != null && !box.isChecked()) {
             box.setChecked(true)
         }
@@ -3432,14 +3441,10 @@ open class MainActivity : Activity() {
         }
     }
     private fun paintHalt() {
-        if (!settingsReady) {
+        var halt: CompoundButton? = findViewById(R.id.cb_halt)
+        if (halt == null) {
             return
         }
-        var box: View = findViewById(R.id.cb_halt)
-        if (!(box is CompoundButton)) {
-            return
-        }
-        var halt: CompoundButton = box as CompoundButton
         var armed: Boolean = prefs!!.getBoolean("haltOnce", false)
         if (halt.isChecked() != armed) {
             halt.setChecked(armed)
@@ -3450,8 +3455,11 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        var box: LinearLayout = findViewById(R.id.fault_box)
+        var box: LinearLayout? = findViewById(R.id.fault_box)
         var name: String = player!!.faultName()
+        if (box == null) {
+            return
+        }
         if (name.isEmpty()) {
             if (box.getVisibility() !== View.GONE) {
                 box.setVisibility(View.GONE)
@@ -3890,16 +3898,15 @@ open class MainActivity : Activity() {
         watchPhrase(R.id.phrase_prev, "phrasePrev")
     }
     private fun watchPhrase(id: Int, key: String) {
-        var view: View = findViewById(id)
-        if (!(view is EditText)) {
+        var field: EditText? = findViewById(id)
+        if (field == null) {
             return
         }
-        if (view.getTag(id) != null) {
+        if (field.getTag(id) != null) {
             return
         }
-        view.setTag(id, true)
-        var field: EditText = view as EditText
-        field.setText(prefs!!.getString(key, ""))
+        field.setTag(id, true)
+        field.setText(prefs!!.getString(key, "") ?: "")
         field.addTextChangedListener(object : TextWatcher {
     override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
     }
@@ -5348,6 +5355,9 @@ open class MainActivity : Activity() {
         }
         if (stateView == null) {
             stateView = findViewById(R.id.state)
+        }
+        if (stateView == null) {
+            return
         }
         if (stateBg == null) {
             stateBg = GradientDrawable()

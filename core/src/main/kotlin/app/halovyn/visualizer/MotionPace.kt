@@ -54,10 +54,12 @@ object MotionPace {
         }
         return if (enter) "standard.decelerate" else "standard.accelerate"
     }
-    @JvmStatic fun css(curve: FloatArray): String {
-        return "cubic-bezier(" + num(curve[0]) + ", " + num(curve[1]) + ", " + num(curve[2]) + ", " + num(curve[3]) + ")"
+    @JvmStatic fun css(curve: FloatArray?): String {
+        var safe: FloatArray = four(curve)
+        return "cubic-bezier(" + num(safe[0]) + ", " + num(safe[1]) + ", " + num(safe[2]) + ", " + num(safe[3]) + ")"
     }
-    @JvmStatic fun at(curve: FloatArray, x: Float): Float {
+    @JvmStatic fun at(curve: FloatArray?, x: Float): Float {
+        var safe: FloatArray = four(curve)
         if (x <= 0f) {
             return 0f
         }
@@ -66,8 +68,8 @@ object MotionPace {
         }
         var t: Float = x
         for (i in 0 until 8) {
-            var guess: Float = axis(t, curve[0], curve[2])
-            var slope: Float = slope(t, curve[0], curve[2])
+            var guess: Float = axis(t, safe[0], safe[2])
+            var slope: Float = slope(t, safe[0], safe[2])
             if (Math.abs(slope) < 0.00001f) {
                 break
             }
@@ -79,10 +81,16 @@ object MotionPace {
                 t = 1f
             }
         }
-        return axis(t, curve[1], curve[3])
+        return axis(t, safe[1], safe[3])
     }
-    @JvmStatic fun percent(curve: FloatArray): Int {
+    @JvmStatic fun percent(curve: FloatArray?): Int {
         return Math.round(at(curve, 0.5f) * 100f)
+    }
+    @JvmStatic private fun four(curve: FloatArray?): FloatArray {
+        if (curve != null && curve.size >= 4) {
+            return curve
+        }
+        return LINEAR
     }
     @JvmStatic private fun axis(t: Float, c1: Float, c2: Float): Float {
         var u: Float = 1f - t

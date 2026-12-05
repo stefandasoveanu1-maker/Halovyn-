@@ -366,6 +366,7 @@ object SessionStateTest {
         check(rows.size > 0 && MainBudget.click(took), "fir principal")
         check(PipFit.legal(16, 9) && PipFit.legal(4, 3) && !PipFit.legal(1, 8) && !PipFit.legal(0, 9), "raport fereastra")
         check(PipFit.width(411) == 16 && PipFit.height(411) == 9 && PipFit.width(840) == 4 && PipFit.height(840) == 3, "pixel si ecran lat")
+        DepthTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {

@@ -24,7 +24,7 @@ save() {
 }
 
 : > "$STATUS"
-note "Halovyn 1.9.0 cod 82"
+note "Halovyn 1.9.0 cod 81"
 note "Data: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 note "Mod: $MODE"
 DAY=$(date -u +%d)
@@ -62,7 +62,7 @@ if [ -f "$ROOT/ci/baseline.txt" ]; then
   set -- $(cat "$ROOT/ci/baseline.txt")
 fi
 if [ -d core/src/main/kotlin ]; then
-  if ! GRADLE="$GRADLE_BIN" sh "$ROOT/ci/gradle-retry.sh" :app:checkQueueFilterTest :app:checkPaceContractTest --no-daemon > "$ROOT/ci/test.out" 2>&1; then
+  if ! GRADLE="$GRADLE_BIN" sh "$ROOT/ci/gradle-retry.sh" :core:checkRules :app:checkQueueFilterTest :app:checkPaceContractTest --no-daemon > "$ROOT/ci/test.out" 2>&1; then
     note "Teste: eșuat"
     note "Detaliu: $(tail -n 1 "$ROOT/ci/test.out" 2>/dev/null || echo necunoscut)"
     save
@@ -134,7 +134,7 @@ note "$TELEFON"
 note "Durată teste: $((END - START)) s"
 if [ -d /workspace/folder ]; then
   {
-    echo "Halovyn 1.9.0 cod 82"
+    echo "Halovyn 1.9.0 cod 81"
     echo "Data: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
     echo "$BAT"
     echo "$CURENT"

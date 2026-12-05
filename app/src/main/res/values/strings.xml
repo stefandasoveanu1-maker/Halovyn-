@@ -694,5 +694,11 @@
     <string name="d_remove">Scoate piesa din listă. Fișierul rămâne pe telefon.</string>
     <string name="d_pl_open_row">Adaugă piesele din lista aceasta în coadă.</string>
     <string name="d_pl_delete_row">Șterge lista aceasta. Melodiile rămân pe telefon.</string>
+    <string name="crash_title">Halovyn s-a oprit</string>
+    <string name="crash_body">Mai jos este eroarea. Apasă Copiază sau Trimite și dă-o mai departe ca să poată fi reparată.</string>
+    <string name="crash_copy">Copiază</string>
+    <string name="crash_copied">Eroarea a fost copiată.</string>
+    <string name="crash_share">Trimite</string>
+    <string name="crash_restart">Repornește</string>
 </resources>
 

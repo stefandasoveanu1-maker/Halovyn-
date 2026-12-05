@@ -357,6 +357,12 @@ open class MainActivity : Activity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (ownsPlayback() && savedInstanceState == null && CrashCatch.last(this).isNotEmpty()) {
+            try {
+                startActivity(Intent(this, CrashActivity::class.java))
+            } catch (ignored: RuntimeException) {
+            }
+        }
         if (Build.VERSION.SDK_INT >= 33) {
             try {
                 getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackInvoked)

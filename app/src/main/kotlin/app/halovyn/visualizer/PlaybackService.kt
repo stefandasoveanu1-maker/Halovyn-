@@ -2006,7 +2006,17 @@ class PlaybackService : Service() {
         this.aac!!.spatialOff(this.prefs!!.getBoolean(PrefKeys.SPATIAL_OFF, false))
         this.ears(this.sleepGain)
         this.aac!!.volume(this.mixEars[0], this.mixEars[1])
-        this.aac!!.start(this as Context, this.tracks.get(this.index), { this.handler.post(this::onAacEnd) }, { this.handler.post(this::onAacError) })
+        // Un sfârșit/o eroare întârziată de la piesa anterioară nu are voie să sară piesa curentă.
+        var token: Int = this.playGeneration
+        this.aac!!.start(this as Context, this.tracks.get(this.index), { this.handler.post({
+    if (token == this.playGeneration) {
+        this.onAacEnd()
+    }
+}) }, { this.handler.post({
+    if (token == this.playGeneration) {
+        this.onAacError()
+    }
+}) })
         this.loading = false
         this.handler.removeCallbacks(this.loadWatch)
         this.clearFaultIfCurrent()

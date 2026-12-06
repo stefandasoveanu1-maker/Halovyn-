@@ -2,8 +2,8 @@
 """Rezumatul catalogului de dispozitive din Google Play Console (ci/dispozitive/catalog.csv).
 
 Scrie ci/dispozitive/rezumat.md: grupele de telefoane pe care aplicația trebuie să meargă
-(versiuni Android, producători, doar 32 de biți, memorie puțină, ecrane mici, tablete, TV,
-Android Go etc.). Sarcina de fiecare seară îl citește ca listă de verificare.
+(versiuni Android, producători, doar 32 de biți, memorie puțină, ecrane mici, tablete,
+Android Go etc.). Aplicația este doar pentru telefoane și tablete: celelalte rânduri se ignoră.. Sarcina de fiecare seară îl citește ca listă de verificare.
 Rulare: python3 ci/dispozitive/rezumat.py
 """
 import collections
@@ -44,7 +44,7 @@ def dens(text):
 
 
 def main():
-    rows = list(csv.DictReader(open(CATALOG, encoding="utf-8")))
+    rows = [r for r in csv.DictReader(open(CATALOG, encoding="utf-8")) if r.get("Form Factor") in ("Phone", "Tablet")]
     form = collections.Counter(r["Form Factor"] or "necunoscut" for r in rows)
     maker = collections.Counter(r["Manufacturer"] or "necunoscut" for r in rows)
     sdk = collections.Counter()
@@ -88,9 +88,9 @@ def main():
     out.append("- Telefoane cu latura mică a ecranului < 540 px: **%d**" % len(smallscr))
     out.append("- Densitate ≤ 160 dpi (ldpi/mdpi): **%d**" % len(lowdpi))
     out.append("- Doar OpenGL ES 2.x: **%d**" % len(gles2))
-    out.append("- Doar x86 (fără ARM, ex. Chromebook/PC): **%d**" % len(x86))
+    out.append("- Doar x86 (fără ARM): **%d**" % len(x86))
     out.append("- Rămase pe Android 7.x (API ≤ 25): **%d**" % len(oldest))
-    out.append("- TV (fără ecran tactil, telecomandă): **%d**; Auto: **%d**; Desktop/PC: **%d**\n" % (form.get("TV", 0), form.get("Android Automotive", 0), form.get("Desktop", 0) + form.get("Google Play Games on PC", 0)))
+    out.append("")
     out.append("## Producători (cele mai multe modele)\n")
     for k, v in maker.most_common(40):
         out.append("- %s: %d" % (k, v))

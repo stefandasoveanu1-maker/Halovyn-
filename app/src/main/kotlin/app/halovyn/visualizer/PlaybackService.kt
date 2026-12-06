@@ -1343,6 +1343,7 @@ class PlaybackService : Service() {
                 }
         }
     } catch (exception: Exception) {
+        android.util.Log.w("Halovyn", "biblioteca nu a putut fi citită: " + exception)
     }
     this.handler.post({ 
     var added: Int = 0
@@ -4655,8 +4656,14 @@ class PlaybackService : Service() {
             } catch (ignored: Exception) {
             }
         }
+        // Durata lipsește (NULL sau 0) pentru piesele încă nescanate: pe Android 11+ un fișier abia
+        // descărcat, copiat sau primit prin Bluetooth intră în MediaStore fără durată, iar unele
+        // scanere de producător (Huawei, Xiaomi) o lasă goală. Înainte, „duration>5000” le ascundea
+        // din bibliotecă. Le primim, dar fără sonerii, notificări și alarme (coloane prezente de la API 1).
         @JvmStatic private fun musicWhere(): String {
-            return "(is_music!=0 OR mime_type IN ('audio/flac','audio/x-flac','application/flac','application/x-flac','audio/wav','audio/x-wav','audio/aiff','audio/x-aiff','audio/alac')) AND duration>5000"
+            return "(is_music!=0 OR mime_type IN ('audio/flac','audio/x-flac','application/flac','application/x-flac','audio/wav','audio/x-wav','audio/aiff','audio/x-aiff','audio/alac'))" +
+                " AND (duration>5000 OR ((duration IS NULL OR duration<=0)" +
+                " AND (is_ringtone IS NULL OR is_ringtone=0) AND (is_notification IS NULL OR is_notification=0) AND (is_alarm IS NULL OR is_alarm=0)))"
         }
         @JvmStatic private fun kindOf(name: String): String {
             var dot: Int = name.lastIndexOf('.')

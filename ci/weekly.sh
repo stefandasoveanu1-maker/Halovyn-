@@ -85,6 +85,11 @@ if [ "$MIC_COUNT" != 1 ] || grep -q "FOREGROUND_SERVICE_MICROPHONE" "$ROOT/app/s
   save
   exit 1
 fi
+if grep -qE "LEANBACK|android:banner=|android.hardware.type.(automotive|television|pc)" "$ROOT/app/src/main/AndroidManifest.xml" || ! grep -q 'android.hardware.touchscreen" android:required="true"' "$ROOT/app/src/main/AndroidManifest.xml"; then
+  note "Dispozitive: aplicația trebuie să rămână doar pentru telefoane și tablete"
+  save
+  exit 1
+fi
 END=$(date +%s)
 note "Teste: ok"
 PROF="$(grep '^Profil:' "$ROOT/ci/test.out" | tail -n 1 || true)"

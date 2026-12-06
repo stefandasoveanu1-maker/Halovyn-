@@ -10,3 +10,6 @@ Pornire mai sigură după instalarea sau actualizarea din Google Play.
 - Reparată o blocare la mutarea în jos a pieselor selectate din listă.
 - Prima deschidere după instalare sau actualizare este mai rapidă: aplicația are acum un profil de pornire, astfel încât codul de pornire e compilat dinainte (și la instalarea din APK), ceea ce ajută mai ales pe telefoanele lente pe 32 de biți.
 - Fiecare versiune nouă este verificată automat pe toate versiunile de Android suportate, de la Android 7.0 la Android 17 (14 versiuni, în paralel), cu instalare curată, instalare ca din Google Play și actualizare.
+- Aplicația este acum disponibilă doar pentru telefoane și tablete (nu mai apare pe televizoare și pe PC-urile fără ecran tactil).
+- Pe telefoanele și tabletele folosite cu tastatură, butonul ales cu săgețile sau Tab este înconjurat acum de un inel vizibil, pe toate ecranele, inclusiv în setări.
+- Piesele abia descărcate, copiate sau primite prin Bluetooth apar acum imediat în bibliotecă, chiar dacă telefonul nu le-a scanat încă durata (mai ales pe Android 11 și pe unele telefoane Huawei și Xiaomi). Soneriile, notificările și alarmele rămân în continuare în afara listei.

@@ -372,6 +372,7 @@ open class MainActivity : Activity() {
             dressButtons(findViewById(android.R.id.content))
             fitWindow()
             fitBars()
+            ringOnFocus()
         } catch (failed: Throwable) {
             var plain: TextView = TextView(this)
             plain.setText("Halovyn")
@@ -805,6 +806,23 @@ open class MainActivity : Activity() {
         }
         prefs!!.edit().putBoolean("askedNotes", true).apply()
         ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTES)
+    }
+    // Pe telefoanele și tabletele folosite cu tastatură (sau cu accesibilitatea prin comutatoare)
+    // nu se vedea ce buton e ales: fundalurile butoanelor nu au stare de focus. Prima dată când un
+    // element primește focusul din taste, îi punem un inel care apare doar cât timp e ales. Acoperă
+    // și butoanele create din cod (ecou, liste) și pagina de setări. Atingerea nu e afectată.
+    private fun ringOnFocus() {
+        try {
+            getWindow().getDecorView().getViewTreeObserver().addOnGlobalFocusChangeListener({ _, now ->
+                if (now != null && !now.isInTouchMode() && now.getForeground() == null && now !is android.widget.EditText) {
+                    try {
+                        now.setForeground(getDrawable(R.drawable.focus_ring))
+                    } catch (ignored: Throwable) {
+                    }
+                }
+            })
+        } catch (ignored: Throwable) {
+        }
     }
     private fun dressButtons(root: View?) {
         if (root == null) {

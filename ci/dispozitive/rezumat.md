@@ -6,99 +6,93 @@ Aplicația trebuie să se deschidă, să nu cadă, să nu se blocheze și să re
 
 ## Total
 
-- Dispozitive în catalog: **22890**
+- Dispozitive în catalog: **19656**
 - Phone: 12703
 - Tablet: 6953
-- TV: 3119
-- Desktop: 77
-- Android Automotive: 30
-- necunoscut: 7
-- Google Play Games on PC: 1
 
 ## Versiuni Android (API → nr. de modele care o rulează)
 
 - API 23: 3
-- API 24: 942
-- API 25: 436
-- API 26: 357
-- API 27: 1886
-- API 28: 1893
-- API 29: 2435
-- API 30: 4002
-- API 31: 1790
-- API 32: 86
-- API 33: 2453
-- API 34: 3590
-- API 35: 2013
-- API 36: 2133
-- API 37: 352
+- API 24: 929
+- API 25: 418
+- API 26: 274
+- API 27: 1885
+- API 28: 1569
+- API 29: 2294
+- API 30: 2716
+- API 31: 1530
+- API 32: 70
+- API 33: 2407
+- API 34: 2421
+- API 35: 2006
+- API 36: 2132
+- API 37: 347
 
 Cea mai nouă versiune din catalog: API 37.
 
 ## Grupe de risc (verificate la fiecare schimbare)
 
-- Doar 32 de biți (fără arm64/x86_64): **8609** modele
-- Memorie ≤ 2 GB: **7375** (≤ 1 GB, Android Go: **2465**)
+- Doar 32 de biți (fără arm64/x86_64): **5473** modele
+- Memorie ≤ 2 GB: **4955** (≤ 1 GB, Android Go: **1875**)
 - Telefoane cu latura mică a ecranului < 540 px: **1755**
-- Densitate ≤ 160 dpi (ldpi/mdpi): **2474**
-- Doar OpenGL ES 2.x: **1572**
-- Doar x86 (fără ARM, ex. Chromebook/PC): **10**
-- Rămase pe Android 7.x (API ≤ 25): **1355**
-- TV (fără ecran tactil, telecomandă): **3119**; Auto: **30**; Desktop/PC: **78**
+- Densitate ≤ 160 dpi (ldpi/mdpi): **2371**
+- Doar OpenGL ES 2.x: **953**
+- Doar x86 (fără ARM): **6**
+- Rămase pe Android 7.x (API ≤ 25): **1329**
 
 ## Producători (cele mai multe modele)
 
-- Samsung: 860
-- Vivo: 446
-- Oppo: 419
-- ZTE: 402
+- Samsung: 855
+- Vivo: 443
+- Oppo: 418
+- ZTE: 398
 - Tecno: 337
-- Sony: 306
-- Motorola: 272
+- Sony: 281
 - Blackview: 261
 - Doogee: 255
-- Infinix: 244
-- Sharp: 242
+- Motorola: 254
+- Infinix: 238
 - Blu: 227
-- Lenovo: 227
-- Itel: 216
+- Lenovo: 222
 - Oukitel: 210
-- realme: 205
-- TCL: 197
-- Xiaomi: 183
+- Itel: 207
+- realme: 199
+- Sharp: 188
 - Teclast: 182
-- Redmi: 181
+- Redmi: 179
 - Ulefone: 166
+- TCL: 165
+- Xiaomi: 149
 - LGE: 143
 - Sky Devices: 141
-- Nokia: 137
-- Acer: 133
-- KTCtv: 133
-- Multilaser: 130
 - TCT (Alcatel): 128
+- Nokia: 126
 - Huawei: 125
+- Multilaser: 125
 - Lava: 122
-- OnePlus: 121
 - HTC: 120
 - Umidigi: 120
-- Hisense: 117
-- Walton: 113
-- Honor: 112
+- OnePlus: 116
 - BQru: 111
+- Honor: 111
+- Acer: 110
 - Pritom: 109
-- Hyundai: 107
-- Asus: 106
+- Cubot: 101
+- Hisense: 99
+- Walton: 99
+- Asus: 98
+- DEXP: 97
 
 ## Familii de interfață (modele)
 
-- Xiaomi / Redmi / POCO (HyperOS, MIUI): 443
-- Samsung (One UI): 860
-- Huawei / Honor (adesea fără Google): 237
-- OPPO / realme / OnePlus (ColorOS): 814
-- vivo / iQOO (Funtouch, OriginOS): 545
-- Motorola: 272
-- Nokia / HMD: 153
-- Tecno / Infinix / itel (HiOS, XOS): 797
+- Xiaomi / Redmi / POCO (HyperOS, MIUI): 407
+- Samsung (One UI): 855
+- Huawei / Honor (adesea fără Google): 236
+- OPPO / realme / OnePlus (ColorOS): 800
+- vivo / iQOO (Funtouch, OriginOS): 542
+- Motorola: 254
+- Nokia / HMD: 142
+- Tecno / Infinix / itel (HiOS, XOS): 782
 
 ## Telefoane raportate de proprietar
 

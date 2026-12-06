@@ -60,10 +60,65 @@ until adb shell content query --uri content://media/external/audio/media --proje
   fi
   sleep 1
 done
+# Pe Android 11 (API 30), „adb push” lasă fișierul marcat permanent „în curs” (is_pending=1), iar
+# Android ascunde de celelalte aplicații fișierele în curs. Pe un telefon real, descărcarea sau
+# copierea terminată îl marchează gata; facem la fel aici (shell este proprietarul fișierului).
+if [ "$REDARE" = ok ] && adb shell content query --uri content://media/external/audio/media --projection _display_name:is_pending 2>/dev/null | tr -d '\r' | grep halovyn-proba | grep -q "is_pending=1"; then
+  echo "Piesa de probă era „în curs” (is_pending=1); o marchez gata, ca după o copiere terminată"
+  # Android 11 refuză modificarea pe toată colecția; o facem pe adresa exactă a piesei.
+  ID=$(adb shell content query --uri content://media/external/audio/media --projection _id:_display_name 2>/dev/null | tr -d '\r' | grep halovyn-proba | sed -n 's/.*_id=\([0-9]*\).*/\1/p' | head -n 1)
+  if [ -n "$ID" ]; then
+    adb shell content update --uri "content://media/external/audio/media/$ID" --bind is_pending:i:0 || true
+  fi
+  sleep 2
+  # Dacă tot e „în curs”, o copiem din nou printr-o copiere obișnuită (cp), care se închide normal.
+  if adb shell content query --uri content://media/external/audio/media --projection _display_name:is_pending 2>/dev/null | tr -d '\r' | grep halovyn-proba | grep -q "is_pending=1"; then
+    echo "Piesa e tot „în curs”; o copiez din nou cu cp"
+    adb push "$OUT/halovyn-proba.wav" /data/local/tmp/halovyn-proba.wav >/dev/null
+    adb shell rm -f /sdcard/Music/halovyn-proba.wav
+    sleep 2
+    adb shell cp /data/local/tmp/halovyn-proba.wav /sdcard/Music/halovyn-proba.wav
+  fi
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/halovyn-proba.wav >/dev/null 2>&1 || true
+  sleep 3
+fi
+
+# Pe Android 11+ fișierul copiat intră întâi în MediaStore fără scanare (fără durată, uneori „în
+# curs” și văzut doar de shell). Așteptăm scanarea completă, ca aplicația să vadă piesa ca un
+# utilizator care și-a copiat muzica pe telefon.
+if [ "$REDARE" = ok ]; then
+  i=0
+  until adb shell content query --uri content://media/external/audio/media --projection _display_name --where "duration\>0" 2>/dev/null | grep -q halovyn-proba; do
+    i=$((i + 1))
+    if [ "$i" -ge 45 ]; then
+      echo "Piesa de probă nu are încă durată în biblioteca media (continui)"
+      break
+    fi
+    [ $((i % 10)) -eq 1 ] && adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/halovyn-proba.wav >/dev/null 2>&1
+    sleep 1
+  done
+fi
+
+# Coloanele piesei de probă din MediaStore, pentru diagnostic.
+biblioteca() {
+  adb shell content query --uri content://media/external/audio/media --projection _id:_display_name:mime_type:duration:is_music:is_pending:is_ringtone:is_notification:is_alarm 2>&1 | tr -d '\r' | grep halovyn-proba || echo "(rândul nu e vizibil pentru shell)"
+}
 
 if [ "$REDARE" = ok ]; then
   echo "Redare: pun piesa de probă în coadă"
+  biblioteca
   PROBA=$(adb shell am start -W -n "$PKG/.ProbeActivity" 2>&1 | tr -d '\r')
+  # Dacă biblioteca nu era încă gata, proba mai încearcă de două ori.
+  for retry in 1 2; do
+    sleep 3
+    if adb logcat -d -s HalovynProbe:I 2>/dev/null | tr -d '\r' | tail -n 1 | grep -q "piese adăugate: 0"; then
+      echo "Redare: proba n-a găsit piesa, reîncerc ($retry)"
+      sleep 5
+      adb shell am start -W -n "$PKG/.ProbeActivity" >/dev/null 2>&1
+    else
+      break
+    fi
+  done
   if echo "$PROBA" | grep -qiE "does not exist|Error type 3|unable to resolve" && ! echo "$APK" | grep -q debug; then
     # ProbeActivity există doar în APK-ul debug; APK-ul de lansare nu o are.
     # Redarea e verificată pe fiecare PR cu APK-ul debug; aici verificăm doar pornirea și căderile.
@@ -73,6 +128,7 @@ if [ "$REDARE" = ok ]; then
     echo "Redare: piesa rulează"
   else
     echo "Redare: piesa nu a pornit (stare: $(stare))"
+    biblioteca
     REDARE=esuat
   fi
 fi

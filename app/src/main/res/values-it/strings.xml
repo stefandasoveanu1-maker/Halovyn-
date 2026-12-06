@@ -684,4 +684,5 @@
     <string name="d_remove">Rimuove la traccia dall\'elenco. Il file rimane sul telefono.</string>
     <string name="d_pl_open_row">Aggiunge le tracce da questo elenco alla coda.</string>
     <string name="d_pl_delete_row">Elimina questo elenco. Le canzoni restano sul telefono.</string>
+    <string name="perm_blocked">L\'autorizzazione è disattivata per Halovyn. Apri Impostazioni, poi Autorizzazioni, e scegli Consenti.</string>
 </resources>

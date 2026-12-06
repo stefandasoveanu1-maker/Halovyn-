@@ -684,4 +684,5 @@
     <string name="d_remove">ამოიღებს ტრეკს სიიდან. ფაილი რჩება ტელეფონზე.</string>
     <string name="d_pl_open_row">ამ სიიდან ტრეკებს ამატებს რიგში.</string>
     <string name="d_pl_delete_row">შლის ამ სიას. სიმღერები ტელეფონზე რჩება.</string>
+    <string name="perm_blocked">Halovyn-ის ნებართვა გამორთულია. გახსენით პარამეტრები, შემდეგ ნებართვები და აირჩიეთ დაშვება.</string>
 </resources>

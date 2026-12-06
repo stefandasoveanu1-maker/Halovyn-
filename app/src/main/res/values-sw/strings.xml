@@ -684,4 +684,5 @@
     <string name="d_remove">Huondoa wimbo kutoka kwenye orodha. Faili inabaki kwenye simu.</string>
     <string name="d_pl_open_row">Huongeza nyimbo kutoka kwenye orodha hii hadi kwenye foleni.</string>
     <string name="d_pl_delete_row">Inafuta orodha hii. Nyimbo hukaa kwenye simu.</string>
+    <string name="perm_blocked">Ruhusa imezimwa kwa Halovyn. Fungua Mipangilio, kisha Ruhusa, na uchague Ruhusu.</string>
 </resources>

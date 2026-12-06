@@ -684,4 +684,5 @@
     <string name="d_remove">Уклања нумеру са листе. Фајл остаје на телефону.</string>
     <string name="d_pl_open_row">Додаје нумере са ове листе у ред чекања.</string>
     <string name="d_pl_delete_row">Брише ову листу. Песме остају на телефону.</string>
+    <string name="perm_blocked">Дозвола је искључена за Halovyn. Отворите Подешавања, затим Дозволе, и изаберите Дозволи.</string>
 </resources>

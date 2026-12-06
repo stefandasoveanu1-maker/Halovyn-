@@ -684,4 +684,5 @@
     <string name="d_remove">Fjarlægir lagið af listanum. Skráin er áfram í símanum.</string>
     <string name="d_pl_open_row">Bætir lögunum af þessum lista við röðina.</string>
     <string name="d_pl_delete_row">Eyðir þessum lista. Lögin haldast í símanum.</string>
+    <string name="perm_blocked">Heimildin er óvirk fyrir Halovyn. Opnaðu Stillingar, síðan Heimildir, og veldu Leyfa.</string>
 </resources>

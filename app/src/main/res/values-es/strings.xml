@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">Agrega las pistas de esta lista a la cola.</string>
     <string name="d_pl_delete_row">Elimina esta lista. Las canciones se quedan en el teléfono.</string>
     <string name="wizard_pick">Marque un idioma en la lista. La lista es alfabética. Puedes cambiarlo más tarde desde el botón Idioma.</string>
+    <string name="perm_blocked">El permiso está desactivado para Halovyn. Abre Ajustes, luego Permisos, y elige Permitir.</string>
 </resources>

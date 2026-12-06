@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">Bu listedeki parçaları sıraya ekler.</string>
     <string name="d_pl_delete_row">Bu listeyi siler. Şarkılar telefonda kalıyor.</string>
     <string name="wizard_pick">Listeden bir dili işaretleyin. Liste alfabetiktir. Daha sonra Dil butonundan değiştirebilirsiniz.</string>
+    <string name="perm_blocked">Halovyn için izin kapalı. Ayarlar\'ı, ardından İzinler\'i açın ve İzin ver\'i seçin.</string>
 </resources>

@@ -684,4 +684,5 @@
     <string name="d_remove">ເອົາການຕິດຕາມອອກຈາກບັນຊີລາຍຊື່. ໄຟລ໌ຍັງຄົງຢູ່ໃນໂທລະສັບ.</string>
     <string name="d_pl_open_row">ເພີ່ມເພງຈາກລາຍການນີ້ໃສ່ຄິວ.</string>
     <string name="d_pl_delete_row">ລຶບລາຍຊື່ນີ້. ເພງຢູ່ໃນໂທລະສັບ.</string>
+    <string name="perm_blocked">ການອະນຸຍາດສຳລັບ Halovyn ຖືກປິດຢູ່. ເປີດການຕັ້ງຄ່າ, ຈາກນັ້ນການອະນຸຍາດ, ແລ້ວເລືອກອະນຸຍາດ.</string>
 </resources>

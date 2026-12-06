@@ -684,4 +684,5 @@
     <string name="d_remove">Uklanja pjesmu s popisa. Datoteka ostaje na telefonu.</string>
     <string name="d_pl_open_row">Dodaje pjesme s ovog popisa u red čekanja.</string>
     <string name="d_pl_delete_row">Briše ovaj popis. Pjesme ostaju na telefonu.</string>
+    <string name="perm_blocked">Dopuštenje je isključeno za Halovyn. Otvorite Postavke, zatim Dopuštenja, i odaberite Dopusti.</string>
 </resources>

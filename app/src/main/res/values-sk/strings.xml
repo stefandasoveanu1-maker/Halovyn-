@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">Pridá skladby z tohto zoznamu do frontu.</string>
     <string name="d_pl_delete_row">Vymaže tento zoznam. Pesničky zostávajú v telefóne.</string>
     <string name="wizard_pick">Zaškrtnite jeden jazyk v zozname. Zoznam je abecedný. Neskôr ho môžete zmeniť pomocou tlačidla Jazyk.</string>
+    <string name="perm_blocked">Povolenie je pre Halovyn vypnuté. Otvorte Nastavenia, potom Povolenia, a zvoľte Povoliť.</string>
 </resources>

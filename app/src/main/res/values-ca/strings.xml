@@ -684,4 +684,5 @@
     <string name="d_remove">Elimina la pista de la llista. El fitxer es manté al telèfon.</string>
     <string name="d_pl_open_row">Afegeix les pistes d\'aquesta llista a la cua.</string>
     <string name="d_pl_delete_row">Esborra aquesta llista. Les cançons es queden al telèfon.</string>
+    <string name="perm_blocked">El permís està desactivat per a Halovyn. Obre Configuració, després Permisos, i tria Permet.</string>
 </resources>

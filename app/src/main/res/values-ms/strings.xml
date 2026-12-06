@@ -684,4 +684,5 @@
     <string name="d_remove">Mengalih keluar trek daripada senarai. Fail kekal di telefon.</string>
     <string name="d_pl_open_row">Menambahkan trek dari senarai ini ke baris gilir.</string>
     <string name="d_pl_delete_row">Memadamkan senarai ini. Lagu-lagu kekal di telefon.</string>
+    <string name="perm_blocked">Kebenaran dimatikan untuk Halovyn. Buka Tetapan, kemudian Kebenaran, dan pilih Benarkan.</string>
 </resources>

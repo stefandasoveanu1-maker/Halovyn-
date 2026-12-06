@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">إضافة المسارات من هذه القائمة إلى قائمة الانتظار.</string>
     <string name="d_pl_delete_row">يحذف هذه القائمة. الأغاني تبقى على الهاتف.</string>
     <string name="wizard_pick">حدد لغة واحدة في القائمة. القائمة أبجدية. يمكنك تغييره لاحقًا من زر اللغة.</string>
+    <string name="perm_blocked">الإذن متوقف لتطبيق Halovyn. افتح الإعدادات، ثم الأذونات، واختر السماح.</string>
 </resources>

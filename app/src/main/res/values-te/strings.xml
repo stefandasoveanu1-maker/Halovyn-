@@ -684,4 +684,5 @@
     <string name="d_remove">జాబితా నుండి ట్రాక్‌ను తొలగిస్తుంది. ఫైల్ ఫోన్‌లోనే ఉంటుంది.</string>
     <string name="d_pl_open_row">ఈ జాబితా నుండి ట్రాక్‌లను క్యూకి జోడిస్తుంది.</string>
     <string name="d_pl_delete_row">ఈ జాబితాను తొలగిస్తుంది. పాటలు ఫోన్‌లోనే ఉంటాయి.</string>
+    <string name="perm_blocked">Halovyn కోసం అనుమతి ఆఫ్‌లో ఉంది. సెట్టింగ్‌లను తెరిచి, ఆపై అనుమతులు, అనుమతించు ఎంచుకోండి.</string>
 </resources>

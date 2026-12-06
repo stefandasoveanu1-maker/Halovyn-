@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">Tilføjer numrene fra denne liste til køen.</string>
     <string name="d_pl_delete_row">Sletter denne liste. Sangene bliver på telefonen.</string>
     <string name="wizard_pick">Sæt kryds i ét sprog på listen. Listen er alfabetisk. Du kan ændre det senere fra knappen Sprog.</string>
+    <string name="perm_blocked">Tilladelsen er slået fra for Halovyn. Åbn Indstillinger, derefter Tilladelser, og vælg Tillad.</string>
 </resources>

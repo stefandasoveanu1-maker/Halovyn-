@@ -684,4 +684,5 @@
     <string name="d_remove">Trekni ro\'yxatdan o\'chiradi. Fayl telefonda qoladi.</string>
     <string name="d_pl_open_row">Bu roʻyxatdagi treklarni navbatga qoʻshadi.</string>
     <string name="d_pl_delete_row">Bu roʻyxatni oʻchiradi. Qo\'shiqlar telefonda qoladi.</string>
+    <string name="perm_blocked">Halovyn uchun ruxsat oʻchirilgan. Sozlamalarni, soʻng Ruxsatlarni oching va Ruxsat berishni tanlang.</string>
 </resources>

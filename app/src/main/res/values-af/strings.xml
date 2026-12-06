@@ -684,4 +684,5 @@
     <string name="d_remove">Verwyder die snit van die lys. Die lêer bly op die telefoon.</string>
     <string name="d_pl_open_row">Voeg die snitte van hierdie lys by die tou.</string>
     <string name="d_pl_delete_row">Vee hierdie lys uit. Die liedjies bly op die telefoon.</string>
+    <string name="perm_blocked">Die toestemming is vir Halovyn afgeskakel. Maak Instellings oop, dan Toestemmings, en kies Laat toe.</string>
 </resources>

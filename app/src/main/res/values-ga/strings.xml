@@ -684,4 +684,5 @@
     <string name="d_remove">Baineann sé an rian as an liosta. Fanann an comhad ar an bhfón.</string>
     <string name="d_pl_open_row">Cuireann sé na rianta ón liosta seo leis an scuaine.</string>
     <string name="d_pl_delete_row">Scrios an liosta seo. Fanann na hamhráin ar an fón íosluchtaigh.</string>
+    <string name="perm_blocked">Tá an cead múchta do Halovyn. Oscail Socruithe, ansin Ceadanna, agus roghnaigh Ceadaigh.</string>
 </resources>

@@ -684,4 +684,5 @@
     <string name="d_remove">ලැයිස්තුවෙන් ධාවන පථය ඉවත් කරයි. ගොනුව දුරකථනයේ පවතී.</string>
     <string name="d_pl_open_row">මෙම ලැයිස්තුවෙන් ධාවන පථ පෝලිමට එක් කරයි.</string>
     <string name="d_pl_delete_row">මෙම ලැයිස්තුව මකා දමයි. සිංදු තියෙන්නේ ෆෝන් එකේ.</string>
+    <string name="perm_blocked">Halovyn සඳහා අවසරය අක්‍රියයි. සැකසීම් විවෘත කර, පසුව අවසර, සහ ඉඩ දෙන්න තෝරන්න.</string>
 </resources>

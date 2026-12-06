@@ -684,4 +684,5 @@
     <string name="d_remove">Eltávolítja a számot a listáról. A fájl a telefonon marad.</string>
     <string name="d_pl_open_row">Hozzáadja a számokat a listáról a sorhoz.</string>
     <string name="d_pl_delete_row">Törli ezt a listát. A dalok a telefonban maradnak.</string>
+    <string name="perm_blocked">Az engedély ki van kapcsolva a Halovyn számára. Nyissa meg a Beállításokat, majd az Engedélyeket, és válassza az Engedélyezés lehetőséget.</string>
 </resources>

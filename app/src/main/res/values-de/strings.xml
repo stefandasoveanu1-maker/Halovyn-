@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">Fügt die Titel aus dieser Liste zur Warteschlange hinzu.</string>
     <string name="d_pl_delete_row">Löscht diese Liste. Die Lieder bleiben am Telefon.</string>
     <string name="wizard_pick">Markieren Sie eine Sprache in der Liste. Die Liste ist alphabetisch geordnet. Sie können die Sprache später über die Schaltfläche „Sprache“ ändern.</string>
+    <string name="perm_blocked">Die Berechtigung ist für Halovyn deaktiviert. Öffnen Sie Einstellungen, dann Berechtigungen, und wählen Sie Erlauben.</string>
 </resources>

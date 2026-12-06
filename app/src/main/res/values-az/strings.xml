@@ -684,4 +684,5 @@
     <string name="d_remove">Treki siyahıdan silir. Fayl telefonda qalır.</string>
     <string name="d_pl_open_row">Bu siyahıdan trekləri növbəyə əlavə edir.</string>
     <string name="d_pl_delete_row">Bu siyahını silir. Mahnılar telefonda qalır.</string>
+    <string name="perm_blocked">Halovyn üçün icazə söndürülüb. Ayarları, sonra İcazələri açın və İcazə ver seçin.</string>
 </resources>

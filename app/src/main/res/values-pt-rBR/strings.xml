@@ -684,4 +684,5 @@
     <string name="d_remove">Remove a faixa da lista. O arquivo permanece no telefone.</string>
     <string name="d_pl_open_row">Adiciona as faixas desta lista à fila.</string>
     <string name="d_pl_delete_row">Exclui esta lista. As músicas ficam no telefone.</string>
+    <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Configurações, depois Permissões, e escolha Permitir.</string>
 </resources>

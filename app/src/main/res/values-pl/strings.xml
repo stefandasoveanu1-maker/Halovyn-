@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">Dodaje utwory z tej listy do kolejki.</string>
     <string name="d_pl_delete_row">Usuwa tę listę. Piosenki pozostają w telefonie.</string>
     <string name="wizard_pick">Zaznacz jeden język na liście. Lista jest alfabetyczna. Możesz to zmienić później za pomocą przycisku Język.</string>
+    <string name="perm_blocked">Uprawnienie jest wyłączone dla Halovyn. Otwórz Ustawienia, potem Uprawnienia, i wybierz Zezwól.</string>
 </resources>

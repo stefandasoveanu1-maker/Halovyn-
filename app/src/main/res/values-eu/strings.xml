@@ -684,4 +684,5 @@
     <string name="d_remove">Pista zerrendatik kentzen du. Fitxategia telefonoan geratzen da.</string>
     <string name="d_pl_open_row">Zerrenda honetako ibilbideak ilaran gehitzen ditu.</string>
     <string name="d_pl_delete_row">Zerrenda hau ezabatzen du. Abestiak telefonoan geratzen dira.</string>
+    <string name="perm_blocked">Baimena desaktibatuta dago Halovyn-entzat. Ireki Ezarpenak, gero Baimenak, eta aukeratu Baimendu.</string>
 </resources>

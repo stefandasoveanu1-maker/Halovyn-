@@ -684,4 +684,5 @@
     <string name="d_remove">ដកបទចេញពីបញ្ជី។ ឯកសារនៅតែមាននៅលើទូរស័ព្ទ។</string>
     <string name="d_pl_open_row">បន្ថែមបទពីបញ្ជីនេះទៅជួរ។</string>
     <string name="d_pl_delete_row">លុបបញ្ជីនេះ។ បទ​ចម្រៀង​នៅ​លើ​ទូរសព្ទ។</string>
+    <string name="perm_blocked">ការអនុញ្ញាតត្រូវបានបិទសម្រាប់ Halovyn។ បើកការកំណត់ បន្ទាប់មកការអនុញ្ញាត ហើយជ្រើសរើសអនុញ្ញាត។</string>
 </resources>

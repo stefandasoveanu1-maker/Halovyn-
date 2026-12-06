@@ -684,4 +684,5 @@
     <string name="d_remove">Тректи тизмеден алып салат. Файл телефондо калат.</string>
     <string name="d_pl_open_row">Бул тизмедеги тректерди кезекке кошот.</string>
     <string name="d_pl_delete_row">Бул тизмени жок кылат. Ырлары телефондо калат.</string>
+    <string name="perm_blocked">Halovyn үчүн уруксат өчүрүлгөн. Жөндөөлөрдү, андан кийин Уруксаттарды ачып, Уруксат берүүнү тандаңыз.</string>
 </resources>

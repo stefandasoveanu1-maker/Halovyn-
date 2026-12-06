@@ -684,4 +684,5 @@
     <string name="d_remove">सूचीबाट ट्र्याक हटाउँछ। फाइल फोनमा रहन्छ।</string>
     <string name="d_pl_open_row">यो सूचीबाट पङ्क्तिमा ट्र्याकहरू थप्छ।</string>
     <string name="d_pl_delete_row">यो सूची मेटाउँछ। गीतहरू फोनमा रहन्छन्।</string>
+    <string name="perm_blocked">Halovyn का लागि अनुमति बन्द छ। सेटिङ खोल्नुहोस्, त्यसपछि अनुमतिहरू, र अनुमति दिनुहोस् छान्नुहोस्।</string>
 </resources>

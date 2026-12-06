@@ -788,7 +788,8 @@ open class MainActivity : Activity() {
             var bars: androidx.core.graphics.Insets = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             var navId: Int = getResources().getIdentifier("navigation_bar_height", "dimen", "android")
             var nav: Int = if (navId > 0) getResources().getDimensionPixelSize(navId) else dp(48)
-            var bottom: Int = Math.max(bars.bottom, nav)
+            var split: Boolean = isInMultiWindowMode()
+            var bottom: Int = BarPad.bottom(Build.VERSION.SDK_INT, bars.bottom, bars.left, bars.right, nav, split)
             view.setPadding(Math.max(0, bars.left), Math.max(0, bars.top), Math.max(0, bars.right), bottom)
             view.post(this::fitScroll)
             insets

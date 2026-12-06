@@ -391,6 +391,7 @@ object SessionStateTest {
         HintWrapTest.main(args)
         QueueRestoreTest.main(args)
         FaultLogTest.main(args)
+        BarPadTest.main(args)
         TongueWordsTest.main(args)
         TongueMatchTest.main(args)
         RestoreGuardTest.main(args)

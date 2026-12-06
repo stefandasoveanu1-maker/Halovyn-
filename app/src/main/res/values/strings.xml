@@ -130,6 +130,7 @@
     <string name="library_denied">Accesul la bibliotecă a fost oprit.</string>
     <string name="library_all">Toate piesele</string>
     <string name="library_pick">Alege albumul</string>
+    <string name="track_untitled">Piesă</string>
     <string name="sort_artist">Artist</string>
     <string name="forget">Uită locurile</string>
     <string name="forget_done">Locurile de continuare au fost șterse</string>

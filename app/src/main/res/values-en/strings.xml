@@ -129,6 +129,7 @@
     <string name="library_denied">Library access was denied.</string>
     <string name="library_all">All tracks</string>
     <string name="library_pick">Choose an album</string>
+    <string name="track_untitled">Track</string>
     <string name="sort_artist">Artist</string>
     <string name="forget">Forget places</string>
     <string name="forget_done">Resume places cleared</string>

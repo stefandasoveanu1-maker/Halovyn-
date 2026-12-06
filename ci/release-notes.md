@@ -13,3 +13,4 @@ Pornire mai sigură după instalarea sau actualizarea din Google Play.
 - Aplicația este acum disponibilă doar pentru telefoane și tablete (nu mai apare pe televizoare și pe PC-urile fără ecran tactil).
 - Pe telefoanele și tabletele folosite cu tastatură, butonul ales cu săgețile sau Tab este înconjurat acum de un inel vizibil, pe toate ecranele, inclusiv în setări.
 - Piesele abia descărcate, copiate sau primite prin Bluetooth apar acum imediat în bibliotecă, chiar dacă telefonul nu le-a scanat încă durata (mai ales pe Android 11 și pe unele telefoane Huawei și Xiaomi). Soneriile, notificările și alarmele rămân în continuare în afara listei.
+- Deschiderea aplicației nu mai pune notificarea de redare și cardul media în centrul de control când nu cânți nimic: acestea apar doar când pornește muzica. Prima deschidere e mai ușoară, mai ales pe Xiaomi/Redmi/POCO (HyperOS) și Samsung, iar după pauză aplicația nu se mai pune singură înapoi în prim-plan la redeschidere.

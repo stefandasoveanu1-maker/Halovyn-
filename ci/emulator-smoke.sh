@@ -22,6 +22,18 @@ adb shell am force-stop "$PKG"
 sleep 2
 start
 
+# Doar deschisă, fără muzică, aplicația nu trebuie să pună serviciul de redare în prim-plan
+# (notificare media și card în centrul de control la fiecare deschidere, greu pe HyperOS/MIUI).
+PRIMPLAN=ok
+adb shell dumpsys activity services "$PKG" | tr -d '\r' > "$OUT/servicii-pornire.txt" 2>/dev/null || true
+if grep -q "isForeground=true" "$OUT/servicii-pornire.txt"; then
+  echo "Pornire: serviciul de redare e în prim-plan fără muzică"
+  grep -B3 -A3 "isForeground=true" "$OUT/servicii-pornire.txt" | head -20
+  PRIMPLAN=rau
+else
+  echo "Pornire: serviciul de redare nu e în prim-plan fără muzică (ok)"
+fi
+
 # Starea sesiunii media a aplicației (3 = redă, 2 = pauză), din dumpsys media_session.
 # Android vechi scrie „state=3”, cel nou „state=PLAYING(3)”.
 stare() {
@@ -175,6 +187,10 @@ if grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/logcat.txt" "$OUT/crash.txt" 2>
   echo "Aplicația a căzut:"
   grep -A40 -E "FATAL EXCEPTION|HalovynCrash" "$OUT/crash.txt" "$OUT/logcat.txt" 2>/dev/null | head -120
   cat "$OUT/raport-aplicatie.txt" 2>/dev/null | head -60
+  exit 1
+fi
+if [ "$PRIMPLAN" = rau ]; then
+  echo "Testul de pornire a eșuat: notificare de redare în prim-plan fără muzică"
   exit 1
 fi
 if [ "$REDARE" = esuat ]; then

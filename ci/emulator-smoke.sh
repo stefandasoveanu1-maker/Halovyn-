@@ -63,8 +63,13 @@ done
 
 if [ "$REDARE" = ok ]; then
   echo "Redare: pun piesa de probă în coadă"
-  adb shell am start -W -n "$PKG/.ProbeActivity" >/dev/null
-  if asteapta 3 30; then
+  PROBA=$(adb shell am start -W -n "$PKG/.ProbeActivity" 2>&1 | tr -d '\r')
+  if echo "$PROBA" | grep -qiE "does not exist|Error type 3|unable to resolve" && ! echo "$APK" | grep -q debug; then
+    # ProbeActivity există doar în APK-ul debug; APK-ul de lansare nu o are.
+    # Redarea e verificată pe fiecare PR cu APK-ul debug; aici verificăm doar pornirea și căderile.
+    echo "Redare: APK fără ProbeActivity (APK de lansare); testul de redare rulează doar cu APK-ul debug"
+    REDARE=sarit
+  elif asteapta 3 30; then
     echo "Redare: piesa rulează"
   else
     echo "Redare: piesa nu a pornit (stare: $(stare))"
@@ -116,9 +121,13 @@ if grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/logcat.txt" "$OUT/crash.txt" 2>
   cat "$OUT/raport-aplicatie.txt" 2>/dev/null | head -60
   exit 1
 fi
-if [ "$REDARE" != ok ]; then
+if [ "$REDARE" = esuat ]; then
   echo "Testul de redare a eșuat; jurnalul aplicației:"
   grep -E "HalovynProbe|Halovyn|MediaPlayer|AudioTrack" "$OUT/logcat.txt" | tail -60
   exit 1
 fi
-echo "Pornire și redare: ok, fără căderi"
+if [ "$REDARE" = sarit ]; then
+  echo "Pornire: ok, fără căderi (redarea se verifică pe PR-uri cu APK-ul debug)"
+else
+  echo "Pornire și redare: ok, fără căderi"
+fi

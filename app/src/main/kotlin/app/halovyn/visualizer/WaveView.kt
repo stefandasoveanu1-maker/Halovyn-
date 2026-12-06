@@ -89,55 +89,73 @@ class WaveView : View {
 }
         drawHint(canvas, w, h)
     }
+    // Indiciul se rupe pe rânduri doar când se schimbă textul, mărimea zonei sau fontul
+    // din sistem, nu la fiecare cadru (fără alocări în onDraw pe telefoanele slabe).
+    private var hintKey: String? = null
+    private var hintW: Float = -1f
+    private var hintH: Float = -1f
+    private var hintScale: Float = -1f
+    private var hintLines: java.util.ArrayList<String> = java.util.ArrayList()
+    private var hintSize: Float = 0f
+    private var hintWidest: Float = 0f
+    private fun sp(value: Float): Float {
+        // applyDimension respectă și scalarea neliniară a fonturilor mari de pe Android 14+.
+        return android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, value, getResources().getDisplayMetrics())
+    }
+    private fun layoutHint(w: Float, h: Float) {
+        var scale: Float = getResources().getConfiguration().fontScale
+        if (hint == hintKey && w == hintW && h == hintH && scale == hintScale) {
+            return
+        }
+        hintKey = hint
+        hintW = w
+        hintH = h
+        hintScale = scale
+        var max: Float = Math.max(1f, w - 48f)
+        var floor: Float = sp(12f)
+        var size: Float = HintWrap.size(h, sp(15f), sp(26f))
+        paint.setTextSize(size)
+        var lines: java.util.ArrayList<String> = HintWrap.lines(hint, max) { paint.measureText(it) }
+        while (lines.size > HintWrap.MAX_LINES && size > floor) {
+            size = Math.max(floor, size - Math.max(1f, sp(1f)))
+            paint.setTextSize(size)
+            lines = HintWrap.lines(hint, max) { paint.measureText(it) }
+        }
+        var widest: Float = 0f
+        for (i in 0 until lines.size) {
+            widest = Math.max(widest, paint.measureText(lines.get(i)))
+        }
+        hintLines = lines
+        hintSize = size
+        hintWidest = widest
+    }
     private fun drawHint(canvas: Canvas, w: Float, h: Float) {
-        if (hint == null || hint.isEmpty()) {
+        if (hint.isEmpty()) {
+            return
+        }
+        layoutHint(w, h)
+        var lines: java.util.ArrayList<String> = hintLines
+        if (lines.isEmpty()) {
             return
         }
         paint.setStyle(Paint.Style.FILL)
         paint.setTextAlign(Paint.Align.CENTER)
-        paint.setTextSize(Math.max(28f, h * 0.07f))
-        var max: Float = w - 48f
-        var lines: java.util.ArrayList<String> = wrapHint(max)
-        while (lines.size > 4 && paint.getTextSize() > 22f) {
-            paint.setTextSize(paint.getTextSize() - 2f)
-            lines = wrapHint(max)
-        }
-        var lineH: Float = paint.getTextSize() * 1.25f
+        paint.setTextSize(hintSize)
+        var lineH: Float = hintSize * 1.25f
         var top: Float = h * 0.5f - lineH * (lines.size).toFloat() * 0.5f
-        var widest: Float = 0f
-        for (i in 0 until lines.size) {
-            widest = Math.max(widest, (paint.measureText(lines.get(i))).toFloat())
-        }
+        var pad: Float = Math.max(16f, hintSize * 0.5f)
         paint.setColor(0xCC050506.toInt())
-        rect.set(w * 0.5f - widest * 0.5f - 16f, top - 10f, w * 0.5f + widest * 0.5f + 16f, top + lineH * (lines.size).toFloat() + 8f)
+        rect.set(w * 0.5f - hintWidest * 0.5f - pad, top - pad * 0.6f, w * 0.5f + hintWidest * 0.5f + pad, top + lineH * (lines.size).toFloat() + pad * 0.5f)
         canvas.drawRoundRect(rect, 12f, 12f, paint)
         paint.setColor(color)
         paint.setAlpha(230)
-        var y: Float = top + paint.getTextSize()
+        var y: Float = top + hintSize
         for (i in 0 until lines.size) {
             canvas.drawText(lines.get(i), w * 0.5f, y, paint)
             y += lineH
         }
         paint.setTextAlign(Paint.Align.LEFT)
         paint.setAlpha(255)
-    }
-    private fun wrapHint(max: Float): java.util.ArrayList<String> {
-        var lines: java.util.ArrayList<String> = java.util.ArrayList()
-        var words: Array<String> = (hint.split(" ".toRegex())).toTypedArray()
-        var line: StringBuilder = StringBuilder()
-        for (i in 0 until words.size) {
-            var next: String? = if (line.length == 0) words[i] else line.toString() + " " + words[i]
-            if (line.length > 0 && paint.measureText(next) > max) {
-                lines.add(line.toString())
-                line = StringBuilder(words[i])
-            } else {
-                line = StringBuilder(next)
-            }
-        }
-        if (line.length > 0) {
-            lines.add(line.toString())
-        }
-        return lines
     }
     private fun levelAt(index: Int, count: Int): Float {
         var level: Float = bands[Math.min(bands.size - 1, index * bands.size / count)]

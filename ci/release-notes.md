@@ -9,3 +9,4 @@ Pornire mai sigură după instalarea sau actualizarea din Google Play.
 - Reparată o blocare la pornire: dacă o piesă nu se putuse reda înainte (1-3 erori ținute minte), serviciul de redare rămânea agățat la următoarea deschidere și apărea „Aplicația nu răspunde”. Lista erorilor se citește acum și în fundal.
 - Reparată o blocare la mutarea în jos a pieselor selectate din listă.
 - Prima deschidere după instalare sau actualizare este mai rapidă: aplicația are acum un profil de pornire, astfel încât codul de pornire e compilat dinainte (și la instalarea din APK), ceea ce ajută mai ales pe telefoanele lente pe 32 de biți.
+- Fiecare versiune nouă este verificată automat pe toate versiunile de Android suportate, de la Android 7.0 la Android 17 (14 versiuni, în paralel), cu instalare curată, instalare ca din Google Play și actualizare.

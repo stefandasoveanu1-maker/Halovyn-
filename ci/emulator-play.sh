@@ -1,0 +1,108 @@
+#!/bin/sh
+# Imită instalarea din Google Play: AAB împărțit în APK-uri (bundletool), FĂRĂ permisiuni acordate,
+# pornire din lansator ca butonul „Deschide”, apoi actualizare peste instalare și o nouă pornire.
+# Caută „Aplicația nu răspunde” (ANR) și salvează stiva firului principal când aplicația se blochează.
+set -u
+AAB="$1"
+BUNDLETOOL="$2"
+PKG="app.halovyn.visualizer"
+OUT="ci/emulator-out/play"
+mkdir -p "$OUT"
+adb wait-for-device
+adb root >/dev/null 2>&1 || true
+sleep 3
+adb wait-for-device
+SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
+echo "Android API $SDK"
+
+java -jar "$BUNDLETOOL" build-apks --bundle="$AAB" --output="$OUT/halovyn.apks" --connected-device --overwrite \
+  || { echo "bundletool build-apks a eșuat"; exit 1; }
+
+instaleaza() {
+  java -jar "$BUNDLETOOL" install-apks --apks="$OUT/halovyn.apks" || { echo "Instalare eșuată"; exit 1; }
+}
+
+RAU=0
+
+# Stiva firului principal (SIGQUIT scrie în /data/anr), ca să vedem unde stă aplicația.
+stiva() {
+  pid=$(adb shell pidof "$PKG" | tr -d '\r')
+  if [ -z "$pid" ]; then
+    echo "($1: procesul nu rulează)"
+    return
+  fi
+  adb shell "rm -f /data/anr/*" >/dev/null 2>&1 || true
+  adb shell kill -3 "$pid" >/dev/null 2>&1 || true
+  sleep 4
+  adb shell "cat /data/anr/* 2>/dev/null" > "$OUT/stiva-$1.txt" 2>/dev/null || true
+  if [ ! -s "$OUT/stiva-$1.txt" ]; then
+    adb logcat -d -v threadtime | grep -A60 "\"main\"" > "$OUT/stiva-$1.txt" || true
+  fi
+  echo "--- Firul principal ($1) ---"
+  awk '/^"main"/{p=1} p{print} p&&/^$/{exit}' "$OUT/stiva-$1.txt" | head -60
+}
+
+# Pornește ca din lansator, atinge ecranul ca un om și verifică dacă aplicația răspunde.
+deschide() {
+  eticheta="$1"
+  adb logcat -c
+  adb logcat -b crash -c >/dev/null 2>&1 || true
+  t0=$(date +%s)
+  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+  sleep 3
+  w=$(adb shell wm size | tr -d '\r' | sed -n 's/.*: \([0-9]*\)x\([0-9]*\).*/\1 \2/p' | tail -1)
+  x=$(echo "$w" | awk '{print int($1/2)}')
+  y=$(echo "$w" | awk '{print int($2*0.85)}')
+  i=0
+  while [ "$i" -lt 6 ]; do
+    adb shell input tap "$x" "$y" >/dev/null 2>&1 || true
+    sleep 2
+    i=$((i + 1))
+  done
+  sleep 10
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb shell cat /sdcard/ui.xml > "$OUT/ecran-$eticheta.xml" 2>/dev/null || true
+  adb exec-out screencap -p > "$OUT/ecran-$eticheta.png" 2>/dev/null || true
+  adb logcat -d -v threadtime > "$OUT/logcat-$eticheta.txt"
+  adb logcat -b crash -d -v threadtime > "$OUT/crash-$eticheta.txt" 2>/dev/null || true
+  focus=$(adb shell dumpsys window | tr -d '\r' | grep -E "mCurrentFocus|mFocusedApp" | head -2)
+  echo "[$eticheta] $(( $(date +%s) - t0 )) s; $focus"
+  if grep -qE "ANR in $PKG|Application is not responding|isn't responding" "$OUT/logcat-$eticheta.txt" \
+    || echo "$focus" | grep -qiE "Application Not Responding|not responding"; then
+    echo "[$eticheta] ANR: aplicația nu răspunde"
+    grep -A25 -E "ANR in $PKG" "$OUT/logcat-$eticheta.txt" | head -40
+    stiva "$eticheta"
+    RAU=1
+  elif grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/crash-$eticheta.txt" "$OUT/logcat-$eticheta.txt"; then
+    echo "[$eticheta] Aplicația a căzut"
+    grep -A40 -E "FATAL EXCEPTION|HalovynCrash" "$OUT/crash-$eticheta.txt" "$OUT/logcat-$eticheta.txt" | head -60
+    RAU=1
+  else
+    # Chiar fără ANR declarat: firul principal trebuie să fie liber (nu în cod Halovyn).
+    stiva "$eticheta-ok"
+  fi
+  grep -E "ActivityTaskManager: Displayed $PKG|Choreographer.*Skipped|Halovyn|AndroidRuntime" "$OUT/logcat-$eticheta.txt" | tail -15
+}
+
+echo "== Instalare nouă din AAB (ca din Play), fără permisiuni =="
+adb uninstall "$PKG" >/dev/null 2>&1 || true
+instaleaza
+deschide prima
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+
+echo "== Actualizare peste instalare (aplicația rulează în fundal), apoi deschidere =="
+instaleaza
+deschide actualizare
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+
+echo "== A doua deschidere după oprire forțată =="
+adb shell am force-stop "$PKG"
+deschide a-doua
+
+if [ "$RAU" -ne 0 ]; then
+  echo "Testul de instalare ca din Play a găsit blocări sau căderi"
+  exit 1
+fi
+echo "Instalare ca din Play: fără blocări și fără căderi"

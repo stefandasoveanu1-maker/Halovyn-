@@ -29,21 +29,27 @@ object AacProbe {
             return false
         }
     }
-    @JvmStatic fun hardware(mime: String): String {
-        var list: MediaCodecList = MediaCodecList(MediaCodecList.REGULAR_CODECS)
-        var software: String? = null
-        for (info in list.getCodecInfos()) {
-            if (info.isEncoder() || !supports(info, mime)) {
-                continue
+    // Decodoarele de încercat, în ordine: întâi hardware, apoi software. Unele decodoare
+    // hardware (MediaTek, Kirin, Unisoc) refuză anumite fișiere la configure().
+    @JvmStatic fun candidates(mime: String): List<String> {
+        var hard: ArrayList<String> = ArrayList()
+        var soft: ArrayList<String> = ArrayList()
+        try {
+            var list: MediaCodecList = MediaCodecList(MediaCodecList.REGULAR_CODECS)
+            for (info in list.getCodecInfos()) {
+                if (info == null || info.isEncoder() || !supports(info, mime)) {
+                    continue
+                }
+                if (softwareOnly(info)) {
+                    soft.add(info.getName())
+                } else {
+                    hard.add(info.getName())
+                }
             }
-            if (!softwareOnly(info)) {
-                return info.getName()
-            }
-            if (software == null) {
-                software = info.getName()
-            }
+        } catch (ignored: RuntimeException) {
         }
-        return software ?: ""
+        hard.addAll(soft)
+        return hard
     }
     @JvmStatic private fun supports(info: MediaCodecInfo, mime: String): Boolean {
         for (type in info.getSupportedTypes()) {

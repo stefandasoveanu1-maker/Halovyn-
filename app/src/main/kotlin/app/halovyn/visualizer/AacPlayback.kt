@@ -11,6 +11,7 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.os.Process
 import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -37,6 +38,10 @@ class AacPlayback {
     private var spatialOff: Boolean = false
     private val pace = AacPace()
     private var stage = ""
+    private var trackRate: Int = 0
+    private var trackChannels: Int = 0
+    private var mixIn: ShortArray = ShortArray(0)
+    private var mixOut: ShortArray = ShortArray(0)
     fun lean(on: Boolean) {
         this.lean = on
     }
@@ -188,11 +193,13 @@ class AacPlayback {
         if (!format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) {
             format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, AacSpan.inputBytes())
         }
+        if (format.containsKey(MediaFormat.KEY_CHANNEL_COUNT) && PcmDown.needed(format.getInteger(MediaFormat.KEY_CHANNEL_COUNT))) {
+            // Cerem decodorului amestec stereo; dacă îl ignoră, amestecăm noi la ieșire.
+            format.setInteger("max-output-channel-count", 2)
+            format.setInteger("aac-max-output-channel_count", 2)
+        }
         var mime: String = format.getString(MediaFormat.KEY_MIME) ?: ""
-        var name: String? = AacProbe.hardware(mime)
-        codec = if (name == null) MediaCodec.createDecoderByType(mime) else MediaCodec.createByCodecName(name)
-        codec!!.configure(format, null, null, 0)
-        codec!!.start()
+        codec = openCodec(mime, format)
         active = true
         var info: MediaCodec.BufferInfo = MediaCodec.BufferInfo()
         var inputDone: Boolean = false
@@ -252,11 +259,12 @@ class AacPlayback {
         openTrack(rate, channels)
     }
     var buffer: ByteBuffer? = codec!!.getOutputBuffer(out)
-    if (buffer != null && info.size > 0 && audio != null && ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG)) == 0) {
+    var track: AudioTrack? = audio
+    if (buffer != null && info.size > 0 && track != null && ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG)) == 0) {
         pace.beginOut(watch)
         buffer.position(info.offset)
         buffer.limit(info.offset + info.size)
-        audio!!.write(buffer, info.size, AudioTrack.WRITE_BLOCKING)
+        writePcm(track, buffer, info.size, channels)
         pace.endOut(watch)
         frames += (info.size).toLong() / ((Math.max(1, channels)).toLong() * 2L)
         position = AacClock.shown(((originUs / 1000L)).toInt(), frames, rate, info.presentationTimeUs)
@@ -269,9 +277,51 @@ class AacPlayback {
         }
         return false
     }
-    private fun openTrack(rate: Int, channels: Int) {
+    // Încearcă fiecare decodor pe rând; un decodor hardware care refuză fișierul nu mai
+    // oprește piesa, ci trecem la următorul (de obicei cel software).
+    private fun openCodec(mime: String, format: MediaFormat): MediaCodec {
+        var last: Exception? = null
+        for (name in AacProbe.candidates(mime)) {
+            var tried: MediaCodec? = null
+            try {
+                tried = MediaCodec.createByCodecName(name)
+                tried.configure(format, null, null, 0)
+                tried.start()
+                return tried
+            } catch (e: Exception) {
+                last = e
+                try {
+                    tried?.release()
+                } catch (ignored: RuntimeException) {
+                }
+            }
+        }
+        var any: MediaCodec = try {
+            MediaCodec.createDecoderByType(mime)
+        } catch (e: Exception) {
+            throw last ?: e
+        }
+        try {
+            any.configure(format, null, null, 0)
+            any.start()
+        } catch (e: Exception) {
+            try {
+                any.release()
+            } catch (ignored: RuntimeException) {
+            }
+            throw e
+        }
+        return any
+    }
+    private fun openTrack(rate: Int, decoded: Int) {
+        var channels: Int = PcmDown.outChannels(decoded)
         if (audio != null) {
-            return
+            if (trackRate == rate && trackChannels == channels) {
+                return
+            }
+            // Formatul s-a schimbat după deschidere (ex. HE-AAC dublează frecvența):
+            // fără o pistă nouă piesa s-ar reda la viteză greșită.
+            dropTrack()
         }
         var mask: Int = if (channels == 1) AudioFormat.CHANNEL_OUT_MONO else AudioFormat.CHANNEL_OUT_STEREO
         var min: Int = AudioTrack.getMinBufferSize(rate, mask, AudioFormat.ENCODING_PCM_16BIT)
@@ -279,9 +329,52 @@ class AacPlayback {
         if (watch) {
             stage = (PcmWeight.note(rate, channels, 0, trackBytes, lean)).toString() + " · " + (JitterSpan.note(trackBytes, channels, rate, 0)).toString() + " · " + (AlsaConf.note(256, 2, rate)).toString() + " · " + (AndroidCpu.note()).toString()
         }
-        audio = TrackTune.tune(AudioTrack.Builder().setAudioAttributes(MusicOut.attributes(spatialOff)).setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(rate).setChannelMask(mask).build()).setBufferSizeInBytes(trackBytes).setTransferMode(AudioTrack.MODE_STREAM)).build()
-        audio!!.setStereoVolume(left, right)
-        audio!!.play()
+        var made: AudioTrack = TrackTune.tune(AudioTrack.Builder().setAudioAttributes(MusicOut.attributes(spatialOff)).setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(rate).setChannelMask(mask).build()).setBufferSizeInBytes(trackBytes).setTransferMode(AudioTrack.MODE_STREAM)).build()
+        if (made.getState() != AudioTrack.STATE_INITIALIZED) {
+            try {
+                made.release()
+            } catch (ignored: RuntimeException) {
+            }
+            throw IllegalStateException("AudioTrack neinițializat")
+        }
+        audio = made
+        trackRate = rate
+        trackChannels = channels
+        made.setStereoVolume(left, right)
+        made.play()
+    }
+    private @Synchronized fun dropTrack() {
+        var track: AudioTrack? = audio
+        audio = null
+        trackRate = 0
+        trackChannels = 0
+        if (track != null) {
+            try {
+                track.pause()
+                track.flush()
+                track.release()
+            } catch (ignored: RuntimeException) {
+            }
+        }
+    }
+    // Scrie un bloc decodat; peste 2 canale îl amestecă în stereo înainte.
+    private fun writePcm(track: AudioTrack, buffer: ByteBuffer, bytes: Int, channels: Int) {
+        if (!PcmDown.needed(channels)) {
+            track.write(buffer, bytes, AudioTrack.WRITE_BLOCKING)
+            return
+        }
+        var samples: Int = bytes / 2
+        if (mixIn.size < samples) {
+            mixIn = ShortArray(samples)
+        }
+        if (mixOut.size < (samples / channels) * 2) {
+            mixOut = ShortArray((samples / channels) * 2)
+        }
+        buffer.order(ByteOrder.nativeOrder()).asShortBuffer().get(mixIn, 0, samples)
+        var n: Int = PcmDown.toStereo(mixIn, samples, channels, mixOut)
+        if (n > 0) {
+            track.write(mixOut, 0, n, AudioTrack.WRITE_BLOCKING)
+        }
     }
     private fun sleep() {
         try {
@@ -292,15 +385,7 @@ class AacPlayback {
     }
     private @Synchronized fun release() {
         active = false
-        if (audio != null) {
-            try {
-                audio!!.pause()
-                audio!!.flush()
-                audio!!.release()
-            } catch (ignored: RuntimeException) {
-            }
-            audio = null
-        }
+        dropTrack()
         if (codec != null) {
             try {
                 codec!!.stop()
@@ -310,7 +395,10 @@ class AacPlayback {
             codec = null
         }
         if (extractor != null) {
-            extractor!!.release()
+            try {
+                extractor!!.release()
+            } catch (ignored: RuntimeException) {
+            }
             extractor = null
         }
         if (source != null) {

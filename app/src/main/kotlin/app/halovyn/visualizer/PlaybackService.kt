@@ -79,6 +79,15 @@ class PlaybackService : Service() {
         t.setDaemon(true)
         t
     })
+    // Lista de redare se scrie pe disc pe un fir separat: la mii de piese, scrierea sincronă
+    // la fiecare trecere între piese bloca firul principal pe telefoanele lente.
+    private val saveWork: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newSingleThreadExecutor({ r ->
+        val t = Thread(r, "halovyn-save")
+        t.setDaemon(true)
+        t
+    })
+    private val queueSave = SaveLatest<String>()
+    private val queueLock = Any()
     @Volatile
     private var gone: Boolean = false
     private val random = SecureRandom()
@@ -3948,30 +3957,64 @@ class PlaybackService : Service() {
             return
         }
         this.savedQueue = stamp
-        this.writeQueueFile(array.toString(), savedNames.toString(), this.index)
-        this.prefs!!.edit().putString("queue", array.toString()).putString("names", savedNames.toString()).putInt("index", this.index).apply()
-    }
-    private fun writeQueueFile(uris: String, names: String, index: Int) {
-        var dir: java.io.File = this.getFilesDir()
-        var tmp: java.io.File = java.io.File(dir, "queue.json.tmp")
-        var file: java.io.File = java.io.File(dir, "queue.json")
+        var payload: String = "{\"u\":" + array.toString() + ",\"n\":" + savedNames.toString() + ",\"i\":" + this.index + "}"
+        if (!this.queueSave.offer(payload)) {
+            return
+        }
         try {
-            var obj: JSONObject = JSONObject()
-            obj.put("u", JSONArray(uris))
-            obj.put("n", JSONArray(names))
-            obj.put("i", index)
-            var raw: ByteArray = obj.toString().toByteArray(java.nio.charset.StandardCharsets.UTF_8)
-            java.io.FileOutputStream(tmp, false)?.use { out ->
-                    out.write(raw)
-            }
-            if (!tmp.renameTo(file)) {
-                java.io.FileOutputStream(file, false)?.use { out ->
+            this.saveWork.execute({ this.flushQueue() })
+        } catch (ignored: java.util.concurrent.RejectedExecutionException) {
+            // Serviciul se închide: onDestroy scrie lista sincron.
+        }
+    }
+    private fun flushQueue() {
+        var payload: String? = this.queueSave.take()
+        if (payload == null) {
+            return
+        }
+        if (this.writeQueueFile(payload)) {
+            this.dropOldQueuePrefs()
+        }
+    }
+    // Versiunile vechi țineau lista și în setări; după ce fișierul e scris o ștergem de acolo,
+    // ca setările (citite la fiecare pornire) să nu mai conțină mii de adrese.
+    private fun dropOldQueuePrefs() {
+        var saved: SharedPreferences? = this.prefs
+        if (saved == null || !(saved.contains("queue") || saved.contains("names"))) {
+            return
+        }
+        try {
+            saved.edit().remove("queue").remove("names").remove("index").apply()
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    private fun writeQueueFile(payload: String): Boolean {
+        synchronized(this.queueLock) {
+            var dir: java.io.File = this.getFilesDir()
+            var tmp: java.io.File = java.io.File(dir, "queue.json.tmp")
+            var file: java.io.File = java.io.File(dir, "queue.json")
+            try {
+                var raw: ByteArray = payload.toByteArray(java.nio.charset.StandardCharsets.UTF_8)
+                java.io.FileOutputStream(tmp, false).use { out ->
                         out.write(raw)
                 }
-                tmp.delete()
+                if (!tmp.renameTo(file)) {
+                    java.io.FileOutputStream(file, false).use { out ->
+                            out.write(raw)
+                    }
+                    if (tmp.exists() && !tmp.delete()) {
+                        tmp.deleteOnExit()
+                    }
+                }
+                return true
+            } catch (ignored: Exception) {
+                if (tmp.exists() && !tmp.delete()) {
+                    tmp.deleteOnExit()
+                }
+                return false
+            } catch (ignored: OutOfMemoryError) {
+                return false
             }
-        } catch (ignored: Exception) {
-            tmp.delete()
         }
     }
     private fun restoreFile(): Boolean {
@@ -4467,6 +4510,9 @@ class PlaybackService : Service() {
     override fun onDestroy() {
         this.gone = true
         this.addWork.shutdownNow()
+        this.saveWork.shutdown()
+        // Scriem acum ultima versiune a listei, dacă firul de scriere n-a apucat-o.
+        this.flushQueue()
         this.remember(true)
         this.prefs!!.edit().putInt("heard", this.heard).apply()
         this.handler.removeCallbacksAndMessages(null)

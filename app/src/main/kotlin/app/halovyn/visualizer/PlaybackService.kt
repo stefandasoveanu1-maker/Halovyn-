@@ -1343,6 +1343,7 @@ class PlaybackService : Service() {
                 }
         }
     } catch (exception: Exception) {
+        android.util.Log.w("Halovyn", "biblioteca nu a putut fi citită: " + exception)
     }
     this.handler.post({ 
     var added: Int = 0

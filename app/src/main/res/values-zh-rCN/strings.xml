@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">将此列表中的曲目添加到队列中。</string>
     <string name="d_pl_delete_row">删除此列表。歌曲保留在手机上。</string>
     <string name="wizard_pick">在列表中勾选一种语言。该列表按字母顺序排列。您可以稍后通过“语言”按钮进行更改。</string>
+    <string name="perm_blocked">Halovyn 的权限已关闭。请打开“设置”，然后进入“权限”，选择“允许”。</string>
 </resources>

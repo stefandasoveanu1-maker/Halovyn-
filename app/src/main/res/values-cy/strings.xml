@@ -684,4 +684,5 @@
     <string name="d_remove">Yn tynnu\'r trac o\'r rhestr. Mae\'r ffeil yn aros ar y ffôn.</string>
     <string name="d_pl_open_row">Yn ychwanegu\'r traciau o\'r rhestr hon i\'r ciw.</string>
     <string name="d_pl_delete_row">Yn dileu\'r rhestr hon. Mae\'r caneuon yn aros ar y ffôn.</string>
+    <string name="perm_blocked">Mae\'r caniatâd wedi\'i ddiffodd ar gyfer Halovyn. Agorwch Gosodiadau, yna Caniatâd, a dewiswch Caniatáu.</string>
 </resources>

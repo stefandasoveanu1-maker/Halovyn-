@@ -684,4 +684,5 @@
     <string name="d_remove">Noņem ierakstu no saraksta. Fails paliek tālrunī.</string>
     <string name="d_pl_open_row">Pievieno ierakstus no šī saraksta rindai.</string>
     <string name="d_pl_delete_row">Dzēš šo sarakstu. Dziesmas paliek telefonā.</string>
+    <string name="perm_blocked">Halovyn atļauja ir izslēgta. Atveriet Iestatījumus, tad Atļaujas, un izvēlieties Atļaut.</string>
 </resources>

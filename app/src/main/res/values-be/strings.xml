@@ -684,4 +684,5 @@
     <string name="d_remove">Выдаляе трэк са спісу. Файл застаецца на тэлефоне.</string>
     <string name="d_pl_open_row">Дадае трэкі з гэтага спісу ў чаргу.</string>
     <string name="d_pl_delete_row">Выдаляе гэты спіс. Песні застаюцца на тэлефон.</string>
+    <string name="perm_blocked">Дазвол для Halovyn выключаны. Адкрыйце Налады, потым Дазволы, і выберыце Дазволіць.</string>
 </resources>

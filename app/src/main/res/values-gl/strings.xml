@@ -684,4 +684,5 @@
     <string name="d_remove">Elimina a pista da lista. O ficheiro permanece no teléfono.</string>
     <string name="d_pl_open_row">Engade as pistas desta lista á cola.</string>
     <string name="d_pl_delete_row">Elimina esta lista. As cancións quedan no teléfono.</string>
+    <string name="perm_blocked">O permiso está desactivado para Halovyn. Abre Configuración, despois Permisos, e escolle Permitir.</string>
 </resources>

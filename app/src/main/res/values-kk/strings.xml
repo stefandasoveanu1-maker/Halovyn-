@@ -684,4 +684,5 @@
     <string name="d_remove">Жолды тізімнен жояды. Файл телефонда қалады.</string>
     <string name="d_pl_open_row">Осы тізімдегі жолдарды кезекке қосады.</string>
     <string name="d_pl_delete_row">Бұл тізімді жояды. Әндер телефонда қалады.</string>
+    <string name="perm_blocked">Halovyn үшін рұқсат өшірулі. Параметрлерді, содан кейін Рұқсаттарды ашып, Рұқсат беру тармағын таңдаңыз.</string>
 </resources>

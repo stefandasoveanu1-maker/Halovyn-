@@ -1318,4 +1318,5 @@ DSD እና AAC ወደ 500 ሚሴ የሚሆን መያዣ ይጠይቃሉ። MP3 �
 ትራኮቹን ከዚህ ዝርዝር ወደ ወረፋ ያክላል።</string>
     <string name="d_pl_delete_row">እ.ኤ.አ
 ይህን ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
+    <string name="perm_blocked">ፈቃዱ ለHalovyn ጠፍቷል። ቅንብሮችን ይክፈቱ፣ ከዚያ ፈቃዶችን፣ እና ፍቀድን ይምረጡ።</string>
 </resources>

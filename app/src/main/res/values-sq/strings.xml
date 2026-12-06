@@ -684,4 +684,5 @@
     <string name="d_remove">Heq këngën nga lista. Skedari qëndron në telefon.</string>
     <string name="d_pl_open_row">Shton pjesët nga kjo listë në radhë.</string>
     <string name="d_pl_delete_row">Fshin këtë listë. Këngët qëndrojnë në telefon.</string>
+    <string name="perm_blocked">Leja është e çaktivizuar për Halovyn. Hap Cilësimet, pastaj Lejet, dhe zgjidh Lejo.</string>
 </resources>

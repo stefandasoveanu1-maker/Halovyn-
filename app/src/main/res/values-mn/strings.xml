@@ -684,4 +684,5 @@
     <string name="d_remove">Жагсаалтаас дууг устгана. Файл утсан дээр үлдэнэ.</string>
     <string name="d_pl_open_row">Энэ жагсаалтын дуунуудыг дараалалд нэмнэ.</string>
     <string name="d_pl_delete_row">Энэ жагсаалтыг устгана. Дуунууд утсан дээр үлддэг.</string>
+    <string name="perm_blocked">Halovyn-ийн зөвшөөрөл унтраалттай байна. Тохиргоо, дараа нь Зөвшөөрлүүдийг нээж, Зөвшөөрөхийг сонгоно уу.</string>
 </resources>

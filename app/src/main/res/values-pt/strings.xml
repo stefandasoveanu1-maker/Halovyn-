@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">Adiciona as faixas desta lista à fila.</string>
     <string name="d_pl_delete_row">Exclui esta lista. As músicas ficam no telefone.</string>
     <string name="wizard_pick">Marque um idioma na lista. A lista é alfabética. Você pode alterá-lo posteriormente no botão Idioma.</string>
+    <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Definições, depois Autorizações, e escolha Permitir.</string>
 </resources>

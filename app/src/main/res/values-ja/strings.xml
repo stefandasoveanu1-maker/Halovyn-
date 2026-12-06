@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">このリストのトラックをキューに追加します。</string>
     <string name="d_pl_delete_row">このリストを削除します。曲は電話に残ります。</string>
     <string name="wizard_pick">リスト内の 1 つの言語にチェックを入れます。リストはアルファベット順です。後から「言語」ボタンから変更できます。</string>
+    <string name="perm_blocked">Halovyn の権限がオフになっています。設定を開き、権限を選んで「許可する」を選択してください。</string>
 </resources>

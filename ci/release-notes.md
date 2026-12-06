@@ -25,3 +25,4 @@ Pornire mai sigură după instalarea sau actualizarea din Google Play.
 - După ce alegi altă limbă (ex. engleza), toată aplicația trece imediat în limba aleasă: ieșirea sunetului („Difuzor”, „Căști”), „Se încarcă”, butoanele din notificare și lista din ecranul de blocare nu mai rămân în română până la repornire.
 - Până alegi o limbă la prima deschidere, aplicația folosește limba telefonului, nu româna, ca mesajele care apar atunci (ex. cererea pentru microfon) să fie înțelese de la început.
 - Ecranul care arată o eroare sau o blocare apare acum în limba aleasă și are traducere în engleză.
+- Dacă ai refuzat definitiv accesul la muzică sau la microfon („Nu mai întreba” sau două refuzuri pe Android 11+), butoanele Bibliotecă și Microfon nu mai par stricate: aplicația explică ce s-a întâmplat și te duce direct în Setări, la permisiunile Halovyn (sau în Setările generale pe telefoanele care nu au acea pagină). Mesajul apare în toate cele 80 de limbi ale aplicației.

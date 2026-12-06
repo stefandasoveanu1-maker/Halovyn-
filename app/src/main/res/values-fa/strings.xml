@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">آهنگ های این لیست را به صف اضافه می کند.</string>
     <string name="d_pl_delete_row">این لیست را حذف می کند. آهنگ ها روی تلفن می ماند.</string>
     <string name="wizard_pick">یک زبان را در لیست علامت بزنید. لیست بر اساس حروف الفبا است. بعداً می‌توانید آن را از دکمه زبان تغییر دهید.</string>
+    <string name="perm_blocked">مجوز برای Halovyn خاموش است. تنظیمات و سپس مجوزها را باز کنید و اجازه دادن را انتخاب کنید.</string>
 </resources>

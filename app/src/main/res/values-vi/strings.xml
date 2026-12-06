@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">Thêm các bản nhạc từ danh sách này vào hàng đợi.</string>
     <string name="d_pl_delete_row">Xóa danh sách này. Các bài hát vẫn còn trên điện thoại.</string>
     <string name="wizard_pick">Đánh dấu vào một ngôn ngữ trong danh sách. Danh sách này được sắp xếp theo thứ tự bảng chữ cái. Bạn có thể thay đổi nó sau từ nút Ngôn ngữ.</string>
+    <string name="perm_blocked">Quyền đã bị tắt cho Halovyn. Mở Cài đặt, rồi Quyền, và chọn Cho phép.</string>
 </resources>

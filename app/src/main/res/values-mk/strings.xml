@@ -684,4 +684,5 @@
     <string name="d_remove">Ја отстранува песната од списокот. Датотеката останува на телефонот.</string>
     <string name="d_pl_open_row">Ги додава песните од оваа листа во редот.</string>
     <string name="d_pl_delete_row">Ја брише оваа листа. Песните остануваат на телефон.</string>
+    <string name="perm_blocked">Дозволата е исклучена за Halovyn. Отворете Поставки, потоа Дозволи, и изберете Дозволи.</string>
 </resources>

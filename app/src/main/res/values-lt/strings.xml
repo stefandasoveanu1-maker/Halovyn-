@@ -684,4 +684,5 @@
     <string name="d_remove">Pašalina takelį iš sąrašo. Failas lieka telefone.</string>
     <string name="d_pl_open_row">Prideda takelius iš šio sąrašo į eilę.</string>
     <string name="d_pl_delete_row">Ištrina šį sąrašą. Dainos lieka telefone.</string>
+    <string name="perm_blocked">Halovyn leidimas išjungtas. Atidarykite Nustatymus, tada Leidimus, ir pasirinkite Leisti.</string>
 </resources>

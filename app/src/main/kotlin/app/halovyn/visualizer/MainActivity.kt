@@ -3354,6 +3354,9 @@ open class MainActivity : Activity() {
     }
     override fun onRequestPermissionsResult(request: Int, permissions: Array<String>, results: IntArray) {
         super.onRequestPermissionsResult(request, permissions, results)
+        // Refuz definitiv („Nu mai întreba” sau al doilea refuz pe Android 11+): sistemul nu mai
+        // arată fereastra, deci oferim drumul spre setările aplicației în locul mesajului obișnuit.
+        permitBlocked = request != NOTES && noteRefusal(permissions, results)
         if (request == MIC) {
             if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
                 startMic()
@@ -3373,7 +3376,11 @@ open class MainActivity : Activity() {
             if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
                 chooseLibrary()
             } else {
-                Toast.makeText(this, R.string.library_denied, Toast.LENGTH_SHORT).show()
+                if (permitBlocked) {
+                    askSettings()
+                } else {
+                    Toast.makeText(this, R.string.library_denied, Toast.LENGTH_SHORT).show()
+                }
             }
         }
         if (request == VOICE) {
@@ -3396,7 +3403,69 @@ open class MainActivity : Activity() {
         }
     }
     private fun sayMicDenied() {
+        if (permitBlocked) {
+            askSettings()
+            return
+        }
         Toast.makeText(this, R.string.mic_denied, Toast.LENGTH_LONG).show()
+    }
+    private var permitBlocked: Boolean = false
+    // Ține minte refuzurile (în setări, ca să treacă și peste repornire) și spune dacă refuzul e definitiv.
+    // O acordare ulterioară (din setări sau din fereastră) șterge marcajul.
+    private fun noteRefusal(permissions: Array<String>, results: IntArray): Boolean {
+        try {
+            var store: SharedPreferences? = prefs
+            if (store == null || permissions.size == 0) {
+                return false
+            }
+            var permission: String = permissions[0]
+            var answered: Boolean = results.size > 0
+            var granted: Boolean = answered && results[0] == PackageManager.PERMISSION_GRANTED
+            var key: String = PermitGate.key(permission)
+            if (granted) {
+                if (store.contains(key)) {
+                    store.edit().remove(key).apply()
+                }
+                return false
+            }
+            if (!answered) {
+                return false
+            }
+            var rationale: Boolean = true
+            try {
+                rationale = ActivityCompat.shouldShowRequestPermissionRationale(this, permission)
+            } catch (ignored: RuntimeException) {
+            }
+            var before: Boolean = store.getBoolean(key, false)
+            if (!before) {
+                store.edit().putBoolean(key, true).apply()
+            }
+            return PermitGate.blocked(Build.VERSION.SDK_INT, answered, granted, rationale, before)
+        } catch (ignored: RuntimeException) {
+            return false
+        }
+    }
+    private fun askSettings() {
+        if (isFinishing() || isDestroyed()) {
+            return
+        }
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setMessage(R.string.perm_blocked).setPositiveButton(R.string.settings, { dialog, which -> openAppSettings() }).setNegativeButton(R.string.not_now, null))
+    }
+    // Pagina aplicației din Setări (Permisiuni). Unele ROM-uri (Android Go, Huawei fără Google, tablete
+    // vechi) nu o au sau o ascund: atunci deschidem Setările generale, iar la nevoie doar explicăm.
+    private fun openAppSettings() {
+        try {
+            var page: Intent = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))
+            startActivity(page)
+            return
+        } catch (ignored: RuntimeException) {
+        }
+        try {
+            startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
+            return
+        } catch (ignored: RuntimeException) {
+        }
+        Toast.makeText(this, R.string.perm_blocked, Toast.LENGTH_LONG).show()
     }
     private val micLock = Any()
     private fun startMic() {

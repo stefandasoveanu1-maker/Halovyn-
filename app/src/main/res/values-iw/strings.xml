@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">מוסיף את הרצועות מרשימה זו לתור.</string>
     <string name="d_pl_delete_row">מוחק רשימה זו. השירים נשארים בטלפון.</string>
     <string name="wizard_pick">סמן שפה אחת ברשימה. הרשימה היא אלפביתית. תוכל לשנות זאת מאוחר יותר מכפתור השפה.</string>
+    <string name="perm_blocked">ההרשאה כבויה עבור Halovyn. פתחו את ההגדרות, אחר כך הרשאות, ובחרו לאפשר.</string>
 </resources>

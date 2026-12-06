@@ -684,4 +684,5 @@
     <string name="d_remove">Eemaldab loo loendist. Fail jääb telefoni.</string>
     <string name="d_pl_open_row">Lisab selle loendi lood järjekorda.</string>
     <string name="d_pl_delete_row">Kustutab selle loendi. Laulud jäävad telefoni.</string>
+    <string name="perm_blocked">Halovyni luba on välja lülitatud. Avage Seaded, seejärel Load, ja valige Luba.</string>
 </resources>

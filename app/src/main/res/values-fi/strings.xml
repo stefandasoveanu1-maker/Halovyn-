@@ -684,4 +684,5 @@
     <string name="d_pl_open_row">Lisää kappaleet tästä luettelosta jonoon.</string>
     <string name="d_pl_delete_row">Poistaa tämän luettelon. Laulut jäävät puhelimeen.</string>
     <string name="wizard_pick">Valitse yksi kieli luettelosta. Lista on aakkosjärjestyksessä. Voit muuttaa sen myöhemmin Kieli-painikkeesta.</string>
+    <string name="perm_blocked">Lupa on poistettu käytöstä Halovynilta. Avaa Asetukset, sitten Luvat, ja valitse Salli.</string>
 </resources>

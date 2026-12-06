@@ -684,4 +684,5 @@
     <string name="d_remove">Verwijdert het nummer uit de lijst. Het bestand blijft op de telefoon staan.</string>
     <string name="d_pl_open_row">Voegt de nummers uit deze lijst toe aan de wachtrij.</string>
     <string name="d_pl_delete_row">Verwijdert deze lijst. De nummers blijven op de telefoon.</string>
+    <string name="perm_blocked">De toestemming staat uit voor Halovyn. Open Instellingen, dan Rechten, en kies Toestaan.</string>
 </resources>

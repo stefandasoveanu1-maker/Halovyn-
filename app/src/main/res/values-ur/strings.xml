@@ -684,4 +684,5 @@
     <string name="d_remove">فہرست سے ٹریک کو ہٹاتا ہے۔ فائل فون پر ہی رہتی ہے۔</string>
     <string name="d_pl_open_row">اس فہرست سے ٹریکس کو قطار میں شامل کرتا ہے۔</string>
     <string name="d_pl_delete_row">اس فہرست کو حذف کرتا ہے۔ گانے فون پر ہی رہتے ہیں۔</string>
+    <string name="perm_blocked">Halovyn کے لیے اجازت بند ہے۔ ترتیبات کھولیں، پھر اجازتیں، اور اجازت دیں منتخب کریں۔</string>
 </resources>

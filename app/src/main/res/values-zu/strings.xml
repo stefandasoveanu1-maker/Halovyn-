@@ -684,4 +684,5 @@
     <string name="d_remove">Isusa ithrekhi ohlwini. Ifayela lihlala ocingweni.</string>
     <string name="d_pl_open_row">Yengeza amathrekhi asuka kulolu hlu kuya kulayini.</string>
     <string name="d_pl_delete_row">Isusa lolu hlu. Izingoma zihlala ocingweni.</string>
+    <string name="perm_blocked">Imvume ivaliwe ku-Halovyn. Vula Izilungiselelo, bese Izimvume, bese ukhetha Vumela.</string>
 </resources>

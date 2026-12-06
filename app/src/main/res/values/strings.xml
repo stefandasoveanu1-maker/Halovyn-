@@ -703,5 +703,6 @@
     <string name="crash_copied">Eroarea a fost copiată.</string>
     <string name="crash_share">Trimite</string>
     <string name="crash_restart">Repornește</string>
+    <string name="perm_blocked">Permisiunea este oprită pentru Halovyn. Deschide Setări, apoi Permisiuni, și alege Permite.</string>
 </resources>
 

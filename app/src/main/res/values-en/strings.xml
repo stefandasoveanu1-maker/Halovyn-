@@ -702,5 +702,6 @@
     <string name="crash_copied">The error was copied.</string>
     <string name="crash_share">Send</string>
     <string name="crash_restart">Restart</string>
+    <string name="perm_blocked">The permission is turned off for Halovyn. Open Settings, then Permissions, and choose Allow.</string>
 </resources>
 

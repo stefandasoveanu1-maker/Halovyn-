@@ -394,6 +394,7 @@ object SessionStateTest {
         TongueWordsTest.main(args)
         TongueMatchTest.main(args)
         RestoreGuardTest.main(args)
+        PermitGateTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

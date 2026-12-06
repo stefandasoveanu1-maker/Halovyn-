@@ -684,4 +684,5 @@
     <string name="d_remove">Menghapus trek dari daftar. File tetap ada di telepon.</string>
     <string name="d_pl_open_row">Menambahkan trek dari daftar ini ke antrean.</string>
     <string name="d_pl_delete_row">Menghapus daftar ini. Lagu-lagunya tetap ada di telepon.</string>
+    <string name="perm_blocked">Izin dinonaktifkan untuk Halovyn. Buka Setelan, lalu Izin, dan pilih Izinkan.</string>
 </resources>

@@ -11,3 +11,4 @@
 - Schimbarea vitezei nu mai închide aplicația pe telefoanele cu DAC USB sau ieșire Hi-Res care refuză viteza aleasă.
 - Microfonul (vizualizatorul din microfon și gesturile vocale) se oprește singur dacă serverul audio al telefonului repornește, în loc să consume bateria.
 - Copierea titlului prin apăsare lungă nu mai închide aplicația pe unele telefoane Samsung.
+- Adăugarea a sute de piese deodată sau din Google Drive / card SD nu mai blochează aplicația („Aplicația nu răspunde”); numele pieselor se citesc în fundal.

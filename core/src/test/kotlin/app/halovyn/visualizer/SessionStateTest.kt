@@ -370,9 +370,31 @@ object SessionStateTest {
         check(rows.size > 0 && MainBudget.click(took), "fir principal")
         check(PipFit.legal(16, 9) && PipFit.legal(4, 3) && !PipFit.legal(1, 8) && !PipFit.legal(0, 9), "raport fereastra")
         check(PipFit.width(411) == 16 && PipFit.height(411) == 9 && PipFit.width(840) == 4 && PipFit.height(840) == 3, "pixel si ecran lat")
+        stopWait()
         DepthTest.main(args)
         NullSafeTest.main(args)
         System.out.println("sesiune ok")
+    }
+    @JvmStatic private fun stopWait() {
+        check(StopWait.after(null, java.util.concurrent.atomic.AtomicBoolean(false)), "fara fir vechi")
+        check(!StopWait.after(null, java.util.concurrent.atomic.AtomicBoolean(true)), "oprit deja")
+        var quick: Thread = Thread({ Thread.sleep(30) })
+        quick.start()
+        check(StopWait.after(quick, java.util.concurrent.atomic.AtomicBoolean(false)) && !quick.isAlive(), "asteapta firul vechi")
+        var gate: java.util.concurrent.CountDownLatch = java.util.concurrent.CountDownLatch(1)
+        var stuck: Thread = Thread({ gate.await() })
+        stuck.start()
+        check(!StopWait.after(stuck, java.util.concurrent.atomic.AtomicBoolean(false), 120L), "fir blocat")
+        var flag: java.util.concurrent.atomic.AtomicBoolean = java.util.concurrent.atomic.AtomicBoolean(false)
+        var cancel: Thread = Thread({
+            Thread.sleep(60)
+            flag.set(true)
+        })
+        cancel.start()
+        check(!StopWait.after(stuck, flag, 5000L), "anulat in asteptare")
+        gate.countDown()
+        stuck.join(1000)
+        cancel.join(1000)
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {
         if (!ok) {

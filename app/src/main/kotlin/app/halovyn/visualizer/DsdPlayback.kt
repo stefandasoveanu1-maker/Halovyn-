@@ -15,7 +15,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
 class DsdPlayback {
-    private val quit = AtomicBoolean()
+    // Fiecare redare are propriul semnal de oprire (vezi StopWait).
+    @Volatile private var quit = AtomicBoolean(true)
     private val paused = AtomicBoolean()
     private val seekTo = AtomicInteger(-1)
     private var position: Int = 0
@@ -91,14 +92,20 @@ class DsdPlayback {
         paused.set(true)
         var track: AudioTrack? = audio
         if (track != null) {
-            track.pause()
+            try {
+                track.pause()
+            } catch (ignored: RuntimeException) {
+            }
         }
     }
     fun resume() {
         paused.set(false)
         var track: AudioTrack? = audio
         if (track != null) {
-            track.play()
+            try {
+                track.play()
+            } catch (ignored: RuntimeException) {
+            }
         }
     }
     fun seek(ms: Int) {
@@ -109,12 +116,17 @@ class DsdPlayback {
         right = rightGain
         var track: AudioTrack? = audio
         if (track != null) {
-            track.setStereoVolume(leftGain, rightGain)
+            try {
+                track.setStereoVolume(leftGain, rightGain)
+            } catch (ignored: RuntimeException) {
+            }
         }
     }
     fun start(context: Context, uri: Uri, onEnd: Runnable, onError: Runnable) {
+        var previous: Thread? = thread
         stop()
-        quit.set(false)
+        var stopFlag = AtomicBoolean(false)
+        quit = stopFlag
         paused.set(false)
         seekTo.set(-1)
         position = 0
@@ -125,14 +137,23 @@ class DsdPlayback {
     } catch (ignored: Exception) {
     }
     var ended: Boolean = false
+    var owns: Boolean = false
     try {
-        ended = decode(context, uri)
+        // Firul vechi trebuie să elibereze AudioTrack-ul și bufferele comune înainte de refolosire.
+        owns = StopWait.after(previous, stopFlag)
+        if (owns) {
+            ended = decode(context, uri, stopFlag)
+        }
     } catch (ignored: Exception) {
         ended = false
+    } catch (ignored: OutOfMemoryError) {
+        ended = false
     } finally {
-        release()
-        active = false
-        if (!quit.get()) {
+        if (owns) {
+            release()
+            active = false
+        }
+        if (!stopFlag.get()) {
             if (ended) {
                 onEnd.run()
             } else {
@@ -152,7 +173,7 @@ class DsdPlayback {
             try {
                 track.pause()
                 track.flush()
-            } catch (ignored: IllegalStateException) {
+            } catch (ignored: RuntimeException) {
             }
         }
         if (running != null) {
@@ -164,9 +185,13 @@ class DsdPlayback {
             }
         }
         thread = null
-        release()
+        active = false
+        // Firul încă activ își eliberează singur resursele când iese.
+        if (running == null || !running.isAlive()) {
+            release()
+        }
     }
-    private fun decode(context: Context, uri: Uri): Boolean {
+    private fun decode(context: Context, uri: Uri, quit: AtomicBoolean): Boolean {
         driverShort = false
         driverMs = 0
         source = context.getContentResolver().openFileDescriptor(uri, "r")
@@ -479,7 +504,7 @@ class DsdPlayback {
         } catch (ignored: RuntimeException) {
         }
     }
-    private fun release() {
+    private @Synchronized fun release() {
         var track: AudioTrack? = audio
         audio = null
         if (track != null) {

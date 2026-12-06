@@ -15,7 +15,9 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
 class AacPlayback {
-    private val quit = AtomicBoolean()
+    // Fiecare redare are propriul semnal de oprire: un fir vechi care încă nu s-a
+    // oprit nu mai poate fi „trezit” de pornirea piesei următoare.
+    @Volatile private var quit = AtomicBoolean(true)
     private val paused = AtomicBoolean()
     private val seekTo = AtomicInteger(-1)
     private var position: Int = 0
@@ -80,12 +82,17 @@ class AacPlayback {
         right = rightGain
         var track: AudioTrack? = audio
         if (track != null) {
-            track.setStereoVolume(leftGain, rightGain)
+            try {
+                track.setStereoVolume(leftGain, rightGain)
+            } catch (ignored: RuntimeException) {
+            }
         }
     }
     fun start(context: Context, uri: Uri, onEnd: Runnable, onError: Runnable) {
+        var previous: Thread? = thread
         stop()
-        quit.set(false)
+        var stopFlag = AtomicBoolean(false)
+        quit = stopFlag
         paused.set(false)
         seekTo.set(-1)
         position = 0
@@ -97,14 +104,23 @@ class AacPlayback {
     } catch (ignored: Exception) {
     }
     var ended: Boolean = false
+    var owns: Boolean = false
     try {
-        ended = decode(context, uri)
+        // Firul vechi trebuie să-și elibereze decodorul înainte ca acesta să fie refolosit.
+        owns = StopWait.after(previous, stopFlag)
+        if (owns) {
+            ended = decode(context, uri, stopFlag)
+        }
     } catch (ignored: Exception) {
         ended = false
+    } catch (ignored: OutOfMemoryError) {
+        ended = false
     } finally {
-        release()
-        active = false
-        if (!quit.get()) {
+        if (owns) {
+            release()
+            active = false
+        }
+        if (!stopFlag.get()) {
             if (ended) {
                 onEnd.run()
             } else {
@@ -119,6 +135,15 @@ class AacPlayback {
     fun stop() {
         quit.set(true)
         var running: Thread? = thread
+        var track: AudioTrack? = audio
+        if (track != null) {
+            try {
+                // Deblochează o scriere în curs, ca firul să vadă oprirea imediat.
+                track.pause()
+                track.flush()
+            } catch (ignored: RuntimeException) {
+            }
+        }
         if (running != null) {
             running.interrupt()
             try {
@@ -128,9 +153,14 @@ class AacPlayback {
             }
         }
         thread = null
-        release()
+        active = false
+        // Dacă firul încă lucrează în decodor, nu eliberăm MediaCodec/MediaExtractor de sub el
+        // (cădere nativă pe unele decodoare): firul le eliberează singur când iese.
+        if (running == null || !running.isAlive()) {
+            release()
+        }
     }
-    private fun decode(context: Context, uri: Uri): Boolean {
+    private fun decode(context: Context, uri: Uri, quit: AtomicBoolean): Boolean {
         source = context.getContentResolver().openFileDescriptor(uri, "r")
         if (source == null) {
             return false

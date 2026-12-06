@@ -5,7 +5,13 @@ object SongName {
         if (uri == null || uri.isEmpty()) {
             return "empty"
         }
-        return java.lang.Integer.toHexString(uri.hashCode())
+        // Hash FNV-1a pe 64 de biți: cu hashCode() pe 32 de biți, două piese diferite puteau primi
+        // același fișier, iar aplicația reda piesa greșită.
+        var hash: Long = -0x340d631b7bdddcdbL
+        for (c in uri) {
+            hash = (hash xor c.code.toLong()) * 0x100000001b3L
+        }
+        return java.lang.Long.toHexString(hash)
     }
     @JvmStatic fun ext(name: String?): String {
         if (name == null) {

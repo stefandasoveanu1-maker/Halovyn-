@@ -59,3 +59,5 @@ jobs:
           sh ci/android-platform.sh "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
       - name: Compilează aplicația
         run: sh ci/gradle-retry.sh :app:compileReleaseKotlin --no-daemon
+      - name: Testele aplicației
+        run: sh ci/gradle-retry.sh :app:checkQueueFilterTest :app:checkPaceContractTest :app:checkPlayFixTest :app:testDebugUnitTest --no-daemon

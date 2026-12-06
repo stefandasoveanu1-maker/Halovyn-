@@ -131,3 +131,8 @@ def kotlinOut = layout.buildDirectory.dir("tmp/kotlin-classes/debugUnitTest")
 tasks.named("check") {
     dependsOn "checkQueueFilterTest", "checkPaceContractTest", "checkPlayFixTest"
 }
+
+// Testele aplicației rulează prin sarcinile check* de mai sus, nu prin JUnit.
+tasks.withType(Test).configureEach {
+    failOnNoDiscoveredTests = false
+}

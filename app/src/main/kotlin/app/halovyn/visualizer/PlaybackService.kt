@@ -4037,9 +4037,22 @@ class PlaybackService : Service() {
     private fun restoreLater() {
         try {
             this.saveWork.execute({
+                var restored: Boolean = false
+                try {
+                    restored = this.cameFromBackup()
+                } catch (ignored: Throwable) {
+                }
                 var saved: SavedQueue? = null
                 try {
                     saved = this.readSaved()
+                    if (restored) {
+                        saved = this.keepLocalOnly(saved)
+                        // Lista veche nu mai rămâne pe disc: dacă serviciul e oprit înainte să scrie lista
+                        // filtrată, la pornirea următoare (cu marcajul local pus) n-o mai citim nefiltrată.
+                        synchronized(this.queueLock) {
+                            java.io.File(this.getFilesDir(), "queue.json").delete()
+                        }
+                    }
                 } catch (ignored: Throwable) {
                 }
                 var faultText: String = ""
@@ -4057,6 +4070,56 @@ class PlaybackService : Service() {
         } catch (ignored: java.util.concurrent.RejectedExecutionException) {
             this.queueReady = true
         }
+    }
+    // Rulează pe firul de fundal saveWork, la prima pornire a serviciului.
+    // Datele aduse din backup de pe alt telefon (versiunile până la codul 89 salvau lista de redare
+    // și jurnalul de erori): setările nu intră niciodată în backup, deci lista fără setări și fără
+    // marcajul local (ținut în noBackupFilesDir) vine de pe alt telefon. Jurnalul de erori al acelui
+    // telefon se șterge, iar din listă rămân doar piesele care există aici (vezi keepLocalOnly).
+    private fun cameFromBackup(): Boolean {
+        var mark: java.io.File = java.io.File(this.getNoBackupFilesDir(), "halovyn.local")
+        if (mark.isFile()) {
+            return false
+        }
+        var queue: java.io.File = java.io.File(this.getFilesDir(), "queue.json")
+        var prefsFile: java.io.File = java.io.File(java.io.File(this.getApplicationInfo().dataDir, "shared_prefs"), "halovyn.xml")
+        var restored: Boolean = RestoreGuard.fromBackup(false, queue.isFile(), prefsFile.isFile())
+        if (restored) {
+            try {
+                java.io.File(this.getFilesDir(), "fault.log").delete()
+            } catch (ignored: RuntimeException) {
+            }
+        }
+        try {
+            java.io.FileOutputStream(mark, false).use { out ->
+                out.write(1)
+            }
+        } catch (ignored: Exception) {
+        }
+        return restored
+    }
+    // Adresele MediaStore și permisiunile pentru fișierele alese erau ale vechiului telefon: aici arată
+    // spre alte piese sau spre nimic. Păstrăm doar fișierele locale care există cu aceeași cale.
+    private fun keepLocalOnly(saved: SavedQueue?): SavedQueue? {
+        if (saved == null) {
+            return null
+        }
+        var keys: ArrayList<String> = ArrayList()
+        for (uri in saved.tracks) {
+            keys.add(uri.toString())
+        }
+        var plan: RestoreGuard.Plan = RestoreGuard.keepLocal(keys, saved.index, { key ->
+            var uri: Uri = Uri.parse(key)
+            var path: String? = uri.getPath()
+            "file".equals(uri.getScheme()) && path != null && java.io.File(path).isFile()
+        })
+        var tracks: ArrayList<Uri> = ArrayList()
+        var names: ArrayList<String> = ArrayList()
+        for (at in plan.keep) {
+            tracks.add(saved.tracks.get(at))
+            names.add(if (at < saved.names.size) saved.names.get(at) else this.shortName(saved.tracks.get(at)))
+        }
+        return SavedQueue(tracks, names, plan.index)
     }
     private fun applyRestored(saved: SavedQueue?) {
         if (this.gone) {

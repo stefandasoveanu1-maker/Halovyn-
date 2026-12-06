@@ -74,7 +74,13 @@ object CrashCatch {
         try {
             val file = File(context.filesDir, FILE)
             if (file.isFile) {
-                return file.readText()
+                val report = file.readText()
+                // Raport adus din backup de pe alt telefon: nu-l arătăm aici, îl ștergem.
+                if (!RestoreGuard.sameDevice(report, Build.MANUFACTURER, Build.MODEL)) {
+                    file.delete()
+                    return ""
+                }
+                return report
             }
         } catch (ignored: Exception) {
         }

@@ -259,6 +259,7 @@ class PlaybackService : Service() {
     private var sourceFd: ParcelFileDescriptor? = null
     private var broken: Int = 0
     private var startMiss: Int = 0
+    @Volatile
     private var playGeneration: Int = 0
     private var endConsumed: Boolean = false
     private var fromZero: Boolean = false
@@ -1478,13 +1479,14 @@ class PlaybackService : Service() {
     var length: Long = -1L
     if (!dsd) {
         try {
-            var song: java.io.File? = SongCopy.ensure(this@PlaybackService as Context, track, songName)
+            var song: java.io.File? = SongCopy.ensure(this@PlaybackService as Context, track, songName) { token != this@PlaybackService.playGeneration }
             if (song != null && song.isFile() && (song.length()).toLong() > 0L) {
                 path = song.getAbsolutePath()
             }
         } catch (ignored: Exception) {
         }
-        if (path.isEmpty()) {
+        // Dacă între timp s-a ales altă piesă, nu mai deschidem sursa: finishOpen o ignoră oricum.
+        if (path.isEmpty() && token == this@PlaybackService.playGeneration) {
             try {
                 fd = this@PlaybackService.getContentResolver().openFileDescriptor(track, "r")
                 if (fd != null) {

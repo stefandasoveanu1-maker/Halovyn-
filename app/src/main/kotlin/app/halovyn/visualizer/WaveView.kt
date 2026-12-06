@@ -11,7 +11,26 @@ import android.view.View
 class WaveView : View {
     constructor(context: Context, attrs: AttributeSet) : super(context, attrs) {
         paint.setStyle(Paint.Style.FILL)
+        readDensity()
     }
+    private fun readDensity() {
+        var density: Float = 1f
+        try {
+            density = getResources().getDisplayMetrics().density
+        } catch (ignored: RuntimeException) {
+        }
+        dp = if (density > 0f && !density.isNaN()) density else 1f
+    }
+    // Activitatea nu se recreează la schimbarea densității (pliabile, „Mărimea afișării”, ecran extern).
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        readDensity()
+        hintKey = null
+        invalidate()
+    }
+    // Pixeli pe dp: marginile, colțurile și liniile se văd la fel pe ecrane mici, pe telefoane
+    // cu densitate mare și pe tablete (înainte erau pixeli ficși, prea subțiri pe ecranele dense).
+    private var dp: Float = 1f
     var mode: Int = 0
     var detail = 1
     var color = 0xFFD6D8E0.toInt()
@@ -111,7 +130,7 @@ class WaveView : View {
         hintW = w
         hintH = h
         hintScale = scale
-        var max: Float = Math.max(1f, w - 48f)
+        var max: Float = Math.max(1f, w - 32f * dp)
         var floor: Float = sp(12f)
         var size: Float = HintWrap.size(h, sp(15f), sp(26f))
         paint.setTextSize(size)
@@ -143,10 +162,10 @@ class WaveView : View {
         paint.setTextSize(hintSize)
         var lineH: Float = hintSize * 1.25f
         var top: Float = h * 0.5f - lineH * (lines.size).toFloat() * 0.5f
-        var pad: Float = Math.max(16f, hintSize * 0.5f)
+        var pad: Float = Math.max(6f * dp, hintSize * 0.5f)
         paint.setColor(0xCC050506.toInt())
         rect.set(w * 0.5f - hintWidest * 0.5f - pad, top - pad * 0.6f, w * 0.5f + hintWidest * 0.5f + pad, top + lineH * (lines.size).toFloat() + pad * 0.5f)
-        canvas.drawRoundRect(rect, 12f, 12f, paint)
+        canvas.drawRoundRect(rect, 6f * dp, 6f * dp, paint)
         paint.setColor(color)
         paint.setAlpha(230)
         var y: Float = top + hintSize
@@ -196,15 +215,16 @@ class WaveView : View {
         var cx: Float = w / 2f
         var cy: Float = h * 0.48f
         var radius: Float = Math.min(w, h) * 0.18f
-        var stroke: Float = Math.max(3f, Math.min(8f, w * 0.006f))
+        var side: Float = Math.min(w, h)
+        var stroke: Float = Math.max(Math.max(3f, dp), Math.min(Math.max(8f, 3f * dp), w * 0.006f))
         circlePath.rewind()
         circlePath.addCircle(cx, cy, radius, Path.Direction.CW)
         var count: Int = 32
         for (i in 0 until count) {
             var angle: Double = (-Math.PI / 2 + i * Math.PI * 2 / count).toDouble()
             var level: Float = levelAt(i, count)
-            var inner: Float = radius + 6f
-            var outer: Float = inner + 12f + level * Math.min(w, h) * 0.22f
+            var inner: Float = radius + 3f * dp
+            var outer: Float = inner + 6f * dp + level * side * 0.22f
             circlePath.moveTo(cx + (Math.cos(angle)).toFloat() * inner, cy + (Math.sin(angle)).toFloat() * inner)
             circlePath.lineTo(cx + (Math.cos(angle)).toFloat() * outer, cy + (Math.sin(angle)).toFloat() * outer)
         }
@@ -220,11 +240,15 @@ class WaveView : View {
         var cx: Float = w / 2f
         var cy: Float = h * 0.48f
         paint.setStyle(Paint.Style.STROKE)
+        // Grosimea inelelor crește cu mărimea zonei: la fel pe un telefon de 5" și pe o tabletă de 12".
+        var side: Float = Math.max(1f, Math.min(w, h))
+        var thin: Float = Math.max(4f, side * 0.004f)
+        var wide: Float = Math.max(14f, side * 0.013f)
         var count: Int = 8
         for (i in 0 until count) {
             var level: Float = levelAt(i * 5, 40)
             var radius: Float = Math.min(w, h) * (0.06f + (i).toFloat() * 0.055f) + level * h * 0.06f
-            paint.setStrokeWidth(4f + level * 14f)
+            paint.setStrokeWidth(thin + level * wide)
             paint.setAlpha(70 + ((level * (185).toFloat())).toInt())
             canvas.drawCircle(cx, cy, radius, paint)
         }

@@ -520,6 +520,7 @@ open class MainActivity : Activity() {
         super.onTrimMemory(level)
         if (MemoryTrim.dropCache(level) || OemPace.earlyTrim(oem, level)) {
             CacheHold.forget()
+            tongueWords.clear()
             dropQueue()
             choiceDetail = null
             explainQueue.clear()
@@ -885,6 +886,7 @@ open class MainActivity : Activity() {
     private var miui: Boolean = false
     private var oem: Int = 0
     private var heapMb = 256
+    private val tongueWords: TongueWords = TongueWords(4)
     private var batPct = 100
     private var batCharging: Boolean = false
     private var shownLean: Boolean = false
@@ -4557,7 +4559,8 @@ open class MainActivity : Activity() {
         if (wizard) {
             edit.putBoolean("langPicked", true).putString("wizardStep", "lang")
         }
-        edit.commit()
+        // apply(): setarea e vizibilă imediat în proces (și pentru recreate()), scrierea pe disc se face în fundal.
+        edit.apply()
         if (!tongue.code.equals(previous)) {
             recreate()
         } else if (wizard) {
@@ -4725,12 +4728,12 @@ open class MainActivity : Activity() {
             click(if (go != null) go else back, { v -> 
     wizardOpen = false
     parkGo()
-    prefs!!.edit().putBoolean("wizardDone", true).putString("wizardStep", "2").commit()
+    prefs!!.edit().putBoolean("wizardDone", true).putString("wizardStep", "2").apply()
     closeSheet()
 })
         } catch (ignored: Throwable) {
             wizardOpen = false
-            prefs!!.edit().putBoolean("wizardDone", true).putString("wizardStep", "2").commit()
+            prefs!!.edit().putBoolean("wizardDone", true).putString("wizardStep", "2").apply()
             closeSheet()
         }
     }
@@ -4798,11 +4801,17 @@ open class MainActivity : Activity() {
             back.setVisibility(View.VISIBLE)
         }
     }
+    // Textele ghidului în limba atinsă: fiecare limbă e citită o singură dată (ambele texte deodată),
+    // nu la fiecare atingere; pe Android 7.0–8.1 un context de configurare nou recitește resursele APK-ului.
     private fun tongueLine(code: String, res: Int): String {
         try {
-            var config: android.content.res.Configuration = android.content.res.Configuration(getResources().getConfiguration())
-            config.setLocale(java.util.Locale.forLanguageTag(code))
-            return createConfigurationContext(config).getString(res)
+            val line: String? = tongueWords.line(code, res, TONGUE_WORDS, { tag, wanted ->
+                var config: android.content.res.Configuration = android.content.res.Configuration(getResources().getConfiguration())
+                config.setLocale(java.util.Locale.forLanguageTag(tag))
+                val words: android.content.res.Resources = createConfigurationContext(config).getResources()
+                Array<String?>(wanted.size, { i -> words.getString(wanted[i]) })
+            })
+            return if (line != null) line else getString(res)
         } catch (ignored: RuntimeException) {
             return getString(res)
         }
@@ -5592,6 +5601,7 @@ open class MainActivity : Activity() {
         return Math.round(value * getResources().getDisplayMetrics().density)
     }
     companion object {
+        private val TONGUE_WORDS: IntArray = intArrayOf(R.string.wizard_pick, R.string.wizard_go)
         private const val PICK = 4
         private const val MIC = 5
         private const val NOTES = 6

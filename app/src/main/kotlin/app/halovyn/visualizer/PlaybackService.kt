@@ -1786,8 +1786,48 @@ class PlaybackService : Service() {
         this.noteHiRes(this.playGeneration)
         this.emit()
     }
+    private var aacProbing: Int = Int.MIN_VALUE
+    // Înainte de a sări piesa stricată verificăm dacă e AAC/MP4 (o putem reda cu decodorul propriu).
+    // Antetul se citește în fundal: pe firul principal, deschiderea unei piese din Google Drive sau de pe
+    // un card SD lent putea bloca ecranul („Aplicația nu răspunde”) chiar în momentul erorii.
     private fun skipBroken() {
-        if (!this.aacTried && this.index >= 0 && this.index < this.tracks.size && AacProbe.likely(this as Context, this.tracks.get(this.index))) {
+        if (!this.aacTried && this.index >= 0 && this.index < this.tracks.size) {
+            val gen: Int = this.playGeneration
+            if (this.aacProbing == gen) {
+                return
+            }
+            this.aacProbing = gen
+            val at: Int = this.index
+            val uri: Uri = this.tracks.get(at)
+            try {
+                val probe: Thread = Thread({
+                    var aac: Boolean = false
+                    try {
+                        aac = AacProbe.likely(this@PlaybackService as Context, uri)
+                    } catch (ignored: Throwable) {
+                    }
+                    val found: Boolean = aac
+                    this@PlaybackService.handler.post({
+                        if (this@PlaybackService.aacProbing == gen) {
+                            this@PlaybackService.aacProbing = Int.MIN_VALUE
+                        }
+                        // Între timp s-a ales altă piesă: rezultatul nu mai contează.
+                        if (gen == this@PlaybackService.playGeneration && at == this@PlaybackService.index) {
+                            this@PlaybackService.afterProbe(found)
+                        }
+                    })
+                }, "halovyn-aac")
+                probe.setDaemon(true)
+                probe.start()
+                return
+            } catch (ignored: Throwable) {
+                this.aacProbing = Int.MIN_VALUE
+            }
+        }
+        this.skipRest()
+    }
+    private fun afterProbe(aac: Boolean) {
+        if (aac && !this.aacTried && this.index >= 0 && this.index < this.tracks.size) {
             this.aacTried = true
             this.problem = ""
             this.releasePlayer()
@@ -1795,6 +1835,9 @@ class PlaybackService : Service() {
                 return
             }
         }
+        this.skipRest()
+    }
+    private fun skipRest() {
         this.aacTried = false
         this.rememberFault()
         if (this.prefs!!.getBoolean("stay", false)) {
@@ -1865,7 +1908,11 @@ class PlaybackService : Service() {
     }
     private var genreIndex = Int.MIN_VALUE
     private var genreMask = 0
+    private var genreGen = Int.MIN_VALUE
     private var genreLine = ""
+    // Genul, titlul și editorul din etichete se citesc din fișierul piesei. Pentru piesele din Google Drive,
+    // de pe cardul SD sau de pe un stick USB deschiderea fișierului poate dura secunde, deci citirea se face
+    // în fundal: până e gata rândul rămâne gol, apoi interfața se reîmprospătează singură (emit()).
     fun flacGenre(): String {
         var genreOn: Boolean = this.prefs!!.getBoolean(PrefKeys.SHOW_GENRE, false)
         var titleOn: Boolean = this.prefs!!.getBoolean(PrefKeys.SHOW_TITLE, false)
@@ -1874,18 +1921,49 @@ class PlaybackService : Service() {
             return ""
         }
         var mask: Int = (((if (genreOn) 1 else 0) or (if (titleOn) 2 else 0)) or (if (pubOn) 4 else 0))
-        if (this.genreIndex == this.index && this.genreMask == mask) {
+        if (this.genreIndex == this.index && this.genreMask == mask && this.genreGen == this.playGeneration) {
             return this.genreLine
         }
         this.genreIndex = this.index
         this.genreMask = mask
+        this.genreGen = this.playGeneration
         this.genreLine = ""
+        val at: Int = this.index
+        val gen: Int = this.playGeneration
+        val uri: Uri = this.tracks.get(at)
+        val title: String = this.title()
+        try {
+            val scan: Thread = Thread({
+                var found: String = ""
+                try {
+                    found = this@PlaybackService.readTags(uri, genreOn, titleOn, pubOn, title)
+                } catch (ignored: Throwable) {
+                }
+                val line: String = found
+                this@PlaybackService.handler.post({
+                    if (this@PlaybackService.genreIndex == at && this@PlaybackService.genreMask == mask && this@PlaybackService.genreGen == gen) {
+                        this@PlaybackService.genreLine = line
+                        if (!line.isEmpty()) {
+                            this@PlaybackService.emit()
+                        }
+                    }
+                })
+            }, "halovyn-etichete")
+            scan.setDaemon(true)
+            scan.start()
+        } catch (ignored: Throwable) {
+        }
+        return ""
+    }
+    // Rulează pe un fir de fundal: deschide și citește fișierul piesei.
+    private fun readTags(uri: Uri, genreOn: Boolean, titleOn: Boolean, pubOn: Boolean, title: String): String {
+        var line: String = ""
         var tool: String = ""
         var tagged: String = ""
         var pub: String = ""
         var fd: ParcelFileDescriptor? = null
         try {
-            fd = this.getContentResolver().openFileDescriptor(this.tracks.get(this.index), "r")
+            fd = this.getContentResolver().openFileDescriptor(uri, "r")
             if (fd != null) {
                 var head: ByteArray = ByteArray(8192)
                 var `in`: FileInputStream = FileInputStream(fd.getFileDescriptor())
@@ -1893,52 +1971,52 @@ class PlaybackService : Service() {
                 tagged = GenreRead.titleId3(head, n)
                 pub = GenreRead.publisherId3(head, n)
                 if (genreOn) {
-                    this.genreLine = GenreRead.fromFlac(head, n)
-                    if (this.genreLine.isEmpty()) {
-                        this.genreLine = GenreRead.fromId3(head, n)
+                    line = GenreRead.fromFlac(head, n)
+                    if (line.isEmpty()) {
+                        line = GenreRead.fromId3(head, n)
                     }
-                    if (this.genreLine.isEmpty()) {
-                        this.genreLine = GenreRead.fromMp4(head, n)
+                    if (line.isEmpty()) {
+                        line = GenreRead.fromMp4(head, n)
                     }
                     tool = GenreRead.toolId3(head, n)
                     if (tool.isEmpty()) {
                         tool = GenreRead.toolMp4(head, n)
                     }
                 }
-                if (genreOn && (this.genreLine.isEmpty() || tool.isEmpty())) {
+                if (genreOn && (line.isEmpty() || tool.isEmpty())) {
                     var size: Long = fd.getStatSize()
                     var want: Int = if (size > (8192).toLong()) 8192 else (size).toInt()
-                    if (want >= 32 && (this.genreLine.isEmpty() || tool.isEmpty())) {
+                    if (want >= 32 && (line.isEmpty() || tool.isEmpty())) {
                         `in`.getChannel().position(size - (want).toLong())
                         var tail: ByteArray = ByteArray(want)
                         var got: Int = `in`.read(tail)
-                        if (this.genreLine.isEmpty()) {
-                            this.genreLine = GenreRead.fromApe(tail, got)
+                        if (line.isEmpty()) {
+                            line = GenreRead.fromApe(tail, got)
                         }
-                        if (this.genreLine.isEmpty()) {
-                            this.genreLine = GenreRead.fromMp4(tail, got)
+                        if (line.isEmpty()) {
+                            line = GenreRead.fromMp4(tail, got)
                         }
                         if (tool.isEmpty()) {
                             tool = GenreRead.toolMp4(tail, got)
                         }
-                        if (this.genreLine.isEmpty() && got >= 128) {
+                        if (line.isEmpty() && got >= 128) {
                             var end: ByteArray = ByteArray(128)
                             System.arraycopy(tail, got - 128, end, 0, 128)
-                            this.genreLine = GenreRead.fromId3v1(end, 128)
+                            line = GenreRead.fromId3v1(end, 128)
                         }
                     }
-                    if (this.genreLine.isEmpty() && tool.isEmpty() && GenreRead.mp4(this.title()) && size > (8192).toLong()) {
+                    if (line.isEmpty() && tool.isEmpty() && GenreRead.mp4(title) && size > (8192).toLong()) {
                         var wide: Int = if (size > (65536).toLong()) 65536 else (size).toInt()
                         var more: ByteArray = ByteArray(wide)
                         `in`.getChannel().position(0)
                         var got: Int = `in`.read(more)
-                        this.genreLine = GenreRead.fromMp4(more, got)
+                        line = GenreRead.fromMp4(more, got)
                         tool = GenreRead.toolMp4(more, got)
-                        if (this.genreLine.isEmpty() || tool.isEmpty()) {
+                        if (line.isEmpty() || tool.isEmpty()) {
                             `in`.getChannel().position(size - (wide).toLong())
                             got = `in`.read(more)
-                            if (this.genreLine.isEmpty()) {
-                                this.genreLine = GenreRead.fromMp4(more, got)
+                            if (line.isEmpty()) {
+                                line = GenreRead.fromMp4(more, got)
                             }
                             if (tool.isEmpty()) {
                                 tool = GenreRead.toolMp4(more, got)
@@ -1948,7 +2026,7 @@ class PlaybackService : Service() {
                 }
             }
         } catch (ignored: Exception) {
-            this.genreLine = ""
+            line = ""
             tool = ""
             tagged = ""
             pub = ""
@@ -1961,22 +2039,22 @@ class PlaybackService : Service() {
             }
         }
         if (!genreOn) {
-            this.genreLine = ""
+            line = ""
             tool = ""
         }
-        if (genreOn && this.genreLine.isEmpty()) {
-            this.genreLine = GenreRead.word(this.title())
+        if (genreOn && line.isEmpty()) {
+            line = GenreRead.word(title)
         }
         if (genreOn && !tool.isEmpty()) {
-            this.genreLine = if (this.genreLine.isEmpty()) tool else this.genreLine + "\n" + tool
+            line = if (line.isEmpty()) tool else line + "\n" + tool
         }
         if (titleOn && !tagged.isEmpty()) {
-            this.genreLine = if (this.genreLine.isEmpty()) tagged else this.genreLine + "\n" + tagged
+            line = if (line.isEmpty()) tagged else line + "\n" + tagged
         }
         if (pubOn && !pub.isEmpty()) {
-            this.genreLine = if (this.genreLine.isEmpty()) pub else this.genreLine + "\n" + pub
+            line = if (line.isEmpty()) pub else line + "\n" + pub
         }
-        return this.genreLine
+        return line
     }
     fun hiresRate(): Int {
         return this.hiresRate
@@ -1984,34 +2062,12 @@ class PlaybackService : Service() {
     fun hiresBits(): Int {
         return this.hiresBits
     }
+    // Apelată din interfață la bifarea „Hi-Res”: citirea antetului se face în fundal (noteHiRes),
+    // nu pe firul principal, ca să nu blocheze ecranul pentru piesele de pe Google Drive sau card SD.
     fun readHiRes() {
         this.hiresRate = 0
         this.hiresBits = 0
-        if (!this.prefs!!.getBoolean("hires", false) || this.index < 0 || this.index >= this.tracks.size) {
-            return
-        }
-        var fd: ParcelFileDescriptor? = null
-        try {
-            fd = this.getContentResolver().openFileDescriptor(this.tracks.get(this.index), "r")
-            if (fd == null) {
-                return
-            }
-            var head: ByteArray = ByteArray(128)
-            var n: Int = FileInputStream(fd.getFileDescriptor()).read(head)
-            var info: HiRes.Info = HiRes.read(head, n)
-            this.hiresRate = info.rate
-            this.hiresBits = info.bits
-        } catch (exception: Exception) {
-            this.hiresRate = 0
-            this.hiresBits = 0
-        } finally {
-            if (fd != null) {
-                try {
-                    fd.close()
-                } catch (exception: Exception) {
-                }
-            }
-        }
+        this.noteHiRes(this.playGeneration)
     }
     fun codecRate(): Int {
         if (this.dsd != null && this.dsd!!.pcmRate() > 0) {

@@ -85,6 +85,7 @@ object PlayFixTest {
         check(MixGate.next(1, 2, 1) == 0, "lista repetată se amestecă de la capăt")
         check(MixGate.next(0, 1, 0) == -1, "o singură piesă fără repetare se termină")
         check(MixGate.next(0, 1, 1) == 0, "o singură piesă repetată se amestecă în ea")
+        mainThreadReads()
         println("redare ok")
     }
     @JvmStatic private fun aiff(rate: Int, bits: Int): ByteArray {
@@ -119,6 +120,26 @@ object PlayFixTest {
             head[30 + i] = (((((mantissa shr (56 - i * 8))) and (0xff).toLong()))).toByte()
         }
         return head
+    }
+    // Funcțiile apelate din interfață nu au voie să deschidă fișierul piesei pe firul principal
+    // (piesele din Google Drive sau de pe card SD pot bloca ecranul secunde întregi).
+    @JvmStatic private fun mainThreadReads() {
+        var file: java.io.File = java.io.File("src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt")
+        if (!file.exists()) {
+            file = java.io.File("app/src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt")
+        }
+        check(file.exists(), "sursa PlaybackService")
+        var code: String = file.readText()
+        for (name in arrayOf("fun flacGenre()", "fun readHiRes()", "private fun skipBroken()")) {
+            var at: Int = code.indexOf(name)
+            check(at >= 0, "lipsește " + name)
+            var end: Int = code.indexOf("\n    }\n", at)
+            check(end > at, "sfârșit " + name)
+            var body: String = code.substring(at, end)
+            var thread: Int = body.indexOf("Thread(")
+            var direct: String = if (thread < 0) body else body.substring(0, thread)
+            check(!direct.contains("openFileDescriptor") && !direct.contains("AacProbe.likely") && !direct.contains("readTags("), name + " citește fișierul pe firul principal")
+        }
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {
         if (!ok) {

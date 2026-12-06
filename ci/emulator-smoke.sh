@@ -60,6 +60,16 @@ until adb shell content query --uri content://media/external/audio/media --proje
   fi
   sleep 1
 done
+# Pe Android 11 (API 30), „adb push” lasă fișierul marcat permanent „în curs” (is_pending=1), iar
+# Android ascunde de celelalte aplicații fișierele în curs. Pe un telefon real, descărcarea sau
+# copierea terminată îl marchează gata; facem la fel aici (shell este proprietarul fișierului).
+if [ "$REDARE" = ok ] && adb shell content query --uri content://media/external/audio/media --projection _display_name:is_pending 2>/dev/null | tr -d '\r' | grep halovyn-proba | grep -q "is_pending=1"; then
+  echo "Piesa de probă era „în curs” (is_pending=1); o marchez gata, ca după o copiere terminată"
+  adb shell "content update --uri content://media/external/audio/media --bind is_pending:i:0 --where \"_display_name='halovyn-proba.wav'\"" || true
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/halovyn-proba.wav >/dev/null 2>&1 || true
+  sleep 3
+fi
+
 # Pe Android 11+ fișierul copiat intră întâi în MediaStore fără scanare (fără durată, uneori „în
 # curs” și văzut doar de shell). Așteptăm scanarea completă, ca aplicația să vadă piesa ca un
 # utilizator care și-a copiat muzica pe telefon.

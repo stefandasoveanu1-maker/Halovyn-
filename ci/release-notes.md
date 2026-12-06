@@ -7,3 +7,7 @@
 - Alegerea unui album din biblioteca audio găsește acum piesele și când numele albumului are spații în plus în etichetă, iar lista arată toate albumele, nu doar primele 120.
 - Piesele fără titlu apar cu „Track” pe telefoanele în engleză, nu cu „Piesă”.
 - Lista de piese nu mai închide aplicația pe Android 7, 8 și 9.
+- După un apel telefonic, o alarmă sau asistentul vocal, muzica pornește din nou singură, cu orice tip de fișier (dacă nu ai ales „Nu relua după o întrerupere scurtă”), iar notificarea de redare rămâne pe ecran în timpul apelului.
+- Schimbarea vitezei nu mai închide aplicația pe telefoanele cu DAC USB sau ieșire Hi-Res care refuză viteza aleasă.
+- Microfonul (vizualizatorul din microfon și gesturile vocale) se oprește singur dacă serverul audio al telefonului repornește, în loc să consume bateria.
+- Copierea titlului prin apăsare lungă nu mai închide aplicația pe unele telefoane Samsung.

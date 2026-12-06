@@ -2417,7 +2417,11 @@ open class MainActivity : Activity() {
         if (clipboard == null || name == null) {
             return
         }
-        clipboard.setPrimaryClip(ClipData.newPlainText("Halovyn", name))
+        try {
+            clipboard.setPrimaryClip(ClipData.newPlainText("Halovyn", name))
+        } catch (refused: RuntimeException) {
+            // Samsung Android 9/10 (beginBroadcast) și profilurile de lucru (SecurityException).
+        }
     }
     private fun paintPicked() {
         var count: TextView? = findViewById(R.id.pick_count)
@@ -3405,7 +3409,24 @@ open class MainActivity : Activity() {
         var next: FloatArray = FloatArray(48)
         while (micOn && record!!.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
             var read: Int = record!!.read(buffer, 0, buffer.size)
-            if (read <= 0) {
+            if (read < 0) {
+                // ERROR_DEAD_OBJECT după repornirea serverului audio (Xiaomi, Huawei, schimbare BT/USB):
+                // citirea eșuează mereu, deci închidem microfonul în loc să ținem procesorul ocupat.
+                var dead: AudioRecord? = record
+                ui.post({
+                    if (mic === dead) {
+                        stopMic()
+                    }
+                })
+                return
+            }
+            if (read == 0) {
+                try {
+                    Thread.sleep(20L)
+                } catch (ignored: InterruptedException) {
+                    Thread.currentThread().interrupt()
+                    return
+                }
                 continue
             }
             var chunk: Int = Math.max(1, read / next.size)
@@ -3793,7 +3814,22 @@ open class MainActivity : Activity() {
     var buffer: ShortArray = ShortArray(320)
     while (voiceHold && record!!.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
         var read: Int = record!!.read(buffer, 0, buffer.size)
-        if (read <= 0) {
+        if (read < 0) {
+            // Serverul audio a repornit: oprim gestul vocal în loc de o buclă care consumă bateria.
+            ui.post({
+                if (voiceMic === record) {
+                    stopVoiceGesture()
+                }
+            })
+            return@Thread
+        }
+        if (read == 0) {
+            try {
+                Thread.sleep(20L)
+            } catch (ignored: InterruptedException) {
+                Thread.currentThread().interrupt()
+                return@Thread
+            }
             continue
         }
         var sum: Double = (0).toDouble()

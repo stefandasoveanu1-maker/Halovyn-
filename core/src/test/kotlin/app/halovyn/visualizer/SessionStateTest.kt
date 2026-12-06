@@ -381,10 +381,19 @@ object SessionStateTest {
         check(PipFit.legal(16, 9) && PipFit.legal(4, 3) && !PipFit.legal(1, 8) && !PipFit.legal(0, 9), "raport fereastra")
         check(PipFit.width(411) == 16 && PipFit.height(411) == 9 && PipFit.width(840) == 4 && PipFit.height(840) == 3, "pixel si ecran lat")
         stopWait()
+        focus()
         DepthTest.main(args)
         NullSafeTest.main(args)
         PcmDownTest.main(args)
         System.out.println("sesiune ok")
+    }
+    @JvmStatic private fun focus() {
+        check(FocusRule.resume(FocusRule.GAIN, true, false, false), "reia dupa apel")
+        check(!FocusRule.resume(FocusRule.GAIN, false, false, false), "nu reia ce era oprit")
+        check(!FocusRule.resume(FocusRule.GAIN, true, true, false), "nu reia cand utilizatorul a cerut")
+        check(!FocusRule.resume(FocusRule.GAIN, true, false, true), "nu reia de doua ori")
+        check(!FocusRule.resume(FocusRule.LOSS_TRANSIENT, true, false, false) && !FocusRule.resume(FocusRule.LOSS_DUCK, true, false, false), "fara reluare la pierdere")
+        check(FocusRule.GAIN == 1 && FocusRule.LOSS == -1 && FocusRule.LOSS_TRANSIENT == -2 && FocusRule.LOSS_DUCK == -3, "valori AudioManager")
     }
     @JvmStatic private fun stopWait() {
         check(StopWait.after(null, java.util.concurrent.atomic.AtomicBoolean(false)), "fara fir vechi")

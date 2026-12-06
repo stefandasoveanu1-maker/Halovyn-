@@ -61,3 +61,5 @@ jobs:
         run: sh ci/gradle-retry.sh :app:compileReleaseKotlin --no-daemon
       - name: Testele aplicației
         run: sh ci/gradle-retry.sh :app:checkQueueFilterTest :app:checkPaceContractTest :app:checkPlayFixTest :app:testDebugUnitTest --no-daemon
+      - name: Apeluri compatibile cu Android 7.0 (lint)
+        run: sh ci/gradle-retry.sh :app:lintDebug --no-daemon

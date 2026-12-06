@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.0.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.0.1)" variant="all" version="9.0.1">
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.content.ContextWrapper#registerReceiver`"
+        errorLine1="                return registerReceiver(null, filter, 4)"
+        errorLine2="                       ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="4046"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.os.VibrationEffect#createOneShot`"
+        errorLine1="            vibrator.vibrate(android.os.VibrationEffect.createOneShot(18, android.os.VibrationEffect.DEFAULT_AMPLITUDE))"
+        errorLine2="                                                        ~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="4236"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.os.Vibrator#vibrate`"
+        errorLine1="            vibrator.vibrate(android.os.VibrationEffect.createOneShot(18, android.os.VibrationEffect.DEFAULT_AMPLITUDE))"
+        errorLine2="                     ~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="4236"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.app.Activity#setPictureInPictureParams`"
+        errorLine1="            setPictureInPictureParams(pipParams())"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="5023"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.app.PictureInPictureParams.Builder()`"
+        errorLine1="        var builder: android.app.PictureInPictureParams.Builder = android.app.PictureInPictureParams.Builder()"
+        errorLine2="                                                                                                     ~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="5028"
+            column="102"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.app.PictureInPictureParams.Builder#setAspectRatio`"
+        errorLine1="        builder.setAspectRatio(android.util.Rational(ratioW, ratioH))"
+        errorLine2="                ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="5036"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.app.PictureInPictureParams.Builder#setSourceRectHint`"
+        errorLine1="                builder.setSourceRectHint(from)"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="5057"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.app.Activity#getMaxNumPictureInPictureActions`"
+        errorLine1="        var max: Int = getMaxNumPictureInPictureActions()"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="5063"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.app.PictureInPictureParams.Builder#setActions`"
+        errorLine1="        builder.setActions(actions)"
+        errorLine2="                ~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="5067"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.app.PictureInPictureParams.Builder#build`"
+        errorLine1="        return builder.build()"
+        errorLine2="                       ~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="5068"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.app.RemoteAction()`"
+        errorLine1="        return android.app.RemoteAction(android.graphics.drawable.Icon.createWithResource(this, icon), name, name, pending)"
+        errorLine2="                           ~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="5078"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 32 (current min is 24): `android.media.Spatializer#canBeSpatialized`"
+        errorLine1="        return spatial.canBeSpatialized(MusicOut.attributes(prefs!!.getBoolean(PrefKeys.SPATIAL_OFF, false)), format)"
+        errorLine2="                       ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="5195"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.content.ContextWrapper#registerReceiver`"
+        errorLine1="            this.registerReceiver(this.unplug, noisy, 4)"
+        errorLine2="                 ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt"
+            line="374"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 26 (current min is 24): `android.content.ContextWrapper#registerReceiver`"
+        errorLine1="        var sticky: Intent? = if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) this.registerReceiver(null, this.batFilter, 4) else this.registerReceiver(null, this.batFilter)"
+        errorLine2="                                                                                     ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt"
+            line="4374"
+            column="86"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:defaultFocusHighlightEnabled` requires API level 26 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:defaultFocusHighlightEnabled&quot;>true&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/styles.xml"
+            line="13"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:defaultFocusHighlightEnabled` requires API level 26 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:defaultFocusHighlightEnabled&quot;>true&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/styles.xml"
+            line="41"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:accessibilityHeading` requires API level 28 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:accessibilityHeading&quot;>true&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/styles.xml"
+            line="52"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:defaultFocusHighlightEnabled` requires API level 26 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:defaultFocusHighlightEnabled&quot;>true&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/styles.xml"
+            line="66"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:windowLightNavigationBar` requires API level 27 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:windowLightNavigationBar&quot;>false&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="9"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:windowLayoutInDisplayCutoutMode` requires API level 27 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:windowLayoutInDisplayCutoutMode&quot;>shortEdges&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="10"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:enforceStatusBarContrast` requires API level 29 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:enforceStatusBarContrast&quot;>false&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="11"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:enforceNavigationBarContrast` requires API level 29 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:enforceNavigationBarContrast&quot;>false&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="12"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:forceDarkAllowed` requires API level 29 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:forceDarkAllowed&quot;>false&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="13"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`android:isLightTheme` requires API level 29 (current min is 24)"
+        errorLine1="        &lt;item name=&quot;android:isLightTheme&quot;>false&lt;/item>"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="14"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="UnspecifiedRegisterReceiverFlag"
+        message="`usbPermit` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for app.halovyn.visualizer.USB_GRANT"
+        errorLine1="            registerReceiver(usbPermit, filter)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/app/halovyn/visualizer/MainActivity.kt"
+            line="4968"
+            column="13"/>
+    </issue>
+
+</issues>

@@ -6,3 +6,4 @@
 - Aplicația nu se mai închide când reiei muzica din căștile Bluetooth sau din ecranul de blocare după o pauză lungă (Android 8 și mai nou), iar notificarea de redare rămâne vizibilă chiar dacă sistemul refuză serviciul din prim-plan.
 - Alegerea unui album din biblioteca audio găsește acum piesele și când numele albumului are spații în plus în etichetă, iar lista arată toate albumele, nu doar primele 120.
 - Piesele fără titlu apar cu „Track” pe telefoanele în engleză, nu cu „Piesă”.
+- Lista de piese nu mai închide aplicația pe Android 7, 8 și 9.

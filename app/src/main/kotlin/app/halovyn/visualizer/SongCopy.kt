@@ -13,7 +13,9 @@ object SongCopy {
     private val LOCK = Any()
     private var oldGone: Boolean = false
 
-    @JvmStatic fun ensure(context: Context, uri: Uri?, name: String): File {
+    // `stale` spune dacă piesa nu mai e cea cerută (utilizatorul a sărit la alta): atunci copierea
+    // se oprește imediat cu SongPump.Stale, ca piesa aleasă să nu aștepte după copii inutile.
+    @JvmStatic fun ensure(context: Context, uri: Uri?, name: String, stale: () -> Boolean = { false }): File {
         if (uri == null) {
             throw IOException("empty")
         }
@@ -26,6 +28,9 @@ object SongCopy {
         val base: File = context.getCacheDir() ?: throw IOException("cache")
         var dir: File = File(base, "songs")
         synchronized(LOCK) {
+            if (stale()) {
+                throw SongPump.Stale()
+            }
             dropOld(context)
             if (!dir.isDirectory() && !dir.mkdirs()) {
                 throw IOException("dir")
@@ -33,7 +38,10 @@ object SongCopy {
             var out: File = File(dir, SongName.file(uri.toString()) + SongName.ext(name))
             if (out.isFile() && (out.length()).toLong() > 0L) {
                 // Marcăm folosirea, ca piesa să nu fie prima ștearsă la curățare.
-                out.setLastModified(System.currentTimeMillis())
+                // Pe unele sisteme de fișiere (card SD, FUSE vechi) data nu se poate schimba; nu e grav.
+                if (!out.setLastModified(System.currentTimeMillis())) {
+                    android.util.Log.d("Halovyn", "copie fără dată nouă")
+                }
                 return out
             }
             trim(dir, out.getName())
@@ -46,28 +54,15 @@ object SongCopy {
             val source: InputStream = context.getContentResolver().openInputStream(uri) ?: throw IOException("stream")
             source.use { `in` ->
                     FileOutputStream(part, false).use { raw ->
-                            var buf: ByteArray = ByteArray(65536)
-                            var n: Int = 0
-                            var total: Long = 0L
-                            while ((run { n = `in`.read(buf); n }) > 0) {
-                                raw.write(buf, 0, n)
-                                total += (n).toLong()
-                            }
-                            if (total <= 0L) {
-                                throw IOException("empty")
-                            }
+                            SongPump.copy(`in`, raw, stale)
                     }
             }
             } catch (failed: IOException) {
-                if (part.exists() && !part.delete()) {
-                    part.deleteOnExit()
-                }
+                drop(part)
                 throw failed
             } catch (failed: RuntimeException) {
                 // SecurityException / IllegalArgumentException de la furnizori (Drive, card SD scos).
-                if (part.exists()) {
-                    part.delete()
-                }
+                drop(part)
                 throw IOException(failed)
             }
             if (out.exists() && !out.delete()) {
@@ -108,9 +103,19 @@ object SongCopy {
             }
             val budget = SongTrim.budget(dir.getUsableSpace(), used)
             for (i in SongTrim.victims(names, sizes, times, keep, budget, System.currentTimeMillis())) {
-                files[i].delete()
+                drop(files[i])
             }
         } catch (ignored: RuntimeException) {
+        }
+    }
+
+    // Șterge un fișier; dacă sistemul refuză acum, rămâne pentru următoarea curățare (trim).
+    private fun drop(file: File) {
+        try {
+            if (file.exists() && !file.delete()) {
+                android.util.Log.d("Halovyn", "copie neștearsă: " + file.getName())
+            }
+        } catch (ignored: SecurityException) {
         }
     }
 

@@ -387,6 +387,7 @@ object SessionStateTest {
         PcmDownTest.main(args)
         SaveLatestTest.main(args)
         SongTrimTest.main(args)
+        SongPumpTest.main(args)
         HintWrapTest.main(args)
         QueueRestoreTest.main(args)
         FaultLogTest.main(args)

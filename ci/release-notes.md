@@ -1,19 +1,4 @@
-Îmbunătățiri de stabilitate și compatibilitate cu mai multe telefoane Android.
-- Aplicația este pregătită pentru Android 17 și verificată la pornire pe Android 7.0, 15 și 17.
-- Trecerea rapidă între piese AAC și DSD nu mai poate opri sau sări piesa nouă și nu mai provoacă închideri neașteptate pe telefoanele lente.
-- Piesele AAC/M4A cu sunet 5.1 sau 7.1 se redau acum corect în stereo, la viteza potrivită, iar piesele HE-AAC nu mai pot porni accelerate.
-- Dacă decodorul hardware al telefonului refuză o piesă AAC, aplicația trece singură pe decodorul software în loc să sară piesa.
-- Aplicația nu se mai închide când reiei muzica din căștile Bluetooth sau din ecranul de blocare după o pauză lungă (Android 8 și mai nou), iar notificarea de redare rămâne vizibilă chiar dacă sistemul refuză serviciul din prim-plan.
-- Alegerea unui album din biblioteca audio găsește acum piesele și când numele albumului are spații în plus în etichetă, iar lista arată toate albumele, nu doar primele 120.
-- Piesele fără titlu apar cu „Track” pe telefoanele în engleză, nu cu „Piesă”.
-- Lista de piese nu mai închide aplicația pe Android 7, 8 și 9.
-- După un apel telefonic, o alarmă sau asistentul vocal, muzica pornește din nou singură, cu orice tip de fișier (dacă nu ai ales „Nu relua după o întrerupere scurtă”), iar notificarea de redare rămâne pe ecran în timpul apelului.
-- Schimbarea vitezei nu mai închide aplicația pe telefoanele cu DAC USB sau ieșire Hi-Res care refuză viteza aleasă.
-- Microfonul (vizualizatorul din microfon și gesturile vocale) se oprește singur dacă serverul audio al telefonului repornește, în loc să consume bateria.
-- Copierea titlului prin apăsare lungă nu mai închide aplicația pe unele telefoane Samsung.
-- Adăugarea a sute de piese deodată sau din Google Drive / card SD nu mai blochează aplicația („Aplicația nu răspunde”); numele pieselor se citesc în fundal.
-- Egalizatorul, întărirea basului, spațializarea, reverberația și amplificarea volumului funcționează din nou la piesele obișnuite (MP3, FLAC, AAC, WAV etc.), inclusiv în timpul trecerii line între piese; înainte se aplicau doar la fișierele DSD.
-- Trecerea între piese și modificarea listei de redare nu mai blochează aplicația când lista are mii de piese: lista se salvează în fundal, iar setările se încarcă mai repede la pornire.
-- Aplicația nu mai umple memoria telefonului: copiile pieselor ascultate stau acum în memoria cache, cu o limită (cele folosite cel mai demult se șterg singure), iar pe un telefon aproape plin piesele se redau direct, fără copie. Spațiul ocupat de versiunile vechi se eliberează la prima piesă redată.
-- Două piese diferite nu mai pot fi confundate între ele la redare (rar, în liste foarte mari).
-- Mesajele afișate peste vizualizator respectă acum mărimea fontului aleasă în setările telefonului (și „fonturi mari”), nu mai ies din ecran pe telefoanele înguste sau în modul ecran împărțit, iar desenarea lor nu mai încarcă telefoanele slabe.
+Pornire mai sigură după instalarea sau actualizarea din Google Play.
+- Lista de redare salvată se citește acum în fundal la pornire: aplicația nu mai poate rămâne blocată („Aplicația nu răspunde”) la prima deschidere după o actualizare, chiar cu liste mari sau cu piese din Google Drive și de pe cardul SD.
+- Dacă apeși „Play” din căști sau din ecranul de blocare chiar la pornire, muzica începe imediat ce lista e citită.
+- Fiecare versiune nouă este verificată automat pe Android 7.0, 15 și 17 exact ca o instalare din Google Play (fără permisiuni acordate dinainte, apoi actualizare peste ea), inclusiv primul ecran de alegere a limbii.

@@ -388,6 +388,7 @@ object SessionStateTest {
         SaveLatestTest.main(args)
         SongTrimTest.main(args)
         HintWrapTest.main(args)
+        QueueRestoreTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

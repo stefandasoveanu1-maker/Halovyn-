@@ -88,6 +88,10 @@ class PlaybackService : Service() {
     })
     private val queueSave = SaveLatest<String>()
     private val queueLock = Any()
+    // Lista salvată se citește în fundal la pornire; până atunci nu scriem peste ea o listă goală.
+    @Volatile
+    private var queueReady: Boolean = false
+    private var playWhenRestored: Boolean = false
     @Volatile
     private var gone: Boolean = false
     private val random = SecureRandom()
@@ -346,6 +350,9 @@ class PlaybackService : Service() {
             this@PlaybackService.startPlayer()
         } else if (this@PlaybackService.index >= 0) {
     this@PlaybackService.playIndex(this@PlaybackService.index, false)
+} else if (!this@PlaybackService.queueReady) {
+    // „Play” din căști / ecranul de blocare înainte să se fi citit lista: pornim după citire.
+    this@PlaybackService.playWhenRestored = true
 }
     }
     override fun onPause() {
@@ -384,7 +391,7 @@ class PlaybackService : Service() {
         this.holdForeground()
         this.handler.post({ 
     try {
-        this.restoreQueue()
+        this.restoreLater()
         var noisy: IntentFilter = IntentFilter("android.media.AUDIO_BECOMING_NOISY")
         if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) {
             this.registerReceiver(this.unplug, noisy, 4)
@@ -3916,6 +3923,10 @@ class PlaybackService : Service() {
         edit.apply()
     }
     private fun saveQueue() {
+        if (!this.queueReady) {
+            // Încă citim lista salvată: o scriere acum ar înlocui-o cu una incompletă.
+            return
+        }
         if (this.line != null && this.line!!.active()) {
             try {
                 this.line!!.sync(this.tracks, this.index, false, false)
@@ -3997,16 +4008,93 @@ class PlaybackService : Service() {
             }
         }
     }
-    private fun restoreFile(): Boolean {
+    private class SavedQueue(val tracks: ArrayList<Uri>, val names: ArrayList<String>, val index: Int)
+    // Citirea listei salvate (fișier + nume lipsă din MediaStore / Google Drive / card SD) rula pe firul
+    // principal la pornire; la liste mari sau după o actualizare din Play bloca aplicația („nu răspunde”).
+    private fun restoreLater() {
+        try {
+            this.saveWork.execute({
+                var saved: SavedQueue? = null
+                try {
+                    saved = this.readSaved()
+                } catch (ignored: Throwable) {
+                }
+                val found: SavedQueue? = saved
+                this.handler.post({ this.applyRestored(found) })
+            })
+        } catch (ignored: java.util.concurrent.RejectedExecutionException) {
+            this.queueReady = true
+        }
+    }
+    private fun applyRestored(saved: SavedQueue?) {
+        if (this.gone) {
+            return
+        }
+        try {
+            if (saved != null && !saved.tracks.isEmpty()) {
+                var current: ArrayList<Uri> = ArrayList(this.tracks)
+                var currentNames: ArrayList<String> = ArrayList(this.names)
+                var savedKeys: ArrayList<String> = ArrayList()
+                for (uri in saved.tracks) {
+                    savedKeys.add(uri.toString())
+                }
+                var currentKeys: ArrayList<String> = ArrayList()
+                for (uri in current) {
+                    currentKeys.add(uri.toString())
+                }
+                var plan: QueueRestore.Plan = QueueRestore.plan(savedKeys, saved.index, currentKeys, this.index)
+                this.tracks.clear()
+                this.names.clear()
+                for (i in 0 until saved.tracks.size) {
+                    this.tracks.add(saved.tracks.get(i))
+                    this.names.add(if (i < saved.names.size) saved.names.get(i) else this.shortName(saved.tracks.get(i)))
+                }
+                // Piese adăugate între timp (ex. deschise din altă aplicație) rămân după cele salvate.
+                for (at in plan.extra) {
+                    this.tracks.add(current.get(at))
+                    this.names.add(if (at < currentNames.size) currentNames.get(at) else this.shortName(current.get(at)))
+                }
+                this.index = plan.index
+            }
+        } catch (ignored: RuntimeException) {
+        }
+        this.queueReady = true
+        try {
+            this.saveQueue()
+            if (this.playWhenRestored && this.index >= 0 && !this.isPlaying()) {
+                this.playIndex(this.index, false)
+            }
+            this.show(this.title())
+            this.emit()
+        } catch (ignored: RuntimeException) {
+        }
+        this.playWhenRestored = false
+    }
+    private fun readSaved(): SavedQueue? {
+        var fromFile: SavedQueue? = this.readSavedFile()
+        if (fromFile != null) {
+            return fromFile
+        }
+        try {
+            var saved: SharedPreferences = this.prefs ?: return null
+            var array: JSONArray = JSONArray(saved.getString("queue", "[]") ?: "[]")
+            var savedNames: JSONArray = JSONArray(saved.getString("names", "[]") ?: "[]")
+            return this.parseSaved(array, savedNames, saved.getInt("index", -1))
+        } catch (ignored: Exception) {
+            return null
+        }
+    }
+    private fun readSavedFile(): SavedQueue? {
         var file: java.io.File = java.io.File(this.getFilesDir(), "queue.json")
         if (!file.isFile() || (file.length()).toLong() <= 0L || (file.length()).toLong() > 8000000L) {
-            return false
+            return null
         }
         try {
             var len: Int = (file.length()).toInt()
             var raw: ByteArray = ByteArray(len)
             var off: Int = 0
-            java.io.FileInputStream(file)?.use { `in` ->
+            synchronized(this.queueLock) {
+                java.io.FileInputStream(file).use { `in` ->
                     while (off < len) {
                         var n: Int = `in`.read(raw, off, len - off)
                         if (n < 0) {
@@ -4014,47 +4102,38 @@ class PlaybackService : Service() {
                         }
                         off += n
                     }
+                }
             }
             var obj: JSONObject = JSONObject(String(raw, 0, off, java.nio.charset.StandardCharsets.UTF_8))
             var array: JSONArray = obj.getJSONArray("u")
-            var savedNames: JSONArray? = obj.optJSONArray("n")
-            if (savedNames == null) {
-                savedNames = JSONArray()
-            }
-            this.tracks.clear()
-            this.names.clear()
-            for (i in 0 until array.length()) {
-                var uri: Uri = Uri.parse(array.getString(i) as String)
-                this.tracks.add(uri)
-                var saved: String = if (i < savedNames.length()) savedNames.optString(i, "") else ""
-                this.names.add(if (saved.isEmpty()) this.displayName(uri) else saved)
-            }
-            this.index = Math.min(obj.optInt("i", -1), this.tracks.size - 1)
-            return true
+            var savedNames: JSONArray = obj.optJSONArray("n") ?: JSONArray()
+            return this.parseSaved(array, savedNames, obj.optInt("i", -1))
         } catch (ignored: Exception) {
-            this.tracks.clear()
-            this.names.clear()
-            return false
+            return null
+        } catch (ignored: OutOfMemoryError) {
+            return null
         }
     }
-    private fun restoreQueue() {
-        if (this.restoreFile()) {
-            return
-        }
-        try {
-            var array: JSONArray = JSONArray(this.prefs!!.getString("queue", "[]"))
-            var savedNames: JSONArray = JSONArray(this.prefs!!.getString("names", "[]"))
-            for (i in 0 until array.length()) {
-                var uri: Uri = Uri.parse(array.getString(i) as String)
-                this.tracks.add(uri)
-                var saved: String = if (i < savedNames.length()) savedNames.optString(i, "") else ""
-                this.names.add(if (saved.isEmpty()) this.displayName(uri) else saved)
+    private fun parseSaved(array: JSONArray, savedNames: JSONArray, index: Int): SavedQueue {
+        var tracks: ArrayList<Uri> = ArrayList()
+        var names: ArrayList<String> = ArrayList()
+        var asked: Int = 0
+        for (i in 0 until array.length()) {
+            var uri: Uri = Uri.parse(array.getString(i) as String)
+            tracks.add(uri)
+            var saved: String = if (i < savedNames.length()) savedNames.optString(i, "") else ""
+            if (saved.isEmpty()) {
+                // Interogăm furnizorul doar pentru primele nume lipsă; restul primesc numele din adresă.
+                saved = if (asked < 200) this.displayName(uri) else this.shortName(uri)
+                asked++
             }
-            this.index = Math.min(this.prefs!!.getInt("index", -1), this.tracks.size - 1)
-        } catch (ignored: Exception) {
-            this.tracks.clear()
-            this.names.clear()
+            names.add(saved)
         }
+        return SavedQueue(tracks, names, Math.min(index, tracks.size - 1))
+    }
+    private fun shortName(uri: Uri): String {
+        var last: String? = uri.getLastPathSegment()
+        return if (last == null || last.isEmpty()) this.getString(R.string.track_untitled) else last
     }
     private fun displayName(uri: Uri): String {
         try {

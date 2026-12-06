@@ -50,7 +50,7 @@ jobs:
           yes | sdkmanager --licenses >/dev/null || true
           sh ci/android-platform.sh "build-tools;37.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
       - name: Construiește APK-ul de depanare
-        run: sh ci/gradle-retry.sh :app:assembleDebug :app:bundleDebug --no-daemon
+        run: sh ci/gradle-retry.sh :app:assembleDebug :app:bundleRelease --no-daemon
       - name: bundletool (instalare ca din Google Play)
         run: |
           set -euo pipefail
@@ -80,7 +80,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: sh ci/emulator-smoke.sh app/build/outputs/apk/debug/app-debug.apk; a=$?; sh ci/emulator-play.sh app/build/outputs/bundle/debug/app-debug.aab "$BUNDLETOOL"; b=$?; [ "$a" -eq 0 ] && [ "$b" -eq 0 ]
+          script: sh ci/emulator-smoke.sh app/build/outputs/apk/debug/app-debug.apk; a=$?; sh ci/emulator-play.sh app/build/outputs/bundle/release/app-release.aab "$BUNDLETOOL"; b=$?; [ "$a" -eq 0 ] && [ "$b" -eq 0 ]
       - name: Jurnal
         if: always()
         uses: actions/upload-artifact@v7

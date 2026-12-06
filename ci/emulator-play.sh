@@ -50,6 +50,18 @@ stiva() {
   awk '/^"main"/{p=1} p{print} p&&/^$/{exit}' "$OUT/stiva-$1.txt" | head -60
 }
 
+# Apasă un buton după id (uiautomator), ca un om. Întoarce 1 dacă butonul nu e pe ecran.
+apasa() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || return 1
+  xy=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep "resource-id=\"$PKG:id/$1\"" | head -1 \
+    | sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p')
+  [ -n "$xy" ] || return 1
+  set -- $xy
+  adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )) >/dev/null 2>&1
+  echo "  apăsat"
+  return 0
+}
+
 # Pornește ca din lansator, atinge ecranul ca un om și verifică dacă aplicația răspunde.
 deschide() {
   eticheta="$1"
@@ -57,7 +69,15 @@ deschide() {
   adb logcat -b crash -c >/dev/null 2>&1 || true
   t0=$(date +%s)
   adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-  sleep 3
+  sleep 4
+  # Ghidul de la prima deschidere: limba, apoi „Începe”; apoi butonul Play (cere permisiunea pentru muzică).
+  for pas in wizard_go wizard_go play; do
+    echo "  [$eticheta] butonul $pas"
+    apasa "$pas" || echo "  (butonul $pas nu e pe ecran)"
+    sleep 5
+  done
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+  sleep 2
   w=$(adb shell wm size | tr -d '\r' | sed -n 's/.*: \([0-9]*\)x\([0-9]*\).*/\1 \2/p' | tail -1)
   x=$(echo "$w" | awk '{print int($1/2)}')
   y=$(echo "$w" | awk '{print int($2*0.85)}')

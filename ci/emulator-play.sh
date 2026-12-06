@@ -15,7 +15,15 @@ adb wait-for-device
 SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 echo "Android API $SDK"
 
+# AAB-ul de depanare nu e semnat; bundletool semnează APK-urile cu cheia de depanare (ca Play cu cheia lui).
+KS="${HOME}/.android/debug.keystore"
+if [ ! -s "$KS" ]; then
+  mkdir -p "${HOME}/.android"
+  keytool -genkeypair -noprompt -keystore "$KS" -storepass android -keypass android -alias androiddebugkey \
+    -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+fi
 java -jar "$BUNDLETOOL" build-apks --bundle="$AAB" --output="$OUT/halovyn.apks" --connected-device --overwrite \
+  --ks="$KS" --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android \
   || { echo "bundletool build-apks a eșuat"; exit 1; }
 
 instaleaza() {

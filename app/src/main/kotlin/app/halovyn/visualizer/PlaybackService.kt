@@ -2079,6 +2079,7 @@ class PlaybackService : Service() {
         this.skipBroken()
     }
     fun toggle() {
+        this.resumeAfterFocus = false
         if (this.isPlaying()) {
             this.pause()
         } else if (this.aac != null && this.aac!!.active()) {
@@ -2093,6 +2094,16 @@ class PlaybackService : Service() {
     this.playIndex(this.index, false)
 }
     }
+    // Reia motorul care a rămas pregătit după o întrerupere scurtă.
+    private fun resumeEngine() {
+        if (this.aac != null && this.aac!!.active()) {
+            this.resumeAac()
+        } else if (this.dsd != null && this.dsd!!.active()) {
+            this.resumeDsd()
+        } else if (this.line != null && this.line!!.active() || this.player != null) {
+            this.startPlayer()
+        }
+    }
     private fun armTick() {
         this.addHeard(true)
         var visible: Boolean = this.showVisuals || this.hearProbe()
@@ -2105,6 +2116,19 @@ class PlaybackService : Service() {
         this.handler.postDelayed(this.tick, (step).toLong())
     }
     fun pause() {
+        this.resumeAfterFocus = false
+        this.halt()
+        this.shownPlaying = false
+        this.shownTitle = ""
+        try {
+            this.stopForeground(2)
+        } catch (runtimeException: RuntimeException) {
+        }
+        this.dropFocus()
+        this.emit()
+    }
+    // Oprește motorul activ (DSD, AAC, LinePlay sau MediaPlayer) fără să renunțe la focus sau la notificare.
+    private fun halt() {
         ++this.gapTicket
         this.finishWaiting = false
         this.cancelMix(true)
@@ -2126,14 +2150,6 @@ class PlaybackService : Service() {
         if (this.wake != null && this.wake!!.isHeld()) {
             this.wake!!.release()
         }
-        this.shownPlaying = false
-        this.shownTitle = ""
-        try {
-            this.stopForeground(2)
-        } catch (runtimeException: RuntimeException) {
-        }
-        this.dropFocus()
-        this.emit()
     }
     fun next() {
         var count: Int = this.tracks.size
@@ -2994,7 +3010,9 @@ class PlaybackService : Service() {
         }
         try {
             this.player!!.setPlaybackParams(this.player!!.getPlaybackParams().setSpeed(this.speed))
-        } catch (illegalStateException: IllegalStateException) {
+        } catch (refused: RuntimeException) {
+            // IllegalStateException în stare greșită; IllegalArgumentException când ieșirea audio
+            // (DAC USB, Hi-Res direct pe unele Samsung/Xiaomi) refuză viteza. Piesa merge mai departe la 1x.
         }
     }
     fun lowCapture(on: Boolean) {
@@ -3167,40 +3185,33 @@ class PlaybackService : Service() {
         }
     }
     private fun onFocus(change: Int) {
-        if (System.currentTimeMillis() - this.startedAt < 1200L && change != 1) {
+        if (System.currentTimeMillis() - this.startedAt < 1200L && change != FocusRule.GAIN) {
             return
         }
-        if (change == 1) {
+        if (change == FocusRule.GAIN) {
             this.duck = 1.0f
             this.pushVolume()
-            if (this.resumeAfterFocus) {
-                this.resumeAfterFocus = false
-                if (this.dsd != null && this.dsd!!.active()) {
-                    if (!this.dsd!!.playing()) {
-                        this.resumeDsd()
-                    }
-                } else if (!this.prefs!!.getBoolean("noResume", false) && this.player != null && !this.player!!.isPlaying()) {
-    this.startPlayer()
-}
+            var wanted: Boolean = this.resumeAfterFocus
+            this.resumeAfterFocus = false
+            if (FocusRule.resume(change, wanted, this.prefs!!.getBoolean("noResume", false), this.isPlaying())) {
+                this.resumeEngine()
             }
-        } else if (change == -1) {
+        } else if (change == FocusRule.LOSS) {
     this.resumeAfterFocus = false
     this.duck = 1.0f
     if (this.isPlaying()) {
         this.pause()
     }
-} else if (change == -2) {
-    this.resumeAfterFocus = this.isPlaying()
+} else if (change == FocusRule.LOSS_TRANSIENT) {
+    // Apel, alarmă sau asistent vocal: oprim sunetul, dar păstrăm focusul și notificarea,
+    // ca sistemul să ne anunțe când se termină întreruperea și să putem relua piesa.
     if (this.isPlaying()) {
-        if (this.player == null || this.dsd != null && this.dsd!!.active() || this.aac != null && this.aac!!.active()) {
-            this.pause()
-        } else {
-            this.player!!.pause()
-            this.releaseVisualizer()
-            this.emit()
-        }
+        this.resumeAfterFocus = true
+        this.halt()
+        this.show(this.title())
+        this.emit()
     }
-} else if (change == -3) {
+} else if (change == FocusRule.LOSS_DUCK) {
     if (this.prefs!!.getBoolean("noDuck", false)) {
         return
     }

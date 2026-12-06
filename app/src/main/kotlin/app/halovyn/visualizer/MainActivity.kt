@@ -4524,34 +4524,26 @@ open class MainActivity : Activity() {
             wizardOpen = false
         }
     }
+    // Limba telefonului pentru prima deschidere. Pe unele ROM-uri lista de limbi poate fi goală
+    // (get(0) dă null) sau eticheta poate avea scriere/extensii („zh-Hans-CN”, „pt-BR”): nu cădem, alegem cea mai apropiată.
     private fun systemTongue(): String {
-        var locale: java.util.Locale = android.os.LocaleList.getDefault().get(0)
-        var tag: String = locale.toLanguageTag()
-        var lang: String = locale.getLanguage()
-        if ("iw".equals(lang)) {
-            lang = "he"
-        }
-        if ("in".equals(lang)) {
-            lang = "id"
-        }
-        if ("no".equals(lang) || "nn".equals(lang)) {
-            lang = "nb"
-        }
-        if ("tl".equals(lang)) {
-            lang = "fil"
+        var tag: String? = null
+        try {
+            var list: android.os.LocaleList? = android.content.res.Resources.getSystem().getConfiguration().getLocales()
+            if (list == null || list.isEmpty()) {
+                list = android.os.LocaleList.getDefault()
+            }
+            var first: java.util.Locale? = if (list != null && !list.isEmpty()) list.get(0) else null
+            if (first == null) {
+                first = java.util.Locale.getDefault()
+            }
+            if (first != null) {
+                tag = first.toLanguageTag()
+            }
+        } catch (ignored: RuntimeException) {
         }
         var tongues: Array<Langs.Tongue> = Langs.all()
-        for (tongue in tongues) {
-            if (tag.equals(tongue.code, ignoreCase = true) || tag.startsWith((tongue.code).toString() + "-")) {
-                return tongue.code
-            }
-        }
-        for (tongue in tongues) {
-            if (tongue.code.equals(lang, ignoreCase = true)) {
-                return tongue.code
-            }
-        }
-        return "ro"
+        return TongueMatch.pick(tag, Array(tongues.size) { tongues[it].code })
     }
     private fun applyTongue(tongue: Langs.Tongue, wizard: Boolean) {
         var previous: String? = prefs!!.getString("lang", "ro")

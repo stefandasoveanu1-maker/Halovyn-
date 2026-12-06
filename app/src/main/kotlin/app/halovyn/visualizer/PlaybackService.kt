@@ -1263,13 +1263,13 @@ class PlaybackService : Service() {
         scan.start()
     }
     fun addLibrary(album: String?, done: IntConsumer?) {
-        var rawAlbums: List<String>? = if (album == null) null else this.albumRaw?.get(album)
+        var rawAlbums: ArrayList<String>? = if (album == null) null else this.albumRaw?.get(album)
         var untitled: String = this.getString(R.string.track_untitled)
         var shelf: Thread = Thread({ 
     var found: ArrayList<Uri> = ArrayList<Uri>()
     var labels: ArrayList<String> = ArrayList<String>()
     try {
-        var exact: List<String>? = if (album == null) null else (rawAlbums ?: listOf(album))
+        var exact: ArrayList<String>? = if (album == null) null else (rawAlbums ?: arrayListOf(album))
         val stringArray: Array<String>? = if (exact == null || exact.isEmpty()) null else exact.toTypedArray()
         var contentResolver: ContentResolver = this.getContentResolver()
         var stringArray2: Array<String> = arrayOf("_id", "title", "artist")

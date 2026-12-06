@@ -85,6 +85,11 @@ if [ "$MIC_COUNT" != 1 ] || grep -q "FOREGROUND_SERVICE_MICROPHONE" "$ROOT/app/s
   save
   exit 1
 fi
+if ! grep -q "android.intent.category.LEANBACK_LAUNCHER" "$ROOT/app/src/main/AndroidManifest.xml" || ! grep -q 'android:banner=' "$ROOT/app/src/main/AndroidManifest.xml"; then
+  note "Android TV: aplicația nu apare în lansatorul televizorului"
+  save
+  exit 1
+fi
 END=$(date +%s)
 note "Teste: ok"
 PROF="$(grep '^Profil:' "$ROOT/ci/test.out" | tail -n 1 || true)"

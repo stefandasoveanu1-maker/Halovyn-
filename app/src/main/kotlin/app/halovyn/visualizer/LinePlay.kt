@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import androidx.media3.common.AudioAttributes
+import androidx.media3.common.AuxEffectInfo
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
@@ -19,6 +20,7 @@ class LinePlay {
         this.sink = sink
         this.first = this.build(context)
         this.second = this.build(context)
+        this.shareSession()
         this.watch(this.first)
         this.watch(this.second)
     }
@@ -53,6 +55,25 @@ class LinePlay {
         player.setHandleAudioBecomingNoisy(false)
         player.setWakeMode(C.WAKE_MODE_NONE)
         return player
+    }
+    // Ambele playere folosesc aceeași sesiune audio, ca egalizatorul, efectele și vizualizatorul
+    // să rămână atașate și în timpul trecerii line (fade) dintre piese.
+    private fun shareSession() {
+        try {
+            var shared: Int = this.first.getAudioSessionId()
+            if (shared != C.AUDIO_SESSION_ID_UNSET && shared != 0) {
+                this.second.setAudioSessionId(shared)
+            }
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    fun auxEffect(id: Int, level: Float) {
+        var info: AuxEffectInfo = AuxEffectInfo(id, if (id == AuxEffectInfo.NO_AUX_EFFECT_ID) 0f else level)
+        try {
+            this.first.setAuxEffectInfo(info)
+            this.second.setAuxEffectInfo(info)
+        } catch (ignored: RuntimeException) {
+        }
     }
     private fun watch(player: ExoPlayer) {
         player.addListener(object : Player.Listener {
@@ -136,7 +157,12 @@ class LinePlay {
         return (dur).toInt()
     }
     fun session(): Int {
-        return this.main().getAudioSessionId()
+        try {
+            var id: Int = this.main().getAudioSessionId()
+            return if (id == C.AUDIO_SESSION_ID_UNSET) 0 else id
+        } catch (ignored: RuntimeException) {
+            return 0
+        }
     }
     fun volume(gain: Float) {
         if (this.blending) {

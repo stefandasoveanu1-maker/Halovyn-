@@ -12,3 +12,4 @@
 - Microfonul (vizualizatorul din microfon și gesturile vocale) se oprește singur dacă serverul audio al telefonului repornește, în loc să consume bateria.
 - Copierea titlului prin apăsare lungă nu mai închide aplicația pe unele telefoane Samsung.
 - Adăugarea a sute de piese deodată sau din Google Drive / card SD nu mai blochează aplicația („Aplicația nu răspunde”); numele pieselor se citesc în fundal.
+- Egalizatorul, întărirea basului, spațializarea, reverberația și amplificarea volumului funcționează din nou la piesele obișnuite (MP3, FLAC, AAC, WAV etc.), inclusiv în timpul trecerii line între piese; înainte se aplicau doar la fișierele DSD.

@@ -126,6 +126,8 @@ tasks.configureEach { task ->
 dependencies {
     implementation "androidx.core:core:1.15.0"
     implementation "androidx.media3:media3-exoplayer:1.4.1"
+    // Instalează profilul de pornire și când aplicația vine din APK, nu doar din Google Play.
+    implementation "androidx.profileinstaller:profileinstaller:1.4.1"
     implementation project(":core")
 }
 

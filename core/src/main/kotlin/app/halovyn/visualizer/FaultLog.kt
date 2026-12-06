@@ -55,14 +55,17 @@ class FaultLog {
             return
         }
         var rows: Array<String> = (text.split("\n".toRegex())).toTypedArray()
-        var i: Int = 0
-        while (i < rows.size && items.size < 4) {
-            var part: Array<String> = (rows[i].split("\t".toRegex(), 3)).toTypedArray()
+        // Fiecare rând se consumă, chiar și cel gol de după ultimul „\n” sau unul stricat.
+        // Altfel bucla nu se mai termina și serviciul de redare bloca pornirea (ANR).
+        for (row in rows) {
+            if (items.size >= 4) {
+                break
+            }
+            var part: Array<String> = (row.split("\t".toRegex(), 3)).toTypedArray()
             if (part.size < 2 || part[1].isEmpty()) {
                 continue
             }
             items.add(Item(part[0], part[1], if (part.size > 2) part[2] else ""))
-            i++
         }
     }
 }

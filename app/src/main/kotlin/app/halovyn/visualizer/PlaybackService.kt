@@ -141,6 +141,8 @@ class PlaybackService : Service() {
     private var pendingDetail = ""
     private var faultDetail = ""
     private val faults = FaultLog()
+    // Devine true când utilizatorul golește lista de erori sau apare una nouă înainte de citirea de pe disc.
+    private var faultsTouched = false
     private var savedQueue = ""
     private var shownTitle = ""
     private var shownPlaying: Boolean = false
@@ -314,7 +316,6 @@ class PlaybackService : Service() {
             this.reverbPreset = this.prefs!!.getInt("reverb", 0)
             this.heard = this.prefs!!.getInt("heard", 0)
             this.refreshProbeFlags()
-            this.loadFaultFile()
         } catch (ignored: RuntimeException) {
             this.tracks.clear()
             this.names.clear()
@@ -626,14 +627,16 @@ class PlaybackService : Service() {
         return Array(items.size) { i -> items.get(i).line() ?: "" }
     }
     fun clearFaultLog() {
+        this.faultsTouched = true
         this.faults.clear()
         this.saveFaultFile()
         this.clearFault()
     }
-    private fun loadFaultFile() {
+    // Se cheamă pe firul de fundal saveWork: discul nu se citește pe firul principal la pornire.
+    private fun readFaultFile(): String {
         var file: java.io.File = java.io.File(this.getFilesDir(), "fault.log")
         if (!file.isFile()) {
-            return
+            return ""
         }
         try {
         java.io.BufferedReader(java.io.InputStreamReader(java.io.FileInputStream(file), java.nio.charset.StandardCharsets.UTF_8))?.use { reader ->
@@ -644,9 +647,20 @@ class PlaybackService : Service() {
                     text.append(line).append('\n')
                     ++rows
                 }
-                this.faults.load(text.toString())
+                return text.toString()
         }
         } catch (ignored: Exception) {
+        }
+        return ""
+    }
+    private fun applyFaultText(text: String) {
+        // O eroare nouă apărută înainte de citire are întâietate față de cele vechi de pe disc.
+        if (text.isEmpty() || this.faultsTouched || !this.faults.items().isEmpty()) {
+            return
+        }
+        try {
+            this.faults.load(text)
+        } catch (ignored: RuntimeException) {
         }
     }
     private fun saveFaultFile() {
@@ -664,6 +678,7 @@ class PlaybackService : Service() {
         this.faultKey = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index).toString() else ""
         this.problem = this.faultName
         this.faultDetail = if (this.pendingDetail == null) "" else this.pendingDetail
+        this.faultsTouched = true
         this.faults.add(this.faultCode, this.faultName, this.faultDetail)
         this.saveFaultFile()
         this.pendingCode = "read"
@@ -2536,13 +2551,13 @@ class PlaybackService : Service() {
                 this.swap(i, i - 1)
             }
         } else {
-            var i: Int = this.tracks.size - 2
-            while (i >= 0) {
+            // Fiecare poziție se parcurge o singură dată. Înainte, o piesă neselectată
+            // oprea scăderea lui i și bucla nu se mai termina (blocare pe firul principal).
+            for (i in this.tracks.size - 2 downTo 0) {
                 if (!keys.contains(this.tracks.get(i).toString()) || keys.contains(this.tracks.get(i + 1).toString())) {
                     continue
                 }
                 this.swap(i, i + 1)
-                --i
             }
         }
         this.saveQueue()
@@ -4020,8 +4035,17 @@ class PlaybackService : Service() {
                     saved = this.readSaved()
                 } catch (ignored: Throwable) {
                 }
+                var faultText: String = ""
+                try {
+                    faultText = this.readFaultFile()
+                } catch (ignored: Throwable) {
+                }
                 val found: SavedQueue? = saved
-                this.handler.post({ this.applyRestored(found) })
+                val faultsFound: String = faultText
+                this.handler.post({
+                    this.applyFaultText(faultsFound)
+                    this.applyRestored(found)
+                })
             })
         } catch (ignored: java.util.concurrent.RejectedExecutionException) {
             this.queueReady = true

@@ -21,12 +21,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Android 7.0 pe x86 de 32 de biți: acoperă cele peste 8.600 de modele doar pe 32 de biți
+          # din catalogul Play (ci/dispozitive/rezumat.md) și bibliotecile native pe 32 de biți.
           - api: 24
             android: "7.0"
+            arch: x86
           - api: 35
             android: "15"
+            arch: x86_64
           - api: "37.0"
             android: "17"
+            arch: x86_64
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -77,7 +82,7 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
-          arch: x86_64
+          arch: ${{ matrix.arch }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: sh ci/emulator-smoke.sh app/build/outputs/apk/debug/app-debug.apk; a=$?; sh ci/emulator-play.sh app/build/outputs/bundle/release/app-release.aab "$BUNDLETOOL"; b=$?; [ "$a" -eq 0 ] && [ "$b" -eq 0 ]

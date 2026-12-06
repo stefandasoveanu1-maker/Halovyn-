@@ -362,6 +362,8 @@ open class MainActivity : Activity() {
                 startActivity(Intent(this, CrashActivity::class.java))
             } catch (ignored: RuntimeException) {
             }
+        } else if (ownsPlayback() && savedInstanceState == null) {
+            showLastHang()
         }
         if (Build.VERSION.SDK_INT >= 33) {
             try {
@@ -576,6 +578,7 @@ open class MainActivity : Activity() {
     }
     override fun onStart() {
         super.onStart()
+        HangWatch.arm(this, 20)
         try {
             if (!bound) {
                 var root: View? = findViewById(R.id.root)
@@ -637,6 +640,32 @@ open class MainActivity : Activity() {
             }
         } catch (ignored: Throwable) {
             bound = false
+        }
+    }
+    // O blocare de data trecută (prinsă de HangWatch sau raportată de sistem pe Android 11+)
+    // se citește în fundal și se arată pe ecranul de eroare, ca omul s-o poată trimite.
+    private fun showLastHang() {
+        try {
+            val app: Context = getApplicationContext()
+            val look = Thread({
+                val report: String = HangWatch.pending(app)
+                if (report.isNotEmpty()) {
+                    ui.post({
+                        if (!isFinishing() && !isDestroyed()) {
+                            try {
+                                val open = Intent(this, CrashActivity::class.java)
+                                open.putExtra(CrashCatch.EXTRA, report)
+                                open.putExtra(CrashCatch.KIND, CrashCatch.HANG)
+                                startActivity(open)
+                            } catch (ignored: RuntimeException) {
+                            }
+                        }
+                    })
+                }
+            }, "halovyn-blocari")
+            look.setDaemon(true)
+            look.start()
+        } catch (ignored: Throwable) {
         }
     }
     override fun onResume() {

@@ -92,6 +92,7 @@ class PlaybackService : Service() {
     @Volatile
     private var queueReady: Boolean = false
     private var playWhenRestored: Boolean = false
+    private var sessionMeta: String? = null
     @Volatile
     private var gone: Boolean = false
     private val random = SecureRandom()
@@ -4299,7 +4300,15 @@ class PlaybackService : Service() {
         var state: Int = if (this.loading && !this.isPlaying()) PlaybackState.STATE_BUFFERING else (if (this.isPlaying()) PlaybackState.STATE_PLAYING else (if (loaded) PlaybackState.STATE_PAUSED else PlaybackState.STATE_STOPPED))
         var actions: Long = ((((((((PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE) or PlaybackState.ACTION_PLAY_PAUSE) or PlaybackState.ACTION_SKIP_TO_NEXT) or PlaybackState.ACTION_SKIP_TO_PREVIOUS) or PlaybackState.ACTION_SEEK_TO) or PlaybackState.ACTION_SKIP_TO_QUEUE_ITEM) or PlaybackState.ACTION_STOP)).toLong()
         this.session!!.setPlaybackState(PlaybackState.Builder().setActions(actions).setState(state, (this.position()).toLong(), if (this.isPlaying()) this.speed else 0f).build())
-        this.session!!.setMetadata(MediaMetadata.Builder().putString("android.media.metadata.TITLE", this.title()).putString("android.media.metadata.ARTIST", this.artistOf(this.title())).putLong("android.media.metadata.DURATION", (Math.max(0, this.duration())).toLong()).putLong("android.media.metadata.TRACK_NUMBER", (this.index).toLong() + 1L).putLong("android.media.metadata.NUM_TRACKS", (this.tracks.size).toLong()).build())
+        // Metadatele se trimit doar când se schimbă: la fiecare tick, interfața de sistem
+        // (HyperOS/MIUI, One UI) și Bluetooth refăceau cardul media degeaba.
+        var shownTitle: String = this.title()
+        var shownLength: Long = (Math.max(0, this.duration())).toLong()
+        var meta: String = shownTitle + "\u0000" + shownLength + "\u0000" + this.index + "\u0000" + this.tracks.size
+        if (!meta.equals(this.sessionMeta)) {
+            this.sessionMeta = meta
+            this.session!!.setMetadata(MediaMetadata.Builder().putString("android.media.metadata.TITLE", shownTitle).putString("android.media.metadata.ARTIST", this.artistOf(shownTitle)).putLong("android.media.metadata.DURATION", shownLength).putLong("android.media.metadata.TRACK_NUMBER", (this.index).toLong() + 1L).putLong("android.media.metadata.NUM_TRACKS", (this.tracks.size).toLong()).build())
+        }
         this.publishQueue()
     }
     private fun publishQueue() {

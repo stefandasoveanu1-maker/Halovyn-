@@ -101,6 +101,12 @@ deschide() {
     grep -A25 -E "ANR in $PKG" "$OUT/logcat-$eticheta.txt" | head -40
     stiva "$eticheta"
     RAU=1
+  elif adb shell "cat /data/data/$PKG/files/hang.txt 2>/dev/null" > "$OUT/blocare-$eticheta.txt" 2>/dev/null && [ -s "$OUT/blocare-$eticheta.txt" ]; then
+    # HangWatch: firul principal a stat pe loc peste 5 s, chiar dacă sistemul n-a arătat dialogul ANR.
+    echo "[$eticheta] Firul principal s-a blocat (HangWatch):"
+    head -60 "$OUT/blocare-$eticheta.txt"
+    adb shell "rm -f /data/data/$PKG/files/hang.txt" >/dev/null 2>&1 || true
+    RAU=1
   elif grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/crash-$eticheta.txt" "$OUT/logcat-$eticheta.txt"; then
     echo "[$eticheta] Aplicația a căzut"
     grep -A40 -E "FATAL EXCEPTION|HalovynCrash" "$OUT/crash-$eticheta.txt" "$OUT/logcat-$eticheta.txt" | head -60

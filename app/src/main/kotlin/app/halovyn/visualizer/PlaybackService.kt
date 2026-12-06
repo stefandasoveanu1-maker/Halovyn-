@@ -1206,6 +1206,7 @@ class PlaybackService : Service() {
             this.line!!.speed(this.speed)
             this.line!!.sync(this.tracks, this.index, true, this.fromZero)
             this.fromZero = false
+            this.applyEffects()
             this.askFocus()
             this.armTick()
             this.show(this.title())
@@ -1228,6 +1229,10 @@ class PlaybackService : Service() {
     }
     private fun dropLine() {
         var old: LinePlay? = this.line
+        if (old != null && this.player == null) {
+            this.releaseVisualizer()
+            this.releaseEffects()
+        }
         this.line = null
         if (old != null) {
             old.release()
@@ -3113,28 +3118,40 @@ class PlaybackService : Service() {
         return this.presetId
     }
     fun bandCount(): Int {
-        return if (this.equalizer == null) 0 else (this.equalizer!!.getNumberOfBands()).toInt()
+        try {
+            return if (this.equalizer == null) 0 else (this.equalizer!!.getNumberOfBands()).toInt()
+        } catch (ignored: RuntimeException) {
+            return 0
+        }
     }
     fun bandLabel(band: Int): String {
-        if (this.equalizer == null || band < 0 || band >= this.equalizer!!.getNumberOfBands()) {
+        try {
+            if (this.equalizer == null || band < 0 || band >= this.equalizer!!.getNumberOfBands()) {
+                return ""
+            }
+            var hz: Int = this.equalizer!!.getCenterFreq((band).toShort()) / 1000
+            if (hz >= 1000) {
+                return (hz / 1000).toString() + " kHz"
+            }
+            return (hz).toString() + " Hz"
+        } catch (ignored: RuntimeException) {
             return ""
         }
-        var hz: Int = this.equalizer!!.getCenterFreq((band).toShort()) / 1000
-        if (hz >= 1000) {
-            return (hz / 1000).toString() + " kHz"
-        }
-        return (hz).toString() + " Hz"
     }
     fun bandProgress(band: Int): Int {
-        if (this.equalizer == null) {
+        try {
+            if (this.equalizer == null) {
+                return 50
+            }
+            var range: ShortArray = this.equalizer!!.getBandLevelRange()
+            var level: Short = this.equalizer!!.getBandLevel((band).toShort())
+            if (range.size < 2 || range[1] == range[0]) {
+                return 50
+            }
+            return Math.max(0, Math.min(100, Math.round(((level - range[0])).toFloat() * 100.0f / ((range[1] - range[0])).toFloat())))
+        } catch (ignored: RuntimeException) {
             return 50
         }
-        var range: ShortArray = this.equalizer!!.getBandLevelRange()
-        var level: Short = this.equalizer!!.getBandLevel((band).toShort())
-        if (range[1] == range[0]) {
-            return 50
-        }
-        return Math.round(((level - range[0])).toFloat() * 100.0f / ((range[1] - range[0])).toFloat())
     }
     fun setBand(band: Int, progress: Int) {
         if (this.equalizer == null) {
@@ -3142,9 +3159,9 @@ class PlaybackService : Service() {
         }
         this.presetId = "manual"
         this.prefs!!.edit().putString("preset", this.presetId).apply()
-        var range: ShortArray = this.equalizer!!.getBandLevelRange()
-        var level: Short = (((range[0]).toFloat() + ((range[1] - range[0])).toFloat() * ((progress).toFloat() / 100.0f))).toInt().toShort()
         try {
+            var range: ShortArray = this.equalizer!!.getBandLevelRange()
+            var level: Short = (((range[0]).toFloat() + ((range[1] - range[0])).toFloat() * ((progress).toFloat() / 100.0f))).toInt().toShort()
             this.equalizer!!.setBandLevel((band).toShort(), level)
             this.saveBands()
         } catch (runtimeException: RuntimeException) {
@@ -3153,7 +3170,7 @@ class PlaybackService : Service() {
     fun setEq(on: Boolean) {
         this.eqOn = on
         this.prefs!!.edit().putBoolean("eq", on).apply()
-        if (this.player != null) {
+        if (this.effectSession() != 0) {
             this.applyEffects()
         }
     }
@@ -3170,7 +3187,7 @@ class PlaybackService : Service() {
     fun setPreset(id: String?) {
         this.presetId = if (id == null) "flat" else id
         this.prefs!!.edit().putString("preset", this.presetId).apply()
-        if (this.eqOn && this.player != null) {
+        if (this.eqOn && this.effectSession() != 0) {
             this.applyEffects()
         }
     }
@@ -3210,7 +3227,7 @@ class PlaybackService : Service() {
     fun setReverb(preset: Int) {
         this.reverbPreset = preset
         this.prefs!!.edit().putInt("reverb", preset).apply()
-        if (this.player != null) {
+        if (this.effectSession() != 0) {
             this.applyEffects()
         }
     }
@@ -3513,13 +3530,27 @@ class PlaybackService : Service() {
         }
     }
     fun effects() {
-        if (this.player != null) {
+        if (this.effectSession() != 0) {
             this.applyEffects()
         }
     }
+    // Sesiunea audio pe care se atașează efectele: MediaPlayer (DSD și redarea clasică)
+    // sau ExoPlayer (LinePlay), folosit pentru majoritatea pieselor.
+    private fun effectSession(): Int {
+        try {
+            if (this.player != null) {
+                return this.player!!.getAudioSessionId()
+            }
+            if (this.line != null) {
+                return this.line!!.session()
+            }
+        } catch (ignored: RuntimeException) {
+        }
+        return 0
+    }
     private fun applyEffects() {
         this.releaseEffects()
-        if (this.player == null) {
+        if (this.effectSession() == 0) {
             return
         }
         this.applyLoudness()
@@ -3529,7 +3560,7 @@ class PlaybackService : Service() {
         if (this.prefs!!.getBoolean("eqWire", false) && this.routeRank > 0 && this.routeRank <= 10) {
             return
         }
-        var session: Int = this.player!!.getAudioSessionId()
+        var session: Int = this.effectSession()
         try {
             this.equalizer = Equalizer(0, session)
             this.equalizer!!.setEnabled(true)
@@ -3550,8 +3581,12 @@ class PlaybackService : Service() {
                 this.reverb = PresetReverb(0, session)
                 this.reverb!!.setPreset(this.reverbPreset.toShort())
                 this.reverb!!.setEnabled(true)
-                this.player!!.attachAuxEffect(this.reverb!!.getId())
-                this.player!!.setAuxEffectSendLevel(1.0f)
+                if (this.player != null) {
+                    this.player!!.attachAuxEffect(this.reverb!!.getId())
+                    this.player!!.setAuxEffectSendLevel(1.0f)
+                } else if (this.line != null) {
+                    this.line!!.auxEffect(this.reverb!!.getId(), 1.0f)
+                }
             }
             this.eqMissing = false
         } catch (ignored: RuntimeException) {
@@ -3563,11 +3598,12 @@ class PlaybackService : Service() {
     private fun applyLoudness() {
         this.releaseEffect(this.loudness)
         this.loudness = null
-        if (this.player == null || !this.prefs!!.getBoolean("loud", false)) {
+        var session: Int = this.effectSession()
+        if (session == 0 || !this.prefs!!.getBoolean("loud", false)) {
             return
         }
         try {
-            var effect: LoudnessEnhancer = LoudnessEnhancer(this.player!!.getAudioSessionId())
+            var effect: LoudnessEnhancer = LoudnessEnhancer(session)
             effect.setTargetGain(this.prefs!!.getInt("loudMb", AudioChain.millibels(1)))
             effect.setEnabled(true)
             this.loudness = effect
@@ -3577,7 +3613,7 @@ class PlaybackService : Service() {
     }
     fun setLoud(on: Boolean, choice: Int) {
         this.prefs!!.edit().putBoolean("loud", on).putInt("loudMb", AudioChain.millibels(choice)).apply()
-        if (this.player != null) {
+        if (this.effectSession() != 0) {
             this.applyLoudness()
         }
     }
@@ -3640,7 +3676,10 @@ class PlaybackService : Service() {
         }
         this.prefs!!.edit().putString("bands", saved).apply()
         if (this.equalizer != null) {
-            this.restoreBands()
+            try {
+                this.restoreBands()
+            } catch (ignored: RuntimeException) {
+            }
         }
         return true
     }
@@ -3724,6 +3763,9 @@ class PlaybackService : Service() {
                 this.player!!.setAuxEffectSendLevel(0.0f)
             } catch (runtimeException: RuntimeException) {
             }
+        }
+        if (this.reverb != null && this.line != null) {
+            this.line!!.auxEffect(0, 0f)
         }
         this.releaseEffect(this.equalizer)
         this.releaseEffect(this.bassBoost)
@@ -4253,7 +4295,7 @@ class PlaybackService : Service() {
         }
         if (previous >= 20 && best <= 10 && this.prefs!!.getBoolean("speakerPause", false) && this.isPlaying()) {
             this.pause()
-        } else if (this.player != null && this.isPlaying()) {
+        } else if (this.effectSession() != 0 && this.isPlaying()) {
     this.applyEffects()
 }
         this.emit()

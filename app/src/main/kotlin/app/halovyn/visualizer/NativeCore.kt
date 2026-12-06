@@ -16,6 +16,10 @@ object NativeCore {
         }
         LIVE = ok
     }
+    /** Încarcă biblioteca (inițializarea obiectului) și spune dacă e disponibilă. */
+    @JvmStatic fun ready(): Boolean {
+        return LIVE
+    }
     @JvmStatic fun after(index: Int, count: Int, repeat: Int): Int {
         if (!LIVE) {
             return QueueStep.after(index, count, repeat)

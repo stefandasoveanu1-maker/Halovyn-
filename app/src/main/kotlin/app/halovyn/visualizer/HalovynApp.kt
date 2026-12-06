@@ -11,6 +11,7 @@ class HalovynApp : Application() {
             // Primele secunde după pornire (inclusiv prima deschidere după instalare/actualizare).
             HangWatch.arm(this, 30)
             warmPrefs()
+            warmNative()
         }
     }
 
@@ -29,6 +30,31 @@ class HalovynApp : Application() {
                 }
             }, "halovyn-setari")
             warm.isDaemon = true
+            warm.start()
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    /**
+     * Încarcă bibliotecile native (libhalovyn.so, libhalovyn_pcm.so) în fundal. Altfel prima încărcare
+     * (dlopen + relocări) se făcea pe firul principal, la primul tic al serviciului de redare sau la
+     * prima piesă, chiar în secundele primei deschideri — vizibil pe telefoanele lente pe 32 de biți.
+     * Dacă firul principal le cere între timp, doar așteaptă să se termine aceeași încărcare.
+     */
+    private fun warmNative() {
+        try {
+            val warm = Thread({
+                try {
+                    NativeCore.ready()
+                } catch (ignored: Throwable) {
+                }
+                try {
+                    NativePcm.ready()
+                } catch (ignored: Throwable) {
+                }
+            }, "halovyn-nativ")
+            warm.isDaemon = true
+            warm.priority = Thread.NORM_PRIORITY - 1
             warm.start()
         } catch (ignored: Throwable) {
         }

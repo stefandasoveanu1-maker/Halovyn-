@@ -13,7 +13,16 @@
 #   - dependențele npm (package.json) și pip (requirements*.txt), dacă apar în depozit;
 #   - dependențele Gradle și o primă compilare, refăcute doar când se schimbă build-ul sau CI-ul.
 # Fiecare pas e separat: dacă unul eșuează (ex. rețeaua), restul merge mai departe și pasul se
-# reîncearcă la sesiunea următoare. Totul se instalează în /opt și ~/.gradle, deci rămâne salvat.
+# reîncearcă automat (în sesiune după cel mult 30 de minute, sau la sesiunea următoare).
+# Totul se instalează în /opt și ~/.gradle, deci rămâne salvat între sesiuni.
+#
+# Rulează automat:
+#   - la începutul fiecărei sesiuni (SessionStart, și la reluare/compactare);
+#   - după fiecare comandă sau editare din sesiune (PostToolUse, cu argumentul „verifica”): durează
+#     câteva milisecunde și face pasul complet doar dacă s-au schimbat cerințele proiectului
+#     (build, CI, ci/*.sh, acest script), dacă un pas a eșuat data trecută sau dacă au trecut 24 de ore.
+# Java și Gradle se folosesc prin legăturile fixe /opt/java-curent și /opt/gradle-curent, deci o versiune
+# nouă descărcată în mijlocul sesiunii e folosită imediat, fără repornire.
 # Rulare manuală: CLAUDE_CODE_REMOTE=true .claude/hooks/session-start.sh
 set -uo pipefail
 
@@ -28,6 +37,40 @@ STATE="$HOME/.cache/halovyn-mediu"
 mkdir -p "$STATE"
 WARN=""
 say() { echo "[mediu] $*" >&2; }
+MODE="${1:-}"
+STAMP="$STATE/cerinte.sha256"
+FAILED="$STATE/esuat"
+
+# Fișierele din care se citesc cerințele; amprenta lor arată dacă trebuie refăcut ceva.
+req_files() {
+  {
+    echo .claude/hooks/session-start.sh
+    find .github/workflows ci -maxdepth 1 -type f \( -name '*.yml' -o -name '*.sh' \) 2>/dev/null
+    find . -maxdepth 3 -type f \( -name '*.gradle' -o -name '*.gradle.kts' -o -name 'gradle.properties' \
+      -o -name 'libs.versions.toml' -o -name 'gradle-wrapper.properties' -o -name 'package.json' \
+      -o -name 'package-lock.json' -o -name 'requirements*.txt' \) -not -path '*/node_modules/*' -not -path '*/build/*' 2>/dev/null
+  } | sed 's|^\./||' | sort -u
+}
+fingerprint() { req_files | xargs sha256sum 2>/dev/null; }
+
+# Modul rapid de după fiecare comandă: nu face nimic dacă nu s-a schimbat nimic.
+if [ "$MODE" = "verifica" ]; then
+  # Un pas eșuat (ex. fără rețea) se reîncearcă cel mult o dată la 30 de minute, nu după fiecare comandă.
+  if { [ ! -f "$FAILED" ] || [ -z "$(find "$FAILED" -mmin +30 2>/dev/null)" ]; } \
+     && [ -f "$STAMP" ] && [ -z "$(find "$STAMP" -mmin +1440 2>/dev/null)" ] \
+     && [ "$(fingerprint)" = "$(cat "$STAMP")" ]; then
+    exit 0
+  fi
+  say "cerințele proiectului s-au schimbat (sau e timpul de actualizare): verific uneltele"
+fi
+
+# O singură rulare odată (comenzile pot veni în paralel); în modul rapid nu așteptăm.
+exec 9>"$STATE/lock"
+if [ "$MODE" = "verifica" ]; then
+  flock -n 9 || exit 0
+else
+  flock -w 900 9 || true
+fi
 
 # Rulează un pas izolat; la eroare notează avertismentul și continuă.
 step() {
@@ -40,7 +83,7 @@ step() {
   rc=$?
   if [ "$rc" -ne 0 ]; then
     WARN="$WARN\n  - $name"
-    say "AVERTISMENT: pasul [$name] a eșuat; se reîncearcă la sesiunea următoare"
+    say "AVERTISMENT: pasul [$name] a eșuat; se reîncearcă automat"
   fi
 }
 
@@ -106,6 +149,8 @@ install_java() {
 }
 step "Java $JAVA_VER" install_java
 JAVA_DIR=$(find_java || dirname "$(dirname "$(readlink -f "$(command -v javac || command -v java)")")")
+# Legătură fixă spre versiunea cerută acum: PATH și JAVA_HOME din sesiune rămân valabile și după o schimbare.
+ln -sfn "$JAVA_DIR" /opt/java-curent 2>/dev/null && JAVA_DIR=/opt/java-curent
 
 # --- Gradle -------------------------------------------------------------------------------------
 GRADLE_VER=""
@@ -129,6 +174,9 @@ install_gradle() {
   rm -rf "$tmp"
 }
 step "Gradle $GRADLE_VER" install_gradle
+if [ -x "$GRADLE_DIR/bin/gradle" ] && ln -sfn "$GRADLE_DIR" /opt/gradle-curent 2>/dev/null; then
+  GRADLE_DIR=/opt/gradle-curent
+fi
 
 # --- SDK Android --------------------------------------------------------------------------------
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}"
@@ -180,10 +228,10 @@ install_sdk_packages() {
 }
 step "SDK Android: pachete" install_sdk_packages
 
-# O dată pe săptămână: actualizările de revizie pentru pachetele SDK deja instalate.
+# O dată pe zi: actualizările de revizie pentru pachetele SDK deja instalate.
 update_sdk() {
   local stamp="$STATE/sdk-update"
-  [ -f "$stamp" ] && [ -z "$(find "$stamp" -mtime +6 2>/dev/null)" ] && return 0
+  [ -f "$stamp" ] && [ -z "$(find "$stamp" -mmin +1440 2>/dev/null)" ] && return 0
   say "verific actualizările SDK Android"
   yes | sdkmanager --licenses >/dev/null 2>&1 || true
   sdkmanager --update >/dev/null
@@ -330,9 +378,13 @@ fi
 summary="Java $JAVA_VER, Gradle $GRADLE_VER, Android $API${MINOR:+.$MINOR}${BT_VER:+, bundletool $BT_VER}${SB_VER:+, SpotBugs $SB_VER}"
 [ -e /dev/kvm ] || summary="$summary (fără emulator: mașina nu are KVM; testele pe emulator rulează în CI)"
 if [ -n "$WARN" ]; then
+  # Un pas eșuat se reîncearcă la următoarea comandă din sesiune sau la sesiunea următoare.
+  touch "$FAILED"
   say "gata, cu avertismente: $summary"
-  echo -e "[mediu] Pași de reîncercat la sesiunea următoare:$WARN" >&2
+  echo -e "[mediu] Pași de reîncercat automat:$WARN" >&2
 else
+  rm -f "$FAILED"
   say "gata: $summary"
 fi
+fingerprint > "$STAMP" 2>/dev/null || rm -f "$STAMP"
 exit 0

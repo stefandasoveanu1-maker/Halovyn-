@@ -345,7 +345,7 @@ open class MainActivity : Activity() {
     override fun attachBaseContext(newBase: Context) {
         try {
             var prefs: SharedPreferences = newBase.getSharedPreferences("halovyn", MODE_PRIVATE)
-            var code: String = LangHold.keep(prefs!!.getString("lang", ""), "ro")
+            var code: String = Langs.current(prefs!!.getString("lang", ""))
             var locale: Locale = Locale.forLanguageTag(code)
             var config: Configuration = Configuration(newBase.getResources().getConfiguration())
             config.setLocale(locale)
@@ -4524,29 +4524,12 @@ open class MainActivity : Activity() {
             wizardOpen = false
         }
     }
-    // Limba telefonului pentru prima deschidere. Pe unele ROM-uri lista de limbi poate fi goală
-    // (get(0) dă null) sau eticheta poate avea scriere/extensii („zh-Hans-CN”, „pt-BR”): nu cădem, alegem cea mai apropiată.
+    // Limba telefonului pentru prima deschidere (vezi Langs.phone).
     private fun systemTongue(): String {
-        var tag: String? = null
-        try {
-            var list: android.os.LocaleList? = android.content.res.Resources.getSystem().getConfiguration().getLocales()
-            if (list == null || list.isEmpty()) {
-                list = android.os.LocaleList.getDefault()
-            }
-            var first: java.util.Locale? = if (list != null && !list.isEmpty()) list.get(0) else null
-            if (first == null) {
-                first = java.util.Locale.getDefault()
-            }
-            if (first != null) {
-                tag = first.toLanguageTag()
-            }
-        } catch (ignored: RuntimeException) {
-        }
-        var tongues: Array<Langs.Tongue> = Langs.all()
-        return TongueMatch.pick(tag, Array(tongues.size) { tongues[it].code })
+        return Langs.phone()
     }
     private fun applyTongue(tongue: Langs.Tongue, wizard: Boolean) {
-        var previous: String? = prefs!!.getString("lang", "ro")
+        var previous: String = Langs.current(prefs!!.getString("lang", ""))
         var edit: android.content.SharedPreferences.Editor = prefs!!.edit().putString("lang", tongue.code)
         if (wizard) {
             edit.putBoolean("langPicked", true).putString("wizardStep", "lang")
@@ -4809,7 +4792,7 @@ open class MainActivity : Activity() {
         }
     }
     private fun voiceLocale(): String {
-        return Langs.speech(prefs!!.getString("lang", "ro"))
+        return Langs.speech(Langs.current(prefs!!.getString("lang", "")))
     }
     private fun twoLines(title: String, extra: String?): CharSequence {
         if (extra == null || extra.isEmpty()) {

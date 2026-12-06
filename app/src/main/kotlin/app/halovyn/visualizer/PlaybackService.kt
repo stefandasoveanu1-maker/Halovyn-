@@ -1260,27 +1260,6 @@ class PlaybackService : Service() {
         this.show(this.title())
         this.emit()
     }
-    private fun warm(uris: java.util.List<Uri>?) {
-        if (uris == null || uris.isEmpty()) {
-            return
-        }
-        var copy: ArrayList<Uri> = ArrayList<Uri>(uris)
-        var labels: ArrayList<String> = ArrayList<String>()
-        for (uri in copy) {
-            var at: Int = this.tracks.indexOf(uri)
-            labels.add(if (at >= 0 && at < this.names.size) this.names.get(at) else "")
-        }
-        var copyJob: Thread = Thread({ 
-    for (i in 0 until copy.size) {
-        try {
-            SongCopy.ensure(this@PlaybackService as Context, copy.get(i), labels.get(i))
-        } catch (ignored: Exception) {
-        }
-    }
-}, "halovyn-copy")
-        copyJob.setDaemon(true)
-        copyJob.start()
-    }
     fun addLibrary(done: IntConsumer) {
         this.addLibrary(null, done)
     }
@@ -1533,7 +1512,8 @@ class PlaybackService : Service() {
         this.player!!.setWakeMode(this as Context, 1)
         try {
             this.closeSource()
-            if (songPath != null && !songPath.isEmpty()) {
+            // Copia din cache poate fi ștearsă de sistem între timp; atunci redăm direct din sursă.
+            if (songPath != null && !songPath.isEmpty() && java.io.File(songPath).isFile()) {
                 closeLoose(fd)
                 fd = null
                 this.player!!.setDataSource(songPath)

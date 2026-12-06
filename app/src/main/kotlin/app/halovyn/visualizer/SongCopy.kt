@@ -7,8 +7,12 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 
+// Copiile locale ale pieselor (unele telefoane redau mai sigur dintr-un fișier al aplicației).
+// Stau în memoria cache, au o limită de spațiu și se șterg cele folosite cel mai demult.
 object SongCopy {
     private val LOCK = Any()
+    private var oldGone: Boolean = false
+
     @JvmStatic fun ensure(context: Context, uri: Uri?, name: String): File {
         if (uri == null) {
             throw IOException("empty")
@@ -19,14 +23,23 @@ object SongCopy {
                 return direct
             }
         }
-        var dir: File = File(context.getFilesDir(), "songs")
+        val base: File = context.getCacheDir() ?: throw IOException("cache")
+        var dir: File = File(base, "songs")
         synchronized(LOCK) {
+            dropOld(context)
             if (!dir.isDirectory() && !dir.mkdirs()) {
                 throw IOException("dir")
             }
             var out: File = File(dir, SongName.file(uri.toString()) + SongName.ext(name))
             if (out.isFile() && (out.length()).toLong() > 0L) {
+                // Marcăm folosirea, ca piesa să nu fie prima ștearsă la curățare.
+                out.setLastModified(System.currentTimeMillis())
                 return out
+            }
+            trim(dir, out.getName())
+            if (!SongTrim.roomFor(dir.getUsableSpace(), sizeOf(context, uri))) {
+                // Telefon aproape plin: piesa se redă direct din sursă, fără copie.
+                throw IOException("space")
             }
             var part: File = File(dir, (out.getName()).toString() + ".part")
             try {
@@ -50,6 +63,12 @@ object SongCopy {
                     part.deleteOnExit()
                 }
                 throw failed
+            } catch (failed: RuntimeException) {
+                // SecurityException / IllegalArgumentException de la furnizori (Drive, card SD scos).
+                if (part.exists()) {
+                    part.delete()
+                }
+                throw IOException(failed)
             }
             if (out.exists() && !out.delete()) {
                 throw IOException("replace")
@@ -57,7 +76,55 @@ object SongCopy {
             if (!part.renameTo(out)) {
                 throw IOException("rename")
             }
+            trim(dir, out.getName())
             return out
+        }
+    }
+
+    // Mărimea piesei, sau -1 dacă furnizorul nu o spune.
+    private fun sizeOf(context: Context, uri: Uri): Long {
+        try {
+            context.getContentResolver().openFileDescriptor(uri, "r")?.use { fd ->
+                return fd.getStatSize()
+            }
+        } catch (ignored: Exception) {
+        }
+        return -1L
+    }
+
+    // Șterge resturile copierilor întrerupte și copiile vechi până când totul încape în buget.
+    private fun trim(dir: File, keep: String) {
+        try {
+            val files: Array<File> = dir.listFiles() ?: return
+            val names = arrayOfNulls<String>(files.size)
+            val sizes = LongArray(files.size)
+            val times = LongArray(files.size)
+            var used = 0L
+            for (i in files.indices) {
+                names[i] = files[i].getName()
+                sizes[i] = files[i].length()
+                times[i] = files[i].lastModified()
+                used += sizes[i]
+            }
+            val budget = SongTrim.budget(dir.getUsableSpace(), used)
+            for (i in SongTrim.victims(names, sizes, times, keep, budget, System.currentTimeMillis())) {
+                files[i].delete()
+            }
+        } catch (ignored: RuntimeException) {
+        }
+    }
+
+    // Versiunile vechi țineau copiile în files/songs, fără limită; le ștergem o singură dată.
+    private fun dropOld(context: Context) {
+        if (oldGone) {
+            return
+        }
+        oldGone = true
+        try {
+            val old = File(context.getFilesDir(), "songs")
+            old.listFiles()?.forEach { it.delete() }
+            old.delete()
+        } catch (ignored: RuntimeException) {
         }
     }
 }

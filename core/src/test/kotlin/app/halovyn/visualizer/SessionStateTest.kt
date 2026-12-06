@@ -386,6 +386,7 @@ object SessionStateTest {
         NullSafeTest.main(args)
         PcmDownTest.main(args)
         SaveLatestTest.main(args)
+        SongTrimTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

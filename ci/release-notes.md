@@ -14,3 +14,5 @@
 - Adăugarea a sute de piese deodată sau din Google Drive / card SD nu mai blochează aplicația („Aplicația nu răspunde”); numele pieselor se citesc în fundal.
 - Egalizatorul, întărirea basului, spațializarea, reverberația și amplificarea volumului funcționează din nou la piesele obișnuite (MP3, FLAC, AAC, WAV etc.), inclusiv în timpul trecerii line între piese; înainte se aplicau doar la fișierele DSD.
 - Trecerea între piese și modificarea listei de redare nu mai blochează aplicația când lista are mii de piese: lista se salvează în fundal, iar setările se încarcă mai repede la pornire.
+- Aplicația nu mai umple memoria telefonului: copiile pieselor ascultate stau acum în memoria cache, cu o limită (cele folosite cel mai demult se șterg singure), iar pe un telefon aproape plin piesele se redau direct, fără copie. Spațiul ocupat de versiunile vechi se eliberează la prima piesă redată.
+- Două piese diferite nu mai pot fi confundate între ele la redare (rar, în liste foarte mari).

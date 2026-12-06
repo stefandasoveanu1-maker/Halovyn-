@@ -390,6 +390,7 @@ object SessionStateTest {
         HintWrapTest.main(args)
         QueueRestoreTest.main(args)
         FaultLogTest.main(args)
+        TongueWordsTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

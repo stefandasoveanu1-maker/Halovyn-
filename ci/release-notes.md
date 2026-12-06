@@ -5,3 +5,4 @@ Pornire mai sigură după instalarea sau actualizarea din Google Play.
 - Dacă aplicația se blochează (nu răspunde câteva secunde), la următoarea deschidere arată locul exact unde s-a oprit, cu butoanele Copiază și Trimite, ca să poată fi reparat repede. Raportul rămâne doar pe telefon.
 - Cardul de redare din bara de notificări și din ecranul de blocare se actualizează doar când se schimbă piesa, nu de mai multe ori pe secundă: mai puțină încărcare pentru telefon, mai ales pe Xiaomi/Redmi/POCO (HyperOS) și Samsung.
 - Aplicația este verificată acum și pe telefoanele doar pe 32 de biți (peste 8.600 de modele din Google Play).
+- Pornire mai rapidă pe telefoanele lente: setările se citesc în fundal încă de la pornirea aplicației, iar raportul unei căderi de data trecută nu mai este citit de pe disc pe firul principal.

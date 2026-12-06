@@ -357,12 +357,8 @@ open class MainActivity : Activity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (ownsPlayback() && savedInstanceState == null && CrashCatch.last(this).isNotEmpty()) {
-            try {
-                startActivity(Intent(this, CrashActivity::class.java))
-            } catch (ignored: RuntimeException) {
-            }
-        } else if (ownsPlayback() && savedInstanceState == null) {
+        if (ownsPlayback() && savedInstanceState == null) {
+            // Citirea crash.txt / hang.txt de pe disc se face în fundal, nu pe firul principal.
             showLastHang()
         }
         if (Build.VERSION.SDK_INT >= 33) {
@@ -642,20 +638,24 @@ open class MainActivity : Activity() {
             bound = false
         }
     }
-    // O blocare de data trecută (prinsă de HangWatch sau raportată de sistem pe Android 11+)
-    // se citește în fundal și se arată pe ecranul de eroare, ca omul s-o poată trimite.
+    // O cădere sau o blocare de data trecută (prinsă de CrashCatch / HangWatch sau raportată de
+    // sistem pe Android 11+) se citește în fundal și se arată pe ecranul de eroare,
+    // ca omul s-o poată trimite. Căderea are întâietate față de blocare.
     private fun showLastHang() {
         try {
             val app: Context = getApplicationContext()
             val look = Thread({
-                val report: String = HangWatch.pending(app)
+                val crash: String = CrashCatch.last(app)
+                val report: String = if (crash.isNotEmpty()) crash else HangWatch.pending(app)
                 if (report.isNotEmpty()) {
                     ui.post({
                         if (!isFinishing() && !isDestroyed()) {
                             try {
                                 val open = Intent(this, CrashActivity::class.java)
                                 open.putExtra(CrashCatch.EXTRA, report)
-                                open.putExtra(CrashCatch.KIND, CrashCatch.HANG)
+                                if (crash.isEmpty()) {
+                                    open.putExtra(CrashCatch.KIND, CrashCatch.HANG)
+                                }
                                 startActivity(open)
                             } catch (ignored: RuntimeException) {
                             }

@@ -19,10 +19,12 @@ class CrashActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         var report: String = intent?.getStringExtra(CrashCatch.EXTRA) ?: ""
+        val hang: Boolean = CrashCatch.HANG == intent?.getStringExtra(CrashCatch.KIND)
         if (report.isEmpty()) {
             report = CrashCatch.last(this)
         }
         CrashCatch.clear(this)
+        HangWatch.clear(this)
         val pad = (16 * resources.displayMetrics.density).toInt()
         val column = LinearLayout(this)
         column.orientation = LinearLayout.VERTICAL
@@ -30,13 +32,13 @@ class CrashActivity : Activity() {
         column.setBackgroundColor(0xFF07070B.toInt())
 
         val head = TextView(this)
-        head.setText(R.string.crash_title)
+        head.setText(if (hang) R.string.hang_title else R.string.crash_title)
         head.textSize = 20f
         head.setTextColor(0xFFF4F4F5.toInt())
         column.addView(head)
 
         val hint = TextView(this)
-        hint.setText(R.string.crash_body)
+        hint.setText(if (hang) R.string.hang_body else R.string.crash_body)
         hint.setTextColor(0xFFB4B4BB.toInt())
         hint.setPadding(0, pad / 2, 0, pad / 2)
         column.addView(hint)

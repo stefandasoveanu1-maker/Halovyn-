@@ -18,6 +18,8 @@ import java.util.Locale
 object CrashCatch {
     const val FILE = "crash.txt"
     const val EXTRA = "report"
+    const val KIND = "kind"
+    const val HANG = "hang"
 
     @JvmStatic fun install(app: Application) {
         if (isCrashProcess()) {
@@ -86,7 +88,7 @@ object CrashCatch {
         }
     }
 
-    private fun isCrashProcess(): Boolean {
+    @JvmStatic fun isCrashProcess(): Boolean {
         if (Build.VERSION.SDK_INT >= 28) {
             return Application.getProcessName().endsWith(":crash")
         }

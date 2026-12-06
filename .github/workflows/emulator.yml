@@ -21,12 +21,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Android 7.0 pe x86 de 32 de biți: acoperă cele peste 8.600 de modele doar pe 32 de biți
+          # din catalogul Play (ci/dispozitive/rezumat.md) și bibliotecile native pe 32 de biți.
           - api: 24
             android: "7.0"
+            arch: x86
           - api: 35
             android: "15"
+            arch: x86_64
           - api: "37.0"
             android: "17"
+            arch: x86_64
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -50,7 +55,16 @@ jobs:
           yes | sdkmanager --licenses >/dev/null || true
           sh ci/android-platform.sh "build-tools;37.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
       - name: Construiește APK-ul de depanare
-        run: sh ci/gradle-retry.sh :app:assembleDebug --no-daemon
+        run: sh ci/gradle-retry.sh :app:assembleDebug :app:bundleRelease --no-daemon
+      - name: bundletool (instalare ca din Google Play)
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4; do
+            curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar && break
+            sleep $((i * 5))
+          done
+          test -s "$RUNNER_TEMP/bundletool.jar"
+          echo "BUNDLETOOL=$RUNNER_TEMP/bundletool.jar" >> "$GITHUB_ENV"
       - name: APK
         uses: actions/upload-artifact@v7
         with:
@@ -68,10 +82,10 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
-          arch: x86_64
+          arch: ${{ matrix.arch }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: sh ci/emulator-smoke.sh app/build/outputs/apk/debug/app-debug.apk
+          script: sh ci/emulator-smoke.sh app/build/outputs/apk/debug/app-debug.apk; a=$?; sh ci/emulator-play.sh app/build/outputs/bundle/release/app-release.aab "$BUNDLETOOL"; b=$?; [ "$a" -eq 0 ] && [ "$b" -eq 0 ]
       - name: Jurnal
         if: always()
         uses: actions/upload-artifact@v7

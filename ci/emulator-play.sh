@@ -93,6 +93,21 @@ deschide() {
   adb exec-out screencap -p > "$OUT/ecran-$eticheta.png" 2>/dev/null || true
   adb logcat -d -v threadtime > "$OUT/logcat-$eticheta.txt"
   adb logcat -b crash -d -v threadtime > "$OUT/crash-$eticheta.txt" 2>/dev/null || true
+  # Limba: emulatorul e în engleză, iar ghidul alege limba telefonului. Niciun text de pe ecran nu
+  # trebuie să rămână în română (ex. „Difuzor”, „Încarcă o piesă” venite din serviciul de redare).
+  limba=$(adb shell getprop persist.sys.locale | tr -d '\r')
+  [ -n "$limba" ] || limba=$(adb shell getprop ro.product.locale | tr -d '\r')
+  case "$limba" in
+    en*)
+      ro=$(grep -o 'text="[^"]*"\|content-desc="[^"]*"' "$OUT/ecran-$eticheta.xml" 2>/dev/null \
+        | grep -E 'ă|â|î|ș|ț|ş|ţ|Ă|Â|Î|Ș|Ț|Difuzor|Căști|Microfon' | sort -u)
+      if [ -n "$ro" ]; then
+        echo "[$eticheta] Texte în română pe un telefon în engleză ($limba):"
+        echo "$ro"
+        RAU=1
+      fi
+      ;;
+  esac
   focus=$(adb shell dumpsys window | tr -d '\r' | grep -E "mCurrentFocus|mFocusedApp" | head -2)
   echo "[$eticheta] $(( $(date +%s) - t0 )) s; $focus"
   if grep -qE "ANR in $PKG|Application is not responding|isn't responding" "$OUT/logcat-$eticheta.txt" \

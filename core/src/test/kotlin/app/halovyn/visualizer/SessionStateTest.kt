@@ -373,6 +373,7 @@ object SessionStateTest {
         stopWait()
         DepthTest.main(args)
         NullSafeTest.main(args)
+        PcmDownTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun stopWait() {

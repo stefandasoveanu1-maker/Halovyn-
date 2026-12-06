@@ -694,5 +694,13 @@
     <string name="d_remove">Removes the track from the list. The file stays on the phone.</string>
     <string name="d_pl_open_row">Adds the tracks from this list to the queue.</string>
     <string name="d_pl_delete_row">Deletes this list. The songs stay on the phone.</string>
+    <string name="crash_title">Halovyn stopped</string>
+    <string name="hang_title">Halovyn froze last time</string>
+    <string name="hang_body">The app did not respond for a few seconds. Below is where it stopped. Tap Copy or Send and pass it on so it can be fixed.</string>
+    <string name="crash_body">Below is the error. Tap Copy or Send and pass it on so it can be fixed.</string>
+    <string name="crash_copy">Copy</string>
+    <string name="crash_copied">The error was copied.</string>
+    <string name="crash_share">Send</string>
+    <string name="crash_restart">Restart</string>
 </resources>
 

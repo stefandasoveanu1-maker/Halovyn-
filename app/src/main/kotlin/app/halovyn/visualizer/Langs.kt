@@ -35,6 +35,42 @@ object Langs {
         }
         return sorted!!
     }
+    private var phoneCode: String? = null
+    /**
+     * Limba aplicației cea mai apropiată de limba telefonului. Se folosește până când omul alege o limbă,
+     * ca primul ecran, mesajele (ex. cererea pentru microfon) și textele serviciului de redare să nu apară
+     * în română pe un telefon în altă limbă. Pe unele ROM-uri lista de limbi poate fi goală (get(0) dă null)
+     * sau eticheta poate avea scriere/extensii („zh-Hans-CN”, „pt-BR”): nu cădem, alegem cea mai apropiată.
+     */
+    @JvmStatic fun phone(): String {
+        var known: String? = phoneCode
+        if (known != null) {
+            return known
+        }
+        var tag: String? = null
+        try {
+            var list: android.os.LocaleList? = android.content.res.Resources.getSystem().getConfiguration().getLocales()
+            if (list == null || list.isEmpty()) {
+                list = android.os.LocaleList.getDefault()
+            }
+            var first: Locale? = if (list != null && !list.isEmpty()) list.get(0) else null
+            if (first == null) {
+                first = Locale.getDefault()
+            }
+            if (first != null) {
+                tag = first.toLanguageTag()
+            }
+        } catch (ignored: RuntimeException) {
+        }
+        var codes: Array<String> = Array(ALL.size) { ALL[it].code }
+        var picked: String = TongueMatch.pick(tag, codes)
+        phoneCode = picked
+        return picked
+    }
+    /** Limba salvată sau, dacă omul n-a ales încă una, limba telefonului. */
+    @JvmStatic fun current(saved: String?): String {
+        return LangHold.keep(saved, null).ifEmpty { phone() }
+    }
     @JvmStatic fun speech(code: String?): String {
         if (code == null) {
             return "ro-RO"

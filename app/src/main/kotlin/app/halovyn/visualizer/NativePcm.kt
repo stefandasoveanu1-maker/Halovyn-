@@ -11,6 +11,10 @@ object NativePcm {
         }
         LIVE = ok
     }
+    /** Încarcă biblioteca (inițializarea obiectului) și spune dacă e disponibilă. */
+    @JvmStatic fun ready(): Boolean {
+        return LIVE
+    }
     @JvmStatic fun bytes(min: Int, rate: Int, channels: Int, lean: Boolean): Int {
         return bytes(min, rate, channels, lean, false)
     }

@@ -291,10 +291,55 @@ class PlaybackService : Service() {
     private var route = ""
     private var routeRank: Int = 0
     private var routeType = 2
+    // Limba textelor din serviciu (difuzor/căști, „Se încarcă”, notificarea, coada din ecranul de blocare).
+    // Serviciul pornește adesea înaintea alegerii limbii (la prima deschidere, încă în română), iar alegerea
+    // recreează doar ecranul, nu și serviciul: urmărim setarea „lang” și schimbăm textele pe loc.
+    private var tongue = ""
+    private var words: android.content.res.Resources? = null
+    private val langWatch = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if ("lang".equals(key)) {
+            this.handler.post({ this.syncTongue() })
+        }
+    }
+    override fun getResources(): android.content.res.Resources {
+        return this.words ?: super.getResources()
+    }
+    private fun syncTongue() {
+        if (this.gone || this.prefs == null) {
+            return
+        }
+        try {
+            var code: String = Langs.current(this.prefs!!.getString("lang", ""))
+            if (code.equals(this.tongue)) {
+                return
+            }
+            var config: android.content.res.Configuration = android.content.res.Configuration(super.getResources().getConfiguration())
+            config.setLocale(Locale.forLanguageTag(code))
+            this.words = this.createConfigurationContext(config).getResources()
+            this.tongue = code
+        } catch (ignored: Throwable) {
+            return
+        }
+        try {
+            this.channelReady = false
+            this.sessionQueue = ""
+            this.publishQueue()
+            if (!this.route.isEmpty()) {
+                this.route = this.routeName(this.routeType)
+            }
+            if (this.noteUp) {
+                this.shownTitle = ""
+                this.show(this.title())
+            }
+            this.emit()
+        } catch (ignored: Throwable) {
+        }
+    }
     override fun attachBaseContext(newBase: Context) {
         try {
             var saved: SharedPreferences = newBase.getSharedPreferences("halovyn", 0)
-            var code: String = LangHold.keep(saved.getString("lang", ""), "ro")
+            var code: String = Langs.current(saved.getString("lang", ""))
+            this.tongue = code
             var config: android.content.res.Configuration = android.content.res.Configuration(newBase.getResources().getConfiguration())
             config.setLocale(Locale.forLanguageTag(code))
             super.attachBaseContext(newBase.createConfigurationContext(config))
@@ -305,6 +350,10 @@ class PlaybackService : Service() {
     override fun onCreate() {
         super.onCreate()
         this.prefs = this.getSharedPreferences("halovyn", 0)
+        try {
+            this.prefs!!.registerOnSharedPreferenceChangeListener(this.langWatch)
+        } catch (ignored: RuntimeException) {
+        }
         try {
             this.volume = this.prefs!!.getFloat("volume", 1.0f)
             this.balance = this.prefs!!.getInt("balance", 0)
@@ -4689,6 +4738,10 @@ class PlaybackService : Service() {
         this.flushQueue()
         this.remember(true)
         this.prefs!!.edit().putInt("heard", this.heard).apply()
+        try {
+            this.prefs!!.unregisterOnSharedPreferenceChangeListener(this.langWatch)
+        } catch (ignored: RuntimeException) {
+        }
         this.handler.removeCallbacksAndMessages(null)
         try {
             this.unregisterReceiver(this.unplug)

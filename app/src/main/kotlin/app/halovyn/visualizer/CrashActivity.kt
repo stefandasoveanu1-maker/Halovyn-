@@ -16,6 +16,17 @@ import android.widget.Toast
 
 /** Ecranul care arată eroarea după o cădere. Rulează în procesul :crash. */
 class CrashActivity : Activity() {
+    // Aceeași limbă ca în restul aplicației (cea aleasă sau, până la alegere, a telefonului).
+    override fun attachBaseContext(newBase: Context) {
+        try {
+            val code = Langs.current(newBase.getSharedPreferences("halovyn", Context.MODE_PRIVATE).getString("lang", ""))
+            val config = android.content.res.Configuration(newBase.resources.configuration)
+            config.setLocale(java.util.Locale.forLanguageTag(code))
+            super.attachBaseContext(newBase.createConfigurationContext(config))
+        } catch (ignored: Throwable) {
+            super.attachBaseContext(newBase)
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         var report: String = intent?.getStringExtra(CrashCatch.EXTRA) ?: ""

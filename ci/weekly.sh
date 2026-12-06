@@ -85,8 +85,8 @@ if [ "$MIC_COUNT" != 1 ] || grep -q "FOREGROUND_SERVICE_MICROPHONE" "$ROOT/app/s
   save
   exit 1
 fi
-if ! grep -q "android.intent.category.LEANBACK_LAUNCHER" "$ROOT/app/src/main/AndroidManifest.xml" || ! grep -q 'android:banner=' "$ROOT/app/src/main/AndroidManifest.xml"; then
-  note "Android TV: aplicația nu apare în lansatorul televizorului"
+if grep -qE "LEANBACK|android:banner=|android.hardware.type.(automotive|television|pc)" "$ROOT/app/src/main/AndroidManifest.xml" || ! grep -q 'android.hardware.touchscreen" android:required="true"' "$ROOT/app/src/main/AndroidManifest.xml"; then
+  note "Dispozitive: aplicația trebuie să rămână doar pentru telefoane și tablete"
   save
   exit 1
 fi

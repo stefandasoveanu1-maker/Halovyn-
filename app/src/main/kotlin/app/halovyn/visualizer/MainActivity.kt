@@ -807,10 +807,10 @@ open class MainActivity : Activity() {
         prefs!!.edit().putBoolean("askedNotes", true).apply()
         ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTES)
     }
-    // Pe Android TV, Chromebook și telefoanele cu tastatură nu se vedea ce buton e ales cu
-    // telecomanda (D-pad): fundalurile butoanelor nu au stare de focus. Prima dată când un element
-    // primește focusul din taste, îi punem un inel care apare doar cât timp e ales. Acoperă și
-    // butoanele create din cod (ecou, liste) și pagina de setări. Atingerea nu e afectată.
+    // Pe telefoanele și tabletele folosite cu tastatură (sau cu accesibilitatea prin comutatoare)
+    // nu se vedea ce buton e ales: fundalurile butoanelor nu au stare de focus. Prima dată când un
+    // element primește focusul din taste, îi punem un inel care apare doar cât timp e ales. Acoperă
+    // și butoanele create din cod (ecou, liste) și pagina de setări. Atingerea nu e afectată.
     private fun ringOnFocus() {
         try {
             getWindow().getDecorView().getViewTreeObserver().addOnGlobalFocusChangeListener({ _, now ->

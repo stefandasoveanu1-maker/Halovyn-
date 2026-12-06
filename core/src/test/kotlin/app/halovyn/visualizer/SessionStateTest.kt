@@ -385,6 +385,7 @@ object SessionStateTest {
         DepthTest.main(args)
         NullSafeTest.main(args)
         PcmDownTest.main(args)
+        SaveLatestTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

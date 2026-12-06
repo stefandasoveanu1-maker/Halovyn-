@@ -46,7 +46,9 @@ object SongCopy {
                     }
             }
             } catch (failed: IOException) {
-                part.delete()
+                if (part.exists() && !part.delete()) {
+                    part.deleteOnExit()
+                }
                 throw failed
             }
             if (out.exists() && !out.delete()) {

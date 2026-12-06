@@ -23,12 +23,13 @@ sleep 2
 start
 
 # Starea sesiunii media a aplicației (3 = redă, 2 = pauză), din dumpsys media_session.
+# Android vechi scrie „state=3”, cel nou „state=PLAYING(3)”.
 stare() {
   adb shell dumpsys media_session | tr -d '\r' | awk -v p="package=$PKG" '
     index($0, p) { in_pkg = 1; next }
     in_pkg && /package=/ { in_pkg = 0 }
-    in_pkg && match($0, /state=PlaybackState \{state=[0-9]+/) {
-      s = substr($0, RSTART, RLENGTH); sub(/.*state=/, "", s); print s; exit
+    in_pkg && match($0, /state=PlaybackState \{state=[A-Z_]*\(?[0-9]+/) {
+      s = substr($0, RSTART, RLENGTH); sub(/.*\{state=/, "", s); gsub(/[^0-9]/, "", s); print s; exit
     }'
 }
 

@@ -5027,26 +5027,42 @@ open class MainActivity : Activity() {
             askUsb()
         }
     }
+    // Cere permisiunea pentru plăcile de sunet USB. Pe unele telefoane (Huawei/Honor fără Google,
+    // Tecno/Infinix/itel, Samsung vechi) serviciul USB aruncă SecurityException, NullPointerException
+    // sau IllegalArgumentException; atunci ne oprim fără să închidem aplicația și fără să sărim
+    // restul pornirii (aranjarea ecranului pe tablete și modul imagine-în-imagine).
     private fun askUsb() {
-        var usb: UsbManager? = getSystemService(USB_SERVICE) as? UsbManager
-        if (usb == null) {
+        var usb: UsbManager? = null
+        var devices: Collection<UsbDevice>? = null
+        try {
+            usb = getSystemService(USB_SERVICE) as? UsbManager
+            if (usb == null) {
+                return
+            }
+            devices = java.util.ArrayList<UsbDevice>(usb.getDeviceList().values)
+        } catch (ignored: RuntimeException) {
             return
         }
-        for (device in usb.getDeviceList().values) {
-            if (!audioUsb(device)) {
-                continue
+        val manager: UsbManager = usb ?: return
+        val found: Collection<UsbDevice> = devices ?: return
+        for (device in found) {
+            try {
+                if (!audioUsb(device)) {
+                    continue
+                }
+                var key: String = device.getDeviceName()
+                if (!usbAsked.add(key) || manager.hasPermission(device)) {
+                    continue
+                }
+                var flags: Int = PendingIntent.FLAG_UPDATE_CURRENT
+                if (Build.VERSION.SDK_INT >= 31) {
+                    flags = (flags or PendingIntent.FLAG_MUTABLE)
+                }
+                var grant: Intent = Intent(USB_GRANT).setPackage(getPackageName())
+                var pending: PendingIntent = PendingIntent.getBroadcast(this, 7, grant, flags)
+                manager.requestPermission(device, pending)
+            } catch (ignored: RuntimeException) {
             }
-            var key: String = device.getDeviceName()
-            if (!usbAsked.add(key) || usb.hasPermission(device)) {
-                continue
-            }
-            var flags: Int = PendingIntent.FLAG_UPDATE_CURRENT
-            if (Build.VERSION.SDK_INT >= 31) {
-                flags = (flags or PendingIntent.FLAG_MUTABLE)
-            }
-            var grant: Intent = Intent(USB_GRANT).setPackage(getPackageName())
-            var pending: PendingIntent = PendingIntent.getBroadcast(this, 7, grant, flags)
-            usb.requestPermission(device, pending)
         }
     }
     private fun listenUsb() {
@@ -5054,12 +5070,17 @@ open class MainActivity : Activity() {
             return
         }
         var filter: IntentFilter = IntentFilter(USB_GRANT)
-        if (Build.VERSION.SDK_INT >= 33) {
-            registerReceiver(usbPermit, filter, Context.RECEIVER_NOT_EXPORTED)
-        } else {
-            registerReceiver(usbPermit, filter)
+        try {
+            if (Build.VERSION.SDK_INT >= 33) {
+                registerReceiver(usbPermit, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                registerReceiver(usbPermit, filter)
+            }
+            usbListening = true
+        } catch (ignored: RuntimeException) {
+            // Unele ROM-uri limitează numărul de receptoare; fără el doar răspunsul USB întârzie.
+            usbListening = false
         }
-        usbListening = true
     }
     private fun fitPane() {
         var stage: View? = findViewById(R.id.stage)

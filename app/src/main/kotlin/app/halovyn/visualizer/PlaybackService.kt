@@ -254,6 +254,8 @@ class PlaybackService : Service() {
     }
 }
     private var loading: Boolean = false
+    // Adevărat după ce notificarea de redare a fost afișată o dată (rămâne și după pauză, desprinsă).
+    private var noteUp: Boolean = false
     private var sourceFd: ParcelFileDescriptor? = null
     private var broken: Int = 0
     private var startMiss: Int = 0
@@ -390,7 +392,9 @@ class PlaybackService : Service() {
             this.session!!.setActive(true)
         } catch (ignored: Throwable) {
         }
-        this.holdForeground()
+        // Nu mai punem serviciul în prim-plan la simpla deschidere a aplicației: notificarea media
+        // (și cardul din centrul de control pe HyperOS/MIUI și One UI) apare doar când pornește muzica,
+        // din show(). Serviciul e pornit cu startService, deci nu are termenul de 5 s al startForegroundService.
         this.handler.post({ 
     try {
         this.restoreLater()
@@ -409,7 +413,8 @@ class PlaybackService : Service() {
         return this.binder
     }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        this.holdForeground()
+        // Fără notificare în prim-plan aici: MainActivity pornește serviciul la fiecare deschidere,
+        // iar show() îl pornește la fiecare piesă; prim-planul îl cere doar redarea, din show().
         try {
             val action = if (intent == null) null else intent.action
             if (ACTION_PAUSE.equals(action)) {
@@ -435,11 +440,11 @@ class PlaybackService : Service() {
         }
         return 2
     }
-    private fun holdForeground() {
+    // Notificare simplă, fără MediaStyle, pentru ROM-urile pe care Notification.Builder / MediaStyle aruncă:
+    // redarea rămâne în prim-plan și nu e oprită de sistem în fundal.
+    private fun plainNote(): Notification? {
         var note: Notification? = null
         try {
-            note = this.build(this.title())
-        } catch (ignored: RuntimeException) {
             if (Build.VERSION.SDK_INT >= 26) {
                 var manager: NotificationManager? = this.getSystemService("notification") as? NotificationManager
                 if (manager != null && !this.channelReady) {
@@ -449,10 +454,9 @@ class PlaybackService : Service() {
             }
             var plain: Notification.Builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this as Context, CHANNEL) else Notification.Builder(this as Context)
             note = plain.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Halovyn" as CharSequence).setOngoing(true).build()
+        } catch (ignored: RuntimeException) {
         }
-        if (note != null) {
-            this.pinNote(note)
-        }
+        return note
     }
     fun addListener(listener: Runnable?) {
         if (listener == null) {
@@ -4188,6 +4192,11 @@ class PlaybackService : Service() {
         if (title.equals(this.shownTitle) && playing == this.shownPlaying) {
             return
         }
+        // Fără muzică, fără o piesă în curs de deschidere și fără o notificare deja afișată (ex. la pornire,
+        // după citirea listei salvate) nu punem serviciul în prim-plan: notificarea apare când pornește muzica.
+        if (!playing && !this.loading && !this.noteUp) {
+            return
+        }
         this.shownTitle = title
         this.shownPlaying = playing
         // Pe Android 8+ startService aruncă IllegalStateException când aplicația e de mult în fundal
@@ -4196,12 +4205,18 @@ class PlaybackService : Service() {
             this.startService(Intent(this as Context, PlaybackService::class.java))
         } catch (ignored: RuntimeException) {
         }
-        var note: Notification
+        var note: Notification? = null
         try {
             note = this.build(title)
         } catch (failed: RuntimeException) {
-            // Unele ROM-uri (Xiaomi, Huawei, Samsung vechi) aruncă din Notification.Builder / MediaStyle.
+            // Unele ROM-uri (Xiaomi, Huawei, Samsung vechi) aruncă din Notification.Builder / MediaStyle:
+            // încercăm din nou data viitoare, dar până atunci ținem redarea în prim-plan cu o notificare simplă.
             this.shownTitle = ""
+            if (playing) {
+                note = this.plainNote()
+            }
+        }
+        if (note == null) {
             return
         }
         this.pinNote(note)
@@ -4209,6 +4224,7 @@ class PlaybackService : Service() {
     // Pune notificarea în prim-plan; dacă sistemul refuză (ForegroundServiceStartNotAllowedException pe 31+,
     // SecurityException pe 34+), o afișează măcar ca notificare simplă, ca butoanele să rămână vizibile.
     private fun pinNote(note: Notification) {
+        this.noteUp = true
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 this.startForeground(7, note, 2)

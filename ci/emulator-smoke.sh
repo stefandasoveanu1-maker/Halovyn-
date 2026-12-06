@@ -65,7 +65,20 @@ done
 # copierea terminată îl marchează gata; facem la fel aici (shell este proprietarul fișierului).
 if [ "$REDARE" = ok ] && adb shell content query --uri content://media/external/audio/media --projection _display_name:is_pending 2>/dev/null | tr -d '\r' | grep halovyn-proba | grep -q "is_pending=1"; then
   echo "Piesa de probă era „în curs” (is_pending=1); o marchez gata, ca după o copiere terminată"
-  adb shell "content update --uri content://media/external/audio/media --bind is_pending:i:0 --where \"_display_name='halovyn-proba.wav'\"" || true
+  # Android 11 refuză modificarea pe toată colecția; o facem pe adresa exactă a piesei.
+  ID=$(adb shell content query --uri content://media/external/audio/media --projection _id:_display_name 2>/dev/null | tr -d '\r' | grep halovyn-proba | sed -n 's/.*_id=\([0-9]*\).*/\1/p' | head -n 1)
+  if [ -n "$ID" ]; then
+    adb shell content update --uri "content://media/external/audio/media/$ID" --bind is_pending:i:0 || true
+  fi
+  sleep 2
+  # Dacă tot e „în curs”, o copiem din nou printr-o copiere obișnuită (cp), care se închide normal.
+  if adb shell content query --uri content://media/external/audio/media --projection _display_name:is_pending 2>/dev/null | tr -d '\r' | grep halovyn-proba | grep -q "is_pending=1"; then
+    echo "Piesa e tot „în curs”; o copiez din nou cu cp"
+    adb push "$OUT/halovyn-proba.wav" /data/local/tmp/halovyn-proba.wav >/dev/null
+    adb shell rm -f /sdcard/Music/halovyn-proba.wav
+    sleep 2
+    adb shell cp /data/local/tmp/halovyn-proba.wav /sdcard/Music/halovyn-proba.wav
+  fi
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/halovyn-proba.wav >/dev/null 2>&1 || true
   sleep 3
 fi

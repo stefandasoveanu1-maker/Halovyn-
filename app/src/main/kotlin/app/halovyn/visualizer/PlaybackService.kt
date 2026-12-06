@@ -74,6 +74,13 @@ class PlaybackService : Service() {
     private val history = ArrayList<Int>()
     private val bands = FloatArray(48)
     private val handler = Handler(Looper.getMainLooper())
+    private val addWork: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newSingleThreadExecutor({ r ->
+        val t = Thread(r, "halovyn-add")
+        t.setDaemon(true)
+        t
+    })
+    @Volatile
+    private var gone: Boolean = false
     private val random = SecureRandom()
     private var albumRaw: Map<String, ArrayList<String>>? = null
     private var player: MediaPlayer? = null
@@ -1089,31 +1096,54 @@ class PlaybackService : Service() {
         }
     }
     fun add(uris: kotlin.collections.Collection<Uri>) {
-        var from: Int = this.tracks.size
+        // Citirea numelui fiecărui fișier și preluarea permisiunii sunt apeluri către alt proces
+        // (Google Drive, card SD, MTP); cu sute de fișiere alese blocau firul principal (ANR).
+        // Le facem pe un fir de fundal unic, care păstrează ordinea adăugărilor, și modificăm
+        // coada tot pe firul principal.
+        val picked: ArrayList<Uri> = ArrayList<Uri>()
         for (uri in uris) {
-            if (uri == null) {
+            if (uri != null) {
+                picked.add(uri)
+            }
+        }
+        if (picked.isEmpty()) {
+            return
+        }
+        try {
+            this.addWork.execute({
+    val labels: ArrayList<String> = ArrayList<String>()
+    for (uri in picked) {
+        try {
+            this.getContentResolver().takePersistableUriPermission(uri, 1)
+        } catch (ignored: RuntimeException) {
+        }
+        labels.add(this.displayName(uri))
+    }
+    this.handler.post({
+        if (!this.gone) {
+            this.addNamed(picked, labels)
+        }
+    })
+})
+        } catch (rejected: RuntimeException) {
+        }
+    }
+    private fun addNamed(picked: ArrayList<Uri>, labels: ArrayList<String>) {
+        var from: Int = this.tracks.size
+        var unique: Boolean = this.prefs!!.getBoolean("uniqueAdd", false)
+        var have: HashSet<String> = HashSet<String>()
+        if (unique) {
+            for (uri in this.tracks) {
+                have.add(uri.toString())
+            }
+        }
+        for (i in 0 until picked.size) {
+            var uri: Uri = picked.get(i)
+            if (unique && !have.add(uri.toString())) {
                 continue
             }
-            try {
-                this.getContentResolver().takePersistableUriPermission(uri, 1)
-            } catch (securityException: SecurityException) {
-            }
-            var label: String = this.displayName(uri)
-            if (this.prefs!!.getBoolean("uniqueAdd", false)) {
-                var exists: Boolean = false
-                var key: String = uri.toString()
-                for (i in 0 until this.tracks.size) {
-                    if (key.equals(this.tracks.get(i).toString())) {
-                        exists = true
-                        break
-                    }
-                }
-                if (exists) {
-                    continue
-                }
-            }
             this.tracks.add(uri)
-            this.names.add(label)
+            this.names.add(labels.get(i))
         }
         var added: Int = this.tracks.size - from
         this.saveQueue()
@@ -4393,6 +4423,8 @@ class PlaybackService : Service() {
         this.batCharge = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
     }
     override fun onDestroy() {
+        this.gone = true
+        this.addWork.shutdownNow()
         this.remember(true)
         this.prefs!!.edit().putInt("heard", this.heard).apply()
         this.handler.removeCallbacksAndMessages(null)

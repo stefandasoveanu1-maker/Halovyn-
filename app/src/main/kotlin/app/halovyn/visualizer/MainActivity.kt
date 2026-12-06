@@ -3096,15 +3096,21 @@ open class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 30) {
             view.setStateDescription(if (state == null) "" else state)
         }
-        if (view.getAccessibilityDelegate() != null) {
+        // View.getAccessibilityDelegate() există doar de la Android 10 (API 29): pe Android 7–9
+        // arunca NoSuchMethodError și închidea aplicația la afișarea listei de piese. Marcăm
+        // vizualizarea cu un tag, iar indiciul se citește la fiecare cerere (rândurile se refolosesc).
+        var had: Boolean = view.getTag(R.id.spoken_hint) != null
+        view.setTag(R.id.spoken_hint, if (hint == null) "" else hint)
+        if (had) {
             return
         }
         view.setAccessibilityDelegate(object : View.AccessibilityDelegate() {
     override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(host, info)
         info.setContentDescription(host.getContentDescription())
-        if (Build.VERSION.SDK_INT >= 26 && hint != null && !hint.isEmpty()) {
-            info.setHintText(hint)
+        var shownHint: String? = host.getTag(R.id.spoken_hint) as? String
+        if (Build.VERSION.SDK_INT >= 26 && shownHint != null && !shownHint.isEmpty()) {
+            info.setHintText(shownHint)
         }
         if (Build.VERSION.SDK_INT >= 30) {
             info.setStateDescription(host.getStateDescription())

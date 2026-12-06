@@ -22,6 +22,88 @@ adb shell am force-stop "$PKG"
 sleep 2
 start
 
+# Starea sesiunii media a aplicației (3 = redă, 2 = pauză), din dumpsys media_session.
+# Android vechi scrie „state=3”, cel nou „state=PLAYING(3)”.
+stare() {
+  adb shell dumpsys media_session | tr -d '\r' | awk -v p="package=$PKG" '
+    index($0, p) { in_pkg = 1; next }
+    in_pkg && /package=/ { in_pkg = 0 }
+    in_pkg && match($0, /state=PlaybackState \{state=[A-Z_]*\(?[0-9]+/) {
+      s = substr($0, RSTART, RLENGTH); sub(/.*\{state=/, "", s); gsub(/[^0-9]/, "", s); print s; exit
+    }'
+}
+
+# Așteaptă până la $2 secunde starea $1.
+asteapta() {
+  i=0
+  while [ "$i" -lt "$2" ]; do
+    [ "$(stare)" = "$1" ] && return 0
+    sleep 1
+    i=$((i + 1))
+  done
+  return 1
+}
+
+REDARE=ok
+SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
+python3 ci/proba-wav.py "$OUT/halovyn-proba.wav"
+adb shell mkdir -p /sdcard/Music
+adb push "$OUT/halovyn-proba.wav" /sdcard/Music/halovyn-proba.wav
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/halovyn-proba.wav >/dev/null 2>&1 || true
+i=0
+until adb shell content query --uri content://media/external/audio/media --projection _display_name 2>/dev/null | grep -q halovyn-proba; do
+  i=$((i + 1))
+  if [ "$i" -ge 60 ]; then
+    echo "Piesa de probă nu a apărut în biblioteca media"
+    REDARE=esuat
+    break
+  fi
+  sleep 1
+done
+
+if [ "$REDARE" = ok ]; then
+  echo "Redare: pun piesa de probă în coadă"
+  adb shell am start -W -n "$PKG/.ProbeActivity" >/dev/null
+  if asteapta 3 30; then
+    echo "Redare: piesa rulează"
+  else
+    echo "Redare: piesa nu a pornit (stare: $(stare))"
+    REDARE=esuat
+  fi
+fi
+
+if [ "$REDARE" = ok ]; then
+  sleep 5
+  adb shell input keyevent KEYCODE_MEDIA_PAUSE
+  if asteapta 2 10; then
+    echo "Redare: pauză ok"
+  else
+    echo "Redare: pauza nu a mers (stare: $(stare))"
+    REDARE=esuat
+  fi
+fi
+
+if [ "$REDARE" = ok ]; then
+  # Aplicația în fundal, cu serviciul scos din prim-plan după pauză; de la Android 8
+  # sistemul o face „inactivă”, ca după o pauză lungă cu telefonul blocat.
+  adb shell input keyevent KEYCODE_HOME
+  sleep 5
+  if [ "$SDK" -ge 26 ]; then
+    adb shell am make-uid-idle "$PKG" || true
+  fi
+  sleep 2
+  adb shell input keyevent KEYCODE_MEDIA_PLAY
+  if asteapta 3 15; then
+    echo "Redare: reluare din fundal ok"
+  else
+    echo "Redare: reluarea din fundal nu a mers (stare: $(stare))"
+    REDARE=esuat
+  fi
+  sleep 3
+  adb shell input keyevent KEYCODE_MEDIA_PAUSE
+fi
+adb shell dumpsys media_session > "$OUT/media-session.txt" 2>/dev/null || true
+
 adb logcat -d -v threadtime > "$OUT/logcat.txt"
 adb logcat -b crash -d -v threadtime > "$OUT/crash.txt" || true
 adb shell run-as "$PKG" cat files/crash.txt > "$OUT/raport-aplicatie.txt" 2>/dev/null || true
@@ -34,4 +116,9 @@ if grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/logcat.txt" "$OUT/crash.txt" 2>
   cat "$OUT/raport-aplicatie.txt" 2>/dev/null | head -60
   exit 1
 fi
-echo "Pornire: ok, fără căderi"
+if [ "$REDARE" != ok ]; then
+  echo "Testul de redare a eșuat; jurnalul aplicației:"
+  grep -E "HalovynProbe|Halovyn|MediaPlayer|AudioTrack" "$OUT/logcat.txt" | tail -60
+  exit 1
+fi
+echo "Pornire și redare: ok, fără căderi"

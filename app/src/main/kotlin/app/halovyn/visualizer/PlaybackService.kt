@@ -424,17 +424,8 @@ class PlaybackService : Service() {
             var plain: Notification.Builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this as Context, CHANNEL) else Notification.Builder(this as Context)
             note = plain.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Halovyn" as CharSequence).setOngoing(true).build()
         }
-        try {
-            if (Build.VERSION.SDK_INT >= 29) {
-                this.startForeground(7, note, 2)
-            } else {
-                this.startForeground(7, note)
-            }
-        } catch (ignored: Throwable) {
-            try {
-                this.startForeground(7, note)
-            } catch (again: Throwable) {
-            }
+        if (note != null) {
+            this.pinNote(note)
         }
     }
     fun addListener(listener: Runnable?) {
@@ -3991,19 +3982,45 @@ class PlaybackService : Service() {
         }
         this.shownTitle = title
         this.shownPlaying = playing
-        this.startService(Intent(this as Context, PlaybackService::class.java))
-        var note: Notification = this.build(title)
+        // Pe Android 8+ startService aruncă IllegalStateException când aplicația e de mult în fundal
+        // (ex. redare reluată din căștile Bluetooth după o pauză lungă); serviciul rulează deja, deci ignorăm.
+        try {
+            this.startService(Intent(this as Context, PlaybackService::class.java))
+        } catch (ignored: RuntimeException) {
+        }
+        var note: Notification
+        try {
+            note = this.build(title)
+        } catch (failed: RuntimeException) {
+            // Unele ROM-uri (Xiaomi, Huawei, Samsung vechi) aruncă din Notification.Builder / MediaStyle.
+            this.shownTitle = ""
+            return
+        }
+        this.pinNote(note)
+    }
+    // Pune notificarea în prim-plan; dacă sistemul refuză (ForegroundServiceStartNotAllowedException pe 31+,
+    // SecurityException pe 34+), o afișează măcar ca notificare simplă, ca butoanele să rămână vizibile.
+    private fun pinNote(note: Notification) {
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 this.startForeground(7, note, 2)
             } else {
                 this.startForeground(7, note)
             }
+            return
         } catch (ignored: Throwable) {
-            try {
-                this.startForeground(7, note)
-            } catch (again: Throwable) {
+        }
+        try {
+            this.startForeground(7, note)
+            return
+        } catch (again: Throwable) {
+        }
+        try {
+            var manager: NotificationManager? = this.getSystemService("notification") as? NotificationManager
+            if (manager != null) {
+                manager.notify(7, note)
             }
+        } catch (ignored: RuntimeException) {
         }
     }
     private fun build(title: String?): Notification {

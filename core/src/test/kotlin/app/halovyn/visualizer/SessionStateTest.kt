@@ -392,6 +392,7 @@ object SessionStateTest {
         QueueRestoreTest.main(args)
         FaultLogTest.main(args)
         TongueWordsTest.main(args)
+        TongueMatchTest.main(args)
         RestoreGuardTest.main(args)
         System.out.println("sesiune ok")
     }

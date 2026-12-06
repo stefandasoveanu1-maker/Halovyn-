@@ -254,6 +254,8 @@ class PlaybackService : Service() {
     }
 }
     private var loading: Boolean = false
+    // Adevărat după ce notificarea de redare a fost afișată o dată (rămâne și după pauză, desprinsă).
+    private var noteUp: Boolean = false
     private var sourceFd: ParcelFileDescriptor? = null
     private var broken: Int = 0
     private var startMiss: Int = 0
@@ -4190,6 +4192,11 @@ class PlaybackService : Service() {
         if (title.equals(this.shownTitle) && playing == this.shownPlaying) {
             return
         }
+        // Fără muzică, fără o piesă în curs de deschidere și fără o notificare deja afișată (ex. la pornire,
+        // după citirea listei salvate) nu punem serviciul în prim-plan: notificarea apare când pornește muzica.
+        if (!playing && !this.loading && !this.noteUp) {
+            return
+        }
         this.shownTitle = title
         this.shownPlaying = playing
         // Pe Android 8+ startService aruncă IllegalStateException când aplicația e de mult în fundal
@@ -4217,6 +4224,7 @@ class PlaybackService : Service() {
     // Pune notificarea în prim-plan; dacă sistemul refuză (ForegroundServiceStartNotAllowedException pe 31+,
     // SecurityException pe 34+), o afișează măcar ca notificare simplă, ca butoanele să rămână vizibile.
     private fun pinNote(note: Notification) {
+        this.noteUp = true
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 this.startForeground(7, note, 2)

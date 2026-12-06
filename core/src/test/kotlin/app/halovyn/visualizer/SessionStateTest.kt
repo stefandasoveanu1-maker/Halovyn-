@@ -15,6 +15,16 @@ object SessionStateTest {
         var all: SessionState = SessionState.read({ key -> true })
         check(all.mono && all.haptic && all.largeTime && all === SessionState.read({ key -> !key.isEmpty() }), "toate")
         check(PrefKeys.MONO.equals("monoMix") && PrefKeys.HAPTIC.equals("hapticSkip") && PrefKeys.LARGE_TIME.equals("largeTime"), "chei")
+        var albums = AlbumNames.group(listOf("Zeta ", "alfa", "Zeta", null, "  ", "<unknown>", "Zeta ", "Beta"))
+        check(albums.keys.toList() == listOf("alfa", "Beta", "Zeta"), "albume sortate: " + albums.keys)
+        check(albums["Zeta"] == listOf("Zeta ", "Zeta"), "album cu spatii: " + albums["Zeta"])
+        check(AlbumNames.shown(" <Unknown> ") == null && AlbumNames.shown(" X ") == "X", "album necunoscut")
+        check(AlbumNames.where(0).isEmpty() && AlbumNames.where(2) == " AND album IN (?,?)", "filtru album")
+        var many = ArrayList<String>()
+        for (i in 0 until AlbumNames.MAX_ALBUMS + 50) {
+            many.add("A" + i)
+        }
+        check(AlbumNames.group(many).size == AlbumNames.MAX_ALBUMS, "limita albume")
         check(TextFind.has("B.flac", "FLAC") && !TextFind.has("B.flac", "zzz") && TextFind.has("A", ""), "cautare")
         var ears: FloatArray = FloatArray(2)
         ChannelMix.write(0.2f, 0.8f, false, ears)

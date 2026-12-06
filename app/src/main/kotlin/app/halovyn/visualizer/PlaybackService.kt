@@ -75,6 +75,7 @@ class PlaybackService : Service() {
     private val bands = FloatArray(48)
     private val handler = Handler(Looper.getMainLooper())
     private val random = SecureRandom()
+    private var albumRaw: Map<String, ArrayList<String>>? = null
     private var player: MediaPlayer? = null
     private var line: LinePlay? = null
     private var visualizer: Visualizer? = null
@@ -1241,42 +1242,38 @@ class PlaybackService : Service() {
     }
     fun libraryAlbums(done: Consumer<ArrayList<String>>) {
         var scan: Thread = Thread({ 
-    var albums: HashSet<String> = HashSet<String>()
+    var raws: ArrayList<String?> = ArrayList<String?>()
     try {
     this.getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, arrayOf("album"), PlaybackService.musicWhere(), null, null)?.use { cursor2 ->
-            if (cursor2 != null) {
-                var albumCol: Int = cursor2.getColumnIndexOrThrow("album")
-                while (cursor2.moveToNext() && albums.size < 2000) {
-                    var album: String? = cursor2.getString(albumCol)
-                    if (album == null || album.trim().isEmpty() || album.equals("<unknown>", ignoreCase = true)) {
-                        continue
-                    }
-                    albums.add(album.trim())
+                var albumCol: Int = cursor2.getColumnIndex("album")
+                while (albumCol >= 0 && cursor2.moveToNext() && raws.size < 20000) {
+                    raws.add(cursor2.getString(albumCol))
                 }
-            }
     }
     } catch (cursor2: Exception) {
     }
-    var list: ArrayList<String> = ArrayList(albums)
-    Collections.sort(list, { a, b -> a.compareTo(b, ignoreCase = true) })
-    if (list.size > 120) {
-        list = ArrayList(list.subList(0, 120))
-    }
-    var shown: ArrayList<String> = list
-    this.handler.post({ done.accept(shown) })
+    var grouped: LinkedHashMap<String, ArrayList<String>> = AlbumNames.group(raws)
+    var shown: ArrayList<String> = ArrayList(grouped.keys)
+    this.handler.post({ 
+    this.albumRaw = grouped
+    done.accept(shown)
+})
 }, "halovyn-albums")
         scan.setDaemon(true)
         scan.start()
     }
     fun addLibrary(album: String?, done: IntConsumer?) {
+        var rawAlbums: List<String>? = if (album == null) null else this.albumRaw?.get(album)
+        var untitled: String = this.getString(R.string.track_untitled)
         var shelf: Thread = Thread({ 
     var found: ArrayList<Uri> = ArrayList<Uri>()
     var labels: ArrayList<String> = ArrayList<String>()
     try {
-        val stringArray: Array<String>? = if (album == null) null else arrayOf(album)
+        var exact: List<String>? = if (album == null) null else (rawAlbums ?: listOf(album))
+        val stringArray: Array<String>? = if (exact == null || exact.isEmpty()) null else exact.toTypedArray()
         var contentResolver: ContentResolver = this.getContentResolver()
         var stringArray2: Array<String> = arrayOf("_id", "title", "artist")
-        var string2: String = PlaybackService.musicWhere() + (if (album == null) "" else " AND album=?")
+        var string2: String = PlaybackService.musicWhere() + AlbumNames.where(if (stringArray == null) 0 else stringArray.size)
         contentResolver.query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, stringArray2, string2, stringArray, "title COLLATE NOCASE ASC")?.use { cursor ->
                 if (cursor != null) {
                     var idCol: Int = cursor.getColumnIndexOrThrow("_id")
@@ -1287,7 +1284,7 @@ class PlaybackService : Service() {
                         ++seen
                         var title: String? = cursor.getString(titleCol)
                         if (title == null || title.trim().isEmpty()) {
-                            title = "Pies\u0103"
+                            title = untitled
                         }
                         val artistName = cursor.getString(artistCol)
                         if (!artistName.isNullOrEmpty() && !artistName.equals("<unknown>", ignoreCase = true)) {
@@ -3967,7 +3964,7 @@ class PlaybackService : Service() {
         }
         var last: String? = uri.getLastPathSegment()
         if (last == null) {
-            return "Pies\u0103"
+            return this.getString(R.string.track_untitled)
         }
         var string2: String = last
         return string2

@@ -1647,6 +1647,11 @@ class PlaybackService : Service() {
         shelf.start()
     }
     fun playIndex(next: Int, remember: Boolean) {
+        if (this.gone) {
+            // Serviciul a fost închis (aplicația scoasă din Recente, sistemul l-a oprit), dar un rezultat
+            // întârziat (biblioteca citită, sfârșitul unei piese) a ajuns după: nu mai pornim nimic.
+            return
+        }
         ++this.gapTicket
         this.finishWaiting = false
         this.cancelMix(false)
@@ -2107,6 +2112,9 @@ class PlaybackService : Service() {
         }
     }
     private fun startPlayer() {
+        if (this.gone) {
+            return
+        }
         this.holdOpen = false
         if (this.line != null && this.line!!.active()) {
             this.startedAt = System.currentTimeMillis()
@@ -5180,9 +5188,8 @@ class PlaybackService : Service() {
         if (MemoryTrim.dropIdleBuffers(level, this.isPlaying()) && this.dsd != null) {
             this.dsd!!.freeIdle()
         }
-        if (MemoryTrim.dropIdleBuffers(level, this.isPlaying())) {
-            this.forgetPlaces(true)
-        }
+        // Pozițiile de reluare (pos:) nu se mai șterg aici: sistemul trimite acest semnal la fiecare
+        // ieșire din aplicație, iar ștergerea pierdea locul din cărțile audio și mixurile lungi.
         if (MemoryTrim.dropVisualizer(level, this.isPlaying())) {
             this.releaseVisualizer()
         }
@@ -5263,6 +5270,10 @@ class PlaybackService : Service() {
     }
     override fun onDestroy() {
         this.gone = true
+        // Deschiderile încă în lucru (fir de deschidere, sonda AAC, trecerea lină) văd jetonul schimbat
+        // și își eliberează fișierele în loc să pornească muzica pe un serviciu fără notificare.
+        ++this.playGeneration
+        ++this.mixToken
         this.addWork.shutdownNow()
         this.saveWork.shutdown()
         // Scriem acum ultima versiune a listei, dacă firul de scriere n-a apucat-o.

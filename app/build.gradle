@@ -76,13 +76,13 @@ android {
         language { enableSplit = true }
     }
 
-    // Lint verifică doar apelurile care pot lipsi pe Android vechi (minSdk 24). Baza conține
-    // apelurile deja protejate prin ApiFloor, pe care lint nu le recunoaște; orice apel nou
-    // fără verificare de SDK_INT oprește compilarea.
+    // Lint verifică doar apelurile care pot lipsi pe Android vechi (minSdk 24), fără bază de excepții:
+    // fiecare apel protejat are verificarea SDK_INT vizibilă pentru lint (sau @RequiresApi), așa că
+    // orice apel nou fără verificare oprește compilarea, chiar dacă seamănă cu unul vechi.
     lint {
-        checkOnly += ["NewApi", "UnspecifiedRegisterReceiverFlag"]
-        baseline = file("lint-baseline.xml")
+        checkOnly += ["NewApi", "InlinedApi", "UnspecifiedRegisterReceiverFlag"]
         abortOnError = true
+        warningsAsErrors = true
         checkDependencies = false
     }
 

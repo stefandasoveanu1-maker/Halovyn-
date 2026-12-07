@@ -449,8 +449,8 @@ class PlaybackService : Service() {
     try {
         this.restoreLater()
         var noisy: IntentFilter = IntentFilter("android.media.AUDIO_BECOMING_NOISY")
-        if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) {
-            this.registerReceiver(this.unplug, noisy, 4)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            this.registerReceiver(this.unplug, noisy, Context.RECEIVER_NOT_EXPORTED)
         } else {
             this.registerReceiver(this.unplug, noisy)
         }
@@ -4815,7 +4815,7 @@ class PlaybackService : Service() {
         if (this.batFilter == null) {
             this.batFilter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
         }
-        var sticky: Intent? = if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) this.registerReceiver(null, this.batFilter, 4) else this.registerReceiver(null, this.batFilter)
+        var sticky: Intent? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) this.registerReceiver(null, this.batFilter, Context.RECEIVER_NOT_EXPORTED) else this.registerReceiver(null, this.batFilter)
         if (sticky == null) {
             return
         }

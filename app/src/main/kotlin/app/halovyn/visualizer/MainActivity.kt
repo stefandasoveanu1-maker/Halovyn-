@@ -956,7 +956,7 @@ open class MainActivity : Activity() {
             return
         }
         prefs!!.edit().putBoolean("askedNotes", true).apply()
-        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTES)
+        askPermit(Manifest.permission.POST_NOTIFICATIONS, NOTES)
     }
     // Pe telefoanele și tabletele folosite cu tastatură (sau cu accesibilitatea prin comutatoare)
     // nu se vedea ce buton e ales: fundalurile butoanelor nu au stare de focus. Prima dată când un
@@ -3489,7 +3489,7 @@ open class MainActivity : Activity() {
             return
         }
         if (!libraryAllowed()) {
-            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.library_title).setMessage(R.string.library_body).setPositiveButton(R.string.allow, { dialog, which -> ActivityCompat.requestPermissions(this, arrayOf(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE), LIBRARY) }).setNegativeButton(R.string.not_now, null))
+            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.library_title).setMessage(R.string.library_body).setPositiveButton(R.string.allow, { dialog, which -> askPermit(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE, LIBRARY) }).setNegativeButton(R.string.not_now, null))
             return
         }
         chooseLibrary()
@@ -3587,7 +3587,7 @@ open class MainActivity : Activity() {
             return
         }
         askedCapture = true
-        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setMessage(R.string.capture_body).setPositiveButton(R.string.allow, { dialog, which -> ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), CAPTURE) }).setNegativeButton(R.string.not_now, { dialog, which -> captureDenied = true }))
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setMessage(R.string.capture_body).setPositiveButton(R.string.allow, { dialog, which -> askPermit(Manifest.permission.RECORD_AUDIO, CAPTURE) }).setNegativeButton(R.string.not_now, { dialog, which -> captureDenied = true }))
     }
     private fun askMic() {
         if (micOn) {
@@ -3596,16 +3596,38 @@ open class MainActivity : Activity() {
             return
         }
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.mic).setMessage(R.string.mic_body).setPositiveButton(R.string.allow, { dialog, which -> ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), MIC) }).setNegativeButton(R.string.not_now, null))
+            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.mic).setMessage(R.string.mic_body).setPositiveButton(R.string.allow, { dialog, which -> askPermit(Manifest.permission.RECORD_AUDIO, MIC) }).setNegativeButton(R.string.not_now, null))
             return
         }
         startMic()
     }
+    // Cere o permisiune prin fereastra sistemului. Unele ROM-uri (tablete și telefoane ieftine cu
+    // controlorul de permisiuni scos sau înlocuit, Android Go modificat, profiluri de lucru blocate de
+    // administrator) nu au ecranul care o afișează: ActivityCompat aruncă ActivityNotFoundException.
+    // Din butonul unei ferestre („Permite”) asta închidea aplicația, iar din „Redă” oprea pornirea muzicii.
+    // Acum cererea care nu poate fi arătată e tratată ca refuz definitiv: opțiunea se oprește ca la un
+    // refuz, iar omul primește drumul spre Setări, unde poate acorda permisiunea.
+    private fun askPermit(permission: String, request: Int) {
+        var permissions: Array<String> = arrayOf(permission)
+        try {
+            ActivityCompat.requestPermissions(this, permissions, request)
+            return
+        } catch (ignored: RuntimeException) {
+        }
+        try {
+            permitAnswer(request, permissions, PermitGate.unreachable(permissions.size), true)
+        } catch (ignored: RuntimeException) {
+        }
+    }
     override fun onRequestPermissionsResult(request: Int, permissions: Array<String>, results: IntArray) {
         super.onRequestPermissionsResult(request, permissions, results)
+        permitAnswer(request, permissions, results, false)
+    }
+    private fun permitAnswer(request: Int, permissions: Array<String>, results: IntArray, unreachable: Boolean) {
         // Refuz definitiv („Nu mai întreba” sau al doilea refuz pe Android 11+): sistemul nu mai
         // arată fereastra, deci oferim drumul spre setările aplicației în locul mesajului obișnuit.
-        permitBlocked = request != NOTES && noteRefusal(permissions, results)
+        // La fel când telefonul nu are deloc fereastra de permisiuni (unreachable).
+        permitBlocked = request != NOTES && (unreachable || noteRefusal(permissions, results))
         if (PermitGate.cancelled(results.size)) {
             // Cerere anulată de sistem (fereastră întreruptă, ferestre multiple, HyperOS/One UI care o
             // închid la schimbarea ecranului): nu e un refuz, deci nu oprim opțiunea și nu arătăm mesaj.
@@ -4211,7 +4233,7 @@ open class MainActivity : Activity() {
         var allowed: Boolean = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         if (!allowed) {
             if (PermitGate.askNow(ask, allowed)) {
-                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), GESTURE)
+                askPermit(Manifest.permission.RECORD_AUDIO, GESTURE)
             }
             return
         }
@@ -4339,7 +4361,7 @@ open class MainActivity : Activity() {
             return
         }
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), VOICE)
+            askPermit(Manifest.permission.RECORD_AUDIO, VOICE)
             return
         }
         if (!SpeechRecognizer.isRecognitionAvailable(this)) {

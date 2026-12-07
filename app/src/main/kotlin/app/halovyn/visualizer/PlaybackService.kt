@@ -97,6 +97,12 @@ class PlaybackService : Service() {
     private var queueReady: Boolean = false
     private var playWhenRestored: Boolean = false
     private var sessionMeta: String? = null
+    // Ultima stare a sesiunii media trimisă sistemului (vezi pulseSession și SessionPace).
+    private var sentState: Int = -1
+    private var sentActions: Long = 0L
+    private var sentRate: Float = 0f
+    private var sentPos: Long = 0L
+    private var sentAt: Long = -1L
     @Volatile
     private var gone: Boolean = false
     private val random = SecureRandom()
@@ -4585,7 +4591,21 @@ class PlaybackService : Service() {
         var loaded: Boolean = this.index >= 0 || live || this.player != null || this.aac != null && this.aac!!.active() || this.dsd != null && this.dsd!!.active()
         var state: Int = if (this.loading && !this.isPlaying()) PlaybackState.STATE_BUFFERING else (if (this.isPlaying()) PlaybackState.STATE_PLAYING else (if (loaded) PlaybackState.STATE_PAUSED else PlaybackState.STATE_STOPPED))
         var actions: Long = ((((((((PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE) or PlaybackState.ACTION_PLAY_PAUSE) or PlaybackState.ACTION_SKIP_TO_NEXT) or PlaybackState.ACTION_SKIP_TO_PREVIOUS) or PlaybackState.ACTION_SEEK_TO) or PlaybackState.ACTION_SKIP_TO_QUEUE_ITEM) or PlaybackState.ACTION_STOP)).toLong()
-        this.session!!.setPlaybackState(PlaybackState.Builder().setActions(actions).setState(state, (this.position()).toLong(), if (this.isPlaying()) this.speed else 0f).build())
+        var rate: Float = if (this.isPlaying()) this.speed else 0f
+        var pos: Long = (this.position()).toLong()
+        var now: Long = android.os.SystemClock.elapsedRealtime()
+        // Starea se trimite doar când se schimbă sau când poziția se depărtează de cea calculată de sistem
+        // (vezi SessionPace). Înainte pleca la fiecare tic al redării (la 2 s, la 8 s în fundal), iar
+        // cardul media din HyperOS/MIUI, One UI, ColorOS, ecranul de blocare și căștile Bluetooth
+        // se refăceau degeaba cât timp mergea muzica.
+        if (SessionPace.resend(state, actions, rate, pos, now, this.sentState, this.sentActions, this.sentRate, this.sentPos, this.sentAt, this.sentState == PlaybackState.STATE_PLAYING)) {
+            this.session!!.setPlaybackState(PlaybackState.Builder().setActions(actions).setState(state, pos, rate, now).build())
+            this.sentState = state
+            this.sentActions = actions
+            this.sentRate = rate
+            this.sentPos = pos
+            this.sentAt = now
+        }
         // Metadatele se trimit doar când se schimbă: la fiecare tick, interfața de sistem
         // (HyperOS/MIUI, One UI) și Bluetooth refăceau cardul media degeaba.
         var shownTitle: String = this.title()

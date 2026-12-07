@@ -27,7 +27,7 @@ object GenreRead {
         return ""
     }
     @JvmStatic fun fromFlac(head: ByteArray?, length: Int): String {
-        if (head == null || length < 8) {
+        if (head == null || length < 8 || head.size < 8) {
             return ""
         }
         var n: Int = Math.min(length, head.size)
@@ -118,7 +118,7 @@ object GenreRead {
         return id3Frame(head, length, "TPUB", "TPB", false)
     }
     @JvmStatic private fun id3Frame(head: ByteArray?, length: Int, four: String, three: String, genre: Boolean): String {
-        if (head == null || length < 10) {
+        if (head == null || length < 10 || head.size < 10) {
             return ""
         }
         var n: Int = Math.min(length, head.size)
@@ -133,7 +133,10 @@ object GenreRead {
         var at: Int = 10
         if ((((head[5]).toInt() and 0x40)) != 0 && at + 4 <= end) {
             var ext: Int = if (version == 4) sync(head!!, at) else be(head!!, at)
-            if (ext < 4 || at + ext > end) {
+            // Comparăm cu „end - at”, nu cu „at + ext”: o mărime de antet coruptă aproape de Int.MAX_VALUE
+            // (posibilă doar în ID3v2.3, unde mărimea nu e „sync-safe”) depășea int-ul, trecea verificarea
+            // și ducea la un indice negativ: se pierdeau titlul, editorul și genul piesei.
+            if (ext < 4 || ext > end - at) {
                 return ""
             }
             at += ext
@@ -143,7 +146,7 @@ object GenreRead {
                 var id: String = mark(head!!, at, 3)
                 var frame: Int = be3(head!!, at + 3)
                 at += 6
-                if (frame < 1 || at + frame > end) {
+                if (frame < 1 || frame > end - at) {
                     return ""
                 }
                 if (three.equals(id)) {
@@ -160,7 +163,7 @@ object GenreRead {
                 var id: String = mark(head!!, at, 4)
                 var frame: Int = if (version == 4) sync(head!!, at + 4) else be(head!!, at + 4)
                 at += 10
-                if (frame < 1 || at + frame > end) {
+                if (frame < 1 || frame > end - at) {
                     return ""
                 }
                 if (four.equals(id)) {
@@ -175,7 +178,7 @@ object GenreRead {
         return ""
     }
     @JvmStatic fun fromId3v1(tail: ByteArray?, length: Int): String {
-        if (tail == null || length < 128) {
+        if (tail == null || length < 128 || tail.size < 128) {
             return ""
         }
         if ((tail[0]).toInt() != ('T').code || (tail[1]).toInt() != ('A').code || (tail[2]).toInt() != ('G').code) {

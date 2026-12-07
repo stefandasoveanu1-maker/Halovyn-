@@ -408,6 +408,7 @@ object SessionStateTest {
         GrantTrimTest.main(args)
         SessionPaceTest.main(args)
         KeyShortTest.main(args)
+        FocusSideTest.main(args)
         ListStoreTest.main(args)
         BatteryRoomTest.main(args)
         System.out.println("sesiune ok")

@@ -387,6 +387,7 @@ open class MainActivity : Activity() {
         try {
             setContentView(R.layout.activity_main)
             dressButtons(findViewById(android.R.id.content))
+            mirrorFocus(findViewById(android.R.id.content), rtlLayout())
             fitWindow()
             fitBars()
             ringOnFocus()
@@ -2862,16 +2863,51 @@ open class MainActivity : Activity() {
         }
     }
     private fun chainRow(ids: IntArray) {
+        var rtl: Boolean = rtlLayout()
         for (i in 0 until ids.size) {
             var view: View? = findViewById(ids[i])
             if (view == null) {
                 continue
             }
-            if (i > 0) {
-                view.setNextFocusLeftId(ids[i - 1])
-            }
-            if (i + 1 < ids.size) {
-                view.setNextFocusRightId(ids[i + 1])
+            sideFocus(view, if (i > 0) ids[i - 1] else View.NO_ID, if (i + 1 < ids.size) ids[i + 1] else View.NO_ID, rtl)
+        }
+    }
+    // Direcția limbii afișate (arabă, persană, ebraică, urdu = de la dreapta la stânga).
+    private fun rtlLayout(): Boolean {
+        try {
+            return getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+        } catch (ignored: RuntimeException) {
+            return false
+        }
+    }
+    // Leagă un buton de vecinii lui din rând pentru săgețile ← / →. nextFocusLeft/Right înseamnă
+    // stânga/dreapta pe ecran, iar în RTL rândul e oglindit: FocusSide alege vecinul văzut acolo.
+    private fun sideFocus(view: View, before: Int, after: Int, rtl: Boolean) {
+        var left: Int = FocusSide.left(before, after, rtl)
+        var right: Int = FocusSide.right(before, after, rtl)
+        if (left != View.NO_ID) {
+            view.setNextFocusLeftId(left)
+        }
+        if (right != View.NO_ID) {
+            view.setNextFocusRightId(right)
+        }
+    }
+    // Vecinii ← / → scriși în activity_main.xml sunt pentru rândurile de la stânga la dreapta.
+    // În RTL rândurile sunt oglindite, deci îi inversăm o singură dată, imediat după setContentView,
+    // înainte ca rândurile construite din cod (sideFocus) să-și pună vecinii.
+    private fun mirrorFocus(root: View?, rtl: Boolean) {
+        if (root == null || !rtl) {
+            return
+        }
+        var left: Int = root.getNextFocusLeftId()
+        var right: Int = root.getNextFocusRightId()
+        if (left != right) {
+            root.setNextFocusLeftId(right)
+            root.setNextFocusRightId(left)
+        }
+        if (root is ViewGroup) {
+            for (i in 0 until root.getChildCount()) {
+                mirrorFocus(root.getChildAt(i), rtl)
             }
         }
     }
@@ -2999,14 +3035,10 @@ open class MainActivity : Activity() {
 })
             row.addView(dot)
         }
+        var dotsRtl: Boolean = rtlLayout()
         for (i in 0 until row.getChildCount()) {
             var dot: View = row.getChildAt(i)
-            if (i > 0) {
-                dot.setNextFocusLeftId(row.getChildAt(i - 1).getId())
-            }
-            if (i + 1 < row.getChildCount()) {
-                dot.setNextFocusRightId(row.getChildAt(i + 1).getId())
-            }
+            sideFocus(dot, if (i > 0) row.getChildAt(i - 1).getId() else View.NO_ID, if (i + 1 < row.getChildCount()) row.getChildAt(i + 1).getId() else View.NO_ID, dotsRtl)
             dot.setNextFocusUpId(R.id.mode_rings)
         }
         if (row.getChildCount() > 0) {
@@ -3285,14 +3317,10 @@ open class MainActivity : Activity() {
 })
             echoes.addView(button)
         }
+        var echoRtl: Boolean = rtlLayout()
         for (i in 0 until echoes.getChildCount()) {
             var button: View = echoes.getChildAt(i)
-            if (i > 0) {
-                button.setNextFocusLeftId(echoes.getChildAt(i - 1).getId())
-            }
-            if (i + 1 < echoes.getChildCount()) {
-                button.setNextFocusRightId(echoes.getChildAt(i + 1).getId())
-            }
+            sideFocus(button, if (i > 0) echoes.getChildAt(i - 1).getId() else View.NO_ID, if (i + 1 < echoes.getChildCount()) echoes.getChildAt(i + 1).getId() else View.NO_ID, echoRtl)
         }
     }
     private fun setMode(next: Int) {
@@ -4952,7 +4980,8 @@ open class MainActivity : Activity() {
             label.setMaxLines(2)
             label.setEllipsize(android.text.TextUtils.TruncateAt.END)
             var pad: Int = dp(if (widthDp < 360) 6 else 8)
-            label.setPadding(0, pad, pad, pad)
+            // Relativ la direcția textului: în RTL căsuța stă în dreapta, iar spațiul liber trece în stânga.
+            label.setPaddingRelative(0, pad, pad, pad)
             box.setClickable(false)
             box.setFocusable(false)
             box.setChecked(on)

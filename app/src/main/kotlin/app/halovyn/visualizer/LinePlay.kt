@@ -180,6 +180,15 @@ class LinePlay {
     fun blending(): Boolean {
         return this.blending
     }
+    // Piesa trebuie să cânte, dar playerul încă o deschide sau își umple tamponul (sursă lentă:
+    // Google Drive, card SD, stick USB, telefon lent la pornire la rece).
+    fun starting(): Boolean {
+        if (!this.active()) {
+            return false
+        }
+        var player: ExoPlayer = this.main()
+        return player.getPlayWhenReady() && player.getPlaybackState() == Player.STATE_BUFFERING
+    }
     // Cheia (adresa) piesei din playerul principal, sau null dacă nu e nimic încărcat.
     fun currentKey(): String? {
         if (!this.alive) {

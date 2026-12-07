@@ -200,7 +200,9 @@ class PlaybackService : Service() {
     private var session: MediaSession? = null
     private var wake: PowerManager.WakeLock? = null
     private var focusRequest: Any? = null
-    private val focusListener = this::onFocus
+    // Ascultător păstrat ca obiect unic: o referință „this::onFocus” ar fi creat un ascultător nou la fiecare
+    // apel, iar pe Android 7.x abandonAudioFocus nu l-ar fi găsit pe cel cerut (focusul nu se elibera).
+    private val focusListener = AudioManager.OnAudioFocusChangeListener { change -> onFocus(change) }
     private var prefs: SharedPreferences? = null
     private val listeners = java.util.ArrayList<Runnable>()
     private var index = -1
@@ -284,7 +286,14 @@ class PlaybackService : Service() {
         }
     }
 }
-    private val sleepTask = this::sleepFired
+    // Sarcină păstrată ca un singur Runnable: cu „this::sleepFired”, fiecare removeCallbacks / postDelayed
+    // primea alt obiect, deci oprirea temporizatorului sau alegerea altui timp nu scotea sarcina veche, iar
+    // muzica se oprea singură la vechiul termen. Dacă între timp temporizatorul a fost oprit, nu face nimic.
+    private val sleepTask = Runnable {
+        if (sleepUntil > 0L) {
+            sleepFired()
+        }
+    }
     private val tick = object : Runnable {
     override fun run() {
         var began: Long = android.os.SystemClock.elapsedRealtime()
@@ -344,7 +353,10 @@ class PlaybackService : Service() {
             }
         }
         var delay: Int = PerfPace.delay(step, android.os.SystemClock.elapsedRealtime() - began, outroOn || mixOn || fading)
-        if (BackPace.clock(playing)) {
+        // Și cât piesa încă pornește sau își umple tamponul: altfel un prim tic venit înainte de pornire
+        // (sursă lentă, telefon lent) oprea ceasul de tot, cu trecerea lină, „Sari peste final”,
+        // estomparea temporizatorului și salvarea poziției, până la o nouă apăsare pe Redă.
+        if (BackPace.clock(playing || this@PlaybackService.starting())) {
             this@PlaybackService.handler.postDelayed(this as Runnable, (delay).toLong())
         }
     }
@@ -687,6 +699,19 @@ class PlaybackService : Service() {
             return true
         }
         return this.player != null && this.player!!.isPlaying()
+    }
+    // O piesă cerută să cânte care încă se deschide sau își umple tamponul (pe pauză nu contează).
+    private fun starting(): Boolean {
+        if (this.holdOpen) {
+            return false
+        }
+        if (this.dsd != null && this.dsd!!.starting()) {
+            return true
+        }
+        if (this.aac != null && this.aac!!.starting()) {
+            return true
+        }
+        return this.line != null && this.line!!.starting()
     }
     fun index(): Int {
         return this.index
@@ -1577,7 +1602,13 @@ class PlaybackService : Service() {
     var next: Int = this@PlaybackService.index + 1
     if (next >= 0 && next < this@PlaybackService.tracks.size && this@PlaybackService.broken < this@PlaybackService.tracks.size) {
         this@PlaybackService.broken++
-        this@PlaybackService.playIndex(next, false)
+        // Săritură peste piesa stricată, ca în skipRest: o pauză cerută între timp se păstrează.
+        this@PlaybackService.fromSkip = true
+        try {
+            this@PlaybackService.playIndex(next, false)
+        } finally {
+            this@PlaybackService.fromSkip = false
+        }
     } else {
         this@PlaybackService.broken = 0
         this@PlaybackService.pendingCode = "decode"
@@ -1591,11 +1622,20 @@ class PlaybackService : Service() {
             this.line!!.speed(this.speed)
             this.line!!.stopAtEnd(this.lineEndNeeded())
             var startMs: Int = this.lineStart()
-            this.line!!.sync(this.tracks, this.index, true, this.fromZero, (startMs).toLong())
+            // Pauză cerută cât se încărca piesa (inclusiv peste o piesă stricată sărită între timp): piesa
+            // se pregătește, dar rămâne pe pauză, ca pe celelalte motoare, nu pornește singură pe difuzor.
+            var held: Boolean = this.holdOpen
+            this.line!!.sync(this.tracks, this.index, !held, this.fromZero, (startMs).toLong())
             this.fromZero = false
             this.lineEndSeen = false
             this.countStart()
             this.applyEffects()
+            if (held) {
+                this.line!!.pause()
+                this.pushVolume()
+                this.emit()
+                return true
+            }
             this.askFocus()
             this.armTick()
             this.show(this.title())
@@ -5161,16 +5201,24 @@ class PlaybackService : Service() {
         if (this.session == null) {
             return
         }
-        var stamp: String = (this.tracks.size).toString() + ":" + (this.index).toString()
+        var from: Int = Math.max(0, this.index - 12)
+        var to: Int = Math.min(this.tracks.size, from + 24)
+        // Amprenta cuprinde și piesele din fereastra trimisă: după mutare, „Redă următoarea”, sortare sau
+        // inversare, mărimea listei și poziția rămân aceleași, dar ordinea nu. Cu o coadă veche, atingerea
+        // unei piese pe ecranul de blocare sau pe sistemul Bluetooth al mașinii pornea altă piesă.
+        var mix: Int = 17
+        for (i in from until to) {
+            mix = 31 * mix + this.tracks.get(i).hashCode()
+            mix = 31 * mix + (this.names.getOrNull(i) ?: "").hashCode()
+        }
+        var stamp: String = (this.tracks.size).toString() + ":" + (this.index).toString() + ":" + mix
         if (stamp.equals(this.sessionQueue)) {
             return
         }
         this.sessionQueue = stamp
         var items: ArrayList<MediaSession.QueueItem> = ArrayList<MediaSession.QueueItem>()
-        var from: Int = Math.max(0, this.index - 12)
-        var to: Int = Math.min(this.tracks.size, from + 24)
         for (i in from until to) {
-            var description: MediaDescription = MediaDescription.Builder().setTitle(this.names.get(i) as CharSequence).setMediaId(i.toString()).build()
+            var description: MediaDescription = MediaDescription.Builder().setTitle((this.names.getOrNull(i) ?: "") as CharSequence).setMediaId(i.toString()).build()
             items.add(MediaSession.QueueItem(description, (i).toLong()))
         }
         this.session!!.setQueue(items)

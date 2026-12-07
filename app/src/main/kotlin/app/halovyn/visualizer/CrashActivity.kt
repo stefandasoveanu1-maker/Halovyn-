@@ -72,9 +72,17 @@ class CrashActivity : Activity() {
         val copy = Button(this)
         copy.setText(R.string.crash_copy)
         copy.setOnClickListener {
-            val clips = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-            clips?.setPrimaryClip(ClipData.newPlainText("Halovyn", report))
-            Toast.makeText(this, R.string.crash_copied, Toast.LENGTH_SHORT).show()
+            // Samsung cu Android 9/10, profilurile de lucru (SecurityException) și rapoartele foarte mari
+            // (peste limita binder) aruncă aici. Procesul :crash nu are CrashCatch, deci o excepție
+            // neprinsă ar închide chiar ecranul care arată raportul.
+            try {
+                val clips = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                if (clips != null) {
+                    clips.setPrimaryClip(ClipData.newPlainText("Halovyn", report))
+                    Toast.makeText(this, R.string.crash_copied, Toast.LENGTH_SHORT).show()
+                }
+            } catch (ignored: RuntimeException) {
+            }
         }
         val share = Button(this)
         share.setText(R.string.crash_share)

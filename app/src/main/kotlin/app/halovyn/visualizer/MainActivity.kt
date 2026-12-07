@@ -121,7 +121,10 @@ open class MainActivity : Activity() {
 }
     private var player: PlaybackService? = null
     private var bound: Boolean = false
-    private val refresh = this::render
+    // Un singur Runnable pentru toată viața ferestrei: cu „this::render”, fiecare addListener / removeListener
+    // primea alt obiect, deci serviciul nu scotea niciodată ascultătorul. Se adunau dubluri la fiecare revenire
+    // în aplicație (render de N ori la fiecare schimbare), iar ferestrele închise rămâneau ținute în memorie.
+    private val refresh = Runnable { render() }
     private var prefs: SharedPreferences? = null
     // Limba în care e afișată această fereastră (aleasă în attachBaseContext).
     private var shownTongue: String = ""
@@ -183,7 +186,8 @@ open class MainActivity : Activity() {
     private var wantSpectrum: Boolean = false
     private var lastShownDur = -1
     private var lastPlace = ""
-    private val searchTask = this::fillQueue
+    // Un singur Runnable, ca removeCallbacks să anuleze căutarea programată la tasta anterioară.
+    private val searchTask = Runnable { fillQueue() }
     private val picked = HashSet<String>()
     private var mic: AudioRecord? = null
     private var micThread: Thread? = null

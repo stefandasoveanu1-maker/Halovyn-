@@ -23,7 +23,11 @@ class AacPlayback {
     private val seekTo = AtomicInteger(-1)
     private var position: Int = 0
     private var duration: Int = 0
-    private var active: Boolean = false
+    @Volatile private var active: Boolean = false
+    // Adevărat de la start() până când piesa chiar cântă (sau iese cu eroare / e oprită). Deschiderea
+    // fișierului și a decodorului poate dura secunde (Google Drive, card SD, stick USB, telefoane lente),
+    // iar serviciul își ține ceasul de redare pornit cât timp piesa încă pornește.
+    @Volatile private var opening: Boolean = false
     private var originUs: Long = 0L
     private var left = 1f
     private var right = 1f
@@ -65,6 +69,9 @@ class AacPlayback {
     fun active(): Boolean {
         return active
     }
+    fun starting(): Boolean {
+        return opening && !active && !paused.get()
+    }
     fun playing(): Boolean {
         return active && !paused.get()
     }
@@ -100,6 +107,7 @@ class AacPlayback {
         stop()
         var stopFlag = AtomicBoolean(false)
         quit = stopFlag
+        opening = true
         paused.set(false)
         seekTo.set(-1)
         position = 0
@@ -123,6 +131,9 @@ class AacPlayback {
     } catch (ignored: OutOfMemoryError) {
         ended = false
     } finally {
+        if (quit === stopFlag) {
+            opening = false
+        }
         if (owns) {
             try {
                 release()
@@ -163,6 +174,7 @@ class AacPlayback {
         }
         thread = null
         active = false
+        opening = false
         // Dacă firul încă lucrează în decodor, nu eliberăm MediaCodec/MediaExtractor de sub el
         // (cădere nativă pe unele decodoare): firul le eliberează singur când iese.
         turn.ifIdle(Runnable { release() })
@@ -205,6 +217,7 @@ class AacPlayback {
         var mime: String = format.getString(MediaFormat.KEY_MIME) ?: ""
         codec = openCodec(mime, format)
         active = true
+        opening = false
         var info: MediaCodec.BufferInfo = MediaCodec.BufferInfo()
         var inputDone: Boolean = false
         var outputReady: Boolean = false

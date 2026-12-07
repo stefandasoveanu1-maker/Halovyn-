@@ -21,6 +21,15 @@
     <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
     <uses-feature android:name="android.hardware.screen.landscape" android:required="false" />
 
+    <!-- Android 11+ (API 30+) ascunde aplicațiile celorlalți (vizibilitatea pachetelor): fără această
+         declarație, SpeechRecognizer nu găsește serviciul de recunoaștere vocală al telefonului (Google,
+         Samsung, Xiaomi etc.), iar „Comenzi vocale” spunea mereu că recunoașterea lipsește. Nu e o permisiune. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
     <supports-screens
         android:smallScreens="true"
         android:normalScreens="true"

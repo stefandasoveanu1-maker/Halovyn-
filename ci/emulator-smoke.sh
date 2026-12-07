@@ -34,6 +34,47 @@ else
   echo "Pornire: serviciul de redare nu e în prim-plan fără muzică (ok)"
 fi
 
+# Schimbări de configurație cu aplicația deschisă: mărimea fontului din Setări și lățimea ecranului
+# (ca la rotire, ferestre multiple, pliabile sau tablete). Resursele aplicației trebuie să urmeze
+# telefonul, nu să rămână la valorile de la deschidere. APK-ul debug scrie în jurnal (HalovynConfig)
+# resursele lângă configurația sistemului, la fiecare schimbare și la fiecare fereastră nouă (pe
+# Android 7.x fereastra se reface o dată după schimbarea fontului). După fiecare schimbare, ultima
+# linie trebuie să aibă aceleași valori în resurse și la sistem.
+CONFIG=ok
+linii_config() {
+  adb logcat -d -s HalovynConfig:I | tr -d '\r' | grep "resurse " || true
+}
+# Ultima linie din fișierul $1 are resursele diferite de sistem?
+diferita() {
+  tail -n 1 "$1" | awk -F' [|] ' '{ a = $1; b = $2; sub(/.*resurse /, "", a); sub(/^sistem /, "", b); if (a != b) bad = 1 } END { exit bad ? 0 : 1 }'
+}
+MARIME=$(adb shell wm size | tr -d '\r' | sed -n 's/^Physical size: *\([0-9]*\)x\([0-9]*\).*/\1 \2/p' | head -n 1)
+adb shell settings put system font_scale 1.3
+sleep 8
+linii_config > "$OUT/configuratie-font.txt"
+if [ -n "$MARIME" ]; then
+  set -- $MARIME
+  adb shell wm size "$(($1 * 3 / 4))x$2"
+  sleep 8
+fi
+linii_config > "$OUT/configuratie.txt"
+adb shell settings put system font_scale 1.0
+adb shell wm size reset
+sleep 6
+if [ ! -s "$OUT/configuratie.txt" ]; then
+  echo "Configurație: schimbarea fontului și a ecranului nu a ajuns la aplicație (fără linii HalovynConfig)"
+  if echo "$APK" | grep -q debug; then
+    CONFIG=rau
+  fi
+elif { [ -s "$OUT/configuratie-font.txt" ] && diferita "$OUT/configuratie-font.txt"; } || diferita "$OUT/configuratie.txt"; then
+  echo "Configurație: resursele au rămas la valorile vechi:"
+  cat "$OUT/configuratie.txt"
+  CONFIG=rau
+else
+  echo "Configurație: resursele urmează fontul și ecranul telefonului (ok)"
+  cat "$OUT/configuratie.txt"
+fi
+
 # Starea sesiunii media a aplicației (3 = redă, 2 = pauză), din dumpsys media_session.
 # Android vechi scrie „state=3”, cel nou „state=PLAYING(3)”.
 stare() {
@@ -191,6 +232,10 @@ if grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/logcat.txt" "$OUT/crash.txt" 2>
 fi
 if [ "$PRIMPLAN" = rau ]; then
   echo "Testul de pornire a eșuat: notificare de redare în prim-plan fără muzică"
+  exit 1
+fi
+if [ "$CONFIG" = rau ]; then
+  echo "Testul de configurație a eșuat: resursele nu urmează fontul sau ecranul telefonului"
   exit 1
 fi
 if [ "$REDARE" = esuat ]; then

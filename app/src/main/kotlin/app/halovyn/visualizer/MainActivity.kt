@@ -123,6 +123,11 @@ open class MainActivity : Activity() {
     private var prefs: SharedPreferences? = null
     // Limba în care e afișată această fereastră (aleasă în attachBaseContext).
     private var shownTongue: String = ""
+    // Configurația sistemului când s-a creat fereastra; mărimea fontului cu care au fost create textele
+    // și ultima mărime raportată de sistem (vezi staleScale).
+    private var baseConfig: Configuration? = null
+    private var shownScale: Float = 0f
+    private var systemScale: Float = 0f
     private var wave: WaveView? = null
     private var title: TextView? = null
     private var sub: TextView? = null
@@ -352,17 +357,23 @@ open class MainActivity : Activity() {
             var prefs: SharedPreferences = newBase.getSharedPreferences("halovyn", MODE_PRIVATE)
             var code: String = Langs.current(prefs!!.getString("lang", ""))
             shownTongue = code
+            var system: Configuration = Configuration(newBase.getResources().getConfiguration())
+            baseConfig = system
+            shownScale = system.fontScale
+            systemScale = system.fontScale
             var locale: Locale = Locale.forLanguageTag(code)
-            var config: Configuration = Configuration(newBase.getResources().getConfiguration())
-            config.setLocale(locale)
-            config.uiMode = (((config.uiMode and (Configuration.UI_MODE_NIGHT_MASK).inv())) or Configuration.UI_MODE_NIGHT_YES)
-            super.attachBaseContext(newBase.createConfigurationContext(config))
+            // Doar limba și modul întunecat: orientarea, ecranul, densitatea și fontul urmează telefonul (vezi TongueConfig).
+            super.attachBaseContext(newBase.createConfigurationContext(TongueConfig.of(locale, true, system.fontScale)))
         } catch (ignored: Throwable) {
             super.attachBaseContext(newBase)
         }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        var system: Configuration? = baseConfig
+        if (system != null) {
+            TongueConfig.probe(this, system)
+        }
         if (ownsPlayback() && savedInstanceState == null) {
             // Citirea crash.txt / hang.txt de pe disc se face în fundal, nu pe firul principal.
             showLastHang()
@@ -585,7 +596,7 @@ open class MainActivity : Activity() {
         HangWatch.arm(this, 20)
         // Limba s-a schimbat cât timp fereastra era în spate (din altă pagină sau din Setările Android):
         // o refacem o singură dată în limba nouă. Fără buclă: după recreare limbile coincid.
-        if (staleTongue()) {
+        if (staleTongue() || staleScale()) {
             recreate()
             return
         }
@@ -627,6 +638,16 @@ open class MainActivity : Activity() {
             }
         } catch (ignored: Throwable) {
         }
+    }
+    /**
+     * Mărimea fontului s-a schimbat în Setările telefonului (inclusiv scalarea neliniară de pe Android 14+).
+     * Activitatea nu se recreează singură (configChanges include fontScale), iar textele deja create își
+     * păstrează mărimea veche; pe Android 7.x nici resursele ferestrei deschise nu primesc fontul nou.
+     * Comparăm ce raportează sistemul acum cu ce raporta când s-a creat fereastra și o refacem o singură
+     * dată. Fără buclă: fereastra nouă pornește cu mărimea curentă, deci valorile coincid.
+     */
+    private fun staleScale(): Boolean {
+        return shownScale > 0f && systemScale > 0f && Math.abs(systemScale - shownScale) > 0.001f
     }
     private fun staleTongue(): Boolean {
         try {
@@ -837,6 +858,15 @@ open class MainActivity : Activity() {
     }
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        TongueConfig.probe(this, newConfig)
+        systemScale = newConfig.fontScale
+        if (staleScale()) {
+            ui.post({
+                if (!isFinishing() && !isDestroyed() && staleScale()) {
+                    recreate()
+                }
+            })
+        }
         // Pe Android 13+ schimbarea limbii aplicației din Setări ajunge aici (configChanges include locale).
         syncSystemTongue()
         clockPattern = null
@@ -5049,9 +5079,7 @@ open class MainActivity : Activity() {
     private fun tongueLine(code: String, res: Int): String {
         try {
             val line: String? = tongueWords.line(code, res, TONGUE_WORDS, { tag, wanted ->
-                var config: android.content.res.Configuration = android.content.res.Configuration(getResources().getConfiguration())
-                config.setLocale(java.util.Locale.forLanguageTag(tag))
-                val words: android.content.res.Resources = createConfigurationContext(config).getResources()
+                val words: android.content.res.Resources = createConfigurationContext(TongueConfig.of(java.util.Locale.forLanguageTag(tag), true)).getResources()
                 Array<String?>(wanted.size, { i -> words.getString(wanted[i]) })
             })
             return if (line != null) line else getString(res)

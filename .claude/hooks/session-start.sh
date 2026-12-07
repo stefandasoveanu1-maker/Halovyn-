@@ -342,6 +342,9 @@ org.gradle.java.installations.auto-download=false
 PROPS
 }
 step "setări Gradle pentru viteză" tune_gradle
+# Oglinda Google a Maven Central (fără „429”) e în settings.gradle; scriptul curăță ce lăsa
+# varianta veche în ~/.gradle și verifică dacă oglinda răspunde (vezi ci/oglinda-maven.sh).
+step "oglinda Maven Central" sh ci/oglinda-maven.sh
 
 # --- Dependențele Gradle și prima compilare -----------------------------------------------------
 # Refăcute doar când se schimbă build-ul, versiunile uneltelor sau acest script; după aceea

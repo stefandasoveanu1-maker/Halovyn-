@@ -1,6 +1,22 @@
 pluginManagement {
     repositories {
         google()
+        // Oglinda oficială Google a Maven Central: nu limitează cererile („429 Too Many Requests”)
+        // ca repo.maven.apache.org. Pachetele care există doar la Google vin direct din google().
+        // Dacă oglinzii îi lipsește un fișier, Gradle îl ia din mavenCentral(), de mai jos.
+        maven {
+            name = "OglindaMavenCentral"
+            url = "https://maven-central.storage-download.googleapis.com/maven2/"
+            content {
+                excludeGroupByRegex "androidx(\\..*)?"
+                excludeGroupByRegex "com\\.android(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.android(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.firebase(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.gms(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.testing\\.platform(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.prefab(\\..*)?"
+            }
+        }
         mavenCentral()
         gradlePluginPortal()
     }
@@ -9,6 +25,22 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        // Oglinda oficială Google a Maven Central: nu limitează cererile („429 Too Many Requests”)
+        // ca repo.maven.apache.org. Pachetele care există doar la Google vin direct din google().
+        // Dacă oglinzii îi lipsește un fișier, Gradle îl ia din mavenCentral(), de mai jos.
+        maven {
+            name = "OglindaMavenCentral"
+            url = "https://maven-central.storage-download.googleapis.com/maven2/"
+            content {
+                excludeGroupByRegex "androidx(\\..*)?"
+                excludeGroupByRegex "com\\.android(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.android(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.firebase(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.gms(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.testing\\.platform(\\..*)?"
+                excludeGroupByRegex "com\\.google\\.prefab(\\..*)?"
+            }
+        }
         mavenCentral()
     }
 }

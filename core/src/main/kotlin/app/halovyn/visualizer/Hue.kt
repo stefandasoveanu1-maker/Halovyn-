@@ -15,7 +15,7 @@ object Hue {
         return (Math.round(delta)).toInt()
     }
     @JvmStatic fun hex(color: Int): String {
-        return String.format("#%06X", (color and 0xFFFFFF))
+        return String.format(java.util.Locale.ROOT, "#%06X", (color and 0xFFFFFF))
     }
     @JvmStatic private fun wheel(color: Int): DoubleArray {
         var red: Double = (((((color shr 16)) and 255))).toDouble() / 255.0

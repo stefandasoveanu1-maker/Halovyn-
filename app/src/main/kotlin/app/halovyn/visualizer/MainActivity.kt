@@ -158,6 +158,7 @@ open class MainActivity : Activity() {
     private var followed = -2
     private var clockView: TextView? = null
     private var clockMinute = -1
+    private var clockPattern: String? = null
     private var lastMemory = ""
     private var lastSleep = "\u0000"
     private var lastPlays = -1
@@ -579,6 +580,9 @@ open class MainActivity : Activity() {
     override fun onStart() {
         super.onStart()
         HangWatch.arm(this, 20)
+        // Ceasul își recitește formatul (12/24 de ore, limba) și ora la revenirea în aplicație.
+        clockPattern = null
+        clockMinute = -1
         try {
             if (!bound) {
                 var root: View? = findViewById(R.id.root)
@@ -749,6 +753,8 @@ open class MainActivity : Activity() {
     }
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        clockPattern = null
+        clockMinute = -1
         fitPane()
         armPip()
     }
@@ -5058,21 +5064,47 @@ open class MainActivity : Activity() {
         if (clockView == null) {
             clockView = findViewById(R.id.clock_face)
         }
-        if (!prefs!!.getBoolean("showClock", false)) {
-            if (clockView!!.getVisibility() != View.GONE) {
-                clockView!!.setVisibility(View.GONE)
+        val face: TextView = clockView ?: return
+        if (prefs == null || !prefs!!.getBoolean("showClock", false)) {
+            if (face.getVisibility() != View.GONE) {
+                face.setVisibility(View.GONE)
             }
             return
         }
-        if (clockView!!.getVisibility() != View.VISIBLE) {
-            clockView!!.setVisibility(View.VISIBLE)
+        if (face.getVisibility() != View.VISIBLE) {
+            face.setVisibility(View.VISIBLE)
         }
         var minute: Long = System.currentTimeMillis() / 60000L
-        if (minute == clockMinute.toLong()) {
+        if (minute == clockMinute.toLong() && clockPattern != null) {
             return
         }
         clockMinute = minute.toInt()
-        clockView!!.setText(android.text.format.DateFormat.format("HH:mm", minute * 60000L))
+        try {
+            face.setText(android.text.format.DateFormat.format(clockPattern(), minute * 60000L))
+        } catch (ignored: RuntimeException) {
+            face.setText(android.text.format.DateFormat.format(ClockFace.fallback(true), minute * 60000L))
+        }
+    }
+    // Formatul de 12/24 de ore și al limbii telefonului. Se calculează o singură dată și se
+    // recalculează la revenirea în aplicație (onStart), dacă omul a schimbat ora, fusul orar sau limba.
+    private fun clockPattern(): String {
+        val known: String? = clockPattern
+        if (known != null) {
+            return known
+        }
+        var is24: Boolean = true
+        try {
+            is24 = android.text.format.DateFormat.is24HourFormat(this)
+        } catch (ignored: RuntimeException) {
+        }
+        var pattern: String? = null
+        try {
+            pattern = android.text.format.DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), ClockFace.skeleton(is24))
+        } catch (ignored: RuntimeException) {
+        }
+        val chosen: String = if (ClockFace.usable(pattern)) pattern!! else ClockFace.fallback(is24)
+        clockPattern = chosen
+        return chosen
     }
     private fun paintRoute() {
         if (player == null) {

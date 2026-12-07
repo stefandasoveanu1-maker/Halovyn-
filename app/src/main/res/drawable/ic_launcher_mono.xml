@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stratul monocrom pentru „Pictograme tematice” (Android 13+): sistemul îl colorează după
+     tapetul telefonului. Aceleași bare ca iconița obișnuită, într-o singură culoare. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M29.35,74.4h8.5v-20.4h-8.5zM42.95,74.4h8.5v-34h-8.5zM56.55,74.4h8.5v-25.5h-8.5zM70.15,74.4h8.5v-40.8h-8.5z" />
+</vector>

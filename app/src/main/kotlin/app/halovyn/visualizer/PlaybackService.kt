@@ -511,7 +511,7 @@ class PlaybackService : Service() {
                 }
             }
             var plain: Notification.Builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this as Context, CHANNEL) else Notification.Builder(this as Context)
-            note = plain.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Halovyn" as CharSequence).setOngoing(true).build()
+            note = plain.setSmallIcon(R.drawable.ic_note).setContentTitle("Halovyn" as CharSequence).setOngoing(true).build()
         } catch (ignored: RuntimeException) {
         }
         return note
@@ -4663,7 +4663,7 @@ class PlaybackService : Service() {
                 shown = shown + " \u00b7 " + kind
             }
         }
-        builder.setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("Halovyn" as CharSequence).setContentText(shown as CharSequence).setOngoing(this.isPlaying()).setOnlyAlertOnce(true).setContentIntent(this.openPi)
+        builder.setSmallIcon(R.drawable.ic_note).setContentTitle("Halovyn" as CharSequence).setContentText(shown as CharSequence).setOngoing(this.isPlaying()).setOnlyAlertOnce(true).setContentIntent(this.openPi)
         if (this.session != null) {
             var style: Notification.MediaStyle = Notification.MediaStyle().setMediaSession(this.session!!.getSessionToken())
             if (this.prefs != null && this.prefs!!.getBoolean("noteActions", false)) {

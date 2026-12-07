@@ -133,17 +133,19 @@ dependencies {
 
 def kotlinOut = layout.buildDirectory.dir("tmp/kotlin-classes/debugUnitTest")
 
-["QueueFilterTest", "PaceContractTest", "PlayFixTest"].each { String name ->
+["QueueFilterTest", "PaceContractTest", "PlayFixTest", "IconFitTest"].each { String name ->
     tasks.register("check${name}", JavaExec) {
         group = "verification"
         dependsOn "compileDebugUnitTestKotlin", ":core:classes"
         classpath = files(kotlinOut, configurations.named("debugUnitTestRuntimeClasspath"))
         mainClass = "app.halovyn.visualizer.${name}"
+        // Testele care citesc resursele pornesc din folderul modulului.
+        workingDir = projectDir
     }
 }
 
 tasks.named("check") {
-    dependsOn "checkQueueFilterTest", "checkPaceContractTest", "checkPlayFixTest"
+    dependsOn "checkQueueFilterTest", "checkPaceContractTest", "checkPlayFixTest", "checkIconFitTest"
 }
 
 // Testele aplicației rulează prin sarcinile check* de mai sus, nu prin JUnit.

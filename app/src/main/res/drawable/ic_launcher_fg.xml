@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Barele stau în zona sigură de 66dp a iconiței adaptive (cel mult 32dp de centru),
+     ca lansatoarele cu mască rotundă, picătură sau squircle să nu taie colțul barei portocalii. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#F3F3F5" android:pathData="M28,74h10v-24h-10zM44,74h10v-40h-10zM60,74h10v-30h-10z" />
-    <path android:fillColor="#D4895A" android:pathData="M76,74h10v-48h-10z" />
+    <path android:fillColor="#F3F3F5" android:pathData="M29.35,74.4h8.5v-20.4h-8.5zM42.95,74.4h8.5v-34h-8.5zM56.55,74.4h8.5v-25.5h-8.5z" />
+    <path android:fillColor="#D4895A" android:pathData="M70.15,74.4h8.5v-40.8h-8.5z" />
 </vector>

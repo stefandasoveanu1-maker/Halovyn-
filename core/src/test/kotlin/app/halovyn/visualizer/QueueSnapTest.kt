@@ -28,6 +28,20 @@ object QueueSnapTest {
 
         check(snap.sameAs(QueueSnap(ArrayList(snap.keys), ArrayList(snap.names), 1, 9)), "acelasi continut")
         check(!snap.sameAs(QueueSnap(snap.keys, snap.names, 0, 9)), "alt indice")
+
+        // Lista citită din fișier, neschimbată: nu se mai rescrie la pornire.
+        val disk = QueueSnap.onDisk(listOf("a", "b"), listOf("A", "B"), 1)
+        check(QueueSnap(listOf("a", "b"), listOf("A", "B"), 1, 4).sameAs(disk), "lista citita neschimbata")
+        check(disk.seq == 0L, "fisierul citit e mai vechi decat orice copie noua")
+        // Nume lipsă în fișier, completate la citire: se scrie o dată, ca data viitoare să nu mai fie căutate.
+        val missing = QueueSnap.onDisk(listOf("a", "b"), listOf("A"), 0)
+        check(missing.json() == short.json(), "acelasi text ca fisierul")
+        check(!QueueSnap(listOf("a", "b"), listOf("A", "b.mp3"), 0, 5).sameAs(missing), "nume completate se scriu")
+        // Nume în plus în fișier (fără adresă) nu contează: json() nu le scrie.
+        check(QueueSnap(listOf("a"), listOf("A"), 0, 6).sameAs(QueueSnap.onDisk(listOf("a"), listOf("A", "X"), 0)), "nume in plus")
+        // Piese adăugate sau alt indice față de fișier: se scrie.
+        check(!QueueSnap(listOf("a", "b", "c"), listOf("A", "B", "C"), 1, 7).sameAs(disk), "piesa noua")
+        check(!QueueSnap(listOf("a", "b"), listOf("A", "B"), 0, 8).sameAs(disk), "alt indice fata de fisier")
         check(!snap.sameAs(QueueSnap(snap.keys.reversed(), snap.names, 1, 9)), "alta ordine")
         check(!snap.sameAs(QueueSnap(snap.keys, listOf("x", "y"), 1, 9)), "alte nume")
         check(!snap.sameAs(null), "nimic scris inca")

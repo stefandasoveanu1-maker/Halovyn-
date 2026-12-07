@@ -42,6 +42,18 @@ class QueueSnap(val keys: List<String>, val names: List<String>, val index: Int,
     }
 
     companion object {
+        // Ce se află deja în queue.json, exact cum l-ar scrie json(): numele lipsă devin goale,
+        // iar cele în plus (fără adresă) nu se scriu. Cu ea, lista citită la pornire nu mai e
+        // rescrisă identic pe disc la fiecare deschidere a aplicației; o scriere se face doar
+        // dacă lista, poziția sau numele completate între timp diferă de fișier.
+        @JvmStatic fun onDisk(keys: List<String>, names: List<String>, index: Int): QueueSnap {
+            val full = ArrayList<String>(keys.size)
+            for (i in keys.indices) {
+                full.add(if (i < names.size) names[i] else "")
+            }
+            return QueueSnap(ArrayList(keys), full, index, 0L)
+        }
+
         @JvmStatic fun quote(out: StringBuilder, text: String) {
             out.append('"')
             for (c in text) {

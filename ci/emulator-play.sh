@@ -133,16 +133,30 @@ deschide() {
   grep -E "ActivityTaskManager: Displayed $PKG|Choreographer.*Skipped|Halovyn|AndroidRuntime" "$OUT/logcat-$eticheta.txt" | tail -15
 }
 
+# Profilul de pornire (baseline-prof.txt) trebuie scris pe telefon după instalare și după actualizare,
+# ca ART să compileze dinainte codul de pornire (pornire rapidă pe telefoanele lente pe 32 de biți).
+# HalovynApp scrie rezultatul în jurnal: 1 = scris acum, 2 = deja la zi.
+profil() {
+  rez=$(grep -o "HalovynProfil: rezultat=[0-9]*" "$OUT/logcat-$1.txt" | tail -1 | sed 's/.*=//')
+  case "$rez" in
+    1|2) echo "[$1] Profilul de pornire e pe telefon (rezultat $rez)" ;;
+    "") echo "[$1] Profilul de pornire nu a fost scris (niciun rezultat HalovynProfil în jurnal)"; RAU=1 ;;
+    *) echo "[$1] Profilul de pornire nu a putut fi scris (rezultat $rez)"; RAU=1 ;;
+  esac
+}
+
 echo "== Instalare nouă din AAB (ca din Play), fără permisiuni =="
 adb uninstall "$PKG" >/dev/null 2>&1 || true
 instaleaza
 deschide prima
+profil prima
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 
 echo "== Actualizare peste instalare (aplicația rulează în fundal), apoi deschidere =="
 instaleaza
 deschide actualizare
+profil actualizare
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 

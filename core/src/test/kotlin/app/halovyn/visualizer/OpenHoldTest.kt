@@ -26,6 +26,17 @@ object OpenHoldTest {
         check(OpenHold.startAt(0, 60000, 15000, 200000, false, true) == 0, "cautare la 0 ceruta la incarcare")
         check(OpenHold.startAt(500000, 0, 0, 200000, false, true) == 200000, "cautarea dincolo de final se limiteaza")
         check(OpenHold.startAt(500000, 0, 0, -1, false, true) == 500000, "durata necunoscuta: pozitia ramane")
+        // Motorul principal: poziția se alege înainte să se știe durata, apoi se verifică.
+        val none = OpenHold.NO_DURATION
+        check(OpenHold.startAt(-1, 60000, 0, none, false, true) == 60000, "fara durata: pozitia salvata se reia")
+        check(OpenHold.startAt(-1, 0, 15000, none, false, true) == 15000, "fara durata: sari peste intro")
+        check(OpenHold.startAt(-1, 60000, 0, none, true, true) == -1, "fara durata: piesa de la zero")
+        check(OpenHold.startAt(-1, 3000, 0, none, false, true) == -1, "fara durata: sub 4 s nu se reia")
+        check(OpenHold.fits(60000, 200000), "pozitia incape in piesa")
+        check(!OpenHold.fits(198000, 200000), "pozitia prea aproape de final")
+        check(!OpenHold.fits(15000, 16000), "intro mai lung decat piesa")
+        check(OpenHold.fits(60000, 0) && OpenHold.fits(-1, 100), "durata necunoscuta sau fara pozitie")
+        check(!OpenHold.fits(Int.MAX_VALUE, Int.MAX_VALUE), "fara depasire la valori mari")
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {
         if (!ok) {

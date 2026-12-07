@@ -26,7 +26,9 @@ class LinePlay {
     }
 
     interface Sink {
-        fun moved(index: Int)
+        // `auto` = piesa s-a terminat singură și playerul a trecut la următoarea (sau a reluat-o la
+        // „Repetă piesa”), fără să treacă prin serviciu; altfel e o alegere sau o căutare cerută.
+        fun moved(index: Int, auto: Boolean)
         fun ended()
         fun ready()
         fun failed()
@@ -48,6 +50,11 @@ class LinePlay {
     private var blendAt = -1
     private var blendGain = 1f
     private var blendDone: Runnable? = null
+    // Oprire la capătul piesei curente („Oprește după piesa curentă”, temporizatorul care termină
+    // piesa, „O secundă între piese”): fără ea, ExoPlayer trece singur la următoarea și serviciul
+    // nu mai apucă să oprească sau să aștepte. Se pune doar pe playerul principal, cât e nevoie,
+    // ca în rest trecerea dintre piese să rămână fără pauză.
+    private var endStop: Boolean = false
     private fun build(context: Context): ExoPlayer {
         var load: DefaultLoadControl = DefaultLoadControl.Builder().setBufferDurationsMs(1000, 8000, 250, 500).setPrioritizeTimeOverSizeThresholds(true).setBackBuffer(1500, false).build()
         var player: ExoPlayer = ExoPlayer.Builder(context).setLoadControl(load).build()
@@ -81,7 +88,28 @@ class LinePlay {
         if (player !== main() || blending || !alive) {
             return
         }
-        sink.moved(player.getCurrentMediaItemIndex())
+        var auto: Boolean = reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT
+        sink.moved(player.getCurrentMediaItemIndex(), auto)
+    }
+    override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+        if (!alive || playWhenReady || reason != Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
+            return
+        }
+        if (blending) {
+            // Piesa care iese s-a oprit la capăt: e totuna cu sfârșitul ei, trecerea se scurtează.
+            if (player === main()) {
+                mainEnded = true
+                if (blendReady) {
+                    blendMs = Math.min(blendMs, 400)
+                }
+            }
+            return
+        }
+        if (player !== main()) {
+            return
+        }
+        // Playerul s-a oprit la capătul piesei: serviciul decide (oprire, pauză între piese, următoarea).
+        sink.ended()
     }
     override fun onPlaybackStateChanged(state: Int) {
         if (!alive) {
@@ -142,6 +170,29 @@ class LinePlay {
     fun blending(): Boolean {
         return this.blending
     }
+    // Cheia (adresa) piesei din playerul principal, sau null dacă nu e nimic încărcat.
+    fun currentKey(): String? {
+        if (!this.alive) {
+            return null
+        }
+        var at: Int = this.main().getCurrentMediaItemIndex()
+        return if (at >= 0 && at < this.keys.size) this.keys.get(at) else null
+    }
+    fun stopAtEnd(on: Boolean) {
+        this.endStop = on
+        this.applyEndStop()
+    }
+    private fun applyEndStop() {
+        try {
+            this.main().setPauseAtEndOfMediaItems(this.endStop)
+            this.side().setPauseAtEndOfMediaItems(false)
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    private fun exoRepeat(mode: Int): Int {
+        // 1 = toată lista, 2 = piesa curentă (ExoPlayer o reia singur, fără pauză), altfel oprit.
+        return if (mode == 1) Player.REPEAT_MODE_ALL else if (mode == 2) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
+    }
     fun position(): Int {
         var pos: Long = this.main().getCurrentPosition()
         if (pos < 0L || pos > (Int.MAX_VALUE).toLong()) {
@@ -178,9 +229,13 @@ class LinePlay {
     private var repeatMode: Int = 0
     fun repeat(mode: Int) {
         this.repeatMode = mode
-        var exo: Int = if (mode == 1) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
+        var exo: Int = this.exoRepeat(mode)
         this.first.setRepeatMode(exo)
         this.second.setRepeatMode(exo)
+        if (this.blending) {
+            // În timpul trecerii, piesa care iese nu are voie să se reia.
+            this.main().setRepeatMode(Player.REPEAT_MODE_OFF)
+        }
     }
     fun play() {
         var player: ExoPlayer = this.main()
@@ -272,8 +327,12 @@ class LinePlay {
         old.setVolume(0f)
         old.pause()
         old.stop()
+        // Playerul vechi primește înapoi repetarea aleasă: la trecerea următoare devine el principal,
+        // iar înainte rămânea fără „Repetă lista”/„Repetă piesa” până schimbai butonul.
+        old.setRepeatMode(exoRepeat(repeatMode))
         main().setVolume(blendGain)
         blending = false
+        applyEndStop()
         var done: Runnable? = blendDone
         blendDone = null
         if (done != null) {
@@ -295,8 +354,7 @@ class LinePlay {
         extra.setVolume(0f)
         extra.pause()
         extra.stop()
-        var exo: Int = if (this.repeatMode == 1) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
-        this.main().setRepeatMode(exo)
+        this.main().setRepeatMode(this.exoRepeat(this.repeatMode))
         this.main().setVolume(this.blendGain)
     }
     fun stop() {
@@ -317,7 +375,8 @@ class LinePlay {
         } catch (ignored: RuntimeException) {
         }
     }
-    fun sync(uris: kotlin.collections.List<Uri>?, index: Int, play: Boolean, fromStart: Boolean) {
+    // `startMs` > 0: piesa începe de la poziția aceasta (locul la care ai rămas, „Sari peste intro”).
+    fun sync(uris: kotlin.collections.List<Uri>?, index: Int, play: Boolean, fromStart: Boolean, startMs: Long = 0L) {
         this.cancelBlend()
         var nextItems: ArrayList<MediaItem> = ArrayList<MediaItem>()
         var nextKeys: ArrayList<String> = ArrayList<String>()
@@ -352,13 +411,17 @@ class LinePlay {
         var player: ExoPlayer = this.main()
         if (!same) {
             var pos: Long = 0L
-            if (!fromStart && playingKey != null && playingKey.equals(nextKeys.get(at))) {
+            if (startMs > 0L) {
+                pos = startMs
+            } else if (!fromStart && playingKey != null && playingKey.equals(nextKeys.get(at))) {
                 pos = Math.max(0L, (player.getCurrentPosition()).toLong())
             }
             player.setMediaItems(ArrayList<MediaItem>(this.items), at, pos)
             player.prepare()
         } else {
-            if (fromStart || player.getCurrentMediaItemIndex() != at) {
+            if (startMs > 0L) {
+                player.seekTo(at, startMs)
+            } else if (fromStart || player.getCurrentMediaItemIndex() != at) {
                 player.seekTo(at, 0L)
             }
             if (player.getPlaybackState() == Player.STATE_IDLE) {

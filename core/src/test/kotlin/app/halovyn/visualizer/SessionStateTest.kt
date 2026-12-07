@@ -398,6 +398,8 @@ object SessionStateTest {
         RestoreGuardTest.main(args)
         PermitGateTest.main(args)
         SourceSpanTest.main(args)
+        PanelCapTest.main(args)
+        ReportAgeTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

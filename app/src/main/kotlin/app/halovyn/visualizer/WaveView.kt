@@ -93,7 +93,8 @@ class WaveView : View {
             return
         }
         if (playing) {
-            breathT = (((System.nanoTime() % 2000000000L)).toFloat() / 1000000000f).toFloat()
+            // Timpul se reia după o perioadă întreagă a undei, nu la 2 s: barele nu mai sar.
+            breathT = Breath.seconds(System.nanoTime())
         }
         paint.setColor(0xFF050506.toInt())
         paint.setAlpha(255)
@@ -184,7 +185,7 @@ class WaveView : View {
         if (still && level <= 0.12f) {
             return level
         }
-        var breath: Float = (if (calm) 0.04f else 0.16f) + 0.1f * (Math.sin((breathT).toDouble() * 5.2 + (index).toDouble() * 0.55)).toFloat()
+        var breath: Float = (if (calm) 0.04f else 0.16f) + 0.1f * Breath.wave(breathT, index)
         return Math.max(level, if (level > 0.12f) level else breath)
     }
     private fun drawBars(canvas: Canvas, w: Float, h: Float) {

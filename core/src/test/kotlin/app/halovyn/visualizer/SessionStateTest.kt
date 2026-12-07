@@ -416,6 +416,7 @@ object SessionStateTest {
         SongTrimTest.main(args)
         SongPumpTest.main(args)
         HintWrapTest.main(args)
+        BreathTest.main(args)
         QueueRestoreTest.main(args)
         QueueSnapTest.main(args)
         RestoreAskTest.main(args)

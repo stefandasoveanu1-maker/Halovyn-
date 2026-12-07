@@ -123,8 +123,11 @@ open class MainActivity : Activity() {
     private var prefs: SharedPreferences? = null
     // Limba în care e afișată această fereastră (aleasă în attachBaseContext).
     private var shownTongue: String = ""
-    // Mărimea fontului cu care au fost create textele acestei ferestre (vezi staleScale).
+    // Configurația sistemului când s-a creat fereastra; mărimea fontului cu care au fost create textele
+    // și ultima mărime raportată de sistem (vezi staleScale).
+    private var baseConfig: Configuration? = null
     private var shownScale: Float = 0f
+    private var systemScale: Float = 0f
     private var wave: WaveView? = null
     private var title: TextView? = null
     private var sub: TextView? = null
@@ -354,6 +357,10 @@ open class MainActivity : Activity() {
             var prefs: SharedPreferences = newBase.getSharedPreferences("halovyn", MODE_PRIVATE)
             var code: String = Langs.current(prefs!!.getString("lang", ""))
             shownTongue = code
+            var system: Configuration = Configuration(newBase.getResources().getConfiguration())
+            baseConfig = system
+            shownScale = system.fontScale
+            systemScale = system.fontScale
             var locale: Locale = Locale.forLanguageTag(code)
             // Doar limba și modul întunecat: orientarea, ecranul, densitatea și fontul urmează telefonul (vezi TongueConfig).
             super.attachBaseContext(newBase.createConfigurationContext(TongueConfig.of(locale, true)))
@@ -363,7 +370,10 @@ open class MainActivity : Activity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        shownScale = fontScale()
+        var system: Configuration? = baseConfig
+        if (system != null) {
+            TongueConfig.probe(this, system)
+        }
         if (ownsPlayback() && savedInstanceState == null) {
             // Citirea crash.txt / hang.txt de pe disc se face în fundal, nu pe firul principal.
             showLastHang()
@@ -629,21 +639,15 @@ open class MainActivity : Activity() {
         } catch (ignored: Throwable) {
         }
     }
-    private fun fontScale(): Float {
-        try {
-            return getResources().getConfiguration().fontScale
-        } catch (ignored: RuntimeException) {
-            return 0f
-        }
-    }
     /**
      * Mărimea fontului s-a schimbat în Setările telefonului (inclusiv scalarea neliniară de pe Android 14+).
      * Activitatea nu se recreează singură (configChanges include fontScale), iar textele deja create își
-     * păstrează mărimea veche: le refacem o singură dată. Fără buclă: după recreare valorile coincid.
+     * păstrează mărimea veche; pe Android 7.x nici resursele ferestrei deschise nu primesc fontul nou.
+     * Comparăm ce raportează sistemul acum cu ce raporta când s-a creat fereastra și o refacem o singură
+     * dată. Fără buclă: fereastra nouă pornește cu mărimea curentă, deci valorile coincid.
      */
     private fun staleScale(): Boolean {
-        var now: Float = fontScale()
-        return shownScale > 0f && now > 0f && Math.abs(now - shownScale) > 0.001f
+        return shownScale > 0f && systemScale > 0f && Math.abs(systemScale - shownScale) > 0.001f
     }
     private fun staleTongue(): Boolean {
         try {
@@ -855,6 +859,7 @@ open class MainActivity : Activity() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         TongueConfig.probe(this, newConfig)
+        systemScale = newConfig.fontScale
         if (staleScale()) {
             ui.post({
                 if (!isFinishing() && !isDestroyed() && staleScale()) {

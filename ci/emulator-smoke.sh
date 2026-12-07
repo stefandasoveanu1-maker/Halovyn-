@@ -37,17 +37,27 @@ fi
 # Schimbări de configurație cu aplicația deschisă: mărimea fontului din Setări și lățimea ecranului
 # (ca la rotire, ferestre multiple, pliabile sau tablete). Resursele aplicației trebuie să urmeze
 # telefonul, nu să rămână la valorile de la deschidere. APK-ul debug scrie în jurnal (HalovynConfig)
-# resursele lângă configurația sistemului; fiecare linie trebuie să aibă aceleași valori.
+# resursele lângă configurația sistemului, la fiecare schimbare și la fiecare fereastră nouă (pe
+# Android 7.x fereastra se reface o dată după schimbarea fontului). După fiecare schimbare, ultima
+# linie trebuie să aibă aceleași valori în resurse și la sistem.
 CONFIG=ok
+linii_config() {
+  adb logcat -d -s HalovynConfig:I | tr -d '\r' | grep "resurse " || true
+}
+# Ultima linie din fișierul $1 are resursele diferite de sistem?
+diferita() {
+  tail -n 1 "$1" | awk -F' [|] ' '{ a = $1; b = $2; sub(/.*resurse /, "", a); sub(/^sistem /, "", b); if (a != b) bad = 1 } END { exit bad ? 0 : 1 }'
+}
 MARIME=$(adb shell wm size | tr -d '\r' | sed -n 's/^Physical size: *\([0-9]*\)x\([0-9]*\).*/\1 \2/p' | head -n 1)
 adb shell settings put system font_scale 1.3
-sleep 6
+sleep 8
+linii_config > "$OUT/configuratie-font.txt"
 if [ -n "$MARIME" ]; then
   set -- $MARIME
   adb shell wm size "$(($1 * 3 / 4))x$2"
-  sleep 6
+  sleep 8
 fi
-adb logcat -d -s HalovynConfig:I | tr -d '\r' | grep "resurse " > "$OUT/configuratie.txt" || true
+linii_config > "$OUT/configuratie.txt"
 adb shell settings put system font_scale 1.0
 adb shell wm size reset
 sleep 6
@@ -56,13 +66,13 @@ if [ ! -s "$OUT/configuratie.txt" ]; then
   if echo "$APK" | grep -q debug; then
     CONFIG=rau
   fi
-elif awk -F' [|] ' '{ a = $1; b = $2; sub(/.*resurse /, "", a); sub(/^sistem /, "", b); if (a != b) bad = 1 } END { exit bad ? 0 : 1 }' "$OUT/configuratie.txt"; then
+elif { [ -s "$OUT/configuratie-font.txt" ] && diferita "$OUT/configuratie-font.txt"; } || diferita "$OUT/configuratie.txt"; then
   echo "Configurație: resursele au rămas la valorile vechi:"
   cat "$OUT/configuratie.txt"
   CONFIG=rau
 else
   echo "Configurație: resursele urmează fontul și ecranul telefonului (ok)"
-  tail -n 3 "$OUT/configuratie.txt"
+  cat "$OUT/configuratie.txt"
 fi
 
 # Starea sesiunii media a aplicației (3 = redă, 2 = pauză), din dumpsys media_session.

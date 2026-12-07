@@ -3571,6 +3571,9 @@ class PlaybackService : Service() {
                 this.bassBoost!!.setEnabled(this.eqOn && this.bassLevel > 0)
             } catch (runtimeException: RuntimeException) {
             }
+        } else if (this.eqOn && !this.eqBlocked()) {
+            // Basul pornit de la 0: efectul nu exista încă, îl creăm acum, nu abia la piesa următoare.
+            this.attachBass(this.effectSession())
         }
     }
     fun space(): Int {
@@ -3581,10 +3584,15 @@ class PlaybackService : Service() {
         this.prefs!!.edit().putInt("space", this.spaceLevel).apply()
         if (this.virtualizer != null) {
             try {
-                this.virtualizer!!.setStrength((this.spaceLevel).toShort())
+                if (this.virtualizer!!.getStrengthSupported()) {
+                    this.virtualizer!!.setStrength((this.spaceLevel).toShort())
+                }
                 this.virtualizer!!.setEnabled(this.eqOn && this.spaceLevel > 0)
             } catch (runtimeException: RuntimeException) {
             }
+        } else if (this.eqOn && !this.eqBlocked()) {
+            // Spațiul pornit de la 0: efectul nu exista încă, îl creăm acum, nu abia la piesa următoare.
+            this.attachSpace(this.effectSession())
         }
     }
     fun reverb(): Int {
@@ -3950,43 +3958,93 @@ class PlaybackService : Service() {
         if (!this.eqOn) {
             return
         }
-        if (this.prefs!!.getBoolean("eqWire", false) && this.routeRank > 0 && this.routeRank <= 10) {
+        if (this.eqBlocked()) {
             return
         }
         var session: Int = this.effectSession()
+        // Egalizatorul e efectul de bază: doar lipsa lui înseamnă „egalizator indisponibil”.
         try {
             this.equalizer = Equalizer(0, session)
             this.equalizer!!.setEnabled(true)
             this.paintPreset()
-            if (this.bassLevel > 0) {
-                this.bassBoost = BassBoost(0, session)
-                if (this.bassBoost!!.getStrengthSupported()) {
-                    this.bassBoost!!.setStrength((this.bassLevel).toShort())
-                }
-                this.bassBoost!!.setEnabled(true)
-            }
-            if (this.spaceLevel > 0) {
-                this.virtualizer = Virtualizer(0, session)
-                this.virtualizer!!.setStrength((this.spaceLevel).toShort())
-                this.virtualizer!!.setEnabled(true)
-            }
-            if ((this.reverbPreset).toInt() != 0) {
-                this.reverb = PresetReverb(0, session)
-                this.reverb!!.setPreset(this.reverbPreset.toShort())
-                this.reverb!!.setEnabled(true)
-                if (this.player != null) {
-                    this.player!!.attachAuxEffect(this.reverb!!.getId())
-                    this.player!!.setAuxEffectSendLevel(1.0f)
-                } else if (this.line != null) {
-                    this.line!!.auxEffect(this.reverb!!.getId(), 1.0f)
-                }
-            }
             this.eqMissing = false
         } catch (ignored: RuntimeException) {
             this.eqMissing = true
-            this.releaseEffects()
-            this.applyLoudness()
+            this.releaseEffect(this.equalizer)
+            this.equalizer = null
         }
+        // Basul, spațiul și reverbul sunt opționale și lipsesc pe multe telefoane (Android Go,
+        // Tecno/Infinix/itel, unele ROM-uri Samsung/Xiaomi fără DSP). Fiecare se pornește separat,
+        // ca lipsa unuia să nu oprească egalizatorul și celelalte efecte.
+        this.attachBass(session)
+        this.attachSpace(session)
+        this.attachReverb(session)
+    }
+    private fun attachBass(session: Int) {
+        if (this.bassBoost != null || this.bassLevel <= 0 || session == 0) {
+            return
+        }
+        try {
+            this.bassBoost = BassBoost(0, session)
+            if (this.bassBoost!!.getStrengthSupported()) {
+                this.bassBoost!!.setStrength((this.bassLevel).toShort())
+            }
+            this.bassBoost!!.setEnabled(true)
+        } catch (ignored: RuntimeException) {
+            this.releaseEffect(this.bassBoost)
+            this.bassBoost = null
+        }
+    }
+    private fun attachSpace(session: Int) {
+        if (this.virtualizer != null || this.spaceLevel <= 0 || session == 0) {
+            return
+        }
+        try {
+            this.virtualizer = Virtualizer(0, session)
+            if (this.virtualizer!!.getStrengthSupported()) {
+                this.virtualizer!!.setStrength((this.spaceLevel).toShort())
+            }
+            this.virtualizer!!.setEnabled(true)
+        } catch (ignored: RuntimeException) {
+            this.releaseEffect(this.virtualizer)
+            this.virtualizer = null
+        }
+    }
+    private fun attachReverb(session: Int) {
+        if (this.reverb != null || (this.reverbPreset).toInt() == 0 || session == 0) {
+            return
+        }
+        try {
+            this.reverb = PresetReverb(0, session)
+            this.reverb!!.setPreset(this.reverbPreset.toShort())
+            this.reverb!!.setEnabled(true)
+            if (this.player != null) {
+                this.player!!.attachAuxEffect(this.reverb!!.getId())
+                this.player!!.setAuxEffectSendLevel(1.0f)
+            } else if (this.line != null) {
+                this.line!!.auxEffect(this.reverb!!.getId(), 1.0f)
+            }
+        } catch (ignored: RuntimeException) {
+            // Playerul în altă stare (IllegalStateException) sau reverb nesuportat: scoatem doar reverbul.
+            if (this.player != null) {
+                try {
+                    this.player!!.setAuxEffectSendLevel(0.0f)
+                } catch (again: RuntimeException) {
+                }
+            }
+            if (this.line != null) {
+                try {
+                    this.line!!.auxEffect(0, 0f)
+                } catch (again: RuntimeException) {
+                }
+            }
+            this.releaseEffect(this.reverb)
+            this.reverb = null
+        }
+    }
+    // Egalizatorul e oprit singur pe ieșirile cu fir când utilizatorul a ales asta.
+    private fun eqBlocked(): Boolean {
+        return this.prefs!!.getBoolean("eqWire", false) && this.routeRank > 0 && this.routeRank <= 10
     }
     private fun applyLoudness() {
         this.releaseEffect(this.loudness)

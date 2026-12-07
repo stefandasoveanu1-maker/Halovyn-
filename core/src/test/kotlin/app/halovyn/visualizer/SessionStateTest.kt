@@ -404,6 +404,7 @@ object SessionStateTest {
         SafeRunTest.main(args)
         ClockFaceTest.main(args)
         LangSyncTest.main(args)
+        SessionPaceTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

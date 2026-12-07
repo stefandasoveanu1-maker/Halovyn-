@@ -1,0 +1,35 @@
+package app.halovyn.visualizer
+
+object OpenHoldTest {
+    @JvmStatic fun main(args: Array<String>) {
+        // Pauză apăsată (sau căști scoase) cât piesa se încarcă.
+        check(!OpenHold.keep(false, true, true), "fara pauza ceruta nu se tine nimic")
+        check(!OpenHold.keep(true, false, false), "piesa aleasa de om porneste chiar dupa pauza")
+        check(OpenHold.keep(true, false, true), "reincercarea aceleiasi piese pastreaza pauza")
+        check(OpenHold.keep(true, true, false), "saltul peste o piesa stricata pastreaza pauza")
+        // „Redă” în timpul pregătirii.
+        check(OpenHold.waitPrepare(true, true), "playerul inca se pregateste: asteptam")
+        check(!OpenHold.waitPrepare(true, false), "playerul pregatit porneste imediat")
+        check(!OpenHold.waitPrepare(false, true), "fara player nu asteptam")
+        // Poziția de start după pregătire.
+        check(OpenHold.startAt(-1, 0, 0, 200000, false, true) == -1, "fara nimic: de la inceput")
+        check(OpenHold.startAt(-1, 60000, 0, 200000, false, true) == 60000, "pozitia salvata")
+        check(OpenHold.restores(-1, 60000, 200000, false, true), "pozitia salvata se marcheaza ca reluata")
+        check(OpenHold.startAt(-1, 60000, 0, 200000, true, true) == -1, "piesa ceruta de la zero ignora pozitia salvata")
+        check(OpenHold.startAt(-1, 60000, 0, 200000, false, false) == -1, "fara „Continua” ignora pozitia salvata")
+        check(OpenHold.startAt(-1, 3000, 0, 200000, false, true) == -1, "sub 4 s nu se reia")
+        check(OpenHold.startAt(-1, 198000, 0, 200000, false, true) == -1, "aproape de final nu se reia")
+        check(OpenHold.startAt(-1, 0, 15000, 200000, false, true) == 15000, "sari peste intro")
+        check(OpenHold.startAt(-1, 0, 15000, 16000, false, true) == -1, "intro mai lung decat piesa: de la inceput")
+        check(OpenHold.startAt(90000, 60000, 15000, 200000, false, true) == 90000, "cautarea ceruta la incarcare are intaietate")
+        check(!OpenHold.restores(90000, 60000, 200000, false, true), "cautarea ceruta nu e o reluare")
+        check(OpenHold.startAt(0, 60000, 15000, 200000, false, true) == 0, "cautare la 0 ceruta la incarcare")
+        check(OpenHold.startAt(500000, 0, 0, 200000, false, true) == 200000, "cautarea dincolo de final se limiteaza")
+        check(OpenHold.startAt(500000, 0, 0, -1, false, true) == 500000, "durata necunoscuta: pozitia ramane")
+    }
+    @JvmStatic private fun check(ok: Boolean, name: String) {
+        if (!ok) {
+            throw AssertionError(name)
+        }
+    }
+}

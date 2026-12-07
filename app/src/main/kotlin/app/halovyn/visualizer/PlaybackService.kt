@@ -358,6 +358,15 @@ class PlaybackService : Service() {
     private var aacTried: Boolean = false
     private var sourceMiss: Int = 0
     private var fromSkip: Boolean = false
+    // MediaPlayer-ul pe care s-a chemat prepareAsync și care încă nu e pregătit (null după pregătire sau eroare).
+    private var preparing: MediaPlayer? = null
+    // Pauză cerută (buton, notificare, căști Bluetooth, căști scoase) cât piesa încă se deschide:
+    // după pregătire piesa rămâne pe pauză, nu pornește singură pe difuzor.
+    private var holdOpen: Boolean = false
+    // Poziția cerută (bara de timp, salt, semn) cât MediaPlayer încă se pregătește; -1 = nimic cerut.
+    private var askedSeek: Int = -1
+    // Reîncercare automată a aceleiași piese: păstrează pauza cerută (vezi OpenHold.keep).
+    private var retryOpen: Boolean = false
     private var aac: AacPlayback? = null
     private var dsd: DsdPlayback? = null
     private var startedAt: Long = 0L
@@ -522,7 +531,7 @@ class PlaybackService : Service() {
     this@PlaybackService.line!!.seekTo(pos)
     this@PlaybackService.emit()
 } else if (this@PlaybackService.player != null) {
-    this@PlaybackService.player!!.seekTo(pos.toInt())
+    this@PlaybackService.seekPlayer(pos.toInt())
 }
     }
     override fun onSkipToQueueItem(id: Long) {
@@ -712,6 +721,9 @@ class PlaybackService : Service() {
         if (this.player == null) {
             return 0
         }
+        if (this.player === this.preparing) {
+            return if (this.askedSeek >= 0) this.askedSeek else 0
+        }
         try {
             return this.player!!.getCurrentPosition()
         } catch (ignored: IllegalStateException) {
@@ -728,7 +740,7 @@ class PlaybackService : Service() {
         if (this.line != null && this.line!!.active()) {
             return this.line!!.duration()
         }
-        if (this.player == null) {
+        if (this.player == null || this.player === this.preparing) {
             return 0
         }
         try {
@@ -894,9 +906,7 @@ class PlaybackService : Service() {
         } else if (this.aac != null && this.aac!!.active()) {
     this.aac!!.seek(pos)
 } else if (this.player != null) {
-    try {
-        this.player!!.seekTo(pos)
-    } catch (ignored: IllegalStateException) {
+    if (!this.seekPlayer(pos)) {
         return false
     }
 } else {
@@ -1026,10 +1036,7 @@ class PlaybackService : Service() {
         if (this.player == null) {
             return
         }
-        try {
-            this.player!!.seekTo(0)
-        } catch (illegalStateException: IllegalStateException) {
-        }
+        this.seekPlayer(0)
         this.emit()
     }
     fun speed(): Float {
@@ -1646,6 +1653,10 @@ class PlaybackService : Service() {
         if (next < 0 || next >= this.tracks.size) {
             return
         }
+        this.holdOpen = OpenHold.keep(this.holdOpen, this.fromSkip, this.retryOpen)
+        this.retryOpen = false
+        this.preparing = null
+        this.askedSeek = -1
         if (!this.fromSkip) {
             this.broken = 0
         }
@@ -1851,9 +1862,13 @@ class PlaybackService : Service() {
     if (token != this.playGeneration || mp !== this.player) {
         return@post
     }
+    if (mp === this.preparing) {
+        this.preparing = null
+    }
     this.handler.removeCallbacks(this.loadWatch)
     if (this.sourceMiss < 1 && (extra == 0 || what == MediaPlayer.MEDIA_ERROR_UNKNOWN)) {
         this.sourceMiss++
+        this.retryOpen = true
         this.playIndex(this.index, false)
         return@post
     }
@@ -1864,6 +1879,7 @@ class PlaybackService : Service() {
 })
     return@setOnErrorListener true
 })
+            this.preparing = this.player
             this.player!!.prepareAsync()
             this.handler.postDelayed(this.loadWatch, 4000L)
             var watch: Boolean = this.prefs!!.getBoolean(PrefKeys.PACE, false)
@@ -1893,6 +1909,7 @@ class PlaybackService : Service() {
     var at: Int = this.index
     if (this.sourceMiss < 1 && at >= 0 && at < this.tracks.size) {
         this.sourceMiss++
+        this.retryOpen = true
         this.playIndex(at, false)
         return@Runnable
     }
@@ -1964,6 +1981,9 @@ class PlaybackService : Service() {
         if (mp !== this.player) {
             return
         }
+        if (mp === this.preparing) {
+            this.preparing = null
+        }
         try {
             mp.setLooping(false)
         } catch (ignored: IllegalStateException) {
@@ -1981,16 +2001,22 @@ class PlaybackService : Service() {
         if (this.index >= 0 && this.index < this.tracks.size) {
             saved = this.prefs!!.getInt("pos:" + (this.tracks.get(this.index)).toString(), 0)
         }
-        var duration: Int = mp.getDuration()
+        var duration: Int = 0
+        try {
+            duration = mp.getDuration()
+        } catch (ignored: IllegalStateException) {
+        }
         var atStart: Boolean = this.fromZero
         this.fromZero = false
-        if (!atStart && this.prefs!!.getBoolean("resume", true) && saved > 4000 && duration > saved + 3000) {
-            mp.seekTo(saved)
-            this.restored = true
-        } else {
-            var intro: Int = this.prefs!!.getInt("intro", 0)
-            if (intro > 0 && duration > intro + 3000) {
-                mp.seekTo(intro)
+        var asked: Int = this.askedSeek
+        this.askedSeek = -1
+        var resumeOn: Boolean = this.prefs!!.getBoolean("resume", true)
+        var at: Int = OpenHold.startAt(asked, saved, this.prefs!!.getInt("intro", 0), duration, atStart, resumeOn)
+        if (at >= 0) {
+            try {
+                mp.seekTo(at)
+                this.restored = OpenHold.restores(asked, saved, duration, atStart, resumeOn)
+            } catch (ignored: IllegalStateException) {
             }
         }
         this.pushVolume()
@@ -2000,7 +2026,13 @@ class PlaybackService : Service() {
         if (!this.prefs!!.getBoolean("countDone", false)) {
             this.prefs!!.edit().putInt("plays", this.prefs!!.getInt("plays", 0) + 1).apply()
         }
-        this.startPlayer()
+        if (this.holdOpen) {
+            // Pauză cerută cât se încărca piesa: rămâne pregătită, pe pauză, gata de „Redă”.
+            this.loading = false
+            this.handler.removeCallbacks(this.loadWatch)
+        } else {
+            this.startPlayer()
+        }
         this.noteHiRes(this.playGeneration)
         this.emit()
     }
@@ -2075,6 +2107,7 @@ class PlaybackService : Service() {
         }
     }
     private fun startPlayer() {
+        this.holdOpen = false
         if (this.line != null && this.line!!.active()) {
             this.startedAt = System.currentTimeMillis()
             this.askFocus()
@@ -2086,6 +2119,14 @@ class PlaybackService : Service() {
             return
         }
         if (this.player == null) {
+            return
+        }
+        if (OpenHold.waitPrepare(this.player != null, this.player === this.preparing)) {
+            // „Redă” cât piesa încă se pregătește: pornește singură în prepared().
+            this.loading = true
+            this.handler.removeCallbacks(this.loadWatch)
+            this.handler.postDelayed(this.loadWatch, 4000L)
+            this.emit()
             return
         }
         this.startedAt = System.currentTimeMillis()
@@ -2328,6 +2369,13 @@ class PlaybackService : Service() {
         this.loading = false
         this.handler.removeCallbacks(this.loadWatch)
         this.clearFaultIfCurrent()
+        if (this.holdOpen) {
+            // Pauză cerută cât se încărca piesa: decodorul rămâne pregătit, pe pauză.
+            this.dsd!!.pause()
+            this.pushVolume()
+            this.emit()
+            return true
+        }
         this.askFocus()
         this.show(this.title())
         this.armTick()
@@ -2342,6 +2390,7 @@ class PlaybackService : Service() {
         if (this.dsd == null) {
             return
         }
+        this.holdOpen = false
         this.dsd!!.resume()
         this.askFocus()
         this.show(this.title())
@@ -2385,6 +2434,12 @@ class PlaybackService : Service() {
         this.loading = false
         this.handler.removeCallbacks(this.loadWatch)
         this.clearFaultIfCurrent()
+        if (this.holdOpen) {
+            // Pauză cerută cât se încărca piesa: decodorul rămâne pregătit, pe pauză.
+            this.aac!!.pause()
+            this.emit()
+            return true
+        }
         this.askFocus()
         this.show(this.title())
         this.armTick()
@@ -2398,6 +2453,7 @@ class PlaybackService : Service() {
         if (this.aac == null) {
             return
         }
+        this.holdOpen = false
         this.aac!!.resume()
         this.askFocus()
         this.show(this.title())
@@ -2494,6 +2550,7 @@ class PlaybackService : Service() {
     }
     fun pause() {
         this.resumeAfterFocus = false
+        this.holdOpen = true
         this.halt()
         this.shownPlaying = false
         this.shownTitle = ""
@@ -2562,7 +2619,7 @@ class PlaybackService : Service() {
         }
         if (this.player != null) {
             try {
-                this.player!!.seekTo(0)
+                this.seekPlayer(0)
                 if (!this.player!!.isPlaying()) {
                     this.startPlayer()
                 }
@@ -2600,7 +2657,7 @@ class PlaybackService : Service() {
         if (duration <= 0) {
             return
         }
-        this.player!!.seekTo(((Math.max(0.0f, Math.min(1.0f, ratio)) * duration.toFloat())).toInt())
+        this.seekPlayer(((Math.max(0.0f, Math.min(1.0f, ratio)) * duration.toFloat())).toInt())
     }
     fun nudge(delta: Int) {
         if (this.dsd != null && this.dsd!!.active()) {
@@ -2656,11 +2713,26 @@ class PlaybackService : Service() {
         if (duration > 0 && next > duration) {
             next = duration
         }
-        try {
-            this.player!!.seekTo(next)
-        } catch (illegalStateException: IllegalStateException) {
-        }
+        this.seekPlayer(next)
         this.emit()
+    }
+    // Căutare în MediaPlayer. Cât încă se pregătește, seekTo() ar da eroarea -38 (piesa se reîncărca
+    // sau era sărită ca stricată), așa că poziția se ține minte și se aplică în prepared().
+    private fun seekPlayer(pos: Int): Boolean {
+        var mp: MediaPlayer? = this.player
+        if (mp == null) {
+            return false
+        }
+        if (mp === this.preparing) {
+            this.askedSeek = Math.max(0, pos)
+            return true
+        }
+        try {
+            mp.seekTo(pos)
+            return true
+        } catch (ignored: IllegalStateException) {
+            return false
+        }
     }
     fun setVolume(value: Float) {
         this.volume = Math.max(0.0f, Math.min(1.0f, value))

@@ -411,6 +411,7 @@ object SessionStateTest {
         FocusSideTest.main(args)
         ListStoreTest.main(args)
         BatteryRoomTest.main(args)
+        OpenHoldTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

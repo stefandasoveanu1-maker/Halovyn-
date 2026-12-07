@@ -179,7 +179,7 @@ open class MainActivity : Activity() {
     private var micThread: Thread? = null
     private var mode: Int = 0
     private var color: Int = 0
-    private val ui = android.os.Handler(android.os.Looper.getMainLooper())
+    private val ui: android.os.Handler = SafeHandler("ecran")
     private val clock = object : Runnable {
     override fun run() {
         try {

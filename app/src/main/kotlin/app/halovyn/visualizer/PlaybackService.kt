@@ -73,7 +73,7 @@ class PlaybackService : Service() {
     private val names = ArrayList<String>()
     private val history = ArrayList<Int>()
     private val bands = FloatArray(48)
-    private val handler = Handler(Looper.getMainLooper())
+    private val handler: Handler = SafeHandler("redare")
     private val addWork: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newSingleThreadExecutor({ r ->
         val t = Thread(r, "halovyn-add")
         t.setDaemon(true)

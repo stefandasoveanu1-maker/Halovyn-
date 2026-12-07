@@ -36,7 +36,7 @@ class LinePlay {
     private val keys = ArrayList<String>()
     private val items = ArrayList<MediaItem>()
     private val sink: Sink
-    private val clock = Handler(Looper.getMainLooper())
+    private val clock: Handler = SafeHandler("trecere")
     private var primaryFirst = true
     private var alive: Boolean = false
     private var blending: Boolean = false

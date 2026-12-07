@@ -400,6 +400,7 @@ object SessionStateTest {
         SourceSpanTest.main(args)
         PanelCapTest.main(args)
         ReportAgeTest.main(args)
+        SafeRunTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

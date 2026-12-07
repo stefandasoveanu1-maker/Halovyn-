@@ -480,6 +480,7 @@
     <string name="about_body">Fișierele rămân pe telefon. Microfonul este citit doar cât îl pornești. Nu există cont și nu se trimit date. Muzica continuă când ecranul este stins.</string>
     <string name="mic_body">Halovyn desenează sunetul doar cât timp microfonul e pornit. Nu se salvează și nu pleacă de pe telefon.</string>
     <string name="mic_denied">Muzica poate continua. Ca să pornești microfonul, apasă din nou Microfon și alege Permite.</string>
+    <string name="mic_busy">Microfonul e folosit de altă aplicație (apel, asistent vocal sau înregistrare). Închide-o și apasă din nou Microfon.</string>
     <string name="allow">Permite</string>
     <string name="not_now">Nu acum</string>
     <string name="live">Live</string>

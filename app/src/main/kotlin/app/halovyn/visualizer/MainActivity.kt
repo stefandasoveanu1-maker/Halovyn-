@@ -3772,8 +3772,17 @@ open class MainActivity : Activity() {
         }
         try {
             record.startRecording()
-        } catch (ignored: IllegalStateException) {
-            stopMic()
+        } catch (ignored: RuntimeException) {
+            // IllegalStateException când serverul audio a eliberat înregistrarea; SecurityException pe
+            // ROM-urile care retrag accesul la microfon din AppOps (MIUI/HyperOS, ColorOS, Huawei).
+            micBusy(record)
+            return
+        }
+        if (record.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
+            // Microfonul e ținut de altă aplicație (apel, asistent vocal, înregistrare). Pe Android 7.0–9
+            // pornirea eșuează fără excepție: altfel butonul rămânea aprins, vizualizatorul înghețat, iar
+            // înregistrarea neeliberată ținea microfonul ocupat până la ieșirea din aplicație.
+            micBusy(record)
             return
         }
         ui.post(this::render)
@@ -3825,6 +3834,26 @@ open class MainActivity : Activity() {
                 }
             }
         }
+        // Înregistrarea s-a oprit fără să fi cerut-o noi (apel primit, sistemul a dat microfonul altei
+        // aplicații): eliberăm microfonul și stingem butonul, în loc să rămână aprins peste un ecran înghețat.
+        if (micOn) {
+            micBusy(record!!)
+        }
+    }
+    // Pe firul principal: oprește microfonul doar dacă e tot cel pornit de firul care a eșuat (un nou
+    // „Microfon” apăsat între timp nu e atins), repune gestul vocal și anunță că microfonul e ocupat.
+    private fun micBusy(record: AudioRecord) {
+        ui.post({
+            if (mic !== record) {
+                return@post
+            }
+            stopMic()
+            applyVoiceGesture()
+            render()
+            if (started && !isFinishing()) {
+                Toast.makeText(this, R.string.mic_busy, Toast.LENGTH_SHORT).show()
+            }
+        })
     }
     private fun stopMic() {
         var current: AudioRecord? = null
@@ -4202,7 +4231,20 @@ open class MainActivity : Activity() {
         voiceWasLoud = false
         voiceBurst = (0).toLong()
         voiceGap = BatteryPace.voiceSleepMs(prefs!!.getBoolean("batterySaver", false), batteryPercent(), charging())
-        voiceMic!!.startRecording()
+        var recording: Boolean = try {
+            voiceMic!!.startRecording()
+            voiceMic!!.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING
+        } catch (ignored: RuntimeException) {
+            // IllegalStateException / SecurityException (AppOps pe MIUI/HyperOS, ColorOS, Huawei).
+            false
+        }
+        if (!recording) {
+            // Microfonul e ținut de altă aplicație (pe Android 7.0–9 pornirea eșuează fără excepție).
+            // Fără asta, gestul rămânea „pornit” fără să asculte și nu mai era încercat până la ieșire,
+            // iar înregistrarea neeliberată ținea microfonul ocupat. Revenirea în aplicație îl reîncearcă.
+            stopVoiceGesture()
+            return
+        }
         var record: AudioRecord? = voiceMic
         voiceThread = Thread({ 
     var buffer: ShortArray = ShortArray(320)
@@ -4261,6 +4303,15 @@ open class MainActivity : Activity() {
                 return@Thread
             }
         }
+    }
+    // Înregistrarea s-a oprit fără noi (apel, altă aplicație a luat microfonul): eliberăm microfonul,
+    // ca gestul să poată reporni la revenirea în aplicație în loc să rămână „pornit” fără să asculte.
+    if (voiceHold) {
+        ui.post({
+            if (voiceMic === record) {
+                stopVoiceGesture()
+            }
+        })
     }
 }, "halovyn-voice")
         voiceThread!!.setDaemon(true)

@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Yengeza amathrekhi asuka kulolu hlu kuya kulayini.</string>
     <string name="d_pl_delete_row">Isusa lolu hlu. Izingoma zihlala ocingweni.</string>
     <string name="perm_blocked">Imvume ivaliwe ku-Halovyn. Vula Izilungiselelo, bese Izimvume, bese ukhetha Vumela.</string>
+    <string name="energy_room">Vumela umculo udlale ngemuva</string>
+    <string name="d_energy_room">Ivula izilungiselelo zebhethri ze-Halovyn. Khetha Akunamkhawulo noma ukhiphe i-Halovyn ekuthuthukisweni kwebhethri ukuze ifoni ingawumisi umculo uma isikrini sicishiwe.</string>
 </resources>

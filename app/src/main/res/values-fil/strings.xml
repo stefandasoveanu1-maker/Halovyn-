@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Idinaragdag ang mga track mula sa listahang ito sa pila.</string>
     <string name="d_pl_delete_row">Tinatanggal ang listahang ito. Ang mga kanta ay nananatili sa telepono.</string>
     <string name="perm_blocked">Naka-off ang pahintulot para sa Halovyn. Buksan ang Mga Setting, pagkatapos ang Mga Pahintulot, at piliin ang Payagan.</string>
+    <string name="energy_room">Hayaang tumugtog ang musika sa background</string>
+    <string name="d_energy_room">Binubuksan ang mga setting ng baterya para sa Halovyn. Piliin ang Walang paghihigpit o alisin ang Halovyn sa battery optimization para hindi ihinto ng telepono ang musika kapag nakapatay ang screen.</string>
 </resources>

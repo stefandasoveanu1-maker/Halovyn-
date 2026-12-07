@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">මෙම ලැයිස්තුවෙන් ධාවන පථ පෝලිමට එක් කරයි.</string>
     <string name="d_pl_delete_row">මෙම ලැයිස්තුව මකා දමයි. සිංදු තියෙන්නේ ෆෝන් එකේ.</string>
     <string name="perm_blocked">Halovyn සඳහා අවසරය අක්‍රියයි. සැකසීම් විවෘත කර, පසුව අවසර, සහ ඉඩ දෙන්න තෝරන්න.</string>
+    <string name="energy_room">පසුබිමේ සංගීතය වාදනය වීමට ඉඩ දෙන්න</string>
+    <string name="d_energy_room">Halovyn සඳහා බැටරි සැකසීම් විවෘත කරයි. තිරය අක්‍රිය විට දුරකථනය සංගීතය නතර නොකිරීමට සීමා රහිත තෝරන්න හෝ Halovyn බැටරි ප්‍රශස්තකරණයෙන් ඉවත් කරන්න.</string>
 </resources>

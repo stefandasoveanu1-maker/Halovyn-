@@ -1325,4 +1325,6 @@ DSD ਲਈ ਤੁਸੀਂ ਦੇਖਦੇ ਹੋ ਕਿ ਡਰਾਈਵਰ ਤ�
     <string name="d_pl_delete_row">ਹੈ
 ਇਸ ਸੂਚੀ ਨੂੰ ਮਿਟਾਉਂਦਾ ਹੈ। ਗੀਤ ਫ਼ੋਨ \'ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ।</string>
     <string name="perm_blocked">Halovyn ਲਈ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਇਜਾਜ਼ਤਾਂ, ਅਤੇ ਇਜਾਜ਼ਤ ਦਿਓ ਚੁਣੋ।</string>
+    <string name="energy_room">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸੰਗੀਤ ਚੱਲਣ ਦਿਓ</string>
+    <string name="d_energy_room">Halovyn ਲਈ ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ। ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ \'ਤੇ ਫ਼ੋਨ ਸੰਗੀਤ ਨਾ ਰੋਕੇ, ਇਸ ਲਈ ਪਾਬੰਦੀ-ਰਹਿਤ ਚੁਣੋ ਜਾਂ Halovyn ਨੂੰ ਬੈਟਰੀ ਅਨੁਕੂਲਨ ਤੋਂ ਹਟਾਓ।</string>
 </resources>

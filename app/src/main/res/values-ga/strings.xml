@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Cuireann sé na rianta ón liosta seo leis an scuaine.</string>
     <string name="d_pl_delete_row">Scrios an liosta seo. Fanann na hamhráin ar an fón íosluchtaigh.</string>
     <string name="perm_blocked">Tá an cead múchta do Halovyn. Oscail Socruithe, ansin Ceadanna, agus roghnaigh Ceadaigh.</string>
+    <string name="energy_room">Lig don cheol seinm sa chúlra</string>
+    <string name="d_energy_room">Osclaíonn sé socruithe ceallraí Halovyn. Roghnaigh Gan srian nó bain Halovyn den bharrfheabhsú ceallraí ionas nach stopfaidh an fón an ceol nuair a bhíonn an scáileán múchta.</string>
 </resources>

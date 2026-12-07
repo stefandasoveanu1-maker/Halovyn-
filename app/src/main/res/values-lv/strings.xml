@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Pievieno ierakstus no šī saraksta rindai.</string>
     <string name="d_pl_delete_row">Dzēš šo sarakstu. Dziesmas paliek telefonā.</string>
     <string name="perm_blocked">Halovyn atļauja ir izslēgta. Atveriet Iestatījumus, tad Atļaujas, un izvēlieties Atļaut.</string>
+    <string name="energy_room">Ļaut mūzikai skanēt fonā</string>
+    <string name="d_energy_room">Atver Halovyn akumulatora iestatījumus. Izvēlieties “Bez ierobežojumiem” vai izņemiet Halovyn no akumulatora optimizācijas, lai tālrunis neapturētu mūziku ar izslēgtu ekrānu.</string>
 </resources>

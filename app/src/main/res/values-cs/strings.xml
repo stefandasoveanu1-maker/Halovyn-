@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">Smaže tento seznam. Písničky zůstávají v telefonu.</string>
     <string name="wizard_pick">Zaškrtněte jeden jazyk v seznamu. Seznam je abecední. Můžete jej později změnit pomocí tlačítka Jazyk.</string>
     <string name="perm_blocked">Oprávnění je pro Halovyn vypnuté. Otevřete Nastavení, potom Oprávnění, a zvolte Povolit.</string>
+    <string name="energy_room">Nechat hudbu hrát na pozadí</string>
+    <string name="d_energy_room">Otevře nastavení baterie pro Halovyn. Zvolte Bez omezení nebo vyřaďte Halovyn z optimalizace baterie, aby telefon nezastavil hudbu při vypnuté obrazovce.</string>
 </resources>

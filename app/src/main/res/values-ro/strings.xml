@@ -1,3 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="energy_room">Lasă muzica să meargă în fundal</string>
+    <string name="d_energy_room">Deschide setările de baterie pentru Halovyn. Alege „Fără restricții” sau scoate Halovyn din optimizarea bateriei, ca telefonul să nu oprească muzica cu ecranul stins.</string>
 </resources>

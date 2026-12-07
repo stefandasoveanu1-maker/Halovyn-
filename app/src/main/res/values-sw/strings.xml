@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Huongeza nyimbo kutoka kwenye orodha hii hadi kwenye foleni.</string>
     <string name="d_pl_delete_row">Inafuta orodha hii. Nyimbo hukaa kwenye simu.</string>
     <string name="perm_blocked">Ruhusa imezimwa kwa Halovyn. Fungua Mipangilio, kisha Ruhusa, na uchague Ruhusu.</string>
+    <string name="energy_room">Acha muziki ucheze chinichini</string>
+    <string name="d_energy_room">Hufungua mipangilio ya betri ya Halovyn. Chagua Bila vikwazo au ondoa Halovyn kwenye uboreshaji wa betri ili simu isisimamishe muziki skrini ikiwa imezimwa.</string>
 </resources>

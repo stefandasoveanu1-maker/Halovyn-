@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Бул тизмедеги тректерди кезекке кошот.</string>
     <string name="d_pl_delete_row">Бул тизмени жок кылат. Ырлары телефондо калат.</string>
     <string name="perm_blocked">Halovyn үчүн уруксат өчүрүлгөн. Жөндөөлөрдү, андан кийин Уруксаттарды ачып, Уруксат берүүнү тандаңыз.</string>
+    <string name="energy_room">Музыка фондо ойной берсин</string>
+    <string name="d_energy_room">Halovyn үчүн батарея жөндөөлөрүн ачат. Экран өчкөндө телефон музыканы токтотпошу үчүн «Чектөөсүз» тандаңыз же Halovyn\'ди батареяны үнөмдөөдөн чыгарыңыз.</string>
 </resources>

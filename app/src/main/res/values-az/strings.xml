@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Bu siyahıdan trekləri növbəyə əlavə edir.</string>
     <string name="d_pl_delete_row">Bu siyahını silir. Mahnılar telefonda qalır.</string>
     <string name="perm_blocked">Halovyn üçün icazə söndürülüb. Ayarları, sonra İcazələri açın və İcazə ver seçin.</string>
+    <string name="energy_room">Musiqi arxa fonda səslənsin</string>
+    <string name="d_energy_room">Halovyn üçün batareya ayarlarını açır. Ekran sönəndə telefon musiqini dayandırmasın deyə Məhdudiyyətsiz seçin və ya Halovyn-i batareya optimallaşdırmasından çıxarın.</string>
 </resources>

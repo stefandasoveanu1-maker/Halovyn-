@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">يحذف هذه القائمة. الأغاني تبقى على الهاتف.</string>
     <string name="wizard_pick">حدد لغة واحدة في القائمة. القائمة أبجدية. يمكنك تغييره لاحقًا من زر اللغة.</string>
     <string name="perm_blocked">الإذن متوقف لتطبيق Halovyn. افتح الإعدادات، ثم الأذونات، واختر السماح.</string>
+    <string name="energy_room">استمرار تشغيل الموسيقى في الخلفية</string>
+    <string name="d_energy_room">يفتح إعدادات البطارية لتطبيق Halovyn. اختر «غير مقيّد» أو أزل Halovyn من تحسين البطارية حتى لا يوقف الهاتف الموسيقى عند إطفاء الشاشة.</string>
 </resources>

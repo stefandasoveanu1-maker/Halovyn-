@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">Supprime cette liste. Les chansons restent au téléphone.</string>
     <string name="wizard_pick">Cochez une langue dans la liste. La liste est alphabétique. Vous pourrez le modifier ultérieurement à partir du bouton Langue.</string>
     <string name="perm_blocked">L\'autorisation est désactivée pour Halovyn. Ouvrez Paramètres, puis Autorisations, et choisissez Autoriser.</string>
+    <string name="energy_room">Laisser la musique jouer en arrière-plan</string>
+    <string name="d_energy_room">Ouvre les paramètres de batterie de Halovyn. Choisissez « Non restreinte » ou retirez Halovyn de l\'optimisation de la batterie pour que le téléphone n\'arrête pas la musique écran éteint.</string>
 </resources>

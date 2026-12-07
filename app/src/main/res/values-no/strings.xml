@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Legger til sporene fra denne listen i køen.</string>
     <string name="d_pl_delete_row">Sletter denne listen. Sangene blir værende på telefonen.</string>
     <string name="perm_blocked">Tillatelsen er slått av for Halovyn. Åpne Innstillinger, deretter Tillatelser, og velg Tillat.</string>
+    <string name="energy_room">La musikken spille i bakgrunnen</string>
+    <string name="d_energy_room">Åpner batteriinnstillingene for Halovyn. Velg Ubegrenset eller fjern Halovyn fra batterioptimalisering, så telefonen ikke stopper musikken når skjermen er av.</string>
 </resources>

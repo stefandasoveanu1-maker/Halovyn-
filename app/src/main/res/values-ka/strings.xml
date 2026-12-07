@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">ამ სიიდან ტრეკებს ამატებს რიგში.</string>
     <string name="d_pl_delete_row">შლის ამ სიას. სიმღერები ტელეფონზე რჩება.</string>
     <string name="perm_blocked">Halovyn-ის ნებართვა გამორთულია. გახსენით პარამეტრები, შემდეგ ნებართვები და აირჩიეთ დაშვება.</string>
+    <string name="energy_room">მუსიკა ფონურ რეჟიმში</string>
+    <string name="d_energy_room">ხსნის Halovyn-ის ბატარეის პარამეტრებს. აირჩიეთ „შეზღუდვის გარეშე“ ან ამოიღეთ Halovyn ბატარეის ოპტიმიზაციიდან, რომ ტელეფონმა გამორთული ეკრანით მუსიკა არ გააჩეროს.</string>
 </resources>

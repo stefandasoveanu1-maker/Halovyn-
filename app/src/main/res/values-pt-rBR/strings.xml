@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Adiciona as faixas desta lista à fila.</string>
     <string name="d_pl_delete_row">Exclui esta lista. As músicas ficam no telefone.</string>
     <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Configurações, depois Permissões, e escolha Permitir.</string>
+    <string name="energy_room">Manter a música em segundo plano</string>
+    <string name="d_energy_room">Abre as configurações de bateria do Halovyn. Escolha Sem restrições ou tire o Halovyn da otimização de bateria para que o celular não pare a música com a tela desligada.</string>
 </resources>

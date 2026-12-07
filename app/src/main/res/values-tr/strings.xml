@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">Bu listeyi siler. Şarkılar telefonda kalıyor.</string>
     <string name="wizard_pick">Listeden bir dili işaretleyin. Liste alfabetiktir. Daha sonra Dil butonundan değiştirebilirsiniz.</string>
     <string name="perm_blocked">Halovyn için izin kapalı. Ayarlar\'ı, ardından İzinler\'i açın ve İzin ver\'i seçin.</string>
+    <string name="energy_room">Müzik arka planda çalmaya devam etsin</string>
+    <string name="d_energy_room">Halovyn için pil ayarlarını açar. Ekran kapalıyken telefonun müziği durdurmaması için Kısıtlamasız\'ı seçin veya Halovyn\'i pil optimizasyonundan çıkarın.</string>
 </resources>

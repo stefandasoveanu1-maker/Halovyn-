@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Menambahkan trek dari daftar ini ke antrean.</string>
     <string name="d_pl_delete_row">Menghapus daftar ini. Lagu-lagunya tetap ada di telepon.</string>
     <string name="perm_blocked">Izin dinonaktifkan untuk Halovyn. Buka Setelan, lalu Izin, dan pilih Izinkan.</string>
+    <string name="energy_room">Biarkan musik diputar di latar belakang</string>
+    <string name="d_energy_room">Membuka setelan baterai untuk Halovyn. Pilih Tidak dibatasi atau keluarkan Halovyn dari pengoptimalan baterai agar ponsel tidak menghentikan musik saat layar mati.</string>
 </resources>

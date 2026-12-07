@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Zerrenda honetako ibilbideak ilaran gehitzen ditu.</string>
     <string name="d_pl_delete_row">Zerrenda hau ezabatzen du. Abestiak telefonoan geratzen dira.</string>
     <string name="perm_blocked">Baimena desaktibatuta dago Halovyn-entzat. Ireki Ezarpenak, gero Baimenak, eta aukeratu Baimendu.</string>
+    <string name="energy_room">Utzi musika atzeko planoan jotzen</string>
+    <string name="d_energy_room">Halovyn-en bateria-ezarpenak irekitzen ditu. Aukeratu Murriztapenik gabe edo kendu Halovyn bateriaren optimizaziotik, telefonoak musika gelditu ez dezan pantaila itzalita dagoenean.</string>
 </resources>

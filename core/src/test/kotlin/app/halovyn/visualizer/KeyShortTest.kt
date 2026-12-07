@@ -1,0 +1,40 @@
+package app.halovyn.visualizer
+
+object KeyShortTest {
+    @JvmStatic fun main(args: Array<String>) {
+        val ctrl = KeyShort.META_CTRL_ON or 0x2000 // CTRL_ON + CTRL_LEFT_ON
+        val shift = KeyShort.META_SHIFT_ON or 0x40 // SHIFT_ON + SHIFT_LEFT_ON
+        val caps = 0x100000 // CAPS_LOCK_ON
+        val num = 0x200000 // NUM_LOCK_ON
+
+        check(KeyShort.action(KeyShort.SPACE, 0, 0) == KeyShort.TOGGLE, "spatiu = redare/pauza")
+        check(KeyShort.action(KeyShort.SPACE, caps or num, 0) == KeyShort.TOGGLE, "caps/num lock nu conteaza")
+        check(KeyShort.action(KeyShort.SPACE, 0, 1) == KeyShort.NONE, "spatiul tinut apasat nu comuta in bucla")
+        check(KeyShort.action(KeyShort.SPACE, shift, 0) == KeyShort.NONE, "shift+spatiu ramane liber")
+        check(KeyShort.action(KeyShort.SPACE, ctrl, 0) == KeyShort.NONE, "ctrl+spatiu (schimbarea limbii tastaturii) ramane liber")
+
+        check(KeyShort.action(KeyShort.RIGHT, ctrl, 0) == KeyShort.NEXT, "ctrl+dreapta = urmatoarea")
+        check(KeyShort.action(KeyShort.LEFT, ctrl, 0) == KeyShort.PREV, "ctrl+stanga = anterioara")
+        check(KeyShort.action(KeyShort.RIGHT, ctrl, 3) == KeyShort.NONE, "ctrl+dreapta tinut nu sare peste zeci de piese")
+        check(KeyShort.action(KeyShort.RIGHT, shift, 0) == KeyShort.FORWARD, "shift+dreapta = salt inainte")
+        check(KeyShort.action(KeyShort.LEFT, shift, 5) == KeyShort.BACK, "shift+stanga tinut = salturi repetate")
+
+        check(KeyShort.action(KeyShort.RIGHT, 0, 0) == KeyShort.NONE, "sageata simpla ramane pentru focus")
+        check(KeyShort.action(KeyShort.LEFT, caps, 0) == KeyShort.NONE, "sageata simpla cu caps lock ramane pentru focus")
+        check(KeyShort.action(KeyShort.RIGHT, ctrl or shift, 0) == KeyShort.NONE, "ctrl+shift ramane liber")
+        check(KeyShort.action(KeyShort.RIGHT, KeyShort.META_ALT_ON, 0) == KeyShort.NONE, "alt+sageata ramane liber")
+        check(KeyShort.action(KeyShort.RIGHT, KeyShort.META_META_ON, 0) == KeyShort.NONE, "meta+sageata ramane sistemului")
+        check(KeyShort.action(66, 0, 0) == KeyShort.NONE, "enter nu e scurtatura")
+        check(KeyShort.action(19, ctrl, 0) == KeyShort.NONE, "ctrl+sus nu e scurtatura")
+
+        check(KeyShort.mirror(KeyShort.NEXT, true) == KeyShort.PREV, "rtl inverseaza piesele")
+        check(KeyShort.mirror(KeyShort.FORWARD, true) == KeyShort.BACK, "rtl inverseaza saltul")
+        check(KeyShort.mirror(KeyShort.TOGGLE, true) == KeyShort.TOGGLE, "rtl nu schimba spatiul")
+        check(KeyShort.mirror(KeyShort.NEXT, false) == KeyShort.NEXT, "ltr neschimbat")
+    }
+    @JvmStatic private fun check(ok: Boolean, name: String) {
+        if (!ok) {
+            throw AssertionError(name)
+        }
+    }
+}

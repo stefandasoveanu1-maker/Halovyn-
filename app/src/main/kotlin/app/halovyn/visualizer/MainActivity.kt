@@ -914,6 +914,54 @@ open class MainActivity : Activity() {
         }
         return super.dispatchKeyEvent(event)
     }
+    // Scurtăturile de redare (vezi KeyShort). Activity.onKeyDown primește doar tastele pe care niciun
+    // element nu le-a folosit, deci câmpurile de text, listele și bara de derulare își păstrează tastele.
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        try {
+            var act: Int = KeyShort.action(keyCode, event.getMetaState(), event.getRepeatCount())
+            if (act != KeyShort.NONE && !wizardOpen && player != null && !isFinishing()) {
+                act = KeyShort.mirror(act, getWindow().getDecorView().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL)
+                if (act == KeyShort.TOGGLE) {
+                    // Pe Android 7.x butoanele nu folosesc încă Spațiul: îl transformăm în apăsare pe
+                    // butonul ales din taste, ca pe Android 8+, în loc să pornim muzica.
+                    var focus: View? = getCurrentFocus()
+                    if (keyNav && focus != null && focus.isClickable() && focus.isEnabled()) {
+                        focus.performClick()
+                        return true
+                    }
+                    player!!.toggle()
+                } else if (act == KeyShort.NEXT) {
+                    player!!.next()
+                } else if (act == KeyShort.PREV) {
+                    player!!.previous()
+                } else if (act == KeyShort.FORWARD) {
+                    player!!.nudge(jumpMs())
+                } else if (act == KeyShort.BACK) {
+                    player!!.nudge(-jumpMs())
+                }
+                return true
+            }
+        } catch (ignored: RuntimeException) {
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+    // Lista scurtăturilor din ajutorul de sistem (Meta+/ sau „Comenzi rapide de la tastatură”).
+    override fun onProvideKeyboardShortcuts(data: MutableList<android.view.KeyboardShortcutGroup>?, menu: android.view.Menu?, deviceId: Int) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        if (data == null) {
+            return
+        }
+        try {
+            var keys: ArrayList<android.view.KeyboardShortcutInfo> = ArrayList()
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_toggle), KeyEvent.KEYCODE_SPACE, 0))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_next), KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.META_CTRL_ON))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_prev), KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_CTRL_ON))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_fwd), KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.META_SHIFT_ON))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_back), KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_SHIFT_ON))
+            data.add(android.view.KeyboardShortcutGroup(getString(R.string.key_group), keys))
+        } catch (ignored: RuntimeException) {
+        }
+    }
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (keyNav && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
             keyNav = false

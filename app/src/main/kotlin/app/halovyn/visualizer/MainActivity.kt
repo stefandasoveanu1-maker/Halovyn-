@@ -3729,7 +3729,8 @@ open class MainActivity : Activity() {
         var record: AudioRecord? = null
         try {
             record = AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, min * 2)
-        } catch (ignored: SecurityException) {
+        } catch (ignored: RuntimeException) {
+            // SecurityException fără permisiune; IllegalArgumentException când telefonul refuză formatul.
             synchronized(micLock) {
                 micOn = false
             }
@@ -4168,7 +4169,8 @@ open class MainActivity : Activity() {
         }
         try {
             voiceMic = AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, 320 * 2))
-        } catch (ignored: SecurityException) {
+        } catch (ignored: RuntimeException) {
+            // SecurityException fără permisiune; IllegalArgumentException când telefonul refuză formatul.
             return
         }
         if (voiceMic!!.getState() != AudioRecord.STATE_INITIALIZED) {

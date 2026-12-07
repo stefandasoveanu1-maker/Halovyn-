@@ -4,6 +4,7 @@
     <cloud-backup>
         <exclude domain="sharedpref" path="halovyn.xml" />
         <exclude domain="sharedpref" path="halovyn_hang.xml" />
+        <exclude domain="sharedpref" path="halovyn_lists.xml" />
         <exclude domain="file" path="queue.json" />
         <exclude domain="file" path="queue.json.tmp" />
         <exclude domain="file" path="crash.txt" />
@@ -14,6 +15,7 @@
     <device-transfer>
         <exclude domain="sharedpref" path="halovyn.xml" />
         <exclude domain="sharedpref" path="halovyn_hang.xml" />
+        <exclude domain="sharedpref" path="halovyn_lists.xml" />
         <exclude domain="file" path="queue.json" />
         <exclude domain="file" path="queue.json.tmp" />
         <exclude domain="file" path="crash.txt" />

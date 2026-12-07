@@ -92,6 +92,87 @@ class PlaybackService : Service() {
     // Ultima listă scrisă pe disc; se citește și se schimbă doar sub queueLock.
     private var writtenQueue: QueueSnap? = null
     private val queueLock = Any()
+    // Favoritele, playlisturile și lista păstrată stau în fișierul separat halovyn_lists.xml (vezi ListStore),
+    // ca halovyn.xml, citit pe firul principal la fiecare deschidere, să rămână mic. Fișierul nou se deschide
+    // întâi pe firul saveWork (moveLists), deci citirea lui de pe disc nu se face pe firul principal.
+    @Volatile private var listPrefs: SharedPreferences? = null
+    // Migrarea și scrierile țin lacătul doar pentru schimbarea din memorie (apply), nu pentru disc.
+    private val listLock = Any()
+    private fun lists(): SharedPreferences {
+        var have: SharedPreferences? = this.listPrefs
+        if (have == null) {
+            have = this.getSharedPreferences(ListStore.FILE, 0)
+            this.listPrefs = have
+        }
+        return have!!
+    }
+    private fun listString(key: String): String? {
+        var store: SharedPreferences = this.lists()
+        return ListStore.pick(store.contains(key), { store.getString(key, null) }, { this.prefs?.getString(key, null) })
+    }
+    private fun listSet(key: String): kotlin.collections.Set<String>? {
+        var store: SharedPreferences = this.lists()
+        return ListStore.pick(store.contains(key), { store.getStringSet(key, null) }, { this.prefs?.getStringSet(key, null) })
+    }
+    private fun putLists(keys: kotlin.collections.List<String>, fill: (SharedPreferences.Editor) -> Unit) {
+        synchronized(this.listLock) {
+            var edit: SharedPreferences.Editor = this.lists().edit()
+            fill(edit)
+            edit.apply()
+            this.dropOldLists(keys)
+        }
+    }
+    private fun putFavs(favs: kotlin.collections.Set<String>) {
+        this.putLists(listOf("favs"), { edit -> edit.putStringSet("favs", HashSet<String>(favs)) })
+    }
+    // Scoate cheile mutate din halovyn.xml. Scrierea în fișierul nou e pusă la rând înaintea acesteia,
+    // deci pe disc valoarea nu lipsește niciodată din ambele fișiere.
+    private fun dropOldLists(keys: kotlin.collections.List<String>) {
+        var old: SharedPreferences = this.prefs ?: return
+        var edit: SharedPreferences.Editor? = null
+        for (key in keys) {
+            if (old.contains(key)) {
+                if (edit == null) {
+                    edit = old.edit()
+                }
+                edit!!.remove(key)
+            }
+        }
+        if (edit != null) {
+            edit.apply()
+        }
+    }
+    // Rulează pe firul saveWork la pornire: o singură dată după actualizare mută cheile din halovyn.xml.
+    // Sigură dacă e întreruptă: copiază doar ce lipsește din fișierul nou și șterge din cel vechi după.
+    private fun moveLists() {
+        try {
+            var store: SharedPreferences = this.lists()
+            var old: SharedPreferences = this.prefs ?: return
+            synchronized(this.listLock) {
+                var copy: kotlin.collections.List<String> = ListStore.toCopy({ key -> old.contains(key) }, { key -> store.contains(key) })
+                if (!copy.isEmpty()) {
+                    var edit: SharedPreferences.Editor = store.edit()
+                    for (key in copy) {
+                        if (key == "favs") {
+                            var favs: kotlin.collections.Set<String>? = old.getStringSet(key, null)
+                            if (favs != null) {
+                                edit.putStringSet(key, HashSet<String>(favs))
+                            }
+                        } else {
+                            var raw: String? = old.getString(key, null)
+                            if (raw != null) {
+                                edit.putString(key, raw)
+                            }
+                        }
+                    }
+                    edit.apply()
+                }
+                this.dropOldLists(ListStore.toDrop({ key -> old.contains(key) }))
+            }
+        } catch (ignored: RuntimeException) {
+            // Valoare de alt tip sau fișier ilizibil: rămâne în halovyn.xml și se citește de acolo.
+        }
+    }
     // Lista salvată se citește în fundal la pornire; până atunci nu scriem peste ea o listă goală.
     @Volatile
     private var queueReady: Boolean = false
@@ -1041,7 +1122,7 @@ class PlaybackService : Service() {
                 favs.remove(this.names.get(i))
             }
         }
-        this.prefs!!.edit().putStringSet("favs", favs).apply()
+        this.putFavs(favs)
         this.favCache = favs
         this.emit()
     }
@@ -1059,7 +1140,7 @@ class PlaybackService : Service() {
                 favs.remove(this.names.get(i))
             }
         }
-        this.prefs!!.edit().putStringSet("favs", favs).apply()
+        this.putFavs(favs)
         this.favCache = favs
         this.emit()
     }
@@ -1073,7 +1154,7 @@ class PlaybackService : Service() {
             if (this.index < this.names.size) {
                 favs.remove(this.names.get(this.index))
             }
-            this.prefs!!.edit().putStringSet("favs", favs).apply()
+            this.putFavs(favs)
             this.favCache = favs
         }
     }
@@ -1128,7 +1209,7 @@ class PlaybackService : Service() {
         }
         favs.remove(name)
         favs.add(id)
-        this.prefs!!.edit().putStringSet("favs", HashSet<String>(favs)).apply()
+        this.putFavs(favs)
         this.favCache = favs
         return true
     }
@@ -1144,7 +1225,7 @@ class PlaybackService : Service() {
         if (!favs.add(id)) {
             favs.remove(id)
         }
-        this.prefs!!.edit().putStringSet("favs", favs).apply()
+        this.putFavs(favs)
         this.favCache = favs
         this.emit()
     }
@@ -1164,7 +1245,7 @@ class PlaybackService : Service() {
         if (cached != null) {
             return cached
         }
-        val saved = this.prefs!!.getStringSet("favs", HashSet<String>())
+        val saved: kotlin.collections.Set<String>? = this.listSet("favs")
         val next = HashSet<String>()
         if (saved != null) {
             next.addAll(saved)
@@ -1267,12 +1348,12 @@ class PlaybackService : Service() {
             }
             val saved: SharedPreferences? = this.prefs
             if (saved != null) {
-                val favs = saved.getStringSet("favs", null)
+                val favs: kotlin.collections.Set<String>? = this.listSet("favs")
                 if (favs != null) {
                     keep.addAll(favs)
                 }
-                val lists: String? = saved.getString("lists", null)
-                val kept: String? = saved.getString("kept", null)
+                val lists: String? = this.listString("lists")
+                val kept: String? = this.listString("kept")
                 try {
                     if (kept != null && kept.isNotEmpty()) {
                         val array: JSONArray = JSONArray(kept)
@@ -2910,13 +2991,13 @@ class PlaybackService : Service() {
             array.put(this.tracks.get(i).toString() as Any)
             savedNames.put(this.names.get(i) as Any)
         }
-        this.prefs!!.edit().putString("kept", array.toString()).putString("keptNames", savedNames.toString()).apply()
+        this.putLists(listOf("kept", "keptNames"), { edit -> edit.putString("kept", array.toString()).putString("keptNames", savedNames.toString()) })
     }
     fun bringKept(): Int {
         var added: Int = 0
         try {
-            var array: JSONArray = JSONArray(this.prefs!!.getString("kept", "[]"))
-            var savedNames: JSONArray = JSONArray(this.prefs!!.getString("keptNames", "[]"))
+            var array: JSONArray = JSONArray(this.listString("kept") ?: "[]")
+            var savedNames: JSONArray = JSONArray(this.listString("keptNames") ?: "[]")
             var have: HashSet<String> = HashSet<String>()
             for (uri in this.tracks) {
                 have.add(uri.toString())
@@ -2973,7 +3054,7 @@ class PlaybackService : Service() {
             one.put("u", uris as Any)
             one.put("n", labels as Any)
             all.put(name, one as Any)
-            this.prefs!!.edit().putString("lists", all.toString()).apply()
+            this.putLists(listOf("lists"), { edit -> edit.putString("lists", all.toString()) })
             return 1
         } catch (ignored: Exception) {
             return 0
@@ -3020,7 +3101,7 @@ class PlaybackService : Service() {
             if (all.remove(name) == null) {
                 return false
             }
-            this.prefs!!.edit().putString("lists", all.toString()).apply()
+            this.putLists(listOf("lists"), { edit -> edit.putString("lists", all.toString()) })
             return true
         } catch (ignored: Exception) {
             return false
@@ -3028,7 +3109,7 @@ class PlaybackService : Service() {
     }
     private fun readLists(): JSONObject {
         try {
-            return JSONObject(this.prefs!!.getString("lists", "{}"))
+            return JSONObject(this.listString("lists") ?: "{}")
         } catch (ignored: Exception) {
             return JSONObject()
         }
@@ -4342,6 +4423,8 @@ class PlaybackService : Service() {
     private fun restoreLater() {
         try {
             this.saveWork.execute({
+                // Favoritele și playlisturile ies din halovyn.xml (o singură dată, după actualizare).
+                this.moveLists()
                 var restored: Boolean = false
                 try {
                     restored = this.cameFromBackup()

@@ -363,7 +363,7 @@ open class MainActivity : Activity() {
             systemScale = system.fontScale
             var locale: Locale = Locale.forLanguageTag(code)
             // Doar limba și modul întunecat: orientarea, ecranul, densitatea și fontul urmează telefonul (vezi TongueConfig).
-            super.attachBaseContext(newBase.createConfigurationContext(TongueConfig.of(locale, true)))
+            super.attachBaseContext(newBase.createConfigurationContext(TongueConfig.of(locale, true, system.fontScale)))
         } catch (ignored: Throwable) {
             super.attachBaseContext(newBase)
         }

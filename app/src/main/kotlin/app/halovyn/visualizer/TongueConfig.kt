@@ -3,6 +3,7 @@ package app.halovyn.visualizer
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
+import android.os.Build
 import android.util.Log
 import java.util.Locale
 
@@ -19,10 +20,24 @@ import java.util.Locale
  */
 object TongueConfig {
     @JvmStatic fun of(locale: Locale, night: Boolean): Configuration {
+        return of(locale, night, 0f)
+    }
+
+    /**
+     * La fel, pentru o fereastră nou creată, cu mărimea fontului raportată acum de sistem (system).
+     * Pe Android 7.0–7.1 (API 24–25), resursele create cu limba aleasă nu primesc noul fontScale nici
+     * într-o fereastră nouă (testul de pe emulator: resurse 1.0, sistem 1.3), așa că acolo îl punem
+     * explicit; fereastra se reface la fiecare schimbare a fontului (MainActivity.staleScale), deci
+     * ia mereu valoarea curentă. De la Android 8.0, fontul nu se fixează și urmează singur telefonul.
+     */
+    @JvmStatic fun of(locale: Locale, night: Boolean, system: Float): Configuration {
         val config = Configuration()
         config.setLocale(locale)
         if (night) {
             config.uiMode = Configuration.UI_MODE_NIGHT_YES
+        }
+        if (Build.VERSION.SDK_INT < 26 && system > 0f) {
+            config.fontScale = system
         }
         return config
     }

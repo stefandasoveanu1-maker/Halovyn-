@@ -6,6 +6,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.Button
@@ -13,6 +14,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 /** Ecranul care arată eroarea după o cădere. Rulează în procesul :crash. */
 class CrashActivity : Activity() {
@@ -100,5 +103,26 @@ class CrashActivity : Activity() {
         row.addView(again, LinearLayout.LayoutParams(weight))
         column.addView(row)
         setContentView(column)
+        fitBars(column, pad)
+    }
+    // Pe Android 15+ (targetSdk 35+) fereastra stă mereu sub bara de stare și sub bara de navigare.
+    // Fără asta, decupajul camerei acoperea titlul, iar bara cu 3 butoane acoperea Copiază / Trimite /
+    // Repornește. Aceeași regulă ca pe ecranul principal (BarPad): pe Android 7–14 sistemul pune deja
+    // conținutul între bare, deci nu se adaugă spațiu gol; în peisaj se ține cont de bara de pe lateral.
+    private fun fitBars(column: LinearLayout, pad: Int) {
+        try {
+            ViewCompat.setOnApplyWindowInsetsListener(column) { view, insets ->
+                val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+                val navId: Int = resources.getIdentifier("navigation_bar_height", "dimen", "android")
+                val nav: Int = if (navId > 0) resources.getDimensionPixelSize(navId) else pad * 3
+                val split: Boolean = isInMultiWindowMode
+                val bottom: Int = BarPad.bottom(Build.VERSION.SDK_INT, bars.bottom, bars.left, bars.right, nav, split)
+                view.setPadding(pad + Math.max(0, bars.left), pad * 2 + Math.max(0, bars.top), pad + Math.max(0, bars.right), pad + bottom)
+                insets
+            }
+            ViewCompat.requestApplyInsets(column)
+        } catch (ignored: RuntimeException) {
+            // Un ROM care aruncă din insets nu trebuie să închidă chiar ecranul care arată eroarea.
+        }
     }
 }

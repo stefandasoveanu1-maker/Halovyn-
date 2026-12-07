@@ -121,6 +121,8 @@ open class MainActivity : Activity() {
     private var bound: Boolean = false
     private val refresh = this::render
     private var prefs: SharedPreferences? = null
+    // Limba în care e afișată această fereastră (aleasă în attachBaseContext).
+    private var shownTongue: String = ""
     private var wave: WaveView? = null
     private var title: TextView? = null
     private var sub: TextView? = null
@@ -349,6 +351,7 @@ open class MainActivity : Activity() {
         try {
             var prefs: SharedPreferences = newBase.getSharedPreferences("halovyn", MODE_PRIVATE)
             var code: String = Langs.current(prefs!!.getString("lang", ""))
+            shownTongue = code
             var locale: Locale = Locale.forLanguageTag(code)
             var config: Configuration = Configuration(newBase.getResources().getConfiguration())
             config.setLocale(locale)
@@ -580,6 +583,13 @@ open class MainActivity : Activity() {
     override fun onStart() {
         super.onStart()
         HangWatch.arm(this, 20)
+        // Limba s-a schimbat cât timp fereastra era în spate (din altă pagină sau din Setările Android):
+        // o refacem o singură dată în limba nouă. Fără buclă: după recreare limbile coincid.
+        if (staleTongue()) {
+            recreate()
+            return
+        }
+        syncSystemTongue()
         // Ceasul își recitește formatul (12/24 de ore, limba) și ora la revenirea în aplicație.
         clockPattern = null
         clockMinute = -1
@@ -616,6 +626,80 @@ open class MainActivity : Activity() {
 })
             }
         } catch (ignored: Throwable) {
+        }
+    }
+    private fun staleTongue(): Boolean {
+        try {
+            var store: SharedPreferences? = prefs
+            return store != null && !shownTongue.isEmpty() && !Langs.current(store.getString("lang", "")).equals(shownTongue)
+        } catch (ignored: RuntimeException) {
+            return false
+        }
+    }
+    /**
+     * Android 13+ arată limba aplicației și în Setări → Aplicații → Halovyn → Limbă (localeConfig).
+     * O ținem de acord cu limba din aplicație, în ambele sensuri (vezi LangSync). Apelul către sistem
+     * (LocaleManager, prin binder) se face pe un fir de fundal, nu pe firul principal la pornire.
+     */
+    private fun syncSystemTongue() {
+        if (Build.VERSION.SDK_INT < 33) {
+            return
+        }
+        var store: SharedPreferences = prefs ?: return
+        var app: Context = getApplicationContext()
+        try {
+            var sync: Thread = Thread({
+                if (Build.VERSION.SDK_INT >= 33 && tongueSync(app, store)) {
+                    ui.post({
+                        if (!isFinishing() && !isDestroyed() && staleTongue()) {
+                            recreate()
+                        }
+                    })
+                }
+            }, "halovyn-limba")
+            sync.setDaemon(true)
+            sync.start()
+        } catch (ignored: Throwable) {
+        }
+    }
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun tongueSync(app: Context, store: SharedPreferences): Boolean {
+        synchronized(LangSync) {
+            try {
+                var manager: android.app.LocaleManager = app.getSystemService(android.app.LocaleManager::class.java) ?: return false
+                var list: android.os.LocaleList? = manager.getApplicationLocales()
+                var first: Locale? = if (list == null || list.isEmpty()) null else list.get(0)
+                var tag: String = if (first == null) "" else first.toLanguageTag()
+                var system: String = if (tag.isEmpty() || tag == "und") "" else TongueMatch.pick(tag, Langs.codes())
+                var saved: String = store.getString("lang", "") ?: ""
+                var synced: String? = if (store.contains(LANG_SYNCED)) (store.getString(LANG_SYNCED, "") ?: "") else null
+                var step: LangSync.Step = LangSync.decide(system, saved, synced)
+                var push: String? = step.push
+                if (push != null) {
+                    manager.setApplicationLocales(if (push.isEmpty()) android.os.LocaleList.getEmptyLocaleList() else android.os.LocaleList.forLanguageTags(push))
+                }
+                var adopt: String? = step.adopt
+                var record: String? = step.record
+                if (adopt == null && record == null) {
+                    return false
+                }
+                var edit: SharedPreferences.Editor = store.edit()
+                if (adopt != null) {
+                    if (adopt.isEmpty()) {
+                        edit.remove("lang")
+                    } else {
+                        edit.putString("lang", adopt)
+                    }
+                }
+                if (record != null) {
+                    edit.putString(LANG_SYNCED, record)
+                }
+                // apply(): valoarea e vizibilă imediat în proces (și pentru recreate()), scrierea pe disc e în fundal.
+                edit.apply()
+                return adopt != null
+            } catch (ignored: Throwable) {
+                return false
+            }
         }
     }
     private fun leanLists() {
@@ -753,6 +837,8 @@ open class MainActivity : Activity() {
     }
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // Pe Android 13+ schimbarea limbii aplicației din Setări ajunge aici (configChanges include locale).
+        syncSystemTongue()
         clockPattern = null
         clockMinute = -1
         fitPane()
@@ -5751,6 +5837,8 @@ open class MainActivity : Activity() {
     }
     companion object {
         private val TONGUE_WORDS: IntArray = intArrayOf(R.string.wizard_pick, R.string.wizard_go)
+        // Limba aplicației văzută ultima oară în Setările Android 13+ (vezi LangSync).
+        private const val LANG_SYNCED = "langSystem"
         private const val PICK = 4
         private const val MIC = 5
         private const val NOTES = 6

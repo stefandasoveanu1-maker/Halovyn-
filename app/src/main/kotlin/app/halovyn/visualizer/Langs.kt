@@ -62,10 +62,13 @@ object Langs {
             }
         } catch (ignored: RuntimeException) {
         }
-        var codes: Array<String> = Array(ALL.size) { ALL[it].code }
-        var picked: String = TongueMatch.pick(tag, codes)
+        var picked: String = TongueMatch.pick(tag, codes())
         phoneCode = picked
         return picked
+    }
+    /** Codurile tuturor limbilor din aplicație (ex. „ro”, „pt-BR”, „zh-TW”). */
+    @JvmStatic fun codes(): Array<String> {
+        return Array(ALL.size) { ALL[it].code }
     }
     /** Limba salvată sau, dacă omul n-a ales încă una, limba telefonului. */
     @JvmStatic fun current(saved: String?): String {

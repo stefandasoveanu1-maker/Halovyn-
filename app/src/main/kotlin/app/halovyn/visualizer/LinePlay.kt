@@ -183,7 +183,13 @@ class LinePlay {
         this.second.setRepeatMode(exo)
     }
     fun play() {
-        this.main().play()
+        var player: ExoPlayer = this.main()
+        // După o eroare (fișier de pe Drive fără rețea, card scos) ExoPlayer rămâne în IDLE și play()
+        // singur nu face nimic: îl pregătim din nou, ca „Redă” să încerce iar piesa.
+        if (player.getPlaybackState() == Player.STATE_IDLE && player.getMediaItemCount() > 0) {
+            player.prepare()
+        }
+        player.play()
     }
     fun pause() {
         this.cancelBlend()

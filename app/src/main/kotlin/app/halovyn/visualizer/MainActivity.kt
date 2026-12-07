@@ -83,6 +83,8 @@ open class MainActivity : Activity() {
     private var voiceMic: AudioRecord? = null
     private var voiceThread: Thread? = null
     private var voiceHold: Boolean = false
+    // Fereastra e vizibilă (între onStart și onStop). Microfonul pentru gestul vocal se deschide doar atunci.
+    private var started: Boolean = false
     private var voiceGap: Int = 0
     private var batteryTick: Runnable? = null
     private var voiceWasLoud: Boolean = false
@@ -556,6 +558,16 @@ open class MainActivity : Activity() {
         super.onLowMemory()
         onTrimMemory(80)
     }
+    private fun forgetSettingsViews() {
+        sleepLeftView = null
+        playsView = null
+        heardView = null
+        memoryView = null
+        lastSleep = "\u0000"
+        lastPlays = -1
+        lastHeard = -1
+        lastMemory = ""
+    }
     private fun releaseSettings() {
         if (!settingsReady || wizardOpen || applying) {
             return
@@ -577,6 +589,9 @@ open class MainActivity : Activity() {
         var index: Int = group.indexOfChild(settings)
         var params: android.view.ViewGroup.LayoutParams? = settings.getLayoutParams()
         group.removeView(settings)
+        // Vederile memorate din pagina scoasă ar ține în memorie toată pagina veche, iar după reumflare
+        // statisticile (ascultări, minute, memorie, temporizator) s-ar scrie în ele, nu pe ecran.
+        forgetSettingsViews()
         try {
             var stub: android.view.ViewStub = android.view.ViewStub(this)
             stub.setId(R.id.settings_stub)
@@ -594,6 +609,7 @@ open class MainActivity : Activity() {
     }
     override fun onStart() {
         super.onStart()
+        started = true
         HangWatch.arm(this, 20)
         // Limba s-a schimbat cât timp fereastra era în spate (din altă pagină sau din Setările Android):
         // o refacem o singură dată în limba nouă. Fără buclă: după recreare limbile coincid.
@@ -842,8 +858,12 @@ open class MainActivity : Activity() {
         if (batteryTick != null) {
             ui.removeCallbacks(batteryTick!!)
         }
+        started = false
         releaseLists()
         stopMic()
+        // O comandă vocală începută chiar înainte de ieșire ar redeschide microfonul în fundal
+        // (onError / onResults cheamă applyVoiceGesture), deci o oprim aici, nu abia în onDestroy.
+        stopEar()
         stopVoiceGesture()
         if (usbListening) {
             try {
@@ -4148,7 +4168,7 @@ open class MainActivity : Activity() {
         applyVoiceGesture(false)
     }
     private fun applyVoiceGesture(ask: Boolean) {
-        if (!prefs!!.getBoolean("voiceGesture", false) || isPage() || micOn) {
+        if (!started || !prefs!!.getBoolean("voiceGesture", false) || isPage() || micOn) {
             stopVoiceGesture()
             return
         }
@@ -4443,8 +4463,14 @@ open class MainActivity : Activity() {
         if (ear == null) {
             return
         }
-        ear!!.destroy()
+        var gone: SpeechRecognizer? = ear
         ear = null
+        voiceDone = true
+        try {
+            gone!!.destroy()
+        } catch (ignored: RuntimeException) {
+            // Unele servicii de recunoaștere (ROM-uri fără Google) aruncă „Service not registered”.
+        }
     }
     private fun applyWaveTap() {
         applyGestures()

@@ -22,7 +22,11 @@ class DsdPlayback {
     private var position: Int = 0
     private var duration: Int = 0
     private var pcmRate: Int = 0
-    private var active: Boolean = false
+    @Volatile private var active: Boolean = false
+    // Adevărat de la start() până când piesa chiar cântă (sau iese cu eroare / e oprită). Deschiderea
+    // fișierului și a decodorului poate dura secunde (Google Drive, card SD, stick USB, telefoane lente),
+    // iar serviciul își ține ceasul de redare pornit cât timp piesa încă pornește.
+    @Volatile private var opening: Boolean = false
     private var driverShort: Boolean = false
     private var left = 1f
     private var right = 1f
@@ -69,6 +73,9 @@ class DsdPlayback {
     }
     fun active(): Boolean {
         return active
+    }
+    fun starting(): Boolean {
+        return opening && !active && !paused.get()
     }
     fun playing(): Boolean {
         return active && !paused.get()
@@ -128,6 +135,7 @@ class DsdPlayback {
         stop()
         var stopFlag = AtomicBoolean(false)
         quit = stopFlag
+        opening = true
         paused.set(false)
         seekTo.set(-1)
         position = 0
@@ -150,6 +158,9 @@ class DsdPlayback {
     } catch (ignored: OutOfMemoryError) {
         ended = false
     } finally {
+        if (quit === stopFlag) {
+            opening = false
+        }
         if (owns) {
             try {
                 release()
@@ -189,6 +200,7 @@ class DsdPlayback {
         }
         thread = null
         active = false
+        opening = false
         // Firul încă activ își eliberează singur resursele când iese.
         turn.ifIdle(Runnable { release() })
     }
@@ -264,6 +276,7 @@ class DsdPlayback {
         }
         audio!!.play()
         active = true
+        opening = false
         if (watch) {
             stage = (PcmWeight.note(outRate, info.channels, chunk * info.channels, sized, lean)).toString() + " · " + (DsdSum.note(step)).toString() + " · " + (TrackLag.note(sized, info.channels, outRate, chunk)).toString() + " · " + (JitterSpan.note(sized, info.channels, outRate, chunk)).toString() + " · " + (AlsaConf.note(256, 2, outRate)).toString() + " · " + (AndroidCpu.note()).toString()
         }

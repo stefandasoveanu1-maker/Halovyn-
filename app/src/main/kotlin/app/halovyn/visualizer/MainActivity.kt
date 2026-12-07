@@ -802,7 +802,7 @@ open class MainActivity : Activity() {
         if (isPage() || prefs!!.getBoolean("askedNotes", false)) {
             return
         }
-        if (!ApiFloor.askNotifications(Build.VERSION.SDK_INT)) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             return
         }
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
@@ -3256,7 +3256,7 @@ open class MainActivity : Activity() {
         }
     }
     private fun libraryAllowed(): Boolean {
-        var permission: String = if (ApiFloor.readAudio(Build.VERSION.SDK_INT)) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
+        var permission: String = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
         return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
     }
     private fun openLibrary() {
@@ -3267,7 +3267,7 @@ open class MainActivity : Activity() {
             return
         }
         if (!libraryAllowed()) {
-            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.library_title).setMessage(R.string.library_body).setPositiveButton(R.string.allow, { dialog, which -> ActivityCompat.requestPermissions(this, arrayOf(if (ApiFloor.readAudio(Build.VERSION.SDK_INT)) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE), LIBRARY) }).setNegativeButton(R.string.not_now, null))
+            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.library_title).setMessage(R.string.library_body).setPositiveButton(R.string.allow, { dialog, which -> ActivityCompat.requestPermissions(this, arrayOf(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE), LIBRARY) }).setNegativeButton(R.string.not_now, null))
             return
         }
         chooseLibrary()
@@ -4231,8 +4231,8 @@ open class MainActivity : Activity() {
     private fun stickyBattery(): Intent? {
         try {
             var filter: IntentFilter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-            if (ApiFloor.receiverFlag(Build.VERSION.SDK_INT)) {
-                return registerReceiver(null, filter, 4)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                return registerReceiver(null, filter, Context.RECEIVER_NOT_EXPORTED)
             }
             return registerReceiver(null, filter)
         } catch (ignored: Throwable) {
@@ -4421,7 +4421,7 @@ open class MainActivity : Activity() {
         if (vibrator == null || !vibrator.hasVibrator()) {
             return
         }
-        if (ApiFloor.vibrateOneShot(android.os.Build.VERSION.SDK_INT)) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             vibrator.vibrate(android.os.VibrationEffect.createOneShot(18, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
         } else {
             vibrator.vibrate(18)
@@ -5150,11 +5150,10 @@ open class MainActivity : Activity() {
         }
         var filter: IntentFilter = IntentFilter(USB_GRANT)
         try {
-            if (Build.VERSION.SDK_INT >= 33) {
-                registerReceiver(usbPermit, filter, Context.RECEIVER_NOT_EXPORTED)
-            } else {
-                registerReceiver(usbPermit, filter)
-            }
+            // Neexportat pe toate versiunile: pe Android 13+ cu RECEIVER_NOT_EXPORTED, iar pe 7.0–12
+            // ContextCompat cere permisiunea de semnătură a aplicației, ca alte aplicații să nu poată
+            // trimite un răspuns USB fals. Răspunsul real vine din PendingIntent-ul nostru, deci trece.
+            androidx.core.content.ContextCompat.registerReceiver(this, usbPermit, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
             usbListening = true
         } catch (ignored: RuntimeException) {
             // Unele ROM-uri limitează numărul de receptoare; fără el doar răspunsul USB întârzie.
@@ -5211,11 +5210,15 @@ open class MainActivity : Activity() {
         if (!pipAllowed()) {
             return
         }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return
+        }
         try {
             setPictureInPictureParams(pipParams())
         } catch (ignored: Throwable) {
         }
     }
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
     private fun pipParams(): android.app.PictureInPictureParams {
         var builder: android.app.PictureInPictureParams.Builder = android.app.PictureInPictureParams.Builder()
         var smallest: Int = getResources().getConfiguration().smallestScreenWidthDp
@@ -5259,6 +5262,7 @@ open class MainActivity : Activity() {
         builder.setActions(actions)
         return builder.build()
     }
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
     private fun pipAction(icon: Int, name: String, action: String, code: Int): android.app.RemoteAction {
         var intent: Intent = Intent(this, PlaybackService::class.java)
         intent.setAction(action)
@@ -5339,7 +5343,7 @@ open class MainActivity : Activity() {
         scroll.setLayoutParams(lp)
     }
     private fun roomNote(): String {
-        if (Build.VERSION.SDK_INT < 32) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S_V2) {
             return ""
         }
         try {
@@ -5370,6 +5374,7 @@ open class MainActivity : Activity() {
         }
         return ""
     }
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.S_V2)
     private fun spatialFits(spatial: android.media.Spatializer): Boolean {
         var format: android.media.AudioFormat = android.media.AudioFormat.Builder().setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_STEREO).setSampleRate(48000).build()
         return spatial.canBeSpatialized(MusicOut.attributes(prefs!!.getBoolean(PrefKeys.SPATIAL_OFF, false)), format)

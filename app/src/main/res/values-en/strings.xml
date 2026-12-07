@@ -367,6 +367,12 @@
     <string name="resume">Continue where you left off</string>
     <string name="jump_back">Back 10 seconds</string>
     <string name="jump_fwd">Forward 10 seconds</string>
+    <string name="key_group">Playback</string>
+    <string name="key_toggle">Play / pause</string>
+    <string name="key_next">Next track</string>
+    <string name="key_prev">Previous track</string>
+    <string name="key_fwd">Jump forward</string>
+    <string name="key_back">Jump back</string>
     <string name="all">All</string>
     <string name="only_fav">Favorites only</string>
     <string name="version_label">Version 1.8.6</string>

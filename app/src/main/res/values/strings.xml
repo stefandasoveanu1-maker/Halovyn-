@@ -368,6 +368,12 @@
     <string name="resume">Continuă de unde ai rămas</string>
     <string name="jump_back">Înapoi 10 secunde</string>
     <string name="jump_fwd">Înainte 10 secunde</string>
+    <string name="key_group">Redare</string>
+    <string name="key_toggle">Redare / pauză</string>
+    <string name="key_next">Piesa următoare</string>
+    <string name="key_prev">Piesa anterioară</string>
+    <string name="key_fwd">Salt înainte</string>
+    <string name="key_back">Salt înapoi</string>
     <string name="all">Toate</string>
     <string name="only_fav">Doar favorite</string>
     <string name="version_label">Versiune 1.8.6</string>

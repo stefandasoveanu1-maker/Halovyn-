@@ -2521,6 +2521,24 @@ class PlaybackService : Service() {
             this.aac!!.seek(next)
             return
         }
+        // Redarea cu trecere lină între piese (LinePlay): înainte saltul nu făcea nimic aici,
+        // pentru că `player` e gol cât timp cântă LinePlay.
+        if (this.line != null && this.line!!.active()) {
+            var duration: Int = this.line!!.duration()
+            var next: Int = this.line!!.position() + delta
+            if (next < 0) {
+                next = 0
+            }
+            if (duration > 0 && next > duration) {
+                next = duration
+            }
+            try {
+                this.line!!.seekTo(next.toLong())
+            } catch (ignored: RuntimeException) {
+            }
+            this.emit()
+            return
+        }
         if (this.player == null) {
             return
         }

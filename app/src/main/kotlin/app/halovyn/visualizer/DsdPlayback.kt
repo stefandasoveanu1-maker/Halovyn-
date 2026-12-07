@@ -324,6 +324,11 @@ class DsdPlayback {
             position = (Math.min((Int.MAX_VALUE).toLong(), info.bitPos * 1000L / info.rate)).toInt()
             pace.end(watch)
         }
+        if (!quit.get()) {
+            // Sfârșitul piesei: lăsăm pista să redea ce are deja în buffer înainte s-o eliberăm,
+            // altfel ultimele 0,2–0,5 s s-ar pierde (vezi TrackTail).
+            TrackTail.drain(audio, sized, info.channels, outRate, quit, paused)
+        }
         return !quit.get()
     }
     private fun fillPair(channel: FileChannel, info: Stream, group: ByteArray, groupSize: Int, step: Int, blockBits: Long, held: LongArray, pair: IntArray): Boolean {

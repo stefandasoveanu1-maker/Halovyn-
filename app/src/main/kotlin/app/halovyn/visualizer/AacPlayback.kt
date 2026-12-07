@@ -332,14 +332,7 @@ class AacPlayback {
         if (watch) {
             stage = (PcmWeight.note(rate, channels, 0, trackBytes, lean)).toString() + " · " + (JitterSpan.note(trackBytes, channels, rate, 0)).toString() + " · " + (AlsaConf.note(256, 2, rate)).toString() + " · " + (AndroidCpu.note()).toString()
         }
-        var made: AudioTrack = TrackTune.tune(AudioTrack.Builder().setAudioAttributes(MusicOut.attributes(spatialOff)).setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(rate).setChannelMask(mask).build()).setBufferSizeInBytes(trackBytes).setTransferMode(AudioTrack.MODE_STREAM)).build()
-        if (made.getState() != AudioTrack.STATE_INITIALIZED) {
-            try {
-                made.release()
-            } catch (ignored: RuntimeException) {
-            }
-            throw IllegalStateException("AudioTrack neinițializat")
-        }
+        var made: AudioTrack = TrackTune.make(MusicOut.attributes(spatialOff), rate, mask, trackBytes) ?: throw IllegalStateException("AudioTrack refuzat de sistem")
         audio = made
         trackRate = rate
         trackChannels = channels

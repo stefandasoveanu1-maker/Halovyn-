@@ -224,8 +224,9 @@ class DsdPlayback {
         var floor: Int = AudioBuffer.deviceMin(min)
         var fit: IntArray = fit(outRate, info.channels, floor)
         audio = buildTrack(outRate, mask, fit[1])
-        if (audio!!.getState() != AudioTrack.STATE_INITIALIZED) {
-            dropAudio()
+        // Sistemul a refuzat pista la rata aleasă (ex. 88,2 kHz pe plăcile de sunet care merg doar
+        // până la 48 kHz): încercăm 44,1 kHz în loc să sărim piesa.
+        if (audio == null) {
             var second: Int = DsdRate.fallback(info.rate, outRate)
             if (second == 0 || !DsdRate.plays(AudioTrack.getMinBufferSize(second, mask, AudioFormat.ENCODING_PCM_16BIT))) {
                 return false
@@ -238,7 +239,7 @@ class DsdPlayback {
             floor = AudioBuffer.deviceMin(min)
             fit = fit(outRate, info.channels, floor)
             audio = buildTrack(outRate, mask, fit[1])
-            if (audio!!.getState() != AudioTrack.STATE_INITIALIZED) {
+            if (audio == null) {
                 return false
             }
         }
@@ -493,8 +494,8 @@ class DsdPlayback {
         var chunk: Int = NativePcm.frames(trackBytes, channels, lean)
         return intArrayOf(chunk, Math.max(chunk * channels * 2, trackBytes))
     }
-    private fun buildTrack(outRate: Int, mask: Int, sized: Int): AudioTrack {
-        return TrackTune.tune(AudioTrack.Builder().setAudioAttributes(MusicOut.attributes(spatialOff)).setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(outRate).setChannelMask(mask).build()).setBufferSizeInBytes(sized).setTransferMode(AudioTrack.MODE_STREAM)).build()
+    private fun buildTrack(outRate: Int, mask: Int, sized: Int): AudioTrack? {
+        return TrackTune.make(MusicOut.attributes(spatialOff), outRate, mask, sized)
     }
     private fun dropAudio() {
         var track: AudioTrack? = audio

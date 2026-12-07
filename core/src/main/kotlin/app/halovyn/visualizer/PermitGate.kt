@@ -49,4 +49,15 @@ object PermitGate {
         val dot: Int = name.lastIndexOf('.')
         return "denied_" + (if (dot >= 0) name.substring(dot + 1) else name)
     }
+
+    /** Valoarea PackageManager.PERMISSION_DENIED (fixă din Android 1.0). */
+    const val DENIED: Int = -1
+
+    /**
+     * Răspunsul folosit când telefonul nu are fereastra de permisiuni (ActivityNotFoundException):
+     * fiecare permisiune e refuzată, iar lista nu e goală, ca să nu fie luată drept cerere anulată.
+     */
+    @JvmStatic fun unreachable(count: Int): IntArray {
+        return IntArray(Math.max(1, count)) { DENIED }
+    }
 }

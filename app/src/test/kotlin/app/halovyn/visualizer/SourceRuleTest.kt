@@ -10,6 +10,8 @@ import java.io.File
  *   ascultătorii se adunau și țineau ferestrele închise în memorie. Se scrie „Runnable { f() }”.
  * - dacă manifestul scoate providerul androidx.startup, HalovynApp scrie singur profilul de pornire
  *   (ProfileInstaller.writeProfile). Altfel profilul nu ajunge pe telefon la instalarea din APK.
+ * - permisiunile se cer doar prin askPermit din MainActivity, singurul loc care prinde
+ *   ActivityNotFoundException pe telefoanele fără fereastra de permisiuni a sistemului.
  */
 object SourceRuleTest {
     private val HELD_REF: Regex = Regex("""^\s*(private\s+|internal\s+|protected\s+)?(val|var)\s+\w+\s*(:[^=]+)?=\s*(this(@\w+)?)?::\w+\s*$""")
@@ -32,6 +34,15 @@ object SourceRuleTest {
             val app: String = File(sources, "app/halovyn/visualizer/HalovynApp.kt").readText()
             check(app.contains("ProfileInstaller.writeProfile("), "providerul androidx.startup e scos, dar HalovynApp nu scrie profilul de pornire")
         }
+        val asks: ArrayList<String> = ArrayList<String>()
+        sources.walkTopDown().filter { it.isFile && it.name.endsWith(".kt") }.forEach { file ->
+            file.readLines().forEachIndexed { index, line ->
+                if (line.contains("requestPermissions(") && !line.trim().startsWith("//") && !line.contains("fun onRequestPermissionsResult")) {
+                    asks.add(file.name + ":" + (index + 1) + ": " + line.trim())
+                }
+            }
+        }
+        check(asks.size == 1 && asks[0].startsWith("MainActivity.kt:"), "permisiunile se cer doar prin askPermit (prinde ActivityNotFoundException):\n" + asks.joinToString("\n"))
         println("SourceRuleTest: OK")
     }
 

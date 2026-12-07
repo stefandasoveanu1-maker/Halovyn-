@@ -22,6 +22,9 @@ object PermitGateTest {
         check(!PermitGate.askNow(true, true), "deja acordata: nu se cere")
         check(!PermitGate.askNow(false, true), "deja acordata la deschidere")
         check(PermitGate.cancelled(0), "raspuns gol = anulata")
+        check(PermitGate.unreachable(1).size == 1 && PermitGate.unreachable(1)[0] == PermitGate.DENIED, "fara fereastra = refuz")
+        check(!PermitGate.cancelled(PermitGate.unreachable(0).size), "fara fereastra nu e anulare")
+        check(PermitGate.unreachable(2).all { it == PermitGate.DENIED }, "toate refuzate")
         check(PermitGate.cancelled(-1), "numar negativ = anulata")
         check(!PermitGate.cancelled(1), "un raspuns = nu e anulata")
     }

@@ -40,6 +40,7 @@ class AacPlayback {
     private var stage = ""
     private var trackRate: Int = 0
     private var trackChannels: Int = 0
+    private var trackBytes: Int = 0
     private var mixIn: ShortArray = ShortArray(0)
     private var mixOut: ShortArray = ShortArray(0)
     fun lean(on: Boolean) {
@@ -274,6 +275,9 @@ class AacPlayback {
     }
     codec!!.releaseOutputBuffer(out, false)
     if (((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM)) != 0) {
+        // Sfârșitul piesei: lăsăm pista să redea ce are deja în buffer înainte s-o eliberăm,
+        // altfel ultimele 0,2–0,5 s s-ar pierde la golire (vezi TrackTail).
+        TrackTail.drain(audio, trackBytes, trackChannels, trackRate, quit, paused)
         return true
     }
 }
@@ -336,6 +340,7 @@ class AacPlayback {
         audio = made
         trackRate = rate
         trackChannels = channels
+        this.trackBytes = trackBytes
         made.setStereoVolume(left, right)
         made.play()
     }
@@ -344,6 +349,7 @@ class AacPlayback {
         audio = null
         trackRate = 0
         trackChannels = 0
+        trackBytes = 0
         if (track != null) {
             try {
                 track.pause()

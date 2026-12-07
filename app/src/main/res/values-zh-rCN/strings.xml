@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">删除此列表。歌曲保留在手机上。</string>
     <string name="wizard_pick">在列表中勾选一种语言。该列表按字母顺序排列。您可以稍后通过“语言”按钮进行更改。</string>
     <string name="perm_blocked">Halovyn 的权限已关闭。请打开“设置”，然后进入“权限”，选择“允许”。</string>
+    <string name="energy_room">让音乐在后台继续播放</string>
+    <string name="d_energy_room">打开 Halovyn 的电池设置。请选择“无限制”，或将 Halovyn 移出电池优化，这样屏幕关闭时手机不会停止音乐。</string>
 </resources>

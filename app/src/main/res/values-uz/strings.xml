@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Bu roʻyxatdagi treklarni navbatga qoʻshadi.</string>
     <string name="d_pl_delete_row">Bu roʻyxatni oʻchiradi. Qo\'shiqlar telefonda qoladi.</string>
     <string name="perm_blocked">Halovyn uchun ruxsat oʻchirilgan. Sozlamalarni, soʻng Ruxsatlarni oching va Ruxsat berishni tanlang.</string>
+    <string name="energy_room">Musiqa fonda ijro etilsin</string>
+    <string name="d_energy_room">Halovyn uchun batareya sozlamalarini ochadi. Ekran o‘chganda telefon musiqani to‘xtatmasligi uchun Cheklovsiz ni tanlang yoki Halovyn’ni batareya optimallashtirishdan chiqaring.</string>
 </resources>

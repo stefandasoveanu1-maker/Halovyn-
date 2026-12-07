@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Hozzáadja a számokat a listáról a sorhoz.</string>
     <string name="d_pl_delete_row">Törli ezt a listát. A dalok a telefonban maradnak.</string>
     <string name="perm_blocked">Az engedély ki van kapcsolva a Halovyn számára. Nyissa meg a Beállításokat, majd az Engedélyeket, és válassza az Engedélyezés lehetőséget.</string>
+    <string name="energy_room">Zene lejátszása a háttérben</string>
+    <string name="d_energy_room">Megnyitja a Halovyn akkumulátor-beállításait. Válassza a Korlátlan lehetőséget, vagy vegye ki a Halovynt az akkumulátor-optimalizálásból, hogy a telefon ne állítsa le a zenét kikapcsolt képernyőnél.</string>
 </resources>

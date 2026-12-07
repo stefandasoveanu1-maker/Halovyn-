@@ -1319,4 +1319,6 @@ DSD እና AAC ወደ 500 ሚሴ የሚሆን መያዣ ይጠይቃሉ። MP3 �
     <string name="d_pl_delete_row">እ.ኤ.አ
 ይህን ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
     <string name="perm_blocked">ፈቃዱ ለHalovyn ጠፍቷል። ቅንብሮችን ይክፈቱ፣ ከዚያ ፈቃዶችን፣ እና ፍቀድን ይምረጡ።</string>
+    <string name="energy_room">ሙዚቃ ከበስተጀርባ እንዲጫወት ፍቀድ</string>
+    <string name="d_energy_room">የHalovyn የባትሪ ቅንብሮችን ይከፍታል። ማያ ገጹ ሲጠፋ ስልኩ ሙዚቃን እንዳያቆም ያልተገደበ ይምረጡ ወይም Halovynን ከባትሪ ማትባት ያስወግዱ።</string>
 </resources>

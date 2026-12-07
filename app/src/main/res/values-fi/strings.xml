@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">Poistaa tämän luettelon. Laulut jäävät puhelimeen.</string>
     <string name="wizard_pick">Valitse yksi kieli luettelosta. Lista on aakkosjärjestyksessä. Voit muuttaa sen myöhemmin Kieli-painikkeesta.</string>
     <string name="perm_blocked">Lupa on poistettu käytöstä Halovynilta. Avaa Asetukset, sitten Luvat, ja valitse Salli.</string>
+    <string name="energy_room">Pidä musiikki soimassa taustalla</string>
+    <string name="d_energy_room">Avaa Halovynin akkuasetukset. Valitse Rajoittamaton tai poista Halovyn akun optimoinnista, jotta puhelin ei pysäytä musiikkia näytön ollessa pois päältä.</string>
 </resources>

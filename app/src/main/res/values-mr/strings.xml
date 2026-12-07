@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">या सूचीतील ट्रॅक रांगेत जोडते.</string>
     <string name="d_pl_delete_row">ही यादी हटवते. गाणी फोनवरच राहतात.</string>
     <string name="perm_blocked">Halovyn साठी परवानगी बंद आहे. सेटिंग्ज उघडा, नंतर परवानग्या, आणि अनुमती द्या निवडा.</string>
+    <string name="energy_room">पार्श्वभूमीत संगीत चालू ठेवा</string>
+    <string name="d_energy_room">Halovyn साठी बॅटरी सेटिंग्ज उघडते. स्क्रीन बंद असताना फोनने संगीत थांबवू नये म्हणून निर्बंधरहित निवडा किंवा Halovyn ला बॅटरी ऑप्टिमायझेशनमधून काढा.</string>
 </resources>

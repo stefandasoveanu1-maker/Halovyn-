@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">ເພີ່ມເພງຈາກລາຍການນີ້ໃສ່ຄິວ.</string>
     <string name="d_pl_delete_row">ລຶບລາຍຊື່ນີ້. ເພງຢູ່ໃນໂທລະສັບ.</string>
     <string name="perm_blocked">ການອະນຸຍາດສຳລັບ Halovyn ຖືກປິດຢູ່. ເປີດການຕັ້ງຄ່າ, ຈາກນັ້ນການອະນຸຍາດ, ແລ້ວເລືອກອະນຸຍາດ.</string>
+    <string name="energy_room">ໃຫ້ເພງຫຼິ້ນຢູ່ເບື້ອງຫຼັງ</string>
+    <string name="d_energy_room">ເປີດການຕັ້ງຄ່າແບັດເຕີຣີຂອງ Halovyn. ເລືອກ ບໍ່ຈຳກັດ ຫຼື ເອົາ Halovyn ອອກຈາກການປັບແບັດເຕີຣີໃຫ້ເໝາະສົມ ເພື່ອບໍ່ໃຫ້ໂທລະສັບຢຸດເພງເມື່ອປິດໜ້າຈໍ.</string>
 </resources>

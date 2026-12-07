@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">Usuwa tę listę. Piosenki pozostają w telefonie.</string>
     <string name="wizard_pick">Zaznacz jeden język na liście. Lista jest alfabetyczna. Możesz to zmienić później za pomocą przycisku Język.</string>
     <string name="perm_blocked">Uprawnienie jest wyłączone dla Halovyn. Otwórz Ustawienia, potem Uprawnienia, i wybierz Zezwól.</string>
+    <string name="energy_room">Odtwarzaj muzykę w tle</string>
+    <string name="d_energy_room">Otwiera ustawienia baterii dla Halovyn. Wybierz Bez ograniczeń lub wyłącz Halovyn z optymalizacji baterii, aby telefon nie zatrzymywał muzyki przy wyłączonym ekranie.</string>
 </resources>

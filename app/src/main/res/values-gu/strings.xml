@@ -1325,4 +1325,6 @@ A થી Z શીર્ષકોને સૉર્ટ કરે છે.</string
     <string name="d_pl_delete_row">છે
 આ સૂચિ કાઢી નાખે છે. ગીતો ફોન પર જ રહે છે.</string>
     <string name="perm_blocked">Halovyn માટે પરવાનગી બંધ છે. સેટિંગ્સ ખોલો, પછી પરવાનગીઓ, અને મંજૂરી આપો પસંદ કરો.</string>
+    <string name="energy_room">બેકગ્રાઉન્ડમાં સંગીત ચાલુ રાખો</string>
+    <string name="d_energy_room">Halovyn માટે બૅટરી સેટિંગ ખોલે છે. સ્ક્રીન બંધ હોય ત્યારે ફોન સંગીત બંધ ન કરે તે માટે પ્રતિબંધ વિના પસંદ કરો અથવા Halovyn ને બૅટરી ઑપ્ટિમાઇઝેશનમાંથી દૂર કરો.</string>
 </resources>

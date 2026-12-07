@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">यो सूचीबाट पङ्क्तिमा ट्र्याकहरू थप्छ।</string>
     <string name="d_pl_delete_row">यो सूची मेटाउँछ। गीतहरू फोनमा रहन्छन्।</string>
     <string name="perm_blocked">Halovyn का लागि अनुमति बन्द छ। सेटिङ खोल्नुहोस्, त्यसपछि अनुमतिहरू, र अनुमति दिनुहोस् छान्नुहोस्।</string>
+    <string name="energy_room">पृष्ठभूमिमा संगीत बज्न दिनुहोस्</string>
+    <string name="d_energy_room">Halovyn को ब्याट्री सेटिङ खोल्छ। स्क्रिन बन्द हुँदा फोनले संगीत नरोकोस् भनेर असीमित छान्नुहोस् वा Halovyn लाई ब्याट्री अप्टिमाइजेसनबाट हटाउनुहोस्।</string>
 </resources>

@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">Xóa danh sách này. Các bài hát vẫn còn trên điện thoại.</string>
     <string name="wizard_pick">Đánh dấu vào một ngôn ngữ trong danh sách. Danh sách này được sắp xếp theo thứ tự bảng chữ cái. Bạn có thể thay đổi nó sau từ nút Ngôn ngữ.</string>
     <string name="perm_blocked">Quyền đã bị tắt cho Halovyn. Mở Cài đặt, rồi Quyền, và chọn Cho phép.</string>
+    <string name="energy_room">Cho nhạc phát trong nền</string>
+    <string name="d_energy_room">Mở cài đặt pin cho Halovyn. Chọn Không hạn chế hoặc bỏ Halovyn khỏi tối ưu hóa pin để điện thoại không dừng nhạc khi tắt màn hình.</string>
 </resources>

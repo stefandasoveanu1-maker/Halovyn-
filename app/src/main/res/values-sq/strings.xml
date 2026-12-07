@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Shton pjesët nga kjo listë në radhë.</string>
     <string name="d_pl_delete_row">Fshin këtë listë. Këngët qëndrojnë në telefon.</string>
     <string name="perm_blocked">Leja është e çaktivizuar për Halovyn. Hap Cilësimet, pastaj Lejet, dhe zgjidh Lejo.</string>
+    <string name="energy_room">Lëre muzikën të luajë në sfond</string>
+    <string name="d_energy_room">Hap cilësimet e baterisë për Halovyn. Zgjidh Pa kufizime ose hiq Halovyn nga optimizimi i baterisë që telefoni të mos e ndalojë muzikën me ekranin të fikur.</string>
 </resources>

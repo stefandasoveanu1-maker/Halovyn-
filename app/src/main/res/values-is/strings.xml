@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Bætir lögunum af þessum lista við röðina.</string>
     <string name="d_pl_delete_row">Eyðir þessum lista. Lögin haldast í símanum.</string>
     <string name="perm_blocked">Heimildin er óvirk fyrir Halovyn. Opnaðu Stillingar, síðan Heimildir, og veldu Leyfa.</string>
+    <string name="energy_room">Leyfa tónlist að spila í bakgrunni</string>
+    <string name="d_energy_room">Opnar rafhlöðustillingar Halovyn. Veldu Ótakmarkað eða fjarlægðu Halovyn úr rafhlöðusparnaði svo síminn stöðvi ekki tónlistina þegar slökkt er á skjánum.</string>
 </resources>

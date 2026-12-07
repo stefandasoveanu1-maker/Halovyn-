@@ -4477,17 +4477,51 @@ open class MainActivity : Activity() {
             openPage("menu:energy")
             return
         }
-        showNamed(getString(R.string.energy_menu), intArrayOf(R.string.cb_long, R.string.cb_show_bat, R.string.cb_show_ram, R.string.cb_save_draw), { which -> 
+        showNamed(getString(R.string.energy_menu), intArrayOf(R.string.cb_long, R.string.cb_show_bat, R.string.cb_show_ram, R.string.cb_save_draw, R.string.energy_room), { which -> 
     if (which == 0) {
         flipCheck(PrefKeys.LONG_TRACK, R.id.cb_long)
     } else if (which == 1) {
     flipCheck(PrefKeys.SHOW_BAT, R.id.cb_show_bat)
 } else if (which == 2) {
     flipCheck(PrefKeys.SHOW_RAM, R.id.cb_show_ram)
-} else {
+} else if (which == 3) {
     flipCheck(PrefKeys.SAVE_DRAW, R.id.cb_save_draw)
+} else {
+    openBatteryRoom()
 }
 })
+    }
+    // „Lasă muzica să meargă în fundal”: deschide setările de baterie ale telefonului pentru Halovyn
+    // (ordinea paginilor în BatteryRoom). Fără permisiunea sensibilă REQUEST_IGNORE_BATTERY_OPTIMIZATIONS:
+    // omul alege singur „Fără restricții”. O pagină lipsă sau blocată de ROM (Huawei fără Google,
+    // Android Go, tablete vechi, Samsung cu politici de firmă) trece la următoarea, fără cădere.
+    private fun openBatteryRoom() {
+        if (isFinishing() || isDestroyed()) {
+            return
+        }
+        var ignoring: Boolean = false
+        try {
+            var power: android.os.PowerManager? = getSystemService(POWER_SERVICE) as? android.os.PowerManager
+            ignoring = power != null && power.isIgnoringBatteryOptimizations(getPackageName())
+        } catch (ignored: RuntimeException) {
+        }
+        for (step in BatteryRoom.order(Build.VERSION.SDK_INT, ignoring)) {
+            try {
+                var page: Intent = if (step == BatteryRoom.DETAILS) {
+                    Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))
+                } else if (step == BatteryRoom.OPTIMIZE) {
+                    Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                } else {
+                    Intent(android.provider.Settings.ACTION_SETTINGS)
+                }
+                startActivity(page)
+                // Indicația rămâne pe ecran peste pagina din Setări: ce trebuie ales acolo.
+                Toast.makeText(this, R.string.d_energy_room, Toast.LENGTH_LONG).show()
+                return
+            } catch (ignored: RuntimeException) {
+            }
+        }
+        Toast.makeText(this, R.string.d_energy_room, Toast.LENGTH_LONG).show()
     }
     private fun endMenu() {
         if (!"menu:end".equals(pageName())) {

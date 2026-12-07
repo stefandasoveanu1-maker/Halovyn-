@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">Tar bort den här listan. Låtarna stannar på telefonen.</string>
     <string name="wizard_pick">Markera ett språk i listan. Listan är alfabetisk. Du kan ändra det senare från knappen Språk.</string>
     <string name="perm_blocked">Behörigheten är avstängd för Halovyn. Öppna Inställningar, sedan Behörigheter, och välj Tillåt.</string>
+    <string name="energy_room">Låt musiken spela i bakgrunden</string>
+    <string name="d_energy_room">Öppnar batteriinställningarna för Halovyn. Välj Obegränsad eller ta bort Halovyn från batterioptimering så att telefonen inte stoppar musiken när skärmen är av.</string>
 </resources>

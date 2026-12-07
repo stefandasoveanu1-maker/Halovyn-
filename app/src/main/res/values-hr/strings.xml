@@ -685,4 +685,6 @@
     <string name="d_pl_open_row">Dodaje pjesme s ovog popisa u red čekanja.</string>
     <string name="d_pl_delete_row">Briše ovaj popis. Pjesme ostaju na telefonu.</string>
     <string name="perm_blocked">Dopuštenje je isključeno za Halovyn. Otvorite Postavke, zatim Dopuštenja, i odaberite Dopusti.</string>
+    <string name="energy_room">Neka glazba svira u pozadini</string>
+    <string name="d_energy_room">Otvara postavke baterije za Halovyn. Odaberite Bez ograničenja ili uklonite Halovyn iz optimizacije baterije kako telefon ne bi zaustavio glazbu kad je zaslon isključen.</string>
 </resources>

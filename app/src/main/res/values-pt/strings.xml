@@ -685,4 +685,6 @@
     <string name="d_pl_delete_row">Exclui esta lista. As músicas ficam no telefone.</string>
     <string name="wizard_pick">Marque um idioma na lista. A lista é alfabética. Você pode alterá-lo posteriormente no botão Idioma.</string>
     <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Definições, depois Autorizações, e escolha Permitir.</string>
+    <string name="energy_room">Manter a música em segundo plano</string>
+    <string name="d_energy_room">Abre as definições de bateria do Halovyn. Escolha Sem restrições ou retire o Halovyn da otimização da bateria para que o telemóvel não pare a música com o ecrã desligado.</string>
 </resources>

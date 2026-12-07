@@ -225,6 +225,11 @@ class PlaybackService : Service() {
     private var sensitivity = 1.15f
     private var outroSent: Boolean = false
     private var restored: Boolean = false
+    // Motorul principal (LinePlay) a anunțat sfârșitul piesei prin serviciu (finished a numărat-o deja):
+    // trecerea automată care urmează la „Redă” nu o mai numără o dată.
+    private var lineEndSeen: Boolean = false
+    // Poziția de start dată motorului principal, verificată când i se află durata (-1 = nimic de verificat).
+    private var lineCheckAt: Int = -1
     private var problem = ""
     private var faultName = ""
     private var faultCode = ""
@@ -401,6 +406,9 @@ class PlaybackService : Service() {
     private val langWatch = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if ("lang".equals(key)) {
             this.handler.post({ this.syncTongue() })
+        } else if ("gap".equals(key) || "haltOnce".equals(key)) {
+            // Setări schimbate din ecran: motorul principal trebuie să știe dacă se oprește la capătul piesei.
+            this.handler.post({ this.syncLineEnd() })
         }
     }
     override fun getResources(): android.content.res.Resources {
@@ -880,11 +888,88 @@ class PlaybackService : Service() {
         this.problem = ""
         this.faultDetail = ""
     }
+    // O piesă e încărcată pe unul dintre motoare: DSD, AAC, motorul principal (LinePlay) sau MediaPlayer.
+    // Motorul principal redă MP3/FLAC/M4A/OGG/WAV, adică majoritatea pieselor: fără el aici, locul la
+    // care ai rămas și marcajele nu se salvau pentru aceste piese.
+    private fun engineLoaded(): Boolean {
+        return this.player != null || this.line != null && this.line!!.active() || this.aac != null && this.aac!!.active() || this.dsd != null && this.dsd!!.active()
+    }
+    // O piesă a pornit: ascultarea se numără acum, pe orice motor, dacă nu e aleasă numărarea la capăt.
+    private fun countStart() {
+        if (!this.prefs!!.getBoolean("countDone", false)) {
+            this.prefs!!.edit().putInt("plays", this.prefs!!.getInt("plays", 0) + 1).apply()
+        }
+    }
+    // Piesa curentă s-a terminat singură (nu a fost sărită).
+    private fun trackDone() {
+        if (this.prefs!!.getBoolean("countDone", false)) {
+            this.prefs!!.edit().putInt("plays", this.prefs!!.getInt("plays", 0) + 1).apply()
+        }
+        if (this.prefs!!.getBoolean("favDone", false)) {
+            this.rememberFavorite()
+        }
+    }
+    // Motorul principal trebuie să se oprească la capătul piesei, ca serviciul să poată opri redarea
+    // sau să lase o secundă de liniște; altfel trece singur, fără pauză, la piesa următoare.
+    private fun lineEndNeeded(): Boolean {
+        return this.sleepAfterTrack || this.prefs!!.getBoolean("haltOnce", false) || this.prefs!!.getBoolean("gap", false)
+    }
+    private fun syncLineEnd() {
+        if (this.gone || this.prefs == null || this.line == null) {
+            return
+        }
+        try {
+            this.line!!.stopAtEnd(this.lineEndNeeded())
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    // Poziția de start pe motorul principal: locul la care ai rămas („Continuă de unde ai rămas”) sau
+    // „Sari peste intro”, ca pe celelalte motoare. 0 = de la început sau de unde e deja piesa.
+    private fun lineStart(): Int {
+        this.lineCheckAt = -1
+        if (this.index < 0 || this.index >= this.tracks.size || this.line == null) {
+            return 0
+        }
+        var key: String = this.tracks.get(this.index).toString()
+        var atStart: Boolean = this.fromZero
+        var asked: Int = this.askedSeek
+        this.askedSeek = -1
+        if (asked < 0 && !atStart && key.equals(this.line!!.currentKey())) {
+            // Aceeași piesă e deja încărcată (lista s-a schimbat, reîncercare): rămâne unde e.
+            return 0
+        }
+        var saved: Int = this.prefs!!.getInt("pos:" + key, 0)
+        var resumeOn: Boolean = this.prefs!!.getBoolean("resume", true)
+        var at: Int = OpenHold.startAt(asked, saved, this.prefs!!.getInt("intro", 0), OpenHold.NO_DURATION, atStart, resumeOn)
+        this.restored = OpenHold.restores(asked, saved, OpenHold.NO_DURATION, atStart, resumeOn)
+        if (at <= 0) {
+            return 0
+        }
+        this.lineCheckAt = at
+        return at
+    }
+    // Durata se află abia după pregătire: dacă poziția de start nu mai încape (fișier scurtat,
+    // intro mai lung decât piesa), piesa pornește de la început.
+    private fun checkLineStart() {
+        if (this.lineCheckAt <= 0 || this.line == null || !this.line!!.active()) {
+            return
+        }
+        var duration: Int = this.line!!.duration()
+        if (duration <= 0) {
+            return
+        }
+        var at: Int = this.lineCheckAt
+        this.lineCheckAt = -1
+        if (!OpenHold.fits(at, duration)) {
+            this.restored = false
+            this.line!!.seekTo(0L)
+        }
+    }
     fun holdMark() {
         if (this.index < 0 || this.index >= this.tracks.size) {
             return
         }
-        if (!(this.player != null || this.aac != null && this.aac!!.active() || this.dsd != null && this.dsd!!.active())) {
+        if (!this.engineLoaded()) {
             return
         }
         var pos: Int = this.position()
@@ -905,6 +990,8 @@ class PlaybackService : Service() {
             this.dsd!!.seek(pos)
         } else if (this.aac != null && this.aac!!.active()) {
     this.aac!!.seek(pos)
+} else if (this.line != null && this.line!!.active()) {
+    this.line!!.seekTo((pos).toLong())
 } else if (this.player != null) {
     if (!this.seekPlayer(pos)) {
         return false
@@ -1466,17 +1553,19 @@ class PlaybackService : Service() {
             this.handler.removeCallbacks(this.loadWatch)
             if (this.line == null) {
                 this.line = LinePlay(this, object : LinePlay.Sink {
-    override fun moved(index: Int) {
-        this@PlaybackService.handler.post({ this@PlaybackService.onLineMove(index) })
+    override fun moved(index: Int, auto: Boolean) {
+        this@PlaybackService.handler.post({ this@PlaybackService.onLineMove(index, auto) })
     }
     override fun ended() {
         this@PlaybackService.handler.post({ 
     this@PlaybackService.endConsumed = false
+    this@PlaybackService.lineEndSeen = true
     this@PlaybackService.finished()
 })
     }
     override fun ready() {
         this@PlaybackService.handler.post({ 
+    this@PlaybackService.checkLineStart()
     this@PlaybackService.loading = false
     this@PlaybackService.attachVisualizer()
     this@PlaybackService.pushVolume()
@@ -1500,8 +1589,12 @@ class PlaybackService : Service() {
             }
             this.line!!.repeat(this.repeat)
             this.line!!.speed(this.speed)
-            this.line!!.sync(this.tracks, this.index, true, this.fromZero)
+            this.line!!.stopAtEnd(this.lineEndNeeded())
+            var startMs: Int = this.lineStart()
+            this.line!!.sync(this.tracks, this.index, true, this.fromZero, (startMs).toLong())
             this.fromZero = false
+            this.lineEndSeen = false
+            this.countStart()
             this.applyEffects()
             this.askFocus()
             this.armTick()
@@ -1534,7 +1627,33 @@ class PlaybackService : Service() {
             old.release()
         }
     }
-    private fun onLineMove(index: Int) {
+    private fun onLineMove(index: Int, auto: Boolean) {
+        var seen: Boolean = this.lineEndSeen
+        this.lineEndSeen = false
+        if (auto && index >= 0 && index < this.tracks.size) {
+            // Piesa s-a terminat și motorul principal a trecut singur la următoarea (sau a reluat-o la
+            // „Repetă piesa”), fără playIndex: facem aici ce se face la sfârșitul piesei pe celelalte motoare.
+            if (!seen) {
+                this.trackDone()
+            }
+            var old: Int = this.index
+            var edit: SharedPreferences.Editor = this.prefs!!.edit()
+            if (old >= 0 && old < this.tracks.size) {
+                // Piesa ascultată până la capăt nu se mai reia de la mijloc data viitoare.
+                edit.remove("pos:" + (this.tracks.get(old)).toString())
+                if (old != index) {
+                    this.history.add(old)
+                    if (this.history.size > 40) {
+                        this.history.removeAt(0)
+                    }
+                }
+            }
+            edit.remove("pos:" + (this.tracks.get(index)).toString())
+            edit.apply()
+            this.restored = false
+            this.lineCheckAt = -1
+            this.countStart()
+        }
         if (index < 0 || index >= this.tracks.size || index == this.index) {
             this.show(this.title())
             this.emit()
@@ -2028,9 +2147,7 @@ class PlaybackService : Service() {
         this.broken = 0
         this.sourceMiss = 0
         this.problem = ""
-        if (!this.prefs!!.getBoolean("countDone", false)) {
-            this.prefs!!.edit().putInt("plays", this.prefs!!.getInt("plays", 0) + 1).apply()
-        }
+        this.countStart()
         if (this.holdOpen) {
             // Pauză cerută cât se încărca piesa: rămâne pregătită, pe pauză, gata de „Redă”.
             this.loading = false
@@ -2377,6 +2494,7 @@ class PlaybackService : Service() {
         this.loading = false
         this.handler.removeCallbacks(this.loadWatch)
         this.clearFaultIfCurrent()
+        this.countStart()
         if (this.holdOpen) {
             // Pauză cerută cât se încărca piesa: decodorul rămâne pregătit, pe pauză.
             this.dsd!!.pause()
@@ -2442,6 +2560,7 @@ class PlaybackService : Service() {
         this.loading = false
         this.handler.removeCallbacks(this.loadWatch)
         this.clearFaultIfCurrent()
+        this.countStart()
         if (this.holdOpen) {
             // Pauză cerută cât se încărca piesa: decodorul rămâne pregătit, pe pauză.
             this.aac!!.pause()
@@ -2785,6 +2904,7 @@ class PlaybackService : Service() {
     fun sleep(minutes: Int) {
         this.sleepMinutes = minutes
         this.sleepAfterTrack = false
+        this.syncLineEnd()
         this.sleepGain = 1.0f
         this.handler.removeCallbacks(this.sleepTask)
         if (minutes > 0) {
@@ -2802,6 +2922,7 @@ class PlaybackService : Service() {
         this.pushVolume()
         if (this.prefs!!.getBoolean("sleepEnd", false) && this.isPlaying()) {
             this.sleepAfterTrack = true
+            this.syncLineEnd()
             this.emit()
             return
         }
@@ -3329,14 +3450,10 @@ class PlaybackService : Service() {
             return
         }
         this.endConsumed = true
-        if (this.prefs!!.getBoolean("countDone", false)) {
-            this.prefs!!.edit().putInt("plays", this.prefs!!.getInt("plays", 0) + 1).apply()
-        }
-        if (this.prefs!!.getBoolean("favDone", false)) {
-            this.rememberFavorite()
-        }
+        this.trackDone()
         if (this.sleepAfterTrack) {
             this.sleepAfterTrack = false
+            this.syncLineEnd()
             this.pause()
             return
         }
@@ -3345,17 +3462,27 @@ class PlaybackService : Service() {
             this.pause()
             return
         }
-        if (this.repeat == 2 && this.tracks.size <= 1 && this.index >= 0 && this.dsd != null && this.dsd!!.active()) {
+        // „Repetă piesa” reia piesa curentă și când lista are mai multe piese (înainte, doar la o singură piesă).
+        if (this.repeat == 2 && this.index >= 0 && this.line != null && this.line!!.active()) {
+            this.line!!.seekTo(0L)
+            this.startPlayer()
+            this.countStart()
+            return
+        }
+        if (this.repeat == 2 && this.index >= 0 && this.dsd != null && this.dsd!!.active()) {
             this.dsd!!.seek(0)
+            this.countStart()
             return
         }
-        if (this.repeat == 2 && this.tracks.size <= 1 && this.index >= 0 && this.aac != null && this.aac!!.active()) {
+        if (this.repeat == 2 && this.index >= 0 && this.aac != null && this.aac!!.active()) {
             this.aac!!.seek(0)
+            this.countStart()
             return
         }
-        if (this.repeat == 2 && this.tracks.size <= 1 && this.player != null && this.index >= 0) {
+        if (this.repeat == 2 && this.player != null && this.index >= 0) {
             this.player!!.seekTo(0)
             this.startPlayer()
+            this.countStart()
             return
         }
         var next: Int = NativeCore.after(this.index, this.tracks.size, if (this.repeat == 1) 1 else 0)
@@ -3762,6 +3889,11 @@ class PlaybackService : Service() {
         if (!this.isPlaying()) {
             return
         }
+        if (this.sleepAfterTrack || this.prefs!!.getBoolean("haltOnce", false)) {
+            // „Oprește după piesa curentă” sau temporizatorul care termină piesa: fără trecere lină
+            // în piesa următoare, ca oprirea să se facă la capătul piesei, pe orice motor.
+            return
+        }
         if (this.aac != null && this.aac!!.active()) {
             return
         }
@@ -3785,6 +3917,17 @@ class PlaybackService : Service() {
             this.ears(this.sleepGain)
             var gain: Float = (this.mixEars[0] + this.mixEars[1]) / 2f
             this.line!!.blend(next, window, gain, { this.handler.post({ 
+    // Trecerea lină s-a încheiat: piesa veche s-a terminat, cea nouă a început.
+    this.lineEndSeen = false
+    this.lineCheckAt = -1
+    this.trackDone()
+    if (this.index >= 0 && this.index != next) {
+        this.history.add(this.index)
+        if (this.history.size > 40) {
+            this.history.removeAt(0)
+        }
+    }
+    this.countStart()
     this.index = next
     this.lastPos = -1
     this.broken = 0
@@ -4447,7 +4590,7 @@ class PlaybackService : Service() {
         if (this.index < 0 || this.index >= this.tracks.size) {
             return
         }
-        if (!(this.player != null || this.aac != null && this.aac!!.active() || this.dsd != null && this.dsd!!.active())) {
+        if (!this.engineLoaded()) {
             return
         }
         var pos: Int = this.position()

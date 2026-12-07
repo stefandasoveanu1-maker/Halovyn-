@@ -31,6 +31,15 @@ object OpenHold {
         return -1
     }
 
+    // Motorul principal (ExoPlayer, pentru MP3/FLAC/M4A/OGG/WAV) află durata abia după pregătire, dar
+    // poziția de start i se dă de la deschidere: o alegem cu durata necunoscută (NO_DURATION) și o
+    // verificăm cu `fits` imediat ce durata e cunoscută (fișierul s-ar fi putut scurta între timp).
+    const val NO_DURATION: Int = Int.MAX_VALUE
+
+    fun fits(at: Int, duration: Int): Boolean {
+        return at <= 0 || duration <= 0 || at.toLong() + 3000L < duration.toLong()
+    }
+
     // Piesa continuă din poziția salvată (doar când omul n-a cerut altă poziție în timpul încărcării).
     fun restores(asked: Int, saved: Int, duration: Int, atStart: Boolean, resume: Boolean): Boolean {
         return asked < 0 && !atStart && resume && saved > 4000 && duration > saved + 3000

@@ -176,7 +176,8 @@ class PlaybackService : Service() {
     // Lista salvată se citește în fundal la pornire; până atunci nu scriem peste ea o listă goală.
     @Volatile
     private var queueReady: Boolean = false
-    private var playWhenRestored: Boolean = false
+    // Comanda (Redă / Următoarea / Anterioara) sosită înainte de citirea listei; vezi RestoreAsk.
+    private var restoreAsk: Int = RestoreAsk.NONE
     private var sessionMeta: String? = null
     // Ultima stare a sesiunii media trimisă sistemului (vezi pulseSession și SessionPace).
     private var sentState: Int = -1
@@ -493,19 +494,24 @@ class PlaybackService : Service() {
             this@PlaybackService.startPlayer()
         } else if (this@PlaybackService.index >= 0) {
     this@PlaybackService.playIndex(this@PlaybackService.index, false)
-} else if (!this@PlaybackService.queueReady) {
+} else {
     // „Play” din căști / ecranul de blocare înainte să se fi citit lista: pornim după citire.
-    this@PlaybackService.playWhenRestored = true
+    this@PlaybackService.askEarly(RestoreAsk.PLAY)
 }
     }
     override fun onPause() {
+        this@PlaybackService.askEarly(RestoreAsk.PAUSE)
         this@PlaybackService.pause()
     }
     override fun onSkipToNext() {
-        this@PlaybackService.next()
+        if (!this@PlaybackService.askEarly(RestoreAsk.NEXT)) {
+            this@PlaybackService.next()
+        }
     }
     override fun onSkipToPrevious() {
-        this@PlaybackService.previous()
+        if (!this@PlaybackService.askEarly(RestoreAsk.PREV)) {
+            this@PlaybackService.previous()
+        }
     }
     override fun onSeekTo(pos: Long) {
         if (this@PlaybackService.dsd != null && this@PlaybackService.dsd!!.active()) {
@@ -548,6 +554,18 @@ class PlaybackService : Service() {
     }
 })
     }
+    /**
+     * Dacă lista salvată încă se citește și nu e nimic de redat, păstrează comanda [asked] pentru
+     * după citire (vezi applyRestored) și întoarce true. Altfel comanda se face imediat.
+     * Rulează pe firul principal, ca și applyRestored, deci fără sincronizare.
+     */
+    private fun askEarly(asked: Int): Boolean {
+        if (this.queueReady || !this.tracks.isEmpty()) {
+            return false
+        }
+        this.restoreAsk = RestoreAsk.merge(this.restoreAsk, asked)
+        return asked != RestoreAsk.PAUSE
+    }
     override fun onBind(intent: Intent): IBinder {
         return this.binder
     }
@@ -557,10 +575,16 @@ class PlaybackService : Service() {
         try {
             val action = if (intent == null) null else intent.action
             if (ACTION_PAUSE.equals(action)) {
+                this.askEarly(RestoreAsk.PAUSE)
                 this.pause()
                 return 2
             }
+            // Butoanele din notificarea rămasă după ce sistemul a oprit procesul (sau din fereastra PiP)
+            // repornesc serviciul înainte de citirea listei: comanda se păstrează și se face după citire.
             if (ACTION_PLAY.equals(action)) {
+                if (this.askEarly(RestoreAsk.PLAY)) {
+                    return 2
+                }
                 this.show(this.title())
                 if (!this.isPlaying()) {
                     this.toggle()
@@ -568,11 +592,15 @@ class PlaybackService : Service() {
                 return 2
             }
             if (ACTION_NEXT.equals(action)) {
-                this.next()
+                if (!this.askEarly(RestoreAsk.NEXT)) {
+                    this.next()
+                }
                 return 2
             }
             if (ACTION_PREV.equals(action)) {
-                this.previous()
+                if (!this.askEarly(RestoreAsk.PREV)) {
+                    this.previous()
+                }
                 return 2
             }
         } catch (ignored: Throwable) {
@@ -4554,14 +4582,25 @@ class PlaybackService : Service() {
         this.queueReady = true
         try {
             this.saveQueue()
-            if (this.playWhenRestored && this.index >= 0 && !this.isPlaying()) {
-                this.playIndex(this.index, false)
+            var ask: Int = this.restoreAsk
+            this.restoreAsk = RestoreAsk.NONE
+            if (!this.isPlaying()) {
+                if (ask == RestoreAsk.NEXT) {
+                    this.next()
+                } else if (ask == RestoreAsk.PREV) {
+                    this.previous()
+                } else if (ask == RestoreAsk.PLAY) {
+                    var at: Int = RestoreAsk.playAt(this.index, this.tracks.size)
+                    if (at >= 0) {
+                        this.playIndex(at, false)
+                    }
+                }
             }
             this.show(this.title())
             this.emit()
         } catch (ignored: RuntimeException) {
         }
-        this.playWhenRestored = false
+        this.restoreAsk = RestoreAsk.NONE
     }
     private fun readSaved(): SavedQueue? {
         var fromFile: SavedQueue? = this.readSavedFile()

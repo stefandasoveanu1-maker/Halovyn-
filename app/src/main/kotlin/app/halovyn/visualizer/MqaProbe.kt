@@ -32,6 +32,10 @@ object MqaProbe {
         return false
         } catch (ignored: Exception) {
             return false
+        } catch (ignored: OutOfMemoryError) {
+            // Sonda rulează pe un fir separat (halovyn-mqa), fără altă plasă: pe telefoanele cu 1–2 GB RAM
+            // o alocare refuzată nu trebuie să închidă aplicația, ci doar să nu mai arate semnul MQA.
+            return false
         }
     }
     @JvmStatic private fun flac(channel: FileChannel): Boolean {

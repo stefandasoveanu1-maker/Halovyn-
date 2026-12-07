@@ -3043,9 +3043,14 @@ class PlaybackService : Service() {
         }
         var next: Int = NativeCore.after(this.index, this.tracks.size, if (this.repeat == 1) 1 else 0)
         this.fromZero = true
-        if (this.mixing) {
+        if (this.mixing && this.mixPlayer != null) {
             this.finishWaiting = true
             return
+        }
+        // Sursa piesei următoare încă se deschide (ex. Google Drive lent): renunțăm la trecerea lină
+        // și mergem mai departe normal, ca redarea să nu rămână oprită până răspunde sursa.
+        if (this.mixing) {
+            this.cancelMix(false)
         }
         if (next < 0) {
             var end: Int = EndQueue.action(this.prefs!!.getBoolean(PrefKeys.END_AGAIN, false), this.prefs!!.getBoolean(PrefKeys.END_REWIND, false), this.tracks.size)
@@ -3488,47 +3493,85 @@ class PlaybackService : Service() {
         }
         return sec * 1000
     }
+    // Deschide sursa piesei următoare pe un fir de fundal: pe Google Drive, cardul SD sau un stick USB
+    // openFileDescriptor poate dura secunde, iar pe firul principal ar produce „Aplicația nu răspunde”.
     private fun beginMix(next: Int) {
-        block7@ run {
-            this.mixing = true
-            var token: Int = ++this.mixToken
-            var incoming: MediaPlayer = MediaPlayer()
-            var fd: ParcelFileDescriptor? = null
-            try {
-                fd = this.getContentResolver().openFileDescriptor(this.tracks.get(next), "r")
-                if (fd == null) {
-                    throw IllegalStateException("no-fd")
-                }
-                incoming.setAudioAttributes(this.music())
-                var length: Long = fd.getStatSize()
-                if (length > (0).toLong()) {
-                    incoming.setDataSource(fd.getFileDescriptor(), 0, length)
-                } else {
-                    incoming.setDataSource(fd.getFileDescriptor())
-                }
-                var opened: ParcelFileDescriptor = fd
-                incoming.setOnPreparedListener({ mp -> this.handler.post({ this.rampMix(token, next, mp) }) })
-                incoming.setOnErrorListener({ mp, what, extra -> 
-    this.handler.post({ this.cancelMix(true) })
+        if (next < 0 || next >= this.tracks.size) {
+            return
+        }
+        this.mixing = true
+        var token: Int = ++this.mixToken
+        var uri: Uri = this.tracks.get(next)
+        var open: Thread = Thread({ 
+    var fd: ParcelFileDescriptor? = null
+    var length: Long = -1L
+    try {
+        fd = this@PlaybackService.getContentResolver().openFileDescriptor(uri, "r")
+        if (fd != null) {
+            length = fd.getStatSize()
+        }
+    } catch (ignored: Throwable) {
+        closeLoose(fd)
+        fd = null
+    }
+    var opened: ParcelFileDescriptor? = fd
+    var size: Long = length
+    if (!this@PlaybackService.handler.post({ this@PlaybackService.mixOpened(token, next, opened, size) })) {
+        closeLoose(opened)
+    }
+}, "halovyn-mix")
+        open.setDaemon(true)
+        try {
+            open.start()
+        } catch (failed: Throwable) {
+            this.cancelMix(true)
+        }
+    }
+    private fun mixOpened(token: Int, next: Int, fd: ParcelFileDescriptor?, length: Long) {
+        if (token != this.mixToken) {
+            closeLoose(fd)
+            return
+        }
+        if (fd == null || this.player == null) {
+            closeLoose(fd)
+            this.cancelMix(true)
+            return
+        }
+        var incoming: MediaPlayer? = null
+        try {
+            incoming = MediaPlayer()
+            incoming.setAudioAttributes(this.music())
+            if (length > 0L) {
+                incoming.setDataSource(fd.getFileDescriptor(), 0, length)
+            } else {
+                incoming.setDataSource(fd.getFileDescriptor())
+            }
+            var ready: MediaPlayer = incoming
+            ready.setOnPreparedListener({ mp -> this.handler.post({ this.rampMix(token, next, mp) }) })
+            ready.setOnErrorListener({ mp, what, extra -> 
+    this.handler.post({ 
+    if (token == this.mixToken) {
+        this.cancelMix(true)
+    }
+})
     return@setOnErrorListener true
 })
-                incoming.prepareAsync()
-                this.mixPlayer = incoming
-                this.mixFd = opened
-            } catch (ignored: Exception) {
-                this.mixing = false
+            this.mixPlayer = ready
+            this.mixFd = fd
+            ready.prepareAsync()
+        } catch (ignored: Exception) {
+            if (this.mixPlayer === incoming) {
+                this.mixPlayer = null
+                this.mixFd = null
+            }
+            if (incoming != null) {
                 try {
                     incoming.release()
                 } catch (runtimeException: RuntimeException) {
                 }
-                if (fd == null) {
-                    return
-                }
-                try {
-                    fd.close()
-                } catch (exception: Exception) {
-                }
             }
+            closeLoose(fd)
+            this.cancelMix(true)
         }
     }
     private fun rampMix(token: Int, next: Int, incoming: MediaPlayer) {

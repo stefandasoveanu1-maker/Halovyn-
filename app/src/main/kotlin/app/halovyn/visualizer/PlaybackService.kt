@@ -324,9 +324,8 @@ class PlaybackService : Service() {
             if (code.equals(this.tongue)) {
                 return
             }
-            var config: android.content.res.Configuration = android.content.res.Configuration(super.getResources().getConfiguration())
-            config.setLocale(Locale.forLanguageTag(code))
-            this.words = this.createConfigurationContext(config).getResources()
+            // Doar limba (vezi TongueConfig): densitatea și restul urmează telefonul, și după schimbări.
+            this.words = this.createConfigurationContext(TongueConfig.of(Locale.forLanguageTag(code), false)).getResources()
             this.tongue = code
         } catch (ignored: Throwable) {
             return
@@ -351,9 +350,7 @@ class PlaybackService : Service() {
             var saved: SharedPreferences = newBase.getSharedPreferences("halovyn", 0)
             var code: String = Langs.current(saved.getString("lang", ""))
             this.tongue = code
-            var config: android.content.res.Configuration = android.content.res.Configuration(newBase.getResources().getConfiguration())
-            config.setLocale(Locale.forLanguageTag(code))
-            super.attachBaseContext(newBase.createConfigurationContext(config))
+            super.attachBaseContext(newBase.createConfigurationContext(TongueConfig.of(Locale.forLanguageTag(code), false)))
         } catch (ignored: Throwable) {
             super.attachBaseContext(newBase)
         }

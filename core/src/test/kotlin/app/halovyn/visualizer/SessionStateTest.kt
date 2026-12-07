@@ -407,6 +407,7 @@ object SessionStateTest {
         GrantTrimTest.main(args)
         SessionPaceTest.main(args)
         KeyShortTest.main(args)
+        ListStoreTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

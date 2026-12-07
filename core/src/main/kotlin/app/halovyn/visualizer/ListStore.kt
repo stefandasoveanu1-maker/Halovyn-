@@ -1,0 +1,49 @@
+package app.halovyn.visualizer
+
+/**
+ * Favoritele, playlisturile și lista păstrată („Păstrează lista”) stau într-un fișier de setări
+ * separat (halovyn_lists.xml), nu în halovyn.xml.
+ *
+ * halovyn.xml e citit întreg pe firul principal la fiecare deschidere (limba din attachBaseContext,
+ * setările din onCreate), iar fiecare setare mică schimbată (culoare, mod, volum) îl rescrie întreg.
+ * Cu mii de adrese de piese în el (lista păstrată nu are limită), fișierul ajungea la câțiva MB:
+ * pornire lentă și „Aplicația nu răspunde” la onPause/onStop, unde Android așteaptă scrierea,
+ * mai ales pe telefoanele lente pe 32 de biți, cu 1–2 GB RAM și memorie eMMC.
+ */
+object ListStore {
+    const val FILE = "halovyn_lists"
+
+    /** Cheile mutate din halovyn.xml. „kept” și „keptNames” se scriu mereu împreună. */
+    @JvmField val KEYS: Array<String> = arrayOf("favs", "kept", "keptNames", "lists")
+
+    /**
+     * Ce se copiază din fișierul vechi în cel nou: doar cheile care sunt în cel vechi și lipsesc
+     * din cel nou. O valoare scrisă deja în fișierul nou (după o migrare întreruptă sau o schimbare
+     * făcută între timp) nu e niciodată înlocuită cu cea veche.
+     */
+    @JvmStatic fun toCopy(inOld: (String) -> Boolean, inNew: (String) -> Boolean): List<String> {
+        val out = ArrayList<String>()
+        for (key in KEYS) {
+            if (inOld(key) && !inNew(key)) {
+                out.add(key)
+            }
+        }
+        return out
+    }
+
+    /** Ce se șterge din fișierul vechi după ce copierea a reușit: toate cheile mutate găsite acolo. */
+    @JvmStatic fun toDrop(inOld: (String) -> Boolean): List<String> {
+        val out = ArrayList<String>()
+        for (key in KEYS) {
+            if (inOld(key)) {
+                out.add(key)
+            }
+        }
+        return out
+    }
+
+    /** Citirea unei chei: fișierul nou are întâietate; până la migrare valoarea vine din cel vechi. */
+    @JvmStatic fun <T> pick(inNew: Boolean, fromNew: () -> T, fromOld: () -> T): T {
+        return if (inNew) fromNew() else fromOld()
+    }
+}

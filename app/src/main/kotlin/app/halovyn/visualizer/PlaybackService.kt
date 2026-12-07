@@ -1948,7 +1948,7 @@ class PlaybackService : Service() {
         fd = this@PlaybackService.getContentResolver().openFileDescriptor(uri, "r")
         if (fd != null) {
             var head: ByteArray = ByteArray(128)
-            var n: Int = java.io.FileInputStream(fd.getFileDescriptor()).read(head)
+            var n: Int = HeadFill.fill(java.io.FileInputStream(fd.getFileDescriptor()), head)
             var info: HiRes.Info = HiRes.read(head, n)
             rate = info.rate
             bits = info.bits
@@ -2234,7 +2234,7 @@ class PlaybackService : Service() {
             if (fd != null) {
                 var head: ByteArray = ByteArray(8192)
                 var `in`: FileInputStream = FileInputStream(fd.getFileDescriptor())
-                var n: Int = `in`.read(head)
+                var n: Int = HeadFill.fill(`in`, head)
                 tagged = GenreRead.titleId3(head, n)
                 pub = GenreRead.publisherId3(head, n)
                 if (genreOn) {
@@ -2256,7 +2256,7 @@ class PlaybackService : Service() {
                     if (want >= 32 && (line.isEmpty() || tool.isEmpty())) {
                         `in`.getChannel().position(size - (want).toLong())
                         var tail: ByteArray = ByteArray(want)
-                        var got: Int = `in`.read(tail)
+                        var got: Int = HeadFill.fill(`in`, tail)
                         if (line.isEmpty()) {
                             line = GenreRead.fromApe(tail, got)
                         }
@@ -2276,12 +2276,12 @@ class PlaybackService : Service() {
                         var wide: Int = if (size > (65536).toLong()) 65536 else (size).toInt()
                         var more: ByteArray = ByteArray(wide)
                         `in`.getChannel().position(0)
-                        var got: Int = `in`.read(more)
+                        var got: Int = HeadFill.fill(`in`, more)
                         line = GenreRead.fromMp4(more, got)
                         tool = GenreRead.toolMp4(more, got)
                         if (line.isEmpty() || tool.isEmpty()) {
                             `in`.getChannel().position(size - (wide).toLong())
-                            got = `in`.read(more)
+                            got = HeadFill.fill(`in`, more)
                             if (line.isEmpty()) {
                                 line = GenreRead.fromMp4(more, got)
                             }

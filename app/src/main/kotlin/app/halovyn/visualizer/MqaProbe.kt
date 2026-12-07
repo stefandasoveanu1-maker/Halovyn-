@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import java.io.FileInputStream
-import java.nio.ByteBuffer
 import java.nio.charset.StandardCharsets
 import java.nio.channels.FileChannel
 
@@ -18,7 +17,7 @@ object MqaProbe {
                 FileInputStream(fd.getFileDescriptor())?.use { stream ->
                         var channel: FileChannel = stream.getChannel()
                         var mark: ByteArray = ByteArray(12)
-                        if (channel.read(ByteBuffer.wrap(mark)) < 12) {
+                        if (HeadFill.fill(channel, mark) < 12) {
                             return false
                         }
                         if ((mark[0]).toInt() == ('f').code && (mark[1]).toInt() == ('L').code && (mark[2]).toInt() == ('a').code && (mark[3]).toInt() == ('C').code) {
@@ -96,12 +95,6 @@ object MqaProbe {
         return false
     }
     @JvmStatic private fun read(channel: FileChannel, dest: ByteArray): Boolean {
-        var buffer: ByteBuffer = ByteBuffer.wrap(dest)
-        while (buffer.hasRemaining()) {
-            if (channel.read(buffer) < 0) {
-                return false
-            }
-        }
-        return true
+        return HeadFill.exact(channel, dest)
     }
 }

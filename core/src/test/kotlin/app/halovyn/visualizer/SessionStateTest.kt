@@ -423,8 +423,14 @@ object SessionStateTest {
         })
         cancel.start()
         check(!StopWait.after(stuck, flag, 5000L), "anulat in asteptare")
+        // stop() de pe firul principal nu așteaptă: un fir viu își eliberează singur resursele.
+        var started: Long = System.nanoTime()
+        check(!StopWait.releaseNow(stuck), "fir viu: eliberează firul")
+        check(System.nanoTime() - started < 50_000_000L, "fara asteptare pe firul principal")
+        check(StopWait.releaseNow(null) && StopWait.releaseNow(quick), "fara fir viu: eliberare pe loc")
         gate.countDown()
         stuck.join(1000)
+        check(StopWait.releaseNow(stuck), "fir terminat")
         cancel.join(1000)
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {

@@ -189,7 +189,8 @@ open class MainActivity : Activity() {
             var active: Boolean = micOn || (player != null && player!!.isPlaying())
             if (wave != null) {
                 var denied: String = getString(R.string.wave_denied)
-                var idleScreen: Boolean = !active && (player == null || player!!.count() == 0)
+                var idleScreen: Boolean = WaveHint.blank(active, micOn, if (player == null) -1 else player!!.count())
+                syncEmpty(idleScreen)
                 var hint: String = if (idleScreen) "" else WaveHint.pick(active, captureDenied, getString(R.string.wave_idle), denied, denied)
                 if (!hint.equals(wave!!.hint)) {
                     wave!!.hint = hint
@@ -3587,10 +3588,19 @@ open class MainActivity : Activity() {
         }
         record.release()
     }
+    private fun syncEmpty(blank: Boolean) {
+        var view: TextView = empty ?: return
+        var want: Int = if (blank) View.VISIBLE else View.GONE
+        if (view.getVisibility() != want) {
+            view.setVisibility(want)
+        }
+    }
     private fun render() {
         if (player == null || title == null || empty == null) {
             return
         }
+        // Înaintea restului: o excepție mai jos nu mai poate lăsa textul de ecran gol peste vizualizator.
+        syncEmpty(WaveHint.blank(micOn || player!!.isPlaying(), micOn, player!!.count()))
         try {
             var starting: Boolean = player!!.phase() == 1 && !player!!.isPlaying()
             var playing: Boolean = player!!.isPlaying()
@@ -3607,7 +3617,6 @@ open class MainActivity : Activity() {
             }
             noteTrack()
             markPlaying()
-            empty!!.setVisibility(if (!micOn && player!!.count() == 0) View.VISIBLE else View.GONE)
             var repeat: Int = player!!.repeatMode()
             var repeatButton: Button? = findViewById(R.id.repeat)
             if (repeatButton != null) {

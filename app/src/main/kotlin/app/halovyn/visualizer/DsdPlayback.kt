@@ -176,18 +176,15 @@ class DsdPlayback {
             } catch (ignored: RuntimeException) {
             }
         }
+        // Fără join() pe firul principal: firul își vede oprirea și își eliberează singur resursele,
+        // iar firul următoarei piese îl așteaptă în fundal (StopWait.after).
         if (running != null) {
             running.interrupt()
-            try {
-                running.join(400)
-            } catch (ignored: InterruptedException) {
-                Thread.currentThread().interrupt()
-            }
         }
         thread = null
         active = false
         // Firul încă activ își eliberează singur resursele când iese.
-        if (running == null || !running.isAlive()) {
+        if (StopWait.releaseNow(running)) {
             release()
         }
     }

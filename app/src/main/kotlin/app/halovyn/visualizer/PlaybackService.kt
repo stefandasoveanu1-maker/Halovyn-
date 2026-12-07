@@ -4083,7 +4083,7 @@ class PlaybackService : Service() {
         } else if (this.player != null) {
     session = this.player!!.getAudioSessionId()
 }
-        if (session == 0) {
+        if (session == 0 || !this.captureAllowed()) {
             return
         }
         try {
@@ -4104,6 +4104,20 @@ class PlaybackService : Service() {
             }
         } catch (ignored: RuntimeException) {
             this.releaseVisualizer()
+        }
+    }
+    /**
+     * Visualizer cere permisiunea de microfon (RECORD_AUDIO) pe toate versiunile de Android.
+     * Fără ea, crearea lui face degeaba un apel către serverul audio de pe firul principal, care
+     * eșuează mereu cu excepție (la fiecare piesă, trecere lină și revenire în aplicație). De la
+     * versiunea în care microfonul nu mai e cerut la deschidere, așa e la mulți utilizatori.
+     * Verificarea permisiunii e locală și ieftină, deci o facem înainte.
+     */
+    private fun captureAllowed(): Boolean {
+        try {
+            return this.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        } catch (ignored: RuntimeException) {
+            return true
         }
     }
     private fun readFft(fft: ByteArray?, samplingRate: Int) {

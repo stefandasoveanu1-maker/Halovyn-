@@ -1497,15 +1497,7 @@ class PlaybackService : Service() {
             if (this.aac != null) {
                 this.aac!!.stop()
             }
-            try {
-                kept!!.reset()
-            } catch (bad: RuntimeException) {
-                try {
-                    kept!!.release()
-                } catch (ignored: RuntimeException) {
-                }
-                kept = null
-            }
+            // reset() se face pe firul de deschidere, nu aici pe firul principal.
             this.closeSource()
         } else {
             this.releasePlayer()
@@ -1522,6 +1514,16 @@ class PlaybackService : Service() {
         var miss: Int = this.sourceMiss
         var songName: String = label
         var open: Thread = Thread({ 
+    if (reuse != null) {
+        try {
+            reuse!!.reset()
+        } catch (bad: RuntimeException) {
+            dropLater(reuse, false)
+            reuse = null
+        }
+    }
+    // Telefoanele cu puține decodoare: playerul vechi se eliberează înainte să-l creăm pe cel nou.
+    drops.settle(DROP_WAIT_MS)
     var dsd: Boolean = dsdName && DsdProbe.likely(this@PlaybackService as Context, track)
     var path: String = ""
     var fd: ParcelFileDescriptor? = null
@@ -1559,22 +1561,12 @@ class PlaybackService : Service() {
         var fd = fdIn
         if (token != this.playGeneration) {
             closeLoose(fd)
-            if (kept != null) {
-                try {
-                    kept.release()
-                } catch (ignored: RuntimeException) {
-                }
-            }
+            dropLater(kept, false)
             return
         }
         if (dsdFile && this.startDsd(token)) {
             closeLoose(fd)
-            if (kept != null) {
-                try {
-                    kept.release()
-                } catch (ignored: RuntimeException) {
-                }
-            }
+            dropLater(kept, false)
             this.handler.removeCallbacks(this.loadWatch)
             return
         }
@@ -3503,6 +3495,7 @@ class PlaybackService : Service() {
         var token: Int = ++this.mixToken
         var uri: Uri = this.tracks.get(next)
         var open: Thread = Thread({ 
+    drops.settle(DROP_WAIT_MS)
     var fd: ParcelFileDescriptor? = null
     var length: Long = -1L
     try {
@@ -3650,14 +3643,7 @@ class PlaybackService : Service() {
         this.handler.post({ 
     this.mixHandoff = false
 })
-        if (old != null) {
-            try {
-                old.setOnCompletionListener(null)
-                old.setOnErrorListener(null)
-                old.release()
-            } catch (runtimeException: RuntimeException) {
-            }
-        }
+        dropLater(old, false)
         if (this.speed != 1.0f) {
             this.applySpeed()
         }
@@ -3676,12 +3662,7 @@ class PlaybackService : Service() {
         this.mixing = false
         var extra: MediaPlayer? = this.mixPlayer
         this.mixPlayer = null
-        if (extra != null) {
-            try {
-                extra.release()
-            } catch (runtimeException: RuntimeException) {
-            }
-        }
+        dropLater(extra, false)
         if (this.mixFd != null) {
             try {
                 this.mixFd!!.close()
@@ -4711,16 +4692,7 @@ class PlaybackService : Service() {
         this.releaseEffects()
         var old: MediaPlayer? = this.player
         this.player = null
-        if (old != null) {
-            try {
-                old.reset()
-            } catch (runtimeException: RuntimeException) {
-            }
-            try {
-                old.release()
-            } catch (runtimeException: RuntimeException) {
-            }
-        }
+        dropLater(old, true)
         this.closeSource()
     }
     private fun closeSource() {
@@ -4880,6 +4852,43 @@ class PlaybackService : Service() {
         private const val CHANNEL = "halovyn.play"
         private const val NOTE = 7
         private val LOG96 = (Math.log(96.0)).toFloat()
+        // Un singur fir pentru tot procesul: și un serviciu recreat așteaptă eliberările celui vechi.
+        private val drops: SerialDrop = SerialDrop("halovyn-elibereaza")
+        // Cât așteaptă firul de deschidere eliberarea playerelor vechi înainte de a crea unul nou.
+        private const val DROP_WAIT_MS = 1500L
+        // MediaPlayer.reset()/release() pot dura sute de milisecunde pe telefoanele MediaTek/Unisoc
+        // (Tecno, Infinix, itel, Blackview, Doogee, Oukitel, Ulefone) și pe cele vechi pe 32 de biți,
+        // iar pe firul principal produceau sacadări și „Aplicația nu răspunde” la schimbarea piesei.
+        // Playerul predat aici nu mai este folosit de nimeni altcineva.
+        @JvmStatic private fun dropLater(old: MediaPlayer?, reset: Boolean) {
+            if (old == null) {
+                return
+            }
+            try {
+                old.setOnCompletionListener(null)
+                old.setOnErrorListener(null)
+                old.setOnPreparedListener(null)
+                old.setOnInfoListener(null)
+            } catch (ignored: RuntimeException) {
+            }
+            try {
+                // Liniște imediată (doar setează volumul pistei, nu așteaptă decodorul).
+                old.setVolume(0f, 0f)
+            } catch (ignored: RuntimeException) {
+            }
+            drops.later(Runnable {
+                if (reset) {
+                    try {
+                        old.reset()
+                    } catch (ignored: RuntimeException) {
+                    }
+                }
+                try {
+                    old.release()
+                } catch (ignored: RuntimeException) {
+                }
+            })
+        }
         @JvmStatic private fun closeLoose(fd: ParcelFileDescriptor?) {
             if (fd == null) {
                 return

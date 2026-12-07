@@ -386,6 +386,7 @@ object SessionStateTest {
         NullSafeTest.main(args)
         PcmDownTest.main(args)
         SaveLatestTest.main(args)
+        SerialDropTest.main(args)
         SongTrimTest.main(args)
         SongPumpTest.main(args)
         HintWrapTest.main(args)

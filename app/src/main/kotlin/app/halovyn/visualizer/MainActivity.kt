@@ -1196,7 +1196,7 @@ open class MainActivity : Activity() {
     ui.post(batteryTick!!)
 })
         bindCheck(R.id.cb_voice, "voiceCmd")
-        bindCheck(R.id.cb_voice_gesture, "voiceGesture", { checked -> applyVoiceGesture() })
+        bindCheck(R.id.cb_voice_gesture, "voiceGesture", { checked -> applyVoiceGesture(checked) })
         bindCheck(R.id.cb_note_actions, "noteActions", { checked -> 
     if (player != null) {
         player!!.refreshNote()
@@ -3390,6 +3390,11 @@ open class MainActivity : Activity() {
         // Refuz definitiv („Nu mai întreba” sau al doilea refuz pe Android 11+): sistemul nu mai
         // arată fereastra, deci oferim drumul spre setările aplicației în locul mesajului obișnuit.
         permitBlocked = request != NOTES && noteRefusal(permissions, results)
+        if (PermitGate.cancelled(results.size)) {
+            // Cerere anulată de sistem (fereastră întreruptă, ferestre multiple, HyperOS/One UI care o
+            // închid la schimbarea ecranului): nu e un refuz, deci nu oprim opțiunea și nu arătăm mesaj.
+            return
+        }
         if (request == MIC) {
             if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
                 startMic()
@@ -3427,6 +3432,9 @@ open class MainActivity : Activity() {
             if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
                 applyVoiceGesture()
             } else {
+                // Refuzat: oprim și setarea salvată, nu doar bifa (care lipsește când pagina de setări
+                // nu e încărcată), ca să nu se ceară din nou microfonul la fiecare deschidere.
+                prefs!!.edit().putBoolean("voiceGesture", false).apply()
                 var voiceBox: CompoundButton? = findViewById(R.id.cb_voice_gesture)
                 if (voiceBox != null) {
                     voiceBox.setChecked(false)
@@ -3784,7 +3792,10 @@ open class MainActivity : Activity() {
 } else if (which == 10) {
     flipCheck("noteActions", R.id.cb_note_actions)
 } else if (which == 11) {
-    flipCheck("voiceGesture", R.id.cb_voice_gesture)
+    // Fără pagina de setări încărcată nu există bifa care să pornească gestul: îl pornim de aici.
+    if (!flipCheck("voiceGesture", R.id.cb_voice_gesture)) {
+        applyVoiceGesture(true)
+    }
 } else if (which == 12) {
     flipCheck("hapticSkip", R.id.cb_haptic)
 } else if (which == 13) {
@@ -3936,7 +3947,14 @@ open class MainActivity : Activity() {
         panel.setCornerRadii(floatArrayOf((dp(28)).toFloat(), (dp(28)).toFloat(), (dp(28)).toFloat(), (dp(28)).toFloat(), (0).toFloat(), (0).toFloat(), (0).toFloat(), (0).toFloat()))
         playerBox.setBackground(panel)
     }
+    // Gestul vocal pornește singur la revenirea în aplicație doar dacă microfonul e deja permis.
+    // Fereastra de permisiune apare numai când omul pornește opțiunea (ask = true), nu la fiecare
+    // deschidere: altfel, după ce Android 11+ retrage singur permisiunile aplicațiilor nefolosite
+    // sau după un refuz definitiv, prima deschidere (și fiecare după ea) începea cu o fereastră.
     private fun applyVoiceGesture() {
+        applyVoiceGesture(false)
+    }
+    private fun applyVoiceGesture(ask: Boolean) {
         if (!prefs!!.getBoolean("voiceGesture", false) || isPage() || micOn) {
             stopVoiceGesture()
             return
@@ -3944,8 +3962,11 @@ open class MainActivity : Activity() {
         if (voiceHold) {
             return
         }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), GESTURE)
+        var allowed: Boolean = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        if (!allowed) {
+            if (PermitGate.askNow(ask, allowed)) {
+                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), GESTURE)
+            }
             return
         }
         var rate: Int = 8000
@@ -4463,14 +4484,17 @@ open class MainActivity : Activity() {
 }
 })
     }
-    private fun flipCheck(key: String, id: Int) {
+    // Întoarce true dacă bifa din setări a preluat schimbarea (și i-a rulat efectul), false dacă
+    // s-a schimbat doar setarea salvată.
+    private fun flipCheck(key: String, id: Int): Boolean {
         var next: Boolean = !prefs!!.getBoolean(key, false)
         var box: CompoundButton? = findViewById(id)
         if (box == null) {
             prefs!!.edit().putBoolean(key, next).apply()
-            return
+            return false
         }
         box.setChecked(next)
+        return true
     }
     private fun noteGc(level: Int, now: Long, used: Long, max: Long): Long {
         return used

@@ -28,6 +28,21 @@ object PermitGate {
         return sdk < DISMISSABLE_FROM || deniedBefore
     }
 
+    /**
+     * O permisiune se cere doar la o acțiune a omului (a pornit opțiunea, a apăsat butonul), niciodată
+     * singură la deschiderea aplicației: Android 11+ retrage permisiunile aplicațiilor nefolosite,
+     * iar o fereastră care apare la fiecare pornire (sau mesajul „mergi în Setări” după un refuz
+     * definitiv) e o capcană la prima deschidere după actualizare.
+     */
+    @JvmStatic fun askNow(fromUser: Boolean, granted: Boolean): Boolean {
+        return fromUser && !granted
+    }
+
+    /** Lista de răspunsuri goală înseamnă cerere anulată de sistem, nu refuz. */
+    @JvmStatic fun cancelled(answers: Int): Boolean {
+        return answers <= 0
+    }
+
     /** Cheia din setări pentru „a mai fost refuzată”, fără caractere ciudate (ex. „android.permission.X”). */
     @JvmStatic fun key(permission: String?): String {
         val name: String = permission ?: ""

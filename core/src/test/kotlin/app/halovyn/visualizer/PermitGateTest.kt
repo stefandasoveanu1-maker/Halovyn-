@@ -17,6 +17,13 @@ object PermitGateTest {
         check(PermitGate.key("android.permission.READ_MEDIA_AUDIO") == "denied_READ_MEDIA_AUDIO", "cheie muzica")
         check(PermitGate.key(null) == "denied_", "cheie null")
         check(PermitGate.key("X") == "denied_X", "cheie fara punct")
+        check(!PermitGate.askNow(false, false), "la deschidere nu se cere singura")
+        check(PermitGate.askNow(true, false), "omul a pornit optiunea: se cere")
+        check(!PermitGate.askNow(true, true), "deja acordata: nu se cere")
+        check(!PermitGate.askNow(false, true), "deja acordata la deschidere")
+        check(PermitGate.cancelled(0), "raspuns gol = anulata")
+        check(PermitGate.cancelled(-1), "numar negativ = anulata")
+        check(!PermitGate.cancelled(1), "un raspuns = nu e anulata")
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {
         if (!ok) {

@@ -391,6 +391,7 @@ object SessionStateTest {
         SongPumpTest.main(args)
         HintWrapTest.main(args)
         QueueRestoreTest.main(args)
+        QueueSnapTest.main(args)
         FaultLogTest.main(args)
         BarPadTest.main(args)
         TongueWordsTest.main(args)

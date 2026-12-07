@@ -86,7 +86,11 @@ class PlaybackService : Service() {
         t.setDaemon(true)
         t
     })
-    private val queueSave = SaveLatest<String>()
+    private val queueSave = SaveLatest<QueueDraft>()
+    // Numărul ultimei copii a listei; cea scrisă pe disc nu e niciodată înlocuită de una mai veche.
+    private var queueSeq: Long = 0L
+    // Ultima listă scrisă pe disc; se citește și se schimbă doar sub queueLock.
+    private var writtenQueue: QueueSnap? = null
     private val queueLock = Any()
     // Lista salvată se citește în fundal la pornire; până atunci nu scriem peste ea o listă goală.
     @Volatile
@@ -143,7 +147,6 @@ class PlaybackService : Service() {
     private val faults = FaultLog()
     // Devine true când utilizatorul golește lista de erori sau apare una nouă înainte de citirea de pe disc.
     private var faultsTouched = false
-    private var savedQueue = ""
     private var shownTitle = ""
     private var shownPlaying: Boolean = false
     private var channelReady: Boolean = false
@@ -4109,23 +4112,14 @@ class PlaybackService : Service() {
             } catch (ignored: RuntimeException) {
             }
         }
-        var array: JSONArray = JSONArray()
-        var savedNames: JSONArray = JSONArray()
-        for (i in 0 until this.tracks.size) {
-            array.put(this.tracks.get(i).toString() as Any)
-            savedNames.put(this.names.get(i) as Any)
-        }
-        var stamp: String = (array).toString() + "\n" + (savedNames).toString() + "\n" + (this.index).toString()
         if (!this.tracks.isEmpty()) {
             this.undoTracks.clear()
             this.undoNames.clear()
         }
-        if (stamp.equals(this.savedQueue)) {
-            return
-        }
-        this.savedQueue = stamp
-        var payload: String = "{\"u\":" + array.toString() + ",\"n\":" + savedNames.toString() + ",\"i\":" + this.index + "}"
-        if (!this.queueSave.offer(payload)) {
+        // Pe firul principal doar copiem listele; JSON-ul și compararea se fac pe firul de scriere.
+        this.queueSeq++
+        var draft: QueueDraft = QueueDraft(ArrayList(this.tracks), ArrayList(this.names), this.index, this.queueSeq)
+        if (!this.queueSave.offer(draft)) {
             return
         }
         try {
@@ -4134,12 +4128,44 @@ class PlaybackService : Service() {
             // Serviciul se închide: onDestroy scrie lista sincron.
         }
     }
+    // Rulează pe firul saveWork (și o dată, sincron, în onDestroy).
     private fun flushQueue() {
-        var payload: String? = this.queueSave.take()
-        if (payload == null) {
+        var draft: QueueDraft? = this.queueSave.take()
+        if (draft == null) {
             return
         }
-        if (this.writeQueueFile(payload)) {
+        var snap: QueueSnap
+        var payload: String
+        try {
+            var keys: ArrayList<String> = ArrayList(draft.tracks.size)
+            for (uri in draft.tracks) {
+                keys.add(uri.toString())
+            }
+            snap = QueueSnap(keys, draft.names, draft.index, draft.seq)
+            synchronized(this.queueLock) {
+                if (snap.sameAs(this.writtenQueue)) {
+                    return
+                }
+            }
+            payload = snap.json()
+        } catch (ignored: RuntimeException) {
+            return
+        } catch (ignored: OutOfMemoryError) {
+            return
+        }
+        var written: Boolean = false
+        synchronized(this.queueLock) {
+            var last: QueueSnap? = this.writtenQueue
+            if (last != null && last.seq > snap.seq) {
+                // Între timp s-a scris o versiune mai nouă (ex. onDestroy în paralel cu firul de scriere).
+                return
+            }
+            written = this.writeQueueFile(payload)
+            if (written) {
+                this.writtenQueue = snap
+            }
+        }
+        if (written) {
             this.dropOldQueuePrefs()
         }
     }
@@ -4185,6 +4211,7 @@ class PlaybackService : Service() {
         }
     }
     private class SavedQueue(val tracks: ArrayList<Uri>, val names: ArrayList<String>, val index: Int)
+    private class QueueDraft(val tracks: ArrayList<Uri>, val names: ArrayList<String>, val index: Int, val seq: Long)
     // Citirea listei salvate (fișier + nume lipsă din MediaStore / Google Drive / card SD) rula pe firul
     // principal la pornire; la liste mari sau după o actualizare din Play bloca aplicația („nu răspunde”).
     private fun restoreLater() {

@@ -18,7 +18,7 @@ object AacProbe {
                     return false
                 }
                 var `in`: FileInputStream = FileInputStream(fd.getFileDescriptor())
-                var read: Int = `in`.read(head)
+                var read: Int = HeadFill.fill(`in`, head)
                 if (read >= 2 && (((head[0]).toInt() and 0xFF)) == 0xFF && (((head[1]).toInt() and 0xF6)) == 0xF0) {
                     return true
                 }

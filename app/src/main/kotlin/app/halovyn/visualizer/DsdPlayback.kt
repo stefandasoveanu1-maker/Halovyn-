@@ -204,7 +204,7 @@ class DsdPlayback {
         var stream: FileInputStream = FileInputStream(source!!.getFileDescriptor())
         var channel: FileChannel = stream.getChannel()
         var mark: ByteArray = ByteArray(4)
-        if (channel.read(ByteBuffer.wrap(mark)) != 4) {
+        if (HeadFill.fill(channel, mark) != 4) {
             return false
         }
         channel.position(0)
@@ -568,13 +568,7 @@ class DsdPlayback {
             return true
         }
         @JvmStatic private fun readFully(channel: FileChannel, dest: ByteArray): Boolean {
-            var buffer: ByteBuffer = ByteBuffer.wrap(dest)
-            while (buffer.hasRemaining()) {
-                if (channel.read(buffer) < 0) {
-                    return false
-                }
-            }
-            return true
+            return HeadFill.exact(channel, dest)
         }
         @JvmStatic private fun ascii(data: ByteArray, at: Int, text: String): Boolean {
             for (i in 0 until text.length) {

@@ -14,7 +14,7 @@ object DsdProbe {
                 }
                 var mark: ByteArray = ByteArray(4)
                 FileInputStream(fd.getFileDescriptor())?.use { `in` ->
-                        if (`in`.read(mark) != 4) {
+                        if (HeadFill.fill(`in`, mark) != 4) {
                             return false
                         }
                 }

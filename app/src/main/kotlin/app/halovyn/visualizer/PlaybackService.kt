@@ -4336,7 +4336,9 @@ class PlaybackService : Service() {
             }
         }
     }
-    private class SavedQueue(val tracks: ArrayList<Uri>, val names: ArrayList<String>, val index: Int)
+    // disk: conținutul exact al queue.json din care s-a citit lista (null pentru lista veche din setări
+    // sau după filtrarea unei restaurări din backup), ca aceeași listă să nu fie rescrisă la pornire.
+    private class SavedQueue(val tracks: ArrayList<Uri>, val names: ArrayList<String>, val index: Int, val disk: QueueSnap? = null)
     private class QueueDraft(val tracks: ArrayList<Uri>, val names: ArrayList<String>, val index: Int, val seq: Long)
     // Citirea listei salvate (fișier + nume lipsă din MediaStore / Google Drive / card SD) rula pe firul
     // principal la pornire; la liste mari sau după o actualizare din Play bloca aplicația („nu răspunde”).
@@ -4360,6 +4362,16 @@ class PlaybackService : Service() {
                         }
                     }
                 } catch (ignored: Throwable) {
+                }
+                // Lista de pe disc devine „ultima scrisă”: saveQueue() din applyRestored nu mai rescrie
+                // tot queue.json (câțiva MB la mii de piese) la fiecare deschidere, ci doar dacă diferă.
+                var disk: QueueSnap? = if (saved == null) null else saved.disk
+                if (disk != null) {
+                    synchronized(this.queueLock) {
+                        if (this.writtenQueue == null) {
+                            this.writtenQueue = disk
+                        }
+                    }
                 }
                 var faultText: String = ""
                 try {
@@ -4425,7 +4437,7 @@ class PlaybackService : Service() {
             tracks.add(saved.tracks.get(at))
             names.add(if (at < saved.names.size) saved.names.get(at) else this.shortName(saved.tracks.get(at)))
         }
-        return SavedQueue(tracks, names, plan.index)
+        return SavedQueue(tracks, names, plan.index, null)
     }
     private fun applyRestored(saved: SavedQueue?) {
         if (this.gone) {
@@ -4508,7 +4520,15 @@ class PlaybackService : Service() {
             var obj: JSONObject = JSONObject(String(raw, 0, off, java.nio.charset.StandardCharsets.UTF_8))
             var array: JSONArray = obj.getJSONArray("u")
             var savedNames: JSONArray = obj.optJSONArray("n") ?: JSONArray()
-            return this.parseSaved(array, savedNames, obj.optInt("i", -1))
+            var index: Int = obj.optInt("i", -1)
+            var parsed: SavedQueue = this.parseSaved(array, savedNames, index)
+            var keys: ArrayList<String> = ArrayList(array.length())
+            var fileNames: ArrayList<String> = ArrayList(array.length())
+            for (i in 0 until array.length()) {
+                keys.add(array.getString(i))
+                fileNames.add(if (i < savedNames.length()) savedNames.optString(i, "") else "")
+            }
+            return SavedQueue(parsed.tracks, parsed.names, parsed.index, QueueSnap.onDisk(keys, fileNames, index))
         } catch (ignored: Exception) {
             return null
         } catch (ignored: OutOfMemoryError) {

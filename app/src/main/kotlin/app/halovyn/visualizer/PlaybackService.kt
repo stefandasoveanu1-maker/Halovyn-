@@ -1528,6 +1528,7 @@ class PlaybackService : Service() {
     var path: String = ""
     var fd: ParcelFileDescriptor? = null
     var length: Long = -1L
+    var start: Long = 0L
     if (!dsd) {
         try {
             var song: java.io.File? = SongCopy.ensure(this@PlaybackService as Context, track, songName) { token != this@PlaybackService.playGeneration }
@@ -1547,17 +1548,33 @@ class PlaybackService : Service() {
                 fd = null
             }
         }
+        // Unele furnizoare dau piesa ca bucată dintr-un fișier mai mare: openFileDescriptor o refuză,
+        // dar AssetFileDescriptor o deschide. Tot aici, în fundal, nu pe firul principal.
+        if (path.isEmpty() && fd == null && token == this@PlaybackService.playGeneration) {
+            try {
+                var asset: android.content.res.AssetFileDescriptor? = this@PlaybackService.getContentResolver().openAssetFileDescriptor(track, "r")
+                if (asset != null) {
+                    fd = asset.getParcelFileDescriptor()
+                    start = SourceSpan.offset(asset.getStartOffset())
+                    length = asset.getDeclaredLength()
+                }
+            } catch (ignored: Exception) {
+                fd = null
+                start = 0L
+            }
+        }
     }
     var songPath: String = path
     var opened: ParcelFileDescriptor? = fd
     var size: Long = length
+    var from: Long = start
     var dsdFile: Boolean = dsd!!
-    this@PlaybackService.handler.post({ this@PlaybackService.finishOpen(token, reuse, track, dsdFile, wantMqa, miss, opened, size, songPath) })
+    this@PlaybackService.handler.post({ this@PlaybackService.finishOpen(token, reuse, track, dsdFile, wantMqa, miss, opened, from, size, songPath) })
 }, "halovyn-open")
         open.setDaemon(true)
         open.start()
     }
-    private fun finishOpen(token: Int, kept: MediaPlayer?, track: Uri, dsdFile: Boolean, mqaName: Boolean, miss: Int, fdIn: ParcelFileDescriptor?, length: Long, songPath: String?) {
+    private fun finishOpen(token: Int, kept: MediaPlayer?, track: Uri, dsdFile: Boolean, mqaName: Boolean, miss: Int, fdIn: ParcelFileDescriptor?, start: Long, length: Long, songPath: String?) {
         var fd = fdIn
         if (token != this.playGeneration) {
             closeLoose(fd)
@@ -1597,13 +1614,19 @@ class PlaybackService : Service() {
         copy = fd!!
     }
     this.sourceFd = copy
-    if (length > 0L) {
+    if (start > 0L) {
+        this.player!!.setDataSource(copy.getFileDescriptor(), start, SourceSpan.length(length))
+    } else if (length > 0L) {
         this.player!!.setDataSource(copy.getFileDescriptor(), 0L, length)
     } else {
         this.player!!.setDataSource(copy.getFileDescriptor())
     }
-} else {
+} else if (SourceSpan.mainMayOpen(track.getScheme(), dsdFile)) {
     this.player!!.setDataSource(this as Context, track)
+} else {
+    // Sursa nu s-a putut deschide în fundal (Google Drive fără rețea, card SD scos, permisiune pierdută):
+    // nu mai încercăm pe firul principal, unde ar bloca ecranul, ci trecem la piesa următoare.
+    throw java.io.FileNotFoundException("sursa piesei nu s-a putut deschide")
 }
             this.player!!.setLooping(false)
             this.player!!.setOnPreparedListener(this::prepared)
@@ -2794,7 +2817,8 @@ class PlaybackService : Service() {
                 var uri: Uri = Uri.parse(raw as String)
                 this.tracks.add(uri)
                 var saved: String = if (i < savedNames.length()) savedNames.optString(i, "") else ""
-                this.names.add(if (saved.isEmpty()) this.displayName(uri) else saved)
+                // Fără interogarea furnizorului aici (fir principal): numele vine din adresă.
+                this.names.add(if (saved.isEmpty()) this.shortName(uri) else saved)
                 ++added
             }
         } catch (ignored: Exception) {
@@ -2866,7 +2890,7 @@ class PlaybackService : Service() {
                 }
                 this.tracks.add(Uri.parse(raw as String))
                 var label: String = if (labels == null) "" else labels.optString(i, "")
-                this.names.add(if (label.isEmpty()) this.displayName(Uri.parse(raw as String)) else label)
+                this.names.add(if (label.isEmpty()) this.shortName(Uri.parse(raw as String)) else label)
                 ++added
             }
         } catch (ignored: Exception) {

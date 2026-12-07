@@ -401,6 +401,7 @@ object SessionStateTest {
         PanelCapTest.main(args)
         ReportAgeTest.main(args)
         SafeRunTest.main(args)
+        ClockFaceTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

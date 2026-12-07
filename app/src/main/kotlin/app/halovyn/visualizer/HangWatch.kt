@@ -144,8 +144,9 @@ object HangWatch {
             val file = File(app.filesDir, FILE)
             if (file.isFile) {
                 report = file.readText()
-                // Raport adus din backup de pe alt telefon: nu-l arătăm aici, îl ștergem.
-                if (!RestoreGuard.sameDevice(report, Build.MANUFACTURER, Build.MODEL)) {
+                // Raport adus din backup de pe alt telefon sau rămas din versiunea dinainte de
+                // actualizare: nu-l arătăm aici, îl ștergem.
+                if (!RestoreGuard.sameDevice(report, Build.MANUFACTURER, Build.MODEL) || !ReportAge.fresh(file.lastModified(), updatedAt(app))) {
                     file.delete()
                     report = ""
                 }
@@ -156,6 +157,15 @@ object HangWatch {
             report = lastExit(app)
         }
         return report
+    }
+
+    /** Ora instalării sau a ultimei actualizări a aplicației (0 dacă sistemul nu o dă). */
+    @JvmStatic fun updatedAt(context: Context): Long {
+        try {
+            return context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        } catch (ignored: Throwable) {
+            return 0L
+        }
     }
 
     @JvmStatic fun clear(context: Context) {
@@ -174,6 +184,7 @@ object HangWatch {
             val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val seen: Long = prefs.getLong(SEEN, 0L)
             val exits = manager.getHistoricalProcessExitReasons(app.packageName, 0, 8)
+            val installed: Long = updatedAt(app)
             var newest: Long = seen
             var found = ""
             for (exit in exits) {
@@ -184,7 +195,8 @@ object HangWatch {
                     newest = exit.timestamp
                 }
                 val reason: Int = exit.reason
-                if (found.isEmpty() && (reason == android.app.ApplicationExitInfo.REASON_ANR || reason == android.app.ApplicationExitInfo.REASON_CRASH_NATIVE)) {
+                // Opririle versiunii dinainte de actualizare nu se mai arată ca fiind ale celei noi.
+                if (found.isEmpty() && ReportAge.fresh(exit.timestamp, installed) && (reason == android.app.ApplicationExitInfo.REASON_ANR || reason == android.app.ApplicationExitInfo.REASON_CRASH_NATIVE)) {
                     val kind = if (reason == android.app.ApplicationExitInfo.REASON_ANR) "Aplicația nu a răspuns (ANR)" else "Cădere în codul nativ"
                     val time = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ROOT).format(Date(exit.timestamp))
                     found = head(app) + kind + " la " + time + "\n" + (exit.description ?: "") + "\n\n" + trace(exit)

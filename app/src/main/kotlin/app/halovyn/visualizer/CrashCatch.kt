@@ -75,8 +75,9 @@ object CrashCatch {
             val file = File(context.filesDir, FILE)
             if (file.isFile) {
                 val report = file.readText()
-                // Raport adus din backup de pe alt telefon: nu-l arătăm aici, îl ștergem.
-                if (!RestoreGuard.sameDevice(report, Build.MANUFACTURER, Build.MODEL)) {
+                // Raport adus din backup de pe alt telefon sau rămas din versiunea dinainte de
+                // actualizare: nu-l arătăm aici, îl ștergem.
+                if (!RestoreGuard.sameDevice(report, Build.MANUFACTURER, Build.MODEL) || !ReportAge.fresh(file.lastModified(), HangWatch.updatedAt(context))) {
                     file.delete()
                     return ""
                 }

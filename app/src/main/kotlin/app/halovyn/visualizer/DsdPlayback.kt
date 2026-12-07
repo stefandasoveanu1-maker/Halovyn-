@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
 class DsdPlayback {
-    // Fiecare redare are propriul semnal de oprire (vezi StopWait).
+    // Fiecare redare are propriul semnal de oprire (vezi DecodeTurn).
     @Volatile private var quit = AtomicBoolean(true)
     private val paused = AtomicBoolean()
     private val seekTo = AtomicInteger(-1)
@@ -122,8 +122,9 @@ class DsdPlayback {
             }
         }
     }
+    // Un singur fir de redare folosește odată AudioTrack-ul și bufferele (vezi DecodeTurn).
+    private val turn = DecodeTurn()
     fun start(context: Context, uri: Uri, onEnd: Runnable, onError: Runnable) {
-        var previous: Thread? = thread
         stop()
         var stopFlag = AtomicBoolean(false)
         quit = stopFlag
@@ -140,7 +141,7 @@ class DsdPlayback {
     var owns: Boolean = false
     try {
         // Firul vechi trebuie să elibereze AudioTrack-ul și bufferele comune înainte de refolosire.
-        owns = StopWait.after(previous, stopFlag)
+        owns = turn.claim(stopFlag)
         if (owns) {
             ended = decode(context, uri, stopFlag)
         }
@@ -150,8 +151,13 @@ class DsdPlayback {
         ended = false
     } finally {
         if (owns) {
-            release()
-            active = false
+            try {
+                release()
+                active = false
+            } finally {
+                // Abia acum poate firul piesei următoare să folosească AudioTrack-ul și bufferele.
+                turn.leave()
+            }
         }
         if (!stopFlag.get()) {
             if (ended) {
@@ -177,22 +183,22 @@ class DsdPlayback {
             }
         }
         // Fără join() pe firul principal: firul își vede oprirea și își eliberează singur resursele,
-        // iar firul următoarei piese îl așteaptă în fundal (StopWait.after).
+        // iar firul următoarei piese îl așteaptă în fundal (DecodeTurn.claim).
         if (running != null) {
             running.interrupt()
         }
         thread = null
         active = false
         // Firul încă activ își eliberează singur resursele când iese.
-        if (StopWait.releaseNow(running)) {
-            release()
-        }
+        turn.ifIdle(Runnable { release() })
     }
     private fun decode(context: Context, uri: Uri, quit: AtomicBoolean): Boolean {
         driverShort = false
         driverMs = 0
         source = context.getContentResolver().openFileDescriptor(uri, "r")
-        if (source == null) {
+        // Deschiderea poate dura secunde (Google Drive, card SD, stick USB): dacă între timp s-a ales
+        // altă piesă, ieșim înainte să pregătim redarea, ca firul nou să nu aștepte degeaba.
+        if (source == null || quit.get()) {
             return false
         }
         var stream: FileInputStream = FileInputStream(source!!.getFileDescriptor())

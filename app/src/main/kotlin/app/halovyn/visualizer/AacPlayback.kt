@@ -93,8 +93,9 @@ class AacPlayback {
             }
         }
     }
+    // Un singur fir de redare folosește odată decodorul, AudioTrack-ul și bufferele (vezi DecodeTurn).
+    private val turn = DecodeTurn()
     fun start(context: Context, uri: Uri, onEnd: Runnable, onError: Runnable) {
-        var previous: Thread? = thread
         stop()
         var stopFlag = AtomicBoolean(false)
         quit = stopFlag
@@ -112,7 +113,7 @@ class AacPlayback {
     var owns: Boolean = false
     try {
         // Firul vechi trebuie să-și elibereze decodorul înainte ca acesta să fie refolosit.
-        owns = StopWait.after(previous, stopFlag)
+        owns = turn.claim(stopFlag)
         if (owns) {
             ended = decode(context, uri, stopFlag)
         }
@@ -122,8 +123,13 @@ class AacPlayback {
         ended = false
     } finally {
         if (owns) {
-            release()
-            active = false
+            try {
+                release()
+                active = false
+            } finally {
+                // Abia acum poate firul piesei următoare să folosească decodorul și AudioTrack-ul.
+                turn.leave()
+            }
         }
         if (!stopFlag.get()) {
             if (ended) {
@@ -150,7 +156,7 @@ class AacPlayback {
             }
         }
         // Fără join() pe firul principal: firul își vede oprirea și își eliberează singur resursele,
-        // iar firul următoarei piese îl așteaptă în fundal (StopWait.after).
+        // iar firul următoarei piese îl așteaptă în fundal (DecodeTurn.claim).
         if (running != null) {
             running.interrupt()
         }
@@ -158,13 +164,13 @@ class AacPlayback {
         active = false
         // Dacă firul încă lucrează în decodor, nu eliberăm MediaCodec/MediaExtractor de sub el
         // (cădere nativă pe unele decodoare): firul le eliberează singur când iese.
-        if (StopWait.releaseNow(running)) {
-            release()
-        }
+        turn.ifIdle(Runnable { release() })
     }
     private fun decode(context: Context, uri: Uri, quit: AtomicBoolean): Boolean {
         source = context.getContentResolver().openFileDescriptor(uri, "r")
-        if (source == null) {
+        // Deschiderea poate dura secunde (Google Drive, card SD, stick USB): dacă între timp s-a ales
+        // altă piesă, ieșim înainte să creăm decodorul, ca firul nou să nu aștepte degeaba.
+        if (source == null || quit.get()) {
             return false
         }
         extractor = MediaExtractor()

@@ -417,31 +417,83 @@ object SessionStateTest {
         check(FocusRule.GAIN == 1 && FocusRule.LOSS == -1 && FocusRule.LOSS_TRANSIENT == -2 && FocusRule.LOSS_DUCK == -3, "valori AudioManager")
     }
     @JvmStatic private fun stopWait() {
-        check(StopWait.after(null, java.util.concurrent.atomic.AtomicBoolean(false)), "fara fir vechi")
-        check(!StopWait.after(null, java.util.concurrent.atomic.AtomicBoolean(true)), "oprit deja")
-        var quick: Thread = Thread({ Thread.sleep(30) })
-        quick.start()
-        check(StopWait.after(quick, java.util.concurrent.atomic.AtomicBoolean(false)) && !quick.isAlive(), "asteapta firul vechi")
-        var gate: java.util.concurrent.CountDownLatch = java.util.concurrent.CountDownLatch(1)
-        var stuck: Thread = Thread({ gate.await() })
-        stuck.start()
-        check(!StopWait.after(stuck, java.util.concurrent.atomic.AtomicBoolean(false), 120L), "fir blocat")
-        var flag: java.util.concurrent.atomic.AtomicBoolean = java.util.concurrent.atomic.AtomicBoolean(false)
-        var cancel: Thread = Thread({
+        val go = java.util.concurrent.atomic.AtomicBoolean(false)
+        val turn = DecodeTurn()
+        check(turn.claim(go), "liber: primește dreptul")
+        turn.leave()
+        check(!turn.claim(java.util.concurrent.atomic.AtomicBoolean(true)), "oprit deja")
+        // Firul A ține decodorul (blocat, ca la deschiderea unui fișier de pe Google Drive).
+        val gate = java.util.concurrent.CountDownLatch(1)
+        val holding = java.util.concurrent.CountDownLatch(1)
+        val a = Thread({
+            if (turn.claim(java.util.concurrent.atomic.AtomicBoolean(false))) {
+                holding.countDown()
+                try {
+                    gate.await()
+                } finally {
+                    turn.leave()
+                }
+            }
+        })
+        a.start()
+        holding.await()
+        // stop() de pe firul principal nu așteaptă și nu eliberează resursele de sub firul A.
+        val started = System.nanoTime()
+        val freed = java.util.concurrent.atomic.AtomicBoolean(false)
+        check(!turn.ifIdle(Runnable { freed.set(true) }) && !freed.get(), "fir viu: nu eliberăm de sub el")
+        check(System.nanoTime() - started < 50_000_000L, "fără așteptare pe firul principal")
+        check(!turn.claim(go, 120L), "fir blocat: renunță după limită")
+        // B așteaptă după A și e oprit (altă atingere pe „Următoarea”); C nu trebuie să treacă înaintea lui A.
+        val stopB = java.util.concurrent.atomic.AtomicBoolean(false)
+        val gotB = java.util.concurrent.atomic.AtomicBoolean(true)
+        val b = Thread({ gotB.set(turn.claim(stopB, 5000L)) })
+        b.start()
+        Thread.sleep(80)
+        stopB.set(true)
+        b.interrupt()
+        b.join(1000)
+        check(!gotB.get(), "B oprit nu primește dreptul")
+        val gotC = java.util.concurrent.atomic.AtomicBoolean(false)
+        val aDone = java.util.concurrent.atomic.AtomicBoolean(false)
+        val order = java.util.concurrent.atomic.AtomicBoolean(false)
+        val c = Thread({
+            if (turn.claim(java.util.concurrent.atomic.AtomicBoolean(false), 5000L)) {
+                gotC.set(true)
+                order.set(aDone.get())
+                turn.leave()
+            }
+        })
+        c.start()
+        Thread.sleep(150)
+        check(!gotC.get(), "C așteaptă cât timp A ține decodorul")
+        aDone.set(true)
+        gate.countDown()
+        a.join(1000)
+        c.join(5000)
+        check(gotC.get() && order.get(), "C primește dreptul abia după ce A l-a dat înapoi")
+        check(turn.ifIdle(Runnable { freed.set(true) }) && freed.get(), "fără fir viu: eliberare pe loc")
+        // Anulare în timpul așteptării.
+        val hold = java.util.concurrent.CountDownLatch(1)
+        val held = java.util.concurrent.CountDownLatch(1)
+        val d = Thread({
+            turn.claim(java.util.concurrent.atomic.AtomicBoolean(false))
+            held.countDown()
+            hold.await()
+            turn.leave()
+        })
+        d.start()
+        held.await()
+        val flag = java.util.concurrent.atomic.AtomicBoolean(false)
+        val cancel = Thread({
             Thread.sleep(60)
             flag.set(true)
         })
         cancel.start()
-        check(!StopWait.after(stuck, flag, 5000L), "anulat in asteptare")
-        // stop() de pe firul principal nu așteaptă: un fir viu își eliberează singur resursele.
-        var started: Long = System.nanoTime()
-        check(!StopWait.releaseNow(stuck), "fir viu: eliberează firul")
-        check(System.nanoTime() - started < 50_000_000L, "fara asteptare pe firul principal")
-        check(StopWait.releaseNow(null) && StopWait.releaseNow(quick), "fara fir viu: eliberare pe loc")
-        gate.countDown()
-        stuck.join(1000)
-        check(StopWait.releaseNow(stuck), "fir terminat")
+        check(!turn.claim(flag, 5000L), "anulat în așteptare")
+        hold.countDown()
+        d.join(1000)
         cancel.join(1000)
+        check(StopWait.LIMIT_MS == 3000L, "limita de așteptare")
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {
         if (!ok) {

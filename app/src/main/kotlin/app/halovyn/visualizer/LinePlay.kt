@@ -55,6 +55,9 @@ class LinePlay {
     // nu mai apucă să oprească sau să aștepte. Se pune doar pe playerul principal, cât e nevoie,
     // ca în rest trecerea dintre piese să rămână fără pauză.
     private var endStop: Boolean = false
+    // La ultima piesă, cu oprirea la capăt pornită, ExoPlayer trimite și pauza de la capăt, și starea
+    // „terminat”: serviciul trebuie să afle o singură dată că piesa s-a terminat.
+    private val endOnce: EndOnce = EndOnce()
     private fun build(context: Context): ExoPlayer {
         var load: DefaultLoadControl = DefaultLoadControl.Builder().setBufferDurationsMs(1000, 8000, 250, 500).setPrioritizeTimeOverSizeThresholds(true).setBackBuffer(1500, false).build()
         var player: ExoPlayer = ExoPlayer.Builder(context).setLoadControl(load).build()
@@ -88,10 +91,15 @@ class LinePlay {
         if (player !== main() || blending || !alive) {
             return
         }
+        endOnce.reset()
         var auto: Boolean = reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT
         sink.moved(player.getCurrentMediaItemIndex(), auto)
     }
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+        if (playWhenReady && player === main()) {
+            // Redarea a pornit din nou: următorul sfârșit e unul nou.
+            endOnce.reset()
+        }
         if (!alive || playWhenReady || reason != Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
             return
         }
@@ -109,7 +117,9 @@ class LinePlay {
             return
         }
         // Playerul s-a oprit la capătul piesei: serviciul decide (oprire, pauză între piese, următoarea).
-        sink.ended()
+        if (endOnce.pausedAtEnd()) {
+            sink.ended()
+        }
     }
     override fun onPlaybackStateChanged(state: Int) {
         if (!alive) {
@@ -136,7 +146,7 @@ class LinePlay {
         if (state == Player.STATE_READY) {
             sink.ready()
         }
-        if (state == Player.STATE_ENDED) {
+        if (state == Player.STATE_ENDED && endOnce.stateEnded()) {
             sink.ended()
         }
     }
@@ -256,6 +266,7 @@ class LinePlay {
         if (pos < 0L) {
             pos = 0L
         }
+        this.endOnce.reset()
         this.main().seekTo(pos)
     }
     fun seekRatio(ratio: Float) {
@@ -378,6 +389,7 @@ class LinePlay {
     // `startMs` > 0: piesa începe de la poziția aceasta (locul la care ai rămas, „Sari peste intro”).
     fun sync(uris: kotlin.collections.List<Uri>?, index: Int, play: Boolean, fromStart: Boolean, startMs: Long = 0L) {
         this.cancelBlend()
+        this.endOnce.reset()
         var nextItems: ArrayList<MediaItem> = ArrayList<MediaItem>()
         var nextKeys: ArrayList<String> = ArrayList<String>()
         if (uris != null) {

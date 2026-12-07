@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fundalul indiciului din mijlocul vizualizatorului: inelele și barele nu mai trec prin text. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#D9050506" />
+    <corners android:radius="14dp" />
+</shape>

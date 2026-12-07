@@ -2,4 +2,6 @@
 <resources>
     <!-- Indiciul de accesibilitate al unei vizualizări, citit de delegatul din MainActivity.speak. -->
     <item name="spoken_hint" type="id" />
+    <!-- Marchează vizualizările cărora le-am pus inelul de focus din taste. -->
+    <item name="key_ring" type="id" />
 </resources>

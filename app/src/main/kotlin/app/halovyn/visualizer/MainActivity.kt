@@ -39,6 +39,7 @@ import android.text.TextWatcher
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.view.GestureDetector
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -814,12 +815,36 @@ open class MainActivity : Activity() {
     // nu se vedea ce buton e ales: fundalurile butoanelor nu au stare de focus. Prima dată când un
     // element primește focusul din taste, îi punem un inel care apare doar cât timp e ales. Acoperă
     // și butoanele create din cod (ecou, liste) și pagina de setări. Atingerea nu e afectată.
+    private var keyNav: Boolean = false
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.getAction() == KeyEvent.ACTION_DOWN && KeyNav.moves(event.getKeyCode())) {
+            keyNav = true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (keyNav && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            keyNav = false
+        }
+        return super.dispatchTouchEvent(event)
+    }
     private fun ringOnFocus() {
         try {
-            getWindow().getDecorView().getViewTreeObserver().addOnGlobalFocusChangeListener({ _, now ->
-                if (now != null && !now.isInTouchMode() && now.getForeground() == null && now !is android.widget.EditText) {
+            getWindow().getDecorView().getViewTreeObserver().addOnGlobalFocusChangeListener({ old, now ->
+                // Inelul pleacă de pe elementul vechi, ca să nu reapară singur mai târziu.
+                if (old != null && old.getTag(R.id.key_ring) != null) {
+                    try {
+                        old.setForeground(null)
+                        old.setTag(R.id.key_ring, null)
+                    } catch (ignored: Throwable) {
+                    }
+                }
+                // Doar după o tastă de navigare: Android iese din „modul tactil” și la pornire sau
+                // după unele butoane fizice, iar inelul verde apărea pe telefoanele folosite cu degetul.
+                if (keyNav && now != null && !now.isInTouchMode() && now.getForeground() == null && now !is android.widget.EditText) {
                     try {
                         now.setForeground(getDrawable(R.drawable.focus_ring))
+                        now.setTag(R.id.key_ring, true)
                     } catch (ignored: Throwable) {
                     }
                 }
@@ -5296,7 +5321,6 @@ open class MainActivity : Activity() {
             root.post(this::fitScroll)
         }
     }
-    private var scrollTries: Int = 0
     private fun fitScroll() {
         if (inPip) {
             return
@@ -5305,24 +5329,13 @@ open class MainActivity : Activity() {
         if (scroll == null || scroll.getChildCount() == 0) {
             return
         }
-        var child: View = scroll.getChildAt(0)
-        var need: Int = child.getHeight()
-        if (need <= 0) {
-            if (scrollTries++ < 4) {
-                child.post(this::fitScroll)
-            }
-            return
-        }
-        scrollTries = 0
-        var cap: Int = if (scroll.getRootView() == null) need else ((scroll.getRootView().getHeight() * 0.72f)).toInt()
-        if (cap > 0 && need > cap) {
-            need = cap
-        }
+        // CapScroll își limitează singur înălțimea la fiecare măsurare; aici doar ne asigurăm că
+        // nu a rămas o înălțime fixă (de ex. dintr-o versiune veche sau după „imagine în imagine”).
         var lp: android.view.ViewGroup.LayoutParams = scroll.getLayoutParams()
-        if (lp.height == need) {
+        if (lp.height == ViewGroup.LayoutParams.WRAP_CONTENT) {
             return
         }
-        lp.height = need
+        lp.height = ViewGroup.LayoutParams.WRAP_CONTENT
         scroll.setLayoutParams(lp)
     }
     private fun roomNote(): String {

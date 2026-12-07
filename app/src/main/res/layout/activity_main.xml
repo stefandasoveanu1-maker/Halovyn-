@@ -26,18 +26,23 @@
 
             <TextView
                 android:id="@+id/empty"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_hint"
                 android:gravity="center"
-                android:padding="24dp"
+                android:paddingStart="18dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="10dp"
                 android:text="@string/hint"
                 android:textColor="#D0D0D6"
                 android:textSize="18sp"
                 android:textStyle="bold" />
         </FrameLayout>
 
-        <ScrollView
+        <app.halovyn.visualizer.CapScroll
             android:id="@+id/player_scroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -485,7 +490,7 @@
                     android:text="@string/time_menu" />
             </LinearLayout>
         </LinearLayout>
-        </ScrollView>
+        </app.halovyn.visualizer.CapScroll>
     </LinearLayout>
 
     <LinearLayout

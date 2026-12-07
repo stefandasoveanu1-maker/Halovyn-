@@ -342,9 +342,8 @@ org.gradle.java.installations.auto-download=false
 PROPS
 }
 step "setări Gradle pentru viteză" tune_gradle
-# Oglinda Google a Maven Central înaintea depozitelor din proiect, ca descărcările să nu mai cadă
-# cu „429 Too Many Requests” (vezi ci/oglinda-maven.sh). Rulează după tune_gradle, care rescrie
-# ~/.gradle/gradle.properties.
+# Oglinda Google a Maven Central (fără „429”) e în settings.gradle; scriptul curăță ce lăsa
+# varianta veche în ~/.gradle și verifică dacă oglinda răspunde (vezi ci/oglinda-maven.sh).
 step "oglinda Maven Central" sh ci/oglinda-maven.sh
 
 # --- Dependențele Gradle și prima compilare -----------------------------------------------------

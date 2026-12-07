@@ -1,0 +1,43 @@
+package app.halovyn.visualizer
+
+import java.io.File
+
+/**
+ * Reguli verificate direct în sursele aplicației:
+ * - niciun câmp nu ține o referință de funcție („val x = this::f”). Kotlin o păstrează ca KFunction și,
+ *   la fiecare trecere spre Runnable / ascultător Java, creează alt obiect. Atunci removeCallbacks,
+ *   removeListener sau abandonAudioFocus nu mai găsesc ce s-a adăugat: temporizatorul nu se anula,
+ *   ascultătorii se adunau și țineau ferestrele închise în memorie. Se scrie „Runnable { f() }”.
+ * - dacă manifestul scoate providerul androidx.startup, HalovynApp scrie singur profilul de pornire
+ *   (ProfileInstaller.writeProfile). Altfel profilul nu ajunge pe telefon la instalarea din APK.
+ */
+object SourceRuleTest {
+    private val HELD_REF: Regex = Regex("""^\s*(private\s+|internal\s+|protected\s+)?(val|var)\s+\w+\s*(:[^=]+)?=\s*(this(@\w+)?)?::\w+\s*$""")
+
+    @JvmStatic fun main(args: Array<String>) {
+        val sources: File = File("src/main/kotlin")
+        check(sources.isDirectory, "lipsește folderul de surse: " + sources.absolutePath)
+        val bad: ArrayList<String> = ArrayList<String>()
+        sources.walkTopDown().filter { it.isFile && it.name.endsWith(".kt") }.forEach { file ->
+            file.readLines().forEachIndexed { index, line ->
+                if (HELD_REF.matches(line)) {
+                    bad.add(file.name + ":" + (index + 1) + ": " + line.trim())
+                }
+            }
+        }
+        check(bad.isEmpty(), "câmpuri care țin o referință de funcție (folosește Runnable { f() }):\n" + bad.joinToString("\n"))
+
+        val manifest: String = File("src/main/AndroidManifest.xml").readText()
+        if (manifest.contains("androidx.startup.InitializationProvider") && manifest.contains("tools:node=\"remove\"")) {
+            val app: String = File(sources, "app/halovyn/visualizer/HalovynApp.kt").readText()
+            check(app.contains("ProfileInstaller.writeProfile("), "providerul androidx.startup e scos, dar HalovynApp nu scrie profilul de pornire")
+        }
+        println("SourceRuleTest: OK")
+    }
+
+    private fun check(ok: Boolean, what: String) {
+        if (!ok) {
+            throw AssertionError(what)
+        }
+    }
+}

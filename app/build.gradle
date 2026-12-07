@@ -133,7 +133,7 @@ dependencies {
 
 def kotlinOut = layout.buildDirectory.dir("tmp/kotlin-classes/debugUnitTest")
 
-["QueueFilterTest", "PaceContractTest", "PlayFixTest", "IconFitTest"].each { String name ->
+["QueueFilterTest", "PaceContractTest", "PlayFixTest", "IconFitTest", "SourceRuleTest"].each { String name ->
     tasks.register("check${name}", JavaExec) {
         group = "verification"
         dependsOn "compileDebugUnitTestKotlin", ":core:classes"
@@ -145,7 +145,7 @@ def kotlinOut = layout.buildDirectory.dir("tmp/kotlin-classes/debugUnitTest")
 }
 
 tasks.named("check") {
-    dependsOn "checkQueueFilterTest", "checkPaceContractTest", "checkPlayFixTest", "checkIconFitTest"
+    dependsOn "checkQueueFilterTest", "checkPaceContractTest", "checkPlayFixTest", "checkIconFitTest", "checkSourceRuleTest"
 }
 
 // Testele aplicației rulează prin sarcinile check* de mai sus, nu prin JUnit.

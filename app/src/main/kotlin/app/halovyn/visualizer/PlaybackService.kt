@@ -200,7 +200,9 @@ class PlaybackService : Service() {
     private var session: MediaSession? = null
     private var wake: PowerManager.WakeLock? = null
     private var focusRequest: Any? = null
-    private val focusListener = this::onFocus
+    // Ascultător păstrat ca obiect unic: o referință „this::onFocus” ar fi creat un ascultător nou la fiecare
+    // apel, iar pe Android 7.x abandonAudioFocus nu l-ar fi găsit pe cel cerut (focusul nu se elibera).
+    private val focusListener = AudioManager.OnAudioFocusChangeListener { change -> onFocus(change) }
     private var prefs: SharedPreferences? = null
     private val listeners = java.util.ArrayList<Runnable>()
     private var index = -1
@@ -284,7 +286,14 @@ class PlaybackService : Service() {
         }
     }
 }
-    private val sleepTask = this::sleepFired
+    // Sarcină păstrată ca un singur Runnable: cu „this::sleepFired”, fiecare removeCallbacks / postDelayed
+    // primea alt obiect, deci oprirea temporizatorului sau alegerea altui timp nu scotea sarcina veche, iar
+    // muzica se oprea singură la vechiul termen. Dacă între timp temporizatorul a fost oprit, nu face nimic.
+    private val sleepTask = Runnable {
+        if (sleepUntil > 0L) {
+            sleepFired()
+        }
+    }
     private val tick = object : Runnable {
     override fun run() {
         var began: Long = android.os.SystemClock.elapsedRealtime()

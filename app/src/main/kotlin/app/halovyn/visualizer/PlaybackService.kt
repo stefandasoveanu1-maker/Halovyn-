@@ -285,6 +285,8 @@ class PlaybackService : Service() {
     private var hiresBits: Int = 0
     private var favCache: HashSet<String>? = null
     private val undoTracks = ArrayList<android.net.Uri>()
+    // Doar pe firul addWork: fișierele adăugate în această sesiune (pot fi încă în drum spre listă).
+    private val grantedHere = HashSet<String>()
     private val undoNames = ArrayList<String>()
     private var mixPlayer: MediaPlayer? = null
     private var mixFd: ParcelFileDescriptor? = null
@@ -1204,8 +1206,16 @@ class PlaybackService : Service() {
         if (picked.isEmpty()) {
             return
         }
+        // Adresele folosite acum de listă (și de „Anulează”), copiate pe firul principal:
+        // permisiunile lor nu se eliberează niciodată.
+        val inUse: ArrayList<Uri> = ArrayList<Uri>(this.tracks.size + this.undoTracks.size)
+        inUse.addAll(this.tracks)
+        inUse.addAll(this.undoTracks)
+        // Cât timp lista salvată încă se citește, lista din memorie e incompletă: nu eliberăm nimic.
+        val known: Boolean = this.queueReady
         try {
             this.addWork.execute({
+    this.makeRoomForGrants(picked, inUse, known)
     val labels: ArrayList<String> = ArrayList<String>()
     for (uri in picked) {
         try {
@@ -1221,6 +1231,84 @@ class PlaybackService : Service() {
     })
 })
         } catch (rejected: RuntimeException) {
+        }
+    }
+    /**
+     * Rulează pe firul addWork. Android ține doar 128 (7.0–10) sau 512 (11+) permisiuni persistente;
+     * peste limită le șterge singur pe cele mai vechi, chiar dacă piesele sunt încă în listă, iar după
+     * repornire nu se mai pot reda. Înainte să luăm permisiuni noi, eliberăm doar permisiunile vechi
+     * pe care nu le mai folosește nimic: lista, „Anulează”, favoritele, playlisturile, lista păstrată
+     * și fișierele adăugate deja în această sesiune.
+     */
+    private fun makeRoomForGrants(picked: ArrayList<Uri>, inUse: ArrayList<Uri>, known: Boolean) {
+        try {
+            val resolver: ContentResolver = this.getContentResolver()
+            val held: ArrayList<String> = ArrayList<String>()
+            val ages: ArrayList<Long> = ArrayList<Long>()
+            for (grant in resolver.getPersistedUriPermissions()) {
+                val uri: Uri? = grant?.getUri()
+                if (uri != null && grant.isReadPermission()) {
+                    held.add(uri.toString())
+                    ages.add(grant.getPersistedTime())
+                }
+            }
+            val heldSet: HashSet<String> = HashSet<String>(held)
+            var incoming: Int = 0
+            for (uri in picked) {
+                val key: String = uri.toString()
+                this.grantedHere.add(key)
+                if (!heldSet.contains(key)) {
+                    incoming++
+                }
+            }
+            if (!known || held.size + incoming <= GrantTrim.cap(Build.VERSION.SDK_INT) - GrantTrim.SPARE) {
+                return
+            }
+            val keep: HashSet<String> = HashSet<String>(this.grantedHere)
+            for (uri in inUse) {
+                keep.add(uri.toString())
+            }
+            val saved: SharedPreferences? = this.prefs
+            if (saved != null) {
+                val favs = saved.getStringSet("favs", null)
+                if (favs != null) {
+                    keep.addAll(favs)
+                }
+                val lists: String? = saved.getString("lists", null)
+                val kept: String? = saved.getString("kept", null)
+                try {
+                    if (kept != null && kept.isNotEmpty()) {
+                        val array: JSONArray = JSONArray(kept)
+                        for (i in 0 until array.length()) {
+                            keep.add(array.optString(i, ""))
+                        }
+                    }
+                    if (lists != null && lists.isNotEmpty()) {
+                        val all: JSONObject = JSONObject(lists)
+                        val names = all.keys()
+                        while (names.hasNext()) {
+                            val one: JSONObject? = all.optJSONObject(names.next())
+                            val uris: JSONArray? = one?.optJSONArray("u")
+                            if (uris != null) {
+                                for (i in 0 until uris.length()) {
+                                    keep.add(uris.optString(i, ""))
+                                }
+                            }
+                        }
+                    }
+                } catch (broken: Exception) {
+                    // Playlisturi sau listă păstrată ilizibile: nu riscăm să eliberăm ceva ce ar putea fi în ele.
+                    return
+                }
+            }
+            for (raw in GrantTrim.release(held, ages, keep, incoming, GrantTrim.cap(Build.VERSION.SDK_INT))) {
+                try {
+                    resolver.releasePersistableUriPermission(Uri.parse(raw), Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                } catch (ignored: RuntimeException) {
+                }
+            }
+        } catch (ignored: RuntimeException) {
+        } catch (ignored: OutOfMemoryError) {
         }
     }
     private fun addNamed(picked: ArrayList<Uri>, labels: ArrayList<String>) {

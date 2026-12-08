@@ -7,6 +7,17 @@ object OpenHoldTest {
         check(!OpenHold.keep(true, false, false), "piesa aleasa de om porneste chiar dupa pauza")
         check(OpenHold.keep(true, false, true), "reincercarea aceleiasi piese pastreaza pauza")
         check(OpenHold.keep(true, true, false), "saltul peste o piesa stricata pastreaza pauza")
+        // Piesa încă se deschide (Google Drive, card SD): „Redă” continuă deschiderea, nu o reia de la zero.
+        check(OpenHold.openPending(false, 3, 7, 7), "deschiderea generatiei curente e in curs")
+        check(!OpenHold.openPending(true, 3, 7, 7), "cu player creat nu mai e deschidere in curs")
+        check(!OpenHold.openPending(false, -1, 7, 7), "fara piesa curenta nu e deschidere")
+        check(!OpenHold.openPending(false, 3, 6, 7), "deschiderea veche, anulata de o piesa noua, nu conteaza")
+        check(!OpenHold.openPending(false, 0, Int.MIN_VALUE, 0), "nicio deschidere pornita")
+        // Apel (LOSS_TRANSIENT) cât MediaPlayer se pregătește.
+        check(OpenHold.stillPreparing(false, true, true), "pregatire ceruta sa porneasca: se tine pe pauza la apel")
+        check(!OpenHold.stillPreparing(true, true, true), "pauza deja tinuta: nimic de facut")
+        check(!OpenHold.stillPreparing(false, true, false), "playerul pregatit e tratat de isPlaying")
+        check(!OpenHold.stillPreparing(false, false, false), "fara player nimic")
         // „Redă” în timpul pregătirii.
         check(OpenHold.waitPrepare(true, true), "playerul inca se pregateste: asteptam")
         check(!OpenHold.waitPrepare(true, false), "playerul pregatit porneste imediat")

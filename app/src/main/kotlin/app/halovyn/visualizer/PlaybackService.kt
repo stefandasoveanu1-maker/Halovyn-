@@ -2855,11 +2855,11 @@ class PlaybackService : Service() {
     // MediaPlayer încă în prepareAsync, cerut să pornească (și după ce paza de încărcare a renunțat pe un
     // telefon lent): la pierderea sunetului trebuie ținut pe pauză, altfel prepared() îl pornește peste apel.
     private fun stillPreparing(): Boolean {
-        return !this.holdOpen && this.player != null && this.player === this.preparing
+        return OpenHold.stillPreparing(this.holdOpen, this.player != null, this.player === this.preparing)
     }
     // Piesa curentă încă se copiază sau se deschide pe firul „halovyn-open” (Google Drive, card SD, stick USB).
     private fun openPending(): Boolean {
-        return this.player == null && this.index >= 0 && this.opening == this.playGeneration
+        return OpenHold.openPending(this.player != null, this.index, this.opening, this.playGeneration)
     }
     // „Redă” după o pauză cerută cât piesa se deschidea: deschiderea în curs continuă și pornește piesa la
     // final (finishOpen → startDsd sau prepared), în loc s-o ia de la zero (pe Google Drive, o nouă descărcare).

@@ -115,8 +115,11 @@ class DsdPlayback {
             }
         }
     }
+    // Poziția nouă se arată imediat, și în pauză, ca salturile repetate (±10 s) să se adune.
     fun seek(ms: Int) {
-        seekTo.set(Math.max(0, ms))
+        var spot: Int = SeekSpot.at(ms, duration)
+        seekTo.set(spot)
+        position = spot
     }
     fun volume(leftGain: Float, rightGain: Float) {
         left = leftGain
@@ -291,8 +294,18 @@ class DsdPlayback {
             if (jump >= 0) {
                 info.bitPos = Math.min((info.samples).toLong(), (jump).toLong() * (info.rate).toLong() / 1000L)
                 held[0] = (-1).toLong()
-                if (audio != null) {
-                    audio!!.flush()
+                // flush() golește doar o pistă oprită; pe una care cântă nu făcea nimic și după salt
+                // se mai auzea o clipă din locul de dinainte. O repornim imediat dacă nu e pauză.
+                var track: AudioTrack? = audio
+                if (track != null) {
+                    try {
+                        track.pause()
+                        track.flush()
+                        if (!paused.get()) {
+                            track.play()
+                        }
+                    } catch (ignored: RuntimeException) {
+                    }
                 }
             }
             if (paused.get()) {
@@ -330,6 +343,12 @@ class DsdPlayback {
                     return false
                 }
                 if (wrote == 0) {
+                    // Pauza întrerupe scrierea: restul bucății se scrie după „Redă”, nu se mai pierde.
+                    // Un salt cerut în pauză golește oricum pista, deci renunțăm la rest.
+                    if (paused.get() && seekTo.get() < 0) {
+                        Thread.sleep(40)
+                        continue
+                    }
                     break
                 }
                 off += wrote

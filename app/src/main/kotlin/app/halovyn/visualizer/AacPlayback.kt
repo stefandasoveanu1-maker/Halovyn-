@@ -81,14 +81,35 @@ class AacPlayback {
     fun duration(): Int {
         return duration
     }
+    // Pauza oprește pista imediat. Înainte, pauza se aplica abia după ce firul termina de scris blocul
+    // curent în pistă, iar cu bufferele mari (pista lungă, telefoane lente) muzica mai cânta o clipă.
     fun pause() {
         paused.set(true)
+        var track: AudioTrack? = audio
+        if (track != null) {
+            try {
+                track.pause()
+            } catch (ignored: RuntimeException) {
+            }
+        }
     }
+    // Reluarea pornește pista direct: firul poate sta într-o scriere pe pista oprită și n-ar ajunge
+    // singur la play().
     fun resume() {
         paused.set(false)
+        var track: AudioTrack? = audio
+        if (track != null) {
+            try {
+                track.play()
+            } catch (ignored: RuntimeException) {
+            }
+        }
     }
+    // Poziția nouă se arată imediat, și în pauză, ca salturile repetate (±10 s) să se adune.
     fun seek(ms: Int) {
-        seekTo.set(Math.max(0, ms))
+        var spot: Int = SeekSpot.at(ms, duration)
+        seekTo.set(spot)
+        position = spot
     }
     fun volume(leftGain: Float, rightGain: Float) {
         left = leftGain
@@ -225,6 +246,26 @@ class AacPlayback {
         var rate: Int = if (format.containsKey(MediaFormat.KEY_SAMPLE_RATE)) format.getInteger(MediaFormat.KEY_SAMPLE_RATE) else 44100
         var channels: Int = if (format.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) format.getInteger(MediaFormat.KEY_CHANNEL_COUNT) else 2
         while (!quit.get()) {
+            // Saltul se face și în pauză: la „Redă” piesa pornește direct de la poziția aleasă.
+            var jump: Int = seekTo.getAndSet(-1)
+            if (jump >= 0) {
+                extractor!!.seekTo((jump).toLong() * 1000L, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
+                codec!!.flush()
+                // Golește și sunetul vechi din pistă, altfel după salt se mai auzea o clipă din
+                // locul de dinainte. flush() merge doar pe o pistă oprită; o repornim mai jos.
+                var track: AudioTrack? = audio
+                if (track != null) {
+                    try {
+                        track.pause()
+                        track.flush()
+                    } catch (ignored: RuntimeException) {
+                    }
+                }
+                inputDone = false
+                frames = (0).toLong()
+                originUs = (jump).toLong() * 1000L
+                position = jump
+            }
             if (paused.get()) {
                 if (audio != null && audio!!.getPlayState() == AudioTrack.PLAYSTATE_PLAYING) {
                     audio!!.pause()
@@ -234,15 +275,6 @@ class AacPlayback {
             }
             if (audio != null && audio!!.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) {
                 audio!!.play()
-            }
-            var jump: Int = seekTo.getAndSet(-1)
-            if (jump >= 0) {
-                extractor!!.seekTo((jump).toLong() * 1000L, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
-                codec!!.flush()
-                inputDone = false
-                frames = (0).toLong()
-                originUs = (jump).toLong() * 1000L
-                position = jump
             }
             if (!inputDone) {
                 var `in`: Int = codec!!.dequeueInputBuffer(8000)
@@ -281,7 +313,7 @@ class AacPlayback {
         pace.beginOut(watch)
         buffer.position(info.offset)
         buffer.limit(info.offset + info.size)
-        writePcm(track, buffer, info.size, channels)
+        writePcm(track, buffer, info.size, channels, quit)
         pace.endOut(watch)
         frames += (info.size).toLong() / ((Math.max(1, channels)).toLong() * 2L)
         position = AacClock.shown(((originUs / 1000L)).toInt(), frames, rate, info.presentationTimeUs)
@@ -373,9 +405,21 @@ class AacPlayback {
         }
     }
     // Scrie un bloc decodat; peste 2 canale îl amestecă în stereo înainte.
-    private fun writePcm(track: AudioTrack, buffer: ByteBuffer, bytes: Int, channels: Int) {
+    private fun writePcm(track: AudioTrack, buffer: ByteBuffer, bytes: Int, channels: Int, quit: AtomicBoolean) {
         if (!PcmDown.needed(channels)) {
-            track.write(buffer, bytes, AudioTrack.WRITE_BLOCKING)
+            // O pauză întrerupe scrierea în curs (sistemul întoarce 0 sau doar o parte): restul blocului
+            // se scrie după „Redă”, nu se mai pierde (înainte se auzea un mic salt la reluare).
+            var left: Int = bytes
+            while (left > 0 && !quit.get()) {
+                var wrote: Int = track.write(buffer, left, AudioTrack.WRITE_BLOCKING)
+                if (wrote < 0) {
+                    return
+                }
+                left -= wrote
+                if (wrote == 0 && !waitResume(track, quit)) {
+                    return
+                }
+            }
             return
         }
         var samples: Int = bytes / 2
@@ -387,9 +431,39 @@ class AacPlayback {
         }
         buffer.order(ByteOrder.nativeOrder()).asShortBuffer().get(mixIn, 0, samples)
         var n: Int = PcmDown.toStereo(mixIn, samples, channels, mixOut)
-        if (n > 0) {
-            track.write(mixOut, 0, n, AudioTrack.WRITE_BLOCKING)
+        var off: Int = 0
+        while (off < n && !quit.get()) {
+            var wrote: Int = track.write(mixOut, off, n - off, AudioTrack.WRITE_BLOCKING)
+            if (wrote < 0) {
+                return
+            }
+            off += wrote
+            if (wrote == 0 && !waitResume(track, quit)) {
+                return
+            }
         }
+    }
+    // Pista n-a primit nimic: în pauză așteptăm „Redă” (sau un salt, care golește oricum pista);
+    // altfel o repornim. Întoarce false când restul blocului nu mai trebuie scris.
+    private fun waitResume(track: AudioTrack, quit: AtomicBoolean): Boolean {
+        while (paused.get() && !quit.get()) {
+            if (seekTo.get() >= 0) {
+                return false
+            }
+            sleep()
+        }
+        if (quit.get()) {
+            return false
+        }
+        try {
+            if (track.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) {
+                track.play()
+            }
+        } catch (ignored: RuntimeException) {
+            return false
+        }
+        sleep()
+        return true
     }
     private fun sleep() {
         try {

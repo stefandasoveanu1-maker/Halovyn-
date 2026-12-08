@@ -418,7 +418,7 @@ class PlaybackService : Service() {
     private val langWatch = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if ("lang".equals(key)) {
             this.handler.post({ this.syncTongue() })
-        } else if ("gap".equals(key) || "haltOnce".equals(key)) {
+        } else if ("gap".equals(key) || "haltOnce".equals(key) || "favNext".equals(key)) {
             // Setări schimbate din ecran: motorul principal trebuie să știe dacă se oprește la capătul piesei.
             this.handler.post({ this.syncLineEnd() })
         }
@@ -936,8 +936,14 @@ class PlaybackService : Service() {
     }
     // Motorul principal trebuie să se oprească la capătul piesei, ca serviciul să poată opri redarea
     // sau să lase o secundă de liniște; altfel trece singur, fără pauză, la piesa următoare.
+    // Cu „Amestecă” sau „Treci doar la favorite” motorul principal nu știe singur care piesă urmează
+    // (își trece lista în ordine): se oprește la capăt și serviciul alege piesa (vezi finished()).
     private fun lineEndNeeded(): Boolean {
-        return this.sleepAfterTrack || this.prefs!!.getBoolean("haltOnce", false) || this.prefs!!.getBoolean("gap", false)
+        return this.sleepAfterTrack || this.prefs!!.getBoolean("haltOnce", false) || this.prefs!!.getBoolean("gap", false) || this.picksNext()
+    }
+    // Adevărat când piesa următoare nu e pur și simplu cea de după: „Amestecă” sau „Treci doar la favorite”.
+    private fun picksNext(): Boolean {
+        return this.shuffle || (this.prefs != null && this.prefs!!.getBoolean("favNext", false))
     }
     private fun syncLineEnd() {
         if (this.gone || this.prefs == null || this.line == null) {
@@ -2274,7 +2280,7 @@ class PlaybackService : Service() {
         }
         this.holdOpen = false
         if (this.line != null && this.line!!.active()) {
-            this.startedAt = System.currentTimeMillis()
+            this.startedAt = android.os.SystemClock.elapsedRealtime()
             this.askFocus()
             this.line!!.play()
             this.loading = false
@@ -2294,7 +2300,7 @@ class PlaybackService : Service() {
             this.emit()
             return
         }
-        this.startedAt = System.currentTimeMillis()
+        this.startedAt = android.os.SystemClock.elapsedRealtime()
         this.askFocus()
         try {
             this.player!!.setLooping(false)
@@ -2764,7 +2770,10 @@ class PlaybackService : Service() {
             this.restartHere()
             return
         }
-        this.playIndex(NativeCore.skip(this.index, count, 1), true)
+        // „Amestecă” și „Treci doar la favorite” se aplică și la „Înainte” (din aplicație, notificare,
+        // căști): înainte butonul trecea mereu la piesa de după, iar setările păreau să nu facă nimic.
+        var next: Int = if (this.picksNext()) this.following(true) else -1
+        this.playIndex(if (next >= 0) next else NativeCore.skip(this.index, count, 1), true)
     }
     fun previous() {
         var count: Int = this.tracks.size
@@ -2932,6 +2941,7 @@ class PlaybackService : Service() {
     fun setShuffle(on: Boolean) {
         this.shuffle = on
         this.prefs!!.edit().putBoolean("shuffle", on).apply()
+        this.syncLineEnd()
         this.emit()
     }
     fun setSensitivity(value: Float) {
@@ -3525,7 +3535,7 @@ class PlaybackService : Service() {
             this.countStart()
             return
         }
-        var next: Int = NativeCore.after(this.index, this.tracks.size, if (this.repeat == 1) 1 else 0)
+        var next: Int = if (this.picksNext()) this.following(this.repeat == 1) else NativeCore.after(this.index, this.tracks.size, if (this.repeat == 1) 1 else 0)
         this.fromZero = true
         if (this.mixing && this.mixPlayer != null) {
             this.finishWaiting = true
@@ -3853,7 +3863,11 @@ class PlaybackService : Service() {
         }
     }
     private fun onFocus(change: Int) {
-        if (System.currentTimeMillis() - this.startedAt < 1200L && change != FocusRule.GAIN) {
+        // Paza de la pornire ignoră doar pierderile scurte (unele telefoane le trimit fals chiar la
+        // pornirea piesei). O pierdere definitivă (altă aplicație pornește un video sau muzică) nu mai
+        // e ignorată: după ea sistemul nu mai trimite nimic și ambele aplicații cântau deodată.
+        // Ceasul de la pornirea telefonului nu sare la schimbarea orei.
+        if (change != FocusRule.GAIN && change != FocusRule.LOSS && android.os.SystemClock.elapsedRealtime() - this.startedAt < 1200L) {
             return
         }
         if (change == FocusRule.GAIN) {
@@ -3950,7 +3964,7 @@ class PlaybackService : Service() {
             if (duration < window + 2000 || !NativeCore.mixStart(left, window)) {
                 return
             }
-            var next: Int = NativeCore.mixNext(this.index, this.tracks.size, this.repeat)
+            var next: Int = if (this.repeat != 2 && this.picksNext()) this.following(this.repeat == 1) else NativeCore.mixNext(this.index, this.tracks.size, this.repeat)
             if (next < 0) {
                 return
             }

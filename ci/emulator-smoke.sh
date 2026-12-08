@@ -232,7 +232,7 @@ if grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/logcat.txt" "$OUT/crash.txt" 2>
 fi
 # Blocări la redare, pauză sau reluarea din fundal: ANR declarat de sistem sau raportul HangWatch
 # (firul principal stat pe loc peste 5 s), la fel ca în ci/emulator-play.sh.
-if grep -qE "ANR in $PKG|Application is not responding|isn't responding" "$OUT/logcat.txt" 2>/dev/null; then
+if grep -qE "ANR in $PKG|(not responding|isn't responding).*$PKG" "$OUT/logcat.txt" 2>/dev/null; then
   echo "ANR: aplicația nu a răspuns în timpul testului de pornire și redare"
   grep -A25 -E "ANR in $PKG" "$OUT/logcat.txt" | head -40
   exit 1

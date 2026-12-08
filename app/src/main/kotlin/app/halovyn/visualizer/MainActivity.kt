@@ -434,7 +434,12 @@ open class MainActivity : Activity() {
         batCells = getSystemService(BATTERY_SERVICE) as? android.os.BatteryManager
     }
     if (batCells != null) {
-        batMa = BatWatch.milliAmps(batCells!!.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CURRENT_NOW))
+        // Serviciul de baterie poate reporni (DeadObjectException) sau poate lipsi pe unele ROM-uri:
+        // fără try, excepția oprea definitiv acest ceas (bateria, RAM și pauza gestului vocal înghețate).
+        try {
+            batMa = BatWatch.milliAmps(batCells!!.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CURRENT_NOW))
+        } catch (ignored: RuntimeException) {
+        }
     }
     if (charge || batAnchor < 0 || pct > batAnchor) {
         batAnchor = pct
@@ -503,7 +508,10 @@ open class MainActivity : Activity() {
     var lean: Boolean = BatteryPace.leanCapture(prefs!!.getBoolean("battery", false), pct, charge)
     if (player != null && lean != shownLean) {
         shownLean = lean
-        player!!.lowCapture(lean)
+        try {
+            player!!.lowCapture(lean)
+        } catch (ignored: RuntimeException) {
+        }
     }
     ui.postDelayed(batteryTick!!, BatteryPace.pollMs(miui, pct, charge).toLong())
     Unit
@@ -4932,7 +4940,9 @@ open class MainActivity : Activity() {
             sub!!.setVisibility(View.VISIBLE)
         }
         if (!seeking && dur > 0) {
-            var bar: Int = pos * 1000 / dur
+            // În Long: la piesele de peste ~36 de minute (albume DSD/FLAC într-un fișier, mixuri, cărți audio)
+            // pos * 1000 depășea Int și bara sărea la început.
+            var bar: Int = SeekBarPos.of(pos, dur)
             if (bar != lastSeekBar) {
                 lastSeekBar = bar
                 seek!!.setProgress(bar)

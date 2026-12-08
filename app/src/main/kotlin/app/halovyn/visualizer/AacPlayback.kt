@@ -32,7 +32,8 @@ class AacPlayback {
     private var left = 1f
     private var right = 1f
     private var thread: Thread? = null
-    private var audio: AudioTrack? = null
+    // Citită și de pe firul principal (pause/resume), de aceea @Volatile.
+    @Volatile private var audio: AudioTrack? = null
     private var codec: MediaCodec? = null
     private var extractor: MediaExtractor? = null
     private var source: ParcelFileDescriptor? = null
@@ -71,6 +72,11 @@ class AacPlayback {
     }
     fun starting(): Boolean {
         return opening && !active && !paused.get()
+    }
+    // Piesa încă se deschide (Google Drive, card SD, stick USB), indiferent dacă e pe pauză. Pauza,
+    // apelul sau pierderea focusului trebuie să ajungă și aici, altfel pista pornea singură după deschidere.
+    fun pending(): Boolean {
+        return opening && !active
     }
     fun playing(): Boolean {
         return active && !paused.get()
@@ -387,7 +393,10 @@ class AacPlayback {
         trackChannels = channels
         this.trackBytes = trackBytes
         made.setStereoVolume(left, right)
-        made.play()
+        // Pe pauză pista rămâne oprită: resume() o pornește când utilizatorul apasă „Redă”.
+        if (!paused.get()) {
+            made.play()
+        }
     }
     private @Synchronized fun dropTrack() {
         var track: AudioTrack? = audio

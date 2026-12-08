@@ -14,3 +14,18 @@ object SeekSpot {
         return spot
     }
 }
+
+/**
+ * Locul pe bara de derulare (0–1000) pentru poziția din piesă. Calculul se face în Long: în Int,
+ * pos * 1000 depășea limita după ~35 min 47 s, iar la albumele DSD/FLAC într-un singur fișier,
+ * mixuri și cărți audio bara sărea la început și TalkBack anunța procentul greșit.
+ */
+object SeekBarPos {
+    @JvmStatic fun of(pos: Int, duration: Int): Int {
+        if (duration <= 0) {
+            return 0
+        }
+        val bar = pos.toLong() * 1000L / duration.toLong()
+        return Math.max(0L, Math.min(1000L, bar)).toInt()
+    }
+}

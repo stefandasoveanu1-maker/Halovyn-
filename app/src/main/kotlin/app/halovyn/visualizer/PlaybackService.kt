@@ -1463,7 +1463,9 @@ class PlaybackService : Service() {
         }
     })
 })
-        } catch (rejected: RuntimeException) {
+        } catch (rejected: Throwable) {
+            // RejectedExecutionException sau OutOfMemoryError la pornirea firului: piesele nu se adaugă,
+            // dar aplicația nu se închide.
         }
     }
     /**
@@ -1736,8 +1738,10 @@ class PlaybackService : Service() {
     done.accept(shown)
 })
 }, "halovyn-albums")
-        scan.setDaemon(true)
-        scan.start()
+        if (!FireStart.go(scan)) {
+            // Fără fir nou (memorie puțină): lista de albume apare goală, aplicația nu se închide.
+            this.handler.post({ done.accept(ArrayList<String>()) })
+        }
     }
     fun addLibrary(album: String?, done: IntConsumer?) {
         var rawAlbums: ArrayList<String>? = if (album == null) null else this.albumRaw?.get(album)
@@ -1810,8 +1814,10 @@ class PlaybackService : Service() {
     }
 })
 }, "halovyn-library")
-        shelf.setDaemon(true)
-        shelf.start()
+        if (!FireStart.go(shelf) && done != null) {
+            // Fără fir nou (memorie puțină): nu s-a adăugat nimic, aplicația nu se închide.
+            this.handler.post({ done.accept(0) })
+        }
     }
     fun playIndex(next: Int, remember: Boolean) {
         if (this.gone) {
@@ -1957,8 +1963,11 @@ class PlaybackService : Service() {
     var dsdFile: Boolean = dsd!!
     this@PlaybackService.handler.post({ this@PlaybackService.finishOpen(token, reuse, track, dsdFile, wantMqa, miss, opened, from, size, songPath) })
 }, "halovyn-open")
-        open.setDaemon(true)
-        open.start()
+        if (!FireStart.go(open)) {
+            // Fără fir nou (memorie puțină, 32 de biți): finishOpen fără sursă deschisă trece piesa la
+            // eroare (sau la următoarea), în loc să închidă aplicația sau să rămână la „se încarcă”.
+            this.handler.post({ this.finishOpen(token, reuse, track, false, wantMqa, miss, null, 0L, -1L, "") })
+        }
     }
     private fun finishOpen(token: Int, kept: MediaPlayer?, track: Uri, dsdFile: Boolean, mqaName: Boolean, miss: Int, fdIn: ParcelFileDescriptor?, start: Long, length: Long, songPath: String?) {
         var fd = fdIn
@@ -2099,8 +2108,8 @@ class PlaybackService : Service() {
     this@PlaybackService.emit()
 })
 }, "halovyn-mqa")
-        probe.setDaemon(true)
-        probe.start()
+        // Doar o notă în ecran: dacă firul nu pornește, piesa cântă fără ea.
+        FireStart.go(probe)
     }
     private fun noteHiRes(token: Int) {
         if (!this.prefs!!.getBoolean("hires", false) || this.index < 0 || this.index >= this.tracks.size) {
@@ -2146,8 +2155,8 @@ class PlaybackService : Service() {
     this@PlaybackService.emit()
 })
 }, "halovyn-rate")
-        rateScan.setDaemon(true)
-        rateScan.start()
+        // Doar o notă în ecran: dacă firul nu pornește, piesa cântă fără ea.
+        FireStart.go(rateScan)
     }
     private fun prepared(mp: MediaPlayer) {
         if (mp !== this.player) {
@@ -4701,8 +4710,11 @@ class PlaybackService : Service() {
         }
         try {
             this.saveWork.execute({ this.flushQueue() })
-        } catch (ignored: java.util.concurrent.RejectedExecutionException) {
-            // Serviciul se închide: onDestroy scrie lista sincron.
+        } catch (ignored: Throwable) {
+            // Serviciul se închide (RejectedExecutionException): onDestroy scrie lista sincron.
+            // Sau sistemul n-a putut porni firul (OutOfMemoryError, memorie puțină): lista rămâne de
+            // scris, iar următoarea salvare (sau onDestroy) o scrie.
+            this.queueSave.unqueue()
         }
     }
     // Rulează pe firul saveWork (și o dată, sincron, în onDestroy).
@@ -4838,7 +4850,9 @@ class PlaybackService : Service() {
                     this.applyRestored(found)
                 })
             })
-        } catch (ignored: java.util.concurrent.RejectedExecutionException) {
+        } catch (ignored: Throwable) {
+            // RejectedExecutionException sau OutOfMemoryError la pornirea firului (memorie puțină, 32 de
+            // biți): serviciul pornește cu lista goală în loc să închidă aplicația la prima deschidere.
             this.queueReady = true
         }
     }

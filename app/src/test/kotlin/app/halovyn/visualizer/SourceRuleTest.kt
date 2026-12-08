@@ -12,6 +12,9 @@ import java.io.File
  *   (ProfileInstaller.writeProfile). Altfel profilul nu ajunge pe telefon la instalarea din APK.
  * - permisiunile se cer doar prin askPermit din MainActivity, singurul loc care prinde
  *   ActivityNotFoundException pe telefoanele fără fereastra de permisiuni a sistemului.
+ * - un fir nou se pornește prin FireStart sau într-un try care prinde Throwable: Thread.start()
+ *   aruncă OutOfMemoryError („pthread_create failed”) pe telefoanele pe 32 de biți cu memorie
+ *   puțină, iar pe firul principal închidea aplicația.
  */
 object SourceRuleTest {
     private val HELD_REF: Regex = Regex("""^\s*(private\s+|internal\s+|protected\s+)?(val|var)\s+\w+\s*(:[^=]+)?=\s*(this(@\w+)?)?::\w+\s*$""")
@@ -43,6 +46,36 @@ object SourceRuleTest {
             }
         }
         check(asks.size == 1 && asks[0].startsWith("MainActivity.kt:"), "permisiunile se cer doar prin askPermit (prinde ActivityNotFoundException):\n" + asks.joinToString("\n"))
+        val loose: ArrayList<String> = ArrayList<String>()
+        sources.walkTopDown().filter { it.isFile && it.name.endsWith(".kt") }.forEach { file ->
+            val lines: List<String> = file.readLines()
+            lines.forEachIndexed { index, line ->
+                val start: Regex = Regex("""\b(\w+)(!!)?\.start\(\)""")
+                val found: MatchResult = start.find(line) ?: return@forEachIndexed
+                val name: String = found.groupValues[1]
+                // Doar variabilele care țin un Thread creat în același fișier.
+                val isThread: Boolean = lines.any { Regex("""\b""" + name + """\b[^=]*=\s*(object\s*:\s*)?Thread\(""").containsMatchIn(it) }
+                if (!isThread) {
+                    return@forEachIndexed
+                }
+                // Protejat dacă pornirea e într-un try al cărui catch (…: Throwable) urmează înainte de
+                // următoarea funcție.
+                var guarded = false
+                for (j in index until Math.min(lines.size, index + 40)) {
+                    if (Regex("""catch\s*\(\s*\w+\s*:\s*Throwable\s*\)""").containsMatchIn(lines[j])) {
+                        guarded = true
+                        break
+                    }
+                    if (lines[j].contains(" fun ")) {
+                        break
+                    }
+                }
+                if (!guarded) {
+                    loose.add(file.name + ":" + (index + 1) + ": " + line.trim())
+                }
+            }
+        }
+        check(loose.isEmpty(), "fire pornite fără protecție (folosește FireStart.go / FireStart.spawn):\n" + loose.joinToString("\n"))
         println("SourceRuleTest: OK")
     }
 

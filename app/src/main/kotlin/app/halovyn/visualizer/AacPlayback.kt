@@ -179,8 +179,13 @@ class AacPlayback {
         }
     }
 }, "halovyn-aac")
-        thread!!.setDaemon(true)
-        thread!!.start()
+        if (!FireStart.go(thread!!)) {
+            // Sistemul n-a mai putut porni firul (memorie puțină, 32 de biți): piesa trece la eroare
+            // prin serviciu, nu închide aplicația.
+            thread = null
+            opening = false
+            onError.run()
+        }
     }
     fun stop() {
         quit.set(true)

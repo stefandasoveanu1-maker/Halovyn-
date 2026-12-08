@@ -3767,9 +3767,13 @@ open class MainActivity : Activity() {
             micOn = true
         }
         var boost: Float = if (player == null) 1.15f else player!!.sensitivity()
-        micThread = Thread({ runMic(boost) }, "halovyn-mic")
-        micThread!!.setDaemon(true)
-        micThread!!.start()
+        micThread = FireStart.spawn("halovyn-mic", Runnable { runMic(boost) })
+        if (micThread == null) {
+            // Fără fir nou (memorie puțină): vizualizatorul rămâne pe muzică, aplicația nu se închide.
+            synchronized(micLock) {
+                micOn = false
+            }
+        }
     }
     private fun runMic(boost: Float) {
         var rate: Int = 44100
@@ -4348,8 +4352,11 @@ open class MainActivity : Activity() {
         })
     }
 }, "halovyn-voice")
-        voiceThread!!.setDaemon(true)
-        voiceThread!!.start()
+        if (!FireStart.go(voiceThread!!)) {
+            // Fără fir nou (memorie puțină): eliberăm microfonul, gestul vocal se reîncearcă la revenire.
+            voiceThread = null
+            stopVoiceGesture()
+        }
     }
     private fun stopVoiceGesture() {
         voiceHold = false
@@ -5486,8 +5493,8 @@ open class MainActivity : Activity() {
     roomCached = if (note == null) "" else note
     ui.post({ lastRoute = "\u0000" })
 }, "halovyn-room")
-            room.setDaemon(true)
-            room.start()
+            // Nota despre cameră e doar informativă: dacă firul nu pornește, rămâne goală.
+            FireStart.go(room)
         }
         var room: String = roomCached
         if (!room.isEmpty()) {

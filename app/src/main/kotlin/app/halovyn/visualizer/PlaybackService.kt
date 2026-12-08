@@ -1070,15 +1070,18 @@ class PlaybackService : Service() {
         this.loopA = this.prefs!!.getInt("loopA:" + key, -1)
         this.loopB = this.prefs!!.getInt("loopB:" + key, -1)
     }
+    // Marcajele A-B merg pe orice motor (MP3/FLAC/M4A/OGG/WAV redate de motorul principal, AAC, DSD,
+    // MediaPlayer). Înainte cereau MediaPlayer, care e gol pentru majoritatea pieselor: apăsarea pe A/B
+    // arăta „buclă setată”, dar bucla nu se făcea și nu se salva.
     fun markA() {
-        if (this.player == null || this.index < 0 || this.index >= this.tracks.size) {
+        if (!this.engineLoaded() || this.index < 0 || this.index >= this.tracks.size) {
             return
         }
         this.loopA = this.position()
         this.prefs!!.edit().putInt("loopA:" + (this.tracks.get(this.index)).toString(), this.loopA).apply()
     }
     fun markB() {
-        if (this.player == null || this.index < 0 || this.index >= this.tracks.size) {
+        if (!this.engineLoaded() || this.index < 0 || this.index >= this.tracks.size) {
             return
         }
         this.loopB = this.position()
@@ -1109,6 +1112,18 @@ class PlaybackService : Service() {
             }
             if (this.aac!!.position() >= this.loopB) {
                 this.aac!!.seek(this.loopA)
+            }
+            return
+        }
+        if (this.line != null && this.line!!.active()) {
+            if (this.loopA < 0 || this.loopB < this.loopA + 800) {
+                return
+            }
+            if (this.line!!.position() >= this.loopB) {
+                try {
+                    this.line!!.seekTo((this.loopA).toLong())
+                } catch (ignored: RuntimeException) {
+                }
             }
             return
         }
@@ -1152,11 +1167,22 @@ class PlaybackService : Service() {
         this.saveQueue()
         this.emit()
     }
+    // „Reia de la început” pe orice motor: înainte cerea MediaPlayer și nu făcea nimic pe MP3/FLAC/M4A.
     fun restart() {
-        if (this.player == null) {
+        if (this.dsd != null && this.dsd!!.active()) {
+            this.dsd!!.seek(0)
+        } else if (this.aac != null && this.aac!!.active()) {
+            this.aac!!.seek(0)
+        } else if (this.line != null && this.line!!.active()) {
+            try {
+                this.line!!.seekTo(0L)
+            } catch (ignored: RuntimeException) {
+            }
+        } else if (this.player != null) {
+            this.seekPlayer(0)
+        } else {
             return
         }
-        this.seekPlayer(0)
         this.emit()
     }
     fun speed(): Float {
@@ -1714,6 +1740,8 @@ class PlaybackService : Service() {
         this.index = index
         this.lastPos = -1
         this.broken = 0
+        // Bucla A-B a piesei noi (sau niciuna): altfel bucla piesei anterioare se aplica și acesteia.
+        this.loadLoop()
         this.saveQueue()
         this.show(this.title())
         this.emit()
@@ -2745,8 +2773,37 @@ class PlaybackService : Service() {
             this.stopForeground(2)
         } catch (runtimeException: RuntimeException) {
         }
+        this.showPaused()
         this.dropFocus()
         this.emit()
+    }
+    /**
+     * După pauză, notificarea desprinsă de serviciu rămânea cea din timpul redării: cu butonul „Pauză”
+     * și fixată (nu se putea închide). Pe Android 7.0–12L notificarea și controalele media din panou
+     * își iau butoanele din notificare, deci muzica nu mai putea fi reluată din ea. O refacem o singură
+     * dată pentru fiecare pauză (butonul „Redă”, se poate închide), fără prim-plan și fără buclă:
+     * a doua pauză pe aceeași piesă nu o mai trimite (HyperOS/MIUI, One UI nu primesc notificări repetate).
+     */
+    private fun showPaused() {
+        if (!this.noteUp || this.gone || this.isPlaying()) {
+            return
+        }
+        var title: String = this.title()
+        if (title.equals(this.shownTitle) && !this.shownPlaying) {
+            return
+        }
+        try {
+            var manager: NotificationManager? = this.getSystemService("notification") as? NotificationManager
+            if (manager == null) {
+                return
+            }
+            var note: Notification = this.build(title)
+            manager.notify(7, note)
+            this.shownTitle = title
+            this.shownPlaying = false
+        } catch (ignored: Throwable) {
+            // Unele ROM-uri aruncă din Notification.Builder / MediaStyle: rămâne notificarea veche, ca înainte.
+        }
     }
     // Oprește motorul activ (DSD, AAC, LinePlay sau MediaPlayer) fără să renunțe la focus sau la notificare.
     private fun halt() {
@@ -3135,7 +3192,10 @@ class PlaybackService : Service() {
         this.speed = 1.0f
         this.balance = 0
         this.prefs!!.edit().putFloat("speed", 1.0f).putInt("balance", 0).putInt("intro", 0).putInt("outro", 0).putBoolean("remain", false).apply()
-        if (this.player != null && this.isPlaying()) {
+        // Și pe motorul principal (majoritatea pieselor), nu doar pe MediaPlayer: altfel piesa curentă
+        // rămânea la viteza veche, deși interfața arăta 1x. Pe MediaPlayer doar în timpul redării:
+        // setPlaybackParams pe pauză pornește piesa singură.
+        if (this.line != null && this.line!!.active() || this.player != null && this.isPlaying()) {
             this.applySpeed()
         }
         this.pushVolume()
@@ -5552,6 +5612,20 @@ class PlaybackService : Service() {
         if (this.wake != null && this.wake!!.isHeld()) {
             this.wake!!.release()
         }
+        // Serviciul se închide (de ex. aplicația scoasă din Recente): notificarea lui nu mai are cine s-o
+        // asculte. Înainte rămânea pe ecran, fixată, cu butoane care nu mai făceau nimic.
+        try {
+            this.stopForeground(1)
+        } catch (ignored: RuntimeException) {
+        }
+        try {
+            var manager: NotificationManager? = this.getSystemService("notification") as? NotificationManager
+            if (manager != null) {
+                manager.cancel(7)
+            }
+        } catch (ignored: RuntimeException) {
+        }
+        this.noteUp = false
         super.onDestroy()
     }
     override fun onTaskRemoved(rootIntent: Intent?) {

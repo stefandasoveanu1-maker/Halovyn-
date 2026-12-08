@@ -27,6 +27,14 @@ object SongTrimTest {
         check(SongTrim.victims(arrayOf(), LongArray(0), LongArray(0), null, 0L, now).isEmpty(), "director gol")
         check(SongTrim.victims(names, LongArray(2), times, null, 0L, now).size <= 2, "tablouri inegale")
 
+        val p1 = SongTrim.partName("a.mp3", 42, 1L)
+        val p2 = SongTrim.partName("a.mp3", 42, 2L)
+        check(p1 != p2, "copieri diferite, fisiere diferite")
+        check(p1.endsWith(".part") && p1.startsWith("a.mp3."), "nume part: " + p1)
+        check(SongTrim.partName("a.mp3", -1, -1L).endsWith(".part"), "valori negative la part")
+        // O copiere în curs (recentă) nu se șterge, chiar cu nume unic.
+        val live = SongTrim.victims(arrayOf<String?>(p1, "b.mp3"), longArrayOf(500L, 100L), longArrayOf(now - 1000L, 0L), "c.mp3", 0L, now)
+        check(live.toList() == listOf(1), "part in curs pastrat: " + live.toList())
         check(SongName.file("content://a") != SongName.file("content://b"), "nume diferite")
         check(SongName.file("content://a") == SongName.file("content://a"), "nume stabil")
         // Aceste două șiruri au același hashCode() pe 32 de biți.

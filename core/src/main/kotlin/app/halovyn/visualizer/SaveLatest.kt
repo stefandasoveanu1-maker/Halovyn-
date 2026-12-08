@@ -21,6 +21,12 @@ class SaveLatest<T : Any> {
         return pending.getAndSet(null)
     }
 
+    // Scrierea programată n-a mai putut porni (firul de scriere refuzat de sistem la memorie puțină):
+    // următoarea predare o programează din nou, iar ultima versiune rămâne de scris.
+    fun unqueue() {
+        queued.set(false)
+    }
+
     fun waiting(): Boolean {
         return pending.get() != null
     }

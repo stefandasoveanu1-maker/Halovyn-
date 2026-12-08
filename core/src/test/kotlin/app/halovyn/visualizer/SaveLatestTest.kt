@@ -14,6 +14,12 @@ object SaveLatestTest {
         check(box.take() == "d", "a doua scriere")
         check(box.offer("e"), "predare in timpul scrierii")
         check(box.take() == "e", "ultima versiune nu se pierde")
+        // Programarea scrierii a eșuat (firul nu a pornit): următoarea predare o reprogramează.
+        check(box.offer("f"), "predare inainte de esec")
+        box.unqueue()
+        check(box.waiting(), "versiunea ramane de scris dupa esec")
+        check(box.offer("g"), "dupa esec se programeaza din nou")
+        check(box.take() == "g", "se scrie ultima versiune dupa esec")
         // Mai multe fire care predau în paralel: la final rămâne ultima valoare scrisă de cineva.
         val many = SaveLatest<Int>()
         var scheduled = 0

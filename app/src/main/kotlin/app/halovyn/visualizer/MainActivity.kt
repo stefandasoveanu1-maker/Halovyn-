@@ -336,7 +336,9 @@ open class MainActivity : Activity() {
         try {
             applyPage(page!!)
         } catch (error: Throwable) {
-            Toast.makeText(this, "Meniu: " + (error.javaClass.simpleName).toString(), Toast.LENGTH_LONG).show()
+            // Numele excepției merge în jurnal, nu pe ecran: utilizatorul vede un mesaj tradus.
+            android.util.Log.w("Halovyn", "pagina de meniu nu s-a deschis", error)
+            Toast.makeText(this, R.string.menu_failed, Toast.LENGTH_LONG).show()
         }
     }
     protected fun slide(open: Boolean) {

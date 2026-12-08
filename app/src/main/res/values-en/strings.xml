@@ -712,5 +712,7 @@
     <string name="perm_blocked">The permission is turned off for Halovyn. Open Settings, then Permissions, and choose Allow.</string>
     <string name="energy_room">Keep music playing in the background</string>
     <string name="d_energy_room">Opens the battery settings for Halovyn. Choose Unrestricted or remove Halovyn from battery optimization so the phone does not stop music with the screen off.</string>
+    <string name="menu_failed">The menu couldn\'t open. Please try again.</string>
+    <string name="mic_busy">The microphone is in use by another app (a call, voice assistant or recording). Close it and tap Microphone again.</string>
 </resources>
 

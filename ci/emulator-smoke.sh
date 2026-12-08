@@ -230,6 +230,19 @@ if grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/logcat.txt" "$OUT/crash.txt" 2>
   cat "$OUT/raport-aplicatie.txt" 2>/dev/null | head -60
   exit 1
 fi
+# Blocări la redare, pauză sau reluarea din fundal: ANR declarat de sistem sau raportul HangWatch
+# (firul principal stat pe loc peste 5 s), la fel ca în ci/emulator-play.sh.
+if grep -qE "ANR in $PKG|(not responding|isn't responding).*$PKG" "$OUT/logcat.txt" 2>/dev/null; then
+  echo "ANR: aplicația nu a răspuns în timpul testului de pornire și redare"
+  grep -A25 -E "ANR in $PKG" "$OUT/logcat.txt" | head -40
+  exit 1
+fi
+adb shell "run-as $PKG cat files/hang.txt 2>/dev/null" > "$OUT/blocare.txt" 2>/dev/null || true
+if [ -s "$OUT/blocare.txt" ]; then
+  echo "Firul principal s-a blocat (HangWatch):"
+  head -60 "$OUT/blocare.txt"
+  exit 1
+fi
 if [ "$PRIMPLAN" = rau ]; then
   echo "Testul de pornire a eșuat: notificare de redare în prim-plan fără muzică"
   exit 1

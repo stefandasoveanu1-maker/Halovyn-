@@ -362,6 +362,8 @@ class PlaybackService : Service() {
     }
 }
     private var loading: Boolean = false
+    // Jetonul deschiderii pe firul „halovyn-open” încă neterminate (Int.MIN_VALUE: nicio deschidere în curs).
+    private var opening: Int = Int.MIN_VALUE
     // Adevărat după ce notificarea de redare a fost afișată o dată (rămâne și după pauză, desprinsă).
     private var noteUp: Boolean = false
     private var sourceFd: ParcelFileDescriptor? = null
@@ -503,14 +505,17 @@ class PlaybackService : Service() {
             this.session = MediaSession(this as Context, "Halovyn")
             this.session!!.setCallback(object : MediaSession.Callback() {
     override fun onPlay() {
-        if (this@PlaybackService.dsd != null && this@PlaybackService.dsd!!.active()) {
-            if (!this@PlaybackService.dsd!!.playing()) {
+        // Și piesa DSD/AAC care încă se deschide (pe pauză): se reia, nu se redeschide de la zero.
+        val dsdNow: DsdPlayback? = this@PlaybackService.dsd
+        if (dsdNow != null && (dsdNow.active() || dsdNow.pending())) {
+            if (!dsdNow.playing() && !dsdNow.starting()) {
                 this@PlaybackService.resumeDsd()
             }
             return
         }
-        if (this@PlaybackService.aac != null && this@PlaybackService.aac!!.active()) {
-            if (!this@PlaybackService.aac!!.playing()) {
+        val aacNow: AacPlayback? = this@PlaybackService.aac
+        if (aacNow != null && (aacNow.active() || aacNow.pending())) {
+            if (!aacNow.playing() && !aacNow.starting()) {
                 this@PlaybackService.resumeAac()
             }
             return
@@ -518,6 +523,12 @@ class PlaybackService : Service() {
         if (this@PlaybackService.line != null && this@PlaybackService.line!!.active()) {
             if (!this@PlaybackService.isPlaying()) {
                 this@PlaybackService.startPlayer()
+            }
+            return
+        }
+        if (this@PlaybackService.openPending()) {
+            if (this@PlaybackService.holdOpen) {
+                this@PlaybackService.resumeOpen()
             }
             return
         }
@@ -545,9 +556,10 @@ class PlaybackService : Service() {
         }
     }
     override fun onSeekTo(pos: Long) {
-        if (this@PlaybackService.dsd != null && this@PlaybackService.dsd!!.active()) {
+        // Și cât piesa DSD/AAC încă se deschide: decodorul ține minte locul și pornește de acolo.
+        if (this@PlaybackService.dsd != null && (this@PlaybackService.dsd!!.active() || this@PlaybackService.dsd!!.pending())) {
             this@PlaybackService.dsd!!.seek((pos).toInt())
-        } else if (this@PlaybackService.aac != null && this@PlaybackService.aac!!.active()) {
+        } else if (this@PlaybackService.aac != null && (this@PlaybackService.aac!!.active() || this@PlaybackService.aac!!.pending())) {
     this@PlaybackService.aac!!.seek((pos).toInt())
 } else if (this@PlaybackService.line != null && this@PlaybackService.line!!.active()) {
     this@PlaybackService.line!!.seekTo(pos)
@@ -706,6 +718,11 @@ class PlaybackService : Service() {
     private fun starting(): Boolean {
         if (this.holdOpen) {
             return false
+        }
+        // Piesa DSD sau MediaPlayer încă se copiază/se deschide pe firul „halovyn-open” sau se pregătește:
+        // altfel „Pauză”, un apel sau altă aplicație care ia sunetul nu ajungeau la ea și pornea după deschidere.
+        if (this.loading) {
+            return true
         }
         if (this.dsd != null && this.dsd!!.starting()) {
             return true
@@ -1019,9 +1036,9 @@ class PlaybackService : Service() {
         if (pos < 1000) {
             return false
         }
-        if (this.dsd != null && this.dsd!!.active()) {
+        if (this.dsd != null && (this.dsd!!.active() || this.dsd!!.pending())) {
             this.dsd!!.seek(pos)
-        } else if (this.aac != null && this.aac!!.active()) {
+        } else if (this.aac != null && (this.aac!!.active() || this.aac!!.pending())) {
     this.aac!!.seek(pos)
 } else if (this.line != null && this.line!!.active()) {
     this.line!!.seekTo((pos).toLong())
@@ -1946,6 +1963,10 @@ class PlaybackService : Service() {
         this.codecNote = ""
         this.hiresRate = 0
         this.hiresBits = 0
+        // Piesă nouă aleasă: o deschidere mai veche (DSD/MediaPlayer) încă în curs pe firul „halovyn-open”
+        // nu mai are voie să pornească peste ea, nici când piesa nouă merge pe motorul principal (LinePlay).
+        ++this.playGeneration
+        this.opening = Int.MIN_VALUE
         if (!dsdName && this.lineMissKey == null) {
             this.releasePlayer()
             if (this.openLine()) {
@@ -1975,6 +1996,7 @@ class PlaybackService : Service() {
         }
         this.loading = true
         var token: Int = ++this.playGeneration
+        this.opening = token
         this.codecNote = ""
         this.hiresRate = 0
         this.hiresBits = 0
@@ -2050,6 +2072,9 @@ class PlaybackService : Service() {
     }
     private fun finishOpen(token: Int, kept: MediaPlayer?, track: Uri, dsdFile: Boolean, mqaName: Boolean, miss: Int, fdIn: ParcelFileDescriptor?, start: Long, length: Long, songPath: String?) {
         var fd = fdIn
+        if (token == this.opening) {
+            this.opening = Int.MIN_VALUE
+        }
         if (token != this.playGeneration) {
             closeLoose(fd)
             dropLater(kept, false)
@@ -2809,6 +2834,8 @@ class PlaybackService : Service() {
     this.startPlayer()
 } else if (this.player != null) {
     this.startPlayer()
+} else if (this.openPending()) {
+    this.resumeOpen()
 } else if (this.index >= 0) {
     this.playIndex(this.index, false)
 }
@@ -2821,7 +2848,26 @@ class PlaybackService : Service() {
             this.resumeDsd()
         } else if (this.line != null && this.line!!.active() || this.player != null) {
             this.startPlayer()
+        } else if (this.openPending()) {
+            this.resumeOpen()
         }
+    }
+    // MediaPlayer încă în prepareAsync, cerut să pornească (și după ce paza de încărcare a renunțat pe un
+    // telefon lent): la pierderea sunetului trebuie ținut pe pauză, altfel prepared() îl pornește peste apel.
+    private fun stillPreparing(): Boolean {
+        return !this.holdOpen && this.player != null && this.player === this.preparing
+    }
+    // Piesa curentă încă se copiază sau se deschide pe firul „halovyn-open” (Google Drive, card SD, stick USB).
+    private fun openPending(): Boolean {
+        return this.player == null && this.index >= 0 && this.opening == this.playGeneration
+    }
+    // „Redă” după o pauză cerută cât piesa se deschidea: deschiderea în curs continuă și pornește piesa la
+    // final (finishOpen → startDsd sau prepared), în loc s-o ia de la zero (pe Google Drive, o nouă descărcare).
+    private fun resumeOpen() {
+        this.holdOpen = false
+        this.resumeAfterFocus = false
+        this.loading = true
+        this.emit()
     }
     private fun armTick() {
         this.addHeard(true)
@@ -2979,7 +3025,8 @@ class PlaybackService : Service() {
         this.seekPlayer(((Math.max(0.0f, Math.min(1.0f, ratio)) * duration.toFloat())).toInt())
     }
     fun nudge(delta: Int) {
-        if (this.dsd != null && this.dsd!!.active()) {
+        // Și cât piesa DSD/AAC încă se deschide: decodorul ține minte locul (de la poziția cerută până acum).
+        if (this.dsd != null && (this.dsd!!.active() || this.dsd!!.pending())) {
             var duration: Int = this.dsd!!.duration()
             var next: Int = this.dsd!!.position() + delta
             if (next < 0) {
@@ -2991,7 +3038,7 @@ class PlaybackService : Service() {
             this.dsd!!.seek(next)
             return
         }
-        if (this.aac != null && this.aac!!.active()) {
+        if (this.aac != null && (this.aac!!.active() || this.aac!!.pending())) {
             var duration: Int = this.aac!!.duration()
             var next: Int = this.aac!!.position() + delta
             if (next < 0) {
@@ -4058,14 +4105,16 @@ class PlaybackService : Service() {
     this.resumeAfterFocus = false
     this.duck = 1.0f
     // Și piesa care încă se deschide: altfel pornea peste aplicația care a luat sunetul.
-    if (this.isPlaying() || this.starting()) {
+    if (this.isPlaying() || this.starting() || this.stillPreparing()) {
         this.pause()
     }
 } else if (change == FocusRule.LOSS_TRANSIENT) {
     // Apel, alarmă sau asistent vocal: oprim sunetul, dar păstrăm focusul și notificarea,
     // ca sistemul să ne anunțe când se termină întreruperea și să putem relua piesa.
-    if (this.isPlaying() || this.starting()) {
+    if (this.isPlaying() || this.starting() || this.stillPreparing()) {
         this.resumeAfterFocus = true
+        // Piesa care încă se deschide rămâne pe pauză până se termină apelul (nu pornește peste el).
+        this.holdOpen = true
         this.halt()
         this.show(this.title())
         this.emit()

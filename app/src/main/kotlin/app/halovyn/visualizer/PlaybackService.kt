@@ -402,6 +402,8 @@ class PlaybackService : Service() {
     private var finishWaiting: Boolean = false
     private var mixHandoff: Boolean = false
     private var mixToken: Int = 0
+    // Piesa pregătită pentru trecerea lină, ca s-o găsim din nou dacă lista se schimbă între timp.
+    private var mixKey: String? = null
     private var remembered = -1
     private var rememberedAt = -1
     private var rememberedKey = ""
@@ -3179,25 +3181,30 @@ class PlaybackService : Service() {
         if (keys == null || keys.isEmpty() || this.index < 0) {
             return
         }
-        var order: ArrayList<String> = ArrayList<String>()
+        // Noua ordine se calculează o dată (PickNext) și se aplică dintr-o mutare, cu o singură salvare.
+        // Înainte, bucla care muta piesele una câte una nu-și scădea contorul după o mutare și nu se mai
+        // termina: firul principal rămânea blocat (ANR) la orice selecție cu altă piesă decât cea curentă.
+        if (this.tracks.size != this.names.size) {
+            return
+        }
+        var keyList: ArrayList<String> = ArrayList<String>(this.tracks.size)
         for (i in 0 until this.tracks.size) {
-            if (i == this.index || !keys.contains(this.tracks.get(i).toString())) {
-                continue
-            }
-            order.add(this.tracks.get(i).toString())
+            keyList.add(this.tracks.get(i).toString())
         }
-        var n: Int = order.size - 1
-        block1@ while (n >= 0) {
-            var key: String = order.get(n) as String
-            for (i in 0 until this.tracks.size) {
-                if (!key.equals(this.tracks.get(i).toString())) {
-                    continue
-                }
-                this.playNext(i)
-                continue@block1
-            }
-            --n
+        var plan: PickNext.Plan = PickNext.plan(keyList, keys, this.index) ?: return
+        var newTracks: ArrayList<Uri> = ArrayList<Uri>(this.tracks.size)
+        var newNames: ArrayList<String> = ArrayList<String>(this.names.size)
+        for (from in plan.order) {
+            newTracks.add(this.tracks.get(from))
+            newNames.add(this.names.get(from))
         }
+        this.tracks.clear()
+        this.tracks.addAll(newTracks)
+        this.names.clear()
+        this.names.addAll(newNames)
+        this.index = plan.index
+        this.saveQueue()
+        this.emit()
     }
     fun keepCurrentKind() {
         if (this.index < 0 || this.index >= this.names.size) {
@@ -4043,6 +4050,7 @@ class PlaybackService : Service() {
         this.mixing = true
         var token: Int = ++this.mixToken
         var uri: Uri = this.tracks.get(next)
+        this.mixKey = uri.toString()
         var open: Thread = Thread({ 
     drops.settle(DROP_WAIT_MS)
     var fd: ParcelFileDescriptor? = null
@@ -4143,8 +4151,21 @@ class PlaybackService : Service() {
         }
         this.handler.postDelayed({ this.rampStep(token, next, incoming, step + 1) }, 120L)
     }
-    private fun finishMix(token: Int, next: Int, incoming: MediaPlayer) {
+    private fun finishMix(token: Int, planned: Int, incoming: MediaPlayer) {
         if (token != this.mixToken || incoming !== this.mixPlayer) {
+            return
+        }
+        // Lista s-a putut schimba cât piesa se deschidea și se amesteca (ștergere, mutare, sortare,
+        // amestecare): luăm locul actual al piesei, nu indicele de la început. Dacă piesa a fost scoasă
+        // din listă, renunțăm la trecere și piesa curentă se termină normal. Înainte, titlul, notificarea
+        // și favoritele puteau arăta altă piesă decât cea care cânta, iar indicele putea ieși din listă.
+        var keyList: ArrayList<String> = ArrayList<String>(this.tracks.size)
+        for (i in 0 until this.tracks.size) {
+            keyList.add(this.tracks.get(i).toString())
+        }
+        var next: Int = PickNext.locate(keyList, planned, this.mixKey)
+        if (next < 0) {
+            this.cancelMix(true)
             return
         }
         var old: MediaPlayer? = this.player

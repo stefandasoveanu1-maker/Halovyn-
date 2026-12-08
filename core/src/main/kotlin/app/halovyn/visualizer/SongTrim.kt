@@ -11,6 +11,13 @@ object SongTrim {
     // Un fișier „.part” mai vechi de atât a rămas de la o copiere întreruptă (aplicația a fost oprită).
     const val STALE_PART_MS: Long = 30L * 60L * 1000L
 
+    // Numele fișierului în care se copiază o piesă până e gata: fiecare copiere are fișierul ei
+    // (procesul și numărul copierii), ca două copieri în paralel să nu scrie în același fișier.
+    // Se termină mereu cu „.part”, ca victims() să-l recunoască drept copiere în curs.
+    @JvmStatic fun partName(target: String, pid: Int, seq: Long): String {
+        return target + "." + Math.max(0, pid) + "-" + Math.max(0L, seq) + ".part"
+    }
+
     // Cât pot ocupa copiile: o cincime din spațiul liber plus ce ocupă deja, între 256 MB și 2 GB.
     @JvmStatic fun budget(free: Long, used: Long): Long {
         val room = Math.max(0L, free) + Math.max(0L, used)

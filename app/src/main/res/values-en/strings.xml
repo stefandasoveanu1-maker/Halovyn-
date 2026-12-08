@@ -227,6 +227,7 @@
     <string name="detail_mid">Normal</string>
     <string name="detail_high">High</string>
     <string name="sleep_left">Stops in %1$d min</string>
+    <string name="sleep_min">%1$d min</string>
     <string name="time_menu">Timer</string>
     <string name="cat_time">Timer</string>
     <string name="sleep_15">15 minutes</string>

@@ -228,6 +228,7 @@
     <string name="detail_mid">Normal</string>
     <string name="detail_high">Mult</string>
     <string name="sleep_left">Se oprește în %1$d min</string>
+    <string name="sleep_min">%1$d min</string>
     <string name="time_menu">Timp</string>
     <string name="cat_time">Timp</string>
     <string name="sleep_15">15 minute</string>

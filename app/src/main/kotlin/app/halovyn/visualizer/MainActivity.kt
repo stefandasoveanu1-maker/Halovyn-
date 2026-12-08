@@ -950,6 +950,9 @@ open class MainActivity : Activity() {
             var nav: Int = if (navId > 0) getResources().getDimensionPixelSize(navId) else dp(48)
             var split: Boolean = isInMultiWindowMode()
             var bottom: Int = BarPad.bottom(Build.VERSION.SDK_INT, bars.bottom, bars.left, bars.right, nav, split)
+            // Android 15+ (fereastra e mereu sub bare): adjustResize nu mai micșorează fereastra, deci
+            // ridicăm singuri conținutul deasupra tastaturii (câmpurile din Setări, căutarea din Coadă).
+            bottom = BarPad.keyboard(Build.VERSION.SDK_INT, bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
             view.setPadding(Math.max(0, bars.left), Math.max(0, bars.top), Math.max(0, bars.right), bottom)
             view.post(this::fitScroll)
             insets
@@ -3222,11 +3225,19 @@ open class MainActivity : Activity() {
 })
     }
     private fun buildSleep() {
+        // Etichetele vin din resurse (înainte „Off” și „ min” erau scrise în engleză, în toate limbile),
+        // iar lista arată temporizatorul pornit din butoanele 15/30/60: altfel stătea pe „Off” și alegerea
+        // lui nu oprea temporizatorul.
         var labels: Array<String?> = arrayOfNulls<String>(SLEEPS.size)
+        var running: Int = if (player == null) 0 else player!!.sleepMinutes()
+        var selected: Int = 0
         for (i in 0 until SLEEPS.size) {
-            labels[i] = if (SLEEPS[i] == 0) "Off" else (SLEEPS[i]).toString() + " min"
+            labels[i] = if (SLEEPS[i] == 0) getString(R.string.sleep_off) else getString(R.string.sleep_min, SLEEPS[i])
+            if (SLEEPS[i] == running) {
+                selected = i
+            }
         }
-        fillSpinner(findViewById(R.id.sleeps), labels, 0, { index -> 
+        fillSpinner(findViewById(R.id.sleeps), labels, selected, { index -> 
     if (player != null) {
         player!!.sleep(SLEEPS[index])
     }

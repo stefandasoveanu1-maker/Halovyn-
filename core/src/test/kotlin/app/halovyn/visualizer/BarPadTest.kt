@@ -28,6 +28,11 @@ object BarPadTest {
         check(BarPad.bottom(37, 40, 0, 0, 126, true) == 126, "fereastra de jos")
         // Valori ciudate de la unele ROM-uri.
         check(BarPad.bottom(35, -5, 0, 0, -1, false) == 0, "negative")
+        // Tastatura deschisă: pe Android 15+ conținutul urcă deasupra ei, pe 7–14 nu se adaugă nimic.
+        check(BarPad.keyboard(35, 126, 900) == 900, "tastatura pe 35")
+        check(BarPad.keyboard(37, 126, 0) == 126, "fara tastatura pe 37")
+        check(BarPad.keyboard(34, 0, 900) == 0, "tastatura pe 14")
+        check(BarPad.keyboard(24, 0, 900) == 0, "tastatura pe 7")
         check(BarPad.bottom(35, 30, 0, 0, 0, false) == 30, "fara dimensiune de sistem")
 
         if (failures.isNotEmpty()) {

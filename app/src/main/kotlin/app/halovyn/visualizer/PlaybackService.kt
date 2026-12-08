@@ -1238,7 +1238,7 @@ class PlaybackService : Service() {
             return
         }
         if (currentGone) {
-            this.playIndex(Math.min(Math.max(oldIndex, 0), this.tracks.size - 1), false)
+            this.openAfterRemove(Math.min(Math.max(oldIndex, 0), this.tracks.size - 1))
             return
         }
         this.index = nextIndex
@@ -3586,6 +3586,22 @@ class PlaybackService : Service() {
     fun removeAt(at: Int) {
         remove(at)
     }
+    // Piesa curentă a fost scoasă din listă: se deschide cea care îi ia locul. Dacă muzica era pe pauză
+    // (sau nu pornise), piesa nouă rămâne pe pauză, ca la o săritură. Înainte pornea singură pe difuzor,
+    // cu telefonul în buzunar sau într-un loc liniștit, deși nimeni nu apăsase „Redă”.
+    private fun openAfterRemove(at: Int) {
+        if (this.isPlaying() || this.starting()) {
+            this.playIndex(at, false)
+            return
+        }
+        this.holdOpen = true
+        this.fromSkip = true
+        try {
+            this.playIndex(at, false)
+        } finally {
+            this.fromSkip = false
+        }
+    }
     fun remove(at: Int) {
         if (at < 0 || at >= this.tracks.size) {
             return
@@ -3600,7 +3616,7 @@ class PlaybackService : Service() {
             this.pause()
             this.releasePlayer()
         } else if (current) {
-    this.playIndex(Math.min(at, this.tracks.size - 1), false)
+    this.openAfterRemove(Math.min(at, this.tracks.size - 1))
 } else if (at < this.index) {
     --this.index
 }
@@ -3713,6 +3729,10 @@ class PlaybackService : Service() {
             }
             this.pause()
             if (end == EndQueue.REWIND) {
+                // Motorul rămânea pe ultima piesă: „Redă” nu pornea nimic (ExoPlayer) sau pornea ultima
+                // piesă sub titlul primei (MediaPlayer). Îl eliberăm, ca „Redă” să deschidă chiar piesa 1.
+                this.releasePlayer()
+                this.stopLine()
                 this.index = 0
                 this.emit()
             }

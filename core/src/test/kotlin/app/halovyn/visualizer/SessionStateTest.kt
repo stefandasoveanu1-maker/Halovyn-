@@ -444,6 +444,7 @@ object SessionStateTest {
         TailWaitTest.main(args)
         EndOnceTest.main(args)
         SeekSpotTest.main(args)
+        PickNextTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

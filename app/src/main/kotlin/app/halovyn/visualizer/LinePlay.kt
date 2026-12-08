@@ -263,6 +263,11 @@ class LinePlay {
         if (player.getPlaybackState() == Player.STATE_IDLE && player.getMediaItemCount() > 0) {
             player.prepare()
         }
+        // La sfârșitul listei (fără „Repetă”) ExoPlayer rămâne în starea „terminat”, iar play() singur
+        // nu mai pornește nimic: „Redă” din aplicație, notificare sau căști reia piesa de la început.
+        if (player.getPlaybackState() == Player.STATE_ENDED && player.getMediaItemCount() > 0) {
+            player.seekToDefaultPosition(player.getCurrentMediaItemIndex())
+        }
         player.play()
     }
     fun pause() {

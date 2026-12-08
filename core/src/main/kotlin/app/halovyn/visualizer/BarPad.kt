@@ -17,4 +17,13 @@ object BarPad {
         }
         return nav
     }
+
+    // Spațiul de jos cu tastatura deschisă. Doar pe Android 15+: acolo fereastra rămâne sub tastatură,
+    // iar pe Android 7–14 adjustResize o micșorează deja (un spațiu în plus ar lăsa o gaură goală).
+    @JvmStatic fun keyboard(sdk: Int, bottom: Int, imeBottom: Int): Int {
+        if (sdk < 35) {
+            return bottom
+        }
+        return Math.max(bottom, imeBottom)
+    }
 }

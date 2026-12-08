@@ -215,6 +215,8 @@ class DsdPlayback {
         thread = null
         active = false
         opening = false
+        // Rata de ieșire a piesei DSD oprite nu mai apare ca „DSD … kHz” la piesa MP3/FLAC de după.
+        pcmRate = 0
         // Firul încă activ își eliberează singur resursele când iese.
         turn.ifIdle(Runnable { release() })
     }
@@ -244,7 +246,9 @@ class DsdPlayback {
             return false
         }
         var step: Int = info.rate / outRate
-        pcmRate = outRate
+        if (!quit.get()) {
+            pcmRate = outRate
+        }
         duration = (Math.min((Int.MAX_VALUE).toLong(), info.samples * 1000L / info.rate)).toInt()
         var min: Int = AudioTrack.getMinBufferSize(outRate, mask, AudioFormat.ENCODING_PCM_16BIT)
         var floor: Int = AudioBuffer.deviceMin(min)
@@ -259,7 +263,9 @@ class DsdPlayback {
             }
             outRate = second
             step = info.rate / outRate
-            pcmRate = outRate
+            if (!quit.get()) {
+                pcmRate = outRate
+            }
             duration = (Math.min((Int.MAX_VALUE).toLong(), info.samples * 1000L / info.rate)).toInt()
             min = AudioTrack.getMinBufferSize(outRate, mask, AudioFormat.ENCODING_PCM_16BIT)
             floor = AudioBuffer.deviceMin(min)

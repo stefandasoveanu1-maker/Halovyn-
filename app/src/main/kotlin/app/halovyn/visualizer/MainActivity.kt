@@ -95,7 +95,10 @@ open class MainActivity : Activity() {
             player = (binder as PlaybackService.Local).service()
             player!!.addListener(refresh)
             player!!.lowCapture(BatteryPace.leanCapture(prefs!!.getBoolean("battery", false), batPct, batCharging))
-            if (ownsPlayback()) {
+            // Legarea poate sosi după onStop (ecran blocat sau Acasă imediat după deschiderea din notificare,
+            // mai ales pe telefoanele cu 1-2 GB): atunci vizualizatorul nu se mai vede și nu trebuie pornit,
+            // altfel captura rămânea activă în fundal ore întregi.
+            if (ownsPlayback() && started) {
                 player!!.visuals(true)
             }
             if (isPage()) {
@@ -1875,7 +1878,9 @@ open class MainActivity : Activity() {
     if (wave != null) {
         wave!!.battery = checked
     }
-    if (player != null && player!!.isPlaying()) {
+    // Doar fereastra principală, vizibilă, repornește captura cu noua rată; dintr-o pagină de setări
+    // (sau cu fereastra principală oprită) captura ar fi pornit fără să se vadă nimic.
+    if (player != null && player!!.isPlaying() && ownsPlayback() && started) {
         player!!.visuals(false)
         player!!.visuals(true)
     }
@@ -2578,28 +2583,70 @@ open class MainActivity : Activity() {
         }
         var name: String = player!!.names().get(at)
         var fav: Boolean = player!!.isFavoriteAt(at)
-        showChoices(name, arrayOf(getString(R.string.move_up), getString(R.string.move_down), getString(if (fav) R.string.unfav else R.string.fav), getString(R.string.play_next), getString(R.string.move_end), getString(R.string.copy_name), getString(R.string.pick_same), getString(R.string.remove)), arrayOf(getString(R.string.d_move_up), getString(R.string.d_move_down), getString(if (fav) R.string.d_unfav else R.string.d_fav), getString(R.string.d_play_next), getString(R.string.d_move_end), getString(R.string.d_copy_name), getString(R.string.d_pick_same), getString(R.string.d_remove)), { which -> 
-    if (which == 0) {
-        player!!.move(at, at - 1)
-    } else if (which == 1) {
-    player!!.move(at, at + 1)
-} else if (which == 2) {
-    player!!.toggleFavoriteAt(at)
-} else if (which == 3) {
-    player!!.playNext(at)
-} else if (which == 4) {
-    player!!.moveToEnd(at)
-} else if (which == 5) {
-    copyTitle(name)
-} else if (which == 6) {
-    picked.add(player!!.trackKey(at))
-    pickSameKind(at)
-    dropQueue()
-    fillQueue()
-} else {
-    player!!.removeAt(at)
-}
-})
+        var key: String = player!!.trackKey(at)
+        showChoices(name, arrayOf(getString(R.string.move_up), getString(R.string.move_down), getString(if (fav) R.string.unfav else R.string.fav), getString(R.string.play_next), getString(R.string.move_end), getString(R.string.copy_name), getString(R.string.pick_same), getString(R.string.remove)), arrayOf(getString(R.string.d_move_up), getString(R.string.d_move_down), getString(if (fav) R.string.d_unfav else R.string.d_fav), getString(R.string.d_play_next), getString(R.string.d_move_end), getString(R.string.d_copy_name), getString(R.string.d_pick_same), getString(R.string.d_remove)), { which -> trackAction(key, at, which, name) })
+    }
+    // Acțiunea aleasă în meniul unei piese. Meniul rămâne deschis după „Mută în sus/jos”, „Favorit” etc.,
+    // iar lista se poate schimba între timp (altă acțiune, trecerea la piesa următoare, notificarea):
+    // piesa se caută după cheie, nu după poziția de la deschiderea meniului. Înainte, a doua apăsare pe
+    // „Mută în sus” anula prima, iar „Elimină” după o mutare ștergea piesa vecină, nu cea din titlu.
+    private fun trackAction(key: String, at: Int, which: Int, name: String) {
+        var service: PlaybackService? = player
+        if (service == null) {
+            return
+        }
+        var now: Int = keyAt(service, key, at)
+        if (now < 0) {
+            goBack()
+            return
+        }
+        var after: Int = now
+        if (which == 0) {
+            service.move(now, now - 1)
+            after = now - 1
+        } else if (which == 1) {
+            service.move(now, now + 1)
+            after = now + 1
+        } else if (which == 2) {
+            service.toggleFavoriteAt(now)
+        } else if (which == 3) {
+            service.playNext(now)
+        } else if (which == 4) {
+            service.moveToEnd(now)
+            after = service.names().size - 1
+        } else if (which == 5) {
+            copyTitle(name)
+            return
+        } else if (which == 6) {
+            picked.add(service.trackKey(now))
+            pickSameKind(now)
+            dropQueue()
+            fillQueue()
+            return
+        } else {
+            service.removeAt(now)
+            goBack()
+            return
+        }
+        var moved: Int = keyAt(service, key, after)
+        if (moved < 0) {
+            goBack()
+            return
+        }
+        // Meniul se redesenează pe loc, cu poziția și eticheta „Favorit” noi, fără o pagină în plus la „Înapoi”.
+        var page: String = "track:" + (moved).toString()
+        if (isPage()) {
+            if (getIntent() != null) {
+                getIntent().putExtra("page", page)
+            }
+        } else {
+            shownPage = page
+        }
+        trackMenu(moved)
+    }
+    // Poziția actuală a piesei din meniu (vezi KeyNear), sau -1 dacă nu mai e în listă.
+    private fun keyAt(service: PlaybackService, key: String, hint: Int): Int {
+        return KeyNear.find(key, hint, service.names().size) { at -> service.trackKey(at) }
     }
     private fun queueMenu() {
         if (!"menu:list".equals(pageName())) {
@@ -3595,7 +3642,26 @@ open class MainActivity : Activity() {
             return
         }
         askedCapture = true
-        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setMessage(R.string.capture_body).setPositiveButton(R.string.allow, { dialog, which -> askPermit(Manifest.permission.RECORD_AUDIO, CAPTURE) }).setNegativeButton(R.string.not_now, { dialog, which -> captureDenied = true }))
+        // „Nu acum” (sau refuzul din fereastra sistemului) se ține minte: fereastra nu mai apare la fiecare
+        // pornire a aplicației (după ce sistemul o oprește în fundal, foarte des pe Xiaomi/HyperOS,
+        // Tecno/Infinix/itel și Android Go), ci doar indiciul de pe vizualizator. Permisiunea se poate da
+        // oricând din butonul Microfon.
+        if (prefs != null && prefs!!.getBoolean("captureNo", false)) {
+            captureDenied = true
+            return
+        }
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setMessage(R.string.capture_body).setPositiveButton(R.string.allow, { dialog, which -> askPermit(Manifest.permission.RECORD_AUDIO, CAPTURE) }).setNegativeButton(R.string.not_now, { dialog, which -> 
+    captureDenied = true
+    rememberCaptureNo(true)
+}))
+    }
+    private fun rememberCaptureNo(no: Boolean) {
+        try {
+            if (prefs != null) {
+                prefs!!.edit().putBoolean("captureNo", no).apply()
+            }
+        } catch (ignored: RuntimeException) {
+        }
     }
     private fun askMic() {
         if (micOn) {
@@ -3643,6 +3709,9 @@ open class MainActivity : Activity() {
         }
         if (request == MIC) {
             if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+                // Aceeași permisiune servește și vizualizatorul: indiciul de refuz dispare.
+                captureDenied = false
+                rememberCaptureNo(false)
                 startMic()
             } else {
                 sayMicDenied()
@@ -3650,8 +3719,11 @@ open class MainActivity : Activity() {
         }
         if (request == CAPTURE) {
             captureDenied = results.size == 0 || results[0] != PackageManager.PERMISSION_GRANTED
+            rememberCaptureNo(captureDenied)
             if (!captureDenied && player != null) {
-                player!!.visuals(true)
+                if (ownsPlayback() && started) {
+                    player!!.visuals(true)
+                }
             } else {
                 sayMicDenied()
             }

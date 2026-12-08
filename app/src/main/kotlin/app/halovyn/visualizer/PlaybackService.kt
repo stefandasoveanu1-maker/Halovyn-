@@ -1630,13 +1630,21 @@ class PlaybackService : Service() {
         this@PlaybackService.handler.post({ 
     this@PlaybackService.checkLineStart()
     this@PlaybackService.loading = false
-    this@PlaybackService.attachVisualizer()
+    // Doar când vizualizatorul e pe ecran (sau sonda de sunet e pornită), ca pe celelalte motoare. ready()
+    // vine după fiecare salt, piesă nouă sau trecere lină, și cu ecranul stins: captura repornită în fundal
+    // consuma baterie, iar HyperOS/MIUI, ColorOS și Tecno/Infinix/itel puteau opri aplicația pentru asta.
+    if (this@PlaybackService.showVisuals || this@PlaybackService.hearProbe()) {
+        this@PlaybackService.attachVisualizer()
+    }
     this@PlaybackService.pushVolume()
     this@PlaybackService.emit()
 })
     }
     override fun failed() {
         this@PlaybackService.handler.post({ 
+    if (this@PlaybackService.lineFallback()) {
+        return@post
+    }
     var next: Int = this@PlaybackService.index + 1
     if (next >= 0 && next < this@PlaybackService.tracks.size && this@PlaybackService.broken < this@PlaybackService.tracks.size) {
         this@PlaybackService.broken++
@@ -1684,6 +1692,37 @@ class PlaybackService : Service() {
             this.dropLine()
             return false
         }
+    }
+    // Cheia piesei pe care motorul principal (ExoPlayer) n-a putut-o deschide. Aceeași piesă se încearcă
+    // atunci o dată cu MediaPlayer-ul telefonului, care are decodoarele producătorului (WMA pe Samsung/LG,
+    // MIDI, APE pe unele ROM-uri MediaTek) și, după el, decodorul propriu AAC, jurnalul de erori și setarea
+    // „Rămâi pe piesa stricată”. Înainte piesa era sărită direct, fără mesaj, deși telefonul o putea reda.
+    private var lineMissKey: String? = null
+    private fun lineFallback(): Boolean {
+        if (this.gone || this.index < 0 || this.index >= this.tracks.size) {
+            return false
+        }
+        var key: String = this.tracks.get(this.index).toString()
+        if (key.equals(this.lineMissKey)) {
+            return false
+        }
+        var playing: String? = null
+        try {
+            playing = if (this.line != null) this.line!!.currentKey() else null
+        } catch (ignored: RuntimeException) {
+        }
+        if (playing != null && !playing.equals(key)) {
+            return false
+        }
+        this.lineMissKey = key
+        // Ca la o săritură: o pauză cerută cât se deschidea piesa se păstrează.
+        this.fromSkip = true
+        try {
+            this.playIndex(this.index, false)
+        } finally {
+            this.fromSkip = false
+        }
+        return true
     }
     private fun stopLine() {
         if (this.line == null) {
@@ -1740,6 +1779,7 @@ class PlaybackService : Service() {
         this.index = index
         this.lastPos = -1
         this.broken = 0
+        this.lineNotes()
         // Bucla A-B a piesei noi (sau niciuna): altfel bucla piesei anterioare se aplica și acesteia.
         this.loadLoop()
         this.saveQueue()
@@ -1898,9 +1938,18 @@ class PlaybackService : Service() {
             }
         }
         var dsdName: Boolean = OpenKind.dsd(label)
-        if (!dsdName) {
+        var key: String = track.toString()
+        if (this.lineMissKey != null && !key.equals(this.lineMissKey)) {
+            this.lineMissKey = null
+        }
+        // Notele piesei anterioare (DSD, Hi-Res, MQA) nu rămân pe ecran și în notificare pentru piesa nouă.
+        this.codecNote = ""
+        this.hiresRate = 0
+        this.hiresBits = 0
+        if (!dsdName && this.lineMissKey == null) {
             this.releasePlayer()
             if (this.openLine()) {
+                this.lineNotes()
                 return
             }
         }
@@ -2127,11 +2176,33 @@ class PlaybackService : Service() {
     this.loading = false
     this.emit()
 }
+    // Piesa e tot cea curentă. Pe motorul principal (ExoPlayer) jetonul playGeneration nu se schimbă la
+    // trecerea singură la piesa următoare, deci rezultatul unei citiri întârziate se verifică după piesă.
+    private fun isCurrent(track: Uri): Boolean {
+        return this.index >= 0 && this.index < this.tracks.size && track.equals(this.tracks.get(this.index))
+    }
+    // Notele Hi-Res și MQA pentru piesa redată de motorul principal, la deschidere și la trecerea singură
+    // la piesa următoare. Înainte apăreau doar pe MediaPlayer: pe celelalte piese rămânea nota piesei
+    // anterioare sau nu apărea deloc.
+    private fun lineNotes() {
+        this.codecNote = ""
+        this.hiresRate = 0
+        this.hiresBits = 0
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return
+        }
+        var track: Uri = this.tracks.get(this.index)
+        var label: String = if (this.index < this.names.size) this.names.get(this.index) else ""
+        if (OpenKind.mqa(label) || OpenKind.mqa(track.lastPathSegment ?: "")) {
+            this.noteMqa(this.playGeneration, track)
+        }
+        this.noteHiRes(this.playGeneration)
+    }
     private fun noteMqa(token: Int, track: Uri) {
         var probe: Thread = Thread({ 
     var yes: Boolean = MqaProbe.likely(this@PlaybackService as Context, track)
     this@PlaybackService.handler.post({ 
-    if (!yes || token != this@PlaybackService.playGeneration) {
+    if (!yes || token != this@PlaybackService.playGeneration || !this@PlaybackService.isCurrent(track)) {
         return@post
     }
     this@PlaybackService.codecNote = "mqa"
@@ -2173,7 +2244,7 @@ class PlaybackService : Service() {
     var foundRate: Int = rate
     var foundBits: Int = bits
     this@PlaybackService.handler.post({ 
-    if (token != this@PlaybackService.playGeneration) {
+    if (token != this@PlaybackService.playGeneration || !this@PlaybackService.isCurrent(uri)) {
         return@post
     }
     this@PlaybackService.hiresRate = foundRate
@@ -4029,9 +4100,10 @@ class PlaybackService : Service() {
         if (!this.isPlaying()) {
             return
         }
-        if (this.sleepAfterTrack || this.prefs!!.getBoolean("haltOnce", false)) {
+        if (this.sleepAfterTrack || this.prefs!!.getBoolean("haltOnce", false) || this.prefs!!.getBoolean("gap", false)) {
             // „Oprește după piesa curentă” sau temporizatorul care termină piesa: fără trecere lină
-            // în piesa următoare, ca oprirea să se facă la capătul piesei, pe orice motor.
+            // în piesa următoare, ca oprirea să se facă la capătul piesei, pe orice motor. La fel pentru
+            // „O secundă între piese”: înainte trecerea lină (pornită implicit) o acoperea și pauza nu apărea.
             return
         }
         if (this.aac != null && this.aac!!.active()) {
@@ -4071,6 +4143,9 @@ class PlaybackService : Service() {
     this.index = next
     this.lastPos = -1
     this.broken = 0
+    // Ca la trecerea fără amestec (onLineMove): notele și bucla A-B sunt ale piesei noi.
+    this.lineNotes()
+    this.loadLoop()
     this.saveQueue()
     this.show(this.title())
     this.emit()

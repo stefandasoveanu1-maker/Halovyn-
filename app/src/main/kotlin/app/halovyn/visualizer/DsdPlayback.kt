@@ -31,7 +31,8 @@ class DsdPlayback {
     private var left = 1f
     private var right = 1f
     private var thread: Thread? = null
-    private var audio: AudioTrack? = null
+    // Citită și de pe firul principal (pause/resume), de aceea @Volatile.
+    @Volatile private var audio: AudioTrack? = null
     private var source: ParcelFileDescriptor? = null
     private var lean: Boolean = false
     private var wide: Boolean = false
@@ -76,6 +77,11 @@ class DsdPlayback {
     }
     fun starting(): Boolean {
         return opening && !active && !paused.get()
+    }
+    // Piesa încă se deschide (Google Drive, card SD, stick USB), indiferent dacă e pe pauză. Pauza,
+    // apelul sau pierderea focusului trebuie să ajungă și aici, altfel pista pornea singură după deschidere.
+    fun pending(): Boolean {
+        return opening && !active
     }
     fun playing(): Boolean {
         return active && !paused.get()
@@ -277,7 +283,10 @@ class DsdPlayback {
         if (keptFrames > 0 && keptFrames < chunk) {
             chunk = Math.max(1, keptFrames)
         }
-        audio!!.play()
+        // Pe pauză (apăsată cât piesa se deschidea) pista rămâne oprită până la resume().
+        if (!paused.get()) {
+            audio!!.play()
+        }
         active = true
         opening = false
         if (watch) {

@@ -1201,6 +1201,8 @@ class PlaybackService : Service() {
         this.names.addAll(nextNames)
         if (this.tracks.isEmpty()) {
             this.index = -1
+            // Deschiderea în curs vede jetonul schimbat și nu mai pornește o piesă scoasă din listă.
+            ++this.playGeneration
             this.pause()
             this.releasePlayer()
             this.saveQueue()
@@ -2686,11 +2688,12 @@ class PlaybackService : Service() {
     }
     fun toggle() {
         this.resumeAfterFocus = false
-        if (this.isPlaying()) {
+        // O piesă care încă se deschide contează ca pornită: „Pauză” o oprește, nu o redeschide de la zero.
+        if (this.isPlaying() || this.starting()) {
             this.pause()
-        } else if (this.aac != null && this.aac!!.active()) {
+        } else if (this.aac != null && (this.aac!!.active() || this.aac!!.pending())) {
     this.resumeAac()
-} else if (this.dsd != null && this.dsd!!.active()) {
+} else if (this.dsd != null && (this.dsd!!.active() || this.dsd!!.pending())) {
     this.resumeDsd()
 } else if (this.line != null && this.line!!.active()) {
     this.startPlayer()
@@ -2702,9 +2705,9 @@ class PlaybackService : Service() {
     }
     // Reia motorul care a rămas pregătit după o întrerupere scurtă.
     private fun resumeEngine() {
-        if (this.aac != null && this.aac!!.active()) {
+        if (this.aac != null && (this.aac!!.active() || this.aac!!.pending())) {
             this.resumeAac()
-        } else if (this.dsd != null && this.dsd!!.active()) {
+        } else if (this.dsd != null && (this.dsd!!.active() || this.dsd!!.pending())) {
             this.resumeDsd()
         } else if (this.line != null && this.line!!.active() || this.player != null) {
             this.startPlayer()
@@ -2742,9 +2745,10 @@ class PlaybackService : Service() {
         this.remember(true)
         this.loading = false
         this.handler.removeCallbacks(this.loadWatch)
-        if (this.dsd != null && this.dsd!!.active()) {
+        // Și motorul care încă deschide piesa: altfel pauza nu ajungea la el și muzica pornea după deschidere.
+        if (this.dsd != null && (this.dsd!!.active() || this.dsd!!.pending())) {
             this.dsd!!.pause()
-        } else if (this.aac != null && this.aac!!.active()) {
+        } else if (this.aac != null && (this.aac!!.active() || this.aac!!.pending())) {
     this.aac!!.pause()
 } else if (this.line != null && this.line!!.active()) {
     this.line!!.pause()
@@ -3444,6 +3448,8 @@ class PlaybackService : Service() {
         this.names.removeAt(at)
         if (this.tracks.isEmpty()) {
             this.index = -1
+            // Deschiderea în curs vede jetonul schimbat și nu mai pornește o piesă scoasă din listă.
+            ++this.playGeneration
             this.pause()
             this.releasePlayer()
         } else if (current) {
@@ -3459,6 +3465,9 @@ class PlaybackService : Service() {
         this.undoNames.clear()
         this.undoTracks.addAll(this.tracks)
         this.undoNames.addAll(this.names)
+        // Deschiderea în curs (fir de deschidere, sonda AAC) vede jetonul schimbat și renunță: altfel
+        // pregătea pe firul principal o piesă care nu mai e în listă (ANR posibil pe Drive sau card SD lent).
+        ++this.playGeneration
         this.pause()
         this.releasePlayer()
         this.tracks.clear()
@@ -3881,13 +3890,14 @@ class PlaybackService : Service() {
         } else if (change == FocusRule.LOSS) {
     this.resumeAfterFocus = false
     this.duck = 1.0f
-    if (this.isPlaying()) {
+    // Și piesa care încă se deschide: altfel pornea peste aplicația care a luat sunetul.
+    if (this.isPlaying() || this.starting()) {
         this.pause()
     }
 } else if (change == FocusRule.LOSS_TRANSIENT) {
     // Apel, alarmă sau asistent vocal: oprim sunetul, dar păstrăm focusul și notificarea,
     // ca sistemul să ne anunțe când se termină întreruperea și să putem relua piesa.
-    if (this.isPlaying()) {
+    if (this.isPlaying() || this.starting()) {
         this.resumeAfterFocus = true
         this.halt()
         this.show(this.title())

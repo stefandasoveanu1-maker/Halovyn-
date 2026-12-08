@@ -11,6 +11,13 @@ object SeekSpotTest {
         var shown = 30000
         repeat(3) { shown = SeekSpot.at(shown + 10000, 180000) }
         check(shown == 60000, "salturile repetate in pauza se aduna")
+        // Bara de derulare nu mai depășește Int la piesele lungi (peste ~36 de minute).
+        check(SeekBarPos.of(90000, 180000) == 500, "jumatatea piesei")
+        check(SeekBarPos.of(3000000, 6000000) == 500, "jumatatea unei piese de 100 de minute")
+        check(SeekBarPos.of(14400000, 14400000) == 1000, "sfarsitul unei piese de 4 ore")
+        check(SeekBarPos.of(5000, 0) == 0, "durata necunoscuta")
+        check(SeekBarPos.of(-10, 180000) == 0, "pozitia negativa")
+        check(SeekBarPos.of(200000, 180000) == 1000, "pozitia dupa sfarsit")
     }
 
     @JvmStatic private fun check(ok: Boolean, what: String) {

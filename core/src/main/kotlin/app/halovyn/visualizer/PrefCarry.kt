@@ -18,13 +18,17 @@ object PrefCarry {
 
     // Legate de telefonul acesta: ghidul și răspunsurile la permisiuni se cer din nou, limba văzută
     // în Setările sistemului se citește din nou, iar lista veche, favoritele și contoarele țin de piese.
+    // „Oprește după piesa asta” (haltOnce) e o comandă de moment, iar filtrul „doar favorite” (favOnly)
+    // ar arăta pe telefonul nou o listă goală, fiindcă favoritele nu se mută.
     private val SKIP: Set<String> = hashSetOf(
         "wizardDone", "wizardStep", "langSystem", "askedNotes", "captureNo",
         "queue", "names", "index", "favs", "heard", "plays", "exitSeen",
+        "haltOnce", "favOnly",
     )
 
-    // Chei după adresa piesei (content://, file://), valabile doar pe telefonul acesta.
-    private val SKIP_PREFIX: Array<String> = arrayOf("pos:", "mark:", "loopA:", "loopB:")
+    // Chei după adresa piesei (content://, file://), valabile doar pe telefonul acesta, și răspunsurile
+    // date la permisiuni (PermitGate.key: „denied_” + permisiunea), care se cer din nou pe telefonul nou.
+    private val SKIP_PREFIX: Array<String> = arrayOf("pos:", "mark:", "loopA:", "loopB:", "denied_")
 
     /** Cheia poate avea copie? (null = toate setările s-au șters, deci copia trebuie refăcută.) */
     @JvmStatic fun watch(key: String?): Boolean {

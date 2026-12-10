@@ -5126,8 +5126,6 @@ class PlaybackService : Service() {
                         // aici și lista filtrată se scria abia mai târziu, printr-un post pe firul principal:
                         // dacă sistemul oprea aplicația între timp (Xiaomi/HyperOS, Samsung, OPPO/realme,
                         // vivo, Tecno/Infinix/itel, Android Go), piesele locale restaurate se pierdeau.
-                        // Dacă scrierea nu reușește, lista veche rămâne și filtrarea se reia la pornirea
-                        // următoare (marcajul local nu se pune, vezi mai jos).
                         synchronized(this.queueLock) {
                             var filtered: SavedQueue? = saved
                             if (filtered == null || filtered.tracks.isEmpty()) {
@@ -5142,6 +5140,13 @@ class PlaybackService : Service() {
                                 if (this.writeQueueFile(snap.json())) {
                                     saved = SavedQueue(filtered.tracks, filtered.names, filtered.index, snap)
                                     wroteFiltered = true
+                                } else {
+                                    // Scrierea n-a reușit (memorie internă plină după o restaurare mare): ca
+                                    // înainte, lista veche se șterge, iar cea filtrată o scrie saveQueue() din
+                                    // applyRestored. Altfel marcajul rămânea și filtrarea se relua la fiecare
+                                    // pornire, scoțând piesele adăugate între timp pe telefonul nou.
+                                    java.io.File(this.getFilesDir(), "queue.json").delete()
+                                    wroteFiltered = !java.io.File(this.getFilesDir(), "queue.json").isFile()
                                 }
                             }
                         }

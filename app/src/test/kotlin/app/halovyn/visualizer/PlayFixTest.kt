@@ -86,6 +86,7 @@ object PlayFixTest {
         check(MixGate.next(0, 1, 0) == -1, "o singură piesă fără repetare se termină")
         check(MixGate.next(0, 1, 1) == 0, "o singură piesă repetată se amestecă în ea")
         mainThreadReads()
+        pinBeforeSound()
         println("redare ok")
     }
     @JvmStatic private fun aiff(rate: Int, bits: Int): ByteArray {
@@ -140,6 +141,41 @@ object PlayFixTest {
             var direct: String = if (thread < 0) body else body.substring(0, thread)
             check(!direct.contains("openFileDescriptor") && !direct.contains("AacProbe.likely") && !direct.contains("readTags("), name + " citește fișierul pe firul principal")
         }
+    }
+    // Android 17 (API 37) refuză fără eroare sunetul și focusul audio cerute din fundal dacă serviciul nu e
+    // deja în prim-plan: în fiecare funcție care pornește sunetul, prim-planul se cere înaintea lor.
+    @JvmStatic private fun pinBeforeSound() {
+        var file: java.io.File = java.io.File("src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt")
+        if (!file.exists()) {
+            file = java.io.File("app/src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt")
+        }
+        check(file.exists(), "sursa PlaybackService")
+        var code: String = file.readText()
+        val starts = arrayOf(
+            arrayOf("private fun startPlayer()", "this.line!!.play()"),
+            arrayOf("private fun startPlayer()", "this.player!!.start()"),
+            arrayOf("private fun resumeDsd()", "this.dsd!!.resume()"),
+            arrayOf("private fun resumeAac()", "this.aac!!.resume()"),
+            arrayOf("private fun openLine()", "this.line!!.sync(")
+        )
+        for (pair in starts) {
+            var at: Int = code.indexOf(pair[0])
+            check(at >= 0, "lipsește " + pair[0])
+            // Până la următoarea funcție a serviciului: corpul poate avea obiecte ascultătoare cu acolade proprii.
+            var end: Int = code.indexOf("\n    private fun ", at + 1)
+            check(end > at, "sfârșit " + pair[0])
+            var body: String = code.substring(at, end)
+            var sound: Int = body.indexOf(pair[1])
+            check(sound >= 0, pair[0] + " nu mai conține " + pair[1])
+            var pin: Int = body.lastIndexOf("this.pinBeforeSound()", sound)
+            check(pin >= 0, pair[0] + ": prim-planul trebuie cerut înainte de " + pair[1])
+            var focus: Int = body.lastIndexOf("this.askFocus()", sound)
+            check(focus < 0 || focus > pin, pair[0] + ": focusul se cere înaintea prim-planului")
+        }
+        var open: Int = code.indexOf("    fun playIndex(")
+        check(open >= 0, "lipsește playIndex")
+        var openEnd: Int = code.indexOf("var open: Thread = Thread(", open)
+        check(openEnd > open && code.substring(open, openEnd).contains("this.pinBeforeSound()"), "playIndex cere prim-planul înainte de deschidere")
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {
         if (!ok) {

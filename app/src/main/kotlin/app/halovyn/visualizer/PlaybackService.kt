@@ -5006,6 +5006,14 @@ class PlaybackService : Service() {
         } catch (ignored: RuntimeException) {
         }
     }
+    private fun syncQuiet(out: java.io.FileOutputStream) {
+        try {
+            out.flush()
+            out.getFD().sync()
+        } catch (ignored: java.io.IOException) {
+            // Unele sisteme de fișiere (card SD vechi, FUSE) nu știu sync: datele rămân scrise ca înainte.
+        }
+    }
     private fun writeQueueFile(payload: String): Boolean {
         synchronized(this.queueLock) {
             var dir: java.io.File = this.getFilesDir()
@@ -5013,12 +5021,17 @@ class PlaybackService : Service() {
             var file: java.io.File = java.io.File(dir, "queue.json")
             try {
                 var raw: ByteArray = payload.toByteArray(java.nio.charset.StandardCharsets.UTF_8)
+                // Conținutul ajunge pe disc înaintea redenumirii: altfel, la o oprire bruscă a telefonului
+                // (baterie descărcată, repornire a nucleului), pe f2fs (Samsung, Xiaomi, OPPO, vivo)
+                // queue.json putea rămâne gol și lista de redare se pierdea.
                 java.io.FileOutputStream(tmp, false).use { out ->
                         out.write(raw)
+                        syncQuiet(out)
                 }
                 if (!tmp.renameTo(file)) {
                     java.io.FileOutputStream(file, false).use { out ->
                             out.write(raw)
+                            syncQuiet(out)
                     }
                     if (tmp.exists() && !tmp.delete()) {
                         tmp.deleteOnExit()

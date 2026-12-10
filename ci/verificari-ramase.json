@@ -1,11 +1,1 @@
-[
-  {
-    "fisier": "ci/emulator-play.sh",
-    "linie": 157,
-    "titlu": "Testul de „actualizare” reinstalează aceeași versiune, nu actualizează peste versiunea lansată anterior",
-    "scenariu": "O migrare după actualizare care cade, blochează sau pierde date nu rulează niciodată în CI.",
-    "efect": "Blocările la prima deschidere după actualizare din Google Play pot trece verde pe toate versiunile de Android.",
-    "reparatie": "În emulator.yml: construiește și eticheta lansată anterior (cod-(N-1)) cu aceeași cheie de depanare. În emulator-play.sh: instalează setul vechi, deschide-l, apoi instalează setul nou peste el și verifică prima deschidere (ANR, hang.txt, cădere).",
-    "gravitate": "altele"
-  }
-]
+[]

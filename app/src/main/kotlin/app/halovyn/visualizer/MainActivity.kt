@@ -260,9 +260,15 @@ open class MainActivity : Activity() {
         }
     }
 }
+    // Ticul paginilor deschise separat (PageActivity) actualizează timpul și butoanele la 700 ms. Lista
+    // cozii se reface la fiecare schimbare din serviciu (refresh); aici doar o dată la 10 ticuri, pentru
+    // setările schimbate din altă fereastră. Înainte toată coada (mii de piese) se refăcea la 700 ms pe
+    // firul principal: sacadări și baterie pe telefoanele lente pe 32 de biți cu 1-2 GB RAM.
+    private var pageTicks: Int = 0
     private val pageTick = object : Runnable {
     override fun run() {
-        render()
+        pageTicks = (pageTicks + 1) % 10
+        render(pageTicks == 0)
         ui.postDelayed(this, 700)
     }
 }
@@ -3999,7 +4005,7 @@ open class MainActivity : Activity() {
             view.setVisibility(want)
         }
     }
-    private fun render() {
+    private fun render(fillList: Boolean = true) {
         if (player == null || title == null || empty == null) {
             return
         }
@@ -4049,7 +4055,7 @@ open class MainActivity : Activity() {
                 paintFault()
                 paintTime()
             }
-            if (findViewById<android.view.View>(R.id.queue_page) != null && findViewById<android.view.View>(R.id.queue_page).getVisibility() == View.VISIBLE) {
+            if (fillList && findViewById<android.view.View>(R.id.queue_page) != null && findViewById<android.view.View>(R.id.queue_page).getVisibility() == View.VISIBLE) {
                 fillQueue()
             }
             followRow()

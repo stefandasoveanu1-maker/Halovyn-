@@ -1,29 +1,11 @@
 [
   {
-    "fisier": "app/src/main/res/values/strings.xml",
-    "linie": 706,
-    "titlu": "Aproximativ 25 de chei netraduse în cele aproximativ 80 de limbi (crash_*, hang_*, key_*, sleep_*, mix_*, wave_*, track_untitled, cb_show_ram), plus mic_busy și menu_failed",
-    "scenariu": "Telefonul e în altă limbă decât româna sau engleza: ecranul de cădere, scurtăturile de tastatură, temporizatorul și textele citite de TalkBack apar în română.",
-    "efect": "Texte în română în mijlocul unei interfețe traduse.",
-    "reparatie": "Adaugă cheile traduse în fiecare values-*/strings.xml, cu formatele %1$d păstrate, plus un test care compară cheile din values/ cu fiecare values-*.",
-    "gravitate": "text"
-  },
-  {
     "fisier": "ci/emulator-play.sh",
     "linie": 157,
     "titlu": "Testul de „actualizare” reinstalează aceeași versiune, nu actualizează peste versiunea lansată anterior",
     "scenariu": "O migrare după actualizare care cade, blochează sau pierde date nu rulează niciodată în CI.",
     "efect": "Blocările la prima deschidere după actualizare din Google Play pot trece verde pe toate versiunile de Android.",
     "reparatie": "În emulator.yml: construiește și eticheta lansată anterior (cod-(N-1)) cu aceeași cheie de depanare. În emulator-play.sh: instalează setul vechi, deschide-l, apoi instalează setul nou peste el și verifică prima deschidere (ANR, hang.txt, cădere).",
-    "gravitate": "altele"
-  },
-  {
-    "fisier": "app/src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt",
-    "linie": 2862,
-    "titlu": "Fără teste unitare pentru openPending/resumeOpen și pentru holdOpen la LOSS_TRANSIENT",
-    "scenariu": "O schimbare viitoare poate strica din nou pauza în timpul deschiderii fără ca vreun test să pice.",
-    "efect": "Regresie nevăzută în CI.",
-    "reparatie": "Mută predicatele în core/.../OpenHold.kt (de exemplu openPending(hasPlayer, index, opening, generation)) și testează-le în OpenHoldTest.kt.",
     "gravitate": "altele"
   }
 ]

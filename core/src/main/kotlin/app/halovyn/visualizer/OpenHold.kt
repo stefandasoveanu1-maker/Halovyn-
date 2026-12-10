@@ -44,4 +44,16 @@ object OpenHold {
     fun restores(asked: Int, saved: Int, duration: Int, atStart: Boolean, resume: Boolean): Boolean {
         return asked < 0 && !atStart && resume && saved > 4000 && duration > saved + 3000
     }
+
+    // Piesa curentă încă se copiază sau se deschide pe firul „halovyn-open”: niciun player încă, dar
+    // deschiderea în curs aparține generației curente (o piesă nouă aleasă între timp o anulează).
+    fun openPending(hasPlayer: Boolean, index: Int, opening: Int, generation: Int): Boolean {
+        return !hasPlayer && index >= 0 && opening == generation
+    }
+
+    // MediaPlayer încă în prepareAsync și cerut să pornească (fără pauză ținută): la pierderea
+    // sunetului (apel, LOSS_TRANSIENT) trebuie pus pe pauză, altfel pregătirea îl pornește peste apel.
+    fun stillPreparing(held: Boolean, hasPlayer: Boolean, isPreparing: Boolean): Boolean {
+        return !held && hasPlayer && isPreparing
+    }
 }

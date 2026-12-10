@@ -93,7 +93,11 @@ open class MainActivity : Activity() {
     override fun onServiceConnected(name: ComponentName, binder: IBinder) {
         try {
             player = (binder as PlaybackService.Local).service()
-            player!!.addListener(refresh)
+            // Legarea poate sosi după onStop: atunci ascultătorul se adaugă abia în onStart,
+            // ca fereastra ascunsă să nu refacă lista de redare la fiecare piesă.
+            if (started) {
+                player!!.addListener(refresh)
+            }
             player!!.lowCapture(BatteryPace.leanCapture(prefs!!.getBoolean("battery", false), batPct, batCharging))
             // Legarea poate sosi după onStop (ecran blocat sau Acasă imediat după deschiderea din notificare,
             // mai ales pe telefoanele cu 1-2 GB): atunci vizualizatorul nu se mai vede și nu trebuie pornit,
@@ -897,6 +901,11 @@ open class MainActivity : Activity() {
         }
         if (ownsPlayback() && player != null) {
             player!!.visuals(false)
+        }
+        // Cât fereastra nu se vede, serviciul nu mai cere redesenarea ei (coada, etichetele, mesajele):
+        // memoria eliberată de releaseLists() nu se mai realocă în fundal. onStart îl adaugă la loc.
+        if (player != null) {
+            player!!.removeListener(refresh)
         }
         super.onStop()
     }

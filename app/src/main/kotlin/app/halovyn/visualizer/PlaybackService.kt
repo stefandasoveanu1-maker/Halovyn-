@@ -178,6 +178,12 @@ class PlaybackService : Service() {
     private var queueReady: Boolean = false
     // Comanda (Redă / Următoarea / Anterioara) sosită înainte de citirea listei; vezi RestoreAsk.
     private var restoreAsk: Int = RestoreAsk.NONE
+    // Câte încercări de a porni citirea listei salvate au eșuat (fir refuzat, memorie puțină).
+    private var restoreTries: Int = 0
+    // Lista salvată n-a putut fi citită deloc: lista din memorie e incompletă, deci nu scriem peste
+    // queue.json și nu eliberăm permisiunile pieselor din ea (vezi saveQueue și makeRoomForGrants).
+    @Volatile
+    private var restoreFailed: Boolean = false
     private var sessionMeta: String? = null
     // Ultima stare a sesiunii media trimisă sistemului (vezi pulseSession și SessionPace).
     private var sentState: Int = -1
@@ -1499,7 +1505,7 @@ class PlaybackService : Service() {
         inUse.addAll(this.tracks)
         inUse.addAll(this.undoTracks)
         // Cât timp lista salvată încă se citește, lista din memorie e incompletă: nu eliberăm nimic.
-        val known: Boolean = this.queueReady
+        val known: Boolean = this.queueReady && !this.restoreFailed
         try {
             this.addWork.execute({
     this.makeRoomForGrants(picked, inUse, known)
@@ -4924,8 +4930,8 @@ class PlaybackService : Service() {
         edit.apply()
     }
     private fun saveQueue() {
-        if (!this.queueReady) {
-            // Încă citim lista salvată: o scriere acum ar înlocui-o cu una incompletă.
+        if (!this.queueReady || this.restoreFailed) {
+            // Încă citim lista salvată (sau n-am putut-o citi): o scriere acum ar înlocui-o cu una incompletă.
             return
         }
         if (this.line != null && this.line!!.active()) {
@@ -5111,8 +5117,19 @@ class PlaybackService : Service() {
             })
         } catch (ignored: Throwable) {
             // RejectedExecutionException sau OutOfMemoryError la pornirea firului (memorie puțină, 32 de
-            // biți): serviciul pornește cu lista goală în loc să închidă aplicația la prima deschidere.
-            this.queueReady = true
+            // biți): aplicația nu se închide. Reîncercăm de câteva ori; dacă tot nu merge, serviciul
+            // pornește cu lista din memorie, dar fără să scrie peste lista salvată (rămâne pentru data viitoare).
+            this.restoreTries++
+            if (this.restoreTries < 3 && !this.gone) {
+                this.handler.postDelayed({
+                    if (!this.gone && !this.queueReady) {
+                        this.restoreLater()
+                    }
+                }, 1500L)
+            } else {
+                this.restoreFailed = true
+                this.applyRestored(null)
+            }
         }
     }
     // Rulează pe firul de fundal saveWork, la prima pornire a serviciului.

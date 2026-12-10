@@ -16,6 +16,12 @@ object PrefCarry {
     /** Cel mai lung text care se copiază; listele vechi (zeci de KB) nu au ce căuta în backup. */
     const val MAX_TEXT: Int = 256
 
+    /**
+     * Ora (ms) la care PrefCopy a readus setări din copie. Se scrie în halovyn.xml odată cu ele, ca
+     * fereastra deja deschisă să știe că a afișat valorile implicite și să se refacă o singură dată.
+     */
+    const val RESTORED: String = "prefsRestored"
+
     // Legate de telefonul acesta: ghidul și răspunsurile la permisiuni se cer din nou, limba văzută
     // în Setările sistemului se citește din nou, iar lista veche, favoritele și contoarele țin de piese.
     // „Oprește după piesa asta” (haltOnce) e o comandă de moment, iar filtrul „doar favorite” (favOnly)
@@ -23,7 +29,7 @@ object PrefCarry {
     private val SKIP: Set<String> = hashSetOf(
         "wizardDone", "wizardStep", "langSystem", "askedNotes", "captureNo",
         "queue", "names", "index", "favs", "heard", "plays", "exitSeen",
-        "haltOnce", "favOnly",
+        "haltOnce", "favOnly", RESTORED,
     )
 
     // Chei după adresa piesei (content://, file://), valabile doar pe telefonul acesta, și răspunsurile

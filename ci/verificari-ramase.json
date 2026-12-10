@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "fisier": "app/src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt",
+    "linie": 5160,
+    "titlu": "O reîncercare reușită a citirii listei o îmbină cu lista făcută între timp",
+    "scenariu": "Prima citire a listei eșuează (memorie puțină), utilizatorul își face o listă nouă sau o golește; la următoarea comandă reîncercarea reușește și QueueRestore.plan pune lista veche înaintea celei din sesiune.",
+    "efect": "Piesele scoase în acea sesiune revin în listă; fără cădere, piesa curentă rămâne aleasă.",
+    "reparatie": "De decis: la o reîncercare după ce sesiunea a schimbat deja lista, eventual păstrează doar lista din memorie și scrie-o peste disc (sau întreabă utilizatorul).",
+    "gravitate": "mica"
+  },
+  {
+    "fisier": "app/src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt",
+    "linie": 4690,
+    "titlu": "Cheile mark:/loopA:/loopB: se curăță doar manual (trimMarks)",
+    "scenariu": "Utilizatorul pune semne și bucle A-B pe multe piese pe care apoi le scoate din listă; cheile rămân în halovyn.xml.",
+    "efect": "Creștere lentă a setărilor; risc mic, pentru că sunt create explicit de utilizator.",
+    "reparatie": "Eventual o limită ca la PlaceTrim pentru aceste chei, cu test în :core.",
+    "gravitate": "mica"
+  }
+]

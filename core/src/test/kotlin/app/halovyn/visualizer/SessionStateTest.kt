@@ -419,6 +419,8 @@ object SessionStateTest {
         BreathTest.main(args)
         FireStartTest.main(args)
         QueueRestoreTest.main(args)
+        QueueFileTest.main(args)
+        PlaceTrimTest.main(args)
         KeyNearTest.main(args)
         QueueSnapTest.main(args)
         RestoreAskTest.main(args)

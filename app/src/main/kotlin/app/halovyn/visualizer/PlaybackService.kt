@@ -186,6 +186,8 @@ class PlaybackService : Service() {
     private var restoreFailed: Boolean = false
     // O citire a listei salvate e deja în lucru (pornire sau reîncercare): nu pornim încă una.
     private var restoreBusy: Boolean = false
+    // Câte citiri ale lui queue.json au eșuat în acest proces (vezi QueueFile.MAX_RETRIES).
+    private var unreadTries: Int = 0
     private var sessionMeta: String? = null
     // Ultima stare a sesiunii media trimisă sistemului (vezi pulseSession și SessionPace).
     private var sentState: Int = -1
@@ -5035,6 +5037,10 @@ class PlaybackService : Service() {
             var file: java.io.File = java.io.File(dir, "queue.json")
             try {
                 var raw: ByteArray = payload.toByteArray(java.nio.charset.StandardCharsets.UTF_8)
+                if (!QueueFile.fits(raw.size)) {
+                    // O listă prea mare n-ar mai putea fi citită la pornire: păstrăm ultima listă care încape.
+                    return false
+                }
                 // Conținutul ajunge pe disc înaintea redenumirii: altfel, la o oprire bruscă a telefonului
                 // (baterie descărcată, repornire a nucleului), pe f2fs (Samsung, Xiaomi, OPPO, vivo)
                 // queue.json putea rămâne gol și lista de redare se pierdea.
@@ -5072,7 +5078,9 @@ class PlaybackService : Service() {
     // următoarea comandă (deschiderea aplicației, butoanele din notificare) mai încercăm o dată. Până
     // atunci schimbările listei nu se salvează, ca să nu scriem o listă incompletă peste cea de pe disc.
     private fun retryRestore() {
-        if (!this.restoreFailed || this.restoreBusy || this.gone) {
+        if (!this.restoreFailed || this.restoreBusy || this.gone || this.unreadTries >= QueueFile.MAX_RETRIES) {
+            // După câteva citiri eșuate nu mai încercăm la fiecare piesă (alocări mari pe telefoanele cu
+            // memorie puțină); lista de pe disc rămâne neatinsă pentru pornirea următoare a aplicației.
             return
         }
         this.restoreTries = 0
@@ -5093,6 +5101,7 @@ class PlaybackService : Service() {
                 } catch (ignored: Throwable) {
                 }
                 var saved: SavedQueue? = null
+                var unreadable: Boolean = false
                 try {
                     saved = this.readSaved()
                     if (restored) {
@@ -5103,6 +5112,8 @@ class PlaybackService : Service() {
                             java.io.File(this.getFilesDir(), "queue.json").delete()
                         }
                     }
+                } catch (ignored: QueueUnreadable) {
+                    unreadable = true
                 } catch (ignored: Throwable) {
                 }
                 // Abia acum, după filtrare și ștergerea listei vechi, restaurarea se socotește încheiată
@@ -5127,12 +5138,21 @@ class PlaybackService : Service() {
                 }
                 val found: SavedQueue? = saved
                 val faultsFound: String = faultText
+                val keepDisk: Boolean = unreadable
                 this.handler.post({
                     this.restoreBusy = false
                     // Citirea a reușit (chiar dacă nu era nicio listă pe disc): de acum lista din memorie
                     // e completă, deci se poate salva din nou (și după o reîncercare, vezi retryRestore).
-                    this.restoreFailed = false
+                    // Dacă queue.json există, dar n-a putut fi citit, nu scriem peste el; mai încercăm.
+                    this.restoreFailed = keepDisk
+                    if (keepDisk) {
+                        this.unreadTries++
+                    }
                     this.applyFaultText(faultsFound)
+                    if (keepDisk && this.queueReady) {
+                        // Reîncercare care tot n-a putut citi lista: nimic nou de aplicat sau de afișat.
+                        return@post
+                    }
                     this.applyRestored(found)
                 })
             })
@@ -5233,6 +5253,7 @@ class PlaybackService : Service() {
         } catch (ignored: RuntimeException) {
         }
         this.queueReady = true
+        this.trimPlacesLater()
         try {
             this.saveQueue()
             var ask: Int = this.restoreAsk
@@ -5255,6 +5276,39 @@ class PlaybackService : Service() {
         }
         this.restoreAsk = RestoreAsk.NONE
     }
+    // O dată pe pornire, după citirea listei: pozițiile pieselor care nu mai sunt în listă se șterg
+    // când sunt prea multe (vezi PlaceTrim), pe firul de scriere, nu pe cel principal.
+    private fun trimPlacesLater() {
+        if (this.restoreFailed) {
+            // Lista din memorie e incompletă: n-am ști ce piese sunt încă în listă.
+            return
+        }
+        var saved: SharedPreferences = this.prefs ?: return
+        val live: HashSet<String> = HashSet<String>(this.tracks.size + this.undoTracks.size)
+        for (uri in this.tracks) {
+            live.add(uri.toString())
+        }
+        for (uri in this.undoTracks) {
+            live.add(uri.toString())
+        }
+        try {
+            this.saveWork.execute({
+                try {
+                    var drop: kotlin.collections.List<String> = PlaceTrim.drop(HashSet<String>(saved.getAll().keys), live)
+                    if (!drop.isEmpty()) {
+                        var edit: SharedPreferences.Editor = saved.edit()
+                        for (key in drop) {
+                            edit.remove(key)
+                        }
+                        edit.apply()
+                    }
+                } catch (ignored: Throwable) {
+                }
+            })
+        } catch (ignored: Throwable) {
+            // Fir refuzat (memorie puțină): curățăm la pornirea următoare.
+        }
+    }
     private fun readSaved(): SavedQueue? {
         var fromFile: SavedQueue? = this.readSavedFile()
         if (fromFile != null) {
@@ -5269,9 +5323,18 @@ class PlaybackService : Service() {
             return null
         }
     }
+    // queue.json există, dar acum nu poate fi citit: nu scriem lista din memorie peste el (vezi QueueFile).
+    private class QueueUnreadable : Exception()
     private fun readSavedFile(): SavedQueue? {
         var file: java.io.File = java.io.File(this.getFilesDir(), "queue.json")
-        if (!file.isFile() || (file.length()).toLong() <= 0L || (file.length()).toLong() > 8000000L) {
+        var step: Int = QueueFile.before(file.isFile(), (file.length()).toLong())
+        if (step == QueueFile.MISSING) {
+            return null
+        }
+        if (step == QueueFile.TOO_BIG) {
+            if (!this.setAsideQueue(file)) {
+                throw QueueUnreadable()
+            }
             return null
         }
         try {
@@ -5301,10 +5364,32 @@ class PlaybackService : Service() {
                 fileNames.add(if (i < savedNames.length()) savedNames.optString(i, "") else "")
             }
             return SavedQueue(parsed.tracks, parsed.names, parsed.index, QueueSnap.onDisk(keys, fileNames, index))
+        } catch (ignored: org.json.JSONException) {
+            // Fișier stricat (oprire bruscă a telefonului în timpul scrierii): nu se va putea citi niciodată.
+            // Îl punem deoparte ca queue.json.bad, iar lista pornește de la zero în loc să rămână nesalvată.
+            if (!this.setAsideQueue(file)) {
+                throw QueueUnreadable()
+            }
+            return null
         } catch (ignored: Exception) {
-            return null
+            // Eroare de citire trecătoare (IOException, SecurityException): lista rămâne pe disc neatinsă.
+            throw QueueUnreadable()
         } catch (ignored: OutOfMemoryError) {
-            return null
+            // Memorie puțină (Android Go, 32 de biți): data viitoare poate reuși; nu scriem peste ea.
+            throw QueueUnreadable()
+        }
+    }
+    private fun setAsideQueue(file: java.io.File): Boolean {
+        try {
+            synchronized(this.queueLock) {
+                var bad: java.io.File = java.io.File(file.getParentFile(), "queue.json.bad")
+                if (bad.exists()) {
+                    bad.delete()
+                }
+                return file.renameTo(bad) || !file.exists()
+            }
+        } catch (ignored: RuntimeException) {
+            return false
         }
     }
     private fun parseSaved(array: JSONArray, savedNames: JSONArray, index: Int): SavedQueue {

@@ -1308,10 +1308,9 @@ open class MainActivity : Activity() {
         bindCheck(R.id.cb_clear, "clearPicks")
         bindCheck(R.id.cb_speaker, "speakerPause")
         bindCheck(R.id.cb_gap, "gap")
-        if (!prefs!!.contains("mix")) {
-            prefs!!.edit().putBoolean("mix", true).apply()
-        }
-        bindCheck(R.id.cb_mix, "mix")
+        // Implicit pornită, fără s-o scriem în setări: pe un telefon nou PrefCopy readuce din backup doar cheile
+        // care lipsesc, iar o valoare implicită scrisă aici, înaintea lui, ar fi șters alegerea pentru totdeauna.
+        bindCheck(R.id.cb_mix, "mix", true, null)
         paintMixTime()
         tap(R.id.mix_3, { v -> chooseMix(3) })
         tap(R.id.mix_6, { v -> chooseMix(6) })
@@ -1419,10 +1418,8 @@ open class MainActivity : Activity() {
         bindCheck(R.id.cb_wave_two, "waveTwo", { checked -> applyGestures() })
         bindCheck(R.id.cb_skip_toast, "skipToast")
         bindCheck(R.id.cb_title_copy, "titleCopy")
-        if (!prefs!!.contains("darkMode")) {
-            prefs!!.edit().putBoolean("darkMode", true).apply()
-        }
-        bindCheck(R.id.cb_dark, "darkMode", { checked -> applyTheme() })
+        // Implicit tema întunecată (ca în applyTheme), fără scriere în setări, din același motiv ca „mix”.
+        bindCheck(R.id.cb_dark, "darkMode", true, { checked -> applyTheme() })
         bindCheck(R.id.cb_soft, "softTheme", { checked -> applyTheme() })
         bindCheck(R.id.cb_lean_buffer, "leanBuffer")
         bindCheck(R.id.cb_battery, "batterySaver", { checked -> 
@@ -5488,11 +5485,14 @@ open class MainActivity : Activity() {
         bindCheck(id, key, null)
     }
     private fun bindCheck(id: Int, key: String, after: java.util.function.Consumer<Boolean>?) {
+        bindCheck(id, key, false, after)
+    }
+    private fun bindCheck(id: Int, key: String, def: Boolean, after: java.util.function.Consumer<Boolean>?) {
         var box: CompoundButton? = findViewById(id)
         if (box == null) {
             return
         }
-        box.setChecked(prefs!!.getBoolean(key, false))
+        box.setChecked(prefs!!.getBoolean(key, def))
         box.setOnCheckedChangeListener({ button, checked -> 
     prefs!!.edit().putBoolean(key, checked).apply()
     if (after != null) {

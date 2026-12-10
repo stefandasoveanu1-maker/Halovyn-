@@ -31,11 +31,17 @@ object ListStore {
         return out
     }
 
-    /** Ce se șterge din fișierul vechi după ce copierea a reușit: toate cheile mutate găsite acolo. */
-    @JvmStatic fun toDrop(inOld: (String) -> Boolean): List<String> {
+    /**
+     * Ce se șterge din fișierul vechi: doar cheile mutate găsite acolo care sunt deja pe disc în fișierul
+     * nou, adică citite din el la pornirea procesului, nu doar scrise acum. apply() nu spune dacă scrierea
+     * a reușit (memorie internă plină, des pe telefoanele cu 16–32 GB și Android Go), deci o cheie copiată
+     * acum se șterge din fișierul vechi abia la pornirea următoare, după ce a fost citită de pe disc. Așa
+     * favoritele, playlisturile și lista păstrată nu se pot pierde din ambele fișiere.
+     */
+    @JvmStatic fun toDrop(inOld: (String) -> Boolean, onDisk: (String) -> Boolean): List<String> {
         val out = ArrayList<String>()
         for (key in KEYS) {
-            if (inOld(key)) {
+            if (inOld(key) && onDisk(key)) {
                 out.add(key)
             }
         }

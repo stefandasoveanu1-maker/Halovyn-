@@ -406,6 +406,8 @@ class PlaybackService : Service() {
     private var probeOn: Boolean = false
     private var spectrumOn: Boolean = false
     private var resumeAfterFocus: Boolean = false
+    // Cât e true, notificarea se construiește ca „în redare”, deși sunetul pornește abia după ea (vezi pinBeforeSound).
+    private var pinAhead: Boolean = false
     private var eqOn: Boolean = false
     private var eqMissing: Boolean = false
     private var presetId = "flat"
@@ -1854,6 +1856,9 @@ class PlaybackService : Service() {
             // Pauză cerută cât se încărca piesa (inclusiv peste o piesă stricată sărită între timp): piesa
             // se pregătește, dar rămâne pe pauză, ca pe celelalte motoare, nu pornește singură pe difuzor.
             var held: Boolean = this.holdOpen
+            if (!held) {
+                this.pinBeforeSound()
+            }
             this.line!!.sync(this.tracks, this.index, !held, this.fromZero, (startMs).toLong())
             this.fromZero = false
             this.lineEndSeen = false
@@ -2166,6 +2171,11 @@ class PlaybackService : Service() {
         this.codecNote = ""
         this.hiresRate = 0
         this.hiresBits = 0
+        // Piesa va porni singură după deschidere (DSD, AAC, MediaPlayer): prim-planul se cere acum, înainte de
+        // sunet, ca pe Android 17 sunetul și focusul să nu fie refuzate când aplicația e în fundal.
+        if (!this.holdOpen) {
+            this.pinBeforeSound()
+        }
         this.emit()
         this.handler.removeCallbacks(this.loadWatch)
         var reuse: MediaPlayer? = kept
@@ -2591,6 +2601,7 @@ class PlaybackService : Service() {
         this.holdOpen = false
         if (this.line != null && this.line!!.active()) {
             this.startedAt = android.os.SystemClock.elapsedRealtime()
+            this.pinBeforeSound()
             this.askFocus()
             this.line!!.play()
             this.loading = false
@@ -2607,10 +2618,13 @@ class PlaybackService : Service() {
             this.loading = true
             this.handler.removeCallbacks(this.loadWatch)
             this.handler.postDelayed(this.loadWatch, 4000L)
+            // Prim-planul se cere acum, cât ține scutirea dată de apăsare, nu abia după pregătire.
+            this.pinBeforeSound()
             this.emit()
             return
         }
         this.startedAt = android.os.SystemClock.elapsedRealtime()
+        this.pinBeforeSound()
         this.askFocus()
         try {
             this.player!!.setLooping(false)
@@ -2873,6 +2887,7 @@ class PlaybackService : Service() {
             return
         }
         this.holdOpen = false
+        this.pinBeforeSound()
         this.dsd!!.resume()
         this.askFocus()
         this.show(this.title())
@@ -2937,6 +2952,7 @@ class PlaybackService : Service() {
             return
         }
         this.holdOpen = false
+        this.pinBeforeSound()
         this.aac!!.resume()
         this.askFocus()
         this.show(this.title())
@@ -5684,7 +5700,21 @@ class PlaybackService : Service() {
     // apărea nicio notificare și serviciul nu intra în prim-plan (HyperOS/MIUI, One UI, ColorOS, Tecno/Infinix/itel
     // și telefoanele cu 1-2 GB RAM opreau muzica în fundal), iar o notificare deja afișată rămânea cu „Redă”.
     private fun noteSaysPlaying(): Boolean {
-        return this.isPlaying() || this.starting()
+        return this.isPlaying() || this.starting() || this.pinAhead
+    }
+    // Android 17 (API 37): sunetul, focusul audio și volumul cerute din fundal sunt refuzate fără nicio eroare
+    // (focusul dă AUDIOFOCUS_REQUEST_FAILED, piesa pornește fără sunet) dacă serviciul nu e deja în prim-plan.
+    // După pauză serviciul iese din prim-plan, deci „Redă” din căști, ceas, mașină, ecranul de blocare sau
+    // notificare trebuie să-l pună întâi în prim-plan (cât ține scutirea dată de apăsare) și abia apoi să ceară
+    // focusul și să pornească sunetul. Pe Android 7.0–16 ordinea nu schimbă nimic: notificarea e aceeași.
+    private fun pinBeforeSound() {
+        this.pinAhead = true
+        try {
+            this.show(this.title())
+        } catch (ignored: RuntimeException) {
+        } finally {
+            this.pinAhead = false
+        }
     }
     private fun show(title: String) {
         var playing: Boolean = this.noteSaysPlaying()

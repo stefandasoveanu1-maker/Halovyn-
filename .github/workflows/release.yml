@@ -40,6 +40,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           COD_CERUT: ${{ inputs.cod }}
+          CANAL: ${{ inputs.canal || 'intern' }}
         run: |
           set -euo pipefail
           MAIN=$(sed -n 's/^ *versionCode = \([0-9]*\).*/\1/p' app/build.gradle)
@@ -48,6 +49,11 @@ jobs:
             ''|*[!0-9]*) echo "::error::Cod invalid: $CODE"; exit 1 ;;
           esac
           echo "cod=$CODE" >> "$GITHUB_OUTPUT"
+          # Proprietarul: canalul public vine abia după 14 decembrie 2026.
+          if [ "$CANAL" = "public" ] && [ "$(date -u +%Y%m%d)" -lt 20261215 ]; then
+            echo "::error::Canalul public e permis abia de la 15 decembrie 2026."
+            exit 1
+          fi
           # Doar un 404 înseamnă „nu există”: o eroare de rețea sau de limită nu are voie să ducă la o construire
           # nouă care ar înlocui AAB-ul și mapping.txt deja urcate în Google Play.
           EXISTA=""
@@ -117,6 +123,26 @@ jobs:
             printf '%s\n' "$BODY" | sed '1{/^Canal Google Play:/d}' | sed '1{/^$/d}'
           } > "$RUNNER_TEMP/note.md"
           gh release edit "$TAG" --notes-file "$RUNNER_TEMP/note.md" --title "$BAZA ($CANAL_TEXT)" "$PRE"
+      - name: Google Play
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_PISTA_INCHIS: ${{ vars.PLAY_PISTA_INCHIS }}
+          CANAL: ${{ inputs.canal || 'intern' }}
+          CODE: ${{ needs.verifica.outputs.cod }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::notice::Fără secretul PLAY_SERVICE_ACCOUNT_JSON: canalul se schimbă doar pe GitHub, iar în Play Console se promovează de mână."
+            exit 0
+          fi
+          # Fișierele lansării GitHub: dacă AAB-ul nu e încă în Play, se încarcă exact acesta (cu mapping.txt-ul lui).
+          mkdir -p play
+          gh release download "cod-$CODE" -D play -p "Halovyn-cod-$CODE.aab" -p "Halovyn-cod-$CODE-mapping.txt" -p "Halovyn-cod-$CODE-native-debug-symbols.zip" || true
+          python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
+          python3 ci/play.py publica --canal "$CANAL" --cod "$CODE" \
+            --aab "play/Halovyn-cod-$CODE.aab" --mapping "play/Halovyn-cod-$CODE-mapping.txt" \
+            --simboluri "play/Halovyn-cod-$CODE-native-debug-symbols.zip"
 
   lansare:
     name: APK și AAB semnate
@@ -255,3 +281,22 @@ jobs:
           else
             gh release create "$TAG" out/* --title "Halovyn $NAME cod $CODE ($CANAL_TEXT)" --notes-file "$RUNNER_TEMP/note.md" --target "$GITHUB_SHA" "$PRE"
           fi
+      - name: Google Play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_PISTA_INCHIS: ${{ vars.PLAY_PISTA_INCHIS }}
+          CANAL: ${{ inputs.canal || 'intern' }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::notice::Fără secretul PLAY_SERVICE_ACCOUNT_JSON: lansarea rămâne doar pe GitHub, iar AAB-ul se urcă de mână în Play Console."
+            exit 0
+          fi
+          if [ "$CHEIE" != "aura" ]; then
+            echo "::error::AAB-ul e semnat cu o cheie temporară, nu cu cheia Aura: Google Play l-ar refuza, deci nu-l încarc."
+            exit 1
+          fi
+          python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
+          # Dacă pasul pică după publicarea pe GitHub, o nouă pornire a fluxului găsește lansarea și o încarcă de acolo.
+          python3 ci/play.py publica --canal "$CANAL" --cod "$CODE" --aab "out/Halovyn-cod-$CODE.aab" \
+            --mapping "out/Halovyn-cod-$CODE-mapping.txt" --simboluri "out/Halovyn-cod-$CODE-native-debug-symbols.zip"

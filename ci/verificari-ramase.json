@@ -1,11 +1,1 @@
-[
-  {
-    "fisier": "app/src/main/res/xml/data_extraction_rules.xml",
-    "linie": 5,
-    "titlu": "Toate setările (halovyn.xml) sunt scoase din backup, deci la mutarea pe un telefon nou se pierd tema, limba, egalizatorul și celelalte preferințe",
-    "scenariu": "Restaurare din Google, Smart Switch, Mi Mover, Clone Phone: halovyn.xml e exclus în cloud-backup și device-transfer (și în backup_rules.xml pe 7–11), deci aplicația pornește pe telefonul nou fără setări.",
-    "efect": "Setările se pierd la mutarea pe alt telefon. Excluderea e intenționată (chei legate de telefon: pos:, mark:, loopA:, loopB:; RestoreGuard recunoaște restaurarea după lipsa lui halovyn.xml), deci nu e o cădere.",
-    "reparatie": "Setările care nu țin de telefon (temă, culori, limbă, egalizator, mișcare, opțiuni) se mută o singură dată, în fundal și idempotent, într-un fișier nou inclus în backup (ca ListStore.toCopy/toDrop); cheile pe adrese de piese, wizardDone și LANG_SYNCED rămân în halovyn.xml exclus, ca RestoreMark.look să meargă la fel.",
-    "gravitate": "altele"
-  }
-]
+[]

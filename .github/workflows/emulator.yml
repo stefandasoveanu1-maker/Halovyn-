@@ -43,13 +43,34 @@ jobs:
         run: sh ci/gradle-retry.sh :app:assembleDebug :app:bundleRelease --no-daemon
       - name: Optimizarea codului DEX (R8) peste pragul Google Play
         run: python3 ci/r8-prag.py app/build/outputs/bundle/release/app-release.aab
-      - name: Păstrează APK-ul și AAB-ul
+      - name: AAB-ul ultimei versiuni lansate (pentru testul de actualizare)
+        # Utilizatorii din Google Play primesc versiunea nouă peste cea lansată anterior, cu datele și
+        # setările ei. Testul de pe emulator instalează întâi acest AAB, apoi actualizează peste el.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p app/build/outputs/anterior
+          TAG=""
+          for i in 1 2 3 4; do
+            TAG=$(gh api "repos/${{ github.repository }}/releases/latest" --jq .tag_name) && [ -n "$TAG" ] && break
+            sleep $((i * 5))
+          done
+          test -n "$TAG" || { echo "Nu găsesc ultima lansare"; exit 1; }
+          echo "Versiunea lansată anterior: $TAG"
+          for i in 1 2 3 4; do
+            gh release download "$TAG" --repo "${{ github.repository }}" -p "Halovyn-$TAG.aab" -O app/build/outputs/anterior/halovyn-anterior.aab --clobber && break
+            sleep $((i * 5))
+          done
+          test -s app/build/outputs/anterior/halovyn-anterior.aab
+      - name: Păstrează APK-ul și AAB-urile
         uses: actions/upload-artifact@v7
         with:
           name: halovyn-pentru-emulator
           path: |
             app/build/outputs/apk/debug/app-debug.apk
             app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/anterior/halovyn-anterior.aab
           retention-days: 14
           if-no-files-found: error
 
@@ -130,6 +151,7 @@ jobs:
           test -s "$RUNNER_TEMP/bundletool.jar"
           test -s app/build/outputs/apk/debug/app-debug.apk
           test -s app/build/outputs/bundle/release/app-release.aab
+          test -s app/build/outputs/anterior/halovyn-anterior.aab
           echo "BUNDLETOOL=$RUNNER_TEMP/bundletool.jar" >> "$GITHUB_ENV"
       - name: KVM pentru emulator
         run: |
@@ -144,7 +166,7 @@ jobs:
           arch: ${{ matrix.arch }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: sh ci/emulator-smoke.sh app/build/outputs/apk/debug/app-debug.apk; a=$?; sh ci/emulator-play.sh app/build/outputs/bundle/release/app-release.aab "$BUNDLETOOL"; b=$?; [ "$a" -eq 0 ] && [ "$b" -eq 0 ]
+          script: sh ci/emulator-smoke.sh app/build/outputs/apk/debug/app-debug.apk; a=$?; sh ci/emulator-play.sh app/build/outputs/bundle/release/app-release.aab "$BUNDLETOOL" app/build/outputs/anterior/halovyn-anterior.aab; b=$?; [ "$a" -eq 0 ] && [ "$b" -eq 0 ]
       - name: Jurnal
         if: always()
         uses: actions/upload-artifact@v7

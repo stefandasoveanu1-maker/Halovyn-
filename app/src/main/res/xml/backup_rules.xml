@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 7.0–11: în backup nu intră nimic legat de acest telefon. Setările, lista de redare
+<!-- Android 7.0–11: în backup nu intră nimic legat de acest telefon. Setările legate de telefon, lista de redare
      (adrese MediaStore și permisiuni valabile doar aici; favoritele din halovyn_lists.xml, playlisturile și lista păstrată din files/lists/), rapoartele de cădere/blocare și jurnalul
      de erori ar arăta pe telefonul nou piese greșite și raportul altui telefon la prima deschidere. -->
 <full-backup-content>
+    <!-- halovyn_setari.xml (tema, limba, egalizatorul, opțiunile; fără adrese de piese) intră în backup: PrefCopy. -->
     <exclude domain="sharedpref" path="halovyn.xml" />
     <exclude domain="sharedpref" path="halovyn_hang.xml" />
     <exclude domain="sharedpref" path="halovyn_lists.xml" />

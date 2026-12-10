@@ -73,7 +73,10 @@ class HalovynApp : Application() {
         try {
             val warm = Thread({
                 try {
-                    app.getSharedPreferences("halovyn", Context.MODE_PRIVATE).getBoolean("wizardDone", false)
+                    val prefs = app.getSharedPreferences("halovyn", Context.MODE_PRIVATE)
+                    prefs.getBoolean("wizardDone", false)
+                    // Setările portabile: readuse din backup pe un telefon nou, apoi ținute la zi în copie.
+                    PrefCopy.start(app, prefs)
                 } catch (ignored: Throwable) {
                 }
             }, "halovyn-setari")

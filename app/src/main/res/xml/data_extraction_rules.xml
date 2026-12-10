@@ -2,6 +2,7 @@
 <!-- Android 12+: aceleași excluderi ca în backup_rules.xml, și la backup în cloud, și la mutarea pe telefon nou. -->
 <data-extraction-rules>
     <cloud-backup>
+        <!-- halovyn_setari.xml (tema, limba, egalizatorul, opțiunile; fără adrese de piese) intră în backup: PrefCopy. -->
         <exclude domain="sharedpref" path="halovyn.xml" />
         <exclude domain="sharedpref" path="halovyn_hang.xml" />
         <exclude domain="sharedpref" path="halovyn_lists.xml" />
@@ -20,6 +21,7 @@
         <exclude domain="file" path="lists/" />
     </cloud-backup>
     <device-transfer>
+        <!-- halovyn_setari.xml (tema, limba, egalizatorul, opțiunile; fără adrese de piese) intră în backup: PrefCopy. -->
         <exclude domain="sharedpref" path="halovyn.xml" />
         <exclude domain="sharedpref" path="halovyn_hang.xml" />
         <exclude domain="sharedpref" path="halovyn_lists.xml" />

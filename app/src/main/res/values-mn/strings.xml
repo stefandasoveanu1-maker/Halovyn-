@@ -207,6 +207,7 @@
     <string name="pl_delete">Тоглуулах жагсаалтыг устгах</string>
     <string name="pl_name">Нэр</string>
     <string name="pl_saved">Тоглуулах жагсаалтыг хадгалсан</string>
+    <string name="pl_saved_part">Тоглуулах жагсаалт хадгалагдлаа: %2$d дуунаас %1$d</string>
     <string name="pl_opened">%1$d дууг нэмсэн. Тоглуулах нь өөрөө эхэлдэггүй.</string>
     <string name="pl_removed">Тоглуулах жагсаалтыг устгасан</string>
     <string name="pl_empty">Тоглуулах жагсаалт байхгүй</string>

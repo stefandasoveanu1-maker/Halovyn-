@@ -207,6 +207,7 @@
     <string name="pl_delete">Видалити список відтворення</string>
     <string name="pl_name">Ім\'я</string>
     <string name="pl_saved">Список відтворення збережено</string>
+    <string name="pl_saved_part">Плейлист збережено: %1$d з %2$d треків</string>
     <string name="pl_opened">Додано треки %1$d. Відтворення не починається саме по собі.</string>
     <string name="pl_removed">Список відтворення видалено</string>
     <string name="pl_empty">Немає списків відтворення</string>

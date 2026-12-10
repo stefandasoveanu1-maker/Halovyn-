@@ -207,6 +207,7 @@
     <string name="pl_delete">Smazat seznam skladeb</string>
     <string name="pl_name">Jméno</string>
     <string name="pl_saved">Playlist uložen</string>
+    <string name="pl_saved_part">Seznam skladeb uložen: %1$d z %2$d skladeb</string>
     <string name="pl_opened">Přidány skladby %1$d. Přehrávání se nespustí samo od sebe.</string>
     <string name="pl_removed">Seznam skladeb byl smazán</string>
     <string name="pl_empty">Žádné seznamy skladeb</string>

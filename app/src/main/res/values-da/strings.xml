@@ -207,6 +207,7 @@
     <string name="pl_delete">Slet afspilningsliste</string>
     <string name="pl_name">Navn</string>
     <string name="pl_saved">Afspilningslisten er gemt</string>
+    <string name="pl_saved_part">Playliste gemt: %1$d af %2$d numre</string>
     <string name="pl_opened">Tilføjede %1$d-spor. Afspilningen starter ikke af sig selv.</string>
     <string name="pl_removed">Playliste slettet</string>
     <string name="pl_empty">Ingen afspilningslister</string>

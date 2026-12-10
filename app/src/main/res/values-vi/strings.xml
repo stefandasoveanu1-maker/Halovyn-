@@ -207,6 +207,7 @@
     <string name="pl_delete">Xóa danh sách phát</string>
     <string name="pl_name">Tên</string>
     <string name="pl_saved">Đã lưu danh sách phát</string>
+    <string name="pl_saved_part">Đã lưu danh sách phát: %1$d trên %2$d bài</string>
     <string name="pl_opened">Đã thêm các bản nhạc %1$d. Quá trình phát lại không tự bắt đầu.</string>
     <string name="pl_removed">Đã xóa danh sách phát</string>
     <string name="pl_empty">Không có danh sách phát</string>

@@ -207,6 +207,7 @@
     <string name="pl_delete">Futa orodha ya kucheza</string>
     <string name="pl_name">Jina</string>
     <string name="pl_saved">Orodha ya kucheza imehifadhiwa</string>
+    <string name="pl_saved_part">Orodha imehifadhiwa: nyimbo %1$d kati ya %2$d</string>
     <string name="pl_opened">Nyimbo za %1$d zimeongezwa. Uchezaji hauanzi peke yake.</string>
     <string name="pl_removed">Orodha ya kucheza imefutwa</string>
     <string name="pl_empty">Hakuna orodha za kucheza</string>

@@ -212,6 +212,7 @@
     <string name="pl_delete">Delete playlist</string>
     <string name="pl_name">Name</string>
     <string name="pl_saved">Playlist saved</string>
+    <string name="pl_saved_part">Playlist saved: %1$d of %2$d tracks</string>
     <string name="pl_opened">Added %1$d tracks. Playback does not start by itself.</string>
     <string name="pl_removed">Playlist deleted</string>
     <string name="pl_empty">No playlists</string>

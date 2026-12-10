@@ -207,6 +207,7 @@
     <string name="pl_delete">Kustuta esitusloend</string>
     <string name="pl_name">Nimi</string>
     <string name="pl_saved">Esitusloend on salvestatud</string>
+    <string name="pl_saved_part">Esitusloend salvestatud: %1$d lugu %2$d-st</string>
     <string name="pl_opened">Lisatud %1$d rajad. Taasesitus ei alga iseenesest.</string>
     <string name="pl_removed">Esitusloend on kustutatud</string>
     <string name="pl_empty">Esitusloendeid pole</string>

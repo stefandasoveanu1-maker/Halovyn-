@@ -207,6 +207,7 @@
     <string name="pl_delete">အစီအစဉ်ကို ဖျက်ပါ။</string>
     <string name="pl_name">နာမည်</string>
     <string name="pl_saved">အစီအစဉ်ကို သိမ်းဆည်းပြီးပါပြီ။</string>
+    <string name="pl_saved_part">ပြသမှုစာရင်း သိမ်းပြီး - သီချင်း %2$d ပုဒ်အနက် %1$d ပုဒ်</string>
     <string name="pl_opened">%1$d သီချင်းများကို ထည့်ထားသည်။ ပြန်ဖွင့်ခြင်းသည် သူ့ဘာသာသူ မစတင်ပါ။</string>
     <string name="pl_removed">အစီအစဉ်ကို ဖျက်လိုက်ပါပြီ။</string>
     <string name="pl_empty">အစီအစဉ်များမရှိပါ။</string>

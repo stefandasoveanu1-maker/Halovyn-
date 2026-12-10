@@ -207,6 +207,7 @@
     <string name="pl_delete">प्लेलिस्ट हटवा</string>
     <string name="pl_name">नाव</string>
     <string name="pl_saved">प्लेलिस्ट सेव्ह केली</string>
+    <string name="pl_saved_part">प्लेलिस्ट जतन केली: %2$d पैकी %1$d गाणी</string>
     <string name="pl_opened">%1$d ट्रॅक जोडले. प्लेबॅक स्वतःपासून सुरू होत नाही.</string>
     <string name="pl_removed">प्लेलिस्ट हटवली</string>
     <string name="pl_empty">प्लेलिस्ट नाहीत</string>

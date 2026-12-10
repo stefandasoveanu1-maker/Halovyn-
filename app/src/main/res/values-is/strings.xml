@@ -207,6 +207,7 @@
     <string name="pl_delete">Eyða lagalista</string>
     <string name="pl_name">Nafn</string>
     <string name="pl_saved">Lagalisti vistaður</string>
+    <string name="pl_saved_part">Lagalisti vistaður: %1$d af %2$d lögum</string>
     <string name="pl_opened">Bætt við %1$d lögum. Spilun byrjar ekki af sjálfu sér.</string>
     <string name="pl_removed">Lagalista eytt</string>
     <string name="pl_empty">Engir lagalistar</string>

@@ -207,6 +207,7 @@
     <string name="pl_delete">प्लेलिस्ट मेटाउनुहोस्</string>
     <string name="pl_name">नाम</string>
     <string name="pl_saved">प्लेलिस्ट सुरक्षित गरियो</string>
+    <string name="pl_saved_part">प्लेलिस्ट सुरक्षित भयो: %2$d मध्ये %1$d गीत</string>
     <string name="pl_opened">%1$d ट्र्याकहरू थपियो। प्लेब्याक आफैले सुरु गर्दैन।</string>
     <string name="pl_removed">प्लेलिस्ट मेटाइयो</string>
     <string name="pl_empty">कुनै प्लेलिस्टहरू छैनन्</string>

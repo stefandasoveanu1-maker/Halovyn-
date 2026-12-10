@@ -207,6 +207,7 @@
     <string name="pl_delete">Suprimeix la llista de reproducció</string>
     <string name="pl_name">Nom</string>
     <string name="pl_saved">S\'ha desat la llista de reproducció</string>
+    <string name="pl_saved_part">S\'ha desat la llista: %1$d de %2$d cançons</string>
     <string name="pl_opened">S\'han afegit pistes %1$d. La reproducció no comença per si mateixa.</string>
     <string name="pl_removed">S\'ha suprimit la llista de reproducció</string>
     <string name="pl_empty">No hi ha llistes de reproducció</string>

@@ -207,6 +207,7 @@
     <string name="pl_delete">ਪਲੇਲਿਸਟ ਮਿਟਾਓ</string>
     <string name="pl_name">ਨਾਮ</string>
     <string name="pl_saved">ਪਲੇਲਿਸਟ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ</string>
+    <string name="pl_saved_part">ਪਲੇਲਿਸਟ ਸੰਭਾਲੀ ਗਈ: %2$d ਵਿੱਚੋਂ %1$d ਗੀਤ</string>
     <string name="pl_opened">%1$d ਟਰੈਕ ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ। ਪਲੇਬੈਕ ਆਪਣੇ ਆਪ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦਾ।</string>
     <string name="pl_removed">ਪਲੇਲਿਸਟ ਮਿਟਾਈ ਗਈ</string>
     <string name="pl_empty">ਕੋਈ ਪਲੇਲਿਸਟ ਨਹੀਂ</string>

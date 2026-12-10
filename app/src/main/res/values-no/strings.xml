@@ -207,6 +207,7 @@
     <string name="pl_delete">Slett spilleliste</string>
     <string name="pl_name">Navn</string>
     <string name="pl_saved">Spilleliste lagret</string>
+    <string name="pl_saved_part">Spillelisten er lagret: %1$d av %2$d spor</string>
     <string name="pl_opened">Lagt til %1$d-spor. Avspillingen starter ikke av seg selv.</string>
     <string name="pl_removed">Spilleliste slettet</string>
     <string name="pl_empty">Ingen spillelister</string>

@@ -207,6 +207,7 @@
     <string name="pl_delete">Удалить плейлист</string>
     <string name="pl_name">Имя</string>
     <string name="pl_saved">Плейлист сохранен.</string>
+    <string name="pl_saved_part">Плейлист сохранён: %1$d из %2$d треков</string>
     <string name="pl_opened">Добавлены треки %1$d. Воспроизведение не начинается само по себе.</string>
     <string name="pl_removed">Плейлист удален.</string>
     <string name="pl_empty">Нет плейлистов</string>

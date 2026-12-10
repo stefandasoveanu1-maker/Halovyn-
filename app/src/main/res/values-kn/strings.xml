@@ -207,6 +207,7 @@
     <string name="pl_delete">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಅಳಿಸಿ</string>
     <string name="pl_name">ಹೆಸರು</string>
     <string name="pl_saved">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="pl_saved_part">ಪ್ಲೇಪಟ್ಟಿ ಉಳಿಸಲಾಗಿದೆ: %2$d ರಲ್ಲಿ %1$d ಹಾಡುಗಳು</string>
     <string name="pl_opened">%1$d ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ. ಪ್ಲೇಬ್ಯಾಕ್ ಸ್ವತಃ ಪ್ರಾರಂಭವಾಗುವುದಿಲ್ಲ.</string>
     <string name="pl_removed">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಅಳಿಸಲಾಗಿದೆ</string>
     <string name="pl_empty">ಪ್ಲೇಪಟ್ಟಿಗಳಿಲ್ಲ</string>

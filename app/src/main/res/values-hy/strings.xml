@@ -207,6 +207,7 @@
     <string name="pl_delete">Ջնջել երգացանկը</string>
     <string name="pl_name">Անուն</string>
     <string name="pl_saved">Տեսացանկը պահված է</string>
+    <string name="pl_saved_part">Երգացանկը պահպանվեց՝ %1$d՝ %2$d երգից</string>
     <string name="pl_opened">Ավելացվեց %1$d հետքերը: Նվագարկումն ինքնին չի սկսվում:</string>
     <string name="pl_removed">Տեսացանկը ջնջված է</string>
     <string name="pl_empty">Տեսացանկ չկա</string>

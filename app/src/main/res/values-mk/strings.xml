@@ -207,6 +207,7 @@
     <string name="pl_delete">Избришете ја плејлистата</string>
     <string name="pl_name">Име</string>
     <string name="pl_saved">Плејлистата е зачувана</string>
+    <string name="pl_saved_part">Плејлистата е зачувана: %1$d од %2$d песни</string>
     <string name="pl_opened">Додадени %1$d песни. Репродукцијата не започнува сама по себе.</string>
     <string name="pl_removed">Плејлистата е избришана</string>
     <string name="pl_empty">Нема плејлисти</string>

@@ -207,6 +207,7 @@
     <string name="pl_delete">Odstrániť zoznam skladieb</string>
     <string name="pl_name">Meno</string>
     <string name="pl_saved">Zoznam skladieb bol uložený</string>
+    <string name="pl_saved_part">Zoznam skladieb uložený: %1$d z %2$d skladieb</string>
     <string name="pl_opened">Pridané skladby %1$d. Prehrávanie sa nespustí samo od seba.</string>
     <string name="pl_removed">Zoznam skladieb bol odstránený</string>
     <string name="pl_empty">Žiadne zoznamy skladieb</string>

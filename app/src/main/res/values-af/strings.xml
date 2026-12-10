@@ -207,6 +207,7 @@
     <string name="pl_delete">Vee snitlys uit</string>
     <string name="pl_name">Naam</string>
     <string name="pl_saved">Snitlys gestoor</string>
+    <string name="pl_saved_part">Snitlys gestoor: %1$d van %2$d snitte</string>
     <string name="pl_opened">Bygevoeg %1$d snitte. Afspeel begin nie vanself nie.</string>
     <string name="pl_removed">Snitlys is uitgevee</string>
     <string name="pl_empty">Geen snitlyste nie</string>

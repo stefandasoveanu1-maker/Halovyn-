@@ -213,6 +213,7 @@
     <string name="pl_delete">Șterge playlist</string>
     <string name="pl_name">Nume</string>
     <string name="pl_saved">Playlist salvat</string>
+    <string name="pl_saved_part">Playlist salvat: %1$d din %2$d de piese</string>
     <string name="pl_opened">S-au adăugat %1$d piese. Redarea nu pornește singură.</string>
     <string name="pl_removed">Playlist șters</string>
     <string name="pl_empty">Nu există playlisturi</string>

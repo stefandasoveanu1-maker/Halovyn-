@@ -207,6 +207,7 @@
     <string name="pl_delete">প্লেলিস্ট মুছুন</string>
     <string name="pl_name">নাম</string>
     <string name="pl_saved">প্লেলিস্ট সংরক্ষিত</string>
+    <string name="pl_saved_part">প্লেলিস্ট সংরক্ষিত: %2$d টির মধ্যে %1$d টি গান</string>
     <string name="pl_opened">%1$d ট্র্যাক যোগ করা হয়েছে। প্লেব্যাক নিজেই শুরু হয় না।</string>
     <string name="pl_removed">প্লেলিস্ট মুছে ফেলা হয়েছে</string>
     <string name="pl_empty">কোনো প্লেলিস্ট নেই</string>

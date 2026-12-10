@@ -207,6 +207,7 @@
     <string name="pl_delete">Ойнотмо тизмени жок кылуу</string>
     <string name="pl_name">аты</string>
     <string name="pl_saved">Ойнотмо тизме сакталды</string>
+    <string name="pl_saved_part">Ойнотмо тизме сакталды: %2$d тректин %1$d</string>
     <string name="pl_opened">%1$d тректери кошулду. Ойнотуу өзүнөн өзү башталбайт.</string>
     <string name="pl_removed">Ойнотмо тизме жок кылынды</string>
     <string name="pl_empty">Ойнотмо тизмелер жок</string>

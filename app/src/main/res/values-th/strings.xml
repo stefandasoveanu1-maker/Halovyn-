@@ -207,6 +207,7 @@
     <string name="pl_delete">ลบเพลย์ลิสต์</string>
     <string name="pl_name">ชื่อ</string>
     <string name="pl_saved">บันทึกเพลย์ลิสต์แล้ว</string>
+    <string name="pl_saved_part">บันทึกเพลย์ลิสต์แล้ว: %1$d จาก %2$d เพลง</string>
     <string name="pl_opened">เพิ่มแทร็ก %1$d การเล่นไม่ได้เริ่มด้วยตัวเอง</string>
     <string name="pl_removed">ลบเพลย์ลิสต์แล้ว</string>
     <string name="pl_empty">ไม่มีเพลย์ลิสต์</string>

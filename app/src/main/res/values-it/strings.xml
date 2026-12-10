@@ -207,6 +207,7 @@
     <string name="pl_delete">Elimina playlist</string>
     <string name="pl_name">Nome</string>
     <string name="pl_saved">Playlist salvata</string>
+    <string name="pl_saved_part">Playlist salvata: %1$d brani su %2$d</string>
     <string name="pl_opened">Aggiunte tracce %1$d. La riproduzione non si avvia da sola.</string>
     <string name="pl_removed">Playlist eliminata</string>
     <string name="pl_empty">Nessuna playlist</string>

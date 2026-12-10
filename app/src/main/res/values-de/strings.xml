@@ -207,6 +207,7 @@
     <string name="pl_delete">Playlist löschen</string>
     <string name="pl_name">Name</string>
     <string name="pl_saved">Playlist gespeichert</string>
+    <string name="pl_saved_part">Playlist gespeichert: %1$d von %2$d Titeln</string>
     <string name="pl_opened">%1$d-Spuren hinzugefügt. Die Wiedergabe startet nicht von alleine.</string>
     <string name="pl_removed">Playlist gelöscht</string>
     <string name="pl_empty">Keine Playlists</string>

@@ -207,6 +207,7 @@
     <string name="pl_delete">Избриши плејлисту</string>
     <string name="pl_name">Име</string>
     <string name="pl_saved">Плејлиста је сачувана</string>
+    <string name="pl_saved_part">Плејлиста сачувана: %1$d од %2$d песама</string>
     <string name="pl_opened">Added %1$d tracks. Playback does not start by itself.</string>
     <string name="pl_removed">Плејлиста је избрисана</string>
     <string name="pl_empty">Нема плејлиста</string>

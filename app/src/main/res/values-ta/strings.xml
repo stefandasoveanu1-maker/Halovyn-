@@ -207,6 +207,7 @@
     <string name="pl_delete">பிளேலிஸ்ட்டை நீக்கு</string>
     <string name="pl_name">பெயர்</string>
     <string name="pl_saved">பிளேலிஸ்ட் சேமிக்கப்பட்டது</string>
+    <string name="pl_saved_part">பிளேலிஸ்ட் சேமிக்கப்பட்டது: %2$d இல் %1$d பாடல்கள்</string>
     <string name="pl_opened">%1$d டிராக்குகள் சேர்க்கப்பட்டது. பிளேபேக் தானாகவே தொடங்குவதில்லை.</string>
     <string name="pl_removed">பிளேலிஸ்ட் நீக்கப்பட்டது</string>
     <string name="pl_empty">பிளேலிஸ்ட்கள் இல்லை</string>

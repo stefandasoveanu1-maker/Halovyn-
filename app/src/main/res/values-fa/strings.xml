@@ -207,6 +207,7 @@
     <string name="pl_delete">حذف لیست پخش</string>
     <string name="pl_name">نام</string>
     <string name="pl_saved">لیست پخش ذخیره شد</string>
+    <string name="pl_saved_part">فهرست پخش ذخیره شد: %1$d از %2$d آهنگ</string>
     <string name="pl_opened">آهنگ های %1$d اضافه شد. پخش به خودی خود شروع نمی شود.</string>
     <string name="pl_removed">لیست پخش حذف شد</string>
     <string name="pl_empty">لیست پخش وجود ندارد</string>

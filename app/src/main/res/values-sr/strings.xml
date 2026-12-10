@@ -213,6 +213,7 @@
     <string name="pl_empty">Нема плејлиста</string>
     <string name="pl_limit">Већ постоји 12 плејлиста</string>
     <string name="kept_done">Листа је сачувана</string>
+    <string name="list_save_failed">Листа није могла да се сачува. Ослободите простор на телефону и покушајте поново.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Прикажи преостало време</string>
     <string name="plays">Plays: %1$d</string>

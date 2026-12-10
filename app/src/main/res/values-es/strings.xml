@@ -213,6 +213,7 @@
     <string name="pl_empty">Sin listas de reproducción</string>
     <string name="pl_limit">Ya hay 12 listas de reproducción.</string>
     <string name="kept_done">Lista guardada</string>
+    <string name="list_save_failed">No se pudo guardar la lista. Libera espacio en el teléfono e inténtalo de nuevo.</string>
     <string name="brought">Añadido %1$d</string>
     <string name="remain">Mostrar tiempo restante</string>
     <string name="plays">Reproduce: %1$d</string>

@@ -213,6 +213,7 @@
     <string name="pl_empty">പ്ലേലിസ്റ്റുകളൊന്നുമില്ല</string>
     <string name="pl_limit">ഇതിനകം 12 പ്ലേലിസ്റ്റുകൾ ഉണ്ട്</string>
     <string name="kept_done">ലിസ്റ്റ് സംരക്ഷിച്ചു</string>
+    <string name="list_save_failed">ലിസ്റ്റ് സംരക്ഷിക്കാനായില്ല. ഫോണിൽ ഇടം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="brought">%1$d ചേർത്തു</string>
     <string name="remain">ശേഷിക്കുന്ന സമയം കാണിക്കുക</string>
     <string name="plays">നാടകങ്ങൾ: %1$d</string>

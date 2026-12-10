@@ -1,8 +1,8 @@
 package app.halovyn.visualizer
 
 /**
- * Favoritele, playlisturile și lista păstrată („Păstrează lista”) stau într-un fișier de setări
- * separat (halovyn_lists.xml), nu în halovyn.xml.
+ * Favoritele stau într-un fișier de setări separat (halovyn_lists.xml), nu în halovyn.xml. Playlisturile
+ * și lista păstrată („Păstrează lista”) stăteau și ele aici; acum sunt în fișiere JSON proprii (BigLists).
  *
  * halovyn.xml e citit întreg pe firul principal la fiecare deschidere (limba din attachBaseContext,
  * setările din onCreate), iar fiecare setare mică schimbată (culoare, mod, volum) îl rescrie întreg.
@@ -13,8 +13,12 @@ package app.halovyn.visualizer
 object ListStore {
     const val FILE = "halovyn_lists"
 
-    /** Cheile mutate din halovyn.xml. „kept” și „keptNames” se scriu mereu împreună. */
-    @JvmField val KEYS: Array<String> = arrayOf("favs", "kept", "keptNames", "lists")
+    /**
+     * Cheile mutate din halovyn.xml în halovyn_lists.xml: doar favoritele. Lista păstrată („kept”,
+     * „keptNames”) și playlisturile („lists”) se mută direct în fișiere JSON proprii (vezi BigLists),
+     * fără să mai treacă prin halovyn_lists.xml.
+     */
+    @JvmField val KEYS: Array<String> = arrayOf("favs")
 
     /**
      * Ce se copiază din fișierul vechi în cel nou: doar cheile care sunt în cel vechi și lipsesc

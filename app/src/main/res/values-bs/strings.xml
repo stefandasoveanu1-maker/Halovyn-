@@ -213,6 +213,7 @@
     <string name="pl_empty">Nema plejlista</string>
     <string name="pl_limit">Već postoji 12 plejlista</string>
     <string name="kept_done">Lista je sačuvana</string>
+    <string name="list_save_failed">Lista nije mogla biti sačuvana. Oslobodite prostor na telefonu i pokušajte ponovo.</string>
     <string name="brought">Dodano %1$d</string>
     <string name="remain">Prikaži preostalo vrijeme</string>
     <string name="plays">Reprodukcije: %1$d</string>

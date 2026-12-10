@@ -213,6 +213,7 @@
     <string name="pl_empty">Hech qanday pleylist yoʻq</string>
     <string name="pl_limit">12 ta pleylist allaqachon mavjud</string>
     <string name="kept_done">Roʻyxat saqlandi</string>
+    <string name="list_save_failed">Roʻyxatni saqlab boʻlmadi. Telefonda joy boʻshating va qaytadan urinib koʻring.</string>
     <string name="brought">%1$d qo\'shildi</string>
     <string name="remain">Qolgan vaqtni ko\'rsatish</string>
     <string name="plays">Plays: %1$d</string>

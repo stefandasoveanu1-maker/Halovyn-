@@ -213,6 +213,7 @@
     <string name="pl_empty">Nenhuma lista de reprodução</string>
     <string name="pl_limit">Já existem 12 playlists</string>
     <string name="kept_done">Lista salva</string>
+    <string name="list_save_failed">Não foi possível salvar a lista. Libere espaço no telefone e tente novamente.</string>
     <string name="brought">Adicionado %1$d</string>
     <string name="remain">Mostrar tempo restante</string>
     <string name="plays">Joga: %1$d</string>

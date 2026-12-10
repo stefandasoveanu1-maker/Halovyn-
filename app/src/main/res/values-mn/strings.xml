@@ -213,6 +213,7 @@
     <string name="pl_empty">Тоглуулах жагсаалт байхгүй</string>
     <string name="pl_limit">Аль хэдийн 12 тоглуулах жагсаалт байна</string>
     <string name="kept_done">Жагсаалтыг хадгалсан</string>
+    <string name="list_save_failed">Жагсаалтыг хадгалж чадсангүй. Утсан дээр зай гаргаад дахин оролдоно уу.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Үлдсэн цагийг харуул</string>
     <string name="plays">Plays: %1$d</string>

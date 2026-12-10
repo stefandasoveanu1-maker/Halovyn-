@@ -213,6 +213,7 @@
     <string name="pl_empty">ບໍ່ມີລາຍການຫຼິ້ນ</string>
     <string name="pl_limit">ມີ 12 ລາຍການຫຼິ້ນແລ້ວ</string>
     <string name="kept_done">ບັນທຶກລາຍຊື່ແລ້ວ</string>
+    <string name="list_save_failed">ບໍ່ສາມາດບັນທຶກລາຍການໄດ້. ກະລຸນາເພີ່ມພື້ນທີ່ຫວ່າງໃນໂທລະສັບ ແລ້ວລອງໃໝ່.</string>
     <string name="brought">ເພີ່ມ %1$d</string>
     <string name="remain">ເຫຼືອເວລາສະແດງ</string>
     <string name="plays">ຫຼິ້ນ: %1$d</string>

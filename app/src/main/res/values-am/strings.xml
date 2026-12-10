@@ -213,6 +213,7 @@
     <string name="pl_empty">አጫዋች ዝርዝሮች የሉም</string>
     <string name="pl_limit">ቀድሞውኑ 12 አጫዋች ዝርዝሮች አሉ።</string>
     <string name="kept_done">ዝርዝር ተቀምጧል</string>
+    <string name="list_save_failed">ዝርዝሩ ሊቀመጥ አልቻለም። በስልኩ ላይ ቦታ ያስለቅቁና እንደገና ይሞክሩ።</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">የቀረውን ጊዜ አሳይ</string>
     <string name="plays">ተውኔቶች: %1$d</string>

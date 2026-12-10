@@ -213,6 +213,7 @@
     <string name="pl_empty">Nuk ka lista luajtjeje</string>
     <string name="pl_limit">Ka tashmë 12 lista për luajtje</string>
     <string name="kept_done">Lista u ruajt</string>
+    <string name="list_save_failed">Lista nuk mund të ruhej. Liro hapësirë në telefon dhe provo përsëri.</string>
     <string name="brought">%1$d u shtua</string>
     <string name="remain">Trego kohën e mbetur</string>
     <string name="plays">Luan: %1$d</string>

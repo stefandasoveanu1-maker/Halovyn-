@@ -213,6 +213,7 @@
     <string name="pl_empty">Ойнотмо тизмелер жок</string>
     <string name="pl_limit">Буга чейин 12 ойноо тизмеси бар</string>
     <string name="kept_done">Тизме сакталды</string>
+    <string name="list_save_failed">Тизме сакталган жок. Телефондо орун бошотуп, кайра аракет кылыңыз.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Көрсөтүлгөн убакыт калды</string>
     <string name="plays">Plays: %1$d</string>

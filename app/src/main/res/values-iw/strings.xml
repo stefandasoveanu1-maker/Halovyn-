@@ -213,6 +213,7 @@
     <string name="pl_empty">אין רשימות השמעה</string>
     <string name="pl_limit">יש כבר 12 רשימות השמעה</string>
     <string name="kept_done">הרשימה נשמרה</string>
+    <string name="list_save_failed">לא ניתן היה לשמור את הרשימה. פנו מקום בטלפון ונסו שוב.</string>
     <string name="brought">נוסף %1$d</string>
     <string name="remain">הצג את הזמן שנותר</string>
     <string name="plays">משחק: %1$d</string>

@@ -213,6 +213,7 @@
     <string name="pl_empty">Ni seznamov predvajanja</string>
     <string name="pl_limit">Obstaja že 12 seznamov predvajanja</string>
     <string name="kept_done">Seznam shranjen</string>
+    <string name="list_save_failed">Seznama ni bilo mogoče shraniti. Sprostite prostor v telefonu in poskusite znova.</string>
     <string name="brought">Dodan %1$d</string>
     <string name="remain">Pokaži preostali čas</string>
     <string name="plays">Igra: %1$d</string>

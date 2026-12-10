@@ -213,6 +213,7 @@
     <string name="pl_empty">Տեսացանկ չկա</string>
     <string name="pl_limit">Արդեն 12 երգացանկ կա</string>
     <string name="kept_done">Ցուցակը պահպանված է</string>
+    <string name="list_save_failed">Չհաջողվեց պահել ցանկը։ Ազատեք տեղ հեռախոսում և նորից փորձեք։</string>
     <string name="brought">Ավելացվեց %1$d</string>
     <string name="remain">Ցույց տալ մնացած ժամանակը</string>
     <string name="plays">Խաղեր՝ %1$d</string>

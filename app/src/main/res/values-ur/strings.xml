@@ -213,6 +213,7 @@
     <string name="pl_empty">کوئی پلے لسٹس نہیں۔</string>
     <string name="pl_limit">پہلے ہی 12 پلے لسٹس ہیں۔</string>
     <string name="kept_done">فہرست محفوظ ہو گئی۔</string>
+    <string name="list_save_failed">فہرست محفوظ نہیں ہو سکی۔ فون پر جگہ خالی کریں اور دوبارہ کوشش کریں۔</string>
     <string name="brought">%1$d شامل کیا گیا۔</string>
     <string name="remain">باقی وقت دکھائیں۔</string>
     <string name="plays">ڈرامے: %1$d</string>

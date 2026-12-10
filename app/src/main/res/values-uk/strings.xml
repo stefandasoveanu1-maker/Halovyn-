@@ -213,6 +213,7 @@
     <string name="pl_empty">Немає списків відтворення</string>
     <string name="pl_limit">Вже є 12 плейлистів</string>
     <string name="kept_done">Список збережено</string>
+    <string name="list_save_failed">Не вдалося зберегти список. Звільніть місце на телефоні й спробуйте ще раз.</string>
     <string name="brought">Додано %1$d</string>
     <string name="remain">Показати час, що залишився</string>
     <string name="plays">Грає: %1$d</string>

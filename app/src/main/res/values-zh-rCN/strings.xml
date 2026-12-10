@@ -213,6 +213,7 @@
     <string name="pl_empty">没有播放列表</string>
     <string name="pl_limit">已有 12 个播放列表</string>
     <string name="kept_done">已保存列表</string>
+    <string name="list_save_failed">无法保存列表。请释放手机存储空间后重试。</string>
     <string name="brought">添加了%1$d</string>
     <string name="remain">显示剩余时间</string>
     <string name="plays">扮演：%1$d</string>

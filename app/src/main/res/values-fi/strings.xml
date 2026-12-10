@@ -213,6 +213,7 @@
     <string name="pl_empty">Ei soittolistoja</string>
     <string name="pl_limit">Soittolistaa on jo 12</string>
     <string name="kept_done">Lista tallennettu</string>
+    <string name="list_save_failed">Luetteloa ei voitu tallentaa. Vapauta tilaa puhelimesta ja yritä uudelleen.</string>
     <string name="brought">Lisätty %1$d</string>
     <string name="remain">Näytä jäljellä oleva aika</string>
     <string name="plays">Toistot: %1$d</string>

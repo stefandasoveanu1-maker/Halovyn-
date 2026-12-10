@@ -213,6 +213,7 @@
     <string name="pl_empty">Hakuna orodha za kucheza</string>
     <string name="pl_limit">Tayari kuna orodha 12 za kucheza</string>
     <string name="kept_done">Orodha imehifadhiwa</string>
+    <string name="list_save_failed">Orodha haikuweza kuhifadhiwa. Ongeza nafasi kwenye simu na ujaribu tena.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Onyesha wakati uliobaki</string>
     <string name="plays">Plays: %1$d</string>

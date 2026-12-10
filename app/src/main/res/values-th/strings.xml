@@ -213,6 +213,7 @@
     <string name="pl_empty">ไม่มีเพลย์ลิสต์</string>
     <string name="pl_limit">มี 12 เพลย์ลิสต์แล้ว</string>
     <string name="kept_done">บันทึกรายการแล้ว</string>
+    <string name="list_save_failed">ไม่สามารถบันทึกรายการได้ โปรดเพิ่มพื้นที่ว่างในโทรศัพท์แล้วลองอีกครั้ง</string>
     <string name="brought">เพิ่ม %1$d แล้ว</string>
     <string name="remain">เหลือเวลาแสดง.</string>
     <string name="plays">เล่น: %1$d</string>

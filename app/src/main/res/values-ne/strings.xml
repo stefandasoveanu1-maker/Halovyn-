@@ -213,6 +213,7 @@
     <string name="pl_empty">कुनै प्लेलिस्टहरू छैनन्</string>
     <string name="pl_limit">त्यहाँ पहिले नै 12 प्लेलिस्टहरू छन्</string>
     <string name="kept_done">सूची सुरक्षित गरियो</string>
+    <string name="list_save_failed">सूची सुरक्षित गर्न सकिएन। फोनमा ठाउँ खाली गर्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
     <string name="brought">%1$d थप्नुभयो</string>
     <string name="remain">बाँकी समय देखाउनुहोस्</string>
     <string name="plays">प्लेहरू: %1$d</string>

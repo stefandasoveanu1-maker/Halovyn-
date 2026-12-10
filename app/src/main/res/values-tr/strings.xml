@@ -213,6 +213,7 @@
     <string name="pl_empty">Oynatma listesi yok</string>
     <string name="pl_limit">Zaten 12 oynatma listesi var</string>
     <string name="kept_done">Liste kaydedildi</string>
+    <string name="list_save_failed">Liste kaydedilemedi. Telefonda yer açın ve tekrar deneyin.</string>
     <string name="brought">%1$d eklendi</string>
     <string name="remain">Kalan süreyi göster</string>
     <string name="plays">Oynatma: %1$d</string>

@@ -213,6 +213,7 @@
     <string name="pl_empty">Tidak ada daftar putar</string>
     <string name="pl_limit">Sudah ada 12 playlist</string>
     <string name="kept_done">Daftar disimpan</string>
+    <string name="list_save_failed">Daftar tidak dapat disimpan. Kosongkan ruang di ponsel dan coba lagi.</string>
     <string name="brought">Menambahkan %1$d</string>
     <string name="remain">Tunjukkan waktu yang tersisa</string>
     <string name="plays">Dimainkan: %1$d</string>

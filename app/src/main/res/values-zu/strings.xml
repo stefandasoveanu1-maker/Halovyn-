@@ -213,6 +213,7 @@
     <string name="pl_empty">Alukho uhlu lwadlalwayo</string>
     <string name="pl_limit">Sekuvele kunezinhla zokudlalayo eziyi-12</string>
     <string name="kept_done">Uhlu lulondoloziwe</string>
+    <string name="list_save_failed">Uhlu alukwazanga ukulondolozwa. Khulula isikhala efonini bese uzama futhi.</string>
     <string name="brought">Kwengezwe i-%1$d</string>
     <string name="remain">Bonisa isikhathi esisele</string>
     <string name="plays">Plays: %1$d</string>

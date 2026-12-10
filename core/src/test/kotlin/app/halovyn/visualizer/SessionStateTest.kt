@@ -441,6 +441,7 @@ object SessionStateTest {
         KeyShortTest.main(args)
         FocusSideTest.main(args)
         ListStoreTest.main(args)
+        BigListsTest.main(args)
         BatteryRoomTest.main(args)
         OpenHoldTest.main(args)
         HeadFillTest.main(args)

@@ -213,6 +213,7 @@
     <string name="pl_empty">Esitusloendeid pole</string>
     <string name="pl_limit">Esitusloendeid on juba 12</string>
     <string name="kept_done">Loend salvestatud</string>
+    <string name="list_save_failed">Loendit ei saanud salvestada. Vabastage telefonis ruumi ja proovige uuesti.</string>
     <string name="brought">Lisatud %1$d</string>
     <string name="remain">Näita jäänud aega</string>
     <string name="plays">Mängud: %1$d</string>

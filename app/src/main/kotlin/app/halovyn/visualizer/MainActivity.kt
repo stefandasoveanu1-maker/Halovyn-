@@ -1672,9 +1672,7 @@ open class MainActivity : Activity() {
     }
     var service: PlaybackService = player!!
     service.keepList({ kept ->
-        if (kept) {
-            Toast.makeText(service, R.string.kept_done, Toast.LENGTH_SHORT).show()
-        }
+        Toast.makeText(service, if (kept) R.string.kept_done else R.string.list_save_failed, Toast.LENGTH_SHORT).show()
     })
 })
         tap(R.id.bring_list, { v -> 
@@ -2874,8 +2872,8 @@ open class MainActivity : Activity() {
             // Lista e mai lungă decât încape într-un playlist: spunem câte piese s-au salvat, nu doar „salvat”.
             Toast.makeText(app, app.getString(R.string.pl_saved_part, saved, total), Toast.LENGTH_LONG).show()
         } else {
-            var message: Int = if (saved > 0) R.string.pl_saved else if (saved < 0) R.string.pl_limit else R.string.library_empty
-            Toast.makeText(app, message, Toast.LENGTH_SHORT).show()
+            var message: Int = if (saved > 0) R.string.pl_saved else if (saved == PlaybackService.SAVE_FAILED) R.string.list_save_failed else if (saved < 0) R.string.pl_limit else R.string.library_empty
+            Toast.makeText(app, message, if (saved == PlaybackService.SAVE_FAILED) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
         }
     })
 }).setNegativeButton(R.string.not_now, null))

@@ -213,6 +213,7 @@
     <string name="pl_empty">No hi ha llistes de reproducció</string>
     <string name="pl_limit">Ja hi ha 12 llistes de reproducció</string>
     <string name="kept_done">Llista desada</string>
+    <string name="list_save_failed">No s\'ha pogut desar la llista. Allibera espai al telèfon i torna-ho a provar.</string>
     <string name="brought">S\'ha afegit %1$d</string>
     <string name="remain">Mostra el temps restant</string>
     <string name="plays">Reproduccions: %1$d</string>

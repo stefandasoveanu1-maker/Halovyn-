@@ -184,6 +184,8 @@ class PlaybackService : Service() {
     // queue.json și nu eliberăm permisiunile pieselor din ea (vezi saveQueue și makeRoomForGrants).
     @Volatile
     private var restoreFailed: Boolean = false
+    // O citire a listei salvate e deja în lucru (pornire sau reîncercare): nu pornim încă una.
+    private var restoreBusy: Boolean = false
     private var sessionMeta: String? = null
     // Ultima stare a sesiunii media trimisă sistemului (vezi pulseSession și SessionPace).
     private var sentState: Int = -1
@@ -627,6 +629,7 @@ class PlaybackService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         // Fără notificare în prim-plan aici: MainActivity pornește serviciul la fiecare deschidere,
         // iar show() îl pornește la fiecare piesă; prim-planul îl cere doar redarea, din show().
+        this.retryRestore()
         try {
             val action = if (intent == null) null else intent.action
             if (ACTION_PAUSE.equals(action)) {
@@ -5065,8 +5068,22 @@ class PlaybackService : Service() {
     private class QueueDraft(val tracks: ArrayList<Uri>, val names: ArrayList<String>, val index: Int, val seq: Long)
     // Citirea listei salvate (fișier + nume lipsă din MediaStore / Google Drive / card SD) rula pe firul
     // principal la pornire; la liste mari sau după o actualizare din Play bloca aplicația („nu răspunde”).
+    // Lista salvată n-a putut fi citită la pornire (fir refuzat pe telefoanele cu memorie puțină): la
+    // următoarea comandă (deschiderea aplicației, butoanele din notificare) mai încercăm o dată. Până
+    // atunci schimbările listei nu se salvează, ca să nu scriem o listă incompletă peste cea de pe disc.
+    private fun retryRestore() {
+        if (!this.restoreFailed || this.restoreBusy || this.gone) {
+            return
+        }
+        this.restoreTries = 0
+        this.restoreLater()
+    }
     private fun restoreLater() {
+        if (this.restoreBusy) {
+            return
+        }
         try {
+            this.restoreBusy = true
             this.saveWork.execute({
                 // Favoritele și playlisturile ies din halovyn.xml (o singură dată, după actualizare).
                 this.moveLists()
@@ -5111,6 +5128,10 @@ class PlaybackService : Service() {
                 val found: SavedQueue? = saved
                 val faultsFound: String = faultText
                 this.handler.post({
+                    this.restoreBusy = false
+                    // Citirea a reușit (chiar dacă nu era nicio listă pe disc): de acum lista din memorie
+                    // e completă, deci se poate salva din nou (și după o reîncercare, vezi retryRestore).
+                    this.restoreFailed = false
                     this.applyFaultText(faultsFound)
                     this.applyRestored(found)
                 })
@@ -5119,16 +5140,23 @@ class PlaybackService : Service() {
             // RejectedExecutionException sau OutOfMemoryError la pornirea firului (memorie puțină, 32 de
             // biți): aplicația nu se închide. Reîncercăm de câteva ori; dacă tot nu merge, serviciul
             // pornește cu lista din memorie, dar fără să scrie peste lista salvată (rămâne pentru data viitoare).
+            this.restoreBusy = false
             this.restoreTries++
             if (this.restoreTries < 3 && !this.gone) {
+                this.restoreBusy = true
                 this.handler.postDelayed({
-                    if (!this.gone && !this.queueReady) {
+                    this.restoreBusy = false
+                    if (!this.gone && (!this.queueReady || this.restoreFailed)) {
                         this.restoreLater()
                     }
                 }, 1500L)
-            } else {
+            } else if (!this.queueReady) {
                 this.restoreFailed = true
                 this.applyRestored(null)
+            } else {
+                // O reîncercare (vezi retryRestore) a eșuat și ea: lista rămâne cum era, iar comanda
+                // următoare mai încearcă o dată.
+                this.restoreFailed = true
             }
         }
     }

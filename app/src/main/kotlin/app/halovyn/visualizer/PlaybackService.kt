@@ -732,14 +732,22 @@ class PlaybackService : Service() {
         // (și cardul din centrul de control pe HyperOS/MIUI și One UI) apare doar când pornește muzica,
         // din show(). Serviciul e pornit cu startService, deci nu are termenul de 5 s al startForegroundService.
         this.handler.post({ 
+    // Pași separați: dacă citirea listei salvate cade pe un telefon, oprirea la scoaterea căștilor
+    // și urmărirea ieșirii audio (Bluetooth, USB) trebuie să se pornească oricum.
     try {
         this.restoreLater()
+    } catch (ignored: Throwable) {
+    }
+    try {
         var noisy: IntentFilter = IntentFilter("android.media.AUDIO_BECOMING_NOISY")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             this.registerReceiver(this.unplug, noisy, Context.RECEIVER_NOT_EXPORTED)
         } else {
             this.registerReceiver(this.unplug, noisy)
         }
+    } catch (ignored: Throwable) {
+    }
+    try {
         this.watchRoute()
     } catch (ignored: Throwable) {
     }
@@ -6168,7 +6176,13 @@ class PlaybackService : Service() {
         if (this.batFilter == null) {
             this.batFilter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
         }
-        var sticky: Intent? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) this.registerReceiver(null, this.batFilter, Context.RECEIVER_NOT_EXPORTED) else this.registerReceiver(null, this.batFilter)
+        // Ca stickyBattery() din MainActivity: unele ROM-uri (fără Google, Android Go) aruncă
+        // SecurityException sau RuntimeException la citirea stării bateriei; atunci doar o sărim.
+        var sticky: Intent? = try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) this.registerReceiver(null, this.batFilter, Context.RECEIVER_NOT_EXPORTED) else this.registerReceiver(null, this.batFilter)
+        } catch (ignored: RuntimeException) {
+            null
+        }
         if (sticky == null) {
             return
         }

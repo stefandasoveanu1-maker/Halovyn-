@@ -404,15 +404,16 @@ class LinePlay {
     fun sync(uris: kotlin.collections.List<Uri>?, index: Int, play: Boolean, fromStart: Boolean, startMs: Long = 0L) {
         this.cancelBlend()
         this.endOnce.reset()
-        var nextItems: ArrayList<MediaItem> = ArrayList<MediaItem>()
-        var nextKeys: ArrayList<String> = ArrayList<String>()
+        // Întâi doar cheile (Uri.toString() e ținut minte de Uri, deci nu alocă din nou): la trecerea automată
+        // la piesa următoare sau la „Favorit” lista e aceeași, iar MediaItem-urile (10-15 obiecte pe piesă)
+        // nu se mai construiesc pentru toată coada pe firul principal (mai puțin GC pe telefoanele lente).
+        var nextKeys: ArrayList<String> = ArrayList<String>(if (uris != null) uris.size else 0)
         if (uris != null) {
             for (uri in uris) {
                 nextKeys.add(uri.toString())
-                nextItems.add(MediaItem.fromUri(uri))
             }
         }
-        if (nextItems.isEmpty()) {
+        if (nextKeys.isEmpty()) {
             this.alive = false
             this.keys.clear()
             this.items.clear()
@@ -423,16 +424,23 @@ class LinePlay {
             return
         }
         var at: Int = index
-        if (at < 0 || at >= nextItems.size) {
+        if (at < 0 || at >= nextKeys.size) {
             at = 0
         }
         var same: Boolean = nextKeys.equals(this.keys)
         var playingAt: Int = this.main().getCurrentMediaItemIndex()
         var playingKey: String? = if (this.alive && playingAt >= 0 && playingAt < this.keys.size) this.keys.get(playingAt) else null
-        this.keys.clear()
-        this.keys.addAll(nextKeys)
-        this.items.clear()
-        this.items.addAll(nextItems)
+        if (!same) {
+            // `uris` nu e null aici: altfel nextKeys ar fi fost goală.
+            var nextItems: ArrayList<MediaItem> = ArrayList<MediaItem>(nextKeys.size)
+            for (uri in uris!!) {
+                nextItems.add(MediaItem.fromUri(uri))
+            }
+            this.keys.clear()
+            this.keys.addAll(nextKeys)
+            this.items.clear()
+            this.items.addAll(nextItems)
+        }
         this.alive = true
         var player: ExoPlayer = this.main()
         if (!same) {

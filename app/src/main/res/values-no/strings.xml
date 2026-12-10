@@ -213,6 +213,7 @@
     <string name="pl_empty">Ingen spillelister</string>
     <string name="pl_limit">Det er allerede 12 spillelister</string>
     <string name="kept_done">Listen er lagret</string>
+    <string name="list_save_failed">Listen kunne ikke lagres. Frigjør plass på telefonen og prøv igjen.</string>
     <string name="brought">Lagt til %1$d</string>
     <string name="remain">Vis tid igjen</string>
     <string name="plays">Spiller: %1$d</string>

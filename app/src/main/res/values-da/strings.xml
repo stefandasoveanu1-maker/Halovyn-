@@ -213,6 +213,7 @@
     <string name="pl_empty">Ingen afspilningslister</string>
     <string name="pl_limit">Der er allerede 12 playlister</string>
     <string name="kept_done">Listen er gemt</string>
+    <string name="list_save_failed">Listen kunne ikke gemmes. Frigør plads på telefonen, og prøv igen.</string>
     <string name="brought">Tilføjet %1$d</string>
     <string name="remain">Vis tid tilbage</string>
     <string name="plays">Afspilninger: %1$d</string>

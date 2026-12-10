@@ -213,6 +213,7 @@
     <string name="pl_empty">Tiada senarai main</string>
     <string name="pl_limit">Terdapat 12 senarai main</string>
     <string name="kept_done">Senarai disimpan</string>
+    <string name="list_save_failed">Senarai tidak dapat disimpan. Kosongkan ruang pada telefon dan cuba lagi.</string>
     <string name="brought">Menambah %1$d</string>
     <string name="remain">Tunjukkan masa yang tinggal</string>
     <string name="plays">Lakonan: %1$d</string>

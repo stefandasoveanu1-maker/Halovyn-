@@ -213,6 +213,7 @@
     <string name="pl_empty">Ez dago erreprodukzio-zerrendarik</string>
     <string name="pl_limit">Dagoeneko 12 erreprodukzio zerrenda daude</string>
     <string name="kept_done">Zerrenda gordeta</string>
+    <string name="list_save_failed">Ezin izan da zerrenda gorde. Egin lekua telefonoan eta saiatu berriro.</string>
     <string name="brought">%1$d gehitu da</string>
     <string name="remain">Erakutsi geratzen den denbora</string>
     <string name="plays">Antzezlanak: %1$d</string>

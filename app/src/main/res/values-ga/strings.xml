@@ -213,6 +213,7 @@
     <string name="pl_empty">Gan seinmliostaí</string>
     <string name="pl_limit">Tá 12 seinmliosta ann cheana féin</string>
     <string name="kept_done">Sábháladh an liosta</string>
+    <string name="list_save_failed">Níorbh fhéidir an liosta a shábháil. Saor spás ar an bhfón agus bain triail eile as.</string>
     <string name="brought">Cuireadh %1$d leis</string>
     <string name="remain">Taispeáin an t-am fágtha</string>
     <string name="plays">Imirt: %1$d</string>

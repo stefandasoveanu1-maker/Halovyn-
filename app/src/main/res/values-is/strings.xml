@@ -213,6 +213,7 @@
     <string name="pl_empty">Engir lagalistar</string>
     <string name="pl_limit">Það eru nú þegar 12 lagalistar</string>
     <string name="kept_done">Listi vistaður</string>
+    <string name="list_save_failed">Ekki tókst að vista listann. Losaðu pláss í símanum og reyndu aftur.</string>
     <string name="brought">Bætt við %1$d</string>
     <string name="remain">Sýna tími eftir</string>
     <string name="plays">Leikrit: %1$d</string>

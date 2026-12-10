@@ -213,6 +213,7 @@
     <string name="pl_empty">အစီအစဉ်များမရှိပါ။</string>
     <string name="pl_limit">အစီအစဉ် 12 ခု ရှိနှင့်ပြီးဖြစ်သည်။</string>
     <string name="kept_done">စာရင်း သိမ်းဆည်းပြီးပါပြီ။</string>
+    <string name="list_save_failed">စာရင်းကို သိမ်းဆည်း၍ မရပါ။ ဖုန်းတွင် နေရာလွတ်ပြုလုပ်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
     <string name="brought">%1$d ကို ထည့်ထားသည်။</string>
     <string name="remain">ပြရန်အချိန်ကျန်သည်။</string>
     <string name="plays">ကစားခြင်းများ- %1$d</string>

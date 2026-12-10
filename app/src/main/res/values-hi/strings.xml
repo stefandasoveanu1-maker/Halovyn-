@@ -213,6 +213,7 @@
     <string name="pl_empty">कोई प्लेलिस्ट नहीं</string>
     <string name="pl_limit">पहले से ही 12 प्लेलिस्ट मौजूद हैं</string>
     <string name="kept_done">सूची सहेजी गई</string>
+    <string name="list_save_failed">सूची सहेजी नहीं जा सकी। फ़ोन में जगह खाली करें और फिर से कोशिश करें।</string>
     <string name="brought">%1$d जोड़ा गया</string>
     <string name="remain">दिखाएँ समय शेष है</string>
     <string name="plays">नाटक: %1$d</string>

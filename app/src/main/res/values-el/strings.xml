@@ -213,6 +213,7 @@
     <string name="pl_empty">Δεν υπάρχουν λίστες αναπαραγωγής</string>
     <string name="pl_limit">Υπάρχουν ήδη 12 λίστες αναπαραγωγής</string>
     <string name="kept_done">Η λίστα αποθηκεύτηκε</string>
+    <string name="list_save_failed">Δεν ήταν δυνατή η αποθήκευση της λίστας. Ελευθερώστε χώρο στο τηλέφωνο και δοκιμάστε ξανά.</string>
     <string name="brought">Προστέθηκε %1$d</string>
     <string name="remain">Εμφάνιση χρόνου που απομένει</string>
     <string name="plays">Παίζει: %1$d</string>

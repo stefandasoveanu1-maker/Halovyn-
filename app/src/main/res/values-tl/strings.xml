@@ -213,6 +213,7 @@
     <string name="pl_empty">Walang mga playlist</string>
     <string name="pl_limit">Mayroon nang 12 playlist</string>
     <string name="kept_done">Na-save ang listahan</string>
+    <string name="list_save_failed">Hindi ma-save ang listahan. Magbakante ng espasyo sa telepono at subukang muli.</string>
     <string name="brought">Idinagdag ang %1$d</string>
     <string name="remain">Ipakita ang natitirang oras</string>
     <string name="plays">Mga laro: %1$d</string>

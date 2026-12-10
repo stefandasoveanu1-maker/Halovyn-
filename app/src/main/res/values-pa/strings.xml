@@ -213,6 +213,7 @@
     <string name="pl_empty">ਕੋਈ ਪਲੇਲਿਸਟ ਨਹੀਂ</string>
     <string name="pl_limit">ਪਹਿਲਾਂ ਹੀ 12 ਪਲੇਲਿਸਟਾਂ ਹਨ</string>
     <string name="kept_done">ਸੂਚੀ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ</string>
+    <string name="list_save_failed">ਸੂਚੀ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਫ਼ੋਨ ਵਿੱਚ ਥਾਂ ਖਾਲੀ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="brought">%1$d ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ</string>
     <string name="remain">ਬਾਕੀ ਸਮਾਂ ਦਿਖਾਓ</string>
     <string name="plays">ਪਲੇਸ: %1$d</string>

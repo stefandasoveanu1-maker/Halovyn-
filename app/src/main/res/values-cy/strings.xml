@@ -213,6 +213,7 @@
     <string name="pl_empty">Dim rhestri chwarae</string>
     <string name="pl_limit">Mae 12 rhestr chwarae eisoes</string>
     <string name="kept_done">Rhestr wedi\'i chadw</string>
+    <string name="list_save_failed">Methu cadw\'r rhestr. Rhyddhewch le ar y ffôn a rhowch gynnig arall arni.</string>
     <string name="brought">Ychwanegwyd %1$d</string>
     <string name="remain">Dangos yr amser sydd ar ôl</string>
     <string name="plays">Yn chwarae: %1$d</string>

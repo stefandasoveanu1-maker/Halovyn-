@@ -213,6 +213,7 @@
     <string name="pl_empty">ప్లేజాబితాలు లేవు</string>
     <string name="pl_limit">ఇప్పటికే 12 ప్లేజాబితాలు ఉన్నాయి</string>
     <string name="kept_done">జాబితా సేవ్ చేయబడింది</string>
+    <string name="list_save_failed">జాబితాను సేవ్ చేయడం సాధ్యపడలేదు. ఫోన్‌లో స్థలాన్ని ఖాళీ చేసి, మళ్లీ ప్రయత్నించండి.</string>
     <string name="brought">%1$d జోడించబడింది</string>
     <string name="remain">మిగిలి ఉన్న సమయాన్ని చూపు</string>
     <string name="plays">నాటకాలు: %1$d</string>

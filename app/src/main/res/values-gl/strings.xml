@@ -213,6 +213,7 @@
     <string name="pl_empty">Non hai listas de reprodución</string>
     <string name="pl_limit">Xa hai 12 listas de reprodución</string>
     <string name="kept_done">Lista gardada</string>
+    <string name="list_save_failed">Non se puido gardar a lista. Libera espazo no teléfono e téntao de novo.</string>
     <string name="brought">Engadiuse %1$d</string>
     <string name="remain">Mostra o tempo restante</string>
     <string name="plays">Xoga: %1$d</string>

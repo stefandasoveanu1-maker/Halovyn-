@@ -213,6 +213,7 @@
     <string name="pl_empty">प्लेलिस्ट नाहीत</string>
     <string name="pl_limit">आधीच 12 प्लेलिस्ट आहेत</string>
     <string name="kept_done">यादी जतन केली</string>
+    <string name="list_save_failed">सूची जतन करता आली नाही. फोनवरील जागा मोकळी करा आणि पुन्हा प्रयत्न करा.</string>
     <string name="brought">%1$d जोडले</string>
     <string name="remain">बाकी वेळ दाखवा</string>
     <string name="plays">नाटके: %1$d</string>

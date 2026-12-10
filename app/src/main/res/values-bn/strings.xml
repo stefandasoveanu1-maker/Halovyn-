@@ -213,6 +213,7 @@
     <string name="pl_empty">কোনো প্লেলিস্ট নেই</string>
     <string name="pl_limit">ইতিমধ্যে 12টি প্লেলিস্ট রয়েছে৷</string>
     <string name="kept_done">তালিকা সংরক্ষিত</string>
+    <string name="list_save_failed">তালিকাটি সংরক্ষণ করা যায়নি। ফোনে জায়গা খালি করে আবার চেষ্টা করুন।</string>
     <string name="brought">%1$d যোগ করা হয়েছে</string>
     <string name="remain">বাকি সময় দেখান</string>
     <string name="plays">নাটক: %1$d</string>

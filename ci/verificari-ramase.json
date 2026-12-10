@@ -7,14 +7,5 @@
     "efect": "Setările se pierd la mutarea pe alt telefon. Excluderea e intenționată (chei legate de telefon: pos:, mark:, loopA:, loopB:; RestoreGuard recunoaște restaurarea după lipsa lui halovyn.xml), deci nu e o cădere.",
     "reparatie": "Setările care nu țin de telefon (temă, culori, limbă, egalizator, mișcare, opțiuni) se mută o singură dată, în fundal și idempotent, într-un fișier nou inclus în backup (ca ListStore.toCopy/toDrop); cheile pe adrese de piese, wizardDone și LANG_SYNCED rămân în halovyn.xml exclus, ca RestoreMark.look să meargă la fel.",
     "gravitate": "altele"
-  },
-  {
-    "fisier": "app/src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt",
-    "linie": 117,
-    "titlu": "halovyn_lists.xml mare (lista păstrată fără limită) e scris cu apply() și așteptat la onStop",
-    "scenariu": "Cu o listă păstrată de zeci de mii de piese, fișierul halovyn_lists.xml are câțiva MB; fiecare apply() îl rescrie întreg, iar Android așteaptă scrierile apply() în QueuedWork.waitToFinish la onStop/oprirea serviciului.",
-    "efect": "Posibilă pauză la ieșirea din aplicație pe telefoanele cu memorie eMMC lentă, după „Păstrează lista” sau salvarea unui playlist; SharedPreferences ține tot fișierul în memorie.",
-    "reparatie": "Mutarea listei păstrate și a playlisturilor în fișiere JSON proprii (scriere atomică .tmp + redenumire, ca queue.json) pe firul saveWork, cu migrare o singură dată din halovyn_lists.xml; sau o limită pentru lista păstrată, anunțată ca la playlisturi.",
-    "gravitate": "altele"
   }
 ]

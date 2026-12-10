@@ -219,6 +219,7 @@
     <string name="pl_empty">Nu există playlisturi</string>
     <string name="pl_limit">Sunt deja 12 playlisturi</string>
     <string name="kept_done">Lista e păstrată</string>
+    <string name="list_save_failed">Lista nu s-a putut salva. Eliberează spațiu pe telefon și încearcă din nou.</string>
     <string name="brought">S-au adăugat %1$d</string>
     <string name="remain">Arată timpul rămas</string>
     <string name="plays">Redări: %1$d</string>

@@ -213,6 +213,7 @@
     <string name="pl_empty">ಪ್ಲೇಪಟ್ಟಿಗಳಿಲ್ಲ</string>
     <string name="pl_limit">ಈಗಾಗಲೇ 12 ಪ್ಲೇಪಟ್ಟಿಗಳಿವೆ</string>
     <string name="kept_done">ಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="list_save_failed">ಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಫೋನ್‌ನಲ್ಲಿ ಸ್ಥಳಾವಕಾಶ ಮುಕ್ತಗೊಳಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="brought">%1$d ಸೇರಿಸಲಾಗಿದೆ</string>
     <string name="remain">ಉಳಿದಿರುವ ಸಮಯವನ್ನು ತೋರಿಸು</string>
     <string name="plays">ನಾಟಕಗಳು: %1$d</string>

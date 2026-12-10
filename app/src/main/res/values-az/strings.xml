@@ -213,6 +213,7 @@
     <string name="pl_empty">Pleylist yoxdur</string>
     <string name="pl_limit">Artıq 12 pleylist var</string>
     <string name="kept_done">Siyahı saxlanıldı</string>
+    <string name="list_save_failed">Siyahı yadda saxlanılmadı. Telefonda yer boşaldın və yenidən cəhd edin.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Qalan vaxtı göstərin</string>
     <string name="plays">Plays: %1$d</string>

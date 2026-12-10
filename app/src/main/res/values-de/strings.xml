@@ -213,6 +213,7 @@
     <string name="pl_empty">Keine Playlists</string>
     <string name="pl_limit">Es gibt bereits 12 Playlists</string>
     <string name="kept_done">Liste gespeichert</string>
+    <string name="list_save_failed">Die Liste konnte nicht gespeichert werden. Gib Speicherplatz auf dem Telefon frei und versuche es erneut.</string>
     <string name="brought">%1$d hinzugefügt</string>
     <string name="remain">Verbleibende Zeit anzeigen</string>
     <string name="plays">Spielt: %1$d</string>

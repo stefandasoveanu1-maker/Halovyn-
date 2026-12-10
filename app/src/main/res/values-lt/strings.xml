@@ -213,6 +213,7 @@
     <string name="pl_empty">Nėra grojaraščių</string>
     <string name="pl_limit">Jau yra 12 grojaraščių</string>
     <string name="kept_done">Sąrašas išsaugotas</string>
+    <string name="list_save_failed">Sąrašo išsaugoti nepavyko. Atlaisvinkite vietos telefone ir bandykite dar kartą.</string>
     <string name="brought">Pridėta %1$d</string>
     <string name="remain">Rodyti likusį laiką</string>
     <string name="plays">Groja: %1$d</string>

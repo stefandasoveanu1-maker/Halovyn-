@@ -92,7 +92,8 @@ class PlaybackService : Service() {
     // Ultima listă scrisă pe disc; se citește și se schimbă doar sub queueLock.
     private var writtenQueue: QueueSnap? = null
     private val queueLock = Any()
-    // Favoritele, playlisturile și lista păstrată stau în fișierul separat halovyn_lists.xml (vezi ListStore),
+    // Favoritele stau în fișierul separat halovyn_lists.xml (vezi ListStore); playlisturile și lista păstrată
+    // stau în fișiere JSON proprii din files/lists/ (vezi BigLists și readBig/writeBig).
     // ca halovyn.xml, citit pe firul principal la fiecare deschidere, să rămână mic. Fișierul nou se deschide
     // întâi pe firul saveWork (moveLists), deci citirea lui de pe disc nu se face pe firul principal.
     @Volatile private var listPrefs: SharedPreferences? = null
@@ -178,6 +179,128 @@ class PlaybackService : Service() {
             }
         } catch (ignored: RuntimeException) {
             // Valoare de alt tip sau fișier ilizibil: rămâne în halovyn.xml și se citește de acolo.
+        }
+    }
+    private fun bigFile(name: String): java.io.File {
+        return java.io.File(java.io.File(this.getFilesDir(), BigLists.DIR), name)
+    }
+    // Citește un fișier din files/lists/ (doar pe fire de fundal). null dacă fișierul lipsește; aruncă
+    // IOException dacă există, dar nu poate fi citit, ca o salvare să nu scrie peste el o listă goală.
+    private fun readBig(name: String): String? {
+        var file: java.io.File = this.bigFile(name)
+        if (!file.isFile()) {
+            return null
+        }
+        return String(file.readBytes(), java.nio.charset.StandardCharsets.UTF_8)
+    }
+    private val bigLock = Any()
+    // Scrie un fișier din files/lists/ doar pe firul saveWork: întâi în .tmp, cu fsync, apoi redenumit,
+    // ca la o oprire bruscă (baterie descărcată, f2fs pe Samsung, Xiaomi, OPPO, vivo) să rămână lista
+    // veche sau cea nouă, niciodată un fișier gol. Întoarce false dacă scrierea a eșuat (memorie plină).
+    private fun writeBig(name: String, payload: String): Boolean {
+        synchronized(this.bigLock) {
+            var dir: java.io.File = java.io.File(this.getFilesDir(), BigLists.DIR)
+            var tmp: java.io.File = java.io.File(dir, name + ".tmp")
+            var file: java.io.File = java.io.File(dir, name)
+            try {
+                if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) {
+                    return false
+                }
+                var raw: ByteArray = payload.toByteArray(java.nio.charset.StandardCharsets.UTF_8)
+                java.io.FileOutputStream(tmp, false).use { out ->
+                        out.write(raw)
+                        syncQuiet(out)
+                }
+                if (!tmp.renameTo(file)) {
+                    java.io.FileOutputStream(file, false).use { out ->
+                            out.write(raw)
+                            syncQuiet(out)
+                    }
+                    if (tmp.exists() && !tmp.delete()) {
+                        tmp.deleteOnExit()
+                    }
+                }
+                return true
+            } catch (ignored: Exception) {
+                if (tmp.exists() && !tmp.delete()) {
+                    tmp.deleteOnExit()
+                }
+                return false
+            } catch (ignored: OutOfMemoryError) {
+                return false
+            }
+        }
+    }
+    private fun keptJson(uris: JSONArray, labels: JSONArray): String {
+        var one: JSONObject = JSONObject()
+        one.put("u", uris as Any)
+        one.put("n", labels as Any)
+        return one.toString()
+    }
+    // Scoate cheile din ambele fișiere de setări, după ce lista e pe disc în fișierul ei.
+    private fun dropFromPrefs(keys: kotlin.collections.List<String>) {
+        synchronized(this.listLock) {
+            var store: SharedPreferences = this.lists()
+            var edit: SharedPreferences.Editor? = null
+            for (key in keys) {
+                if (store.contains(key)) {
+                    if (edit == null) {
+                        edit = store.edit()
+                    }
+                    edit!!.remove(key)
+                }
+            }
+            if (edit != null) {
+                edit.apply()
+            }
+            this.dropOldLists(keys)
+        }
+    }
+    private fun inPrefs(keys: kotlin.collections.List<String>): Boolean {
+        var store: SharedPreferences = this.lists()
+        var old: SharedPreferences? = this.prefs
+        for (key in keys) {
+            if (store.contains(key) || (old != null && old.contains(key))) {
+                return true
+            }
+        }
+        return false
+    }
+    // Rulează pe firul saveWork la pornire, după citirea listei de redare: playlisturile și lista păstrată trec din setări
+    // (halovyn_lists.xml sau, la versiunile mai vechi, halovyn.xml) în fișierele lor, o singură dată.
+    // Sigură dacă e întreruptă: din setări se șterg abia după ce fișierul e scris și redenumit pe disc.
+    // Mutarea în fișiere a fost pusă deja în coada saveWork în acest proces (doar pe firul principal).
+    private var bigMoved: Boolean = false
+    private fun moveBig() {
+        try {
+            var listKeys: kotlin.collections.List<String> = listOf(BigLists.LISTS_KEY)
+            var step: Int = BigLists.step(this.bigFile(BigLists.PLAYLISTS).isFile(), this.inPrefs(listKeys))
+            if (step == BigLists.DROP) {
+                this.dropFromPrefs(listKeys)
+            } else if (step == BigLists.COPY) {
+                var raw: String? = this.listString(BigLists.LISTS_KEY)
+                if (raw != null && this.writeBig(BigLists.PLAYLISTS, raw)) {
+                    this.dropFromPrefs(listKeys)
+                }
+            }
+        } catch (ignored: Exception) {
+            // Valoare de alt tip sau disc ilizibil: lista rămâne în setări și se citește de acolo.
+        }
+        try {
+            var keptKeys: kotlin.collections.List<String> = BigLists.KEPT_KEYS.toList()
+            var step: Int = BigLists.step(this.bigFile(BigLists.KEPT).isFile(), this.inPrefs(keptKeys))
+            if (step == BigLists.DROP) {
+                this.dropFromPrefs(keptKeys)
+            } else if (step == BigLists.COPY) {
+                // JSON ilizibil: aruncă, iar lista rămâne în setări, ca până acum.
+                var uris: JSONArray = JSONArray(this.listString("kept") ?: "[]")
+                var labels: JSONArray = JSONArray(this.listString("keptNames") ?: "[]")
+                if (this.writeBig(BigLists.KEPT, this.keptJson(uris, labels))) {
+                    this.dropFromPrefs(keptKeys)
+                }
+            }
+        } catch (ignored: Exception) {
+        } catch (ignored: OutOfMemoryError) {
         }
     }
     // Lista salvată se citește în fundal la pornire; până atunci nu scriem peste ea o listă goală.
@@ -1581,17 +1704,33 @@ class PlaybackService : Service() {
                 if (favs != null) {
                     keep.addAll(favs)
                 }
-                val lists: String? = this.listString("lists")
-                val kept: String? = this.listString("kept")
+                // Firul addWork poate citi în timp ce saveWork mută listele în fișiere: citim întâi setările,
+                // apoi fișierele, și le păstrăm pe amândouă. Din setări se șterge doar după ce fișierul e pe
+                // disc, deci o listă găsită lipsă în setări e sigur în fișier.
                 try {
+                    val lists: String? = this.listString(BigLists.LISTS_KEY)
+                    val kept: String? = this.listString("kept")
+                    val listsFile: String? = this.readBig(BigLists.PLAYLISTS)
+                    val keptFile: String? = this.readBig(BigLists.KEPT)
                     if (kept != null && kept.isNotEmpty()) {
                         val array: JSONArray = JSONArray(kept)
                         for (i in 0 until array.length()) {
                             keep.add(array.optString(i, ""))
                         }
                     }
-                    if (lists != null && lists.isNotEmpty()) {
-                        val all: JSONObject = JSONObject(lists)
+                    if (keptFile != null && keptFile.isNotEmpty()) {
+                        val array: JSONArray? = JSONObject(keptFile).optJSONArray("u")
+                        if (array != null) {
+                            for (i in 0 until array.length()) {
+                                keep.add(array.optString(i, ""))
+                            }
+                        }
+                    }
+                    for (raw in arrayOf(lists, listsFile)) {
+                        if (raw == null || raw.isEmpty()) {
+                            continue
+                        }
+                        val all: JSONObject = JSONObject(raw)
                         val names = all.keys()
                         while (names.hasNext()) {
                             val one: JSONObject? = all.optJSONObject(names.next())
@@ -3510,10 +3649,7 @@ class PlaybackService : Service() {
             labels.add(this.names.get(i))
         }
         this.listWork(false, done, {
-            var array: String = JSONArray(uris).toString()
-            var savedNames: String = JSONArray(labels).toString()
-            this.putLists(listOf("kept", "keptNames"), { edit -> edit.putString("kept", array).putString("keptNames", savedNames) })
-            true
+            this.writeBig(BigLists.KEPT, this.keptJson(JSONArray(uris), JSONArray(labels)))
         })
     }
     // Lista păstrată se citește pe firul saveWork și se adaugă în listă pe firul principal.
@@ -3522,8 +3658,17 @@ class PlaybackService : Service() {
         this.listWork<Array<ArrayList<String>>?>(null, { read ->
             done(if (read == null || this.gone) 0 else this.addPlaylist(read[0], read[1]))
         }, {
-            var array: JSONArray = JSONArray(this.listString("kept") ?: "[]")
-            var savedNames: JSONArray = JSONArray(this.listString("keptNames") ?: "[]")
+            var fromFile: String? = this.readBig(BigLists.KEPT)
+            var array: JSONArray
+            var savedNames: JSONArray
+            if (fromFile != null) {
+                var one: JSONObject = JSONObject(fromFile)
+                array = one.optJSONArray("u") ?: JSONArray()
+                savedNames = one.optJSONArray("n") ?: JSONArray()
+            } else {
+                array = JSONArray(this.listString("kept") ?: "[]")
+                savedNames = JSONArray(this.listString("keptNames") ?: "[]")
+            }
             var outUris: ArrayList<String> = ArrayList<String>(array.length())
             var outLabels: ArrayList<String> = ArrayList<String>(array.length())
             for (i in 0 until array.length()) {
@@ -3569,7 +3714,7 @@ class PlaybackService : Service() {
     // Câte piese încap într-un playlist: destul pentru o bibliotecă mare, dar cu 12 playlisturi pline
     // fișierul cu liste rămâne mic în memorie pe telefoanele cu 1-2 GB RAM și Android Go.
     // Întoarce numărul de piese salvate (mai mic decât lista dacă a fost tăiată), -1 dacă sunt deja
-    // 12 playlisturi sau 0 dacă nu s-a putut salva. Lista se copiază acum, pe firul principal, ca
+    // 12 playlisturi, SAVE_FAILED dacă fișierul nu s-a putut scrie sau 0 dacă nu s-a putut salva. Lista se copiază acum, pe firul principal, ca
     // playlistul să fie exact cel de la apăsare, chiar dacă lista se schimbă până la scriere.
     fun savePlaylist(raw: String, done: (Int) -> Unit) {
         var name: String? = FormCheck.list(raw)
@@ -3594,8 +3739,7 @@ class PlaybackService : Service() {
                 one.put("u", JSONArray(uris) as Any)
                 one.put("n", JSONArray(labels) as Any)
                 all.put(key, one as Any)
-                this.putLists(listOf("lists"), { edit -> edit.putString("lists", all.toString()) })
-                limit
+                if (this.writeBig(BigLists.PLAYLISTS, all.toString())) limit else SAVE_FAILED
             }
         })
     }
@@ -3653,15 +3797,17 @@ class PlaybackService : Service() {
             if (all.remove(name) == null) {
                 false
             } else {
-                this.putLists(listOf("lists"), { edit -> edit.putString("lists", all.toString()) })
-                true
+                this.writeBig(BigLists.PLAYLISTS, all.toString())
             }
         })
     }
+    // Doar pe firul saveWork. Un fișier care există, dar nu poate fi citit (IOException), oprește
+    // operația, ca o salvare să nu scrie peste toate playlisturile; un JSON stricat se ia de la zero, ca înainte.
     private fun readLists(): JSONObject {
+        var raw: String? = BigLists.pick(this.readBig(BigLists.PLAYLISTS), { this.listString(BigLists.LISTS_KEY) })
         try {
-            return JSONObject(this.listString("lists") ?: "{}")
-        } catch (ignored: Exception) {
+            return JSONObject(raw ?: "{}")
+        } catch (ignored: org.json.JSONException) {
             return JSONObject()
         }
     }
@@ -5243,6 +5389,17 @@ class PlaybackService : Service() {
                     this.applyRestored(found)
                 })
             })
+            // Playlisturile și lista păstrată trec în fișierele lor după citirea listei de redare, nu înaintea
+            // ei: cu o listă păstrată de mii de piese, mutarea (câțiva MB) ar fi întârziat lista la prima
+            // deschidere după actualizare. Până atunci citirile iau lista din setări (vezi BigLists.pick).
+            if (!this.bigMoved) {
+                this.bigMoved = true
+                try {
+                    this.saveWork.execute({ this.moveBig() })
+                } catch (ignored: Throwable) {
+                    // Firul a fost refuzat: mutarea se face la pornirea următoare, listele rămân în setări.
+                }
+            }
         } catch (ignored: Throwable) {
             // RejectedExecutionException sau OutOfMemoryError la pornirea firului (memorie puțină, 32 de
             // biți): aplicația nu se închide. Reîncercăm de câteva ori; dacă tot nu merge, serviciul
@@ -6061,6 +6218,8 @@ class PlaybackService : Service() {
         private const val NOTE = 7
         // Piese într-un playlist salvat (înainte 300, tăiate fără niciun mesaj).
         private const val PLAYLIST_MAX = 2000
+        // Întoarsă de savePlaylist când fișierul nu s-a putut scrie (memorie internă plină).
+        const val SAVE_FAILED = -2
         private val LOG96 = (Math.log(96.0)).toFloat()
         // Un singur fir pentru tot procesul: și un serviciu recreat așteaptă eliberările celui vechi.
         private val drops: SerialDrop = SerialDrop("halovyn-elibereaza")

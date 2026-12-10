@@ -213,6 +213,7 @@
     <string name="pl_empty">Inga spellistor</string>
     <string name="pl_limit">Det finns redan 12 spellistor</string>
     <string name="kept_done">Listan har sparats</string>
+    <string name="list_save_failed">Listan kunde inte sparas. Frigör utrymme på telefonen och försök igen.</string>
     <string name="brought">Lade till %1$d</string>
     <string name="remain">Visa tid kvar</string>
     <string name="plays">Spelningar: %1$d</string>

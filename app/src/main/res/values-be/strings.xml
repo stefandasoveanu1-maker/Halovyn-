@@ -213,6 +213,7 @@
     <string name="pl_empty">Няма спісаў прайгравання</string>
     <string name="pl_limit">Ужо ёсць 12 плэйлістоў</string>
     <string name="kept_done">Спіс захаваны</string>
+    <string name="list_save_failed">Не ўдалося захаваць спіс. Вызваліце месца на тэлефоне і паспрабуйце зноў.</string>
     <string name="brought">Дададзены %1$d</string>
     <string name="remain">Паказаць час, які застаўся</string>
     <string name="plays">П\'есы: %1$d</string>

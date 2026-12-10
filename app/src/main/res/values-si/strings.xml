@@ -213,6 +213,7 @@
     <string name="pl_empty">ධාවන ලැයිස්තු නැත</string>
     <string name="pl_limit">දැනටමත් ධාවන ලැයිස්තු 12ක් ඇත</string>
     <string name="kept_done">ලැයිස්තුව සුරකින ලදී</string>
+    <string name="list_save_failed">ලැයිස්තුව සුරැකිය නොහැකි විය. දුරකථනයේ ඉඩ නිදහස් කර නැවත උත්සාහ කරන්න.</string>
     <string name="brought">%1$d එකතු කරන ලදී</string>
     <string name="remain">ඉතිරි වෙලාව පෙන්වන්න</string>
     <string name="plays">නාට්‍ය: %1$d</string>

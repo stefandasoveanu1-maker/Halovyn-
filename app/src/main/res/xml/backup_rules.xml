@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 7.0–11: în backup nu intră nimic legat de acest telefon. Setările, lista de redare
-     (adrese MediaStore și permisiuni valabile doar aici; favoritele și playlisturile din halovyn_lists.xml), rapoartele de cădere/blocare și jurnalul
+     (adrese MediaStore și permisiuni valabile doar aici; favoritele din halovyn_lists.xml, playlisturile și lista păstrată din files/lists/), rapoartele de cădere/blocare și jurnalul
      de erori ar arăta pe telefonul nou piese greșite și raportul altui telefon la prima deschidere. -->
 <full-backup-content>
     <exclude domain="sharedpref" path="halovyn.xml" />
@@ -17,4 +17,6 @@
     <exclude domain="file" path="hang.txt" />
     <exclude domain="file" path="fault.log" />
     <exclude domain="file" path="songs/" />
+    <!-- Playlisturile și lista păstrată (adrese valabile doar pe acest telefon). -->
+    <exclude domain="file" path="lists/" />
 </full-backup-content>

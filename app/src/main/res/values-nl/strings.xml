@@ -213,6 +213,7 @@
     <string name="pl_empty">Geen afspeellijsten</string>
     <string name="pl_limit">Er zijn al 12 afspeellijsten</string>
     <string name="kept_done">Lijst opgeslagen</string>
+    <string name="list_save_failed">De lijst kan niet worden opgeslagen. Maak ruimte vrij op de telefoon en probeer het opnieuw.</string>
     <string name="brought">%1$d toegevoegd</string>
     <string name="remain">Laat de resterende tijd zien</string>
     <string name="plays">Speelt: %1$d</string>

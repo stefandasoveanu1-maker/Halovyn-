@@ -213,6 +213,7 @@
     <string name="pl_empty">Aucune liste de lecture</string>
     <string name="pl_limit">Il y a déjà 12 playlists</string>
     <string name="kept_done">Liste enregistrée</string>
+    <string name="list_save_failed">Impossible d\'enregistrer la liste. Libérez de l\'espace sur le téléphone et réessayez.</string>
     <string name="brought">%1$d ajouté</string>
     <string name="remain">Afficher le temps restant</string>
     <string name="plays">Lectures : %1$d</string>

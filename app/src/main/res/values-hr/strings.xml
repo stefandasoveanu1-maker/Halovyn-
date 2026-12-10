@@ -213,6 +213,7 @@
     <string name="pl_empty">Nema popisa za reprodukciju</string>
     <string name="pl_limit">Već postoji 12 playlista</string>
     <string name="kept_done">Popis spremljen</string>
+    <string name="list_save_failed">Popis nije moguće spremiti. Oslobodite prostor na telefonu i pokušajte ponovno.</string>
     <string name="brought">Dodano %1$d</string>
     <string name="remain">Prikaži preostalo vrijeme</string>
     <string name="plays">Igra: %1$d</string>

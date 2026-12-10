@@ -213,6 +213,7 @@
     <string name="pl_empty">Ойнату тізімдері жоқ</string>
     <string name="pl_limit">Қазірдің өзінде 12 ойнату тізімі бар</string>
     <string name="kept_done">Тізім сақталды</string>
+    <string name="list_save_failed">Тізімді сақтау мүмкін болмады. Телефонда орын босатып, қайталап көріңіз.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Қалған уақытты көрсетіңіз</string>
     <string name="plays">Plays: %1$d</string>

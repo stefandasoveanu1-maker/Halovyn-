@@ -213,6 +213,7 @@
     <string name="pl_empty">დასაკრავი სიები არ არის</string>
     <string name="pl_limit">უკვე 12 დასაკრავი სიაა</string>
     <string name="kept_done">სია შენახულია</string>
+    <string name="list_save_failed">სიის შენახვა ვერ მოხერხდა. გაათავისუფლეთ ადგილი ტელეფონზე და სცადეთ ხელახლა.</string>
     <string name="brought">დამატებულია %1$d</string>
     <string name="remain">დარჩენილი დროის ჩვენება</string>
     <string name="plays">უკრავს: %1$d</string>

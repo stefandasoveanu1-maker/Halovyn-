@@ -213,6 +213,7 @@
     <string name="pl_empty">គ្មាន​បញ្ជី​ចាក់</string>
     <string name="pl_limit">មាន 12 បញ្ជីចាក់រួចហើយ</string>
     <string name="kept_done">បានរក្សាទុកបញ្ជី</string>
+    <string name="list_save_failed">មិនអាចរក្សាទុកបញ្ជីបានទេ។ សូមបង្កើតទំហំទំនេរនៅលើទូរសព្ទ ហើយព្យាយាមម្ដងទៀត។</string>
     <string name="brought">បានបន្ថែម %1$d</string>
     <string name="remain">បង្ហាញពេលវេលាដែលនៅសល់</string>
     <string name="plays">ចាក់៖ %1$d</string>

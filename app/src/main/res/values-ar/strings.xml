@@ -213,6 +213,7 @@
     <string name="pl_empty">لا توجد قوائم التشغيل</string>
     <string name="pl_limit">هناك بالفعل 12 قائمة تشغيل</string>
     <string name="kept_done">تم حفظ القائمة</string>
+    <string name="list_save_failed">تعذّر حفظ القائمة. حرّر مساحة على الهاتف وحاول مرة أخرى.</string>
     <string name="brought">تمت إضافة %1$d</string>
     <string name="remain">عرض الوقت المتبقي</string>
     <string name="plays">المسرحيات: %1$d</string>

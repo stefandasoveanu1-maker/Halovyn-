@@ -213,6 +213,7 @@
     <string name="pl_empty">Няма плейлисти</string>
     <string name="pl_limit">Вече има 12 плейлиста</string>
     <string name="kept_done">Списъкът е запазен</string>
+    <string name="list_save_failed">Списъкът не можа да бъде запазен. Освободете място на телефона и опитайте отново.</string>
     <string name="brought">Добавен %1$d</string>
     <string name="remain">Показване на оставащото време</string>
     <string name="plays">Възпроизвежда: %1$d</string>

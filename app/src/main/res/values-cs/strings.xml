@@ -213,6 +213,7 @@
     <string name="pl_empty">Žádné seznamy skladeb</string>
     <string name="pl_limit">Existuje již 12 seznamů skladeb</string>
     <string name="kept_done">Seznam uložen</string>
+    <string name="list_save_failed">Seznam se nepodařilo uložit. Uvolněte místo v telefonu a zkuste to znovu.</string>
     <string name="brought">Přidán %1$d</string>
     <string name="remain">Zobrazit zbývající čas</string>
     <string name="plays">Hraje: %1$d</string>

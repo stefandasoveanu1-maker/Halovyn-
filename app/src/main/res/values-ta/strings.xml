@@ -213,6 +213,7 @@
     <string name="pl_empty">பிளேலிஸ்ட்கள் இல்லை</string>
     <string name="pl_limit">ஏற்கனவே 12 பிளேலிஸ்ட்கள் உள்ளன</string>
     <string name="kept_done">பட்டியல் சேமிக்கப்பட்டது</string>
+    <string name="list_save_failed">பட்டியலைச் சேமிக்க முடியவில்லை. மொபைலில் இடத்தைக் காலியாக்கி மீண்டும் முயலவும்.</string>
     <string name="brought">%1$d சேர்க்கப்பட்டது</string>
     <string name="remain">மீதமுள்ள நேரத்தைக் காட்டு</string>
     <string name="plays">நாடகங்கள்: %1$d</string>

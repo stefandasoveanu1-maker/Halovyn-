@@ -213,6 +213,7 @@
     <string name="pl_empty">لیست پخش وجود ندارد</string>
     <string name="pl_limit">در حال حاضر 12 لیست پخش وجود دارد</string>
     <string name="kept_done">فهرست ذخیره شد</string>
+    <string name="list_save_failed">فهرست ذخیره نشد. در تلفن فضا آزاد کنید و دوباره امتحان کنید.</string>
     <string name="brought">%1$d اضافه شد</string>
     <string name="remain">نمایش زمان باقی مانده</string>
     <string name="plays">پخش: %1$d</string>

@@ -213,6 +213,7 @@
     <string name="pl_empty">Nav atskaņošanas sarakstu</string>
     <string name="pl_limit">Ir jau 12 atskaņošanas saraksti</string>
     <string name="kept_done">Saraksts saglabāts</string>
+    <string name="list_save_failed">Sarakstu neizdevās saglabāt. Atbrīvojiet vietu tālrunī un mēģiniet vēlreiz.</string>
     <string name="brought">Pievienots %1$d</string>
     <string name="remain">Rādīt atlikušo laiku</string>
     <string name="plays">Spēlē: %1$d</string>

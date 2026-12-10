@@ -213,6 +213,7 @@
     <string name="pl_empty">કોઈ પ્લેલિસ્ટ નથી</string>
     <string name="pl_limit">પહેલેથી જ 12 પ્લેલિસ્ટ છે</string>
     <string name="kept_done">યાદી સાચવી</string>
+    <string name="list_save_failed">સૂચિ સાચવી શકાઈ નથી. ફોનમાં જગ્યા ખાલી કરો અને ફરી પ્રયાસ કરો.</string>
     <string name="brought">%1$d ઉમેર્યું</string>
     <string name="remain">બાકી સમય બતાવો</string>
     <string name="plays">નાટકો: %1$d</string>

@@ -213,6 +213,7 @@
     <string name="pl_empty">Geen snitlyste nie</string>
     <string name="pl_limit">Daar is reeds 12 snitlyste</string>
     <string name="kept_done">Lys gestoor</string>
+    <string name="list_save_failed">Die lys kon nie gestoor word nie. Maak spasie op die foon oop en probeer weer.</string>
     <string name="brought">Bygevoeg %1$d</string>
     <string name="remain">Wys tyd oor</string>
     <string name="plays">Toneelstukke: %1$d</string>

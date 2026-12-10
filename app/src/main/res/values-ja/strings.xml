@@ -213,6 +213,7 @@
     <string name="pl_empty">プレイリストがありません</string>
     <string name="pl_limit">すでに 12 個のプレイリストがあります</string>
     <string name="kept_done">リストが保存されました</string>
+    <string name="list_save_failed">リストを保存できませんでした。スマートフォンの空き容量を増やして、もう一度お試しください。</string>
     <string name="brought">%1$dを追加</string>
     <string name="remain">残り上映時間</string>
     <string name="plays">プレイ: %1$d</string>

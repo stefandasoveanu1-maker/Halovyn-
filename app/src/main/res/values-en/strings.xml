@@ -218,6 +218,7 @@
     <string name="pl_empty">No playlists</string>
     <string name="pl_limit">There are already 12 playlists</string>
     <string name="kept_done">List saved</string>
+    <string name="list_save_failed">The list could not be saved. Free up space on the phone and try again.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Show time left</string>
     <string name="plays">Plays: %1$d</string>

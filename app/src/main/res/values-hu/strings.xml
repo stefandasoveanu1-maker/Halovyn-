@@ -213,6 +213,7 @@
     <string name="pl_empty">Nincsenek lejátszási listák</string>
     <string name="pl_limit">Már 12 lejátszási lista van</string>
     <string name="kept_done">Lista mentve</string>
+    <string name="list_save_failed">A lista mentése nem sikerült. Szabadíts fel helyet a telefonon, és próbáld újra.</string>
     <string name="brought">Hozzáadott %1$d</string>
     <string name="remain">A hátralévő idő megjelenítése</string>
     <string name="plays">Lejátszások: %1$d</string>

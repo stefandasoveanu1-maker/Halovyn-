@@ -213,6 +213,7 @@
     <string name="pl_empty">Нет плейлистов</string>
     <string name="pl_limit">Уже есть 12 плейлистов</string>
     <string name="kept_done">Список сохранен.</string>
+    <string name="list_save_failed">Не удалось сохранить список. Освободите место на телефоне и попробуйте снова.</string>
     <string name="brought">Добавлен %1$d</string>
     <string name="remain">Показать оставшееся время</string>
     <string name="plays">Играет: %1$d</string>

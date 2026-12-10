@@ -5,6 +5,10 @@
         <exclude domain="sharedpref" path="halovyn.xml" />
         <exclude domain="sharedpref" path="halovyn_hang.xml" />
         <exclude domain="sharedpref" path="halovyn_lists.xml" />
+        <!-- Copia de siguranță lăsată de o scriere întreruptă a setărilor. -->
+        <exclude domain="root" path="shared_prefs/halovyn.xml.bak" />
+        <exclude domain="root" path="shared_prefs/halovyn_hang.xml.bak" />
+        <exclude domain="root" path="shared_prefs/halovyn_lists.xml.bak" />
         <exclude domain="file" path="queue.json" />
         <exclude domain="file" path="queue.json.tmp" />
         <exclude domain="file" path="queue.json.bad" />
@@ -17,6 +21,10 @@
         <exclude domain="sharedpref" path="halovyn.xml" />
         <exclude domain="sharedpref" path="halovyn_hang.xml" />
         <exclude domain="sharedpref" path="halovyn_lists.xml" />
+        <!-- Copia de siguranță lăsată de o scriere întreruptă a setărilor. -->
+        <exclude domain="root" path="shared_prefs/halovyn.xml.bak" />
+        <exclude domain="root" path="shared_prefs/halovyn_hang.xml.bak" />
+        <exclude domain="root" path="shared_prefs/halovyn_lists.xml.bak" />
         <exclude domain="file" path="queue.json" />
         <exclude domain="file" path="queue.json.tmp" />
         <exclude domain="file" path="queue.json.bad" />

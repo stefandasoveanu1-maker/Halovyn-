@@ -4677,12 +4677,13 @@ class PlaybackService : Service() {
         }
         return true
     }
+    // Întoarce numărul de semne șterse sau -1 când lista nu e citită încă (interfața arată „Se încarcă”).
     fun trimMarks(): Int {
-        var saved: SharedPreferences = this.prefs ?: return 0
+        var saved: SharedPreferences = this.prefs ?: return -1
         if (!this.queueReady || this.restoreFailed) {
             // Lista nu e citită încă (sau citirea a eșuat): am șterge pozițiile, semnele și buclele
             // tuturor pieselor din lista salvată.
-            return 0
+            return -1
         }
         var live: HashSet<String> = HashSet<String>(this.tracks.size + this.undoTracks.size)
         for (uri in this.tracks) {

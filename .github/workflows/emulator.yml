@@ -53,7 +53,9 @@ jobs:
           mkdir -p app/build/outputs/anterior
           TAG=""
           for i in 1 2 3 4; do
-            TAG=$(gh api "repos/${{ github.repository }}/releases/latest" --jq .tag_name) && [ -n "$TAG" ] && break
+            # Cea mai nouă lansare cod-N, inclusiv cele pentru testarea internă și închisă („pre-release”):
+            # releases/latest le-ar sări și ar testa actualizarea peste o versiune mai veche decât cea a testerilor.
+            TAG=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '[.[] | select(.draft | not) | .tag_name | select(test("^cod-[0-9]+$")) | ltrimstr("cod-") | tonumber] | max | if . == null then "" else "cod-\(.)" end') && [ -n "$TAG" ] && break
             sleep $((i * 5))
           done
           test -n "$TAG" || { echo "Nu găsesc ultima lansare"; exit 1; }

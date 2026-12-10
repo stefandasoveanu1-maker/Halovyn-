@@ -5116,23 +5116,48 @@ class PlaybackService : Service() {
                 }
                 var saved: SavedQueue? = null
                 var unreadable: Boolean = false
+                var wroteFiltered: Boolean = false
                 try {
                     saved = this.readSaved()
                     if (restored) {
                         saved = this.keepLocalOnly(saved)
-                        // Lista veche nu mai rămâne pe disc: dacă serviciul e oprit înainte să scrie lista
-                        // filtrată, la pornirea următoare (cu marcajul local pus) n-o mai citim nefiltrată.
+                        // Lista filtrată înlocuiește pe loc lista veche (fișier .tmp, fsync și redenumire),
+                        // înainte ca restaurarea să fie socotită încheiată. Înainte, queue.json se ștergea
+                        // aici și lista filtrată se scria abia mai târziu, printr-un post pe firul principal:
+                        // dacă sistemul oprea aplicația între timp (Xiaomi/HyperOS, Samsung, OPPO/realme,
+                        // vivo, Tecno/Infinix/itel, Android Go), piesele locale restaurate se pierdeau.
+                        // Dacă scrierea nu reușește, lista veche rămâne și filtrarea se reia la pornirea
+                        // următoare (marcajul local nu se pune, vezi mai jos).
                         synchronized(this.queueLock) {
-                            java.io.File(this.getFilesDir(), "queue.json").delete()
+                            var filtered: SavedQueue? = saved
+                            if (filtered == null || filtered.tracks.isEmpty()) {
+                                java.io.File(this.getFilesDir(), "queue.json").delete()
+                                wroteFiltered = !java.io.File(this.getFilesDir(), "queue.json").isFile()
+                            } else {
+                                var keys: ArrayList<String> = ArrayList(filtered.tracks.size)
+                                for (uri in filtered.tracks) {
+                                    keys.add(uri.toString())
+                                }
+                                var snap: QueueSnap = QueueSnap.onDisk(keys, filtered.names, filtered.index)
+                                if (this.writeQueueFile(snap.json())) {
+                                    saved = SavedQueue(filtered.tracks, filtered.names, filtered.index, snap)
+                                    wroteFiltered = true
+                                }
+                            }
+                        }
+                        // Lista din setările versiunilor vechi (citită când queue.json lipsea) era nefiltrată:
+                        // n-o mai lăsăm acolo, ca la pornirea următoare să nu revină adresele vechiului telefon.
+                        if (wroteFiltered) {
+                            this.dropOldQueuePrefs()
                         }
                     }
                 } catch (ignored: QueueUnreadable) {
                     unreadable = true
                 } catch (ignored: Throwable) {
                 }
-                // Abia acum, după filtrare și ștergerea listei vechi, restaurarea se socotește încheiată
-                // (dacă lista veche n-a putut fi ștearsă, se reîncearcă la pornirea următoare).
-                if (!restored || !java.io.File(this.getFilesDir(), "queue.json").isFile()) {
+                // Abia acum, după ce lista filtrată a înlocuit-o pe cea veche (sau lista veche a fost
+                // ștearsă), restaurarea se socotește încheiată; altfel se reîncearcă la pornirea următoare.
+                if (!restored || wroteFiltered || !java.io.File(this.getFilesDir(), "queue.json").isFile()) {
                     RestoreMark.done(this)
                 }
                 // Lista de pe disc devine „ultima scrisă”: saveQueue() din applyRestored nu mai rescrie

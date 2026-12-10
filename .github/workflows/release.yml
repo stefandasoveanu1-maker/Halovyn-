@@ -2,6 +2,20 @@ name: Lansare
 
 on:
   workflow_dispatch:
+    inputs:
+      canal:
+        description: "Canalul Google Play pentru care e lansarea (același AAB se promovează apoi pe canalele următoare)"
+        type: choice
+        options:
+          - intern
+          - inchis
+          - public
+        default: intern
+      cod:
+        description: "Doar pentru promovare: codul unei lansări existente (ex. 91). Gol = versionCode din main"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -11,8 +25,103 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verifica:
+    name: Lansarea există deja?
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      exista: ${{ steps.cauta.outputs.exista }}
+      cod: ${{ steps.cauta.outputs.cod }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - id: cauta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COD_CERUT: ${{ inputs.cod }}
+        run: |
+          set -euo pipefail
+          MAIN=$(sed -n 's/^ *versionCode = \([0-9]*\).*/\1/p' app/build.gradle)
+          CODE="${COD_CERUT:-$MAIN}"
+          case "$CODE" in
+            ''|*[!0-9]*) echo "::error::Cod invalid: $CODE"; exit 1 ;;
+          esac
+          echo "cod=$CODE" >> "$GITHUB_OUTPUT"
+          # Doar un 404 înseamnă „nu există”: o eroare de rețea sau de limită nu are voie să ducă la o construire
+          # nouă care ar înlocui AAB-ul și mapping.txt deja urcate în Google Play.
+          EXISTA=""
+          for i in 1 2 3 4; do
+            if RASPUNS=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/cod-$CODE" --jq '.draft' 2>&1); then
+              if [ "$RASPUNS" = "true" ]; then
+                echo "::error::Lansarea cod-$CODE e o ciornă (publicare întreruptă): verific-o de mână pe GitHub înainte de a o promova."
+                exit 1
+              fi
+              EXISTA=1; break
+            elif printf '%s' "$RASPUNS" | grep -q "HTTP 404"; then
+              EXISTA=0; break
+            fi
+            sleep $((i * 10))
+          done
+          if [ -z "$EXISTA" ]; then
+            echo "::error::Nu pot afla dacă lansarea cod-$CODE există (GitHub nu răspunde): reîncearcă mai târziu."
+            exit 1
+          fi
+          if [ "$EXISTA" = "0" ] && [ "$CODE" != "$MAIN" ]; then
+            echo "::error::Lansarea cod-$CODE nu există, iar main construiește codul $MAIN: un cod vechi se poate doar promova, nu construi din nou."
+            exit 1
+          fi
+          echo "exista=$EXISTA" >> "$GITHUB_OUTPUT"
+          if [ "$EXISTA" = "1" ]; then
+            echo "::notice::Lansarea cod-$CODE există: doar o trec pe canalul ales, fără să reconstruiesc AAB-ul deja urcat în Google Play."
+          fi
+
+  promovare:
+    name: Promovează pe alt canal
+    needs: verifica
+    if: needs.verifica.outputs.exista == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - name: Schimbă canalul lansării existente
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANAL: ${{ inputs.canal || 'intern' }}
+          CODE: ${{ needs.verifica.outputs.cod }}
+        run: |
+          set -euo pipefail
+          TAG="cod-$CODE"
+          # Titlul de bază vine din lansarea existentă (versionName-ul de atunci), fără canalul vechi din paranteză.
+          BAZA=$(gh release view "$TAG" --json name --jq .name | sed 's/ ([^()]*)$//')
+          case "$CANAL" in
+            intern) CANAL_TEXT="testare internă"; PRE="--prerelease" ;;
+            inchis) CANAL_TEXT="testare închisă"; PRE="--prerelease" ;;
+            public) CANAL_TEXT="producție, public"; PRE="--prerelease=false" ;;
+            *) echo "::error::Canal necunoscut: $CANAL"; exit 1 ;;
+          esac
+          BODY=$(gh release view "$TAG" --json body --jq .body)
+          case "$BODY" in
+            *"cheie nouă, nu cu cheia Aura"*)
+              if [ "$CANAL" = "public" ]; then
+                echo "::error::Lansarea $TAG e semnată cu o cheie temporară și nu poate merge pe canalul public."
+                exit 1
+              fi
+              ;;
+          esac
+          {
+            echo "Canal Google Play: $CANAL_TEXT. Același AAB se promovează în Play Console pe canalele următoare, fără o construire nouă."
+            echo
+            printf '%s\n' "$BODY" | sed '1{/^Canal Google Play:/d}' | sed '1{/^$/d}'
+          } > "$RUNNER_TEMP/note.md"
+          gh release edit "$TAG" --notes-file "$RUNNER_TEMP/note.md" --title "$BAZA ($CANAL_TEXT)" "$PRE"
+
   lansare:
     name: APK și AAB semnate
+    needs: verifica
+    if: needs.verifica.outputs.exista != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -115,20 +224,34 @@ jobs:
       - name: Publică lansarea
         env:
           GH_TOKEN: ${{ github.token }}
+          CANAL: ${{ inputs.canal || 'intern' }}
         run: |
           set -euo pipefail
           TAG="cod-$CODE"
-          cp ci/release-notes.md "$RUNNER_TEMP/note.md"
+          # Testarea internă și cea închisă apar pe GitHub ca „pre-release”; doar canalul public e lansare finală.
+          case "$CANAL" in
+            intern) CANAL_TEXT="testare internă"; PRE="--prerelease" ;;
+            inchis) CANAL_TEXT="testare închisă"; PRE="--prerelease" ;;
+            public) CANAL_TEXT="producție, public"; PRE="--prerelease=false" ;;
+            *) echo "::error::Canal necunoscut: $CANAL"; exit 1 ;;
+          esac
+          if [ "$CANAL" = "public" ] && [ "$CHEIE" != "aura" ]; then
+            echo "::error::Canalul public cere semnarea cu cheia Aura."
+            exit 1
+          fi
+          {
+            echo "Canal Google Play: $CANAL_TEXT. Același AAB se promovează în Play Console pe canalele următoare, fără o construire nouă."
+            echo
+            cat ci/release-notes.md
+          } > "$RUNNER_TEMP/note.md"
           if [ "$CHEIE" = "temporara" ]; then
             printf '\n%s\n' "Semnat cu o cheie nouă, nu cu cheia Aura a versiunilor 82–86: pe telefon dezinstalează întâi versiunea veche, apoi instalează acest APK. AAB-ul nu poate fi urcat pe Google Play fără cheia Aura." >> "$RUNNER_TEMP/note.md"
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
-            if [ "$CHEIE" != "aura" ]; then
-              echo "::error::Lansarea $TAG există deja și nu o înlocuiesc cu fișiere semnate cu o cheie temporară."
-              exit 1
-            fi
-            gh release upload "$TAG" out/* --clobber
-            gh release edit "$TAG" --notes-file "$RUNNER_TEMP/note.md"
+            # AAB-ul unei lansări existente poate fi deja în Google Play: nu-l înlocuiesc cu o construire nouă,
+            # altfel mapping.txt n-ar mai corespunde. Pentru alt canal se pornește din nou fluxul (promovare).
+            echo "::error::Lansarea $TAG există deja: nu-i înlocuiesc fișierele. Pornește din nou fluxul ca să o promovezi pe alt canal."
+            exit 1
           else
-            gh release create "$TAG" out/* --title "Halovyn $NAME cod $CODE" --notes-file "$RUNNER_TEMP/note.md" --target "$GITHUB_SHA"
+            gh release create "$TAG" out/* --title "Halovyn $NAME cod $CODE ($CANAL_TEXT)" --notes-file "$RUNNER_TEMP/note.md" --target "$GITHUB_SHA" "$PRE"
           fi

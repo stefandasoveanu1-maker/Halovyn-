@@ -1,1324 +1,717 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="hint">ማይክሮፎኑን ይጀምሩ ወይም ትራክ ይጫኑ።</string>
-    <string name="load">እ.ኤ.አ
-ትራክ ጫን</string>
-    <string name="play">እ.ኤ.አ
-መልሶ ማጫወት ይጀምሩ</string>
-    <string name="pause">እ.ኤ.አ
-መልሶ ማጫወት ባለበት አቁም</string>
-    <string name="prev">እ.ኤ.አ
-ተመለስ</string>
-    <string name="next">እ.ኤ.አ
-ቀጥሎ</string>
-    <string name="shuffle">እ.ኤ.አ
-በውዝ</string>
-    <string name="repeat">እ.ኤ.አ
-ይድገሙ</string>
-    <string name="cat_play">እ.ኤ.አ
-መልሶ ማጫወት</string>
-    <string name="cat_eq">እ.ኤ.አ
-አመጣጣኝ</string>
-    <string name="cat_draw">እ.ኤ.አ
-የእይታ ማሳያ</string>
-    <string name="cat_screen">እ.ኤ.አ
-ስክሪን</string>
-    <string name="cat_app">እ.ኤ.አ
-መተግበሪያ</string>
-    <string name="cat_pick">እ.ኤ.አ
-ምርጫ</string>
-    <string name="cb_done">እ.ኤ.አ
-አንድ ትራክ ሲያልቅ ብቻ ይቁጠሩት።</string>
-    <string name="cb_follow">እ.ኤ.አ
-ዝርዝሩን አሁን ባለው ትራክ ላይ ያቆዩት።</string>
+    <string name="load">ትራክ ጫን</string>
+    <string name="play">መልሶ ማጫወት ይጀምሩ</string>
+    <string name="pause">መልሶ ማጫወት ባለበት አቁም</string>
+    <string name="prev">ተመለስ</string>
+    <string name="next">ቀጥሎ</string>
+    <string name="shuffle">በውዝ</string>
+    <string name="repeat">ይድገሙ</string>
+    <string name="cat_play">መልሶ ማጫወት</string>
+    <string name="cat_eq">አመጣጣኝ</string>
+    <string name="cat_draw">የእይታ ማሳያ</string>
+    <string name="cat_screen">ስክሪን</string>
+    <string name="cat_app">መተግበሪያ</string>
+    <string name="cat_pick">ምርጫ</string>
+    <string name="cb_done">አንድ ትራክ ሲያልቅ ብቻ ይቁጠሩት።</string>
+    <string name="cb_follow">ዝርዝሩን አሁን ባለው ትራክ ላይ ያቆዩት።</string>
     <string name="cb_thick">ወፍራም አሞሌዎች</string>
-    <string name="cb_clock">እ.ኤ.አ
-ሰዓቱን አሳይ</string>
-    <string name="cb_eqlock">እ.ኤ.አ
-ባንዶቹን ይቆልፉ</string>
-    <string name="cb_note">እ.ኤ.አ
-ትራኩ ሲቀየር መልእክት</string>
-    <string name="cb_confirm">እ.ኤ.አ
-ከመሰረዝዎ በፊት ይጠይቁ</string>
-    <string name="cb_keep">እ.ኤ.አ
-የመጫወቻ ትራኩን አይሰርዙ</string>
-    <string name="cb_hide">እ.ኤ.አ
-የአመልካች ሳጥኖቹን ዝርዝር ደብቅ</string>
-    <string name="cb_hold">እ.ኤ.አ
-ከአጭር ጊዜ መቋረጥ በኋላ ከቆመበት አይቀጥል</string>
-    <string name="cb_mark">እ.ኤ.አ
-የሚጀምረውን ትራክ ያረጋግጡ</string>
-    <string name="cb_calm">እ.ኤ.አ
-የተረጋጋ ምስላዊ</string>
-    <string name="cb_lock">እ.ኤ.አ
-መቆለፊያ መፈለግ</string>
-    <string name="cb_eqwire">እ.ኤ.አ
-ማመሳሰል በጆሮ ማዳመጫዎች ወይም በብሉቱዝ ላይ ብቻ</string>
-    <string name="cb_clear">እ.ኤ.አ
-ትራክ ሲጀምር ምልክት ያንሱ</string>
-    <string name="cat_out">እ.ኤ.አ
-ውፅዓት</string>
-    <string name="cb_speaker">እ.ኤ.አ
-ድምጽ ወደ ድምጽ ማጉያው ሲመለስ መልሶ ማጫወትን ለአፍታ ያቁሙ</string>
-    <string name="pick_invert">እ.ኤ.አ
-ገለበጥ</string>
+    <string name="cb_clock">ሰዓቱን አሳይ</string>
+    <string name="cb_eqlock">ባንዶቹን ይቆልፉ</string>
+    <string name="cb_note">ትራኩ ሲቀየር መልእክት</string>
+    <string name="cb_confirm">ከመሰረዝዎ በፊት ይጠይቁ</string>
+    <string name="cb_keep">የመጫወቻ ትራኩን አይሰርዙ</string>
+    <string name="cb_hide">የአመልካች ሳጥኖቹን ዝርዝር ደብቅ</string>
+    <string name="cb_hold">ከአጭር ጊዜ መቋረጥ በኋላ ከቆመበት አይቀጥል</string>
+    <string name="cb_mark">የሚጀምረውን ትራክ ያረጋግጡ</string>
+    <string name="cb_calm">የተረጋጋ ምስላዊ</string>
+    <string name="cb_lock">መቆለፊያ መፈለግ</string>
+    <string name="cb_eqwire">ማመሳሰል በጆሮ ማዳመጫዎች ወይም በብሉቱዝ ላይ ብቻ</string>
+    <string name="cb_clear">ትራክ ሲጀምር ምልክት ያንሱ</string>
+    <string name="cat_out">ውፅዓት</string>
+    <string name="cb_speaker">ድምጽ ወደ ድምጽ ማጉያው ሲመለስ መልሶ ማጫወትን ለአፍታ ያቁሙ</string>
+    <string name="pick_invert">ገለበጥ</string>
     <string name="pick_from">ከዚህ</string>
-    <string name="cb_mirror">እ.ኤ.አ
-የድምጽ አሞሌዎች ከመሃል</string>
-    <string name="cb_big">እ.ኤ.አ
-ትልቅ ጽሑፍ</string>
-    <string name="cb_one">እ.ኤ.አ
-ምልክት የተደረገበት አንድ ሳጥን ብቻ ነው።</string>
-    <string name="cb_route_note">እ.ኤ.አ
-በማስታወቂያው ውስጥ ውፅዓት</string>
-    <string name="cat_gap">እ.ኤ.አ
-ፍጥነት</string>
-    <string name="cat_pace">እ.ኤ.አ
-የላቀ መልሶ ማጫወት</string>
-    <string name="cb_reuse">እ.ኤ.አ
-በትራኮች መካከል ተጫዋቹን እንደገና ይጠቀሙ</string>
-    <string name="cb_lean">እ.ኤ.አ
-በማይቀላቀሉበት ጊዜ ብዙ ጊዜ ያረጋግጡ</string>
-    <string name="cb_noduck">እ.ኤ.አ
-ሌላ መተግበሪያ ሲጠይቅ ድምጹን አይቀንሱ</string>
-    <string name="pace_menu">እ.ኤ.አ
-የፍጥነት ምናሌ</string>
-    <string name="cb_gap">እ.ኤ.አ
-በትራኮች መካከል አንድ ሰከንድ</string>
-    <string name="cb_mix">እ.ኤ.አ
-መጨረሻውን ወደ ቀጣዩ ትራክ ያዋህዱ</string>
-    <string name="cb_no_place">እ.ኤ.አ
-በትራክ ውስጥ ያለውን ቦታ አታስታውስ</string>
-    <string name="cb_still">እ.ኤ.አ
-ምንም ምልክት በማይኖርበት ጊዜ ምስላዊውን ያቆዩት።</string>
-    <string name="cb_eq_warn">እ.ኤ.አ
-አመጣጣኙ በማይተገበርበት ጊዜ ይናገሩ</string>
+    <string name="cb_mirror">የድምጽ አሞሌዎች ከመሃል</string>
+    <string name="cb_big">ትልቅ ጽሑፍ</string>
+    <string name="cb_one">ምልክት የተደረገበት አንድ ሳጥን ብቻ ነው።</string>
+    <string name="cb_route_note">በማስታወቂያው ውስጥ ውፅዓት</string>
+    <string name="cat_gap">ፍጥነት</string>
+    <string name="cat_pace">የላቀ መልሶ ማጫወት</string>
+    <string name="cb_reuse">በትራኮች መካከል ተጫዋቹን እንደገና ይጠቀሙ</string>
+    <string name="cb_lean">በማይቀላቀሉበት ጊዜ ብዙ ጊዜ ያረጋግጡ</string>
+    <string name="cb_noduck">ሌላ መተግበሪያ ሲጠይቅ ድምጹን አይቀንሱ</string>
+    <string name="pace_menu">የፍጥነት ምናሌ</string>
+    <string name="cb_gap">በትራኮች መካከል አንድ ሰከንድ</string>
+    <string name="cb_mix">መጨረሻውን ወደ ቀጣዩ ትራክ ያዋህዱ</string>
+    <string name="cb_no_place">በትራክ ውስጥ ያለውን ቦታ አታስታውስ</string>
+    <string name="cb_still">ምንም ምልክት በማይኖርበት ጊዜ ምስላዊውን ያቆዩት።</string>
+    <string name="cb_eq_warn">አመጣጣኙ በማይተገበርበት ጊዜ ይናገሩ</string>
     <string name="eq_dsd">አመጣጣኙ በዲኤስዲ ላይ አይተገበርም።</string>
-    <string name="cb_same">እ.ኤ.አ
-እንዲሁም ተመሳሳይ አይነት ትራኮችን ይፈትሹ</string>
-    <string name="cat_kind">እ.ኤ.አ
-ቅርጸት</string>
-    <string name="cb_kind_row">እ.ኤ.አ
-በዝርዝሩ ውስጥ ያለውን ቅርጸት አሳይ</string>
-    <string name="cb_kind">እ.ኤ.አ
-በርዕሱ ስር ያለውን ቅርጸት አሳይ</string>
-    <string name="cb_kind_note">እ.ኤ.አ
-በማስታወቂያው ውስጥ ቅርጸቱን አሳይ</string>
-    <string name="list_menu">እ.ኤ.አ
-ዝርዝር ምናሌ</string>
-    <string name="menu_play_picks">እ.ኤ.አ
-የመጀመሪያውን የተረጋገጠ ትራክ መልሶ ማጫወት ይጀምሩ</string>
-    <string name="menu_up">እ.ኤ.አ
-የተረጋገጡ ትራኮችን ወደ ላይ ያንቀሳቅሱ</string>
-    <string name="menu_down">እ.ኤ.አ
-ምልክት የተደረገባቸውን ትራኮች ወደ ታች ያንቀሳቅሱ</string>
-    <string name="menu_after">እ.ኤ.አ
-ከአሁኑ በኋላ የተረጋገጡ ትራኮችን ያስቀምጡ</string>
-    <string name="menu_copy">እ.ኤ.አ
-የትራክ ስም ቅዳ</string>
-    <string name="menu_kind">እ.ኤ.አ
-የአሁኑን ቅርጸት ብቻ ያስቀምጡ</string>
-    <string name="menu_kind_body">እ.ኤ.አ
-ሌሎች ቅርጸቶች ዝርዝሩን ይተዋል. የመጫወቻው ትራክ ይቀራል።</string>
-    <string name="copy_name">እ.ኤ.አ
-ስም ቅዳ</string>
-    <string name="pick_same">እ.ኤ.አ
-ተመሳሳይ አይነት ይፈትሹ</string>
+    <string name="cb_same">እንዲሁም ተመሳሳይ አይነት ትራኮችን ይፈትሹ</string>
+    <string name="cat_kind">ቅርጸት</string>
+    <string name="cb_kind_row">በዝርዝሩ ውስጥ ያለውን ቅርጸት አሳይ</string>
+    <string name="cb_kind">በርዕሱ ስር ያለውን ቅርጸት አሳይ</string>
+    <string name="cb_kind_note">በማስታወቂያው ውስጥ ቅርጸቱን አሳይ</string>
+    <string name="list_menu">ዝርዝር ምናሌ</string>
+    <string name="menu_play_picks">የመጀመሪያውን የተረጋገጠ ትራክ መልሶ ማጫወት ይጀምሩ</string>
+    <string name="menu_up">የተረጋገጡ ትራኮችን ወደ ላይ ያንቀሳቅሱ</string>
+    <string name="menu_down">ምልክት የተደረገባቸውን ትራኮች ወደ ታች ያንቀሳቅሱ</string>
+    <string name="menu_after">ከአሁኑ በኋላ የተረጋገጡ ትራኮችን ያስቀምጡ</string>
+    <string name="menu_copy">የትራክ ስም ቅዳ</string>
+    <string name="menu_kind">የአሁኑን ቅርጸት ብቻ ያስቀምጡ</string>
+    <string name="menu_kind_body">ሌሎች ቅርጸቶች ዝርዝሩን ይተዋል. የመጫወቻው ትራክ ይቀራል።</string>
+    <string name="copy_name">ስም ቅዳ</string>
+    <string name="pick_same">ተመሳሳይ አይነት ይፈትሹ</string>
     <string name="cb_menu_close">የተረጋገጠ ትራክ ከተጫወቱ በኋላ ዝርዝሩን ዝጋ</string>
-    <string name="play_menu">እ.ኤ.አ
-ድርጊቶች</string>
-    <string name="cat_mark">እ.ኤ.አ
-ዕልባት</string>
-    <string name="cb_auto_mark">እ.ኤ.አ
-ትራኩ ሲቀየር ዕልባቱን ያስቀምጡ</string>
-    <string name="cb_mark_note">እ.ኤ.አ
-በርዕሱ ስር ዕልባቱን አሳይ</string>
+    <string name="play_menu">ድርጊቶች</string>
+    <string name="cat_mark">ዕልባት</string>
+    <string name="cb_auto_mark">ትራኩ ሲቀየር ዕልባቱን ያስቀምጡ</string>
+    <string name="cb_mark_note">በርዕሱ ስር ዕልባቱን አሳይ</string>
     <string name="mark_at">Mark %1$s</string>
-    <string name="clear_mark">እ.ኤ.አ
-ዕልባቱን አጽዳ</string>
-    <string name="copy_time">እ.ኤ.አ
-ሰዓቱን ይቅዱ</string>
-    <string name="sleep_off">እ.ኤ.አ
-ሰዓት ቆጣሪውን ያቁሙ</string>
-    <string name="fav_menu">እ.ኤ.አ
-ተወዳጆች</string>
-    <string name="next_fav">እ.ኤ.አ
-ቀጣይ ተወዳጅ</string>
-    <string name="pick_favs">እ.ኤ.አ
-የሚታዩትን ተወዳጆች ይፈትሹ</string>
-    <string name="fav_picks">እ.ኤ.አ
-ምልክት የተደረገባቸውን ትራኮች ኮከብ ያድርጉ</string>
-    <string name="unfav_picks">እ.ኤ.አ
-ኮከቡን ከተመረጡት ትራኮች ያስወግዱት።</string>
-    <string name="cat_fav">እ.ኤ.አ
-ተወዳጆች</string>
-    <string name="cb_fav_done">እ.ኤ.አ
-ትራክ ሲያልቅ ኮከብ ያድርጉ</string>
+    <string name="clear_mark">ዕልባቱን አጽዳ</string>
+    <string name="copy_time">ሰዓቱን ይቅዱ</string>
+    <string name="sleep_off">ሰዓት ቆጣሪውን ያቁሙ</string>
+    <string name="fav_menu">ተወዳጆች</string>
+    <string name="next_fav">ቀጣይ ተወዳጅ</string>
+    <string name="pick_favs">የሚታዩትን ተወዳጆች ይፈትሹ</string>
+    <string name="fav_picks">ምልክት የተደረገባቸውን ትራኮች ኮከብ ያድርጉ</string>
+    <string name="unfav_picks">ኮከቡን ከተመረጡት ትራኮች ያስወግዱት።</string>
+    <string name="cat_fav">ተወዳጆች</string>
+    <string name="cb_fav_done">ትራክ ሲያልቅ ኮከብ ያድርጉ</string>
     <string name="cb_fav_note">በማስታወቂያው ውስጥ ኮከብ ያድርጉ</string>
-    <string name="cb_hide_played">እ.ኤ.አ
-ያለፉ ትራኮችን ደብቅ፣ የመጨረሻውን ግን አቆይ</string>
-    <string name="cb_pin">እ.ኤ.አ
-የመጫወቻ ዱካውን በዝርዝሩ ውስጥ ያቆዩት።</string>
-    <string name="cb_keep_search">እ.ኤ.አ
-ፍለጋውን አስታውስ</string>
-    <string name="cb_back_track">እ.ኤ.አ
-ዝርዝሩን በመጫወቻ ትራክ ላይ ይክፈቱ</string>
-    <string name="back_track">እ.ኤ.አ
-የመጫወቻውን ትራክ አሳይ</string>
-    <string name="confirm_pick">እ.ኤ.አ
-የተመረጡት ትራኮች ይሰረዙ?</string>
-    <string name="stay">እ.ኤ.አ
-በተሰበረ መንገድ ላይ ይቆዩ</string>
-    <string name="copy_title">እ.ኤ.አ
-ርዕስ ቅዳ</string>
-    <string name="copied">እ.ኤ.አ
-ርዕስ ተቀድቷል።</string>
-    <string name="glow">እ.ኤ.አ
-የሞገድ ብሩህነት</string>
-    <string name="dim_pause">እ.ኤ.አ
-ባለበት ቆሞ ፈዝዝ</string>
-    <string name="keep_curve">እ.ኤ.አ
-ኩርባ ያስቀምጡ</string>
-    <string name="load_curve">እ.ኤ.አ
-የእኔ ኩርባ</string>
-    <string name="curve_saved">እ.ኤ.አ
-ኩርባ ተቀምጧል</string>
-    <string name="curve_loaded">እ.ኤ.አ
-ኩርባ ተተግብሯል።</string>
+    <string name="cb_hide_played">ያለፉ ትራኮችን ደብቅ፣ የመጨረሻውን ግን አቆይ</string>
+    <string name="cb_pin">የመጫወቻ ዱካውን በዝርዝሩ ውስጥ ያቆዩት።</string>
+    <string name="cb_keep_search">ፍለጋውን አስታውስ</string>
+    <string name="cb_back_track">ዝርዝሩን በመጫወቻ ትራክ ላይ ይክፈቱ</string>
+    <string name="back_track">የመጫወቻውን ትራክ አሳይ</string>
+    <string name="confirm_pick">የተመረጡት ትራኮች ይሰረዙ?</string>
+    <string name="stay">በተሰበረ መንገድ ላይ ይቆዩ</string>
+    <string name="copy_title">ርዕስ ቅዳ</string>
+    <string name="copied">ርዕስ ተቀድቷል።</string>
+    <string name="glow">የሞገድ ብሩህነት</string>
+    <string name="dim_pause">ባለበት ቆሞ ፈዝዝ</string>
+    <string name="keep_curve">ኩርባ ያስቀምጡ</string>
+    <string name="load_curve">የእኔ ኩርባ</string>
+    <string name="curve_saved">ኩርባ ተቀምጧል</string>
+    <string name="curve_loaded">ኩርባ ተተግብሯል።</string>
     <string name="curve_empty">ምንም የተቀመጠ ኩርባ የለም።</string>
-    <string name="trim_marks">እ.ኤ.አ
-የድሮ ምልክቶችን አጽዳ</string>
-    <string name="trimmed">እ.ኤ.አ
-የ%1$d አሮጌ ምልክቶች ተወግደዋል</string>
-    <string name="cat_list">እ.ኤ.አ
-ወረፋ</string>
-    <string name="sort_name">እ.ኤ.አ
-አ–ዜ</string>
-    <string name="sort_za">እ.ኤ.አ
-ዜድ-ኤ</string>
-    <string name="dedupe">እ.ኤ.አ
-ብዜቶችን አስወግድ</string>
-    <string name="move_up">እ.ኤ.አ
-ወደ ላይ ተንቀሳቀስ</string>
-    <string name="move_down">እ.ኤ.አ
-ወደ ታች ውሰድ</string>
-    <string name="eq_reset">እ.ኤ.አ
-አመጣጣኝን ዳግም አስጀምር</string>
-    <string name="to_top">እ.ኤ.አ
-ከላይ ይከታተሉ</string>
-    <string name="jump_step">እ.ኤ.አ
-ደረጃ ዝለል</string>
-    <string name="queue_count">እ.ኤ.አ
- %1$d ትራኮች · %2$d ተወዳጆች</string>
-    <string name="balance">እ.ኤ.አ
-ሚዛን</string>
-    <string name="balance_left">እ.ኤ.አ
-ግራ</string>
-    <string name="balance_mid">እ.ኤ.አ
-መሃል</string>
+    <string name="trim_marks">የድሮ ምልክቶችን አጽዳ</string>
+    <string name="trimmed">የ%1$d አሮጌ ምልክቶች ተወግደዋል</string>
+    <string name="cat_list">ወረፋ</string>
+    <string name="sort_name">አ–ዜ</string>
+    <string name="sort_za">ዜድ-ኤ</string>
+    <string name="dedupe">ብዜቶችን አስወግድ</string>
+    <string name="move_up">ወደ ላይ ተንቀሳቀስ</string>
+    <string name="move_down">ወደ ታች ውሰድ</string>
+    <string name="eq_reset">አመጣጣኝን ዳግም አስጀምር</string>
+    <string name="to_top">ከላይ ይከታተሉ</string>
+    <string name="jump_step">ደረጃ ዝለል</string>
+    <string name="queue_count"> %1$d ትራኮች · %2$d ተወዳጆች</string>
+    <string name="balance">ሚዛን</string>
+    <string name="balance_left">ግራ</string>
+    <string name="balance_mid">መሃል</string>
     <string name="center">መሃል</string>
-    <string name="unplug">እ.ኤ.አ
-የጆሮ ማዳመጫዎች ሲነቁ መልሶ ማጫወት ባለበት ያቁሙ</string>
-    <string name="plain">እ.ኤ.አ
-መደበኛ መልሶ ማጫወት</string>
-    <string name="reverse">እ.ኤ.አ
-ተገላቢጦሽ</string>
-    <string name="reveal">እ.ኤ.አ
-የአሁኑ ትራክ</string>
-    <string name="library">እ.ኤ.አ
-ከስልክ ቤተ-መጽሐፍት</string>
-    <string name="library_title">እ.ኤ.አ
-የሙዚቃ ቤተ-መጽሐፍት</string>
-    <string name="library_body">እ.ኤ.አ
-ሃሎቪን በስልኩ ላይ የተከማቹትን ዘፈኖች እዚህ መጫወት እንድትችል ያነባል። ሙዚቃው በመሳሪያው ላይ ይቆያል.</string>
-    <string name="library_added">እ.ኤ.አ
-%1$d ትራኮች ታክለዋል። መልሶ ማጫወት በራሱ አይጀምርም።</string>
-    <string name="library_empty">እ.ኤ.አ
-በቤተ-መጽሐፍት ውስጥ ምንም አዲስ ትራኮች የሉም።</string>
-    <string name="library_denied">እ.ኤ.አ
-የቤተ መፃህፍት መዳረሻ ተከልክሏል።</string>
-    <string name="library_all">እ.ኤ.አ
-ሁሉም ትራኮች</string>
-    <string name="library_pick">እ.ኤ.አ
-አልበም ይምረጡ</string>
-    <string name="sort_artist">እ.ኤ.አ
-አርቲስት</string>
-    <string name="forget">እ.ኤ.አ
-ቦታዎችን እርሳ</string>
-    <string name="forget_done">እ.ኤ.አ
-ከቆመበት ቀጥል ቦታዎች ጸድተዋል።</string>
+    <string name="unplug">የጆሮ ማዳመጫዎች ሲነቁ መልሶ ማጫወት ባለበት ያቁሙ</string>
+    <string name="plain">መደበኛ መልሶ ማጫወት</string>
+    <string name="reverse">ተገላቢጦሽ</string>
+    <string name="reveal">የአሁኑ ትራክ</string>
+    <string name="library">ከስልክ ቤተ-መጽሐፍት</string>
+    <string name="library_title">የሙዚቃ ቤተ-መጽሐፍት</string>
+    <string name="library_body">Halovyn በስልኩ ላይ የተከማቹትን ዘፈኖች እዚህ መጫወት እንድትችል ያነባል። ሙዚቃው በመሳሪያው ላይ ይቆያል.</string>
+    <string name="library_added">%1$d ትራኮች ታክለዋል። መልሶ ማጫወት በራሱ አይጀምርም።</string>
+    <string name="library_empty">በቤተ-መጽሐፍት ውስጥ ምንም አዲስ ትራኮች የሉም።</string>
+    <string name="library_denied">የቤተ መፃህፍት መዳረሻ ተከልክሏል።</string>
+    <string name="library_all">ሁሉም ትራኮች</string>
+    <string name="library_pick">አልበም ይምረጡ</string>
+    <string name="sort_artist">አርቲስት</string>
+    <string name="forget">ቦታዎችን እርሳ</string>
+    <string name="forget_done">ከቆመበት ቀጥል ቦታዎች ጸድተዋል።</string>
     <string name="fav_next">ወደ ተወዳጆች ብቻ ይዝለሉ</string>
-    <string name="mark_a">እ.ኤ.አ
-ነጥብ ሀ</string>
-    <string name="mark_b">እ.ኤ.አ
-ነጥብ B</string>
-    <string name="loop_off">እ.ኤ.አ
-ምንም ሉፕ የለም።</string>
-    <string name="loop_set">እ.ኤ.አ
-የሉፕ ስብስብ</string>
-    <string name="mix">እ.ኤ.አ
-በውዝ ዝርዝር</string>
-    <string name="heard">እ.ኤ.አ
-አዳምጧል፡ %1$d ደቂቃ</string>
-    <string name="memory">እ.ኤ.አ
-ማህደረ ትውስታ: %1$s</string>
-    <string name="pick_all">እ.ኤ.አ
-ይፈትሹ</string>
-    <string name="pick_none">እ.ኤ.አ
-ምልክት ያንሱ</string>
-    <string name="pick_fav">እ.ኤ.አ
-ተወዳጆች</string>
-    <string name="pick_remove">እ.ኤ.አ
-ሰርዝ ተመርጧል</string>
-    <string name="pick_top">እ.ኤ.አ
-ተመርጧል</string>
-    <string name="pick_end">እ.ኤ.አ
-ወደ ታች ተመርጧል</string>
+    <string name="mark_a">ነጥብ ሀ</string>
+    <string name="mark_b">ነጥብ B</string>
+    <string name="loop_off">ምንም ሉፕ የለም።</string>
+    <string name="loop_set">የሉፕ ስብስብ</string>
+    <string name="mix">በውዝ ዝርዝር</string>
+    <string name="heard">አዳምጧል፡ %1$d ደቂቃ</string>
+    <string name="memory">ማህደረ ትውስታ: %1$s</string>
+    <string name="pick_all">ይፈትሹ</string>
+    <string name="pick_none">ምልክት ያንሱ</string>
+    <string name="pick_fav">ተወዳጆች</string>
+    <string name="pick_remove">ሰርዝ ተመርጧል</string>
+    <string name="pick_top">ተመርጧል</string>
+    <string name="pick_end">ወደ ታች ተመርጧል</string>
     <string name="next_up">Next: %1$s</string>
-    <string name="next_shuffle">እ.ኤ.አ
-ቀጣዩ የዘፈቀደ ትራክ ነው።</string>
+    <string name="next_shuffle">ቀጣዩ የዘፈቀደ ትራክ ነው።</string>
     <string name="route">ውፅዓት፡ %1$s</string>
-    <string name="route_speaker">እ.ኤ.አ
-ተናጋሪ</string>
-    <string name="route_wire">እ.ኤ.አ
-የጆሮ ማዳመጫዎች</string>
-    <string name="route_usb">እ.ኤ.አ
-ዩኤስቢ</string>
-    <string name="atmos_on">እ.ኤ.አ
-የስልኩ የቦታ ድምጽ በርቷል። Dolby Atmos፣ ካለ፣ በስርዓቱ ውስጥ ያለው እንጂ በመተግበሪያው ውስጥ አይደለም።</string>
-    <string name="atmos_off">እ.ኤ.አ
-የቦታ ድምጽ ጠፍቷል። በስልኩ ቅንብሮች ውስጥ ያብሩት።</string>
-    <string name="atmos_fit">እ.ኤ.አ
-Dolby Atmos በስልክ ላይ ይህን የስቲሪዮ ድምጽ ሊወስድ ይችላል።</string>
-    <string name="atmos_block">እ.ኤ.አ
-የቦታ ድምጽ ይህን ስቴሪዮ አይቀበለውም። DSD ይቆያል ወደ ተራ ድምፅ ተቀይሯል።</string>
-    <string name="route_bt">እ.ኤ.አ
-ብሉቱዝ</string>
-    <string name="codec_dsd">እ.ኤ.አ
-DSD ፋይል. መተግበሪያው በ%1$d Hz ወደ ተራ 16-ቢት ድምጽ ይቀይረዋል። ስልኩ ዲኤስዲ በቀጥታ ማጫወት አይችልም።</string>
-    <string name="codec_dac_phone">እ.ኤ.አ
-ከተለወጠ በኋላ በስልኩ ወይም በጆሮ ማዳመጫዎች ይጫወታል። ከአሁን በኋላ ዲኤስዲ አይደለም።</string>
-    <string name="dsd_driver">እ.ኤ.አ
-የአሽከርካሪው ቋት በጣም ትንሽ ነው። ዲኤስዲ ሊንተባተብ ይችላል።</string>
-    <string name="codec_dac_usb">እ.ኤ.አ
-የዩኤስቢ DAC ተራ ባለ 16-ቢት ድምጽ ይቀበላል። DSD በቀጥታ አይቀበልም።</string>
-    <string name="codec_dac_bt">እ.ኤ.አ
-ብሉቱዝ ድምጹን ይጨመቃል. ከአሁን በኋላ DSD አይደለም እና ከፋይሉ ጋር አይመሳሰልም።</string>
-    <string name="codec_mqa">እ.ኤ.አ
-ፋይሉ MQA ይመስላል። አንድሮይድ ሊከፍተው አይችልም፣ ስለዚህ እንደ FLAC ወይም WAV ይጫወታል።</string>
+    <string name="route_speaker">ተናጋሪ</string>
+    <string name="route_wire">የጆሮ ማዳመጫዎች</string>
+    <string name="route_usb">ዩኤስቢ</string>
+    <string name="atmos_on">የስልኩ የቦታ ድምጽ በርቷል። Dolby Atmos፣ ካለ፣ በስርዓቱ ውስጥ ያለው እንጂ በመተግበሪያው ውስጥ አይደለም።</string>
+    <string name="atmos_off">የቦታ ድምጽ ጠፍቷል። በስልኩ ቅንብሮች ውስጥ ያብሩት።</string>
+    <string name="atmos_fit">Dolby Atmos በስልክ ላይ ይህን የስቲሪዮ ድምጽ ሊወስድ ይችላል።</string>
+    <string name="atmos_block">የቦታ ድምጽ ይህን ስቴሪዮ አይቀበለውም። DSD ይቆያል ወደ ተራ ድምፅ ተቀይሯል።</string>
+    <string name="route_bt">ብሉቱዝ</string>
+    <string name="codec_dsd">DSD ፋይል. መተግበሪያው በ%1$d Hz ወደ ተራ 16-ቢት ድምጽ ይቀይረዋል። ስልኩ ዲኤስዲ በቀጥታ ማጫወት አይችልም።</string>
+    <string name="codec_dac_phone">ከተለወጠ በኋላ በስልኩ ወይም በጆሮ ማዳመጫዎች ይጫወታል። ከአሁን በኋላ ዲኤስዲ አይደለም።</string>
+    <string name="dsd_driver">የአሽከርካሪው ቋት በጣም ትንሽ ነው። ዲኤስዲ ሊንተባተብ ይችላል።</string>
+    <string name="codec_dac_usb">የዩኤስቢ DAC ተራ ባለ 16-ቢት ድምጽ ይቀበላል። DSD በቀጥታ አይቀበልም።</string>
+    <string name="codec_dac_bt">ብሉቱዝ ድምጹን ይጨመቃል. ከአሁን በኋላ DSD አይደለም እና ከፋይሉ ጋር አይመሳሰልም።</string>
+    <string name="codec_mqa">ፋይሉ MQA ይመስላል። አንድሮይድ ሊከፍተው አይችልም፣ ስለዚህ እንደ FLAC ወይም WAV ይጫወታል።</string>
     <string name="codec_phone">%1$s. The phone plays it directly.</string>
     <string name="codec_dsd_short">ዲኤስዲ ስልኩ በቀጥታ ማጫወት ስለማይችል መተግበሪያው ይቀይረዋል.</string>
     <string name="codec_unknown">%1$s. This format is not certain on the phone.</string>
-    <string name="queue_title">እ.ኤ.አ
-ወረፋ</string>
+    <string name="queue_title">ወረፋ</string>
     <string name="picked">Selected: %1$d</string>
-    <string name="state_empty">እ.ኤ.አ
-ትራክ የለም።</string>
-    <string name="state_loading">እ.ኤ.አ
-በመጫን ላይ</string>
-    <string name="state_playing">እ.ኤ.አ
-በመጫወት ላይ</string>
-    <string name="state_paused">እ.ኤ.አ
-ባለበት ቆሟል</string>
-    <string name="state_aac">እ.ኤ.አ
-ኤኤሲ</string>
-    <string name="state_dsd">እ.ኤ.አ
-ዲኤስዲ</string>
-    <string name="fault_dsd">እ.ኤ.አ
-የዲኤስዲ ፋይሉ ተጨምቆ ወይም ሊነበብ አይችልም።</string>
-    <string name="fault_title">እ.ኤ.አ
-መጫወት አልተቻለም፡- %1$s</string>
-    <string name="fault_open">እ.ኤ.አ
-ፋይሉ አይከፈትም.</string>
-    <string name="fault_decode">እ.ኤ.አ
-ተጫዋቹ ትራኩን ውድቅ አደረገው።</string>
-    <string name="fault_aac">እ.ኤ.አ
-የAAC ዲኮደር አልተሳካም።</string>
-    <string name="fault_start">እ.ኤ.አ
-ትራኩ ተዘጋጅቷል፣ ግን አልተጀመረም።</string>
+    <string name="state_empty">ትራክ የለም።</string>
+    <string name="state_loading">በመጫን ላይ</string>
+    <string name="state_playing">በመጫወት ላይ</string>
+    <string name="state_paused">ባለበት ቆሟል</string>
+    <string name="state_aac">ኤኤሲ</string>
+    <string name="state_dsd">ዲኤስዲ</string>
+    <string name="fault_dsd">የዲኤስዲ ፋይሉ ተጨምቆ ወይም ሊነበብ አይችልም።</string>
+    <string name="fault_title">መጫወት አልተቻለም፡- %1$s</string>
+    <string name="fault_open">ፋይሉ አይከፈትም.</string>
+    <string name="fault_decode">ተጫዋቹ ትራኩን ውድቅ አደረገው።</string>
+    <string name="fault_aac">የAAC ዲኮደር አልተሳካም።</string>
+    <string name="fault_start">ትራኩ ተዘጋጅቷል፣ ግን አልተጀመረም።</string>
     <string name="fault_read">ትራኩ ሊነበብ አይችልም።</string>
-    <string name="fault_gone">እ.ኤ.አ
-ፋይሉ ከአሁን በኋላ ሊከፈት አይችልም። ተንቀሳቅሷል ወይም ፈቃዱ ጊዜው አልፎበታል።</string>
-    <string name="fault_focus">እ.ኤ.አ
-ሌላ መተግበሪያ ድምፁን ይይዛል. መልሶ ማጫወት አልቆመም።</string>
-    <string name="cb_focus">እ.ኤ.አ
-ድምጹ ያልተሰጠበትን ጊዜ አሳይ</string>
-    <string name="fault_menu">እ.ኤ.አ
-የስህተት ምናሌ</string>
-    <string name="fault_drop">እ.ኤ.አ
-የተሰበረውን ትራክ ያስወግዱ</string>
-    <string name="fault_log">እ.ኤ.አ
-የቅርብ ጊዜ ስህተቶች</string>
-    <string name="fault_clear">እ.ኤ.አ
-ታሪክን አጽዳ</string>
-    <string name="fault_none">እ.ኤ.አ
-ምንም ስህተት አልተቀመጠም።</string>
-    <string name="fault_retry">እ.ኤ.አ
-እንደገና ይሞክሩ</string>
-    <string name="fault_hide">እ.ኤ.አ
-ዝጋ</string>
-    <string name="off_list">እ.ኤ.አ
-ከዝርዝሩ ውጪ። የመጫወቻ ትራክ በዚህ ማጣሪያ ውስጥ የለም።</string>
-    <string name="balance_right">እ.ኤ.አ
-ትክክል</string>
-    <string name="from_start">እ.ኤ.አ
-ከመጀመሪያው</string>
-    <string name="hold_mark">እ.ኤ.አ
-ቦታ አቆይ</string>
-    <string name="go_mark">እ.ኤ.አ
-ወደ ቦታው ይሂዱ</string>
+    <string name="fault_gone">ፋይሉ ከአሁን በኋላ ሊከፈት አይችልም። ተንቀሳቅሷል ወይም ፈቃዱ ጊዜው አልፎበታል።</string>
+    <string name="fault_focus">ሌላ መተግበሪያ ድምፁን ይይዛል. መልሶ ማጫወት አልቆመም።</string>
+    <string name="cb_focus">ድምጹ ያልተሰጠበትን ጊዜ አሳይ</string>
+    <string name="fault_menu">የስህተት ምናሌ</string>
+    <string name="fault_drop">የተሰበረውን ትራክ ያስወግዱ</string>
+    <string name="fault_log">የቅርብ ጊዜ ስህተቶች</string>
+    <string name="fault_clear">ታሪክን አጽዳ</string>
+    <string name="fault_none">ምንም ስህተት አልተቀመጠም።</string>
+    <string name="fault_retry">እንደገና ይሞክሩ</string>
+    <string name="fault_hide">ዝጋ</string>
+    <string name="off_list">ከዝርዝሩ ውጪ። የመጫወቻ ትራክ በዚህ ማጣሪያ ውስጥ የለም።</string>
+    <string name="balance_right">ትክክል</string>
+    <string name="from_start">ከመጀመሪያው</string>
+    <string name="hold_mark">ቦታ አቆይ</string>
+    <string name="go_mark">ወደ ቦታው ይሂዱ</string>
     <string name="mark_saved">ቦታ ተቀምጧል</string>
-    <string name="mark_missing">እ.ኤ.አ
-ምንም ቦታ አልተቀመጠም</string>
-    <string name="mark_back">እ.ኤ.አ
-ወደ ቦታው ተመለስ</string>
-    <string name="outro">እ.ኤ.አ
-መጨረሻውን ዝለል</string>
-    <string name="broken_track">እ.ኤ.አ
- %1$s መጫወት አልቻለም</string>
-    <string name="play_next">እ.ኤ.አ
-ቀጥሎ መልሶ ማጫወት ይጀምሩ</string>
-    <string name="move_end">እ.ኤ.አ
-እስከ መጨረሻው ድረስ</string>
-    <string name="keep_list">እ.ኤ.አ
-ዝርዝር አስቀምጥ</string>
-    <string name="bring_list">እ.ኤ.አ
-ዝርዝር አምጣ</string>
-    <string name="playlists">እ.ኤ.አ
-አጫዋች ዝርዝሮች</string>
-    <string name="pl_save">እ.ኤ.አ
-አጫዋች ዝርዝር ያስቀምጡ</string>
-    <string name="pl_open">እ.ኤ.አ
-አጫዋች ዝርዝር ክፈት</string>
-    <string name="pl_delete">እ.ኤ.አ
-አጫዋች ዝርዝር ሰርዝ</string>
-    <string name="pl_name">እ.ኤ.አ
-ስም</string>
-    <string name="pl_saved">እ.ኤ.አ
-አጫዋች ዝርዝር ተቀምጧል</string>
-    <string name="pl_opened">እ.ኤ.አ
-%1$d ትራኮች ታክለዋል። መልሶ ማጫወት በራሱ አይጀምርም።</string>
+    <string name="mark_missing">ምንም ቦታ አልተቀመጠም</string>
+    <string name="mark_back">ወደ ቦታው ተመለስ</string>
+    <string name="outro">መጨረሻውን ዝለል</string>
+    <string name="broken_track"> %1$s መጫወት አልቻለም</string>
+    <string name="play_next">ቀጥሎ መልሶ ማጫወት ይጀምሩ</string>
+    <string name="move_end">እስከ መጨረሻው ድረስ</string>
+    <string name="keep_list">ዝርዝር አስቀምጥ</string>
+    <string name="bring_list">ዝርዝር አምጣ</string>
+    <string name="playlists">አጫዋች ዝርዝሮች</string>
+    <string name="pl_save">አጫዋች ዝርዝር ያስቀምጡ</string>
+    <string name="pl_open">አጫዋች ዝርዝር ክፈት</string>
+    <string name="pl_delete">አጫዋች ዝርዝር ሰርዝ</string>
+    <string name="pl_name">ስም</string>
+    <string name="pl_saved">አጫዋች ዝርዝር ተቀምጧል</string>
+    <string name="pl_opened">%1$d ትራኮች ታክለዋል። መልሶ ማጫወት በራሱ አይጀምርም።</string>
     <string name="pl_removed">አጫዋች ዝርዝር ተሰርዟል።</string>
-    <string name="pl_empty">እ.ኤ.አ
-አጫዋች ዝርዝሮች የሉም</string>
-    <string name="pl_limit">እ.ኤ.አ
-ቀድሞውኑ 12 አጫዋች ዝርዝሮች አሉ።</string>
-    <string name="kept_done">እ.ኤ.አ
-ዝርዝር ተቀምጧል</string>
+    <string name="pl_empty">አጫዋች ዝርዝሮች የሉም</string>
+    <string name="pl_limit">ቀድሞውኑ 12 አጫዋች ዝርዝሮች አሉ።</string>
+    <string name="kept_done">ዝርዝር ተቀምጧል</string>
     <string name="brought">Added %1$d</string>
-    <string name="remain">እ.ኤ.አ
-የቀረውን ጊዜ አሳይ</string>
-    <string name="plays">እ.ኤ.አ
-ተውኔቶች: %1$d</string>
-    <string name="undo_clear">እ.ኤ.አ
-ግልጽ ቀልብስ</string>
-    <string name="intro">እ.ኤ.አ
-መግቢያን ዝለል</string>
-    <string name="detail">እ.ኤ.አ
-የእይታ ማሳያ ዝርዝር</string>
-    <string name="detail_low">እ.ኤ.አ
-ዝቅተኛ</string>
-    <string name="detail_mid">እ.ኤ.አ
-መደበኛ</string>
-    <string name="detail_high">እ.ኤ.አ
-ከፍተኛ</string>
-    <string name="sleep_left">እ.ኤ.አ
-በ%1$d ደቂቃ ውስጥ ይቆማል</string>
-    <string name="time_menu">እ.ኤ.አ
-ሰዓት ቆጣሪ</string>
-    <string name="cat_time">እ.ኤ.አ
-ሰዓት ቆጣሪ</string>
+    <string name="remain">የቀረውን ጊዜ አሳይ</string>
+    <string name="plays">ተውኔቶች: %1$d</string>
+    <string name="undo_clear">ግልጽ ቀልብስ</string>
+    <string name="intro">መግቢያን ዝለል</string>
+    <string name="detail">የእይታ ማሳያ ዝርዝር</string>
+    <string name="detail_low">ዝቅተኛ</string>
+    <string name="detail_mid">መደበኛ</string>
+    <string name="detail_high">ከፍተኛ</string>
+    <string name="sleep_left">በ%1$d ደቂቃ ውስጥ ይቆማል</string>
+    <string name="time_menu">ሰዓት ቆጣሪ</string>
+    <string name="cat_time">ሰዓት ቆጣሪ</string>
     <string name="sleep_15">15 ደቂቃዎች</string>
-    <string name="sleep_30">እ.ኤ.አ
-30 ደቂቃዎች</string>
-    <string name="sleep_60">እ.ኤ.አ
-60 ደቂቃዎች</string>
-    <string name="cb_sleep_end">እ.ኤ.አ
-በትራኩ መጨረሻ ላይ ያቁሙ</string>
-    <string name="cb_sleep_quiet">እ.ኤ.አ
-በመጨረሻዎቹ ሰከንዶች ውስጥ ድምጹን ይቀንሱ</string>
-    <string name="cat_fx">እ.ኤ.አ
-ሂደት</string>
-    <string name="process_menu">እ.ኤ.አ
-ሂደት</string>
-    <string name="cb_loud">እ.ኤ.አ
-ተራ ትራኮችን ከፍ ባለ ድምጽ ያድርጉ</string>
-    <string name="cb_loud_note">እ.ኤ.አ
-በርዕሱ ስር የውጤት ሰንሰለት አሳይ</string>
-    <string name="loud_off">እ.ኤ.አ
-ጠፍቷል</string>
-    <string name="loud_low">እ.ኤ.አ
-ብርሃን</string>
-    <string name="loud_mid">እ.ኤ.አ
-መካከለኛ</string>
-    <string name="loud_high">እ.ኤ.አ
-ጠንካራ</string>
-    <string name="fx_body">እ.ኤ.አ
-TarsosDSP GPL ነው እና አልተካተተም። ExoPlayer መልሶ ማጫወትን አይተካም፣ ስለዚህ አመጣጣኙ እና ዲኤስዲ ይቆያሉ። ደረጃው ሞገድ ቀድሞውኑ ከሚጠቀምበት ትንተና ይሰላል.</string>
-    <string name="analyze_menu">እ.ኤ.አ
-ትንተና</string>
-    <string name="cb_probe">እ.ኤ.አ
-ደረጃውን አሳይ</string>
+    <string name="sleep_30">30 ደቂቃዎች</string>
+    <string name="sleep_60">60 ደቂቃዎች</string>
+    <string name="cb_sleep_end">በትራኩ መጨረሻ ላይ ያቁሙ</string>
+    <string name="cb_sleep_quiet">በመጨረሻዎቹ ሰከንዶች ውስጥ ድምጹን ይቀንሱ</string>
+    <string name="cat_fx">ሂደት</string>
+    <string name="process_menu">ሂደት</string>
+    <string name="cb_loud">ተራ ትራኮችን ከፍ ባለ ድምጽ ያድርጉ</string>
+    <string name="cb_loud_note">በርዕሱ ስር የውጤት ሰንሰለት አሳይ</string>
+    <string name="loud_off">ጠፍቷል</string>
+    <string name="loud_low">ብርሃን</string>
+    <string name="loud_mid">መካከለኛ</string>
+    <string name="loud_high">ጠንካራ</string>
+    <string name="fx_body">TarsosDSP GPL ነው እና አልተካተተም። ExoPlayer መልሶ ማጫወትን አይተካም፣ ስለዚህ አመጣጣኙ እና ዲኤስዲ ይቆያሉ። ደረጃው ሞገድ ቀድሞውኑ ከሚጠቀምበት ትንተና ይሰላል.</string>
+    <string name="analyze_menu">ትንተና</string>
+    <string name="cb_probe">ደረጃውን አሳይ</string>
     <string name="cb_probe_hz">እንዲሁም ድግግሞሹን አሳይ</string>
-    <string name="probe_level">እ.ኤ.አ
-ደረጃ ብቻ</string>
-    <string name="probe_freq">እ.ኤ.አ
-ደረጃ እና ድግግሞሽ</string>
-    <string name="probe_db">እ.ኤ.አ
-ደረጃ %1$d ዲቢ</string>
-    <string name="probe_both">እ.ኤ.አ
-ደረጃ %1$d dB · %2$d Hz</string>
-    <string name="cb_spectrum">እ.ኤ.አ
-ስፔክትረም አሳይ፡ ዝቅተኛ፣ መካከለኛ፣ ከፍተኛ</string>
-    <string name="spectrum_menu">እ.ኤ.አ
-ስፔክትረም</string>
-    <string name="spectrum_line">እ.ኤ.አ
-ዝቅተኛ %1$d · መካከለኛ %2$d · ከፍተኛ %3$d · መሃል %4$d Hz</string>
-    <string name="jlayer_body">እ.ኤ.አ
-JLayer MP3 ን ብቻ ይፈታዋል እና ፋይሉን ለሁለተኛ ጊዜ ያነባል። ይህ ስፔክትረም ከመጫወቻው ኦዲዮ ነው የሚመጣው፣ ስለዚህ አመጣጣኙን ይሰማል።</string>
-    <string name="volume_menu">እ.ኤ.አ
-ድምጽ</string>
-    <string name="vol_25">እ.ኤ.አ
-25%</string>
-    <string name="vol_50">እ.ኤ.አ
-50%</string>
-    <string name="vol_75">እ.ኤ.አ
-75%</string>
-    <string name="vol_100">እ.ኤ.አ
-100%</string>
-    <string name="cb_vol_route">እ.ኤ.አ
-ለእያንዳንዱ የውጤት መጠን ያስታውሱ</string>
-    <string name="cb_speaker_soft">እ.ኤ.አ
-በድምጽ ማጉያው ላይ, ከግማሽ በታች ይቆዩ</string>
+    <string name="probe_level">ደረጃ ብቻ</string>
+    <string name="probe_freq">ደረጃ እና ድግግሞሽ</string>
+    <string name="probe_db">ደረጃ %1$d ዲቢ</string>
+    <string name="probe_both">ደረጃ %1$d dB · %2$d Hz</string>
+    <string name="cb_spectrum">ስፔክትረም አሳይ፡ ዝቅተኛ፣ መካከለኛ፣ ከፍተኛ</string>
+    <string name="spectrum_menu">ስፔክትረም</string>
+    <string name="spectrum_line">ዝቅተኛ %1$d · መካከለኛ %2$d · ከፍተኛ %3$d · መሃል %4$d Hz</string>
+    <string name="jlayer_body">JLayer MP3 ን ብቻ ይፈታዋል እና ፋይሉን ለሁለተኛ ጊዜ ያነባል። ይህ ስፔክትረም ከመጫወቻው ኦዲዮ ነው የሚመጣው፣ ስለዚህ አመጣጣኙን ይሰማል።</string>
+    <string name="volume_menu">ድምጽ</string>
+    <string name="vol_25">25%</string>
+    <string name="vol_50">50%</string>
+    <string name="vol_75">75%</string>
+    <string name="vol_100">100%</string>
+    <string name="cb_vol_route">ለእያንዳንዱ የውጤት መጠን ያስታውሱ</string>
+    <string name="cb_speaker_soft">በድምጽ ማጉያው ላይ, ከግማሽ በታች ይቆዩ</string>
     <string name="cb_hires">መጠኑን እና ጥልቀቱን አሳይ</string>
-    <string name="cb_lossless">እ.ኤ.አ
-የማይጠፉ ቅርጸቶችን ያወዳድሩ</string>
-    <string name="lossless_note">እ.ኤ.አ
-FLAC እና ALAC ኪሳራ የሌላቸው እና ከ WAV ያነሱ ናቸው። WAV ግልጽ ድምፅ እና ትልቅ ነው። DSD የተለየ አይነት ፋይል ነው እና እዚህ ተራ ድምጽ ይሆናል። MQA በአንድሮይድ ላይ አልተዘረጋም።</string>
-    <string name="cat_order">እ.ኤ.አ
-እዘዝ</string>
-    <string name="cat_gesture">እ.ኤ.አ
-የእጅ ምልክቶች</string>
-    <string name="cat_session">እ.ኤ.አ
-ክፍለ ጊዜ</string>
-    <string name="cat_energy">እ.ኤ.አ
-ኃይል</string>
-    <string name="energy_menu">እ.ኤ.አ
-የኃይል ምናሌ</string>
-    <string name="energy_note">እ.ኤ.አ
-ሁሉም ጠፍቷል። ረጅሙ ትራክ በሚቀጥለው DSD ወይም AAC ዘፈን ላይ ተግባራዊ ይሆናል። ከሰዓቱ ቀጥሎ ያለው ባትሪ እና የቀዘቀዘው ቪዥዋል ከ20 በመቶ በታች የሚጀምሩት እርስዎ ካረጋገጡዋቸው ብቻ ነው።</string>
-    <string name="cb_long">እ.ኤ.አ
-ረጅም ትራክ፣ ወደ 500 ሚሴ፣ ለዲኤስዲ እና ለኤኤሲ</string>
-    <string name="cb_show_bat">እ.ኤ.አ
-ባትሪውን በጊዜው ያሳዩ</string>
-    <string name="cb_save_draw">እ.ኤ.አ
-ከ 20 በመቶው ባትሪ በታች፣ ምስላዊ ማሳያውን ያቁሙ</string>
-    <string name="cb_smooth">እ.ኤ.አ
-የምናሌ ረድፎች ይበልጥ በተቀላጠፈ ሁኔታ ይገባሉ።</string>
-    <string name="cb_trim">እ.ኤ.አ
-ከዲኤስዲ በኋላ፣ ጥቅም ላይ ያልዋለ ማህደረ ትውስታን ይልቀቁ</string>
-    <string name="cat_guard">እ.ኤ.አ
-ደህንነት</string>
-    <string name="guard_menu">እ.ኤ.አ
-የደህንነት ምናሌ</string>
+    <string name="cb_lossless">የማይጠፉ ቅርጸቶችን ያወዳድሩ</string>
+    <string name="lossless_note">FLAC እና ALAC ኪሳራ የሌላቸው እና ከ WAV ያነሱ ናቸው። WAV ግልጽ ድምፅ እና ትልቅ ነው። DSD የተለየ አይነት ፋይል ነው እና እዚህ ተራ ድምጽ ይሆናል። MQA በአንድሮይድ ላይ አልተዘረጋም።</string>
+    <string name="cat_order">እዘዝ</string>
+    <string name="cat_gesture">የእጅ ምልክቶች</string>
+    <string name="cat_session">ክፍለ ጊዜ</string>
+    <string name="cat_energy">ኃይል</string>
+    <string name="energy_menu">የኃይል ምናሌ</string>
+    <string name="energy_note">ሁሉም ጠፍቷል። ረጅሙ ትራክ በሚቀጥለው DSD ወይም AAC ዘፈን ላይ ተግባራዊ ይሆናል። ከሰዓቱ ቀጥሎ ያለው ባትሪ እና የቀዘቀዘው ቪዥዋል ከ20 በመቶ በታች የሚጀምሩት እርስዎ ካረጋገጡዋቸው ብቻ ነው።</string>
+    <string name="cb_long">ረጅም ትራክ፣ ወደ 500 ሚሴ፣ ለዲኤስዲ እና ለኤኤሲ</string>
+    <string name="cb_show_bat">ባትሪውን በጊዜው ያሳዩ</string>
+    <string name="cb_save_draw">ከ 20 በመቶው ባትሪ በታች፣ ምስላዊ ማሳያውን ያቁሙ</string>
+    <string name="cb_smooth">የምናሌ ረድፎች ይበልጥ በተቀላጠፈ ሁኔታ ይገባሉ።</string>
+    <string name="cb_trim">ከዲኤስዲ በኋላ፣ ጥቅም ላይ ያልዋለ ማህደረ ትውስታን ይልቀቁ</string>
+    <string name="cat_guard">ደህንነት</string>
+    <string name="guard_menu">የደህንነት ምናሌ</string>
     <string name="guard_note">ሁሉም ጠፍቷል። ይድገሙት እና ውዝፍ ቧንቧዎችን ችላ ማለት ይችላሉ። መጨረሻው የሚያሳየው ከርዕሱ ቀጥሎ ካረጋገጡት ብቻ ነው።</string>
-    <string name="cb_lock_repeat">እ.ኤ.አ
-የመድገም አዝራሩን ቆልፍ</string>
-    <string name="cb_lock_shuffle">እ.ኤ.አ
-የሹፌር አዝራሩን ቆልፍ</string>
-    <string name="cb_show_ext">እ.ኤ.አ
-ከርዕሱ ቀጥሎ ያለውን መጨረሻ አሳይ</string>
-    <string name="cat_find">እ.ኤ.አ
-ፈልግ</string>
-    <string name="find_menu">እ.ኤ.አ
-የፍለጋ ምናሌ</string>
-    <string name="find_note">እ.ኤ.አ
-ሁሉም ጠፍቷል። ፍለጋ ጽሑፉን በየትኛውም ቦታ ያገኛል እና ዋና ዋና ነገሮችን ችላ ይላል። ልክ እንደ መጀመሪያው ያሸንፋል። ምልክቶችን ችላ ማለት እና አዲሱ ትዕዛዝ የሚጀምረው እርስዎ ካረጋገጡ ብቻ ነው። ከዚያ የትራክ ቆጠራው ምን ያህል ረድፎች እንደሚዛመዱ ያሳያል።</string>
-    <string name="cb_seek_case">እ.ኤ.አ
-ግጥሚያ ካፒታል</string>
-    <string name="cb_seek_start">እ.ኤ.አ
-ርዕሱ በዚህ መንገድ ከጀመረ ብቻ ነው።</string>
-    <string name="cb_seek_exact">እ.ኤ.አ
-ሙሉውን ርዕስ ብቻ</string>
-    <string name="cb_seek_fold">እ.ኤ.አ
-ዘዬዎችን ችላ በል</string>
-    <string name="cb_seek_rank">እ.ኤ.አ
-ከመጀመሪያው መነሳት ግጥሚያዎች</string>
-    <string name="cat_genre">እ.ኤ.አ
-ዘውግ</string>
-    <string name="genre_menu">እ.ኤ.አ
-የዘውግ ምናሌ</string>
-    <string name="genre_note">እ.ኤ.አ
-ሁሉም ጠፍቷል። FLAC አስቀድሞ ተጫውቷል። በርዕሱ ውስጥ ያለው FLAC እና ዘውግ ብቻ ዝርዝሩን ያጣሩታል። የመጫወቻው ትራክ ይቀራል። ዘውጉ፣ መሳሪያው፣ የመለያው ርዕስ እና አታሚው ከኮዴክ ቀጥሎ የሚያሳዩት እርስዎ ካረጋገጡዋቸው ብቻ ነው። በዝርዝሩ ውስጥ ያለው ስም አይለወጥም.</string>
-    <string name="cb_only_flac">እ.ኤ.አ
-የ FLAC ፋይሎች ብቻ</string>
+    <string name="cb_lock_repeat">የመድገም አዝራሩን ቆልፍ</string>
+    <string name="cb_lock_shuffle">የሹፌር አዝራሩን ቆልፍ</string>
+    <string name="cb_show_ext">ከርዕሱ ቀጥሎ ያለውን መጨረሻ አሳይ</string>
+    <string name="cat_find">ፈልግ</string>
+    <string name="find_menu">የፍለጋ ምናሌ</string>
+    <string name="find_note">ሁሉም ጠፍቷል። ፍለጋ ጽሑፉን በየትኛውም ቦታ ያገኛል እና ዋና ዋና ነገሮችን ችላ ይላል። ልክ እንደ መጀመሪያው ያሸንፋል። ምልክቶችን ችላ ማለት እና አዲሱ ትዕዛዝ የሚጀምረው እርስዎ ካረጋገጡ ብቻ ነው። ከዚያ የትራክ ቆጠራው ምን ያህል ረድፎች እንደሚዛመዱ ያሳያል።</string>
+    <string name="cb_seek_case">ግጥሚያ ካፒታል</string>
+    <string name="cb_seek_start">ርዕሱ በዚህ መንገድ ከጀመረ ብቻ ነው።</string>
+    <string name="cb_seek_exact">ሙሉውን ርዕስ ብቻ</string>
+    <string name="cb_seek_fold">ዘዬዎችን ችላ በል</string>
+    <string name="cb_seek_rank">ከመጀመሪያው መነሳት ግጥሚያዎች</string>
+    <string name="cat_genre">ዘውግ</string>
+    <string name="genre_menu">የዘውግ ምናሌ</string>
+    <string name="genre_note">ሁሉም ጠፍቷል። FLAC አስቀድሞ ተጫውቷል። በርዕሱ ውስጥ ያለው FLAC እና ዘውግ ብቻ ዝርዝሩን ያጣሩታል። የመጫወቻው ትራክ ይቀራል። ዘውጉ፣ መሳሪያው፣ የመለያው ርዕስ እና አታሚው ከኮዴክ ቀጥሎ የሚያሳዩት እርስዎ ካረጋገጡዋቸው ብቻ ነው። በዝርዝሩ ውስጥ ያለው ስም አይለወጥም.</string>
+    <string name="cb_only_flac">የ FLAC ፋይሎች ብቻ</string>
     <string name="cb_genre_only">ዘውግ ያላቸው ርዕሶች ብቻ</string>
-    <string name="cb_show_genre">እ.ኤ.አ
-የትራክ ዘውግ አሳይ</string>
-    <string name="cb_show_title">እ.ኤ.አ
-ርዕሱን ከመለያው አሳይ</string>
-    <string name="cb_show_pub">እ.ኤ.አ
-አሳታሚውን አሳይ</string>
-    <string name="cat_end">እ.ኤ.አ
-መጨረሻ</string>
-    <string name="cat_driver">እ.ኤ.አ
-ሹፌር</string>
-    <string name="driver_note">እ.ኤ.አ
-ሁሉም ጠፍቷል። የዲኤስዲ ቋት ወደ 80 ሚሴ ያህል ይቆያል። አንዱን እስክታረጋግጥ ድረስ ምንም ነገር አይለወጥም።</string>
-    <string name="cb_driver_note">እ.ኤ.አ
-ሹፌሩ ድምጹን ስንት ሚሊሰከንዶች እንደሚይዝ አሳይ</string>
-    <string name="cb_dsd_hold">እ.ኤ.አ
-የአሽከርካሪው ቋት በጣም ትንሽ ከሆነ የዲኤስዲ ዱካውን ይዝለሉት።</string>
-    <string name="cb_spatial_off">እ.ኤ.አ
-የቦታ ድምጽን ከቀጣዩ ትራክ ያጥፉት</string>
-    <string name="driver_menu">እ.ኤ.አ
-የአሽከርካሪዎች ምናሌ</string>
-    <string name="dsd_kept">እ.ኤ.አ
-አሽከርካሪው ከመስማትዎ በፊት ድምጹን ለ%1$d ms ይይዛል።</string>
-    <string name="end_menu">እ.ኤ.አ
-የመጨረሻ ምናሌ</string>
-    <string name="end_note">እ.ኤ.አ
-ሁሉም ጠፍቷል። ዝርዝሩ አሁንም በመጨረሻው ትራክ ላይ ይቆማል። ማስታወቂያው መልእክት ብቻ ነው የሚያሳየው። መመለስ ምርጫውን ወደ መጀመሪያው ትራክ ያንቀሳቅሰዋል እና አይጀምርም። ዳግም ማጫወት ከመጀመሪያው ትራክ እንደገና ይጀምራል፣ እና ቢያንስ ሁለት ሲሆኑ ብቻ።</string>
-    <string name="cb_end_note">እ.ኤ.አ
-ዝርዝሩ ሲያልቅ ይናገሩ</string>
-    <string name="cb_end_rewind">እ.ኤ.አ
-ወደ መጀመሪያው ትራክ ተመለስ</string>
+    <string name="cb_show_genre">የትራክ ዘውግ አሳይ</string>
+    <string name="cb_show_title">ርዕሱን ከመለያው አሳይ</string>
+    <string name="cb_show_pub">አሳታሚውን አሳይ</string>
+    <string name="cat_end">መጨረሻ</string>
+    <string name="cat_driver">ሹፌር</string>
+    <string name="driver_note">ሁሉም ጠፍቷል። የዲኤስዲ ቋት ወደ 80 ሚሴ ያህል ይቆያል። አንዱን እስክታረጋግጥ ድረስ ምንም ነገር አይለወጥም።</string>
+    <string name="cb_driver_note">ሹፌሩ ድምጹን ስንት ሚሊሰከንዶች እንደሚይዝ አሳይ</string>
+    <string name="cb_dsd_hold">የአሽከርካሪው ቋት በጣም ትንሽ ከሆነ የዲኤስዲ ዱካውን ይዝለሉት።</string>
+    <string name="cb_spatial_off">የቦታ ድምጽን ከቀጣዩ ትራክ ያጥፉት</string>
+    <string name="driver_menu">የአሽከርካሪዎች ምናሌ</string>
+    <string name="dsd_kept">አሽከርካሪው ከመስማትዎ በፊት ድምጹን ለ%1$d ms ይይዛል።</string>
+    <string name="end_menu">የመጨረሻ ምናሌ</string>
+    <string name="end_note">ሁሉም ጠፍቷል። ዝርዝሩ አሁንም በመጨረሻው ትራክ ላይ ይቆማል። ማስታወቂያው መልእክት ብቻ ነው የሚያሳየው። መመለስ ምርጫውን ወደ መጀመሪያው ትራክ ያንቀሳቅሰዋል እና አይጀምርም። ዳግም ማጫወት ከመጀመሪያው ትራክ እንደገና ይጀምራል፣ እና ቢያንስ ሁለት ሲሆኑ ብቻ።</string>
+    <string name="cb_end_note">ዝርዝሩ ሲያልቅ ይናገሩ</string>
+    <string name="cb_end_rewind">ወደ መጀመሪያው ትራክ ተመለስ</string>
     <string name="cb_end_again">ከመጀመሪያው ጀምሮ ዝርዝሩን እንደገና አጫውት።</string>
-    <string name="end_done">እ.ኤ.አ
-ዝርዝሩ አልቋል</string>
-    <string name="form_bad">እ.ኤ.አ
-ጽሑፉ ባዶ፣ በጣም ረጅም ነው ወይም አዲስ መስመር አለው።</string>
-    <string name="form_long">እ.ኤ.አ
-ጽሑፉ በጣም ረጅም ነው።</string>
-    <string name="form_empty">እ.ኤ.አ
-ስም ጻፍ</string>
-    <string name="form_mark">እ.ኤ.አ
-ፊደሎችን፣ አሃዞችን እና ቀላል ምልክቶችን ተጠቀም</string>
-    <string name="session_menu">እ.ኤ.አ
-የክፍለ ጊዜ ምናሌ</string>
-    <string name="session_note">እ.ኤ.አ
-ሁሉም ጠፍቷል። ሞኖ፣ ንዝረት እና ትልቁ ጊዜ የሚጀምሩት ካበራሃቸው ብቻ ነው።</string>
-    <string name="cb_mono">እ.ኤ.አ
-ሞኖ፣ ሁለቱም ጆሮዎች አንድ ናቸው።</string>
-    <string name="cb_haptic">እ.ኤ.አ
-ዘፈኑ ሲቀየር አጭር ንዝረት</string>
-    <string name="cb_large_time">እ.ኤ.አ
-በርዕሱ ስር ትልቅ ጊዜ</string>
-    <string name="cb_pace">እ.ኤ.አ
-ኮድ መፍታት ጊዜ ይለኩ።</string>
-    <string name="pace_note">እ.ኤ.አ
-AudioTrack 200 ms በ 16-ቢት እንጂ 500 አይደለም ይይዛል። ሊን በትንሹ በእጥፍ ይቆያል። ሲለካ መስመሩ ሲፒዩ እና ባትሪ ያሳያል፣ ቢበዛ በ500 ሚሴ። ጠፍቷል፣ ሁለቱም አይነበቡም።</string>
-    <string name="cb_wave_tap">እ.ኤ.አ
-ለአፍታ ለማቆም ወይም ለማጫወት ምስሉን ይንኩ።</string>
-    <string name="cb_wave_swipe">እ.ኤ.አ
-ምስላዊ ማድረጊያውን ያንሸራትቱ፡ ወደ ግራ ቀጥሎ፣ ወደ ቀኝ ወደ ኋላ</string>
-    <string name="cb_wave_double">እ.ኤ.አ
-ኮከቡን ለመቀየር ምስላዊ ማድረጊያውን ሁለቴ መታ ያድርጉ</string>
+    <string name="end_done">ዝርዝሩ አልቋል</string>
+    <string name="form_bad">ጽሑፉ ባዶ፣ በጣም ረጅም ነው ወይም አዲስ መስመር አለው።</string>
+    <string name="form_long">ጽሑፉ በጣም ረጅም ነው።</string>
+    <string name="form_empty">ስም ጻፍ</string>
+    <string name="form_mark">ፊደሎችን፣ አሃዞችን እና ቀላል ምልክቶችን ተጠቀም</string>
+    <string name="session_menu">የክፍለ ጊዜ ምናሌ</string>
+    <string name="session_note">ሁሉም ጠፍቷል። ሞኖ፣ ንዝረት እና ትልቁ ጊዜ የሚጀምሩት ካበራሃቸው ብቻ ነው።</string>
+    <string name="cb_mono">ሞኖ፣ ሁለቱም ጆሮዎች አንድ ናቸው።</string>
+    <string name="cb_haptic">ዘፈኑ ሲቀየር አጭር ንዝረት</string>
+    <string name="cb_large_time">በርዕሱ ስር ትልቅ ጊዜ</string>
+    <string name="cb_pace">ኮድ መፍታት ጊዜ ይለኩ።</string>
+    <string name="pace_note">AudioTrack 200 ms በ 16-ቢት እንጂ 500 አይደለም ይይዛል። ሊን በትንሹ በእጥፍ ይቆያል። ሲለካ መስመሩ ሲፒዩ እና ባትሪ ያሳያል፣ ቢበዛ በ500 ሚሴ። ጠፍቷል፣ ሁለቱም አይነበቡም።</string>
+    <string name="cb_wave_tap">ለአፍታ ለማቆም ወይም ለማጫወት ምስሉን ይንኩ።</string>
+    <string name="cb_wave_swipe">ምስላዊ ማድረጊያውን ያንሸራትቱ፡ ወደ ግራ ቀጥሎ፣ ወደ ቀኝ ወደ ኋላ</string>
+    <string name="cb_wave_double">ኮከቡን ለመቀየር ምስላዊ ማድረጊያውን ሁለቴ መታ ያድርጉ</string>
     <string name="cb_wave_hold">ዕልባቱን ለማስቀመጥ ምስሉን ይያዙ</string>
-    <string name="cb_wave_volume">እ.ኤ.አ
-ድምጽ ለማግኘት ምስሉን ወደ ላይ ወይም ወደ ታች ያንሸራትቱ</string>
-    <string name="cb_wave_two">እ.ኤ.አ
-በምስል ማሳያው ላይ ሁለት ጣቶች ትራክን ይዝለሉ</string>
-    <string name="phrase_pause">እ.ኤ.አ
-ለአፍታ ለማቆም፣ ለመዝለል ባዶ</string>
-    <string name="phrase_play">እ.ኤ.አ
-ለጨዋታ ሀረግ</string>
-    <string name="phrase_next">እ.ኤ.አ
-ለቀጣዩ ትራክ ሀረግ</string>
-    <string name="phrase_prev">እ.ኤ.አ
-ለኋላ ያለው ሐረግ</string>
-    <string name="voice_phrases">እ.ኤ.አ
-የእርስዎ ሐረጎች</string>
-    <string name="voice_timeout">እ.ኤ.አ
-በቂ አልሰማሁም። እንደገና ንገረው።</string>
-    <string name="voice_busy">እ.ኤ.አ
-እውቅና ስራ በዝቶበታል። እንደገና ይሞክሩ።</string>
-    <string name="cb_skip_toast">እ.ኤ.አ
-ንርእሶም ንዘለዎም ንርእሶም ንነግሮ</string>
-    <string name="cb_title_copy">እ.ኤ.አ
-ርዕሱን ለመቅዳት በረጅሙ ተጫን</string>
-    <string name="cb_soft">እ.ኤ.አ
-ለስላሳ ገጽታ፣ አሁንም ጨለማ</string>
-    <string name="cb_dark">እ.ኤ.አ
-ጨለማ ሁነታ</string>
-    <string name="cb_lean_buffer">እ.ኤ.አ
-ለAAC እና DSD አጭር ቋት። MP3 እንዳለ ይቆያል</string>
-    <string name="cb_voice">እ.ኤ.አ
-አንድ የድምጽ ትዕዛዝ ፍቀድ</string>
+    <string name="cb_wave_volume">ድምጽ ለማግኘት ምስሉን ወደ ላይ ወይም ወደ ታች ያንሸራትቱ</string>
+    <string name="cb_wave_two">በምስል ማሳያው ላይ ሁለት ጣቶች ትራክን ይዝለሉ</string>
+    <string name="phrase_pause">ለአፍታ ለማቆም፣ ለመዝለል ባዶ</string>
+    <string name="phrase_play">ለጨዋታ ሀረግ</string>
+    <string name="phrase_next">ለቀጣዩ ትራክ ሀረግ</string>
+    <string name="phrase_prev">ለኋላ ያለው ሐረግ</string>
+    <string name="voice_phrases">የእርስዎ ሐረጎች</string>
+    <string name="voice_timeout">በቂ አልሰማሁም። እንደገና ንገረው።</string>
+    <string name="voice_busy">እውቅና ስራ በዝቶበታል። እንደገና ይሞክሩ።</string>
+    <string name="cb_skip_toast">ንርእሶም ንዘለዎም ንርእሶም ንነግሮ</string>
+    <string name="cb_title_copy">ርዕሱን ለመቅዳት በረጅሙ ተጫን</string>
+    <string name="cb_soft">ለስላሳ ገጽታ፣ አሁንም ጨለማ</string>
+    <string name="cb_dark">ጨለማ ሁነታ</string>
+    <string name="cb_lean_buffer">ለAAC እና DSD አጭር ቋት። MP3 እንዳለ ይቆያል</string>
+    <string name="cb_voice">አንድ የድምጽ ትዕዛዝ ፍቀድ</string>
     <string name="cb_voice_gesture">አንድ አጭር ድምፅ ባለበት ቆመ ወይም ይጫወታል። ሁለት ድምፆች ወደ ቀጣዩ ትራክ ይዝለሉ</string>
-    <string name="voice_gesture_note">እ.ኤ.አ
-የድምጽ ምልክቱ መለየት አይጀምርም። አጭር ድምፅ ይለካል እና ሲወጡ ይቆማል።</string>
-    <string name="cb_battery">እ.ኤ.አ
-ከ15 በመቶ በታች የድምፅ ምልክት ረዘም ያለ ጊዜ ይጠብቃል። ሙዚቃ ይቆያል</string>
-    <string name="battery_note">እ.ኤ.አ
-ጠፍቷል፣ ድምፁ እንዳለ ይቆያል። ከ15 በመቶ በታች እና ባትሪ እየሞላ አይደለም፣የድምፅ ምልክት የሚለካው ብዙ ጊዜ ነው።</string>
-    <string name="cb_note_actions">እ.ኤ.አ
-ማሳወቂያው ወደ ኋላ፣ ለአፍታ አቁም እና ቀጣይ አለው።</string>
-    <string name="voice_listen">እ.ኤ.አ
-ለትእዛዝ ያዳምጡ</string>
-    <string name="voice_off">እ.ኤ.አ
-የድምጽ ትዕዛዝ ጠፍቷል</string>
-    <string name="voice_miss">እ.ኤ.አ
-አልተረዳም። ለአፍታ አቁም፣ ተጫወት፣ ቀጣይ ወይም ቀዳሚ በል።</string>
-    <string name="gesture_menu">እ.ኤ.አ
-የእጅ ምልክት ምናሌ</string>
-    <string name="gesture_lib">እ.ኤ.አ
-የእጅ ምልክቶች የስልክ መፈለጊያውን ይጠቀማሉ። የቅርጽ ቤተ-መጽሐፍት መተግበሪያውን የበለጠ ክብደት እንዲኖረው ያደርገዋል እና መዝለሉን ፈጣን አያደርገውም።</string>
-    <string name="voice_pace">እ.ኤ.አ
-ዝምታውን ሳይጠብቅ ቃሉን እንደሰማ እውቅና ይቆማል።</string>
-    <string name="cb_unique">እ.ኤ.አ
-በዝርዝሩ ውስጥ አስቀድሞ ርዕስ አትጨምር</string>
-    <string name="cb_halt">እ.ኤ.አ
-ከአሁኑ ዘፈን በኋላ አቁም</string>
-    <string name="cb_sort_restart">እ.ኤ.አ
-ከተደረደሩ በኋላ, ከመጀመሪያው ይጀምሩ</string>
-    <string name="order_menu">እ.ኤ.አ
-የትእዛዝ ምናሌ</string>
-    <string name="menu_sort">እ.ኤ.አ
-በስም ደርድር</string>
+    <string name="voice_gesture_note">የድምጽ ምልክቱ መለየት አይጀምርም። አጭር ድምፅ ይለካል እና ሲወጡ ይቆማል።</string>
+    <string name="cb_battery">ከ15 በመቶ በታች የድምፅ ምልክት ረዘም ያለ ጊዜ ይጠብቃል። ሙዚቃ ይቆያል</string>
+    <string name="battery_note">ጠፍቷል፣ ድምፁ እንዳለ ይቆያል። ከ15 በመቶ በታች እና ባትሪ እየሞላ አይደለም፣የድምፅ ምልክት የሚለካው ብዙ ጊዜ ነው።</string>
+    <string name="cb_note_actions">ማሳወቂያው ወደ ኋላ፣ ለአፍታ አቁም እና ቀጣይ አለው።</string>
+    <string name="voice_listen">ለትእዛዝ ያዳምጡ</string>
+    <string name="voice_off">የድምጽ ትዕዛዝ ጠፍቷል</string>
+    <string name="voice_miss">አልተረዳም። ለአፍታ አቁም፣ ተጫወት፣ ቀጣይ ወይም ቀዳሚ በል።</string>
+    <string name="gesture_menu">የእጅ ምልክት ምናሌ</string>
+    <string name="gesture_lib">የእጅ ምልክቶች የስልክ መፈለጊያውን ይጠቀማሉ። የቅርጽ ቤተ-መጽሐፍት መተግበሪያውን የበለጠ ክብደት እንዲኖረው ያደርገዋል እና መዝለሉን ፈጣን አያደርገውም።</string>
+    <string name="voice_pace">ዝምታውን ሳይጠብቅ ቃሉን እንደሰማ እውቅና ይቆማል።</string>
+    <string name="cb_unique">በዝርዝሩ ውስጥ አስቀድሞ ርዕስ አትጨምር</string>
+    <string name="cb_halt">ከአሁኑ ዘፈን በኋላ አቁም</string>
+    <string name="cb_sort_restart">ከተደረደሩ በኋላ, ከመጀመሪያው ይጀምሩ</string>
+    <string name="order_menu">የትእዛዝ ምናሌ</string>
+    <string name="menu_sort">በስም ደርድር</string>
     <string name="menu_reverse">ዝርዝሩን ገልብጥ</string>
-    <string name="menu_dedupe">እ.ኤ.አ
-ተደጋጋሚ ርዕሶችን አስወግድ</string>
-    <string name="menu_halt">እ.ኤ.አ
-ከዚህ ዘፈን በኋላ አቁም</string>
-    <string name="hires_line">እ.ኤ.አ
- %1$d Hz · %2$d ቢት</string>
-    <string name="hires_rate">እ.ኤ.አ
- %1$d Hz</string>
-    <string name="hires_mark">እ.ኤ.አ
-ሃይ-ረስ</string>
-    <string name="resume">እ.ኤ.አ
-ካቆሙበት ይቀጥሉ</string>
-    <string name="jump_back">እ.ኤ.አ
-ወደ ኋላ 10 ሰከንዶች</string>
-    <string name="jump_fwd">እ.ኤ.አ
-ወደፊት 10 ሰከንዶች</string>
-    <string name="all">እ.ኤ.አ
-ሁሉም</string>
-    <string name="only_fav">እ.ኤ.አ
-ተወዳጆች ብቻ</string>
-    <string name="version_label">እ.ኤ.አ
-ስሪት 1.8.6</string>
-    <string name="fav">እ.ኤ.አ
-ተወዳጅ</string>
-    <string name="unfav">እ.ኤ.አ
-ያልተወደደ</string>
-    <string name="color">እ.ኤ.አ
-ቀለም</string>
-    <string name="color_silver">እ.ኤ.አ
-ብር</string>
+    <string name="menu_dedupe">ተደጋጋሚ ርዕሶችን አስወግድ</string>
+    <string name="menu_halt">ከዚህ ዘፈን በኋላ አቁም</string>
+    <string name="hires_line"> %1$d Hz · %2$d ቢት</string>
+    <string name="hires_rate"> %1$d Hz</string>
+    <string name="hires_mark">ሃይ-ረስ</string>
+    <string name="resume">ካቆሙበት ይቀጥሉ</string>
+    <string name="jump_back">ወደ ኋላ 10 ሰከንዶች</string>
+    <string name="jump_fwd">ወደፊት 10 ሰከንዶች</string>
+    <string name="all">ሁሉም</string>
+    <string name="only_fav">ተወዳጆች ብቻ</string>
+    <string name="version_label">ስሪት 1.8.6</string>
+    <string name="fav">ተወዳጅ</string>
+    <string name="unfav">ያልተወደደ</string>
+    <string name="color">ቀለም</string>
+    <string name="color_silver">ብር</string>
     <string name="color_mist">ጭጋግ</string>
-    <string name="color_amber">እ.ኤ.አ
-አምበር</string>
-    <string name="color_teal">እ.ኤ.አ
-ሻይ</string>
-    <string name="color_rose">እ.ኤ.አ
-ሮዝ</string>
-    <string name="color_blue">እ.ኤ.አ
-ሰማያዊ</string>
-    <string name="repeat_off">እ.ኤ.አ
-\n ጠፍቷል ይድገሙት</string>
-    <string name="repeat_all">እ.ኤ.አ
-የ\n ወረፋ ይድገሙ</string>
-    <string name="repeat_one">እ.ኤ.አ
-\n ትራክን ይድገሙት</string>
-    <string name="repeat_list">እ.ኤ.አ
-ወረፋ</string>
-    <string name="repeat_track">እ.ኤ.አ
-ተከታተል።</string>
-    <string name="capture_body">እ.ኤ.አ
-ሙዚቃው በስክሪኑ ላይ መሳል እንዲችል አንድሮይድ ማይክሮፎኑን ይጠይቃል። ምንም ነገር አልተመዘገበም እና ምንም ነገር ከስልኩ አይወጣም.</string>
-    <string name="eq">እ.ኤ.አ
-አመጣጣኝ</string>
-    <string name="eq_off">እ.ኤ.አ
-አመጣጣኝ ጠፍቷል። ድምፁ ሳይለወጥ ይቆያል.</string>
-    <string name="eq_need">እ.ኤ.አ
-ትራክን መልሶ ማጫወት ይጀምሩ፣ ከዚያ ባንዶቹን ያስተካክሉ።</string>
-    <string name="eq_missing">እ.ኤ.አ
-ይህ ስልክ ምንም አመጣጣኝ የለውም። ሙዚቃው እንደተለመደው ይቆያል።</string>
-    <string name="bass">እ.ኤ.አ
-ባስ</string>
+    <string name="color_amber">አምበር</string>
+    <string name="color_teal">ሻይ</string>
+    <string name="color_rose">ሮዝ</string>
+    <string name="color_blue">ሰማያዊ</string>
+    <string name="repeat_off">\n ጠፍቷል ይድገሙት</string>
+    <string name="repeat_all">የ\n ወረፋ ይድገሙ</string>
+    <string name="repeat_one">\n ትራክን ይድገሙት</string>
+    <string name="repeat_list">ወረፋ</string>
+    <string name="repeat_track">ተከታተል።</string>
+    <string name="capture_body">ሙዚቃው በስክሪኑ ላይ መሳል እንዲችል አንድሮይድ ማይክሮፎኑን ይጠይቃል። ምንም ነገር አልተመዘገበም እና ምንም ነገር ከስልኩ አይወጣም.</string>
+    <string name="eq">አመጣጣኝ</string>
+    <string name="eq_off">አመጣጣኝ ጠፍቷል። ድምፁ ሳይለወጥ ይቆያል.</string>
+    <string name="eq_need">ትራክን መልሶ ማጫወት ይጀምሩ፣ ከዚያ ባንዶቹን ያስተካክሉ።</string>
+    <string name="eq_missing">ይህ ስልክ ምንም አመጣጣኝ የለውም። ሙዚቃው እንደተለመደው ይቆያል።</string>
+    <string name="bass">ባስ</string>
     <string name="space">ክፍተት</string>
-    <string name="echo">እ.ኤ.አ
-አስተጋባ</string>
-    <string name="echo_off">እ.ኤ.አ
-ማሚቶ የለም።</string>
-    <string name="echo_small">እ.ኤ.አ
-ትንሽ ክፍል</string>
-    <string name="echo_medium">እ.ኤ.አ
-መካከለኛ ክፍል</string>
-    <string name="echo_large">እ.ኤ.አ
-ትልቅ ክፍል</string>
-    <string name="echo_hall">እ.ኤ.አ
-አዳራሽ</string>
-    <string name="preset_flat">እ.ኤ.አ
-ጠፍጣፋ</string>
-    <string name="preset_pop">እ.ኤ.አ
-ፖፕ</string>
-    <string name="preset_rock">እ.ኤ.አ
-ሮክ</string>
-    <string name="preset_jazz">እ.ኤ.አ
-ጃዝ</string>
-    <string name="preset_dance">እ.ኤ.አ
-ዳንስ</string>
-    <string name="preset_vocal">እ.ኤ.አ
-ድምፃዊ</string>
-    <string name="preset_classic">እ.ኤ.አ
-ክላሲካል</string>
-    <string name="preset_bass">እ.ኤ.አ
-ባስ</string>
-    <string name="preset_treble">እ.ኤ.አ
-ትሬብል</string>
+    <string name="echo">አስተጋባ</string>
+    <string name="echo_off">ማሚቶ የለም።</string>
+    <string name="echo_small">ትንሽ ክፍል</string>
+    <string name="echo_medium">መካከለኛ ክፍል</string>
+    <string name="echo_large">ትልቅ ክፍል</string>
+    <string name="echo_hall">አዳራሽ</string>
+    <string name="preset_flat">ጠፍጣፋ</string>
+    <string name="preset_pop">ፖፕ</string>
+    <string name="preset_rock">ሮክ</string>
+    <string name="preset_jazz">ጃዝ</string>
+    <string name="preset_dance">ዳንስ</string>
+    <string name="preset_vocal">ድምፃዊ</string>
+    <string name="preset_classic">ክላሲካል</string>
+    <string name="preset_bass">ባስ</string>
+    <string name="preset_treble">ትሬብል</string>
     <string name="mic">ማይክሮፎን</string>
-    <string name="menu">እ.ኤ.አ
-ወረፋ</string>
-    <string name="close">እ.ኤ.አ
-ዝጋ</string>
-    <string name="hub">እ.ኤ.አ
-ምናሌ</string>
-    <string name="back_page">እ.ኤ.አ
-ተመለስ</string>
-    <string name="switch_hint">እ.ኤ.አ
-ማብሪያ / ማጥፊያ ቅንብርን ያበራል ወይም ያጠፋል። ትራኮችን አይመርጥም.</string>
-    <string name="box_hint">እ.ኤ.አ
-አንድ ሳጥን በዝርዝሩ ውስጥ ትራኮችን ብቻ ምልክት ያደርጋል። ቅንብርን አይለውጥም.</string>
-    <string name="control_hint">እ.ኤ.አ
-በቅንብሮች ውስጥ መቀየሪያ አንድ አማራጭ ያበራል ወይም ያጠፋል። በዝርዝሩ ውስጥ ያለው ሳጥን ትራኮችን ብቻ ምልክት ያደርጋል።</string>
-    <string name="motion">እ.ኤ.አ
-ሽግግር</string>
-    <string name="motion_slide">እ.ኤ.አ
-ስላይድ</string>
-    <string name="motion_fade">እ.ኤ.አ
-ደብዝዝ</string>
-    <string name="motion_rise">እ.ኤ.አ
-ተነሳ</string>
-    <string name="motion_line">እ.ኤ.አ
- %1$s · ቁሳቁስ 3 መደበኛ \n %2$s %3$s አስገባ፣ %4$d ms \n ውጣ %5$s %6$s፣ %7$d ms</string>
-    <string name="less_motion">እ.ኤ.አ
-የተቀነሰ እንቅስቃሴ</string>
-    <string name="a11y_note">እ.ኤ.አ
-8 ዲፒ ፍርግርግ፣ 48 ዲፒ ኢላማ። በጨለማ ዳራ ላይ ቀላል ጽሑፍ። TalkBack መለያውን ያነባል።</string>
-    <string name="type_note">እ.ኤ.አ
-ርዕስ 22 sp, ሚና ርዕስ-ትልቅ. ትልቅ: 28 ስፒ, አርእስት-መካከለኛ. መስመር 14 ስፒ, አካል-መካከለኛ. ትልቅ: 16 ስፒ, አካል-ትልቅ. መለያዎች 12 እና 14 sp.</string>
+    <string name="menu">ወረፋ</string>
+    <string name="close">ዝጋ</string>
+    <string name="hub">ምናሌ</string>
+    <string name="back_page">ተመለስ</string>
+    <string name="switch_hint">ማብሪያ / ማጥፊያ ቅንብርን ያበራል ወይም ያጠፋል። ትራኮችን አይመርጥም.</string>
+    <string name="box_hint">አንድ ሳጥን በዝርዝሩ ውስጥ ትራኮችን ብቻ ምልክት ያደርጋል። ቅንብርን አይለውጥም.</string>
+    <string name="control_hint">በቅንብሮች ውስጥ መቀየሪያ አንድ አማራጭ ያበራል ወይም ያጠፋል። በዝርዝሩ ውስጥ ያለው ሳጥን ትራኮችን ብቻ ምልክት ያደርጋል።</string>
+    <string name="motion">ሽግግር</string>
+    <string name="motion_slide">ስላይድ</string>
+    <string name="motion_fade">ደብዝዝ</string>
+    <string name="motion_rise">ተነሳ</string>
+    <string name="motion_line"> %1$s · ቁሳቁስ 3 መደበኛ \n %2$s %3$s አስገባ፣ %4$d ms \n ውጣ %5$s %6$s፣ %7$d ms</string>
+    <string name="less_motion">የተቀነሰ እንቅስቃሴ</string>
+    <string name="a11y_note">8 ዲፒ ፍርግርግ፣ 48 ዲፒ ኢላማ። በጨለማ ዳራ ላይ ቀላል ጽሑፍ። TalkBack መለያውን ያነባል።</string>
+    <string name="type_note">ርዕስ 22 sp, ሚና ርዕስ-ትልቅ. ትልቅ: 28 ስፒ, አርእስት-መካከለኛ. መስመር 14 ስፒ, አካል-መካከለኛ. ትልቅ: 16 ስፒ, አካል-ትልቅ. መለያዎች 12 እና 14 sp.</string>
     <string name="contrast_note">ጽሑፍ %1$s : 1 %2$s ይፃፉ። ሁለተኛ %3$s : 1 %4$s . ባር %5$s : 1 %6$s . መለያ %7$s : 1 %8$s የቶናል ቺፕ %9$s፡1፣ ዝርዝር %10$s፡1 %11$s።</string>
-    <string name="hue_note">እ.ኤ.አ
-አነጋገር %1$d ° ማሟያ %2$s በ%3$d °፣ %4$s:1 %5$s ላይ ነው። ወርቅ በ%6$d ° ላይ ተቀምጦ ማስጠንቀቂያውን ይቆያል። ስህተት በ%7$d °፣ የትርጉም ሚና፣ %8$s :1 %9$s ነው።</string>
-    <string name="text_note">እ.ኤ.አ
-በሻይ ላይ፣ የጨለማ ጽሁፍ %1$s:1 ነው። መለያዎች በ%2$s: 1 ላይ ይቆያሉ፣ ምንም አይደበዝዙም። DSD ከዘላለሙ %3$d ° ተቀምጧል።</string>
-    <string name="access_note">እ.ኤ.አ
-የአንድሮይድ ኢላማው %1$d dp ነው። WCAG 2.2 %2$d px ይጠይቃል። ትኩረት ረቂቅን ይጠቀማል፣ %3$s :1። አንድ ገጽ ትኩረትን ወደ ኋላ ያንቀሳቅሳል።</string>
-    <string name="toggle_on">እ.ኤ.አ
- %1$s፣ በርቷል</string>
-    <string name="toggle_off">እ.ኤ.አ
- %1$s፣ ጠፍቷል</string>
-    <string name="curve_note">እ.ኤ.አ
-በግማሽ ሰዓት: መደበኛ ፍጥነት መቀነስ %1$d %% , አጽንዖት ቀንስ %2$d %% , የድሮ M2 ጥምዝ %3$d %% . አጽንዖት የተሰጠው ለትልቅ ጊዜያት ነው። ይህ ማያ ገጽ መደበኛ ላይ ይቆያል።</string>
-    <string name="seek_hint">እ.ኤ.አ
-ሳይጎትቱ, በአዝራሮቹ መዝለል ይችላሉ.</string>
-    <string name="seek_name">እ.ኤ.አ
-ቦታን ይከታተሉ</string>
-    <string name="pick_hint">እ.ኤ.አ
-የዕልባት ትራክ</string>
-    <string name="now_playing">እ.ኤ.አ
- %1$s ፣ በመጫወት ላይ</string>
-    <string name="color_on">እ.ኤ.አ
- %1$s፣ ተመርጧል</string>
-    <string name="color_state">እ.ኤ.አ
-ተመርጧል</string>
-    <string name="playing_state">እ.ኤ.አ
-መጫወት</string>
-    <string name="state_on">እ.ኤ.አ
-ላይ</string>
-    <string name="state_off">እ.ኤ.አ
-ጠፍቷል</string>
+    <string name="hue_note">አነጋገር %1$d ° ማሟያ %2$s በ%3$d °፣ %4$s:1 %5$s ላይ ነው። ወርቅ በ%6$d ° ላይ ተቀምጦ ማስጠንቀቂያውን ይቆያል። ስህተት በ%7$d °፣ የትርጉም ሚና፣ %8$s :1 %9$s ነው።</string>
+    <string name="text_note">በሻይ ላይ፣ የጨለማ ጽሁፍ %1$s:1 ነው። መለያዎች በ%2$s: 1 ላይ ይቆያሉ፣ ምንም አይደበዝዙም። DSD ከዘላለሙ %3$d ° ተቀምጧል።</string>
+    <string name="access_note">የአንድሮይድ ኢላማው %1$d dp ነው። WCAG 2.2 %2$d px ይጠይቃል። ትኩረት ረቂቅን ይጠቀማል፣ %3$s :1። አንድ ገጽ ትኩረትን ወደ ኋላ ያንቀሳቅሳል።</string>
+    <string name="toggle_on"> %1$s፣ በርቷል</string>
+    <string name="toggle_off"> %1$s፣ ጠፍቷል</string>
+    <string name="curve_note">በግማሽ ሰዓት: መደበኛ ፍጥነት መቀነስ %1$d %% , አጽንዖት ቀንስ %2$d %% , የድሮ M2 ጥምዝ %3$d %% . አጽንዖት የተሰጠው ለትልቅ ጊዜያት ነው። ይህ ማያ ገጽ መደበኛ ላይ ይቆያል።</string>
+    <string name="seek_hint">ሳይጎትቱ, በአዝራሮቹ መዝለል ይችላሉ.</string>
+    <string name="seek_name">ቦታን ይከታተሉ</string>
+    <string name="pick_hint">የዕልባት ትራክ</string>
+    <string name="now_playing"> %1$s ፣ በመጫወት ላይ</string>
+    <string name="color_on"> %1$s፣ ተመርጧል</string>
+    <string name="color_state">ተመርጧል</string>
+    <string name="playing_state">መጫወት</string>
+    <string name="state_on">ላይ</string>
+    <string name="state_off">ጠፍቷል</string>
     <string name="talk_note">TalkBack፡ ስም፣ ሚና፣ ግዛት፣ ቅደም ተከተል። ሳጥኑ ርዕሱን እንጂ አጠቃላይ መለያን አይገልጽም። የተመረጠው ቀለም እንደተመረጠ ይናገራል.</string>
-    <string name="voice_note">እ.ኤ.አ
-ax DevTools ድረ-ገጾችን እንጂ ኤፒኬን አያነብም። VoiceOver ስሙን፣ ግዛቱን እና ፍንጩን ይለያል። እዚህ ያለው መቆጣጠሪያም እንዲሁ ያደርጋል.</string>
-    <string name="spin_note">እ.ኤ.አ
-የተቆልቋዩ ጽሁፍ 15.8፡1 በትሪው ላይ ነው። የፍለጋው ፍንጭ 6.2፡1 ነው። አመልካች ሳጥኑ 13.3፡1 ነው። TalkBack መለያውን ከዝርዝሩ ጋር ያነባል።</string>
-    <string name="button_note">እ.ኤ.አ
-የተመረጠው ማጣሪያ እና ምድብ \"በርቷል\" ይላሉ. ሌሎቹ አዝራሮች ሙሉ በሙሉ ንፅፅር ሆነው ይቆያሉ፣ ምንም አይደበዝዙም።</string>
-    <string name="keys_note">እ.ኤ.አ
-የ 11 sp ድገም ጽሑፍ 11.2፡1 ነው። የ12 ስፒ መለያው 6.6፡1 ነው። የስህተት ጽሁፍ 5.5፡1 ነው። በአዝራሩ ረድፍ ላይ ግራ እና ቀኝ ይቆዩ።</string>
-    <string name="dpad_note">እ.ኤ.አ
-በአንድ አሞሌ ላይ ያለው D-pad ዋጋውን ይለውጣል. ታች ወደ ቀጣዩ አሞሌ ይንቀሳቀሳል. በትራኩ ላይ ያለው አነጋገር 3.1፡1 ነው። በሉሁ ላይ ያለው ትራክ 3.3፡1 ነው።</string>
-    <string name="wcag_note">እ.ኤ.አ
-WCAG 2.1 ለጽሑፍ 4.5፡1 እና 3፡1 ለአካላት ይጠይቃል። አሞሌው ቀለል ያለ ቫዮሌት ነው፣ 4.8፡1 በመንገዱ ላይ። የማጫወቻ ቁልፉ ዘዬውን ይጠብቃል። 6.6፡1 መለያው AA ያልፋል እንጂ AAA አይደለም።</string>
-    <string name="queue">እ.ኤ.አ
-ወረፋ</string>
-    <string name="settings">እ.ኤ.አ
-ቅንብሮች</string>
-    <string name="search">እ.ኤ.አ
-ወረፋውን ይፈልጉ</string>
-    <string name="clear">እ.ኤ.አ
-ወረፋ አጽዳ</string>
-    <string name="clear_body">እ.ኤ.አ
-በመተግበሪያው ውስጥ ያለው ዝርዝር ጸድቷል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
-    <string name="vol">እ.ኤ.አ
-ድምጽ</string>
-    <string name="sens">እ.ኤ.አ
-ስሜታዊነት</string>
-    <string name="speed">እ.ኤ.አ
-ፍጥነት</string>
-    <string name="sleep">እ.ኤ.አ
-የእንቅልፍ ጊዜ ቆጣሪ</string>
+    <string name="voice_note">ax DevTools ድረ-ገጾችን እንጂ ኤፒኬን አያነብም። VoiceOver ስሙን፣ ግዛቱን እና ፍንጩን ይለያል። እዚህ ያለው መቆጣጠሪያም እንዲሁ ያደርጋል.</string>
+    <string name="spin_note">የተቆልቋዩ ጽሁፍ 15.8፡1 በትሪው ላይ ነው። የፍለጋው ፍንጭ 6.2፡1 ነው። አመልካች ሳጥኑ 13.3፡1 ነው። TalkBack መለያውን ከዝርዝሩ ጋር ያነባል።</string>
+    <string name="button_note">የተመረጠው ማጣሪያ እና ምድብ \"በርቷል\" ይላሉ. ሌሎቹ አዝራሮች ሙሉ በሙሉ ንፅፅር ሆነው ይቆያሉ፣ ምንም አይደበዝዙም።</string>
+    <string name="keys_note">የ 11 sp ድገም ጽሑፍ 11.2፡1 ነው። የ12 ስፒ መለያው 6.6፡1 ነው። የስህተት ጽሁፍ 5.5፡1 ነው። በአዝራሩ ረድፍ ላይ ግራ እና ቀኝ ይቆዩ።</string>
+    <string name="dpad_note">በአንድ አሞሌ ላይ ያለው D-pad ዋጋውን ይለውጣል. ታች ወደ ቀጣዩ አሞሌ ይንቀሳቀሳል. በትራኩ ላይ ያለው አነጋገር 3.1፡1 ነው። በሉሁ ላይ ያለው ትራክ 3.3፡1 ነው።</string>
+    <string name="wcag_note">WCAG 2.1 ለጽሑፍ 4.5፡1 እና 3፡1 ለአካላት ይጠይቃል። አሞሌው ቀለል ያለ ቫዮሌት ነው፣ 4.8፡1 በመንገዱ ላይ። የማጫወቻ ቁልፉ ዘዬውን ይጠብቃል። 6.6፡1 መለያው AA ያልፋል እንጂ AAA አይደለም።</string>
+    <string name="queue">ወረፋ</string>
+    <string name="settings">ቅንብሮች</string>
+    <string name="search">ወረፋውን ይፈልጉ</string>
+    <string name="clear">ወረፋ አጽዳ</string>
+    <string name="clear_body">በመተግበሪያው ውስጥ ያለው ዝርዝር ጸድቷል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
+    <string name="vol">ድምጽ</string>
+    <string name="sens">ስሜታዊነት</string>
+    <string name="speed">ፍጥነት</string>
+    <string name="sleep">የእንቅልፍ ጊዜ ቆጣሪ</string>
     <string name="wake">ማያ ገጹን እንደበራ አቆይ</string>
-    <string name="battery">እ.ኤ.አ
-ባትሪ ይቆጥቡ</string>
-    <string name="language">እ.ኤ.አ
-ቋንቋ</string>
-    <string name="wizard_title">እ.ኤ.አ
-ቋንቋውን ይምረጡ</string>
-    <string name="wizard_pick">እ.ኤ.አ
-በዝርዝሩ ውስጥ አንድ ቋንቋ ምልክት ያድርጉ። ዝርዝሩ በፊደል ነው. በኋላ ላይ ከቋንቋ ቁልፍ መቀየር ትችላለህ።</string>
-    <string name="wizard_ready_title">እ.ኤ.አ
-ዝግጁ</string>
-    <string name="wizard_ready">እ.ኤ.አ
-ሙዚቃው ስልኩ ላይ ይቆያል። ምንም መለያ የለም እና ምንም አልተላከም. ቋንቋውን በማንኛውም ጊዜ ከቋንቋ ቁልፍ መቀየር ትችላለህ።</string>
-    <string name="wizard_go">እ.ኤ.አ
-ቀጥል</string>
-    <string name="about">እ.ኤ.አ
-ስለ</string>
-    <string name="bars">እ.ኤ.አ
-የድምጽ አሞሌዎች</string>
-    <string name="circle">እ.ኤ.አ
-ክብ</string>
-    <string name="rings">እ.ኤ.አ
-የድምጽ ቀለበቶች</string>
-    <string name="saved">እ.ኤ.አ
-በተተወበት ቦታ ይቀጥላል</string>
-    <string name="about_body">እ.ኤ.አ
-ፋይሎች ስልኩ ላይ ይቆያሉ። ማይክሮፎኑ የሚነበበው በሚበራበት ጊዜ ብቻ ነው። ምንም መለያ የለም እና ምንም ውሂብ አልተላከም. ማያ ገጹ ሲጠፋ ሙዚቃ መጫወቱን ይቀጥላል።</string>
-    <string name="mic_body">እ.ኤ.አ
+    <string name="battery">ባትሪ ይቆጥቡ</string>
+    <string name="language">ቋንቋ</string>
+    <string name="wizard_title">ቋንቋውን ይምረጡ</string>
+    <string name="wizard_pick">በዝርዝሩ ውስጥ አንድ ቋንቋ ምልክት ያድርጉ። ዝርዝሩ በፊደል ነው. በኋላ ላይ ከቋንቋ ቁልፍ መቀየር ትችላለህ።</string>
+    <string name="wizard_ready_title">ዝግጁ</string>
+    <string name="wizard_ready">ሙዚቃው ስልኩ ላይ ይቆያል። ምንም መለያ የለም እና ምንም አልተላከም. ቋንቋውን በማንኛውም ጊዜ ከቋንቋ ቁልፍ መቀየር ትችላለህ።</string>
+    <string name="wizard_go">ቀጥል</string>
+    <string name="about">ስለ</string>
+    <string name="bars">የድምጽ አሞሌዎች</string>
+    <string name="circle">ክብ</string>
+    <string name="rings">የድምጽ ቀለበቶች</string>
+    <string name="saved">በተተወበት ቦታ ይቀጥላል</string>
+    <string name="about_body">ፋይሎች ስልኩ ላይ ይቆያሉ። ማይክሮፎኑ የሚነበበው በሚበራበት ጊዜ ብቻ ነው። ምንም መለያ የለም እና ምንም ውሂብ አልተላከም. ማያ ገጹ ሲጠፋ ሙዚቃ መጫወቱን ይቀጥላል።</string>
+    <string name="mic_body">Halovyn ድምጽን የሚስበው ማይክሮፎኑ ሲበራ ብቻ ነው። ምንም ነገር አልተቀመጠም እና ምንም ነገር ከስልኩ አይወጣም.</string>
     <string name="mic_denied">ሙዚቃው መጫወት ይችላል። ማይክሮፎኑን ለማብራት ማይክሮፎንን እንደገና ይንኩ እና ፍቀድን ይምረጡ።</string>
-ሃሎቪን ድምጽን የሚስበው ማይክሮፎኑ ሲበራ ብቻ ነው። ምንም ነገር አልተቀመጠም እና ምንም ነገር ከስልኩ አይወጣም.</string>
-    <string name="allow">እ.ኤ.አ
-ፍቀድ</string>
+    <string name="allow">ፍቀድ</string>
     <string name="not_now">አሁን አይደለም</string>
-    <string name="live">እ.ኤ.አ
-ቀጥታ</string>
-    <string name="remove">እ.ኤ.አ
-አስወግድ</string>
-    <string name="d_cb_done">እ.ኤ.አ
-ትራኩ የሚቆጠረው መጨረሻው ላይ ሲደርስ ብቻ ነው እንጂ ሲዘልሉት አይደለም።</string>
-    <string name="d_cb_hold">እ.ኤ.አ
-አጭር መቋረጥ በራሱ ትራኩን እንደገና አይጀምርም።</string>
-    <string name="d_cb_no_place">እ.ኤ.አ
-እንደገና ሲከፍቱት ትራኩ ከመጀመሪያው ይጀምራል።</string>
-    <string name="d_unplug">እ.ኤ.አ
-የጆሮ ማዳመጫውን ሲነቅሉ ሙዚቃ ባለበት ይቆማል።</string>
-    <string name="d_stay">እ.ኤ.አ
-የተሰበረ ትራክ ወደፊት ከመዝለል ይልቅ በስክሪኑ ላይ ይቆያል።</string>
-    <string name="d_remain">እ.ኤ.አ
-በርዕሱ ስር ያለፉትን ሳይሆን የተረፈውን ታያለህ።</string>
-    <string name="d_resume">እ.ኤ.አ
-በሚቀጥለው ጊዜ ካቆሙበት ይቀጥላሉ.</string>
-    <string name="d_fav_next">እ.ኤ.አ
-ቀጥሎ ወደ ኮከብ የተደረገባቸው ትራኮች ብቻ ይሄዳል።</string>
-    <string name="d_cb_follow">እ.ኤ.አ
-ዝርዝሩ በራሱ ወደ እየተጫወተ ባለው ረድፍ ይሸጋገራል።</string>
-    <string name="d_cb_mark">እ.ኤ.አ
-አንድ ትራክ ሲጀመር ሳጥኑ ምልክት ይደረግበታል።</string>
-    <string name="d_cb_hide_played">እ.ኤ.አ
-ያለፉ ረድፎች ይጠፋሉ. የመጨረሻው የሚታይ ሆኖ ይቆያል.</string>
-    <string name="d_cb_pin">እ.ኤ.አ
-የመጫወቻ ትራክ በዝርዝሩ ውስጥ ይቆያል።</string>
-    <string name="d_cb_keep_search">እ.ኤ.አ
-ዝርዝሩን ሲዘጉ የፍለጋው ጽሑፍ ይቆያል።</string>
+    <string name="live">ቀጥታ</string>
+    <string name="remove">አስወግድ</string>
+    <string name="d_cb_done">ትራኩ የሚቆጠረው መጨረሻው ላይ ሲደርስ ብቻ ነው እንጂ ሲዘልሉት አይደለም።</string>
+    <string name="d_cb_hold">አጭር መቋረጥ በራሱ ትራኩን እንደገና አይጀምርም።</string>
+    <string name="d_cb_no_place">እንደገና ሲከፍቱት ትራኩ ከመጀመሪያው ይጀምራል።</string>
+    <string name="d_unplug">የጆሮ ማዳመጫውን ሲነቅሉ ሙዚቃ ባለበት ይቆማል።</string>
+    <string name="d_stay">የተሰበረ ትራክ ወደፊት ከመዝለል ይልቅ በስክሪኑ ላይ ይቆያል።</string>
+    <string name="d_remain">በርዕሱ ስር ያለፉትን ሳይሆን የተረፈውን ታያለህ።</string>
+    <string name="d_resume">በሚቀጥለው ጊዜ ካቆሙበት ይቀጥላሉ.</string>
+    <string name="d_fav_next">ቀጥሎ ወደ ኮከብ የተደረገባቸው ትራኮች ብቻ ይሄዳል።</string>
+    <string name="d_cb_follow">ዝርዝሩ በራሱ ወደ እየተጫወተ ባለው ረድፍ ይሸጋገራል።</string>
+    <string name="d_cb_mark">አንድ ትራክ ሲጀመር ሳጥኑ ምልክት ይደረግበታል።</string>
+    <string name="d_cb_hide_played">ያለፉ ረድፎች ይጠፋሉ. የመጨረሻው የሚታይ ሆኖ ይቆያል.</string>
+    <string name="d_cb_pin">የመጫወቻ ትራክ በዝርዝሩ ውስጥ ይቆያል።</string>
+    <string name="d_cb_keep_search">ዝርዝሩን ሲዘጉ የፍለጋው ጽሑፍ ይቆያል።</string>
     <string name="d_cb_back_track">ዝርዝሩ በሚጫወተው ትራክ ላይ ይከፈታል።</string>
-    <string name="d_cb_unique">እ.ኤ.አ
-በዝርዝሩ ውስጥ አስቀድሞ ርዕስ እንደገና አልታከለም።</string>
-    <string name="d_battery">እ.ኤ.አ
-ቪዥዋል እና አንዳንድ ቼኮች ባትሪ ለመቆጠብ ብዙ ጊዜ ይሰራሉ።</string>
-    <string name="d_cb_thick">እ.ኤ.አ
-የማሳያ አሞሌዎች ሰፋ ያሉ እና ለማየት ቀላል ናቸው።</string>
-    <string name="d_cb_calm">እ.ኤ.አ
-ምስላዊው ያነሰ ይንቀሳቀሳል.</string>
-    <string name="d_cb_mirror">እ.ኤ.አ
-አሞሌዎቹ የሚበቅሉት ከመሃል እንጂ ከታች አይደለም።</string>
-    <string name="d_cb_still">እ.ኤ.አ
-ምንም ምልክት በሌለበት፣ ምስላዊው ዝም ብሎ ይቆያል።</string>
-    <string name="d_cb_soft">እ.ኤ.አ
-ከበስተጀርባው ጨለማ ሆኖ ይቆያል፣ ግን ያነሰ ጥቁር ነው።</string>
-    <string name="d_cb_dark">እ.ኤ.አ
-ጥቁር ዳራ እና የብርሃን ጽሑፍ። ጠፍቷል፣ ጀርባው ጨለማ ሆኖ ይቆያል፣ ትንሽ ቀለለ።</string>
-    <string name="d_wake">እ.ኤ.አ
-ሙዚቃ በሚጫወትበት ጊዜ ማያ ገጹ እንደበራ ይቆያል።</string>
-    <string name="d_dim_pause">እ.ኤ.አ
-ባለበት ቆሞ፣ ፓነሉ እየጨለመ ይሄዳል።</string>
-    <string name="d_cb_clock">እ.ኤ.አ
-የስልክ ሰዓቱ ከርዕሱ ቀጥሎ ይታያል.</string>
-    <string name="d_cb_lock">እ.ኤ.አ
-ሲጎትቱት የሰዓት አሞሌው ከአሁን በኋላ አይዘልም።</string>
-    <string name="d_cb_big">እ.ኤ.አ
-ርዕሱ እና የፓነሉ ጽሑፍ ትልቅ ይሆናሉ።</string>
-    <string name="d_cb_less_motion">እ.ኤ.አ
-ረድፎች ያለ ረጅም እነማ ይታያሉ።</string>
-    <string name="d_cb_smooth">እ.ኤ.አ
-የምናሌ ረድፎች ይበልጥ በተቀላጠፈ ሁኔታ ይገባሉ።</string>
+    <string name="d_cb_unique">በዝርዝሩ ውስጥ አስቀድሞ ርዕስ እንደገና አልታከለም።</string>
+    <string name="d_battery">ቪዥዋል እና አንዳንድ ቼኮች ባትሪ ለመቆጠብ ብዙ ጊዜ ይሰራሉ።</string>
+    <string name="d_cb_thick">የማሳያ አሞሌዎች ሰፋ ያሉ እና ለማየት ቀላል ናቸው።</string>
+    <string name="d_cb_calm">ምስላዊው ያነሰ ይንቀሳቀሳል.</string>
+    <string name="d_cb_mirror">አሞሌዎቹ የሚበቅሉት ከመሃል እንጂ ከታች አይደለም።</string>
+    <string name="d_cb_still">ምንም ምልክት በሌለበት፣ ምስላዊው ዝም ብሎ ይቆያል።</string>
+    <string name="d_cb_soft">ከበስተጀርባው ጨለማ ሆኖ ይቆያል፣ ግን ያነሰ ጥቁር ነው።</string>
+    <string name="d_cb_dark">ጥቁር ዳራ እና የብርሃን ጽሑፍ። ጠፍቷል፣ ጀርባው ጨለማ ሆኖ ይቆያል፣ ትንሽ ቀለለ።</string>
+    <string name="d_wake">ሙዚቃ በሚጫወትበት ጊዜ ማያ ገጹ እንደበራ ይቆያል።</string>
+    <string name="d_dim_pause">ባለበት ቆሞ፣ ፓነሉ እየጨለመ ይሄዳል።</string>
+    <string name="d_cb_clock">የስልክ ሰዓቱ ከርዕሱ ቀጥሎ ይታያል.</string>
+    <string name="d_cb_lock">ሲጎትቱት የሰዓት አሞሌው ከአሁን በኋላ አይዘልም።</string>
+    <string name="d_cb_big">ርዕሱ እና የፓነሉ ጽሑፍ ትልቅ ይሆናሉ።</string>
+    <string name="d_cb_less_motion">ረድፎች ያለ ረጅም እነማ ይታያሉ።</string>
+    <string name="d_cb_smooth">የምናሌ ረድፎች ይበልጥ በተቀላጠፈ ሁኔታ ይገባሉ።</string>
     <string name="d_cb_trim">ከዲኤስዲ ትራክ በኋላ፣ ጥቅም ላይ ያልዋለ ማህደረ ትውስታ ይለቀቃል።</string>
-    <string name="d_eq">እ.ኤ.አ
-ለአሁኑ ትራክ የስልኩን አመጣጣኝ ያበራል።</string>
-    <string name="d_cb_eqlock">እ.ኤ.አ
-ይህን እስክታጠፋው ድረስ ባንዶቹ እንደተቀመጡ ይቆያሉ።</string>
-    <string name="d_cb_eqwire">እ.ኤ.አ
-አመጣጣኙ በድምጽ ማጉያው ላይ ሳይሆን በጆሮ ማዳመጫዎች ወይም በብሉቱዝ ላይ ብቻ ነው የሚሰራው.</string>
-    <string name="d_cb_eq_warn">እ.ኤ.አ
-አመጣጣኙ መተግበር ካልቻለ፣ በርዕሱ ስር አንድ መስመር ይታያል።</string>
-    <string name="d_cb_focus">እ.ኤ.አ
-ሌላ መተግበሪያ ድምፁን ከወሰደ በስክሪኑ ላይ ያዩታል።</string>
-    <string name="d_cb_note">እ.ኤ.አ
-እያንዳንዱ አዲስ ትራክ ርዕስ ያለው አጭር መልእክት ያሳያል።</string>
-    <string name="d_cb_confirm">እ.ኤ.አ
-ምልክት የተደረገባቸውን ትራኮች ከመሰረዝዎ በፊት መተግበሪያው ይጠይቃል።</string>
-    <string name="d_cb_keep">እ.ኤ.አ
-መሰረዝ የመጫወቻውን ትራክ በቦታ ይተወዋል።</string>
-    <string name="d_cb_hide">እ.ኤ.አ
-አመልካች ሳጥኖቹ በዝርዝሩ ውስጥ ተደብቀዋል።</string>
-    <string name="d_cb_clear">እ.ኤ.አ
-ትራክ ሲጀመር የቆዩ ቼኮች ይጸዳሉ።</string>
-    <string name="d_cb_one">እ.ኤ.አ
-አንድ ትራክ ብቻ መፈተሽ ይችላሉ።</string>
-    <string name="d_cb_same">እ.ኤ.አ
-ተመሳሳይ የፋይል አይነት ትራኮችም ምልክት ይደረግባቸዋል።</string>
-    <string name="d_cb_speaker">እ.ኤ.አ
-ድምጽ ወደ ድምጽ ማጉያው ሲመለስ ትራኩ ባለበት ይቆማል።</string>
-    <string name="d_cb_route_note">እ.ኤ.አ
-ማሳወቂያው ድምጽ ማጉያውን፣ የጆሮ ማዳመጫውን ወይም ዩኤስቢውን እየሰሙ እንደሆነ ይናገራል።</string>
-    <string name="d_cb_vol_route">እ.ኤ.አ
-እያንዳንዱ ምርት የራሱን መጠን ይይዛል.</string>
+    <string name="d_eq">ለአሁኑ ትራክ የስልኩን አመጣጣኝ ያበራል።</string>
+    <string name="d_cb_eqlock">ይህን እስክታጠፋው ድረስ ባንዶቹ እንደተቀመጡ ይቆያሉ።</string>
+    <string name="d_cb_eqwire">አመጣጣኙ በድምጽ ማጉያው ላይ ሳይሆን በጆሮ ማዳመጫዎች ወይም በብሉቱዝ ላይ ብቻ ነው የሚሰራው.</string>
+    <string name="d_cb_eq_warn">አመጣጣኙ መተግበር ካልቻለ፣ በርዕሱ ስር አንድ መስመር ይታያል።</string>
+    <string name="d_cb_focus">ሌላ መተግበሪያ ድምፁን ከወሰደ በስክሪኑ ላይ ያዩታል።</string>
+    <string name="d_cb_note">እያንዳንዱ አዲስ ትራክ ርዕስ ያለው አጭር መልእክት ያሳያል።</string>
+    <string name="d_cb_confirm">ምልክት የተደረገባቸውን ትራኮች ከመሰረዝዎ በፊት መተግበሪያው ይጠይቃል።</string>
+    <string name="d_cb_keep">መሰረዝ የመጫወቻውን ትራክ በቦታ ይተወዋል።</string>
+    <string name="d_cb_hide">አመልካች ሳጥኖቹ በዝርዝሩ ውስጥ ተደብቀዋል።</string>
+    <string name="d_cb_clear">ትራክ ሲጀመር የቆዩ ቼኮች ይጸዳሉ።</string>
+    <string name="d_cb_one">አንድ ትራክ ብቻ መፈተሽ ይችላሉ።</string>
+    <string name="d_cb_same">ተመሳሳይ የፋይል አይነት ትራኮችም ምልክት ይደረግባቸዋል።</string>
+    <string name="d_cb_speaker">ድምጽ ወደ ድምጽ ማጉያው ሲመለስ ትራኩ ባለበት ይቆማል።</string>
+    <string name="d_cb_route_note">ማሳወቂያው ድምጽ ማጉያውን፣ የጆሮ ማዳመጫውን ወይም ዩኤስቢውን እየሰሙ እንደሆነ ይናገራል።</string>
+    <string name="d_cb_vol_route">እያንዳንዱ ምርት የራሱን መጠን ይይዛል.</string>
     <string name="d_cb_speaker_soft">በድምጽ ማጉያው ላይ ድምጹ ከግማሽ በታች ይቆያል.</string>
-    <string name="d_cb_gap">እ.ኤ.አ
-በሁለት ትራኮች መካከል አንድ ጸጥ ያለ ሰከንድ አለ።</string>
-    <string name="d_cb_mix">እ.ኤ.አ
-የትራኩ መጨረሻ ከሚቀጥለው መጀመሪያ ጋር ይደባለቃል።</string>
-    <string name="d_cb_reuse">እ.ኤ.አ
-ያው ተጫዋች ሳይዘጋ ወደሚቀጥለው ትራክ ይሄዳል።</string>
-    <string name="d_cb_lean">እ.ኤ.አ
-ትራኮችን በማይቀላቀሉበት ጊዜ፣ ቼኩ ብዙ ጊዜ ይሰራል።</string>
-    <string name="d_cb_noduck">እ.ኤ.አ
-ሌላ መተግበሪያ ከአሁን በኋላ የሙዚቃውን መጠን አይቀንስም።</string>
-    <string name="d_cb_lean_buffer">እ.ኤ.አ
-AAC እና DSD የሚጀምሩት ባጭሩ ነው። MP3 አይቀየርም።</string>
-    <string name="d_cb_battery">እ.ኤ.አ
-ከ15 ፐርሰንት ባትሪ በታች፣ የድምጽ ምልክቱ ረዘም ያለ ጊዜ ይጠብቃል። ሙዚቃም እንዲሁ ይጫወታል።</string>
-    <string name="d_cb_hires">እ.ኤ.አ
-በርዕሱ ስር ፋይሉ ሲኖራቸው ፍጥነትን እና ጥልቀቱን ይመለከታሉ።</string>
-    <string name="d_cb_lossless">እ.ኤ.አ
-የFLAC፣ WAV፣ DSD እና MQA አጭር ንፅፅር በርዕሱ ስር ይታያል።</string>
-    <string name="d_cb_kind_row">እ.ኤ.አ
-በዝርዝሩ ውስጥ የፋይል ቅርጸቱ ከርዕሱ ቀጥሎ ይታያል.</string>
-    <string name="d_cb_kind">እ.ኤ.አ
-በርዕሱ ስር ስልኩ ፋይሉን በቀጥታ ይጫወት እንደሆነ ወይም እንደሚቀይር ይናገራል.</string>
-    <string name="d_cb_kind_note">እ.ኤ.አ
-ማሳወቂያው የትራክ ቅርጸቱን ያሳያል።</string>
-    <string name="d_cb_menu_close">እ.ኤ.አ
-የተረጋገጠ ትራክ ከጀመሩ በኋላ ዝርዝሩ ይዘጋል።</string>
-    <string name="d_cb_auto_mark">እ.ኤ.አ
-ትራኮችን ሲቀይሩ, ምልክት የተደረገበት ቦታ ይቀመጣል.</string>
-    <string name="d_cb_mark_note">እ.ኤ.አ
-ምልክት የተደረገበት ቦታ በርዕሱ ስር ይታያል.</string>
+    <string name="d_cb_gap">በሁለት ትራኮች መካከል አንድ ጸጥ ያለ ሰከንድ አለ።</string>
+    <string name="d_cb_mix">የትራኩ መጨረሻ ከሚቀጥለው መጀመሪያ ጋር ይደባለቃል።</string>
+    <string name="d_cb_reuse">ያው ተጫዋች ሳይዘጋ ወደሚቀጥለው ትራክ ይሄዳል።</string>
+    <string name="d_cb_lean">ትራኮችን በማይቀላቀሉበት ጊዜ፣ ቼኩ ብዙ ጊዜ ይሰራል።</string>
+    <string name="d_cb_noduck">ሌላ መተግበሪያ ከአሁን በኋላ የሙዚቃውን መጠን አይቀንስም።</string>
+    <string name="d_cb_lean_buffer">AAC እና DSD የሚጀምሩት ባጭሩ ነው። MP3 አይቀየርም።</string>
+    <string name="d_cb_battery">ከ15 ፐርሰንት ባትሪ በታች፣ የድምጽ ምልክቱ ረዘም ያለ ጊዜ ይጠብቃል። ሙዚቃም እንዲሁ ይጫወታል።</string>
+    <string name="d_cb_hires">በርዕሱ ስር ፋይሉ ሲኖራቸው ፍጥነትን እና ጥልቀቱን ይመለከታሉ።</string>
+    <string name="d_cb_lossless">የFLAC፣ WAV፣ DSD እና MQA አጭር ንፅፅር በርዕሱ ስር ይታያል።</string>
+    <string name="d_cb_kind_row">በዝርዝሩ ውስጥ የፋይል ቅርጸቱ ከርዕሱ ቀጥሎ ይታያል.</string>
+    <string name="d_cb_kind">በርዕሱ ስር ስልኩ ፋይሉን በቀጥታ ይጫወት እንደሆነ ወይም እንደሚቀይር ይናገራል.</string>
+    <string name="d_cb_kind_note">ማሳወቂያው የትራክ ቅርጸቱን ያሳያል።</string>
+    <string name="d_cb_menu_close">የተረጋገጠ ትራክ ከጀመሩ በኋላ ዝርዝሩ ይዘጋል።</string>
+    <string name="d_cb_auto_mark">ትራኮችን ሲቀይሩ, ምልክት የተደረገበት ቦታ ይቀመጣል.</string>
+    <string name="d_cb_mark_note">ምልክት የተደረገበት ቦታ በርዕሱ ስር ይታያል.</string>
     <string name="d_cb_fav_done">ትራኩ ሲያልቅ ኮከብ ያገኛል።</string>
-    <string name="d_cb_fav_note">እ.ኤ.አ
-ማሳወቂያው ትራኩ ኮከብ የተደረገበት መሆኑን ያሳያል።</string>
-    <string name="d_cb_sleep_end">እ.ኤ.አ
-የታቀደው ማቆሚያ የትራኩን መጨረሻ ይጠብቃል።</string>
-    <string name="d_cb_sleep_quiet">እ.ኤ.አ
-በመጨረሻዎቹ ሰከንዶች ውስጥ ድምጹ በራሱ ይቀንሳል.</string>
-    <string name="d_cb_halt">እ.ኤ.አ
-ከዚህ ትራክ በኋላ ዝርዝሩ ይቆማል።</string>
-    <string name="d_cb_loud">እ.ኤ.አ
-ተራ ትራኮች ወደ የበለጠ እኩል መጠን ይመጣሉ።</string>
-    <string name="d_cb_loud_note">እ.ኤ.አ
-በርዕሱ ስር አመጣጣኙ ወይም ከፍተኛ ድምጽ መብራቱን ይመለከታሉ።</string>
-    <string name="d_cb_probe">እ.ኤ.አ
-ምስላዊውን ብቻ ሳይሆን የድምጽ ደረጃውን ታያለህ።</string>
-    <string name="d_cb_probe_hz">እ.ኤ.አ
-ድግግሞሽ ከደረጃው ቀጥሎ ይታያል።</string>
-    <string name="d_cb_spectrum">እ.ኤ.አ
-ሶስት ባንዶችን ታያለህ: ዝቅተኛ, መካከለኛ እና ከፍተኛ.</string>
-    <string name="d_cb_sort_restart">እ.ኤ.አ
-ዝርዝሩን ከደረደሩ በኋላ የመጀመሪያው ትራክ ይጀምራል።</string>
-    <string name="d_cb_wave_tap">እ.ኤ.አ
-በእይታ ሰጪው ላይ አንድ መታ ማድረግ ባለበት ይቆማል ወይም ይጫወታል።</string>
-    <string name="d_cb_wave_swipe">እ.ኤ.አ
-ወደ ግራ ያንሸራትቱ፡ ቀጣይ ትራክ። ቀኝ: ወደ ኋላ.</string>
-    <string name="d_cb_wave_double">እ.ኤ.አ
-በምስል ማሳያው ላይ ሁለት መታ ማድረግ ኮከቡን ይጨምራሉ ወይም ያስወግዱት።</string>
-    <string name="d_cb_wave_hold">እ.ኤ.አ
-ምስላዊ ማድረጊያውን ከያዙ፣ በትራኩ ውስጥ ቦታውን ይቆጥባሉ።</string>
-    <string name="d_cb_wave_volume">እ.ኤ.አ
-ወደ ላይ ያንሸራትቱ ድምጹን ከፍ ያደርገዋል። ታች ዝቅ ያደርገዋል።</string>
+    <string name="d_cb_fav_note">ማሳወቂያው ትራኩ ኮከብ የተደረገበት መሆኑን ያሳያል።</string>
+    <string name="d_cb_sleep_end">የታቀደው ማቆሚያ የትራኩን መጨረሻ ይጠብቃል።</string>
+    <string name="d_cb_sleep_quiet">በመጨረሻዎቹ ሰከንዶች ውስጥ ድምጹ በራሱ ይቀንሳል.</string>
+    <string name="d_cb_halt">ከዚህ ትራክ በኋላ ዝርዝሩ ይቆማል።</string>
+    <string name="d_cb_loud">ተራ ትራኮች ወደ የበለጠ እኩል መጠን ይመጣሉ።</string>
+    <string name="d_cb_loud_note">በርዕሱ ስር አመጣጣኙ ወይም ከፍተኛ ድምጽ መብራቱን ይመለከታሉ።</string>
+    <string name="d_cb_probe">ምስላዊውን ብቻ ሳይሆን የድምጽ ደረጃውን ታያለህ።</string>
+    <string name="d_cb_probe_hz">ድግግሞሽ ከደረጃው ቀጥሎ ይታያል።</string>
+    <string name="d_cb_spectrum">ሶስት ባንዶችን ታያለህ: ዝቅተኛ, መካከለኛ እና ከፍተኛ.</string>
+    <string name="d_cb_sort_restart">ዝርዝሩን ከደረደሩ በኋላ የመጀመሪያው ትራክ ይጀምራል።</string>
+    <string name="d_cb_wave_tap">በእይታ ሰጪው ላይ አንድ መታ ማድረግ ባለበት ይቆማል ወይም ይጫወታል።</string>
+    <string name="d_cb_wave_swipe">ወደ ግራ ያንሸራትቱ፡ ቀጣይ ትራክ። ቀኝ: ወደ ኋላ.</string>
+    <string name="d_cb_wave_double">በምስል ማሳያው ላይ ሁለት መታ ማድረግ ኮከቡን ይጨምራሉ ወይም ያስወግዱት።</string>
+    <string name="d_cb_wave_hold">ምስላዊ ማድረጊያውን ከያዙ፣ በትራኩ ውስጥ ቦታውን ይቆጥባሉ።</string>
+    <string name="d_cb_wave_volume">ወደ ላይ ያንሸራትቱ ድምጹን ከፍ ያደርገዋል። ታች ዝቅ ያደርገዋል።</string>
     <string name="d_cb_wave_two">በምስል ማሳያው ላይ ሁለት ጣቶች ትራክን ይዝለሉ።</string>
-    <string name="d_cb_skip_toast">እ.ኤ.አ
-ሲዘልሉ አዲሱ ርዕስ ይታያል።</string>
-    <string name="d_cb_title_copy">እ.ኤ.አ
-በርዕሱ ላይ ረዥም ተጭኖ ይገለበጣል.</string>
-    <string name="d_cb_voice">እ.ኤ.አ
-እንደ ላፍታ ማቆም ወይም ቀጣይ ያለ አንድ ትዕዛዝ ማለት ይችላሉ።</string>
-    <string name="d_cb_voice_gesture">እ.ኤ.አ
-አንድ አጭር ድምፅ ባለበት ማቆምን ይቀያይራል። ሁለት ድምፆች ወደ ቀጣዩ ትራክ ይሄዳሉ.</string>
-    <string name="d_cb_note_actions">እ.ኤ.አ
-ከማሳወቂያው ወደ ኋላ መመለስ፣ ለአፍታ ማቆም እና ወደሚቀጥለው መሄድ ትችላለህ።</string>
-    <string name="d_cb_mono">እ.ኤ.አ
-ሁለቱም ጆሮዎች አንድ አይነት ድምጽ ይቀበላሉ.</string>
-    <string name="d_cb_haptic">እ.ኤ.አ
-ትራኩ ሲቀየር ስልኩ ለአጭር ጊዜ ይንቀጠቀጣል።</string>
-    <string name="d_cb_large_time">እ.ኤ.አ
-በርዕሱ ስር ያለው ጊዜ በትልቁ ተጽፏል።</string>
-    <string name="d_cb_pace">እ.ኤ.አ
-ትራኩ ለመክፈት ምን ያህል ጊዜ እንደወሰደ ታያለህ።</string>
-    <string name="d_cb_long">እ.ኤ.አ
-DSD እና AAC ወደ 500 ሚሴ የሚሆን መያዣ ይጠይቃሉ። MP3 አይቀየርም።</string>
-    <string name="d_cb_show_bat">እ.ኤ.አ
-የባትሪው መቶኛ ከጊዜው ቀጥሎ ይታያል።</string>
-    <string name="d_cb_save_draw">እ.ኤ.አ
-ከ 20 በመቶው ባትሪ በታች ፣ ምስሉ ይቆማል። ድምፁ ይቀራል።</string>
-    <string name="d_cb_lock_repeat">እ.ኤ.አ
-የመድገም አዝራሩ ከአሁን በኋላ ሊቀየር አይችልም።</string>
-    <string name="d_cb_lock_shuffle">እ.ኤ.አ
-የውዝዋዜ አዝራሩ ከአሁን በኋላ ሊቀየር አይችልም።</string>
-    <string name="d_cb_show_ext">እ.ኤ.አ
-እንደ FLAC ያለ መጨረሻው ከርዕሱ ቀጥሎ ይታያል።</string>
+    <string name="d_cb_skip_toast">ሲዘልሉ አዲሱ ርዕስ ይታያል።</string>
+    <string name="d_cb_title_copy">በርዕሱ ላይ ረዥም ተጭኖ ይገለበጣል.</string>
+    <string name="d_cb_voice">እንደ ላፍታ ማቆም ወይም ቀጣይ ያለ አንድ ትዕዛዝ ማለት ይችላሉ።</string>
+    <string name="d_cb_voice_gesture">አንድ አጭር ድምፅ ባለበት ማቆምን ይቀያይራል። ሁለት ድምፆች ወደ ቀጣዩ ትራክ ይሄዳሉ.</string>
+    <string name="d_cb_note_actions">ከማሳወቂያው ወደ ኋላ መመለስ፣ ለአፍታ ማቆም እና ወደሚቀጥለው መሄድ ትችላለህ።</string>
+    <string name="d_cb_mono">ሁለቱም ጆሮዎች አንድ አይነት ድምጽ ይቀበላሉ.</string>
+    <string name="d_cb_haptic">ትራኩ ሲቀየር ስልኩ ለአጭር ጊዜ ይንቀጠቀጣል።</string>
+    <string name="d_cb_large_time">በርዕሱ ስር ያለው ጊዜ በትልቁ ተጽፏል።</string>
+    <string name="d_cb_pace">ትራኩ ለመክፈት ምን ያህል ጊዜ እንደወሰደ ታያለህ።</string>
+    <string name="d_cb_long">DSD እና AAC ወደ 500 ሚሴ የሚሆን መያዣ ይጠይቃሉ። MP3 አይቀየርም።</string>
+    <string name="d_cb_show_bat">የባትሪው መቶኛ ከጊዜው ቀጥሎ ይታያል።</string>
+    <string name="d_cb_save_draw">ከ 20 በመቶው ባትሪ በታች ፣ ምስሉ ይቆማል። ድምፁ ይቀራል።</string>
+    <string name="d_cb_lock_repeat">የመድገም አዝራሩ ከአሁን በኋላ ሊቀየር አይችልም።</string>
+    <string name="d_cb_lock_shuffle">የውዝዋዜ አዝራሩ ከአሁን በኋላ ሊቀየር አይችልም።</string>
+    <string name="d_cb_show_ext">እንደ FLAC ያለ መጨረሻው ከርዕሱ ቀጥሎ ይታያል።</string>
     <string name="d_cb_seek_case">ፍለጋ አቢይ እና ትናንሽ ፊደላትን እንደ ተለያዩ ይመለከታል።</string>
-    <string name="d_cb_seek_start">እ.ኤ.አ
-በተተየበው ጽሑፍ የሚጀምሩ ርዕሶችን ብቻ ያገኛል።</string>
-    <string name="d_cb_seek_exact">እ.ኤ.አ
-ሙሉውን የተተየበው ርዕስ ብቻ ነው የሚያገኘው።</string>
-    <string name="d_cb_seek_fold">እ.ኤ.አ
-ă እና a የሚፈለጉት እንደ አንድ ፊደል ነው።</string>
-    <string name="d_cb_seek_rank">እ.ኤ.አ
-በጽሑፉ የሚጀምሩ ርዕሶች በዝርዝሩ ውስጥ ይወጣሉ።</string>
-    <string name="d_cb_only_flac">እ.ኤ.አ
-በዝርዝሩ ውስጥ የሚቆዩት የFLAC ፋይሎች ብቻ ናቸው።</string>
-    <string name="d_cb_genre_only">እ.ኤ.አ
-ዘውግ ያላቸው ትራኮች ብቻ በዝርዝሩ ውስጥ ይቆያሉ።</string>
-    <string name="d_cb_show_genre">እ.ኤ.አ
-የመለያው ዘውግ በርዕሱ ስር ይታያል።</string>
-    <string name="d_cb_show_title">እ.ኤ.አ
-ከመለያው ውስጥ ያለው ርዕስ በፋይል ስም ስር ይታያል.</string>
-    <string name="d_cb_show_pub">እ.ኤ.አ
-ከመለያው ውስጥ ያለው አታሚ በርዕሱ ስር ይታያል.</string>
-    <string name="d_cb_end_note">እ.ኤ.አ
-ዝርዝሩ ሲያልቅ ማስታወቂያ ይመጣል።</string>
-    <string name="d_cb_end_rewind">እ.ኤ.አ
-መጨረሻ ላይ ዝርዝሩ ወደ መጀመሪያው ትራክ ይመለሳል እና ይጠብቃል።</string>
-    <string name="d_cb_end_again">እ.ኤ.አ
-በመጨረሻ ፣ ዝርዝሩ እንደገና ይጀምራል እና መጫወቱን ይቀጥላል።</string>
-    <string name="d_cb_driver_note">እ.ኤ.አ
-ለዲኤስዲ ሹፌሩ ድምፁን ከመስማትዎ በፊት ምን ያህል ሚሊሰከንዶች እንደሚይዝ ይመለከታሉ።</string>
-    <string name="d_cb_dsd_hold">እ.ኤ.አ
-የአሽከርካሪው ቋት በጣም ትንሽ ከሆነ፣ የዲኤስዲ ትራክ ተዘሏል።</string>
-    <string name="d_cb_spatial_off">እ.ኤ.አ
-ከሚቀጥለው ትራክ፣ የስልኩ የቦታ ድምጽ ጠፍቷል።</string>
+    <string name="d_cb_seek_start">በተተየበው ጽሑፍ የሚጀምሩ ርዕሶችን ብቻ ያገኛል።</string>
+    <string name="d_cb_seek_exact">ሙሉውን የተተየበው ርዕስ ብቻ ነው የሚያገኘው።</string>
+    <string name="d_cb_seek_fold">ă እና a የሚፈለጉት እንደ አንድ ፊደል ነው።</string>
+    <string name="d_cb_seek_rank">በጽሑፉ የሚጀምሩ ርዕሶች በዝርዝሩ ውስጥ ይወጣሉ።</string>
+    <string name="d_cb_only_flac">በዝርዝሩ ውስጥ የሚቆዩት የFLAC ፋይሎች ብቻ ናቸው።</string>
+    <string name="d_cb_genre_only">ዘውግ ያላቸው ትራኮች ብቻ በዝርዝሩ ውስጥ ይቆያሉ።</string>
+    <string name="d_cb_show_genre">የመለያው ዘውግ በርዕሱ ስር ይታያል።</string>
+    <string name="d_cb_show_title">ከመለያው ውስጥ ያለው ርዕስ በፋይል ስም ስር ይታያል.</string>
+    <string name="d_cb_show_pub">ከመለያው ውስጥ ያለው አታሚ በርዕሱ ስር ይታያል.</string>
+    <string name="d_cb_end_note">ዝርዝሩ ሲያልቅ ማስታወቂያ ይመጣል።</string>
+    <string name="d_cb_end_rewind">መጨረሻ ላይ ዝርዝሩ ወደ መጀመሪያው ትራክ ይመለሳል እና ይጠብቃል።</string>
+    <string name="d_cb_end_again">በመጨረሻ ፣ ዝርዝሩ እንደገና ይጀምራል እና መጫወቱን ይቀጥላል።</string>
+    <string name="d_cb_driver_note">ለዲኤስዲ ሹፌሩ ድምፁን ከመስማትዎ በፊት ምን ያህል ሚሊሰከንዶች እንደሚይዝ ይመለከታሉ።</string>
+    <string name="d_cb_dsd_hold">የአሽከርካሪው ቋት በጣም ትንሽ ከሆነ፣ የዲኤስዲ ትራክ ተዘሏል።</string>
+    <string name="d_cb_spatial_off">ከሚቀጥለው ትራክ፣ የስልኩ የቦታ ድምጽ ጠፍቷል።</string>
     <string name="d_jumps">ወደ ኋላ ወይም ወደ ፊት ሲጫኑ በትራክ ውስጥ ምን ያህል እንደሚዘለሉ ይምረጡ።</string>
-    <string name="d_intros">እ.ኤ.አ
-አዲስ ትራክ የመጀመሪያዎቹን ሰከንዶች መዝለል ይችላል።</string>
-    <string name="d_outros">እ.ኤ.አ
-ትራኩ ከማለቁ ጥቂት ሰከንዶች በፊት ሊቆም ይችላል።</string>
-    <string name="d_motions">እ.ኤ.አ
-ረድፎች እንዴት እንደሚገቡ ይምረጡ፡ ይንሸራተቱ፣ ይደበዝዙ ወይም ይነሱ።</string>
-    <string name="d_speeds">እ.ኤ.አ
-የመንገዱን ፍጥነት ይለውጣል. 1 × መደበኛ ፍጥነት ነው።</string>
-    <string name="d_sleeps">እ.ኤ.አ
-ሙዚቃው ለምን ያህል ጊዜ እንደሚቆም ይምረጡ።</string>
-    <string name="d_details">እ.ኤ.አ
-ምስላዊው ምን ያህል ጥሩ እንደሆነ ይምረጡ።</string>
-    <string name="d_eq_presets">እ.ኤ.አ
-ዝግጁ የሆኑ ባንዶችን ይምረጡ፡ ጠፍጣፋ፣ ሮክ፣ ድምጽ እና ሌሎች።</string>
-    <string name="d_color">እ.ኤ.አ
-የማሳያውን ቀለም ይምረጡ. ምልክት የተደረገበት አዝራር ጥቅም ላይ የዋለው ቀለም ነው.</string>
-    <string name="d_queue">እ.ኤ.አ
-የተጫኑ ትራኮች ዝርዝር ይከፍታል።</string>
-    <string name="d_settings">እ.ኤ.አ
-የመቀየሪያ ምድቦችን ይከፍታል።</string>
-    <string name="d_play_menu">እ.ኤ.አ
-ዕልባት ያድርጉ ፣ እንደገና ይጀምሩ ፣ ይተኛሉ እና ወደ ተወዳጆች ይዝለሉ።</string>
-    <string name="d_time_menu">እ.ኤ.አ
-ሙዚቃው ከስንት ደቂቃ በኋላ እንደሚቆም ይምረጡ።</string>
-    <string name="d_process_menu">እ.ኤ.አ
-ምን ያህል ተራ ትራኮች እንደሚጨመሩ ወይም ሞኖ ይምረጡ።</string>
-    <string name="d_volume_menu">እ.ኤ.አ
-ፈጣን የድምጽ ደረጃዎች: ሩብ, ግማሽ, ሶስት አራተኛ ወይም ሙሉ.</string>
-    <string name="d_analyze_menu">እ.ኤ.አ
-ደረጃ, ድግግሞሽ ወይም የድምፅ ሶስት ባንዶች.</string>
+    <string name="d_intros">አዲስ ትራክ የመጀመሪያዎቹን ሰከንዶች መዝለል ይችላል።</string>
+    <string name="d_outros">ትራኩ ከማለቁ ጥቂት ሰከንዶች በፊት ሊቆም ይችላል።</string>
+    <string name="d_motions">ረድፎች እንዴት እንደሚገቡ ይምረጡ፡ ይንሸራተቱ፣ ይደበዝዙ ወይም ይነሱ።</string>
+    <string name="d_speeds">የመንገዱን ፍጥነት ይለውጣል. 1 × መደበኛ ፍጥነት ነው።</string>
+    <string name="d_sleeps">ሙዚቃው ለምን ያህል ጊዜ እንደሚቆም ይምረጡ።</string>
+    <string name="d_details">ምስላዊው ምን ያህል ጥሩ እንደሆነ ይምረጡ።</string>
+    <string name="d_eq_presets">ዝግጁ የሆኑ ባንዶችን ይምረጡ፡ ጠፍጣፋ፣ ሮክ፣ ድምጽ እና ሌሎች።</string>
+    <string name="d_color">የማሳያውን ቀለም ይምረጡ. ምልክት የተደረገበት አዝራር ጥቅም ላይ የዋለው ቀለም ነው.</string>
+    <string name="d_queue">የተጫኑ ትራኮች ዝርዝር ይከፍታል።</string>
+    <string name="d_settings">የመቀየሪያ ምድቦችን ይከፍታል።</string>
+    <string name="d_play_menu">ዕልባት ያድርጉ ፣ እንደገና ይጀምሩ ፣ ይተኛሉ እና ወደ ተወዳጆች ይዝለሉ።</string>
+    <string name="d_time_menu">ሙዚቃው ከስንት ደቂቃ በኋላ እንደሚቆም ይምረጡ።</string>
+    <string name="d_process_menu">ምን ያህል ተራ ትራኮች እንደሚጨመሩ ወይም ሞኖ ይምረጡ።</string>
+    <string name="d_volume_menu">ፈጣን የድምጽ ደረጃዎች: ሩብ, ግማሽ, ሶስት አራተኛ ወይም ሙሉ.</string>
+    <string name="d_analyze_menu">ደረጃ, ድግግሞሽ ወይም የድምፅ ሶስት ባንዶች.</string>
     <string name="d_fav_menu">ወደ ተወዳጆች ይዝለሉ ወይም ኮከቦችን ይጨምሩ እና ያስወግዱ።</string>
-    <string name="d_list_menu">እ.ኤ.አ
-መልሶ ማጫወት ይጀምሩ፣ ያንቀሳቅሱ፣ የተረጋገጡትን ትራኮች ይቅዱ ወይም ይደርድሩ።</string>
-    <string name="d_order_menu">እ.ኤ.አ
-ተደጋጋሚ ርዕሶችን መደርደር፣ መቀልበስ ወይም ማስወገድ።</string>
-    <string name="d_pace_menu">እ.ኤ.አ
-ትራኩ ለመክፈት ምን ያህል ጊዜ እንደወሰደ ያሳያል።</string>
-    <string name="d_fault_menu">እ.ኤ.አ
-ያልተጀመሩትን ትራኮች ይመልከቱ፣ እና እነሱን ማስወገድ ይችላሉ።</string>
-    <string name="d_playlists">እ.ኤ.አ
-ዝርዝሩን ያስቀምጡ, ይክፈቱት ወይም ይሰርዙት.</string>
-    <string name="d_gesture_menu">እ.ኤ.አ
-በምስል ማሳያው ላይ መታ ያድርጉ እና ያንሸራትቱ።</string>
-    <string name="d_session_menu">እ.ኤ.አ
-ሞኖ፣ ንዝረት፣ ትልቅ ጊዜ እና የክፍት ጊዜ መለኪያ።</string>
-    <string name="d_energy_menu">እ.ኤ.አ
-ረጅም ቋት፣ ባትሪ እና የእይታ ማሳያውን ባትሪው ዝቅተኛ ሲሆን ማቆም።</string>
-    <string name="d_guard_menu">እ.ኤ.አ
-ድገም ቆልፍ፣ ውዝፍ ቆልፍ እና የፋይሉን መጨረሻ አሳይ።</string>
-    <string name="d_find_menu">እ.ኤ.አ
-ጽሑፉ እንዴት ርዕሶችን እንደሚፈልግ.</string>
-    <string name="d_genre_menu">እ.ኤ.አ
-ዘውጉን፣ ርዕሱን እና አታሚውን ያጣራል እና ያሳያል።</string>
-    <string name="d_end_menu">እ.ኤ.አ
-ዝርዝሩ መጨረሻ ላይ ሲደርስ ምን ይሆናል.</string>
-    <string name="d_driver_menu">እ.ኤ.አ
-የአሽከርካሪው ቋት እና የቦታ ድምጽ።</string>
-    <string name="d_cat_play">እ.ኤ.አ
-ከቆመበት ቀጥል፣ የጆሮ ማዳመጫዎች፣ ስህተቶች እና ተወዳጆች።</string>
-    <string name="d_cat_list">እ.ኤ.አ
-ዝርዝሩ እንዴት እንደሚንቀሳቀስ እና እንደሚያጣራ።</string>
+    <string name="d_list_menu">መልሶ ማጫወት ይጀምሩ፣ ያንቀሳቅሱ፣ የተረጋገጡትን ትራኮች ይቅዱ ወይም ይደርድሩ።</string>
+    <string name="d_order_menu">ተደጋጋሚ ርዕሶችን መደርደር፣ መቀልበስ ወይም ማስወገድ።</string>
+    <string name="d_pace_menu">ትራኩ ለመክፈት ምን ያህል ጊዜ እንደወሰደ ያሳያል።</string>
+    <string name="d_fault_menu">ያልተጀመሩትን ትራኮች ይመልከቱ፣ እና እነሱን ማስወገድ ይችላሉ።</string>
+    <string name="d_playlists">ዝርዝሩን ያስቀምጡ, ይክፈቱት ወይም ይሰርዙት.</string>
+    <string name="d_gesture_menu">በምስል ማሳያው ላይ መታ ያድርጉ እና ያንሸራትቱ።</string>
+    <string name="d_session_menu">ሞኖ፣ ንዝረት፣ ትልቅ ጊዜ እና የክፍት ጊዜ መለኪያ።</string>
+    <string name="d_energy_menu">ረጅም ቋት፣ ባትሪ እና የእይታ ማሳያውን ባትሪው ዝቅተኛ ሲሆን ማቆም።</string>
+    <string name="d_guard_menu">ድገም ቆልፍ፣ ውዝፍ ቆልፍ እና የፋይሉን መጨረሻ አሳይ።</string>
+    <string name="d_find_menu">ጽሑፉ እንዴት ርዕሶችን እንደሚፈልግ.</string>
+    <string name="d_genre_menu">ዘውጉን፣ ርዕሱን እና አታሚውን ያጣራል እና ያሳያል።</string>
+    <string name="d_end_menu">ዝርዝሩ መጨረሻ ላይ ሲደርስ ምን ይሆናል.</string>
+    <string name="d_driver_menu">የአሽከርካሪው ቋት እና የቦታ ድምጽ።</string>
+    <string name="d_cat_play">ከቆመበት ቀጥል፣ የጆሮ ማዳመጫዎች፣ ስህተቶች እና ተወዳጆች።</string>
+    <string name="d_cat_list">ዝርዝሩ እንዴት እንደሚንቀሳቀስ እና እንደሚያጣራ።</string>
     <string name="d_cat_draw">የማሳያውን ቅርጽ እና መረጋጋት.</string>
-    <string name="d_cat_screen">እ.ኤ.አ
-ማያ, ጽሑፍ እና ሰዓት.</string>
-    <string name="d_cat_eq">እ.ኤ.አ
-አመጣጣኙ እና ባንዶቹ።</string>
-    <string name="d_cat_app">እ.ኤ.አ
-መልዕክቶች፣ ትኩረት እና ዝርዝሩን መዝጋት።</string>
-    <string name="d_cat_pick">እ.ኤ.አ
-ትራኮችን መፈተሽ እና መሰረዝ።</string>
-    <string name="d_cat_out">እ.ኤ.አ
-ድምጽ ማጉያ, የጆሮ ማዳመጫዎች, ዩኤስቢ እና በእያንዳንዱ ላይ ያለው ድምጽ.</string>
-    <string name="d_cat_gap">እ.ኤ.አ
-ባለበት ማቆም እና በትራኮች መካከል ያለው መስቀለኛ መንገድ።</string>
-    <string name="d_cat_kind">እ.ኤ.አ
-የፋይል ቅርጸቱ, በርዕሱ ወይም በዝርዝሩ ውስጥ.</string>
-    <string name="d_cat_mark">እ.ኤ.አ
-በትራክ ውስጥ የተቀመጠው ቦታ.</string>
-    <string name="d_cat_fav">እ.ኤ.አ
-ኮከቦች እና ማሳሰቢያቸው።</string>
-    <string name="d_cat_time">እ.ኤ.አ
-የታቀደው ማቆሚያ እና ድምጹ መጨረሻ ላይ።</string>
-    <string name="d_cat_fx">እ.ኤ.አ
-ከፍተኛ ድምጽ፣ ደረጃ እና ስፔክትረም።</string>
-    <string name="d_cat_order">እ.ኤ.አ
-ዝርዝሩ ከተጣራ በኋላ ምን ያደርጋል.</string>
-    <string name="d_cat_gesture">እ.ኤ.አ
-በምስል ማሳያው ላይ ያሉት ቧንቧዎች።</string>
-    <string name="d_cat_session">እ.ኤ.አ
-ሞኖ፣ ንዝረት እና የሚታየው ጊዜ።</string>
-    <string name="d_cat_energy">እ.ኤ.አ
-ቋት፣ ባትሪ እና ምስላዊ።</string>
+    <string name="d_cat_screen">ማያ, ጽሑፍ እና ሰዓት.</string>
+    <string name="d_cat_eq">አመጣጣኙ እና ባንዶቹ።</string>
+    <string name="d_cat_app">መልዕክቶች፣ ትኩረት እና ዝርዝሩን መዝጋት።</string>
+    <string name="d_cat_pick">ትራኮችን መፈተሽ እና መሰረዝ።</string>
+    <string name="d_cat_out">ድምጽ ማጉያ, የጆሮ ማዳመጫዎች, ዩኤስቢ እና በእያንዳንዱ ላይ ያለው ድምጽ.</string>
+    <string name="d_cat_gap">ባለበት ማቆም እና በትራኮች መካከል ያለው መስቀለኛ መንገድ።</string>
+    <string name="d_cat_kind">የፋይል ቅርጸቱ, በርዕሱ ወይም በዝርዝሩ ውስጥ.</string>
+    <string name="d_cat_mark">በትራክ ውስጥ የተቀመጠው ቦታ.</string>
+    <string name="d_cat_fav">ኮከቦች እና ማሳሰቢያቸው።</string>
+    <string name="d_cat_time">የታቀደው ማቆሚያ እና ድምጹ መጨረሻ ላይ።</string>
+    <string name="d_cat_fx">ከፍተኛ ድምጽ፣ ደረጃ እና ስፔክትረም።</string>
+    <string name="d_cat_order">ዝርዝሩ ከተጣራ በኋላ ምን ያደርጋል.</string>
+    <string name="d_cat_gesture">በምስል ማሳያው ላይ ያሉት ቧንቧዎች።</string>
+    <string name="d_cat_session">ሞኖ፣ ንዝረት እና የሚታየው ጊዜ።</string>
+    <string name="d_cat_energy">ቋት፣ ባትሪ እና ምስላዊ።</string>
     <string name="d_cat_guard">የተቆለፉ አዝራሮች እና ፋይሉ ያበቃል።</string>
-    <string name="d_cat_find">እ.ኤ.አ
-ርዕሶችን ለመፈለግ ደንቦች.</string>
-    <string name="d_cat_genre">እ.ኤ.አ
-ዘውግ፣ ከመለያው ርዕስ እና አታሚ።</string>
-    <string name="d_cat_end">እ.ኤ.አ
-የዝርዝሩ መጨረሻ።</string>
-    <string name="d_cat_driver">እ.ኤ.አ
-ሹፌሩ ድምጹን እና የቦታ ድምጽ ለምን ያህል ጊዜ እንደሚይዝ።</string>
-    <string name="d_hold_mark">እ.ኤ.አ
-አሁን ያሉበትን ቦታ ያስታውሳል።</string>
-    <string name="d_go_mark">እ.ኤ.አ
-ወደተቀመጠው ቦታ ይዝለሉ።</string>
-    <string name="d_clear_mark">እ.ኤ.አ
-የተቀመጠውን ቦታ ያጸዳል።</string>
-    <string name="d_copy_time">እ.ኤ.አ
-የአሁኑን ጊዜ እና ርዝማኔ ይገለብጣል.</string>
-    <string name="d_from_start">እ.ኤ.አ
-ትራኩ ከመጀመሪያው ጀምሮ ይጀምራል.</string>
-    <string name="d_sleep_off">እ.ኤ.አ
-የታቀደውን ማቆሚያ ይሰርዛል።</string>
-    <string name="d_next_fav">እ.ኤ.አ
-ወደ ቀጣዩ ኮከብ የተደረገበት ትራክ ይዘላል።</string>
-    <string name="d_loud_off">እ.ኤ.አ
-ድምጹ በትራክ ድምጽ ላይ ይቆያል.</string>
-    <string name="d_loud_low">እ.ኤ.አ
-ጸጥ ያሉ ትራኮችን በትንሹ ያሳድጋል።</string>
-    <string name="d_loud_mid">እ.ኤ.አ
-ተራ ትራኮችን ወደ መካከለኛ ደረጃ ያሳድጋል።</string>
-    <string name="d_loud_high">እ.ኤ.አ
-ተራ ትራኮችን በብዛት ያሳድጋል።</string>
+    <string name="d_cat_find">ርዕሶችን ለመፈለግ ደንቦች.</string>
+    <string name="d_cat_genre">ዘውግ፣ ከመለያው ርዕስ እና አታሚ።</string>
+    <string name="d_cat_end">የዝርዝሩ መጨረሻ።</string>
+    <string name="d_cat_driver">ሹፌሩ ድምጹን እና የቦታ ድምጽ ለምን ያህል ጊዜ እንደሚይዝ።</string>
+    <string name="d_hold_mark">አሁን ያሉበትን ቦታ ያስታውሳል።</string>
+    <string name="d_go_mark">ወደተቀመጠው ቦታ ይዝለሉ።</string>
+    <string name="d_clear_mark">የተቀመጠውን ቦታ ያጸዳል።</string>
+    <string name="d_copy_time">የአሁኑን ጊዜ እና ርዝማኔ ይገለብጣል.</string>
+    <string name="d_from_start">ትራኩ ከመጀመሪያው ጀምሮ ይጀምራል.</string>
+    <string name="d_sleep_off">የታቀደውን ማቆሚያ ይሰርዛል።</string>
+    <string name="d_next_fav">ወደ ቀጣዩ ኮከብ የተደረገበት ትራክ ይዘላል።</string>
+    <string name="d_loud_off">ድምጹ በትራክ ድምጽ ላይ ይቆያል.</string>
+    <string name="d_loud_low">ጸጥ ያሉ ትራኮችን በትንሹ ያሳድጋል።</string>
+    <string name="d_loud_mid">ተራ ትራኮችን ወደ መካከለኛ ደረጃ ያሳድጋል።</string>
+    <string name="d_loud_high">ተራ ትራኮችን በብዛት ያሳድጋል።</string>
     <string name="d_sleep_15">ሙዚቃ በ15 ደቂቃ ውስጥ ይቆማል።</string>
-    <string name="d_sleep_30">እ.ኤ.አ
-ሙዚቃ በ30 ደቂቃ ውስጥ ይቆማል።</string>
-    <string name="d_sleep_60">እ.ኤ.አ
-ሙዚቃ በ60 ደቂቃ ውስጥ ይቆማል።</string>
-    <string name="d_pick_favs">እ.ኤ.አ
-ቀድሞውንም ኮከብ ያላቸውን ትራኮች ይፈትሻል።</string>
-    <string name="d_fav_picks">እ.ኤ.አ
-ምልክት የተደረገባቸውን ትራኮች ኮከብ ያደርጋል።</string>
-    <string name="d_unfav_picks">እ.ኤ.አ
-ኮከቡን ከተመረጡት ትራኮች ያስወግዳል።</string>
-    <string name="d_menu_play_picks">እ.ኤ.አ
-የመጀመሪያውን የተረጋገጠ ትራክ ይጀምራል።</string>
-    <string name="d_menu_up">እ.ኤ.አ
-ምልክት የተደረገባቸውን ትራኮች በአንድ ረድፍ ወደ ላይ ያንቀሳቅሳል።</string>
-    <string name="d_menu_down">እ.ኤ.አ
-ምልክት የተደረገባቸውን ትራኮች በአንድ ረድፍ ወደ ታች ያንቀሳቅሳል።</string>
-    <string name="d_menu_after">እ.ኤ.አ
-የተፈተሹትን ትራኮች ከሚጫወተው በኋላ ያስቀምጣል።</string>
-    <string name="d_menu_copy">እ.ኤ.አ
-የመጫወቻ ትራኩን ርዕስ ይገለብጣል።</string>
-    <string name="d_menu_kind">እ.ኤ.አ
-በዝርዝሩ ውስጥ አንድ አይነት ዱካዎችን ብቻ ይተዋል.</string>
-    <string name="d_back_track">እ.ኤ.አ
-ዝርዝሩን በመጫወቻ ትራክ ላይ ይከፍታል።</string>
-    <string name="d_menu_sort">እ.ኤ.አ
-ርዕሶችን ከ ሀ እስከ ፐ ይደረድራል።</string>
-    <string name="d_menu_reverse">እ.ኤ.አ
-የዝርዝሩን ቅደም ተከተል ይለውጣል።</string>
-    <string name="d_menu_halt">እ.ኤ.አ
-ከዚህ ትራክ በኋላ ዝርዝሩ ይቆማል።</string>
+    <string name="d_sleep_30">ሙዚቃ በ30 ደቂቃ ውስጥ ይቆማል።</string>
+    <string name="d_sleep_60">ሙዚቃ በ60 ደቂቃ ውስጥ ይቆማል።</string>
+    <string name="d_pick_favs">ቀድሞውንም ኮከብ ያላቸውን ትራኮች ይፈትሻል።</string>
+    <string name="d_fav_picks">ምልክት የተደረገባቸውን ትራኮች ኮከብ ያደርጋል።</string>
+    <string name="d_unfav_picks">ኮከቡን ከተመረጡት ትራኮች ያስወግዳል።</string>
+    <string name="d_menu_play_picks">የመጀመሪያውን የተረጋገጠ ትራክ ይጀምራል።</string>
+    <string name="d_menu_up">ምልክት የተደረገባቸውን ትራኮች በአንድ ረድፍ ወደ ላይ ያንቀሳቅሳል።</string>
+    <string name="d_menu_down">ምልክት የተደረገባቸውን ትራኮች በአንድ ረድፍ ወደ ታች ያንቀሳቅሳል።</string>
+    <string name="d_menu_after">የተፈተሹትን ትራኮች ከሚጫወተው በኋላ ያስቀምጣል።</string>
+    <string name="d_menu_copy">የመጫወቻ ትራኩን ርዕስ ይገለብጣል።</string>
+    <string name="d_menu_kind">በዝርዝሩ ውስጥ አንድ አይነት ዱካዎችን ብቻ ይተዋል.</string>
+    <string name="d_back_track">ዝርዝሩን በመጫወቻ ትራክ ላይ ይከፍታል።</string>
+    <string name="d_menu_sort">ርዕሶችን ከ ሀ እስከ ፐ ይደረድራል።</string>
+    <string name="d_menu_reverse">የዝርዝሩን ቅደም ተከተል ይለውጣል።</string>
+    <string name="d_menu_halt">ከዚህ ትራክ በኋላ ዝርዝሩ ይቆማል።</string>
     <string name="d_menu_dedupe">ሁለት ጊዜ የሚታዩ ርዕሶችን ያስወግዳል።</string>
-    <string name="d_pl_save">እ.ኤ.አ
-የአሁኑን ዝርዝር በስም ያስቀምጣል።</string>
-    <string name="d_pl_open">እ.ኤ.አ
-ትራኮቹን ከተቀመጡ ዝርዝር ውስጥ ወደ ወረፋው ያስቀምጣቸዋል.</string>
-    <string name="d_pl_delete">እ.ኤ.አ
-የተቀመጠ ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
-    <string name="d_fault_clear">እ.ኤ.አ
-ትራክ ላልጀመረው ማስታወቂያ ያጸዳል።</string>
-    <string name="d_fault_drop">እ.ኤ.አ
-ያልተጀመሩትን ትራኮች ከዝርዝሩ ያስወግዳል።</string>
-    <string name="d_fault_log">እ.ኤ.አ
-ትራኮቹ ለምን እንዳልጀመሩ ያሳያል።</string>
-    <string name="d_probe_level">እ.ኤ.አ
-አሁን ድምፁ ምን ያህል ከፍተኛ እንደሆነ ያሳያል።</string>
-    <string name="d_probe_freq">እ.ኤ.አ
-ደረጃውን እና ድግግሞሽን ያሳያል።</string>
-    <string name="d_spectrum_menu">እ.ኤ.አ
-ዝቅተኛ ፣ መካከለኛ እና ከፍተኛ ያሳያል።</string>
-    <string name="d_voice_listen">እ.ኤ.አ
-አንድ የሚነገር ትዕዛዝ አሁን ያዳምጣል።</string>
-    <string name="d_voice_phrases">እ.ኤ.አ
-የተረዳቸውን ሀረጎች ያሳያል።</string>
-    <string name="d_vol_25">እ.ኤ.አ
-ድምጹን ወደ ሩብ ያዘጋጃል.</string>
-    <string name="d_vol_50">እ.ኤ.አ
-ድምጹን ወደ ግማሽ ያዘጋጃል.</string>
-    <string name="d_vol_75">እ.ኤ.አ
-ድምጹን ወደ ሶስት አራተኛ ያዘጋጃል.</string>
-    <string name="d_vol_100">እ.ኤ.አ
-ድምጹን በመተግበሪያው ውስጥ ወደተመረጠው ከፍተኛ ያዘጋጃል።</string>
+    <string name="d_pl_save">የአሁኑን ዝርዝር በስም ያስቀምጣል።</string>
+    <string name="d_pl_open">ትራኮቹን ከተቀመጡ ዝርዝር ውስጥ ወደ ወረፋው ያስቀምጣቸዋል.</string>
+    <string name="d_pl_delete">የተቀመጠ ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
+    <string name="d_fault_clear">ትራክ ላልጀመረው ማስታወቂያ ያጸዳል።</string>
+    <string name="d_fault_drop">ያልተጀመሩትን ትራኮች ከዝርዝሩ ያስወግዳል።</string>
+    <string name="d_fault_log">ትራኮቹ ለምን እንዳልጀመሩ ያሳያል።</string>
+    <string name="d_probe_level">አሁን ድምፁ ምን ያህል ከፍተኛ እንደሆነ ያሳያል።</string>
+    <string name="d_probe_freq">ደረጃውን እና ድግግሞሽን ያሳያል።</string>
+    <string name="d_spectrum_menu">ዝቅተኛ ፣ መካከለኛ እና ከፍተኛ ያሳያል።</string>
+    <string name="d_voice_listen">አንድ የሚነገር ትዕዛዝ አሁን ያዳምጣል።</string>
+    <string name="d_voice_phrases">የተረዳቸውን ሀረጎች ያሳያል።</string>
+    <string name="d_vol_25">ድምጹን ወደ ሩብ ያዘጋጃል.</string>
+    <string name="d_vol_50">ድምጹን ወደ ግማሽ ያዘጋጃል.</string>
+    <string name="d_vol_75">ድምጹን ወደ ሶስት አራተኛ ያዘጋጃል.</string>
+    <string name="d_vol_100">ድምጹን በመተግበሪያው ውስጥ ወደተመረጠው ከፍተኛ ያዘጋጃል።</string>
     <string name="d_move_up">ትራኩን በአንድ ረድፍ ወደ ላይ ያንቀሳቅሰዋል።</string>
-    <string name="d_move_down">እ.ኤ.አ
-ትራኩን በአንድ ረድፍ ወደ ታች ያንቀሳቅሰዋል።</string>
-    <string name="d_fav">እ.ኤ.አ
-ይህንን ትራክ ኮከቦች።</string>
-    <string name="d_unfav">እ.ኤ.አ
-ኮከቡን ከዚህ ትራክ ያስወግዳል።</string>
-    <string name="d_play_next">እ.ኤ.አ
-ይህ ትራክ እየተጫወተ ካለው በኋላ ይመጣል።</string>
-    <string name="d_move_end">እ.ኤ.አ
-ትራኩን ወደ ዝርዝሩ መጨረሻ ያንቀሳቅሰዋል።</string>
-    <string name="d_copy_name">እ.ኤ.አ
-የትራኩን ስም ይገለብጣል።</string>
-    <string name="d_pick_same">እ.ኤ.አ
-ተመሳሳይ ትራኮችን ይፈትሻል።</string>
-    <string name="d_remove">እ.ኤ.አ
-ትራኩን ከዝርዝሩ ያስወግዳል። ፋይሉ ስልኩ ላይ ይቆያል።</string>
-    <string name="d_pl_open_row">እ.ኤ.አ
-ትራኮቹን ከዚህ ዝርዝር ወደ ወረፋ ያክላል።</string>
-    <string name="d_pl_delete_row">እ.ኤ.አ
-ይህን ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
+    <string name="d_move_down">ትራኩን በአንድ ረድፍ ወደ ታች ያንቀሳቅሰዋል።</string>
+    <string name="d_fav">ይህንን ትራክ ኮከቦች።</string>
+    <string name="d_unfav">ኮከቡን ከዚህ ትራክ ያስወግዳል።</string>
+    <string name="d_play_next">ይህ ትራክ እየተጫወተ ካለው በኋላ ይመጣል።</string>
+    <string name="d_move_end">ትራኩን ወደ ዝርዝሩ መጨረሻ ያንቀሳቅሰዋል።</string>
+    <string name="d_copy_name">የትራኩን ስም ይገለብጣል።</string>
+    <string name="d_pick_same">ተመሳሳይ ትራኮችን ይፈትሻል።</string>
+    <string name="d_remove">ትራኩን ከዝርዝሩ ያስወግዳል። ፋይሉ ስልኩ ላይ ይቆያል።</string>
+    <string name="d_pl_open_row">ትራኮቹን ከዚህ ዝርዝር ወደ ወረፋ ያክላል።</string>
+    <string name="d_pl_delete_row">ይህን ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
     <string name="perm_blocked">ፈቃዱ ለHalovyn ጠፍቷል። ቅንብሮችን ይክፈቱ፣ ከዚያ ፈቃዶችን፣ እና ፍቀድን ይምረጡ።</string>
     <string name="energy_room">ሙዚቃ ከበስተጀርባ እንዲጫወት ፍቀድ</string>
     <string name="d_energy_room">የHalovyn የባትሪ ቅንብሮችን ይከፍታል። ማያ ገጹ ሲጠፋ ስልኩ ሙዚቃን እንዳያቆም ያልተገደበ ይምረጡ ወይም Halovynን ከባትሪ ማትባት ያስወግዱ።</string>
+    <string name="crash_copy">ቅዳ</string>
+    <string name="hang_title">Halovyn ባለፈው ጊዜ ምላሽ መስጠት አቁሞ ነበር</string>
+    <string name="crash_copied">ስህተቱ ተቀድቷል።</string>
+    <string name="hang_body">መተግበሪያው ለጥቂት ሰከንዶች ምላሽ አልሰጠም። የቆመበት ቦታ ከታች ይገኛል። «ቅዳ» ወይም «ላክ» የሚለውን መታ አድርገው እንዲስተካከል ያስተላልፉት።</string>
+    <string name="crash_title">Halovyn ቆሟል</string>
+    <string name="crash_share">ላክ</string>
+    <string name="mix_sec">%1$d ሰከንድ</string>
+    <string name="wave_denied">የማይክሮፎን መዳረሻ ተከልክሏል። ሙዚቃ አሁንም መጫወት ይችላል። ምስላዊ ማሳያው የማይክሮፎን መዳረሻ ያስፈልገዋል።</string>
+    <string name="track_untitled">ትራክ</string>
+    <string name="key_back">ወደ ኋላ ዝለል</string>
+    <string name="mix_time">የመደባለቅ ጊዜ</string>
+    <string name="cb_show_ram">ማህደረ ትውስታን ከሰዓቱ አጠገብ አሳይ</string>
+    <string name="crash_restart">እንደገና አስጀምር</string>
+    <string name="wave_idle">ምንም ድምፅ የለም</string>
+    <string name="key_toggle">አጫውት / ለአፍታ አቁም</string>
+    <string name="d_mix_time">ትራኮቹ ስንት ሰከንድ እንደሚደራረቡ፤ በመካከላቸው ጸጥታ አይኖርም።</string>
+    <string name="crash_body">ስህተቱ ከታች ይገኛል። «ቅዳ» ወይም «ላክ» የሚለውን መታ አድርገው እንዲስተካከል ያስተላልፉት።</string>
+    <string name="d_cb_show_ram">ጥቅም ላይ የዋለው ማህደረ ትውስታ ከሰዓቱ አጠገብ ይታያል፣ ለምሳሌ 12/256 MB። አልፎ አልፎ ብቻ ይነበባል። ድምፁ አይለወጥም።</string>
+    <string name="mic_busy">ማይክሮፎኑ በሌላ መተግበሪያ እየተጠቀመ ነው (ጥሪ፣ የድምፅ ረዳት ወይም ቀረጻ)። ያንን ይዝጉና «ማይክሮፎን»ን እንደገና መታ ያድርጉ።</string>
+    <string name="key_prev">ቀዳሚ ትራክ</string>
+    <string name="key_fwd">ወደ ፊት ዝለል</string>
+    <string name="wave_plays">ማይክሮፎን ጠፍቷል። ሙዚቃው ይቀጥላል።</string>
+    <string name="menu_failed">ምናሌው ሊከፈት አልቻለም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="sleep_cancel">ይቅር</string>
+    <string name="key_next">ቀጣይ ትራክ</string>
+    <string name="sleep_min">%1$d ደቂቃ</string>
+    <string name="key_group">ማጫወት</string>
 </resources>

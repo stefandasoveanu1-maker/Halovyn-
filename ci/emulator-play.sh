@@ -1,10 +1,14 @@
 #!/bin/sh
 # Imită instalarea din Google Play: AAB împărțit în APK-uri (bundletool), FĂRĂ permisiuni acordate,
 # pornire din lansator ca butonul „Deschide”, apoi actualizare peste instalare și o nouă pornire.
+# Cu al treilea argument (AAB-ul ultimei versiuni lansate): întâi instalează versiunea veche, o deschide
+# și trece prin ghid, apoi actualizează peste ea cu versiunea nouă, ca la o actualizare din Google Play,
+# și verifică prima deschidere (ANR, hang.txt, cădere) și că setările nu s-au pierdut.
 # Caută „Aplicația nu răspunde” (ANR) și salvează stiva firului principal când aplicația se blochează.
 set -u
 AAB="$1"
 BUNDLETOOL="$2"
+ANTERIOR="${3:-}"
 PKG="app.halovyn.visualizer"
 OUT="ci/emulator-out/play"
 mkdir -p "$OUT"
@@ -26,8 +30,22 @@ java -jar "$BUNDLETOOL" build-apks --bundle="$AAB" --output="$OUT/halovyn.apks" 
   --ks="$KS" --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android \
   || { echo "bundletool build-apks a eșuat"; exit 1; }
 
+if [ -n "$ANTERIOR" ]; then
+  [ -s "$ANTERIOR" ] || { echo "Lipsește AAB-ul versiunii lansate anterior: $ANTERIOR"; exit 1; }
+  # Aceeași semnătură ca setul nou (cheia de depanare), ca actualizarea să fie acceptată de sistem.
+  java -jar "$BUNDLETOOL" build-apks --bundle="$ANTERIOR" --output="$OUT/anterior.apks" --connected-device --overwrite \
+    --ks="$KS" --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android \
+    || { echo "bundletool build-apks a eșuat pentru versiunea anterioară"; exit 1; }
+fi
+
 instaleaza() {
-  java -jar "$BUNDLETOOL" install-apks --apks="$OUT/halovyn.apks" || { echo "Instalare eșuată"; exit 1; }
+  java -jar "$BUNDLETOOL" install-apks --apks="$OUT/${1:-halovyn}.apks" || { echo "Instalare eșuată"; exit 1; }
+}
+
+# Valoarea wizardDone din preferințe („true”, „false” sau gol dacă nu există încă).
+ghid_gata() {
+  adb shell "cat /data/data/$PKG/shared_prefs/halovyn.xml 2>/dev/null" | tr -d '\r' \
+    | sed -n 's/.*name="wizardDone" value="\([a-z]*\)".*/\1/p' | head -1
 }
 
 RAU=0
@@ -65,11 +83,20 @@ apasa() {
 # Pornește ca din lansator, atinge ecranul ca un om și verifică dacă aplicația răspunde.
 deschide() {
   eticheta="$1"
+  fara_ghid="${2:-}"
   adb logcat -c
   adb logcat -b crash -c >/dev/null 2>&1 || true
   t0=$(date +%s)
   adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
   sleep 4
+  # După actualizare, ghidul de început nu are voie să reapară: ar însemna că setările s-au pierdut.
+  if [ -n "$fara_ghid" ]; then
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    if adb shell cat /sdcard/ui.xml 2>/dev/null | grep -q "resource-id=\"$PKG:id/wizard_go\""; then
+      echo "[$eticheta] Ghidul de început a reapărut după actualizare: setările utilizatorului s-au pierdut"
+      RAU=1
+    fi
+  fi
   # Ghidul de la prima deschidere: limba, apoi „Începe”; apoi butonul Play (cere permisiunea pentru muzică).
   for pas in wizard_go wizard_go play; do
     echo "  [$eticheta] butonul $pas"
@@ -144,6 +171,35 @@ profil() {
     *) echo "[$1] Profilul de pornire nu a putut fi scris (rezultat $rez)"; RAU=1 ;;
   esac
 }
+
+if [ -n "$ANTERIOR" ]; then
+  echo "== Actualizare din Google Play peste versiunea lansată anterior =="
+  adb uninstall "$PKG" >/dev/null 2>&1 || true
+  instaleaza anterior
+  # Versiunea veche e deja lansată: problemele ei se arată în jurnal, dar nu pică testul versiunii noi.
+  rau_inainte=$RAU
+  deschide anterioara
+  RAU=$rau_inainte
+  adb shell "rm -f /data/data/$PKG/files/hang.txt" >/dev/null 2>&1 || true
+  adb shell input keyevent KEYCODE_HOME
+  sleep 3
+  ghid_vechi=$(ghid_gata)
+  echo "[anterioara] wizardDone=$ghid_vechi"
+  instaleaza
+  if [ "$ghid_vechi" = "true" ]; then
+    deschide din-anterioara fara-ghid
+    ghid_nou=$(ghid_gata)
+    if [ "$ghid_nou" != "true" ]; then
+      echo "[din-anterioara] wizardDone=$ghid_nou după actualizare: setările utilizatorului s-au pierdut"
+      RAU=1
+    fi
+  else
+    deschide din-anterioara
+  fi
+  profil din-anterioara
+  adb shell input keyevent KEYCODE_HOME
+  sleep 2
+fi
 
 echo "== Instalare nouă din AAB (ca din Play), fără permisiuni =="
 adb uninstall "$PKG" >/dev/null 2>&1 || true

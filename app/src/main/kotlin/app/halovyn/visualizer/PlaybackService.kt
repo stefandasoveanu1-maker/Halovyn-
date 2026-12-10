@@ -5007,6 +5007,11 @@ class PlaybackService : Service() {
         }
     }
     private fun syncQuiet(out: java.io.FileOutputStream) {
+        // Doar pe firul de scriere: în onDestroy (firul principal) fsync pe eMMC lent ar putea ține
+        // interfața sute de milisecunde; acolo datele ajung pe disc oricum, prin sistem.
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+            return
+        }
         try {
             out.flush()
             out.getFD().sync()

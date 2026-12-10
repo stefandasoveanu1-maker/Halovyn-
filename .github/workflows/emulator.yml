@@ -41,6 +41,8 @@ jobs:
           sh ci/android-platform.sh "build-tools;37.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
       - name: Construiește APK-ul de depanare și AAB-ul de lansare
         run: sh ci/gradle-retry.sh :app:assembleDebug :app:bundleRelease --no-daemon
+      - name: Optimizarea codului DEX (R8) peste pragul Google Play
+        run: python3 ci/r8-prag.py app/build/outputs/bundle/release/app-release.aab
       - name: Păstrează APK-ul și AAB-ul
         uses: actions/upload-artifact@v7
         with:

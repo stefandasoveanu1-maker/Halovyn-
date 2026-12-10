@@ -64,6 +64,8 @@ jobs:
           echo "AURA_KEYSTORE=$KS" >> "$GITHUB_ENV"
       - name: Construiește APK-ul și AAB-ul
         run: sh ci/gradle-retry.sh :app:assembleRelease :app:bundleRelease --no-daemon
+      - name: Optimizarea codului DEX (R8) peste pragul Google Play
+        run: python3 ci/r8-prag.py app/build/outputs/bundle/release/app-release.aab
       - name: Adună fișierele
         run: |
           set -euo pipefail

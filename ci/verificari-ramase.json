@@ -1,11 +1,1 @@
-[
-  {
-    "fisier": "app/src/main/kotlin/app/halovyn/visualizer/HalovynApp.kt",
-    "linie": 79,
-    "titlu": "Prima deschidere după restaurare poate arăta setările implicite până la repornire",
-    "scenariu": "PrefCopy.bringBack rulează pe firul „halovyn-setari”, în paralel cu MainActivity.onCreate; dacă bindClicks/applyTheme citesc setările înaintea lui bringBack, prima sesiune arată tema întunecată, culoarea și limba implicite.",
-    "efect": "Doar vizual, în prima sesiune după mutarea pe un telefon nou; valorile salvate sunt corecte, iar la pornirea următoare se văd cele alese.",
-    "reparatie": "După un bringBack care a scris ceva, semnal către MainActivity (ascultător înregistrat în onStart, scos în onStop) care reaplică o singură dată tema și bifele, fără buclă de recreate.",
-    "gravitate": "mica"
-  }
-]
+[]

@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "fisier": "app/src/main/kotlin/app/halovyn/visualizer/LinePlay.kt",
+    "linie": 309,
+    "titlu": "Trecerea lină pune toată coada pe playerul secundar la fiecare schimbare de piesă",
+    "scenariu": "Cu „Trecere lină” pornită (implicit) și mii de piese în coadă, blend() cheamă incoming.setMediaItems(toată lista) pe firul principal la fiecare trecere între piese.",
+    "efect": "Lucru O(n) pe firul principal la fiecare piesă (fără pauză audibilă, piesa care iese cântă pe alt player); sacadări posibile pe telefoanele lente pe 32 de biți cu coadă foarte mare.",
+    "reparatie": "Pe playerul secundar doar piesa care intră, iar restul listei se adaugă după încheierea trecerii (addMediaItems înainte și după); atenție la currentKey() și la indicii din onMediaItemTransition în timpul trecerii.",
+    "gravitate": "altele"
+  }
+]

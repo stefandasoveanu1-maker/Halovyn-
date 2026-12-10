@@ -400,6 +400,28 @@ class LinePlay {
         } catch (ignored: RuntimeException) {
         }
     }
+    // Înlocuiește piesele dinaintea și de după piesa care cântă (la `playingAt` în player) cu cele din
+    // this.items, ca piesa curentă să ajungă la `at` fără să fie scoasă din player. Dacă ceva nu iese
+    // (excepție din player), întoarce false, iar lista se pune din nou întreagă, ca înainte.
+    private fun aroundCurrent(player: ExoPlayer, playingAt: Int, oldCount: Int, at: Int): Boolean {
+        try {
+            if (playingAt + 1 < oldCount) {
+                player.removeMediaItems(playingAt + 1, oldCount)
+            }
+            if (playingAt > 0) {
+                player.removeMediaItems(0, playingAt)
+            }
+            if (at > 0) {
+                player.addMediaItems(0, ArrayList<MediaItem>(this.items.subList(0, at)))
+            }
+            if (at + 1 < this.items.size) {
+                player.addMediaItems(ArrayList<MediaItem>(this.items.subList(at + 1, this.items.size)))
+            }
+            return player.getMediaItemCount() == this.items.size && player.getCurrentMediaItemIndex() == at
+        } catch (ignored: RuntimeException) {
+            return false
+        }
+    }
     // `startMs` > 0: piesa începe de la poziția aceasta (locul la care ai rămas, „Sari peste intro”).
     fun sync(uris: kotlin.collections.List<Uri>?, index: Int, play: Boolean, fromStart: Boolean, startMs: Long = 0L) {
         this.cancelBlend()
@@ -430,6 +452,13 @@ class LinePlay {
         var same: Boolean = nextKeys.equals(this.keys)
         var playingAt: Int = this.main().getCurrentMediaItemIndex()
         var playingKey: String? = if (this.alive && playingAt >= 0 && playingAt < this.keys.size) this.keys.get(playingAt) else null
+        var oldCount: Int = this.main().getMediaItemCount()
+        // Piesa care cântă rămâne aceeași (ștergi, muți sau sortezi alte piese, adaugi fișiere): lista se
+        // schimbă în jurul ei, fără setMediaItems, care elibera și repregătea piesa curentă (pauză audibilă
+        // la fiecare editare, mai lungă pe Google Drive, card SD sau pe telefoanele lente pe 32 de biți).
+        var keepPlaying: Boolean = !same && !fromStart && startMs <= 0L && playingKey != null &&
+            playingKey.equals(nextKeys.get(at)) && oldCount == this.keys.size &&
+            this.main().getPlaybackState() != Player.STATE_IDLE && this.main().getPlaybackState() != Player.STATE_ENDED
         if (!same) {
             // `uris` nu e null aici: altfel nextKeys ar fi fost goală.
             var nextItems: ArrayList<MediaItem> = ArrayList<MediaItem>(nextKeys.size)
@@ -443,7 +472,9 @@ class LinePlay {
         }
         this.alive = true
         var player: ExoPlayer = this.main()
-        if (!same) {
+        if (keepPlaying && this.aroundCurrent(player, playingAt, oldCount, at)) {
+            // Lista din player e acum aceeași cu cea nouă, iar piesa curentă a cântat mai departe.
+        } else if (!same) {
             var pos: Long = 0L
             if (startMs > 0L) {
                 pos = startMs

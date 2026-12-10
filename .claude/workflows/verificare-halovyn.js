@@ -1,6 +1,6 @@
 export const meta = {
   name: 'verificare-halovyn',
-  description: 'Verificare completă Halovyn cu consum mic: 9 verificatori în paralel, apoi scepticii judecă problemele pe grupuri (al doilea sceptic doar pentru cele grave), fără să se piardă nimic',
+  description: 'Verificare Halovyn cu consum minim: 2 verificatori pe rulare, prin rotație (toate cele 9 zone în 5 rulări), fără sceptici; sesiunea principală verifică singură problemele în cod',
   whenToUse: 'La fiecare rulare a sarcinii programate, înainte de reparații, ca să nu scape nicio cădere, blocare, pierdere de date sau incompatibilitate.',
   phases: [
     { title: 'Căutare', detail: 'redare, interfață, pornire, compatibilitate, texte, date, performanță, vizualizator, teste și CI — în paralel' },
@@ -8,7 +8,10 @@ export const meta = {
   ],
 }
 
-// Folosire: Workflow({ name: 'verificare-halovyn' })
+// Folosire (consum minim, implicit): Workflow({ name: 'verificare-halovyn', args: { runda: <ziua din an>, ramase: [...] } })
+//   → rulează doar 2 zone, alese prin rotație după `runda`, și NICIUN sceptic. Problemele găsite și cele rămase
+//     le verifică sesiunea principală direct în cod (oricum le citește ca să le repare).
+// Mod complet (doar când proprietarul îl cere): args.sceptici = true și/sau args.zone = [...] sau args.toate = true.
 // Opțional: args = { zone: ['redare', 'pornire'], maxProbleme: 16, ramase: [ ...probleme rămase de data trecută ], dublu: false }
 // dublu: false = nici problemele grave nu primesc al doilea sceptic (când limita e aproape).
 // Agenții doar citesc. Sesiunea principală repară problemele confirmate, verifică ea însăși problemele
@@ -89,9 +92,18 @@ const UNGHI =
   'producătorii, pe telefoane și tablete (fără regresii, fără lucru nou pe firul principal, fără condiții care recunosc emulatorul); ' +
   'caută cu grep aceeași greșeală și pune în alteLocuri fiecare loc (fișier:linie).'
 
+// Consum minim: implicit 2 zone pe rulare, prin rotație; redarea și pornirea (cele mai importante) apar mai des.
+const ROTATIE = [
+  ['redare', 'pornire'], ['compatibilitate', 'interfata'], ['date', 'performanta'],
+  ['redare', 'vizualizator'], ['pornire', 'teste-ci'], ['texte', 'compatibilitate'],
+]
+const runda = (args && Number.isInteger(args.runda)) ? args.runda : 0
 const alese = (args && Array.isArray(args.zone) && args.zone.length)
   ? ZONE.filter(z => args.zone.includes(z.cheie))
-  : ZONE
+  : (args && args.toate) ? ZONE
+  : ZONE.filter(z => ROTATIE[((runda % ROTATIE.length) + ROTATIE.length) % ROTATIE.length].includes(z.cheie))
+const SCEPTICI = !!(args && args.sceptici)
+log(`Zone verificate acum: ${alese.map(z => z.cheie).join(', ')}; sceptici: ${SCEPTICI ? 'da' : 'nu (verifică sesiunea principală)'}`)
 const MAX = (args && args.maxProbleme) || 16
 const DUBLU = !(args && args.dublu === false)
 const ORDINE = ['cadere', 'blocare', 'pierdere-date', 'stare-gresita', 'resurse', 'text', 'altele']
@@ -123,6 +135,12 @@ unice.sort((a, b) => ORDINE.indexOf(a.gravitate) - ORDINE.indexOf(b.gravitate))
 const deVerificat = unice.slice(0, MAX).map((p, i) => ({ ...p, nr: i + 1 }))
 if (unice.length > MAX) {
   log(`${unice.length - MAX} probleme mai puțin grave nu au fost judecate acum (limita ${MAX}); rămân pentru rularea următoare.`)
+}
+
+if (!SCEPTICI) {
+  const neverificate = [...deVerificat, ...unice.slice(MAX)].map(p => { const q = { ...p, motivNeverificat: 'de verificat de sesiunea principală' }; delete q.nr; return q })
+  log(`${neverificate.length} probleme de verificat direct în cod de sesiunea principală (fără sceptici, consum minim)`)
+  return { confirmate: [], disputate: [], respinse: [], neverificate, zoneOprite }
 }
 
 // Grupuri: toate problemele unei zone la un singur sceptic (cel mult 6 pe grup, ca să rămână atent).

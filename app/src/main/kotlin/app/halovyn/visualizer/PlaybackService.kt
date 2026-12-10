@@ -532,9 +532,15 @@ class PlaybackService : Service() {
             }
             return
         }
-        if (this@PlaybackService.player != null && !this@PlaybackService.isPlaying()) {
-            this@PlaybackService.startPlayer()
-        } else if (this@PlaybackService.index >= 0) {
+        // Piesa e pe MediaPlayer (decodorul telefonului): „Play” din căști, mașină sau asistent cât ea deja
+        // cântă nu trebuie s-o redeschidă (playIndex o lua de la poziția salvată, după o nouă încărcare).
+        if (this@PlaybackService.player != null) {
+            if (!this@PlaybackService.isPlaying()) {
+                this@PlaybackService.startPlayer()
+            }
+            return
+        }
+        if (this@PlaybackService.index >= 0) {
     this@PlaybackService.playIndex(this@PlaybackService.index, false)
 } else {
     // „Play” din căști / ecranul de blocare înainte să se fi citit lista: pornim după citire.
@@ -629,7 +635,10 @@ class PlaybackService : Service() {
                     return 2
                 }
                 this.show(this.title())
-                if (!this.isPlaying()) {
+                // „Redă” din notificare sau din fereastra PiP cât piesa încă se deschide sau își umple tamponul
+                // (Google Drive, card SD, telefon lent): notificarea arată încă „Redă”, dar piesa e deja cerută.
+                // toggle() ar pune-o pe pauză; „Redă” nu trebuie să oprească niciodată muzica.
+                if (!this.isPlaying() && !this.starting()) {
                     this.toggle()
                 }
                 return 2
@@ -5053,6 +5062,11 @@ class PlaybackService : Service() {
                     }
                 } catch (ignored: Throwable) {
                 }
+                // Abia acum, după filtrare și ștergerea listei vechi, restaurarea se socotește încheiată
+                // (dacă lista veche n-a putut fi ștearsă, se reîncearcă la pornirea următoare).
+                if (!restored || !java.io.File(this.getFilesDir(), "queue.json").isFile()) {
+                    RestoreMark.done(this)
+                }
                 // Lista de pe disc devine „ultima scrisă”: saveQueue() din applyRestored nu mai rescrie
                 // tot queue.json (câțiva MB la mii de piese) la fiecare deschidere, ci doar dacă diferă.
                 var disk: QueueSnap? = if (saved == null) null else saved.disk
@@ -5087,24 +5101,14 @@ class PlaybackService : Service() {
     // marcajul local (ținut în noBackupFilesDir) vine de pe alt telefon. Jurnalul de erori al acelui
     // telefon se șterge, iar din listă rămân doar piesele care există aici (vezi keepLocalOnly).
     private fun cameFromBackup(): Boolean {
-        var mark: java.io.File = java.io.File(this.getNoBackupFilesDir(), "halovyn.local")
-        if (mark.isFile()) {
-            return false
-        }
-        var queue: java.io.File = java.io.File(this.getFilesDir(), "queue.json")
-        var prefsFile: java.io.File = java.io.File(java.io.File(this.getApplicationInfo().dataDir, "shared_prefs"), "halovyn.xml")
-        var restored: Boolean = RestoreGuard.fromBackup(false, queue.isFile(), prefsFile.isFile())
+        // Decizia e luată la pornirea procesului (RestoreMark.look în HalovynApp), nu aici: până să pornească
+        // serviciul, alte părți ale aplicației puteau scrie deja halovyn.xml și restaurarea nu mai era recunoscută.
+        var restored: Boolean = RestoreMark.fromBackup(this)
         if (restored) {
             try {
                 java.io.File(this.getFilesDir(), "fault.log").delete()
             } catch (ignored: RuntimeException) {
             }
-        }
-        try {
-            java.io.FileOutputStream(mark, false).use { out ->
-                out.write(1)
-            }
-        } catch (ignored: Exception) {
         }
         return restored
     }
@@ -5281,8 +5285,15 @@ class PlaybackService : Service() {
     fun refreshNote() {
         this.show(this.title())
     }
+    // Pentru notificare, piesa cerută care încă se deschide sau își umple tamponul (ExoPlayer în BUFFERING,
+    // MediaPlayer în pregătire, DSD/AAC înainte de primul bloc) contează ca redare: altfel la prima piesă nu
+    // apărea nicio notificare și serviciul nu intra în prim-plan (HyperOS/MIUI, One UI, ColorOS, Tecno/Infinix/itel
+    // și telefoanele cu 1-2 GB RAM opreau muzica în fundal), iar o notificare deja afișată rămânea cu „Redă”.
+    private fun noteSaysPlaying(): Boolean {
+        return this.isPlaying() || this.starting()
+    }
     private fun show(title: String) {
-        var playing: Boolean = this.isPlaying()
+        var playing: Boolean = this.noteSaysPlaying()
         if (title.equals(this.shownTitle) && playing == this.shownPlaying) {
             return
         }
@@ -5342,6 +5353,7 @@ class PlaybackService : Service() {
         }
     }
     private fun build(title: String?): Notification {
+        val playing: Boolean = this.noteSaysPlaying()
         var manager: NotificationManager? = this.getSystemService("notification") as? NotificationManager
         if (Build.VERSION.SDK_INT >= 26 && manager != null && !this.channelReady) {
             var channel: NotificationChannel = NotificationChannel(CHANNEL, this.getString(R.string.play) as CharSequence, 2)
@@ -5354,7 +5366,7 @@ class PlaybackService : Service() {
             open.setFlags(0x24000000)
             this.openPi = PendingIntent.getActivity(this as Context, (0).toInt(), open as Intent, (0xC000000).toInt())
         }
-        var toggle: PendingIntent = if (this.isPlaying()) this.pauseIntent() else this.playIntent()
+        var toggle: PendingIntent = if (playing) this.pauseIntent() else this.playIntent()
         var builder: Notification.Builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this as Context, CHANNEL) else Notification.Builder(this as Context)
         var shown: String = if (title == null) "Halovyn" else title
         if (this.prefs != null && this.prefs!!.getBoolean("favNote", false) && this.favorite()) {
@@ -5369,16 +5381,16 @@ class PlaybackService : Service() {
                 shown = shown + " \u00b7 " + kind
             }
         }
-        builder.setSmallIcon(R.drawable.ic_note).setContentTitle("Halovyn" as CharSequence).setContentText(shown as CharSequence).setOngoing(this.isPlaying()).setOnlyAlertOnce(true).setContentIntent(this.openPi)
+        builder.setSmallIcon(R.drawable.ic_note).setContentTitle("Halovyn" as CharSequence).setContentText(shown as CharSequence).setOngoing(playing).setOnlyAlertOnce(true).setContentIntent(this.openPi)
         if (this.session != null) {
             var style: Notification.MediaStyle = Notification.MediaStyle().setMediaSession(this.session!!.getSessionToken())
             if (this.prefs != null && this.prefs!!.getBoolean("noteActions", false)) {
                 builder.addAction(android.R.drawable.ic_media_previous, this.getString(R.string.prev) as CharSequence, this.prevIntent())
-                builder.addAction(if (this.isPlaying()) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
+                builder.addAction(if (playing) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play, this.getString(if (playing) R.string.pause else R.string.play) as CharSequence, toggle)
                 builder.addAction(android.R.drawable.ic_media_next, this.getString(R.string.next) as CharSequence, this.nextIntent())
                 style.setShowActionsInCompactView(0, 1, 2)
             } else {
-                builder.addAction(if (this.isPlaying()) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play, this.getString(if (this.isPlaying()) R.string.pause else R.string.play) as CharSequence, toggle)
+                builder.addAction(if (playing) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play, this.getString(if (playing) R.string.pause else R.string.play) as CharSequence, toggle)
                 style.setShowActionsInCompactView(0)
             }
             builder.setStyle(style as Notification.Style)

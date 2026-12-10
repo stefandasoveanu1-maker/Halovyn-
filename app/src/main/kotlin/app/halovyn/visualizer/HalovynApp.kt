@@ -6,6 +6,8 @@ import android.content.Context
 class HalovynApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Înainte de orice scriere în halovyn.xml (sincronizarea limbii pe Android 13+, setările de pornire).
+        RestoreMark.look(this)
         CrashCatch.install(this)
         if (!CrashCatch.isCrashProcess()) {
             // Primele secunde după pornire (inclusiv prima deschidere după instalare/actualizare).

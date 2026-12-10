@@ -10,7 +10,7 @@ import java.io.File
  * deja halovyn.xml: restaurarea nu mai era recunoscută, iar lista celuilalt telefon (cu adrese MediaStore
  * care aici arată spre alte piese sau spre nimic) și jurnalul lui de erori rămâneau pentru totdeauna.
  *
- * Pe firul principal se fac doar trei verificări de existență (fără citiri de fișiere). Dacă e o
+ * Pe firul principal se fac doar patru verificări de existență (fără citiri de fișiere). Dacă e o
  * restaurare, marcajul „în curs” (halovyn.restore) se scrie pe un fir de fundal: dacă procesul e oprit
  * înainte ca lista să fie filtrată, la pornirea următoare restaurarea e recunoscută din nou. Marcajul
  * final (halovyn.local) se scrie abia după filtrare (done). Ambele stau în noBackupFilesDir, deci nu
@@ -40,8 +40,13 @@ object RestoreMark {
                     restored = true
                 } else if (!File(safe, LOCAL).isFile()) {
                     val queue: File = File(context.getFilesDir(), "queue.json")
-                    val prefs: File = File(File(context.getApplicationInfo().dataDir, "shared_prefs"), "halovyn.xml")
-                    restored = RestoreGuard.fromBackup(false, queue.isFile(), prefs.isFile())
+                    val prefsDir: File = File(context.getApplicationInfo().dataDir, "shared_prefs")
+                    // SharedPreferences redenumește halovyn.xml în halovyn.xml.bak înainte de fiecare
+                    // scriere; dacă procesul a fost oprit chiar atunci (memorie puțină, oprirea din fundal
+                    // la Xiaomi, Samsung, OPPO, vivo, Tecno), pe disc rămâne doar .bak, readus la prima
+                    // citire. Setările există, deci lista e a acestui telefon și nu se filtrează.
+                    val prefsSaved: Boolean = File(prefsDir, "halovyn.xml").isFile() || File(prefsDir, "halovyn.xml.bak").isFile()
+                    restored = RestoreGuard.fromBackup(false, queue.isFile(), prefsSaved)
                 }
             } catch (ignored: Throwable) {
             }

@@ -2219,7 +2219,12 @@ class PlaybackService : Service() {
         return@Runnable
     }
     this.loading = false
-    // Notificarea arăta „Pauză” cât piesa se încărca: acum, fără sunet, trebuie să arate din nou „Redă”.
+    // Fără sunet, serviciul iese din prim-plan (ca la pauză): altfel notificarea rămânea fixată, iar procesul
+    // stătea în prim-plan fără muzică. Notificarea arăta „Pauză” cât piesa se încărca: acum arată „Redă”.
+    try {
+        this.stopForeground(2)
+    } catch (ignored: RuntimeException) {
+    }
     this.show(this.title())
     this.emit()
 }
@@ -2889,6 +2894,10 @@ class PlaybackService : Service() {
         this.holdOpen = false
         this.resumeAfterFocus = false
         this.loading = true
+        // Prim-planul se cere acum, cât ține scutirea dată de apăsarea pe notificare, PiP sau căști, nu abia
+        // la finalul deschiderii (pe Google Drive, după multe secunde): pe Android 12+ startForeground ar fi
+        // refuzat, iar HyperOS/MIUI, One UI, ColorOS și telefoanele cu 1-2 GB RAM ar opri muzica în fundal.
+        this.show(this.title())
         this.emit()
     }
     private fun armTick() {
@@ -5479,7 +5488,27 @@ class PlaybackService : Service() {
         if (note == null) {
             return
         }
-        this.pinNote(note)
+        // Pe pauză (schimbarea limbii, „Butoane în notificare”, o piesă care n-a putut fi deschisă) doar
+        // actualizăm notificarea: startForeground punea serviciul din nou în prim-plan fără muzică, notificarea
+        // redevenea fixată (nu se mai putea închide) și procesul nu mai putea fi oprit de sistem în fundal
+        // (baterie și memorie pe telefoanele cu 1-2 GB RAM, „rulează în fundal” pe HyperOS/MIUI și One UI).
+        // Dacă serviciul e încă în prim-plan (apel sau alarmă), notify() cu același id îl actualizează oricum.
+        if (playing || this.loading) {
+            this.pinNote(note)
+        } else {
+            this.postNote(note)
+        }
+    }
+    // Afișează sau actualizează notificarea fără a pune serviciul în prim-plan.
+    private fun postNote(note: Notification) {
+        this.noteUp = true
+        try {
+            var manager: NotificationManager? = this.getSystemService("notification") as? NotificationManager
+            if (manager != null) {
+                manager.notify(7, note)
+            }
+        } catch (ignored: RuntimeException) {
+        }
     }
     // Pune notificarea în prim-plan; dacă sistemul refuză (ForegroundServiceStartNotAllowedException pe 31+,
     // SecurityException pe 34+), o afișează măcar ca notificare simplă, ca butoanele să rămână vizibile.

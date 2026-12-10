@@ -1,6 +1,6 @@
 export const meta = {
   name: 'verificare-halovyn',
-  description: 'Verificare Halovyn cu consum minim: 2 verificatori pe rulare, prin rotație (toate cele 9 zone în 5 rulări), fără sceptici; sesiunea principală verifică singură problemele în cod',
+  description: 'Verificare Halovyn cu consum minim: 2 verificatori pe rulare, prin rotație (toate cele 9 zone în 6 rulări), fără sceptici; sesiunea principală verifică singură problemele în cod',
   whenToUse: 'La fiecare rulare a sarcinii programate, înainte de reparații, ca să nu scape nicio cădere, blocare, pierdere de date sau incompatibilitate.',
   phases: [
     { title: 'Căutare', detail: 'redare, interfață, pornire, compatibilitate, texte, date, performanță, vizualizator, teste și CI — în paralel' },

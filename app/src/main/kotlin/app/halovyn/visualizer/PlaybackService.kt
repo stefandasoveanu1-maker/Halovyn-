@@ -2208,6 +2208,8 @@ class PlaybackService : Service() {
         return@Runnable
     }
     this.loading = false
+    // Notificarea arăta „Pauză” cât piesa se încărca: acum, fără sunet, trebuie să arate din nou „Redă”.
+    this.show(this.title())
     this.emit()
 }
     // Piesa e tot cea curentă. Pe motorul principal (ExoPlayer) jetonul playGeneration nu se schimbă la

@@ -21,6 +21,9 @@ object RestoreMark {
     private const val PENDING: String = "halovyn.restore"
 
     @Volatile private var decided: Boolean? = null
+    // done() a rulat: marcajul „în curs” scris întârziat (fir lent pe telefoane cu 1 GB RAM) nu mai are voie
+    // să apară după el, altfel la pornirea următoare lista locală ar fi filtrată din nou ca o restaurare.
+    private var finished: Boolean = false
 
     @JvmStatic fun look(context: Context) {
         if (decided != null) {
@@ -57,13 +60,16 @@ object RestoreMark {
 
     // Lista a fost filtrată (sau nu era restaurare): marcajul local se scrie, cel „în curs” dispare.
     @JvmStatic fun done(context: Context) {
-        try {
-            val safe: File = context.getNoBackupFilesDir()
-            java.io.FileOutputStream(File(safe, LOCAL), false).use { out ->
-                out.write(1)
+        synchronized(this) {
+            finished = true
+            try {
+                val safe: File = context.getNoBackupFilesDir()
+                java.io.FileOutputStream(File(safe, LOCAL), false).use { out ->
+                    out.write(1)
+                }
+                File(safe, PENDING).delete()
+            } catch (ignored: Throwable) {
             }
-            File(safe, PENDING).delete()
-        } catch (ignored: Throwable) {
         }
     }
 
@@ -71,11 +77,15 @@ object RestoreMark {
         val app: Context = context.getApplicationContext() ?: context
         try {
             val write: Thread = Thread({
-                try {
-                    java.io.FileOutputStream(File(app.getNoBackupFilesDir(), PENDING), false).use { out ->
-                        out.write(1)
+                synchronized(RestoreMark) {
+                    if (!finished) {
+                        try {
+                            java.io.FileOutputStream(File(app.getNoBackupFilesDir(), PENDING), false).use { out ->
+                                out.write(1)
+                            }
+                        } catch (ignored: Throwable) {
+                        }
                     }
-                } catch (ignored: Throwable) {
                 }
             }, "halovyn-restaurare")
             write.isDaemon = true

@@ -150,6 +150,14 @@ open class MainActivity : Activity() {
     private var baseConfig: Configuration? = null
     private var shownScale: Float = 0f
     private var systemScale: Float = 0f
+    // Semnul PrefCarry.RESTORED văzut la crearea ferestrei (vezi staleRestore) și ascultătorul lui,
+    // ținut în câmp fiindcă SharedPreferences păstrează ascultătorii doar prin referințe slabe.
+    private var shownRestore: Long = 0L
+    private val restoreWatch: SharedPreferences.OnSharedPreferenceChangeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (PrefCarry.RESTORED == key && started && !isFinishing() && !isDestroyed() && staleRestore()) {
+            recreate()
+        }
+    }
     private var wave: WaveView? = null
     private var title: TextView? = null
     private var sub: TextView? = null
@@ -434,6 +442,9 @@ open class MainActivity : Activity() {
         }
         try {
             prefs = getSharedPreferences("halovyn", MODE_PRIVATE)
+            // Citit înaintea oricărei alte setări: dacă semnul e vechi, setările citite mai jos pot fi
+            // vechi sau noi; dacă e nou, sunt sigur cele readuse din backup.
+            shownRestore = prefs!!.getLong(PrefCarry.RESTORED, 0L)
             oem = OemPace.skin(android.os.Build.MANUFACTURER, android.os.Build.BRAND)
             miui = oem == OemPace.MIUI
             var manager: android.app.ActivityManager? = getSystemService(ACTIVITY_SERVICE) as? android.app.ActivityManager
@@ -651,9 +662,13 @@ open class MainActivity : Activity() {
         HangWatch.arm(this, 20)
         // Limba s-a schimbat cât timp fereastra era în spate (din altă pagină sau din Setările Android):
         // o refacem o singură dată în limba nouă. Fără buclă: după recreare limbile coincid.
-        if (staleTongue() || staleScale()) {
+        if (staleTongue() || staleScale() || staleRestore()) {
             recreate()
             return
+        }
+        try {
+            prefs?.registerOnSharedPreferenceChangeListener(restoreWatch)
+        } catch (ignored: RuntimeException) {
         }
         syncSystemTongue()
         // Ceasul își recitește formatul (12/24 de ore, limba) și ora la revenirea în aplicație.
@@ -705,6 +720,19 @@ open class MainActivity : Activity() {
      */
     private fun staleScale(): Boolean {
         return shownScale > 0f && systemScale > 0f && Math.abs(systemScale - shownScale) > 0.001f
+    }
+    /**
+     * Pe un telefon nou (restaurare Google, Smart Switch, Mi Mover, Clone Phone) PrefCopy readuce setările
+     * pe firul „halovyn-setari”, în paralel cu prima deschidere; fereastra creată înainte arăta tema, culoarea
+     * și limba implicite. O refacem o singură dată: după recreare semnul citit coincide, deci fără buclă.
+     */
+    private fun staleRestore(): Boolean {
+        try {
+            var store: SharedPreferences = prefs ?: return false
+            return store.getLong(PrefCarry.RESTORED, 0L) != shownRestore
+        } catch (ignored: RuntimeException) {
+            return false
+        }
     }
     private fun staleTongue(): Boolean {
         try {
@@ -899,6 +927,10 @@ open class MainActivity : Activity() {
             ui.removeCallbacks(batteryTick!!)
         }
         started = false
+        try {
+            prefs?.unregisterOnSharedPreferenceChangeListener(restoreWatch)
+        } catch (ignored: RuntimeException) {
+        }
         releaseLists()
         stopMic()
         // O comandă vocală începută chiar înainte de ieșire ar redeschide microfonul în fundal

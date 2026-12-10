@@ -29,6 +29,9 @@ object PrefCarryTest {
         check(!PrefCarry.carry("x", null), "valoarea lipsa")
         check(!PrefCarry.carry(null, true), "cheia lipsa")
         check(!PrefCarry.carry("", true), "cheia goala")
+        check(!PrefCarry.carry(PrefCarry.RESTORED, 1L), "semnul restaurarii ramane pe telefon")
+        check(!PrefCarry.watch(PrefCarry.RESTORED), "semnul restaurarii nu trezeste copia")
+        check(PrefCarry.bringBack(mapOf(PrefCarry.RESTORED to 5L), emptyMap<String, Any?>()).isEmpty(), "semnul restaurarii nu se readuce")
         check(PrefCarry.watch(null), "stergerea tuturor setarilor reface copia")
         check(!PrefCarry.watch("heard"), "contorul nu trezeste copia")
 

@@ -66,6 +66,8 @@ object PrefCopy {
                 is String -> edit.putString(key, value)
             }
         }
+        // În aceeași scriere: fereastra deschisă vede semnul abia odată cu setările readuse.
+        edit.putLong(PrefCarry.RESTORED, System.currentTimeMillis())
         edit.commit()
     }
 

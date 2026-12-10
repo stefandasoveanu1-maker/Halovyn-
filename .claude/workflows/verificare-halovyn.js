@@ -1,14 +1,14 @@
 export const meta = {
   name: 'verificare-halovyn',
   description: 'Verificare Halovyn cu consum minim: 2 verificatori pe rulare, prin rotație (toate cele 9 zone în 6 rulări), fără sceptici; sesiunea principală verifică singură problemele în cod',
-  whenToUse: 'La fiecare rulare a sarcinii programate, înainte de reparații, ca să nu scape nicio cădere, blocare, pierdere de date sau incompatibilitate.',
+  whenToUse: 'Doar când proprietarul cere explicit o verificare cu agenți. Rulările obișnuite (și cea de seară) nu-l pornesc: verificarea pe zone o face sesiunea principală, fără agenți (ci/sarcina-programata.md).',
   phases: [
     { title: 'Căutare', detail: 'redare, interfață, pornire, compatibilitate, texte, date, performanță, vizualizator, teste și CI — în paralel' },
     { title: 'Confirmare', detail: 'un sceptic pe grupul de probleme al fiecărei zone; problemele grave primesc un al doilea sceptic independent' },
   ],
 }
 
-// Folosire (consum minim, implicit): Workflow({ name: 'verificare-halovyn', args: { runda: <ziua din an>, ramase: [...] } })
+// Folosire (doar la cererea explicită a proprietarului; implicit, rulările de seară nu pornesc agenți): Workflow({ name: 'verificare-halovyn', args: { runda: <ziua din an>, ramase: [...] } })
 //   → rulează doar 2 zone, alese prin rotație după `runda`, și NICIUN sceptic. Problemele găsite și cele rămase
 //     le verifică sesiunea principală direct în cod (oricum le citește ca să le repare).
 // Mod complet (doar când proprietarul îl cere): args.sceptici = true și/sau args.zone = [...] sau args.toate = true.

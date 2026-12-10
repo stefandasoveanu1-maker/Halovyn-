@@ -114,19 +114,21 @@ class PlaybackService : Service() {
         var store: SharedPreferences = this.lists()
         return ListStore.pick(store.contains(key), { store.getStringSet(key, null) }, { this.prefs?.getStringSet(key, null) })
     }
+    // Cheile scrise în halovyn_lists.xml de acest proces (sub listLock). Pentru ele nu știm încă dacă
+    // scrierea a ajuns pe disc, deci nu se șterg din halovyn.xml până la pornirea următoare (vezi ListStore.toDrop).
+    private val listsHere = HashSet<String>()
     private fun putLists(keys: kotlin.collections.List<String>, fill: (SharedPreferences.Editor) -> Unit) {
         synchronized(this.listLock) {
             var edit: SharedPreferences.Editor = this.lists().edit()
             fill(edit)
             edit.apply()
-            this.dropOldLists(keys)
+            this.listsHere.addAll(keys)
         }
     }
     private fun putFavs(favs: kotlin.collections.Set<String>) {
         this.putLists(listOf("favs"), { edit -> edit.putStringSet("favs", HashSet<String>(favs)) })
     }
-    // Scoate cheile mutate din halovyn.xml. Scrierea în fișierul nou e pusă la rând înaintea acesteia,
-    // deci pe disc valoarea nu lipsește niciodată din ambele fișiere.
+    // Scoate din halovyn.xml cheile mutate care sunt deja pe disc în fișierul nou (vezi moveLists).
     private fun dropOldLists(keys: kotlin.collections.List<String>) {
         var old: SharedPreferences = this.prefs ?: return
         var edit: SharedPreferences.Editor? = null
@@ -142,13 +144,17 @@ class PlaybackService : Service() {
             edit.apply()
         }
     }
-    // Rulează pe firul saveWork la pornire: o singură dată după actualizare mută cheile din halovyn.xml.
-    // Sigură dacă e întreruptă: copiază doar ce lipsește din fișierul nou și șterge din cel vechi după.
+    // Rulează pe firul saveWork la pornire: după actualizare mută cheile din halovyn.xml. Sigură dacă e
+    // întreruptă sau dacă scrierea eșuează: copiază doar ce lipsește din fișierul nou, iar din cel vechi
+    // șterge abia la pornirea următoare, după ce fișierul nou a fost citit de pe disc cu acele chei.
     private fun moveLists() {
         try {
             var store: SharedPreferences = this.lists()
             var old: SharedPreferences = this.prefs ?: return
             synchronized(this.listLock) {
+                // Ce se șterge din halovyn.xml se alege înaintea copierii: doar cheile citite de pe disc din
+                // fișierul nou, nu cele copiate sau schimbate acum (apply() nu spune dacă scrierea a reușit).
+                var drop: kotlin.collections.List<String> = ListStore.toDrop({ key -> old.contains(key) }, { key -> store.contains(key) && !this.listsHere.contains(key) })
                 var copy: kotlin.collections.List<String> = ListStore.toCopy({ key -> old.contains(key) }, { key -> store.contains(key) })
                 if (!copy.isEmpty()) {
                     var edit: SharedPreferences.Editor = store.edit()
@@ -166,8 +172,9 @@ class PlaybackService : Service() {
                         }
                     }
                     edit.apply()
+                    this.listsHere.addAll(copy)
                 }
-                this.dropOldLists(ListStore.toDrop({ key -> old.contains(key) }))
+                this.dropOldLists(drop)
             }
         } catch (ignored: RuntimeException) {
             // Valoare de alt tip sau fișier ilizibil: rămâne în halovyn.xml și se citește de acolo.
@@ -3492,114 +3499,147 @@ class PlaybackService : Service() {
         }
         this.move(at, this.tracks.size - 1)
     }
-    fun keepList() {
-        var array: JSONArray = JSONArray()
-        var savedNames: JSONArray = JSONArray()
-        for (i in 0 until this.tracks.size) {
-            array.put(this.tracks.get(i).toString() as Any)
-            savedNames.put(this.names.get(i) as Any)
+    // Lista păstrată nu are limită (poate avea zeci de mii de piese): pe firul principal se copiază doar
+    // adresele și numele, iar JSON-ul se construiește și se scrie pe firul saveWork, ca la playlisturi.
+    fun keepList(done: (Boolean) -> Unit) {
+        var count: Int = Math.min(this.tracks.size, this.names.size)
+        var uris: ArrayList<String> = ArrayList<String>(count)
+        var labels: ArrayList<String> = ArrayList<String>(count)
+        for (i in 0 until count) {
+            uris.add(this.tracks.get(i).toString())
+            labels.add(this.names.get(i))
         }
-        this.putLists(listOf("kept", "keptNames"), { edit -> edit.putString("kept", array.toString()).putString("keptNames", savedNames.toString()) })
+        this.listWork(false, done, {
+            var array: String = JSONArray(uris).toString()
+            var savedNames: String = JSONArray(labels).toString()
+            this.putLists(listOf("kept", "keptNames"), { edit -> edit.putString("kept", array).putString("keptNames", savedNames) })
+            true
+        })
     }
-    fun bringKept(): Int {
-        var added: Int = 0
-        try {
+    // Lista păstrată se citește pe firul saveWork și se adaugă în listă pe firul principal.
+    // Fără interogarea furnizorului (fir principal): numele lipsă vine din adresă.
+    fun bringKept(done: (Int) -> Unit) {
+        this.listWork<Array<ArrayList<String>>?>(null, { read ->
+            done(if (read == null || this.gone) 0 else this.addPlaylist(read[0], read[1]))
+        }, {
             var array: JSONArray = JSONArray(this.listString("kept") ?: "[]")
             var savedNames: JSONArray = JSONArray(this.listString("keptNames") ?: "[]")
-            var have: HashSet<String> = HashSet<String>()
-            for (uri in this.tracks) {
-                have.add(uri.toString())
-            }
+            var outUris: ArrayList<String> = ArrayList<String>(array.length())
+            var outLabels: ArrayList<String> = ArrayList<String>(array.length())
             for (i in 0 until array.length()) {
-                var raw: String = array.getString(i)
-                if (!have.add(raw)) {
-                    continue
-                }
-                var uri: Uri = Uri.parse(raw as String)
-                this.tracks.add(uri)
-                var saved: String = if (i < savedNames.length()) savedNames.optString(i, "") else ""
-                // Fără interogarea furnizorului aici (fir principal): numele vine din adresă.
-                this.names.add(if (saved.isEmpty()) this.shortName(uri) else saved)
-                ++added
+                outUris.add(array.optString(i, ""))
+                outLabels.add(if (i < savedNames.length()) savedNames.optString(i, "") else "")
             }
-        } catch (ignored: Exception) {
-            return 0
-        }
-        if (added > 0) {
-            this.saveQueue()
-            this.emit()
-        }
-        return added
+            arrayOf(outUris, outLabels)
+        })
     }
-    fun playlistNames(): Array<String> {
-        var all: JSONObject = this.readLists()
-        var found: ArrayList<String> = ArrayList<String>()
-        val keys = all.keys()
-        while (keys.hasNext() && found.size < 12) {
-            found.add(keys.next())
+    // Playlisturile salvate (până la 12 × PLAYLIST_MAX piese, adică câțiva MB de JSON) se citesc și se scriu
+    // pe firul saveWork, nu pe firul principal: pe telefoanele lente pe 32 de biți, cu 1-2 GB RAM și Android Go,
+    // parsarea întregului fișier dura sute de ms la fiecare deschidere a listei de playlisturi. Firul e unul
+    // singur, deci o salvare și o ștergere nu se pot suprapune (citire, schimbare, scriere). Rezultatul vine
+    // înapoi pe firul principal; dacă firul a fost refuzat (serviciu oprit, memorie puțină), vine valoarea de eșec.
+    private fun <T> listWork(failed: T, done: (T) -> Unit, work: () -> T) {
+        try {
+            this.saveWork.execute({
+                var result: T = failed
+                try {
+                    result = work()
+                } catch (ignored: Throwable) {
+                    // JSON ilizibil sau memorie puțină: întoarcem valoarea de eșec, fără cădere.
+                }
+                val out: T = result
+                this.handler.post({ done(out) })
+            })
+        } catch (ignored: Throwable) {
+            this.handler.post({ done(failed) })
         }
-        Collections.sort(found, { a, b -> a.compareTo(b, ignoreCase = true) })
-        return found.toArray(arrayOfNulls<String>(0))
+    }
+    fun playlistNames(done: (Array<String>) -> Unit) {
+        this.listWork(arrayOf<String>(), done, {
+            var all: JSONObject = this.readLists()
+            var found: ArrayList<String> = ArrayList<String>()
+            val keys = all.keys()
+            while (keys.hasNext() && found.size < 12) {
+                found.add(keys.next())
+            }
+            Collections.sort(found, { a, b -> a.compareTo(b, ignoreCase = true) })
+            found.toTypedArray()
+        })
     }
     // Câte piese încap într-un playlist: destul pentru o bibliotecă mare, dar cu 12 playlisturi pline
     // fișierul cu liste rămâne mic în memorie pe telefoanele cu 1-2 GB RAM și Android Go.
     // Întoarce numărul de piese salvate (mai mic decât lista dacă a fost tăiată), -1 dacă sunt deja
-    // 12 playlisturi sau 0 dacă nu s-a putut salva.
-    fun savePlaylist(raw: String): Int {
+    // 12 playlisturi sau 0 dacă nu s-a putut salva. Lista se copiază acum, pe firul principal, ca
+    // playlistul să fie exact cel de la apăsare, chiar dacă lista se schimbă până la scriere.
+    fun savePlaylist(raw: String, done: (Int) -> Unit) {
         var name: String? = FormCheck.list(raw)
         if (name == null || name.isEmpty() || this.tracks.isEmpty()) {
-            return 0
+            this.handler.post({ done(0) })
+            return
         }
-        try {
+        var limit: Int = Math.min(Math.min(this.tracks.size, this.names.size), PLAYLIST_MAX)
+        var uris: ArrayList<String> = ArrayList<String>(limit)
+        var labels: ArrayList<String> = ArrayList<String>(limit)
+        for (i in 0 until limit) {
+            uris.add(this.tracks.get(i).toString())
+            labels.add(this.names.get(i))
+        }
+        val key: String = name
+        this.listWork(0, done, {
             var all: JSONObject = this.readLists()
-            if (!all.has(name) && all.length() >= 12) {
-                return -1
+            if (!all.has(key) && all.length() >= 12) {
+                -1
+            } else {
+                var one: JSONObject = JSONObject()
+                one.put("u", JSONArray(uris) as Any)
+                one.put("n", JSONArray(labels) as Any)
+                all.put(key, one as Any)
+                this.putLists(listOf("lists"), { edit -> edit.putString("lists", all.toString()) })
+                limit
             }
-            var uris: JSONArray = JSONArray()
-            var labels: JSONArray = JSONArray()
-            var limit: Int = Math.min(Math.min(this.tracks.size, this.names.size), PLAYLIST_MAX)
-            for (i in 0 until limit) {
-                uris.put(this.tracks.get(i).toString() as Any)
-                labels.put(this.names.get(i) as Any)
-            }
-            var one: JSONObject = JSONObject()
-            one.put("u", uris as Any)
-            one.put("n", labels as Any)
-            all.put(name, one as Any)
-            this.putLists(listOf("lists"), { edit -> edit.putString("lists", all.toString()) })
-            return limit
-        } catch (ignored: Exception) {
-            return 0
-        }
+        })
     }
-    fun openPlaylist(name: String): Int {
+    // Adresele și numele se citesc pe firul saveWork; adăugarea în listă se face pe firul principal,
+    // singurul care schimbă lista de redare. Întoarce câte piese noi au intrat în listă.
+    fun openPlaylist(name: String, done: (Int) -> Unit) {
+        this.listWork<Array<ArrayList<String>>?>(null, { read ->
+            done(if (read == null || this.gone) 0 else this.addPlaylist(read[0], read[1]))
+        }, {
+            var one: JSONObject? = this.readLists().optJSONObject(name)
+            var uris: JSONArray? = one?.optJSONArray("u")
+            if (one == null || uris == null) {
+                null
+            } else {
+                var labels: JSONArray? = one.optJSONArray("n")
+                var outUris: ArrayList<String> = ArrayList<String>(uris.length())
+                var outLabels: ArrayList<String> = ArrayList<String>(uris.length())
+                for (i in 0 until uris.length()) {
+                    outUris.add(uris.optString(i, ""))
+                    outLabels.add(if (labels == null) "" else labels.optString(i, ""))
+                }
+                arrayOf(outUris, outLabels)
+            }
+        })
+    }
+    private fun addPlaylist(uris: ArrayList<String>, labels: ArrayList<String>): Int {
         var added: Int = 0
         try {
-            var one: JSONObject? = this.readLists().optJSONObject(name)
-            if (one == null) {
-                return 0
-            }
-            var uris: JSONArray? = one.optJSONArray("u")
-            var labels: JSONArray? = one.optJSONArray("n")
-            if (uris == null) {
-                return 0
-            }
             var have: HashSet<String> = HashSet<String>()
             for (uri in this.tracks) {
                 have.add(uri.toString())
             }
-            for (i in 0 until uris.length()) {
-                var raw: String = uris.optString(i, "")
+            for (i in 0 until uris.size) {
+                var raw: String = uris.get(i)
                 if (raw.isEmpty() || !have.add(raw)) {
                     continue
                 }
-                this.tracks.add(Uri.parse(raw as String))
-                var label: String = if (labels == null) "" else labels.optString(i, "")
-                this.names.add(if (label.isEmpty()) this.shortName(Uri.parse(raw as String)) else label)
+                var uri: Uri = Uri.parse(raw)
+                this.tracks.add(uri)
+                var label: String = if (i < labels.size) labels.get(i) else ""
+                this.names.add(if (label.isEmpty()) this.shortName(uri) else label)
                 ++added
             }
         } catch (ignored: Exception) {
-            return 0
         }
         if (added > 0) {
             this.saveQueue()
@@ -3607,17 +3647,16 @@ class PlaybackService : Service() {
         }
         return added
     }
-    fun deletePlaylist(name: String): Boolean {
-        try {
+    fun deletePlaylist(name: String, done: (Boolean) -> Unit) {
+        this.listWork(false, done, {
             var all: JSONObject = this.readLists()
             if (all.remove(name) == null) {
-                return false
+                false
+            } else {
+                this.putLists(listOf("lists"), { edit -> edit.putString("lists", all.toString()) })
+                true
             }
-            this.putLists(listOf("lists"), { edit -> edit.putString("lists", all.toString()) })
-            return true
-        } catch (ignored: Exception) {
-            return false
-        }
+        })
     }
     private fun readLists(): JSONObject {
         try {

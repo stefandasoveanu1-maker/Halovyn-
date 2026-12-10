@@ -1670,15 +1670,19 @@ open class MainActivity : Activity() {
     if (player == null) {
         return@tap
     }
-    player!!.keepList()
-    Toast.makeText(this, R.string.kept_done, Toast.LENGTH_SHORT).show()
+    var service: PlaybackService = player!!
+    service.keepList({ kept ->
+        if (kept) {
+            Toast.makeText(service, R.string.kept_done, Toast.LENGTH_SHORT).show()
+        }
+    })
 })
         tap(R.id.bring_list, { v -> 
     if (player == null) {
         return@tap
     }
-    var added: Int = player!!.bringKept()
-    Toast.makeText(this, getString(R.string.brought, added), Toast.LENGTH_SHORT).show()
+    var service: PlaybackService = player!!
+    service.bringKept({ added -> Toast.makeText(service, service.getString(R.string.brought, added), Toast.LENGTH_SHORT).show() })
 })
         tap(R.id.playlists, { v -> playlistMenu() })
         var remain: Switch? = findViewById(R.id.remain)
@@ -2860,15 +2864,20 @@ open class MainActivity : Activity() {
         Toast.makeText(this, formMessage(why), Toast.LENGTH_SHORT).show()
         return@setPositiveButton
     }
-    var total: Int = player!!.count()
-    var saved: Int = player!!.savePlaylist(FormCheck.list(raw) ?: "")
-    if (saved > 0 && saved < total) {
-        // Lista e mai lungă decât încape într-un playlist: spunem câte piese s-au salvat, nu doar „salvat”.
-        Toast.makeText(this, getString(R.string.pl_saved_part, saved, total), Toast.LENGTH_LONG).show()
-        return@setPositiveButton
-    }
-    var message: Int = if (saved > 0) R.string.pl_saved else if (saved < 0) R.string.pl_limit else R.string.library_empty
-    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    var service: PlaybackService = player ?: return@setPositiveButton
+    var total: Int = service.count()
+    // Scrierea se face în fundal; mesajul vine pe firul principal, cu contextul serviciului (are limba aleasă
+    // în aplicație, iar activitatea poate fi închisă sau rotită între timp fără să fie ținută în viață).
+    var app: android.content.Context = service
+    service.savePlaylist(FormCheck.list(raw) ?: "", { saved ->
+        if (saved > 0 && saved < total) {
+            // Lista e mai lungă decât încape într-un playlist: spunem câte piese s-au salvat, nu doar „salvat”.
+            Toast.makeText(app, app.getString(R.string.pl_saved_part, saved, total), Toast.LENGTH_LONG).show()
+        } else {
+            var message: Int = if (saved > 0) R.string.pl_saved else if (saved < 0) R.string.pl_limit else R.string.library_empty
+            Toast.makeText(app, message, Toast.LENGTH_SHORT).show()
+        }
+    })
 }).setNegativeButton(R.string.not_now, null))
     }
     private fun pickPlaylist(open: Boolean) {
@@ -2880,7 +2889,14 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        var names: Array<String> = player!!.playlistNames()
+        // Numele se citesc în fundal (fișierul cu playlisturi poate avea câțiva MB); lista de alegere apare
+        // doar dacă activitatea mai e deschisă și pe aceeași pagină când vine rezultatul.
+        player!!.playlistNames({ names -> showPlaylists(open, page, names) })
+    }
+    private fun showPlaylists(open: Boolean, page: String, names: Array<String>) {
+        if (isFinishing() || isDestroyed() || player == null || !page.equals(pageName())) {
+            return
+        }
         if (names.size == 0) {
             Toast.makeText(this, R.string.pl_empty, Toast.LENGTH_SHORT).show()
             return
@@ -2889,12 +2905,17 @@ open class MainActivity : Activity() {
         java.util.Arrays.fill(detail, getString(if (open) R.string.d_pl_open_row else R.string.d_pl_delete_row))
         showChoices(getString(if (open) R.string.pl_open else R.string.pl_delete), names, detail, { which -> 
     var name = names[which]
+    var service: PlaybackService = player ?: return@showChoices
+    var app: android.content.Context = service
     if (open) {
-        var added: Int = player!!.openPlaylist(name)
-        Toast.makeText(this, getString(R.string.pl_opened, added), Toast.LENGTH_SHORT).show()
-    } else if (player!!.deletePlaylist(name)) {
-    Toast.makeText(this, R.string.pl_removed, Toast.LENGTH_SHORT).show()
-}
+        service.openPlaylist(name, { added -> Toast.makeText(app, app.getString(R.string.pl_opened, added), Toast.LENGTH_SHORT).show() })
+    } else {
+        service.deletePlaylist(name, { gone ->
+            if (gone) {
+                Toast.makeText(app, R.string.pl_removed, Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
 })
     }
     private fun returnToTrack() {

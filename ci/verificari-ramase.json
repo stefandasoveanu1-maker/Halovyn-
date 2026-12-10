@@ -10,11 +10,11 @@
   },
   {
     "fisier": "app/src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt",
-    "linie": 3534,
-    "titlu": "Playlisturile salvate se citesc și se scriu ca JSON pe firul principal",
-    "scenariu": "playlistNames(), openPlaylist(), savePlaylist() și deletePlaylist() parsează tot JSON-ul cu cele 12 playlisturi pe firul principal (acum până la 2000 de piese fiecare).",
-    "efect": "Cu multe playlisturi mari, deschiderea listei de playlisturi poate dura câteva sute de ms pe telefoanele lente pe 32 de biți (fără ANR la plafonul de 2000).",
-    "reparatie": "Mutarea lucrului cu JSON pe firul saveWork, cu rezultatul întors pe firul principal; sau un index separat doar cu numele playlisturilor.",
+    "linie": 117,
+    "titlu": "halovyn_lists.xml mare (lista păstrată fără limită) e scris cu apply() și așteptat la onStop",
+    "scenariu": "Cu o listă păstrată de zeci de mii de piese, fișierul halovyn_lists.xml are câțiva MB; fiecare apply() îl rescrie întreg, iar Android așteaptă scrierile apply() în QueuedWork.waitToFinish la onStop/oprirea serviciului.",
+    "efect": "Posibilă pauză la ieșirea din aplicație pe telefoanele cu memorie eMMC lentă, după „Păstrează lista” sau salvarea unui playlist; SharedPreferences ține tot fișierul în memorie.",
+    "reparatie": "Mutarea listei păstrate și a playlisturilor în fișiere JSON proprii (scriere atomică .tmp + redenumire, ca queue.json) pe firul saveWork, cu migrare o singură dată din halovyn_lists.xml; sau o limită pentru lista păstrată, anunțată ca la playlisturi.",
     "gravitate": "altele"
   }
 ]

@@ -1718,7 +1718,8 @@ open class MainActivity : Activity() {
     if (player == null) {
         return@tap
     }
-    Toast.makeText(this, getString(R.string.trimmed, player!!.trimMarks()), Toast.LENGTH_SHORT).show()
+    var trimmed: Int = player!!.trimMarks()
+    Toast.makeText(this, if (trimmed < 0) getString(R.string.state_loading) else getString(R.string.trimmed, trimmed), Toast.LENGTH_SHORT).show()
 })
         var stay: Switch? = findViewById(R.id.stay)
         if (stay != null) {

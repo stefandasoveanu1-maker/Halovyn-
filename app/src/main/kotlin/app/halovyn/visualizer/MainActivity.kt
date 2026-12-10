@@ -97,6 +97,8 @@ open class MainActivity : Activity() {
             // ca fereastra ascunsă să nu refacă lista de redare la fiecare piesă.
             if (started) {
                 player!!.addListener(refresh)
+            } else {
+                player!!.addListener(hiddenTick)
             }
             player!!.lowCapture(BatteryPace.leanCapture(prefs!!.getBoolean("battery", false), batPct, batCharging))
             // Legarea poate sosi după onStop (ecran blocat sau Acasă imediat după deschiderea din notificare,
@@ -132,6 +134,14 @@ open class MainActivity : Activity() {
     // primea alt obiect, deci serviciul nu scotea niciodată ascultătorul. Se adunau dubluri la fiecare revenire
     // în aplicație (render de N ori la fiecare schimbare), iar ferestrele închise rămâneau ținute în memorie.
     private val refresh = Runnable { render() }
+    // Cât fereastra e ascunsă: doar bifa piesei care pornește și mesajul cu titlul, fără refacerea cozii.
+    private val hiddenTick = Runnable {
+        try {
+            noteTrack()
+            markPlayingHidden()
+        } catch (ignored: RuntimeException) {
+        }
+    }
     private var prefs: SharedPreferences? = null
     // Limba în care e afișată această fereastră (aleasă în attachBaseContext).
     private var shownTongue: String = ""
@@ -196,6 +206,7 @@ open class MainActivity : Activity() {
     // Un singur Runnable, ca removeCallbacks să anuleze căutarea programată la tasta anterioară.
     private val searchTask = Runnable { fillQueue() }
     private val picked = HashSet<String>()
+    private var pickedHidden: Boolean = false
     private var mic: AudioRecord? = null
     private var micThread: Thread? = null
     private var mode: Int = 0
@@ -657,6 +668,7 @@ open class MainActivity : Activity() {
                     ui.post(this::connectPlayer)
                 }
             } else if (player != null) {
+    player!!.removeListener(hiddenTick)
     player!!.addListener(refresh)
     if (ownsPlayback()) {
         player!!.visuals(true)
@@ -665,6 +677,7 @@ open class MainActivity : Activity() {
         applyPage(pageName())
     }
     render()
+    showHiddenPicks()
 }
             ui.post(if (ownsPlayback()) clock else pageTick)
             applyVoiceGesture()
@@ -906,6 +919,7 @@ open class MainActivity : Activity() {
         // memoria eliberată de releaseLists() nu se mai realocă în fundal. onStart îl adaugă la loc.
         if (player != null) {
             player!!.removeListener(refresh)
+            player!!.addListener(hiddenTick)
         }
         super.onStop()
     }
@@ -944,6 +958,7 @@ open class MainActivity : Activity() {
         stopVoiceGesture()
         if (player != null) {
             player!!.removeListener(refresh)
+            player!!.removeListener(hiddenTick)
         }
         if (bound) {
             try {
@@ -5509,6 +5524,29 @@ open class MainActivity : Activity() {
         if (key.isEmpty() || !picked.add(key)) {
             return
         }
+        paintPicked()
+        var page: View? = findViewById(R.id.queue_page)
+        if (page != null && page.getVisibility() == View.VISIBLE) {
+            dropQueue()
+            fillQueue()
+        }
+    }
+    // Ca markPlaying, dar fără desenarea listei: aceasta se reface oricum în onStart.
+    private fun markPlayingHidden() {
+        if (player == null || micOn || !player!!.isPlaying() || !prefs!!.getBoolean("markPlay", false)) {
+            return
+        }
+        var key: String = player!!.trackKey(player!!.index())
+        if (!key.isEmpty() && picked.add(key)) {
+            pickedHidden = true
+        }
+    }
+    // La revenire: bifele adăugate cât fereastra era ascunsă apar în numărătoare și în coadă.
+    private fun showHiddenPicks() {
+        if (!pickedHidden) {
+            return
+        }
+        pickedHidden = false
         paintPicked()
         var page: View? = findViewById(R.id.queue_page)
         if (page != null && page.getVisibility() == View.VISIBLE) {

@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "fisier": "app/src/main/kotlin/app/halovyn/visualizer/PlaybackService.kt",
+    "linie": 5130,
+    "titlu": "După restoreFailed, lista nu se mai reîncearcă până la oprirea serviciului",
+    "scenariu": "Pe telefoane cu memorie puțină, citirea listei salvate eșuează de 3 ori la pornire; restul sesiunii schimbările listei nu se salvează (lista veche rămâne pe disc).",
+    "efect": "Schimbările de listă din acea sesiune nu se păstrează; fără pierderea listei vechi.",
+    "reparatie": "Reîncearcă restoreLater() la următorul onStartCommand sau la următoarea legare cât restoreFailed e true; la citire reușită applyRestored pune restoreFailed = false (QueueRestore.plan păstrează piesele adăugate între timp). Eventual regula de reîncercare scoasă în :core cu test.",
+    "gravitate": "mica"
+  }
+]

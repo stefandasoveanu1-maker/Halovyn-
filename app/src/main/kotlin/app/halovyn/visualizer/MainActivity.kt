@@ -4960,14 +4960,20 @@ open class MainActivity : Activity() {
         if (previous == Int.MIN_VALUE || previous == index || index < 0) {
             return
         }
-        var vibrator: android.os.Vibrator? = getSystemService(VIBRATOR_SERVICE) as? android.os.Vibrator
-        if (vibrator == null || !vibrator.hasVibrator()) {
-            return
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            vibrator.vibrate(android.os.VibrationEffect.createOneShot(18, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
-        } else {
-            vibrator.vibrate(18)
+        // Unele ROM-uri (Huawei/Honor fără Google, Samsung cu profil de lucru, Android Go) aruncă
+        // SecurityException sau IllegalArgumentException din vibrate(); fără protecție se întrerupea
+        // restul actualizării ecranului din același pas (ceas, ieșirea audio, codec, piesa următoare).
+        try {
+            var vibrator: android.os.Vibrator? = getSystemService(VIBRATOR_SERVICE) as? android.os.Vibrator
+            if (vibrator == null || !vibrator.hasVibrator()) {
+                return
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                vibrator.vibrate(android.os.VibrationEffect.createOneShot(18, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
+            } else {
+                vibrator.vibrate(18)
+            }
+        } catch (ignored: RuntimeException) {
         }
     }
     private fun saySkip() {

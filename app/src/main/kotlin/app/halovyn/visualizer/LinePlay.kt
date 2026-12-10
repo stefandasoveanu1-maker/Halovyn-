@@ -50,6 +50,10 @@ class LinePlay {
     private var blendAt = -1
     private var blendGain = 1f
     private var blendDone: Runnable? = null
+    // Playerul secundar are deja aceeași listă ca this.items (după o trecere lină, playerul care iese
+    // o păstrează: stop() nu golește lista). Atunci trecerea următoare doar sare la piesă, fără să pună
+    // din nou toată coada pe firul principal (mii de piese, telefoane lente pe 32 de biți).
+    private var sideSynced: Boolean = false
     // Oprire la capătul piesei curente („Oprește după piesa curentă”, temporizatorul care termină
     // piesa, „O secundă între piese”): fără ea, ExoPlayer trece singur la următoarea și serviciul
     // nu mai apucă să oprească sau să aștepte. Se pune doar pe playerul principal, cât e nevoie,
@@ -306,7 +310,12 @@ class LinePlay {
         this.rampStart = this.blendStart
         this.main().setRepeatMode(Player.REPEAT_MODE_OFF)
         var incoming: ExoPlayer = this.side()
-        incoming.setMediaItems(ArrayList<MediaItem>(this.items), index, 0L)
+        if (this.sideSynced && incoming.getMediaItemCount() == this.items.size) {
+            incoming.seekTo(index, 0L)
+        } else {
+            incoming.setMediaItems(ArrayList<MediaItem>(this.items), index, 0L)
+            this.sideSynced = true
+        }
         incoming.setVolume(0f)
         incoming.prepare()
         incoming.play()
@@ -355,6 +364,8 @@ class LinePlay {
         // Playerul vechi primește înapoi repetarea aleasă: la trecerea următoare devine el principal,
         // iar înainte rămânea fără „Repetă lista”/„Repetă piesa” până schimbai butonul.
         old.setRepeatMode(exoRepeat(repeatMode))
+        // Playerul vechi a rămas cu lista curentă: trecerea următoare îl folosește fără s-o pună din nou.
+        sideSynced = true
         main().setVolume(blendGain)
         blending = false
         applyEndStop()
@@ -436,6 +447,7 @@ class LinePlay {
             }
         }
         if (nextKeys.isEmpty()) {
+            this.sideSynced = false
             this.alive = false
             this.keys.clear()
             this.items.clear()
@@ -465,6 +477,8 @@ class LinePlay {
             for (uri in uris!!) {
                 nextItems.add(MediaItem.fromUri(uri))
             }
+            // Lista s-a schimbat: playerul secundar nu mai are lista bună până la trecerea următoare.
+            this.sideSynced = false
             this.keys.clear()
             this.keys.addAll(nextKeys)
             this.items.clear()

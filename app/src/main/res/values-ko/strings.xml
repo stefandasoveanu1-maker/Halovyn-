@@ -207,6 +207,7 @@
     <string name="pl_delete">재생목록 삭제</string>
     <string name="pl_name">이름</string>
     <string name="pl_saved">재생목록이 저장되었습니다</string>
+    <string name="pl_saved_part">재생목록 저장됨: %2$d곡 중 %1$d곡</string>
     <string name="pl_opened">%1$d 트랙을 추가했습니다. 재생이 자동으로 시작되지 않습니다.</string>
     <string name="pl_removed">재생목록이 삭제되었습니다.</string>
     <string name="pl_empty">재생목록 없음</string>

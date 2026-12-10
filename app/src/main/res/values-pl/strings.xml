@@ -207,6 +207,7 @@
     <string name="pl_delete">Usuń playlistę</string>
     <string name="pl_name">Imię</string>
     <string name="pl_saved">Playlista zapisana</string>
+    <string name="pl_saved_part">Playlista zapisana: %1$d z %2$d utworów</string>
     <string name="pl_opened">Dodano ścieżki %1$d. Odtwarzanie nie rozpoczyna się samoczynnie.</string>
     <string name="pl_removed">Playlista usunięta</string>
     <string name="pl_empty">Brak playlist</string>

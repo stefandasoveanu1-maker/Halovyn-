@@ -207,6 +207,7 @@
     <string name="pl_delete">Выдаліць спіс прайгравання</string>
     <string name="pl_name">Імя</string>
     <string name="pl_saved">Спіс прайгравання захаваны</string>
+    <string name="pl_saved_part">Плэйліст захаваны: %1$d з %2$d трэкаў</string>
     <string name="pl_opened">Дададзены трэкі %1$d. Прайграванне не пачынаецца само па сабе.</string>
     <string name="pl_removed">Спіс прайгравання выдалены</string>
     <string name="pl_empty">Няма спісаў прайгравання</string>

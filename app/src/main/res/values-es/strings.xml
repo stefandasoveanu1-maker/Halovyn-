@@ -207,6 +207,7 @@
     <string name="pl_delete">Eliminar lista de reproducción</string>
     <string name="pl_name">Nombre</string>
     <string name="pl_saved">Lista de reproducción guardada</string>
+    <string name="pl_saved_part">Lista guardada: %1$d de %2$d canciones</string>
     <string name="pl_opened">Se agregaron pistas %1$d. La reproducción no comienza sola.</string>
     <string name="pl_removed">Lista de reproducción eliminada</string>
     <string name="pl_empty">Sin listas de reproducción</string>

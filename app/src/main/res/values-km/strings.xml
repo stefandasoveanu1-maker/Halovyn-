@@ -207,6 +207,7 @@
     <string name="pl_delete">លុបបញ្ជីចាក់</string>
     <string name="pl_name">ឈ្មោះ</string>
     <string name="pl_saved">បញ្ជីចាក់ត្រូវបានរក្សាទុក</string>
+    <string name="pl_saved_part">បានរក្សាទុកបញ្ជីចាក់៖ %1$d ក្នុងចំណោម %2$d បទ</string>
     <string name="pl_opened">បានបន្ថែមបទ %1$d ។ ការចាក់ឡើងវិញមិនចាប់ផ្តើមដោយខ្លួនឯងទេ។</string>
     <string name="pl_removed">បញ្ជីចាក់ត្រូវបានលុប</string>
     <string name="pl_empty">គ្មាន​បញ្ជី​ចាក់</string>

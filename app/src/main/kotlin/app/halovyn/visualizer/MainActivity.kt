@@ -2860,7 +2860,13 @@ open class MainActivity : Activity() {
         Toast.makeText(this, formMessage(why), Toast.LENGTH_SHORT).show()
         return@setPositiveButton
     }
+    var total: Int = player!!.count()
     var saved: Int = player!!.savePlaylist(FormCheck.list(raw) ?: "")
+    if (saved > 0 && saved < total) {
+        // Lista e mai lungă decât încape într-un playlist: spunem câte piese s-au salvat, nu doar „salvat”.
+        Toast.makeText(this, getString(R.string.pl_saved_part, saved, total), Toast.LENGTH_LONG).show()
+        return@setPositiveButton
+    }
     var message: Int = if (saved > 0) R.string.pl_saved else if (saved < 0) R.string.pl_limit else R.string.library_empty
     Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
 }).setNegativeButton(R.string.not_now, null))

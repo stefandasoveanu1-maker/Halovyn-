@@ -207,6 +207,7 @@
     <string name="pl_delete">አጫዋች ዝርዝር ሰርዝ</string>
     <string name="pl_name">ስም</string>
     <string name="pl_saved">አጫዋች ዝርዝር ተቀምጧል</string>
+    <string name="pl_saved_part">አጫዋች ዝርዝር ተቀምጧል፦ %1$d ከ%2$d ትራኮች</string>
     <string name="pl_opened">%1$d ትራኮች ታክለዋል። መልሶ ማጫወት በራሱ አይጀምርም።</string>
     <string name="pl_removed">አጫዋች ዝርዝር ተሰርዟል።</string>
     <string name="pl_empty">አጫዋች ዝርዝሮች የሉም</string>

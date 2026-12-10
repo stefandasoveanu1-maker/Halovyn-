@@ -207,6 +207,7 @@
     <string name="pl_delete">დასაკრავი სიის წაშლა</string>
     <string name="pl_name">სახელი</string>
     <string name="pl_saved">დასაკრავი სია შენახულია</string>
+    <string name="pl_saved_part">დასაკრავი სია შენახულია: %1$d / %2$d ტრეკი</string>
     <string name="pl_opened">დამატებულია %1$d ტრეკები. დაკვრა თავისთავად არ იწყება.</string>
     <string name="pl_removed">დასაკრავი სია წაშლილია</string>
     <string name="pl_empty">დასაკრავი სიები არ არის</string>

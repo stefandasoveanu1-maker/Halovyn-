@@ -207,6 +207,7 @@
     <string name="pl_delete">删除播放列表</string>
     <string name="pl_name">名称</string>
     <string name="pl_saved">播放列表已保存</string>
+    <string name="pl_saved_part">播放列表已保存：%2$d 首中的 %1$d 首</string>
     <string name="pl_opened">添加了 %1$d 曲目。播放不会自行开始。</string>
     <string name="pl_removed">播放列表已删除</string>
     <string name="pl_empty">没有播放列表</string>

@@ -207,6 +207,7 @@
     <string name="pl_delete">Izbriši plejlistu</string>
     <string name="pl_name">Ime</string>
     <string name="pl_saved">Plejlista je sačuvana</string>
+    <string name="pl_saved_part">Plejlista sačuvana: %1$d od %2$d pjesama</string>
     <string name="pl_opened">Dodane %1$d pjesme. Reprodukcija ne počinje sama.</string>
     <string name="pl_removed">Plejlista je izbrisana</string>
     <string name="pl_empty">Nema plejlista</string>

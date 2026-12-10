@@ -207,6 +207,7 @@
     <string name="pl_delete">Excluir lista de reprodução</string>
     <string name="pl_name">Nome</string>
     <string name="pl_saved">Lista de reprodução salva</string>
+    <string name="pl_saved_part">Playlist salva: %1$d de %2$d faixas</string>
     <string name="pl_opened">Adicionadas faixas %1$d. A reprodução não inicia sozinha.</string>
     <string name="pl_removed">Lista de reprodução excluída</string>
     <string name="pl_empty">Nenhuma lista de reprodução</string>

@@ -207,6 +207,7 @@
     <string name="pl_delete">Poista soittolista</string>
     <string name="pl_name">Nimi</string>
     <string name="pl_saved">Soittolista tallennettu</string>
+    <string name="pl_saved_part">Soittolista tallennettu: %1$d/%2$d kappaletta</string>
     <string name="pl_opened">Lisätty %1$d raidat. Toisto ei ala itsestään.</string>
     <string name="pl_removed">Soittolista poistettu</string>
     <string name="pl_empty">Ei soittolistoja</string>

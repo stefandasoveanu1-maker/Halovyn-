@@ -207,6 +207,7 @@
     <string name="pl_delete">Scrios seinmliosta</string>
     <string name="pl_name">Ainm</string>
     <string name="pl_saved">Seinmliosta sábháilte</string>
+    <string name="pl_saved_part">Seinmliosta sábháilte: %1$d as %2$d rian</string>
     <string name="pl_opened">Cuireadh rianta %1$d leis. Ní thosaíonn athsheinm leis féin.</string>
     <string name="pl_removed">Scriosadh an seinmliosta</string>
     <string name="pl_empty">Gan seinmliostaí</string>

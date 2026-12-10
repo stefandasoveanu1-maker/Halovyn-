@@ -207,6 +207,7 @@
     <string name="pl_delete">Izbriši seznam predvajanja</string>
     <string name="pl_name">Ime</string>
     <string name="pl_saved">Seznam predvajanja shranjen</string>
+    <string name="pl_saved_part">Seznam predvajanja shranjen: %1$d od %2$d skladb</string>
     <string name="pl_opened">Dodane sledi %1$d. Predvajanje se ne začne samo od sebe.</string>
     <string name="pl_removed">Seznam predvajanja izbrisan</string>
     <string name="pl_empty">Ni seznamov predvajanja</string>

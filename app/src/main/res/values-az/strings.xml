@@ -207,6 +207,7 @@
     <string name="pl_delete">Pleylisti silin</string>
     <string name="pl_name">ad</string>
     <string name="pl_saved">Pleylist yadda saxlandı</string>
+    <string name="pl_saved_part">Pleylist saxlanıldı: %2$d trekdən %1$d</string>
     <string name="pl_opened">%1$d trekləri əlavə edildi. Oxutma öz-özünə başlamır.</string>
     <string name="pl_removed">Pleylist silindi</string>
     <string name="pl_empty">Pleylist yoxdur</string>

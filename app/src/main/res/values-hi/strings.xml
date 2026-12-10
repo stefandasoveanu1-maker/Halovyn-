@@ -207,6 +207,7 @@
     <string name="pl_delete">प्लेलिस्ट हटाएँ</string>
     <string name="pl_name">नाम</string>
     <string name="pl_saved">प्लेलिस्ट सहेजी गई</string>
+    <string name="pl_saved_part">प्लेलिस्ट सहेजी गई: %2$d में से %1$d गाने</string>
     <string name="pl_opened">%1$d ट्रैक जोड़े गए। प्लेबैक अपने आप प्रारंभ नहीं होता.</string>
     <string name="pl_removed">प्लेलिस्ट हटा दी गई</string>
     <string name="pl_empty">कोई प्लेलिस्ट नहीं</string>

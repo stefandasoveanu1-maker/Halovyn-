@@ -207,6 +207,7 @@
     <string name="pl_delete">Tanggalin ang playlist</string>
     <string name="pl_name">Pangalan</string>
     <string name="pl_saved">Na-save ang playlist</string>
+    <string name="pl_saved_part">Na-save ang playlist: %1$d sa %2$d na kanta</string>
     <string name="pl_opened">Nagdagdag ng %1$d na mga track. Ang pag-playback ay hindi nagsisimula nang mag-isa.</string>
     <string name="pl_removed">Tinanggal ang playlist</string>
     <string name="pl_empty">Walang mga playlist</string>

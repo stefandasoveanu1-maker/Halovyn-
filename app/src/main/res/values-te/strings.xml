@@ -207,6 +207,7 @@
     <string name="pl_delete">ప్లేజాబితాను తొలగించండి</string>
     <string name="pl_name">పేరు</string>
     <string name="pl_saved">ప్లేజాబితా సేవ్ చేయబడింది</string>
+    <string name="pl_saved_part">ప్లేలిస్ట్ సేవ్ చేయబడింది: %2$d లో %1$d పాటలు</string>
     <string name="pl_opened">%1$d ట్రాక్‌లు జోడించబడ్డాయి. ప్లేబ్యాక్ స్వయంగా ప్రారంభం కాదు.</string>
     <string name="pl_removed">ప్లేజాబితా తొలగించబడింది</string>
     <string name="pl_empty">ప్లేజాబితాలు లేవు</string>

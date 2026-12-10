@@ -207,6 +207,7 @@
     <string name="pl_delete">Ištrinti grojaraštį</string>
     <string name="pl_name">Vardas</string>
     <string name="pl_saved">Grojaraštis išsaugotas</string>
+    <string name="pl_saved_part">Grojaraštis išsaugotas: %1$d iš %2$d kūrinių</string>
     <string name="pl_opened">Pridėta %1$d takelių. Atkūrimas neprasideda savaime.</string>
     <string name="pl_removed">Grojaraštis ištrintas</string>
     <string name="pl_empty">Nėra grojaraščių</string>

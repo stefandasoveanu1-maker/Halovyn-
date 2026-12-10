@@ -207,6 +207,7 @@
     <string name="pl_delete">Lejátszási lista törlése</string>
     <string name="pl_name">Név</string>
     <string name="pl_saved">Lejátszási lista mentve</string>
+    <string name="pl_saved_part">Lejátszási lista mentve: %2$d számból %1$d</string>
     <string name="pl_opened">%1$d sávok hozzáadva. A lejátszás nem indul el magától.</string>
     <string name="pl_removed">Lejátszási lista törölve</string>
     <string name="pl_empty">Nincsenek lejátszási listák</string>

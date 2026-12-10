@@ -207,6 +207,7 @@
     <string name="pl_delete">ධාවන ලැයිස්තුව මකන්න</string>
     <string name="pl_name">නම</string>
     <string name="pl_saved">ධාවන ලැයිස්තුව සුරකින ලදී</string>
+    <string name="pl_saved_part">ධාවන ලැයිස්තුව සුරැකිණි: ගීත %2$d න් %1$d</string>
     <string name="pl_opened">%1$d පීලි එක් කරන ලදී. නැවත ධාවනය තනිවම ආරම්භ නොවේ.</string>
     <string name="pl_removed">ධාවන ලැයිස්තුව මකා ඇත</string>
     <string name="pl_empty">ධාවන ලැයිස්තු නැත</string>

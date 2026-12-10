@@ -207,6 +207,7 @@
     <string name="pl_delete">Hapus daftar putar</string>
     <string name="pl_name">Nama</string>
     <string name="pl_saved">Daftar putar disimpan</string>
+    <string name="pl_saved_part">Playlist disimpan: %1$d dari %2$d lagu</string>
     <string name="pl_opened">Menambahkan trek %1$d. Pemutaran tidak dimulai dengan sendirinya.</string>
     <string name="pl_removed">Daftar putar dihapus</string>
     <string name="pl_empty">Tidak ada daftar putar</string>

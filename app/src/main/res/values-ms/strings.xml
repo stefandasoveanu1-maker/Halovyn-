@@ -207,6 +207,7 @@
     <string name="pl_delete">Padamkan senarai main</string>
     <string name="pl_name">Nama</string>
     <string name="pl_saved">Senarai main disimpan</string>
+    <string name="pl_saved_part">Senarai main disimpan: %1$d daripada %2$d lagu</string>
     <string name="pl_opened">Menambahkan runut %1$d. Main semula tidak bermula dengan sendirinya.</string>
     <string name="pl_removed">Senarai main dipadamkan</string>
     <string name="pl_empty">Tiada senarai main</string>

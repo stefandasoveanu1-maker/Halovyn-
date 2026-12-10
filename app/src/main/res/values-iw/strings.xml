@@ -207,6 +207,7 @@
     <string name="pl_delete">מחק רשימת השמעה</string>
     <string name="pl_name">שם</string>
     <string name="pl_saved">הפלייליסט נשמר</string>
+    <string name="pl_saved_part">רשימת ההשמעה נשמרה: %1$d מתוך %2$d שירים</string>
     <string name="pl_opened">נוספו רצועות %1$d. ההשמעה לא מתחילה מעצמה.</string>
     <string name="pl_removed">הפלייליסט נמחק</string>
     <string name="pl_empty">אין רשימות השמעה</string>

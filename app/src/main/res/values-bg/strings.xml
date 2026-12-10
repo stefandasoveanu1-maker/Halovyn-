@@ -207,6 +207,7 @@
     <string name="pl_delete">Изтриване на плейлист</string>
     <string name="pl_name">Име</string>
     <string name="pl_saved">Плейлистът е запазен</string>
+    <string name="pl_saved_part">Плейлистът е запазен: %1$d от %2$d песни</string>
     <string name="pl_opened">Добавени са %1$d песни. Възпроизвеждането не започва само.</string>
     <string name="pl_removed">Плейлистът е изтрит</string>
     <string name="pl_empty">Няма плейлисти</string>

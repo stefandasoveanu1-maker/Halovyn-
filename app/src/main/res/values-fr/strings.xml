@@ -207,6 +207,7 @@
     <string name="pl_delete">Supprimer la liste de lecture</string>
     <string name="pl_name">Nom</string>
     <string name="pl_saved">Liste de lecture enregistrée</string>
+    <string name="pl_saved_part">Playlist enregistrée : %1$d titres sur %2$d</string>
     <string name="pl_opened">Ajout des pistes %1$d. La lecture ne démarre pas d\'elle-même.</string>
     <string name="pl_removed">Liste de lecture supprimée</string>
     <string name="pl_empty">Aucune liste de lecture</string>

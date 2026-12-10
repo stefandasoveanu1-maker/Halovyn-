@@ -207,6 +207,7 @@
     <string name="pl_delete">Ойнату тізімін жою</string>
     <string name="pl_name">Аты</string>
     <string name="pl_saved">Ойнату тізімі сақталды</string>
+    <string name="pl_saved_part">Ойнату тізімі сақталды: %2$d тректің %1$d</string>
     <string name="pl_opened">%1$d тректері қосылды. Ойнату өздігінен басталмайды.</string>
     <string name="pl_removed">Ойнату тізімі жойылды</string>
     <string name="pl_empty">Ойнату тізімдері жоқ</string>

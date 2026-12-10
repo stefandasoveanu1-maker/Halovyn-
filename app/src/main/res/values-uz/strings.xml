@@ -207,6 +207,7 @@
     <string name="pl_delete">Pleylistni oʻchirish</string>
     <string name="pl_name">Ism</string>
     <string name="pl_saved">Pleylist saqlandi</string>
+    <string name="pl_saved_part">Pleylist saqlandi: %2$d ta qoʻshiqdan %1$d ta</string>
     <string name="pl_opened">%1$d treklari qo\'shildi. Ijro o\'z-o\'zidan boshlanmaydi.</string>
     <string name="pl_removed">Pleylist oʻchirildi</string>
     <string name="pl_empty">Hech qanday pleylist yoʻq</string>

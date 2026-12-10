@@ -207,6 +207,7 @@
     <string name="pl_delete">پلے لسٹ کو حذف کریں۔</string>
     <string name="pl_name">نام</string>
     <string name="pl_saved">پلے لسٹ محفوظ ہو گئی۔</string>
+    <string name="pl_saved_part">پلے لسٹ محفوظ ہو گئی: %2$d میں سے %1$d گانے</string>
     <string name="pl_opened">%1$d ٹریکس شامل کیے گئے۔ پلے بیک خود سے شروع نہیں ہوتا ہے۔</string>
     <string name="pl_removed">پلے لسٹ حذف کر دی گئی۔</string>
     <string name="pl_empty">کوئی پلے لسٹس نہیں۔</string>

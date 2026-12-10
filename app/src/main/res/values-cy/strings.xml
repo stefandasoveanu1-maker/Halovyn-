@@ -207,6 +207,7 @@
     <string name="pl_delete">Dileu rhestr chwarae</string>
     <string name="pl_name">Enw</string>
     <string name="pl_saved">Rhestr chwarae wedi\'i chadw</string>
+    <string name="pl_saved_part">Rhestr chwarae wedi\'i chadw: %1$d o %2$d trac</string>
     <string name="pl_opened">Ychwanegwyd traciau %1$d. Nid yw chwarae yn dechrau ar ei ben ei hun.</string>
     <string name="pl_removed">Rhestr chwarae wedi\'i dileu</string>
     <string name="pl_empty">Dim rhestri chwarae</string>

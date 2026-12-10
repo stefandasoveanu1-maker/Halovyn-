@@ -207,6 +207,7 @@
     <string name="pl_delete">ລຶບລາຍການຫຼິ້ນ</string>
     <string name="pl_name">ຊື່</string>
     <string name="pl_saved">ບັນທຶກລາຍການຫຼິ້ນແລ້ວ</string>
+    <string name="pl_saved_part">ບັນທຶກລາຍການຫຼິ້ນແລ້ວ: %1$d ຈາກ %2$d ເພງ</string>
     <string name="pl_opened">ເພີ່ມເພງ %1$d. ການຫຼິ້ນຄືນບໍ່ໄດ້ເລີ່ມຕົ້ນດ້ວຍຕົວມັນເອງ.</string>
     <string name="pl_removed">ລຶບລາຍການຫຼິ້ນແລ້ວ</string>
     <string name="pl_empty">ບໍ່ມີລາຍການຫຼິ້ນ</string>

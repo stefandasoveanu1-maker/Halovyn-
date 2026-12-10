@@ -207,6 +207,7 @@
     <string name="pl_delete">Fshi listën e luajtjes</string>
     <string name="pl_name">Emri</string>
     <string name="pl_saved">Lista e luajtjes u ruajt</string>
+    <string name="pl_saved_part">Lista u ruajt: %1$d nga %2$d këngë</string>
     <string name="pl_opened">U shtuan gjurmët %1$d. Riprodhimi nuk fillon vetvetiu.</string>
     <string name="pl_removed">Lista e luajtjes u fshi</string>
     <string name="pl_empty">Nuk ka lista luajtjeje</string>

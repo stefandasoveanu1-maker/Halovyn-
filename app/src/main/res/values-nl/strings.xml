@@ -207,6 +207,7 @@
     <string name="pl_delete">Speellijst verwijderen</string>
     <string name="pl_name">Naam</string>
     <string name="pl_saved">Afspeellijst opgeslagen</string>
+    <string name="pl_saved_part">Afspeellijst opgeslagen: %1$d van %2$d nummers</string>
     <string name="pl_opened">%1$d-tracks toegevoegd. Het afspelen start niet vanzelf.</string>
     <string name="pl_removed">Afspeellijst verwijderd</string>
     <string name="pl_empty">Geen afspeellijsten</string>

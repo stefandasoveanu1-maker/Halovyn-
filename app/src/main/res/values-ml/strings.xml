@@ -207,6 +207,7 @@
     <string name="pl_delete">പ്ലേലിസ്റ്റ് ഇല്ലാതാക്കുക</string>
     <string name="pl_name">പേര്</string>
     <string name="pl_saved">പ്ലേലിസ്റ്റ് സംരക്ഷിച്ചു</string>
+    <string name="pl_saved_part">പ്ലേലിസ്റ്റ് സംരക്ഷിച്ചു: %2$d ൽ %1$d ഗാനങ്ങൾ</string>
     <string name="pl_opened">%1$d ട്രാക്കുകൾ ചേർത്തു. പ്ലേബാക്ക് സ്വയം ആരംഭിക്കുന്നില്ല.</string>
     <string name="pl_removed">പ്ലേലിസ്റ്റ് ഇല്ലാതാക്കി</string>
     <string name="pl_empty">പ്ലേലിസ്റ്റുകളൊന്നുമില്ല</string>

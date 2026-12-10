@@ -207,6 +207,7 @@
     <string name="pl_delete">Ezabatu erreprodukzio zerrenda</string>
     <string name="pl_name">Izena</string>
     <string name="pl_saved">Erreprodukzio-zerrenda gorde da</string>
+    <string name="pl_saved_part">Zerrenda gorde da: %2$d abestitik %1$d</string>
     <string name="pl_opened">%1$d pistak gehitu dira. Erreprodukzioa ez da berez hasten.</string>
     <string name="pl_removed">Erreprodukzio-zerrenda ezabatu da</string>
     <string name="pl_empty">Ez dago erreprodukzio-zerrendarik</string>

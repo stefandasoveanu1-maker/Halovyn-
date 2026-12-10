@@ -207,6 +207,7 @@
     <string name="pl_delete">Susa uhlu lwadlalwayo</string>
     <string name="pl_name">Igama</string>
     <string name="pl_saved">Uhlu lwadlalwayo lulondoloziwe</string>
+    <string name="pl_saved_part">Uhlu lokudlala lulondoloziwe: %1$d kwezingu-%2$d</string>
     <string name="pl_opened">Kungezwe amathrekhi we-%1$d. Ukudlala akuqali ngokwakho.</string>
     <string name="pl_removed">Uhlu lokudlalayo lususiwe</string>
     <string name="pl_empty">Alukho uhlu lwadlalwayo</string>

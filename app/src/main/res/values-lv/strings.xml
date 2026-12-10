@@ -207,6 +207,7 @@
     <string name="pl_delete">Dzēst atskaņošanas sarakstu</string>
     <string name="pl_name">Vārds</string>
     <string name="pl_saved">Atskaņošanas saraksts saglabāts</string>
+    <string name="pl_saved_part">Atskaņošanas saraksts saglabāts: %1$d no %2$d dziesmām</string>
     <string name="pl_opened">Pievienotas %1$d dziesmas. Atskaņošana nesākas pati no sevis.</string>
     <string name="pl_removed">Atskaņošanas saraksts ir izdzēsts</string>
     <string name="pl_empty">Nav atskaņošanas sarakstu</string>

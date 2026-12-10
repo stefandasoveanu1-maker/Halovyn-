@@ -3541,6 +3541,10 @@ class PlaybackService : Service() {
         Collections.sort(found, { a, b -> a.compareTo(b, ignoreCase = true) })
         return found.toArray(arrayOfNulls<String>(0))
     }
+    // Câte piese încap într-un playlist: destul pentru o bibliotecă mare, dar cu 12 playlisturi pline
+    // fișierul cu liste rămâne mic în memorie pe telefoanele cu 1-2 GB RAM și Android Go.
+    // Întoarce numărul de piese salvate (mai mic decât lista dacă a fost tăiată), -1 dacă sunt deja
+    // 12 playlisturi sau 0 dacă nu s-a putut salva.
     fun savePlaylist(raw: String): Int {
         var name: String? = FormCheck.list(raw)
         if (name == null || name.isEmpty() || this.tracks.isEmpty()) {
@@ -3553,7 +3557,7 @@ class PlaybackService : Service() {
             }
             var uris: JSONArray = JSONArray()
             var labels: JSONArray = JSONArray()
-            var limit: Int = Math.min(this.tracks.size, 300)
+            var limit: Int = Math.min(Math.min(this.tracks.size, this.names.size), PLAYLIST_MAX)
             for (i in 0 until limit) {
                 uris.put(this.tracks.get(i).toString() as Any)
                 labels.put(this.names.get(i) as Any)
@@ -3563,7 +3567,7 @@ class PlaybackService : Service() {
             one.put("n", labels as Any)
             all.put(name, one as Any)
             this.putLists(listOf("lists"), { edit -> edit.putString("lists", all.toString()) })
-            return 1
+            return limit
         } catch (ignored: Exception) {
             return 0
         }
@@ -6016,6 +6020,8 @@ class PlaybackService : Service() {
         const val ACTION_PREV = "prev"
         private const val CHANNEL = "halovyn.play"
         private const val NOTE = 7
+        // Piese într-un playlist salvat (înainte 300, tăiate fără niciun mesaj).
+        private const val PLAYLIST_MAX = 2000
         private val LOG96 = (Math.log(96.0)).toFloat()
         // Un singur fir pentru tot procesul: și un serviciu recreat așteaptă eliberările celui vechi.
         private val drops: SerialDrop = SerialDrop("halovyn-elibereaza")

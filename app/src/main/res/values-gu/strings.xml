@@ -207,6 +207,7 @@
     <string name="pl_delete">પ્લેલિસ્ટ કાઢી નાખો</string>
     <string name="pl_name">નામ</string>
     <string name="pl_saved">પ્લેલિસ્ટ સાચવ્યું</string>
+    <string name="pl_saved_part">પ્લેલિસ્ટ સાચવી: %2$d માંથી %1$d ગીતો</string>
     <string name="pl_opened">%1$d ટ્રેક ઉમેર્યા. પ્લેબેક પોતે જ શરૂ થતું નથી.</string>
     <string name="pl_removed">પ્લેલિસ્ટ કાઢી નાખ્યું</string>
     <string name="pl_empty">કોઈ પ્લેલિસ્ટ નથી</string>

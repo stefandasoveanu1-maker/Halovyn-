@@ -146,7 +146,8 @@ def publica(args):
         for cale, tip in ((args.mapping, "proguard"), (args.simboluri, "nativeCode")):
             if cale and os.path.isfile(cale):
                 with open(cale, "rb") as f:
-                    cere(s, "POST", UPLOAD + "/edits/%s/deobfuscationFiles/%d/%s?uploadType=media" % (edit, cod, tip),
+                    # Calea din API trece prin „apks/{cod}” și pentru AAB-uri; fără ea Play răspunde 404.
+                    cere(s, "POST", UPLOAD + "/edits/%s/apks/%d/deobfuscationFiles/%s?uploadType=media" % (edit, cod, tip),
                          data=f, headers={"Content-Type": "application/octet-stream"})
     pune_pe_pista(s, edit, nume, args.cod, note)
     cere(s, "POST", API + "/edits/%s:commit" % edit)

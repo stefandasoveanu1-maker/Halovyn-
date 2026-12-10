@@ -4678,24 +4678,28 @@ class PlaybackService : Service() {
         return true
     }
     fun trimMarks(): Int {
-        var live: HashSet<String> = HashSet<String>()
+        var saved: SharedPreferences = this.prefs ?: return 0
+        if (!this.queueReady || this.restoreFailed) {
+            // Lista nu e citită încă (sau citirea a eșuat): am șterge pozițiile, semnele și buclele
+            // tuturor pieselor din lista salvată.
+            return 0
+        }
+        var live: HashSet<String> = HashSet<String>(this.tracks.size + this.undoTracks.size)
         for (uri in this.tracks) {
             live.add(uri.toString())
         }
-        var edit: SharedPreferences.Editor = this.prefs!!.edit()
-        var removed: Int = 0
-        for (key in this.prefs!!.getAll().keys) {
-            var cut: Int = if (key.startsWith("pos:")) 4 else (if (key.startsWith("mark:")) 5 else (if (key.startsWith("loopA:") || key.startsWith("loopB:")) 6 else 0))
-            if (cut == 0 || live.contains(key.substring(cut))) {
-                continue
-            }
-            edit.remove(key)
-            ++removed
+        for (uri in this.undoTracks) {
+            live.add(uri.toString())
         }
-        if (removed > 0) {
+        var drop: kotlin.collections.List<String> = PlaceTrim.stale(saved.getAll().keys, live)
+        if (!drop.isEmpty()) {
+            var edit: SharedPreferences.Editor = saved.edit()
+            for (key in drop) {
+                edit.remove(key)
+            }
             edit.apply()
         }
-        return removed
+        return drop.size
     }
     private fun restoreBands() {
         if (this.equalizer == null) {

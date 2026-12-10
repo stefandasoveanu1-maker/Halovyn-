@@ -24,6 +24,13 @@ object PlaceTrimTest {
         }
         check(PlaceTrim.drop(big, emptySet()).size == PlaceTrim.MAX + 1, "peste limita implicita")
         check(PlaceTrim.drop(big.subList(0, PlaceTrim.MAX), emptySet()).isEmpty(), "la limita implicita")
+        var marks = listOf("mark:a", "mark:b", "mark:c", "mark:d", "loopA:b", "loopB:b", "pos:b")
+        var cut = PlaceTrim.drop(marks, setOf("a"), 3)
+        check(cut.size == 3 && cut.contains("mark:b") && cut.contains("mark:d") && !cut.contains("mark:a"), "semnele au limita lor")
+        check(!cut.contains("loopA:b") && !cut.contains("loopB:b") && !cut.contains("pos:b"), "felurile sub limita raman")
+        var stale = PlaceTrim.stale(listOf("pos:a", "pos:b", "mark:b", "loopA:b", "loopB:a", "theme", "bands"), setOf("a"))
+        check(stale.size == 3 && stale.containsAll(listOf("pos:b", "mark:b", "loopA:b")), "curatarea manuala ia toate felurile")
+        check(!stale.contains("theme") && !stale.contains("loopB:a"), "curatarea manuala pastreaza restul")
         if (failures.isNotEmpty()) {
             throw AssertionError(failures.joinToString("\n"))
         }

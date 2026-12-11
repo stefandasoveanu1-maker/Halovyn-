@@ -16,8 +16,8 @@ android {
         applicationId = "app.halovyn.visualizer"
         minSdk = 24
         targetSdk = 37
-        versionCode = 94
-        versionName = "1.9.0"
+        versionCode = 95
+        versionName = "1.10.0"
         externalNativeBuild {
             cmake {
                 arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"

@@ -29,3 +29,22 @@ object SeekBarPos {
         return Math.max(0L, Math.min(1000L, bar)).toInt()
     }
 }
+
+/**
+ * Cât degetul trage bara de derulare, căutarea în piesă se trimite cel mult o dată la [GAP_MS].
+ * Înainte, fiecare pixel tras cerea o căutare nouă (zeci pe secundă): decodorul se golea mereu,
+ * sunetul sacada pe telefoanele lente pe 32 de biți, iar la piesele din Google Drive fiecare
+ * căutare deschidea o cerere nouă prin rețea. Tastele, TalkBack și atingerea scurtă trimit imediat;
+ * locul final se trimite la ridicarea degetului.
+ */
+object SeekDrag {
+    const val GAP_MS = 250L
+
+    @JvmStatic fun sendNow(dragging: Boolean, now: Long, lastSent: Long): Boolean {
+        if (!dragging || lastSent < 0L) {
+            return true
+        }
+        // Ceasul s-a dat înapoi (nu ar trebui la uptimeMillis, dar nu rămânem blocați).
+        return now < lastSent || now - lastSent >= GAP_MS
+    }
+}

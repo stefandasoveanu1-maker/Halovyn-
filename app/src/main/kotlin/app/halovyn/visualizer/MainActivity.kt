@@ -970,7 +970,7 @@ open class MainActivity : Activity() {
         syncSystemTongue()
         clockPattern = null
         clockMinute = -1
-        fitPane()
+        // fitPane rulează din ascultătorul de așezare al lui root, după ce acesta are mărimea nouă.
         armPip()
     }
     override fun onNewIntent(intent: Intent) {
@@ -1023,6 +1023,14 @@ open class MainActivity : Activity() {
             insets
         })
         ViewCompat.requestApplyInsets(root)
+        // După rotire, ferestre multiple, deschiderea unui pliabil sau schimbarea barelor, scena se
+        // potrivește din nou abia când root are dimensiunile noi (în onConfigurationChanged root are
+        // încă mărimea veche). post: nu schimbăm parametrii în mijlocul așezării.
+        root.addOnLayoutChangeListener({ _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+            if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {
+                ui.post(this::fitPane)
+            }
+        })
     }
     private fun askNotes() {
         if (isPage() || prefs!!.getBoolean("askedNotes", false)) {
@@ -5807,7 +5815,10 @@ open class MainActivity : Activity() {
         var widthDp: Int = Math.round((windowPx).toFloat() / density)
         var heightDp: Int = Math.round((windowH).toFloat() / density)
         var wide: Boolean = PaneFit.column(widthDp, heightDp)
-        var next: Int = PaneFit.widthPx(windowPx, density, wide)
+        // Scena stă în interiorul marginilor lui root (barele de sistem, decupajul camerei): în peisaj
+        // cu bara de navigare pe lateral, lățimea întreagă a lui root tăia marginea scenei.
+        var inner: Int = if (root != null && root.getWidth() > 0) root.getWidth() - root.getPaddingLeft() - root.getPaddingRight() else windowPx
+        var next: Int = if (wide) PaneFit.widthPx(Math.max(1, inner), density, true) else FrameLayout.LayoutParams.MATCH_PARENT
         var gravity: Int = if (wide) Gravity.CENTER_HORIZONTAL else Gravity.TOP
         if (lp.width == next && lp.gravity == gravity) {
             return

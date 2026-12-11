@@ -980,6 +980,7 @@ open class MainActivity : Activity() {
         fitPane()
     }
     override fun onDestroy() {
+        closeDialog()
         ui.removeCallbacks(clock)
         ui.removeCallbacks(pageTick)
         if (batteryTick != null) {
@@ -2160,9 +2161,33 @@ open class MainActivity : Activity() {
             return -1
         }
     }
+    // Dialogul deschis acum: îl închidem în onDestroy (care rulează și la fiecare recreate()),
+    // ca fereastra lui să nu rămână scăpată și să nu țină activitatea veche în memorie.
+    private var openDialog: AlertDialog? = null
+    private fun closeDialog() {
+        var shown: AlertDialog? = openDialog
+        openDialog = null
+        if (shown == null) {
+            return
+        }
+        try {
+            shown.dismiss()
+        } catch (ignored: Throwable) {
+        }
+    }
     private fun showDialog(builder: AlertDialog.Builder) {
+        if (isFinishing() || isDestroyed()) {
+            return
+        }
+        // Un singur dialog odată: apăsări repetate rapid nu mai pun dialoguri unul peste altul.
+        closeDialog()
         try {
             var dialog: AlertDialog = builder.create()
+            dialog.setOnDismissListener({ gone ->
+                if (openDialog === dialog) {
+                    openDialog = null
+                }
+            })
             dialog.setOnShowListener({ shown -> 
     var ink: Int = 0xFFC4B5FD.toInt()
     for (which in intArrayOf(AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_NEUTRAL)) {
@@ -2175,6 +2200,7 @@ open class MainActivity : Activity() {
     }
 })
             dialog.show()
+            openDialog = dialog
         } catch (ignored: Throwable) {
         }
     }

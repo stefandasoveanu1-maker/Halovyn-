@@ -1,0 +1,66 @@
+name: Magazin Google Play
+
+# Pagina Halovyn din Google Play (texte, imagini, piste, țări) prin ci/play.py și contul de serviciu.
+# - La un PR care schimbă pagina sau scriptul: doar verifică (citește din Play Console, nu schimbă nimic).
+# - După unirea în main a ci/magazin/pagina.json: pune textele în Play Console.
+# - De mână: verifica / aplica / extinde (lansarea treptată de pe pista publică, ex. 50 sau 100).
+on:
+  pull_request:
+    paths:
+      - "ci/magazin/**"
+      - "ci/play.py"
+      - ".github/workflows/magazin.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ci/magazin/pagina.json"
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "verifica = doar citește; aplica = pune textele din ci/magazin/pagina.json; extinde = mărește lansarea publică"
+        type: choice
+        options: [verifica, aplica, extinde]
+        default: verifica
+      procent:
+        description: "Doar pentru extinde: procentul de utilizatori (100 = toți)"
+        default: "100"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: magazin-play
+  cancel-in-progress: false
+
+jobs:
+  magazin:
+    name: Pagina din Google Play
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verifică textele paginii
+        run: python3 ci/play.py nota && python3 -c "import sys; sys.path.insert(0, 'ci'); import play; play.citeste_pagina(); print('Textele paginii respectă limitele Google Play.')"
+      - name: Google Play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          EVENIMENT: ${{ github.event_name }}
+          MOD: ${{ inputs.mod }}
+          PROCENT: ${{ inputs.procent }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::notice::Fără secretul PLAY_SERVICE_ACCOUNT_JSON (de exemplu la PR-urile dependabot): nu citesc Play Console."
+            exit 0
+          fi
+          python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
+          case "$EVENIMENT" in
+            pull_request) python3 ci/play.py magazin --mod verifica ;;
+            push) python3 ci/play.py magazin --mod aplica ;;
+            *)
+              if [ "$MOD" = "extinde" ]; then
+                python3 ci/play.py extinde --procent "$PROCENT"
+              else
+                python3 ci/play.py magazin --mod "$MOD"
+              fi ;;
+          esac

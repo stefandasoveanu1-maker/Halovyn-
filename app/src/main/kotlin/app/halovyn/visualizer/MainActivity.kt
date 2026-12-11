@@ -706,6 +706,17 @@ open class MainActivity : Activity() {
             ui.postDelayed(batteryTick!!, 8000)
             listenUsb()
             askUsb()
+            // Fereastra refăcută cât e în „imagine în imagine” (mărimea fontului sau setări restaurate schimbate
+            // între timp) nu primește onPictureInPictureModeChanged: fără asta, fereastra mică arăta toate
+            // butoanele, iar la ieșire elementele nu se mai potriveau. Android 8+, toți producătorii.
+            if (Build.VERSION.SDK_INT >= 26 && !inPip) {
+                try {
+                    if (isInPictureInPictureMode()) {
+                        applyPip(true)
+                    }
+                } catch (ignored: Throwable) {
+                }
+            }
             fitPane()
             var pane: View? = findViewById(R.id.root)
             if (pane != null) {
@@ -6024,7 +6035,11 @@ open class MainActivity : Activity() {
                 continue
             }
             if (on) {
-                pipWas.put(id, view.getVisibility())
+                // Doar prima dată: un al doilea semnal „intră în PiP” (unele ROM-uri îl trimit de două ori,
+                // iar onStart îl reaplică după o reconstruire) ar salva GONE și elementele ar rămâne ascunse.
+                if (pipWas.indexOfKey(id) < 0) {
+                    pipWas.put(id, view.getVisibility())
+                }
                 view.setVisibility(View.GONE)
             } else if (pipWas.indexOfKey(id) >= 0) {
     view.setVisibility(pipWas.get(id))

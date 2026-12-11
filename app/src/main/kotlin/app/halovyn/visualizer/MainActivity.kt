@@ -3087,8 +3087,10 @@ open class MainActivity : Activity() {
             return
         }
         // Numele se citesc în fundal (fișierul cu playlisturi poate avea câțiva MB); lista de alegere apare
-        // doar dacă activitatea mai e deschisă și pe aceeași pagină când vine rezultatul.
-        player!!.playlistNames({ names -> showPlaylists(open, page, names) })
+        // doar dacă activitatea mai e deschisă și pe aceeași pagină când vine rezultatul. Serviciul ține
+        // fereastra doar slab (vezi weakSelf), ca o fereastră închisă să nu rămână în memorie.
+        val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
+        player!!.playlistNames({ names -> self.get()?.showPlaylists(open, page, names) })
     }
     private fun showPlaylists(open: Boolean, page: String, names: Array<String>) {
         if (isFinishing() || isDestroyed() || player == null || !page.equals(pageName())) {
@@ -3823,11 +3825,18 @@ open class MainActivity : Activity() {
         }
         loadingLibrary = true
         Toast.makeText(this, R.string.library_title, Toast.LENGTH_SHORT).show()
-        player!!.libraryAlbums({ albums -> 
+        val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
+        player!!.libraryAlbums({ albums -> self.get()?.showAlbums(albums) })
+    }
+    // Lista albumelor găsite de serviciu; apare doar dacă fereastra mai e deschisă (showDialog verifică).
+    private fun showAlbums(albums: ArrayList<String>) {
     loadingLibrary = false
+    if (isFinishing() || isDestroyed()) {
+        return
+    }
     if (albums.isEmpty()) {
         Toast.makeText(this, R.string.library_empty, Toast.LENGTH_SHORT).show()
-        return@libraryAlbums
+        return
     }
     var items: Array<CharSequence?> = arrayOfNulls<CharSequence>(albums.size + 1)
     items[0] = getString(R.string.library_all)
@@ -3835,17 +3844,31 @@ open class MainActivity : Activity() {
         items[i + 1] = albums.get(i)
     }
     showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.library_pick).setItems(items, { dialog, which -> loadLibrary(if (which == 0) null else albums.get(which - 1)) }).setNegativeButton(R.string.not_now, null))
-})
     }
     private fun loadLibrary(album: String?) {
         if (player == null || loadingLibrary) {
             return
         }
         loadingLibrary = true
+        // Rezultatul se arată și dacă fereastra s-a închis între timp (cu contextul aplicației și textele
+        // în limba aleasă, din resursele ferestrei, care nu țin fereastra), dar serviciul nu o mai ține.
+        val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
+        val app: Context = getApplicationContext()
+        val res: android.content.res.Resources = getResources()
         player!!.addLibrary(album, { added -> 
-    loadingLibrary = false
-    Toast.makeText(this, if (added > 0) getString(R.string.library_added, added) else getString(R.string.library_empty), Toast.LENGTH_SHORT).show()
+    self.get()?.loadingLibrary = false
+    try {
+        Toast.makeText(app, if (added > 0) res.getString(R.string.library_added, added) else res.getString(R.string.library_empty), Toast.LENGTH_SHORT).show()
+    } catch (ignored: RuntimeException) {
+    }
 })
+    }
+    // Apelurile înapoi date serviciului de redare (care trăiește mai mult decât fereastra) țin fereastra
+    // doar printr-o referință slabă: dacă ea se închide sau se reface cât se citește biblioteca muzicală
+    // (mii de piese pe telefoanele lente pe 32 de biți) sau fișierul cu playlisturi, nu rămâne în memorie
+    // până la sfârșitul citirii, iar rezultatul nu mai ajunge la o fereastră moartă.
+    private fun weakSelf(): java.lang.ref.WeakReference<MainActivity> {
+        return java.lang.ref.WeakReference<MainActivity>(this)
     }
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
         super.onActivityResult(request, result, data)

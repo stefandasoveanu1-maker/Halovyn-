@@ -3230,8 +3230,9 @@ open class MainActivity : Activity() {
         }
         row.removeAllViews()
         var spinner: Spinner = Spinner(this, Spinner.MODE_DROPDOWN)
-        var width: Int = if (row.getLayoutParams() != null && row.getLayoutParams().width == ViewGroup.LayoutParams.MATCH_PARENT) ViewGroup.LayoutParams.MATCH_PARENT else dp(320)
-        spinner.setLayoutParams(LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.WRAP_CONTENT))
+        // Lista ia mereu lățimea rândului: o lățime fixă (320 dp) ieșea din ecran pe telefoanele mici,
+        // în ecranul împărțit și în ferestrele înguste de pe tablete și pliabile, cu săgeata ascunsă.
+        spinner.setLayoutParams(LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         spinner.setMinimumHeight(dp(48))
         spinner.setBackgroundResource(R.drawable.bg_tray)
         spinner.setPopupBackgroundResource(R.color.sheet)

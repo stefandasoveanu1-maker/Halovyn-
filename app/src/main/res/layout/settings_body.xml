@@ -925,19 +925,13 @@
                     android:textColor="#9A9AA3"
                     android:textSize="13sp" />
 
-                <HorizontalScrollView
+                <!-- Lista presetărilor ia lățimea ecranului, ca celelalte liste din Setări: pe ecranele de
+                     320 dp și în ecranul împărțit săgeata ei nu mai iese din ecran. -->
+                <LinearLayout
+                    android:id="@+id/eq_presets"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:descendantFocusability="afterDescendants"
-                    android:focusable="false"
-                    android:scrollbars="none">
-
-                    <LinearLayout
-                        android:id="@+id/eq_presets"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal" />
-                </HorizontalScrollView>
+                    android:orientation="horizontal" />
 
                 <LinearLayout
                     android:id="@+id/eq_bands"

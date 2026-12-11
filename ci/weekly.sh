@@ -24,7 +24,7 @@ save() {
 }
 
 : > "$STATUS"
-note "Halovyn 1.9.0 cod 94"
+note "Halovyn 1.10.0 cod 95"
 note "Data: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 note "Mod: $MODE"
 DAY=$(date -u +%d)
@@ -139,7 +139,7 @@ note "$TELEFON"
 note "Durată teste: $((END - START)) s"
 if [ -d /workspace/folder ]; then
   {
-    echo "Halovyn 1.9.0 cod 94"
+    echo "Halovyn 1.10.0 cod 95"
     echo "Data: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
     echo "$BAT"
     echo "$CURENT"
@@ -217,8 +217,8 @@ note "APK: $(wc -c < "$APK" | tr -d ' ') octeți"
 note "AAB: $(wc -c < "$AAB" | tr -d ' ') octeți"
 
 if [ -d /workspace/folder ]; then
-  cp -f "$APK" /workspace/folder/Halovyn-cod-94.apk
-  cp -f "$AAB" /workspace/folder/Halovyn-cod-94.aab
+  cp -f "$APK" /workspace/folder/Halovyn-cod-95.apk
+  cp -f "$AAB" /workspace/folder/Halovyn-cod-95.aab
   save
 fi
 cat "$STATUS"

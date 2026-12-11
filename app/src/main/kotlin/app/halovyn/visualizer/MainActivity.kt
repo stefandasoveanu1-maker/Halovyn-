@@ -5831,15 +5831,22 @@ open class MainActivity : Activity() {
     private var inPip: Boolean = false
     private var pipArmed: Boolean = false
     private val pipWas = android.util.SparseIntArray()
+    // Răspunsul sistemului nu se schimbă cât trăiește procesul. pipWanted() rulează la fiecare tic al
+    // ceasului (până la zeci de ori pe secundă cu vizualizatorul), iar pe Android 8–10
+    // hasSystemFeature e un apel Binder spre sistem de fiecare dată: îl întrebăm o singură dată.
+    private var pipFeature: Int = -1
     private fun pipAllowed(): Boolean {
         if (Build.VERSION.SDK_INT < 26 || isPage() || isFinishing()) {
             return false
         }
-        try {
-            return getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
-        } catch (ignored: Throwable) {
-            return false
+        if (pipFeature < 0) {
+            pipFeature = try {
+                if (getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) 1 else 0
+            } catch (ignored: Throwable) {
+                0
+            }
         }
+        return pipFeature == 1
     }
     private fun pipWanted(): Boolean {
         if (!pipAllowed() || wizardOpen || micOn || player == null || !player!!.isPlaying()) {

@@ -280,6 +280,8 @@ open class MainActivity : Activity() {
             if (pipOn != pipArmed) {
                 pipArmed = pipOn
                 armPip()
+            } else if (pipTitleStale()) {
+                armPip()
             }
             ui.postDelayed(this, OemPace.drawMs(RamPace.drawMs(active, saver, miui, heapMb, batPct, batCharging), active, oem).toLong())
         } catch (ignored: Throwable) {
@@ -5912,6 +5914,27 @@ open class MainActivity : Activity() {
     }
     private var inPip: Boolean = false
     private var pipArmed: Boolean = false
+    // Titlul arătat de sistem pentru fereastra mică (Android 13+) și când l-am verificat ultima oară.
+    // Înainte parametrii se refăceau doar când redarea pornea sau se oprea, deci după „Următoarea”
+    // apăsat din fereastra mică (sau trecerea singură la piesa următoare) rămânea titlul piesei vechi.
+    private var pipTitle: String? = null
+    private var pipTitleAt: Long = 0L
+    /**
+     * Adevărat când piesa s-a schimbat cât muzica rulează în „imagine în imagine”. Se verifică doar în
+     * fereastra mică și cel mult o dată pe secundă (ticul ceasului poate veni de zeci de ori pe secundă),
+     * ca pe telefoanele lente pe 32 de biți să nu construim un text nou și un apel Binder la fiecare cadru.
+     */
+    private fun pipTitleStale(): Boolean {
+        if (Build.VERSION.SDK_INT < 33 || !inPip || player == null) {
+            return false
+        }
+        var now: Long = android.os.SystemClock.elapsedRealtime()
+        if (now - pipTitleAt < 1000L) {
+            return false
+        }
+        pipTitleAt = now
+        return !player!!.title().equals(pipTitle)
+    }
     private val pipWas = android.util.SparseIntArray()
     // Răspunsul sistemului nu se schimbă cât trăiește procesul. pipWanted() rulează la fiecare tic al
     // ceasului (până la zeci de ori pe secundă cu vizualizatorul), iar pe Android 8–10
@@ -5971,6 +5994,7 @@ open class MainActivity : Activity() {
             }
             if (player != null) {
                 var shown: String? = player!!.title()
+                pipTitle = shown
                 if (shown != null && !shown.isEmpty()) {
                     builder.setTitle(shown)
                 }

@@ -67,8 +67,13 @@ class CrashActivity : Activity() {
         scroll.addView(text)
         column.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
 
+        // Trei butoane pe un rând încap doar pe un ecran destul de lat pentru mărimea fontului aleasă:
+        // pe telefoanele înguste (320–360 dp) sau cu fonturi mari (până la 200% pe Android 14+, Samsung,
+        // Xiaomi), „Repornește” și „Trimite” se rupeau în mijlocul cuvântului. Atunci stau unul sub altul.
+        val config = resources.configuration
+        val wide: Boolean = config.screenWidthDp >= (360f * Math.max(1f, config.fontScale)).toInt()
         val row = LinearLayout(this)
-        row.orientation = LinearLayout.HORIZONTAL
+        row.orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
         val copy = Button(this)
         copy.setText(R.string.crash_copy)
         copy.setOnClickListener {
@@ -105,7 +110,8 @@ class CrashActivity : Activity() {
             finish()
             android.os.Process.killProcess(android.os.Process.myPid())
         }
-        val weight = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        val weight = if (wide) LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            else LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         row.addView(copy, weight)
         row.addView(share, LinearLayout.LayoutParams(weight))
         row.addView(again, LinearLayout.LayoutParams(weight))

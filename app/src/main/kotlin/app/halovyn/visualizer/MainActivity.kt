@@ -309,6 +309,8 @@ open class MainActivity : Activity() {
     private var wantLibrary: Boolean = false
     private val pendingPicks = ArrayList<Uri>()
     private var wizardOpen: Boolean = false
+    // Ghidul arată pasul „Gata” (după alegerea limbii); „Înapoi” se întoarce atunci la limbă.
+    private var wizardReady: Boolean = false
     private var captureDenied: Boolean = false
     private var applying: Boolean = false
     private var shownPage = ""
@@ -883,7 +885,11 @@ open class MainActivity : Activity() {
         goBack()
     }
     private fun goBack() {
-        if (isFinishing() || wizardOpen) {
+        if (isFinishing()) {
+            return
+        }
+        if (wizardOpen) {
+            wizardBack()
             return
         }
         var sheet: View? = findViewById(R.id.sheet)
@@ -914,6 +920,23 @@ open class MainActivity : Activity() {
         if (isPage()) {
             finish()
             return
+        }
+        moveTaskToBack(true)
+    }
+    /**
+     * „Înapoi” în ghidul de la prima deschidere. Înainte nu făcea nimic (pe Android 13+ gestul era
+     * prins de OnBackInvokedCallback, pe 7–12 de onBackPressed), iar utilizatorul rămânea fără ieșire.
+     * La pasul „Gata” ne întoarcem la alegerea limbii; la alegerea limbii aplicația trece în fundal,
+     * cu ghidul păstrat: la întoarcere, onResume nu-l redeschide (wizardOpen rămâne adevărat), iar după
+     * oprirea procesului openWizard îl reia de la pasul salvat. Fără recreate și fără buclă.
+     */
+    private fun wizardBack() {
+        try {
+            if (wizardReady && !isPage() && prefs != null) {
+                showLanguage(true)
+                return
+            }
+        } catch (ignored: Throwable) {
         }
         moveTaskToBack(true)
     }
@@ -5290,6 +5313,7 @@ open class MainActivity : Activity() {
             }
         }
         wizardOpen = wizard
+        wizardReady = false
         try {
             onlyPage(R.id.menu_page)
             var stage: View? = findViewById(R.id.stage)
@@ -5396,6 +5420,7 @@ open class MainActivity : Activity() {
     }
     private fun showWizardReady() {
         wizardOpen = true
+        wizardReady = true
         try {
             onlyPage(R.id.menu_page)
             var stage: View? = findViewById(R.id.stage)

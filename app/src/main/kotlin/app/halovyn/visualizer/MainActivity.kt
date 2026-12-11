@@ -33,6 +33,8 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.text.Editable
+import android.text.InputFilter
+import android.text.InputType
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.TextWatcher
@@ -42,6 +44,8 @@ import android.view.GestureDetector
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityNodeInfo
@@ -1032,6 +1036,15 @@ open class MainActivity : Activity() {
             }
         })
     }
+    // Închide tastatura de pe ecran după o căutare. Unele telefoane (Android Go, versiuni modificate)
+    // pot să nu aibă serviciul de tastatură, deci totul e protejat.
+    private fun hideKeyboard(field: View) {
+        try {
+            var keys: InputMethodManager? = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            keys?.hideSoftInputFromWindow(field.getWindowToken(), 0)
+        } catch (ignored: RuntimeException) {
+        }
+    }
     private fun askNotes() {
         if (isPage() || prefs!!.getBoolean("askedNotes", false)) {
             return
@@ -1975,6 +1988,18 @@ open class MainActivity : Activity() {
     override fun afterTextChanged(s: Editable) {
     }
 })
+            // Tasta „Caută” de pe tastatura de pe ecran (sau Enter pe o tastatură fizică) caută imediat
+            // și închide tastatura, ca lista găsită să se vadă întreagă și pe ecranele mici.
+            search.setOnEditorActionListener({ field, actionId, event ->
+                if (!KeyNav.enter(actionId, if (event == null) -1 else event.getKeyCode(), if (event == null) -1 else event.getAction())) {
+                    // Ridicarea lui Enter o consumăm și pe ea, ca să nu ajungă mai departe ca tastă nefolosită.
+                return@setOnEditorActionListener event != null && KeyNav.isEnter(event.getKeyCode())
+                }
+                ui.removeCallbacks(searchTask)
+                searchTask.run()
+                hideKeyboard(field)
+                true
+            })
             var memory: UiMemory = UiMemory.unpack(prefs!!.getString("ui", ""))
             if (prefs!!.getBoolean("keepSearch", false) && !memory.search.isEmpty()) {
                 search.setText(memory.search)
@@ -2918,6 +2943,27 @@ open class MainActivity : Activity() {
         var fieldPad: Int = ((12 * getResources().getDisplayMetrics().density)).toInt()
         input.setPadding(fieldPad, fieldPad, fieldPad, fieldPad)
         input.setBackgroundResource(R.drawable.bg_tray)
+        // Creat din cod, câmpul era pe mai multe rânduri: Enter punea un rând nou în nume, iar salvarea
+        // îl refuza și închidea dialogul cu numele pierdut. Acum e pe un rând, cu cel mult FormCheck.LIST
+        // caractere, iar „Gata” / Enter salvează. Fără sugestii de completare automată peste dialog (26+).
+        input.setInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
+        input.setSingleLine(true)
+        input.setImeOptions(EditorInfo.IME_ACTION_DONE)
+        input.setFilters(arrayOf<InputFilter>(InputFilter.LengthFilter(FormCheck.LIST)))
+        if (Build.VERSION.SDK_INT >= 26) {
+            input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO)
+        }
+        input.setOnEditorActionListener({ _, actionId, event ->
+            if (!KeyNav.enter(actionId, if (event == null) -1 else event.getKeyCode(), if (event == null) -1 else event.getAction())) {
+                // Ridicarea lui Enter o consumăm și pe ea, ca să nu ajungă mai departe ca tastă nefolosită.
+                return@setOnEditorActionListener event != null && KeyNav.isEnter(event.getKeyCode())
+            }
+            var save: Button? = openDialog?.getButton(AlertDialog.BUTTON_POSITIVE)
+            if (save != null && save.isEnabled()) {
+                save.performClick()
+            }
+            true
+        })
         showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.pl_save).setView(input).setPositiveButton(R.string.pl_save, { dialog, which -> 
     var raw: String = input.getText().toString()
     var why: Int = FormCheck.why(raw, FormCheck.LIST, false)

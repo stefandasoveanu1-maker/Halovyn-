@@ -19,4 +19,20 @@ object KeyNav {
             else -> false
         }
     }
+    /**
+     * Dacă o acțiune din câmpul de text înseamnă „gata, trimite” (Caută / Gata / Enter).
+     * Fără eveniment de tastă vine de la tastatura de pe ecran: orice acțiune, în afară de
+     * „Următorul” (5) și „Anteriorul” (7), care mută doar focusul. Unele tastaturi ale producătorilor
+     * trimit „Gata” chiar dacă am cerut „Caută”, deci nu cerem o acțiune anume. Cu tastatură fizică,
+     * Enter (66) sau Enter de pe tastatura numerică (160) contează o singură dată, la apăsare (0).
+     */
+    @JvmStatic fun enter(actionId: Int, keyCode: Int, keyAction: Int): Boolean {
+        if (keyCode < 0) {
+            return actionId != 5 && actionId != 7
+        }
+        return isEnter(keyCode) && keyAction == 0
+    }
+    @JvmStatic fun isEnter(code: Int): Boolean {
+        return code == 66 || code == 160
+    }
 }

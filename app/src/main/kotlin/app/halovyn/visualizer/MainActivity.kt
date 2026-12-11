@@ -113,6 +113,8 @@ open class MainActivity : Activity() {
             }
             if (isPage()) {
                 applyPage(pageName())
+            } else {
+                reopenSaved()
             }
             render()
             if (wantLibrary) {
@@ -320,6 +322,9 @@ open class MainActivity : Activity() {
     private var applying: Boolean = false
     private var shownPage = ""
     private val pages = java.util.ArrayDeque<String>()
+    // Foaia deschisă în ecranul principal când sistemul a refăcut fereastra (vezi onSaveInstanceState);
+    // se redeschide o singură dată, după legarea serviciului.
+    private var savedPage: String = ""
     private fun pageName(): String {
         if (!isPage()) {
             return if (shownPage == null) "" else shownPage
@@ -421,6 +426,7 @@ open class MainActivity : Activity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        keepSaved(savedInstanceState)
         var system: Configuration? = baseConfig
         if (system != null) {
             TongueConfig.probe(this, system)
@@ -892,6 +898,71 @@ open class MainActivity : Activity() {
         super.onResume()
         if (!wizardOpen && prefs != null && !prefs!!.getBoolean("wizardDone", false)) {
             ui.post(this::openWizard)
+        }
+    }
+    /**
+     * Ecranul principal ținea foaia deschisă (Setări, Coada, un meniu) și drumul „Înapoi” doar în
+     * memorie. Când sistemul reface fereastra (procesul oprit în fundal pe telefoanele cu 1-2 GB RAM
+     * și Android Go, recreate() după schimbarea limbii sau a fontului, culorile tapetului pe Android 12+),
+     * utilizatorul ajungea înapoi pe ecranul principal și pierdea locul. PageActivity își ține pagina
+     * în intent, deci are deja acest lucru.
+     */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (isPage() || wizardOpen) {
+            return
+        }
+        try {
+            var sheet: View? = findViewById(R.id.sheet)
+            if (shownPage.isEmpty() || sheet == null || sheet.getVisibility() != View.VISIBLE) {
+                return
+            }
+            outState.putString(SAVED_PAGE, shownPage)
+            outState.putStringArrayList(SAVED_PAGES, ArrayList(pages))
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    private fun keepSaved(state: Bundle?) {
+        if (state == null || isPage()) {
+            return
+        }
+        try {
+            var page: String? = state.getString(SAVED_PAGE)
+            if (page == null || page.isEmpty()) {
+                return
+            }
+            pages.clear()
+            var trail: ArrayList<String>? = state.getStringArrayList(SAVED_PAGES)
+            if (trail != null) {
+                for (item in trail) {
+                    // Meniul unei piese ține poziția ei în coadă, care după refacere poate aparține altei piese.
+                    if (item != null && !item.isEmpty() && !item.startsWith("track:") && pages.size < 12) {
+                        pages.addLast(item)
+                    }
+                }
+            }
+            if (page.startsWith("track:")) {
+                var prev: String? = pages.pollLast()
+                page = if (prev == null) "" else prev
+            }
+            savedPage = page
+        } catch (ignored: RuntimeException) {
+            savedPage = ""
+            pages.clear()
+        }
+    }
+    private fun reopenSaved() {
+        var page: String = savedPage
+        savedPage = ""
+        if (page.isEmpty() || wizardOpen || isFinishing() || prefs == null || !prefs!!.getBoolean("wizardDone", false)) {
+            pages.clear()
+            return
+        }
+        try {
+            applyPage(page)
+        } catch (ignored: Throwable) {
+            applying = false
+            closeSheet()
         }
     }
     override fun onBackPressed() {
@@ -6533,6 +6604,8 @@ open class MainActivity : Activity() {
         private val TONGUE_WORDS: IntArray = intArrayOf(R.string.wizard_pick, R.string.wizard_go)
         // Limba aplicației văzută ultima oară în Setările Android 13+ (vezi LangSync).
         private const val LANG_SYNCED = "langSystem"
+        private const val SAVED_PAGE = "halovyn.page"
+        private const val SAVED_PAGES = "halovyn.pages"
         private const val PICK = 4
         private const val MIC = 5
         private const val NOTES = 6

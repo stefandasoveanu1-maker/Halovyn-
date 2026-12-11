@@ -168,6 +168,9 @@ open class MainActivity : Activity() {
     private var empty: TextView? = null
     private var seek: SeekBar? = null
     private var seeking: Boolean = false
+    // Tragerea barei de derulare (vezi SeekDrag): când s-a trimis ultima căutare și locul încă netrimis.
+    private var seekSentAt: Long = -1L
+    private var seekWanted: Float = -1f
     private var micOn: Boolean = false
     private var queueMark: Long = 0L
     private var queueHeld: Boolean = false
@@ -1861,14 +1864,33 @@ open class MainActivity : Activity() {
             seek!!.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
     override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
         if (fromUser && player != null && !prefs!!.getBoolean("lockSeek", false)) {
-            player!!.seekRatio((progress).toFloat() / 1000f)
+            var ratio: Float = (progress).toFloat() / 1000f
+            var now: Long = android.os.SystemClock.uptimeMillis()
+            if (SeekDrag.sendNow(seeking, now, seekSentAt)) {
+                player!!.seekRatio(ratio)
+                seekSentAt = now
+                seekWanted = -1f
+            } else {
+                seekWanted = ratio
+            }
         }
     }
     override fun onStartTrackingTouch(bar: SeekBar) {
         seeking = true
+        seekSentAt = -1L
+        seekWanted = -1f
     }
     override fun onStopTrackingTouch(bar: SeekBar) {
         seeking = false
+        // Locul unde s-a ridicat degetul se trimite mereu, chiar dacă a venit între două căutări.
+        if (seekWanted >= 0f && player != null && !prefs!!.getBoolean("lockSeek", false)) {
+            player!!.seekRatio(seekWanted)
+        }
+        seekWanted = -1f
+        seekSentAt = -1L
+        // Bara se repictează din poziția reală: cu „Blochează derularea” sau dacă motorul a refuzat
+        // căutarea, rămânea unde a lăsat-o degetul până se schimba poziția (în pauză, la nesfârșit).
+        lastSeekBar = -1
     }
 })
         }

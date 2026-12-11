@@ -18,6 +18,24 @@ object SeekSpotTest {
         check(SeekBarPos.of(5000, 0) == 0, "durata necunoscuta")
         check(SeekBarPos.of(-10, 180000) == 0, "pozitia negativa")
         check(SeekBarPos.of(200000, 180000) == 1000, "pozitia dupa sfarsit")
+        // Tragerea barei: tastele și TalkBack trimit mereu, prima mișcare din tragere la fel,
+        // apoi cel mult o căutare la 250 ms.
+        check(SeekDrag.sendNow(false, 1000L, 990L), "fara tragere se trimite imediat")
+        check(SeekDrag.sendNow(true, 1000L, -1L), "prima miscare din tragere se trimite")
+        check(!SeekDrag.sendNow(true, 1100L, 1000L), "miscarile dese se aduna")
+        check(SeekDrag.sendNow(true, 1250L, 1000L), "dupa 250 ms se trimite din nou")
+        check(SeekDrag.sendNow(true, 500L, 1000L), "ceasul dat inapoi nu blocheaza")
+        var sent = 0
+        var last = -1L
+        var t = 0L
+        while (t < 1000L) {
+            if (SeekDrag.sendNow(true, t, last)) {
+                sent++
+                last = t
+            }
+            t += 16L
+        }
+        check(sent in 4..5, "o secunda de tragere la 60 de cadre trimite 4-5 cautari, nu 63")
     }
 
     @JvmStatic private fun check(ok: Boolean, what: String) {

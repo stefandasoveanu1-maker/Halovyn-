@@ -4,6 +4,8 @@
 Folosire (din fluxul „Lansare”):
   python3 ci/play.py publica --canal intern --cod 92 [--aab X.aab --mapping mapping.txt --simboluri native.zip]
   python3 ci/play.py nota     (doar verifică ci/nota-play.md)
+  python3 ci/play.py magazin --mod verifica|aplica   (pagina din magazin, vezi ci/magazin/pagina.json)
+  python3 ci/play.py extinde --procent 50            (lansarea treptată de pe pista publică)
 
 Cheia contului de serviciu vine doar din variabila de mediu PLAY_SERVICE_ACCOUNT_JSON (secret GitHub) și nu se
 afișează niciodată. Canalul „inchis” folosește pista de testare închisă „alpha”, dacă variabila PLAY_PISTA_INCHIS
@@ -24,6 +26,14 @@ NOTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nota-play.md")
 PUBLIC_DE_LA = datetime.date(2026, 12, 15)
 LIMBI = {"ro": "ro", "en-US": "en-US"}
 LIMITA_NOTA = 500
+PAGINA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "magazin", "pagina.json")
+# Prima lansare publică a unui cod ajunge treptat la utilizatori (20%), ca o problemă văzută în Android Vitals
+# să poată fi oprită înainte să ajungă la toți; se extinde cu „extinde --procent”.
+PROCENT_PUBLIC = 20
+LIMITE_PAGINA = {"title": 30, "shortDescription": 80, "fullDescription": 4000}
+IMAGINI = (("icon", "iconiță 512×512", 1), ("featureGraphic", "imagine grafică 1024×500", 1),
+           ("phoneScreenshots", "capturi telefon", 2), ("sevenInchScreenshots", "capturi tabletă 7\"", 1),
+           ("tenInchScreenshots", "capturi tabletă 10\"", 1))
 
 
 def eroare(text):
@@ -112,6 +122,9 @@ def verifica_pista(s, edit, nume):
 
 def pune_pe_pista(s, edit, nume, cod, note):
     lansare = {"versionCodes": [str(cod)], "status": "completed"}
+    if nume == "production":
+        lansare["status"] = "inProgress"
+        lansare["userFraction"] = PROCENT_PUBLIC / 100.0
     if note:
         lansare["releaseNotes"] = note
     cere(s, "PUT", API + "/edits/%s/tracks/%s" % (edit, nume), json={"track": nume, "releases": [lansare]})
@@ -152,6 +165,146 @@ def publica(args):
     pune_pe_pista(s, edit, nume, args.cod, note)
     cere(s, "POST", API + "/edits/%s:commit" % edit)
     print("Codul %d e acum în Google Play pe pista „%s”." % (args.cod, nume))
+    if nume == "production":
+        print("Lansare treptată: %d%% dintre utilizatori. Extinde cu fluxul „Magazin Google Play”, modul „extinde”."
+              % PROCENT_PUBLIC)
+
+
+def raport(text):
+    """Scrie în jurnal și în rezumatul rulării GitHub (GITHUB_STEP_SUMMARY), dacă există."""
+    print(text)
+    cale = os.environ.get("GITHUB_STEP_SUMMARY", "")
+    if cale:
+        with open(cale, "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+
+
+def citeste_pagina(cale=PAGINA):
+    with open(cale, encoding="utf-8") as f:
+        date = json.load(f)
+    for limba, pagina in date.get("pagini", {}).items():
+        for camp, limita in LIMITE_PAGINA.items():
+            text = pagina.get(camp, "")
+            if not text.strip():
+                eroare("Pagina %s nu are „%s”." % (limba, camp))
+            if len(text) > limita:
+                eroare("Pagina %s: „%s” are %d caractere; Google Play acceptă cel mult %d." % (limba, camp, len(text), limita))
+    if date.get("limba_implicita") not in date.get("pagini", {}):
+        eroare("Limba implicită din pagina.json nu are pagină.")
+    return date
+
+
+def magazin(args):
+    """verifica: doar citește din Play Console și scrie ce e făcut și ce lipsește (nu schimbă nimic).
+    aplica: adaugă textele din ci/magazin/pagina.json (titlu, descrieri) doar pentru limbile care nu au încă
+    pagină și pune site-ul de contact dacă lipsește; ce a scris proprietarul (pagini, e-mail, imagini) rămâne."""
+    date = citeste_pagina()
+    s = sesiune()
+    edit = deschide(s)
+    try:
+        detalii = cere(s, "GET", API + "/edits/%s/details" % edit)
+        pagini = {p.get("language"): p for p in cere(s, "GET", API + "/edits/%s/listings" % edit).get("listings", [])}
+        if args.mod == "aplica":
+            puse = []
+            for limba, pagina in date["pagini"].items():
+                # Paginile deja scrise de proprietar în Play Console nu se înlocuiesc: se adaugă doar limbile lipsă.
+                if limba in pagini:
+                    continue
+                puse.append(limba)
+                corp = dict(pagina)
+                corp["language"] = limba
+                cere(s, "PUT", API + "/edits/%s/listings/%s" % (edit, limba), json=corp)
+                pagini[limba] = corp
+            corp = {"contactWebsite": detalii.get("contactWebsite") or date["site"],
+                    "defaultLanguage": detalii.get("defaultLanguage") or date["limba_implicita"]}
+            if detalii.get("contactEmail"):
+                corp["contactEmail"] = detalii["contactEmail"]
+            if detalii.get("contactPhone"):
+                corp["contactPhone"] = detalii["contactPhone"]
+            detalii = cere(s, "PUT", API + "/edits/%s/details" % edit, json=corp)
+            cere(s, "POST", API + "/edits/%s:commit" % edit)
+            edit = None
+            raport("Pagini noi puse în Play Console: " + (", ".join(puse) or "niciuna (toate existau deja)"))
+            edit = deschide(s)
+        lipsuri = []
+        raport("## Pagina din magazin")
+        raport("- Limba implicită: %s" % (detalii.get("defaultLanguage") or "—"))
+        raport("- E-mail de contact: %s" % ("pus" if detalii.get("contactEmail") else "LIPSEȘTE (se pune în Play Console)"))
+        raport("- Site: %s" % (detalii.get("contactWebsite") or "—"))
+        if not detalii.get("contactEmail"):
+            lipsuri.append("e-mailul de contact")
+        raport("- Limbi cu pagină: %d (%s)" % (len(pagini), ", ".join(sorted(pagini)) or "niciuna"))
+        for limba in date["pagini"]:
+            if limba not in pagini:
+                lipsuri.append("pagina în " + limba)
+        raport("")
+        raport("## Imagini (limba implicită)")
+        implicita = detalii.get("defaultLanguage") or date["limba_implicita"]
+        for tip, nume, minim in IMAGINI:
+            imagini = cere(s, "GET", API + "/edits/%s/listings/%s/%s" % (edit, implicita, tip)).get("images", [])
+            raport("- %s: %d%s" % (nume, len(imagini), "" if len(imagini) >= minim else " — LIPSESC"))
+            if len(imagini) < minim:
+                lipsuri.append(nume)
+        raport("")
+        raport("## Piste")
+        for p in piste(s, edit):
+            if ":" in (p.get("track") or ""):
+                lipsuri.append("scoaterea tipului de dispozitiv „%s” din Setări avansate > Tipuri de dispozitive"
+                               " (Halovyn e doar pentru telefoane și tablete)" % p["track"].split(":")[0])
+            lansari = ["cod %s: %s%s" % (",".join(r.get("versionCodes", []) or ["—"]), r.get("status", "?"),
+                       (" %d%%" % round(r["userFraction"] * 100)) if r.get("userFraction") else "")
+                       for r in p.get("releases", [])]
+            raport("- %s: %s" % (p.get("track"), "; ".join(lansari) or "goală"))
+        try:
+            tari = cere(s, "GET", API + "/edits/%s/countryAvailability/production" % edit)
+            numar = len(tari.get("countries", []))
+            raport("- Țări pe producție: %s" % ("toate (și cele noi)" if tari.get("restOfWorld") else str(numar)))
+            if not tari.get("restOfWorld"):
+                lipsuri.append("toate țările pe producție (acum %d)" % numar)
+        except SystemExit:
+            # Pista publică nu are încă nicio lansare: Play nu dă țările până atunci.
+            raport("- Țări pe producție: nu se pot citi încă (pista publică nu are lansări)")
+        raport("")
+        raport("## De pus de mână în Play Console (nu au API)")
+        for rand in ("Politica de confidențialitate (link): " + date["politica"],
+                     "Siguranța datelor: nu se colectează și nu se partajează date",
+                     "Serviciu în prim-plan „Redare media”: declarația și videoclipul cu notificarea",
+                     "Clasificarea conținutului, publicul țintă (13+), reclame: nu",
+                     "Rapoartele dinainte de lansare și alertele Android Vitals",
+                     "Tipuri de dispozitive: doar telefon și tabletă"):
+            raport("- " + rand)
+        raport("")
+        raport("**Lipsesc:** " + (", ".join(lipsuri) if lipsuri else "nimic din ce se poate verifica prin API"))
+    finally:
+        if edit:
+            try:
+                cere(s, "DELETE", API + "/edits/%s" % edit)
+            except SystemExit:
+                pass
+
+
+def extinde(args):
+    """Mărește procentul lansării treptate de pe pista publică (100 = toți utilizatorii)."""
+    pista("public")
+    if not 1 <= args.procent <= 100:
+        eroare("Procentul trebuie să fie între 1 și 100.")
+    s = sesiune()
+    edit = deschide(s)
+    p = cere(s, "GET", API + "/edits/%s/tracks/production" % edit)
+    lansari = p.get("releases", [])
+    activa = [r for r in lansari if r.get("status") == "inProgress"]
+    if not activa:
+        cere(s, "DELETE", API + "/edits/%s" % edit)
+        eroare("Nu există o lansare treptată pe pista publică.")
+    r = activa[0]
+    if args.procent >= 100:
+        r["status"] = "completed"
+        r.pop("userFraction", None)
+    else:
+        r["userFraction"] = args.procent / 100.0
+    cere(s, "PUT", API + "/edits/%s/tracks/production" % edit, json={"track": "production", "releases": lansari})
+    cere(s, "POST", API + "/edits/%s:commit" % edit)
+    print("Lansarea publică a codului %s ajunge acum la %d%% dintre utilizatori." % (",".join(r.get("versionCodes", [])), args.procent))
 
 
 def main():
@@ -164,9 +317,17 @@ def main():
     a.add_argument("--mapping")
     a.add_argument("--simboluri")
     sub.add_parser("nota")
+    m = sub.add_parser("magazin")
+    m.add_argument("--mod", choices=("verifica", "aplica"), default="verifica")
+    e = sub.add_parser("extinde")
+    e.add_argument("--procent", type=int, required=True)
     args = p.parse_args()
     if args.actiune == "publica":
         publica(args)
+    elif args.actiune == "magazin":
+        magazin(args)
+    elif args.actiune == "extinde":
+        extinde(args)
     else:
         note = citeste_nota()
         print("Nota pentru Google Play: " + (", ".join("%s (%d caractere)" % (n["language"], len(n["text"])) for n in note) or "goală"))

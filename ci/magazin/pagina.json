@@ -1,0 +1,17 @@
+{
+  "politica": "https://github.com/stefandasoveanu1-maker/Halovyn-/blob/main/CONFIDENTIALITATE.md",
+  "site": "https://github.com/stefandasoveanu1-maker/Halovyn-",
+  "limba_implicita": "ro",
+  "pagini": {
+    "ro": {
+      "title": "Halovyn – player muzical",
+      "shortDescription": "Player muzical cu vizualizator, egalizator și formate Hi-Res. Fără reclame.",
+      "fullDescription": "Halovyn este un player muzical pentru muzica de pe telefon sau tabletă, cu un vizualizator care se mișcă după sunet.\n\nFără reclame, fără cont și fără internet: muzica ta rămâne pe telefon și nu se trimite nimic.\n\nRedare\n• Fișiere de pe telefon, card SD, stick USB sau alese din Google Drive\n• Formate obișnuite și Hi-Res, inclusiv DSD, AAC și FLAC\n• Trecere lină între piese, pauză între piese, ține minte locul din piesă\n• Temporizator de oprire, cu scăderea volumului la final\n• Notificare și controale pe ecranul de blocare, căști cu fir și Bluetooth\n\nVizualizator\n• Bare și spectru care urmăresc muzica, cu mai multe culori și stiluri\n• Desen mai liniștit, bare din centru, ceas pe ecran\n• Merge și pe telefoane mai vechi, cu plăci video simple\n\nEgalizator și sunet\n• Egalizator pe benzi, poate fi aplicat doar pe căști sau Bluetooth\n• Întărirea volumului pieselor încete\n\nListe\n• Coadă de redare cu căutare, favorite cu steluță, marcaje\n• Bifează, mută și șterge mai multe piese odată\n• Salvează liste de redare\n\nPentru toți\n• Telefoane și tablete, rotire, ferestre multiple, imagine în imagine\n• Fonturi mari, tastatură și scurtături, cititorul de ecran\n• Peste 80 de limbi\n• Comenzi vocale opționale\n\nHalovyn nu colectează date. Microfonul se cere doar dacă pornești vizualizatorul după sunet sau comenzile vocale."
+    },
+    "en-US": {
+      "title": "Halovyn – Music Player",
+      "shortDescription": "Music player with a visualizer, equalizer and Hi-Res formats. No ads.",
+      "fullDescription": "Halovyn is a music player for the music on your phone or tablet, with a visualizer that moves with the sound.\n\nNo ads, no account and no internet: your music stays on your device and nothing is sent anywhere.\n\nPlayback\n• Files from your phone, SD card, USB drive or picked from Google Drive\n• Common and Hi-Res formats, including DSD, AAC and FLAC\n• Smooth crossfade, gap between tracks, remembers your place in a track\n• Sleep timer that fades the volume at the end\n• Notification and lock screen controls, wired and Bluetooth headphones\n\nVisualizer\n• Bars and spectrum that follow the music, with several colors and styles\n• Calmer drawing, mirrored bars, on-screen clock\n• Works on older phones with simple graphics chips too\n\nEqualizer and sound\n• Band equalizer, optionally only on headphones or Bluetooth\n• Loudness boost for quiet tracks\n\nLists\n• Play queue with search, starred favorites, bookmarks\n• Select, move and delete many tracks at once\n• Save playlists\n\nFor everyone\n• Phones and tablets, rotation, multi-window, picture-in-picture\n• Large fonts, keyboard and shortcuts, screen reader\n• More than 80 languages\n• Optional voice commands\n\nHalovyn collects no data. The microphone is requested only if you turn on the sound-following visualizer or voice commands."
+    }
+  }
+}

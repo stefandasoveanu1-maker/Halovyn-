@@ -196,8 +196,8 @@ def citeste_pagina(cale=PAGINA):
 
 def magazin(args):
     """verifica: doar citește din Play Console și scrie ce e făcut și ce lipsește (nu schimbă nimic).
-    aplica: pune textele din ci/magazin/pagina.json (titlu, descrieri) pentru limbile de acolo și site-ul de
-    contact; nu atinge celelalte limbi, iar e-mailul de contact și imaginile rămân cele puse de proprietar."""
+    aplica: adaugă textele din ci/magazin/pagina.json (titlu, descrieri) doar pentru limbile care nu au încă
+    pagină și pune site-ul de contact dacă lipsește; ce a scris proprietarul (pagini, e-mail, imagini) rămâne."""
     date = citeste_pagina()
     s = sesiune()
     edit = deschide(s)
@@ -205,12 +205,18 @@ def magazin(args):
         detalii = cere(s, "GET", API + "/edits/%s/details" % edit)
         pagini = {p.get("language"): p for p in cere(s, "GET", API + "/edits/%s/listings" % edit).get("listings", [])}
         if args.mod == "aplica":
+            puse = []
             for limba, pagina in date["pagini"].items():
+                # Paginile deja scrise de proprietar în Play Console nu se înlocuiesc: se adaugă doar limbile lipsă.
+                if limba in pagini:
+                    continue
+                puse.append(limba)
                 corp = dict(pagina)
                 corp["language"] = limba
                 cere(s, "PUT", API + "/edits/%s/listings/%s" % (edit, limba), json=corp)
                 pagini[limba] = corp
-            corp = {"contactWebsite": date["site"], "defaultLanguage": date["limba_implicita"]}
+            corp = {"contactWebsite": detalii.get("contactWebsite") or date["site"],
+                    "defaultLanguage": detalii.get("defaultLanguage") or date["limba_implicita"]}
             if detalii.get("contactEmail"):
                 corp["contactEmail"] = detalii["contactEmail"]
             if detalii.get("contactPhone"):
@@ -218,7 +224,7 @@ def magazin(args):
             detalii = cere(s, "PUT", API + "/edits/%s/details" % edit, json=corp)
             cere(s, "POST", API + "/edits/%s:commit" % edit)
             edit = None
-            raport("Textele paginii din magazin au fost puse în Play Console pentru: " + ", ".join(date["pagini"]))
+            raport("Pagini noi puse în Play Console: " + (", ".join(puse) or "niciuna (toate existau deja)"))
             edit = deschide(s)
         lipsuri = []
         raport("## Pagina din magazin")
@@ -242,6 +248,9 @@ def magazin(args):
         raport("")
         raport("## Piste")
         for p in piste(s, edit):
+            if ":" in (p.get("track") or ""):
+                lipsuri.append("scoaterea tipului de dispozitiv „%s” din Setări avansate > Tipuri de dispozitive"
+                               " (Halovyn e doar pentru telefoane și tablete)" % p["track"].split(":")[0])
             lansari = ["cod %s: %s%s" % (",".join(r.get("versionCodes", []) or ["—"]), r.get("status", "?"),
                        (" %d%%" % round(r["userFraction"] * 100)) if r.get("userFraction") else "")
                        for r in p.get("releases", [])]

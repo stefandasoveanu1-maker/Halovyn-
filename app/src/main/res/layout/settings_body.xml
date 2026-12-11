@@ -1669,6 +1669,7 @@
                     android:hint="@string/phrase_pause"
                     android:importantForAutofill="no"
                     android:inputType="text"
+                    android:maxLength="40"
                     android:minHeight="48dp"
                     android:textColor="#F4F4F5"
                     android:textColorHint="#9A9AA3" />
@@ -1681,6 +1682,7 @@
                     android:hint="@string/phrase_play"
                     android:importantForAutofill="no"
                     android:inputType="text"
+                    android:maxLength="40"
                     android:minHeight="48dp"
                     android:textColor="#F4F4F5"
                     android:textColorHint="#9A9AA3" />
@@ -1693,6 +1695,7 @@
                     android:hint="@string/phrase_next"
                     android:importantForAutofill="no"
                     android:inputType="text"
+                    android:maxLength="40"
                     android:minHeight="48dp"
                     android:textColor="#F4F4F5"
                     android:textColorHint="#9A9AA3" />
@@ -1705,6 +1708,7 @@
                     android:hint="@string/phrase_prev"
                     android:importantForAutofill="no"
                     android:inputType="text"
+                    android:maxLength="40"
                     android:minHeight="48dp"
                     android:textColor="#F4F4F5"
                     android:textColorHint="#9A9AA3" />

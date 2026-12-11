@@ -584,7 +584,7 @@
                 android:minHeight="48dp"
                 android:background="@drawable/bg_tray"
                 android:hint="@string/search"
-                android:contentDescription="@string/search"
+                android:imeOptions="actionSearch"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:paddingStart="12dp"

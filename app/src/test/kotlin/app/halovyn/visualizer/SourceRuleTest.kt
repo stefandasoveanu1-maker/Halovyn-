@@ -15,6 +15,10 @@ import java.io.File
  * - un fir nou se pornește prin FireStart sau într-un try care prinde Throwable: Thread.start()
  *   aruncă OutOfMemoryError („pthread_create failed”) pe telefoanele pe 32 de biți cu memorie
  *   puțină, iar pe firul principal închidea aplicația.
+ * - în layout-urile de rânduri pentru liste (numele conține „row” sau „item”), căsuțele, comutatoarele
+ *   și butoanele au android:focusable="false". Un copil focalizabil face ca ListView să ignore atingerea
+ *   rândului (AbsListView.onTouchUp verifică hasExplicitFocusable), deci setOnItemClickListener nu mai
+ *   pornea piesa atinsă din Coadă.
  */
 object SourceRuleTest {
     private val HELD_REF: Regex = Regex("""^\s*(private\s+|internal\s+|protected\s+)?(val|var)\s+\w+\s*(:[^=]+)?=\s*(this(@\w+)?)?::\w+\s*$""")
@@ -76,6 +80,18 @@ object SourceRuleTest {
             }
         }
         check(loose.isEmpty(), "fire pornite fără protecție (folosește FireStart.go / FireStart.spawn):\n" + loose.joinToString("\n"))
+        val grabby: ArrayList<String> = ArrayList<String>()
+        val widget: Regex = Regex("""<(CheckBox|Switch|ToggleButton|RadioButton|Button|ImageButton)\b[^>]*>""")
+        File("src/main/res").walkTopDown()
+            .filter { it.isFile && it.name.endsWith(".xml") && it.parentFile.name.startsWith("layout") && (it.name.contains("row") || it.name.contains("item")) }
+            .forEach { file ->
+                widget.findAll(file.readText()).forEach { tag ->
+                    if (!tag.value.contains("android:focusable=\"false\"")) {
+                        grabby.add(file.name + ": " + tag.groupValues[1])
+                    }
+                }
+            }
+        check(grabby.isEmpty(), "rânduri de listă cu elemente focalizabile (ListView ignoră atingerea rândului; pune android:focusable=\"false\"):\n" + grabby.joinToString("\n"))
         println("SourceRuleTest: OK")
     }
 

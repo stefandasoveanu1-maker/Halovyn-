@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Rând de listă (Coada, alegerea limbii). Căsuța nu primește focus: un copil focalizabil face
+     ca ListView să ignore atingerea rândului (AbsListView.onTouchUp: hasExplicitFocusable), deci
+     atingerea numelui piesei nu o pornea. Căsuța se bifează în continuare prin atingere. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -14,6 +17,7 @@
         android:layout_height="wrap_content"
         android:buttonTint="#D6D8E0"
         android:contentDescription="@string/pick_hint"
+        android:focusable="false"
         android:minWidth="48dp"
         android:minHeight="48dp" />
 

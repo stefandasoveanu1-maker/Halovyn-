@@ -3208,7 +3208,7 @@ open class MainActivity : Activity() {
         for (i in 0 until COLORS.size) {
             var swatch: Int = COLORS[i]
             var dot: Button = Button(this)
-            var params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(48))
+            var params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             params.setMarginEnd(dp(6))
             dot.setLayoutParams(params)
             dot.setMinWidth(0)

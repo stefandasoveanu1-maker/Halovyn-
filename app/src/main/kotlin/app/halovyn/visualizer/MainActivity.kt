@@ -3000,14 +3000,46 @@ open class MainActivity : Activity() {
             }
             true
         })
-        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.pl_save).setView(input).setPositiveButton(R.string.pl_save, { dialog, which -> 
-    var raw: String = input.getText().toString()
+        // Butonul „Salvează” primește ascultătorul abia după afișare (mai jos): AlertDialog închide singur
+        // dialogul la apăsare, iar un nume gol sau cu un semn nepermis se pierdea împreună cu dialogul.
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.pl_save).setView(input).setPositiveButton(R.string.pl_save, null).setNegativeButton(R.string.not_now, null))
+        var shown: AlertDialog = openDialog ?: return
+        var save: Button = shown.getButton(AlertDialog.BUTTON_POSITIVE) ?: return
+        save.setOnClickListener({ _ ->
+            if (savePlaylistNamed(input)) {
+                closeDialog()
+            }
+        })
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+            }
+            override fun afterTextChanged(s: Editable?) {
+                // Eroarea dispare de îndată ce numele scris e din nou bun.
+                if (input.getError() != null && FormCheck.why(s?.toString() ?: "", FormCheck.LIST, true) == FormCheck.OK) {
+                    input.setError(null)
+                }
+            }
+        })
+    }
+    /**
+     * Verifică numele scris și pornește salvarea. Întoarce false când numele nu e bun: eroarea apare
+     * lângă câmp, iar dialogul rămâne deschis cu textul scris, ca utilizatorul să-l poată corecta.
+     */
+    private fun savePlaylistNamed(input: EditText): Boolean {
+    var raw: String = input.getText()?.toString() ?: ""
     var why: Int = FormCheck.why(raw, FormCheck.LIST, false)
     if (why != FormCheck.OK) {
-        Toast.makeText(this, formMessage(why), Toast.LENGTH_SHORT).show()
-        return@setPositiveButton
+        try {
+            input.setError(getString(formMessage(why)))
+            input.requestFocus()
+        } catch (ignored: RuntimeException) {
+            Toast.makeText(this, formMessage(why), Toast.LENGTH_SHORT).show()
+        }
+        return false
     }
-    var service: PlaybackService = player ?: return@setPositiveButton
+    var service: PlaybackService = player ?: return true
     var total: Int = service.count()
     // Scrierea se face în fundal; mesajul vine pe firul principal, cu contextul serviciului (are limba aleasă
     // în aplicație, iar activitatea poate fi închisă sau rotită între timp fără să fie ținută în viață).
@@ -3021,7 +3053,7 @@ open class MainActivity : Activity() {
             Toast.makeText(app, message, if (saved == PlaybackService.SAVE_FAILED) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
         }
     })
-}).setNegativeButton(R.string.not_now, null))
+    return true
     }
     private fun pickPlaylist(open: Boolean) {
         var page: String = if (open) "menu:plopen" else "menu:pldel"

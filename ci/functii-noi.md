@@ -7,7 +7,7 @@ Ce s-a unit în main se scoate; ideile noi se adaugă la sfârșit. Fără recla
 servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
-- Exportul unui playlist salvat ca .m3u, direct din meniul „Playlisturi” — codul 96.
+- Redenumirea unui playlist salvat, din meniul „Playlisturi” — codul 96.
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
@@ -23,5 +23,5 @@ servicii de internet sau permisiuni sensibile noi.
 - Afișarea scurtăturilor de tastatură într-o foaie de ajutor din aplicație (nu doar în lista de sistem Meta+/, care lipsește la unii producători).
 - Scurtătura „Shift+Ctrl+M” sau un buton în Coadă pentru „Favorita anterioară”.
 - Căutarea din Coadă: istoricul ultimelor 5 căutări, sub câmp (doar pe telefon).
-- Redenumirea unui playlist salvat (fără să-l ștergi și să-l salvezi din nou).
 - Exportul tuturor playlisturilor salvate odată, într-un dosar ales (câte un .m3u pentru fiecare).
+- Duplicarea unui playlist salvat (o copie cu alt nume, ca punct de plecare pentru o listă nouă).

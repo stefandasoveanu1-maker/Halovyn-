@@ -208,6 +208,9 @@
     <string name="pl_delete">Ойнотмо тизмени жок кылуу</string>
     <string name="pl_export">Тизмени экспорттоо (.m3u)</string>
     <string name="pl_export_one">Ойнотуу тизмесин экспорттоо (.m3u)</string>
+    <string name="pl_rename">Ойнотуу тизмесинин атын өзгөртүү</string>
+    <string name="pl_renamed">Тизменин аты өзгөртүлдү.</string>
+    <string name="pl_name_taken">Мындай аттагы тизме мурунтан бар.</string>
     <string name="pl_import">Ойнотуу тизмесин импорттоо (.m3u)</string>
     <string name="pl_name">аты</string>
     <string name="pl_saved">Ойнотмо тизме сакталды</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Бул тизмедеги тректерди кезекке кошот.</string>
     <string name="d_pl_delete_row">Бул тизмени жок кылат. Ырлары телефондо калат.</string>
     <string name="d_pl_export_row">Бул ойнотуу тизмесин .m3u файлына сактайт.</string>
+    <string name="d_pl_rename">Сакталган тизмени тандап, ага жаңы ат бериңиз. Ырлар өзгөрбөйт.</string>
+    <string name="d_pl_rename_row">Бул тизменин атын өзгөртүү.</string>
     <string name="perm_blocked">Halovyn үчүн уруксат өчүрүлгөн. Жөндөөлөрдү, андан кийин Уруксаттарды ачып, Уруксат берүүнү тандаңыз.</string>
     <string name="energy_room">Музыка фондо ойной берсин</string>
     <string name="d_energy_room">Halovyn үчүн батарея жөндөөлөрүн ачат. Экран өчкөндө телефон музыканы токтотпошу үчүн «Чектөөсүз» тандаңыз же Halovyn\'ди батареяны үнөмдөөдөн чыгарыңыз.</string>

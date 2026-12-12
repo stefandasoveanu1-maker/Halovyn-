@@ -213,6 +213,9 @@
     <string name="pl_delete">Delete playlist</string>
     <string name="pl_export">Export list (.m3u)</string>
     <string name="pl_export_one">Export a playlist (.m3u)</string>
+    <string name="pl_rename">Rename a playlist</string>
+    <string name="pl_renamed">Playlist renamed.</string>
+    <string name="pl_name_taken">A playlist with this name already exists.</string>
     <string name="pl_import">Import playlist (.m3u)</string>
     <string name="pl_name">Name</string>
     <string name="pl_saved">Playlist saved</string>
@@ -714,6 +717,8 @@
     <string name="d_pl_open_row">Adds the tracks from this list to the queue.</string>
     <string name="d_pl_delete_row">Deletes this list. The songs stay on the phone.</string>
     <string name="d_pl_export_row">Saves this playlist to an .m3u file.</string>
+    <string name="d_pl_rename">Pick a saved playlist and give it a new name. Its tracks stay the same.</string>
+    <string name="d_pl_rename_row">Change the name of this playlist.</string>
     <string name="crash_title">Halovyn stopped</string>
     <string name="hang_title">Halovyn froze last time</string>
     <string name="hang_body">The app did not respond for a few seconds. Below is where it stopped. Tap Copy or Send and pass it on so it can be fixed.</string>

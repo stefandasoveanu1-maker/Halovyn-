@@ -208,6 +208,9 @@
     <string name="pl_delete">Pleylistni oʻchirish</string>
     <string name="pl_export">Roʻyxatni eksport qilish (.m3u)</string>
     <string name="pl_export_one">Pleylistni eksport qilish (.m3u)</string>
+    <string name="pl_rename">Pleylist nomini oʻzgartirish</string>
+    <string name="pl_renamed">Pleylist nomi oʻzgartirildi.</string>
+    <string name="pl_name_taken">Bu nomdagi pleylist allaqachon bor.</string>
     <string name="pl_import">Pleylistni import qilish (.m3u)</string>
     <string name="pl_name">Ism</string>
     <string name="pl_saved">Pleylist saqlandi</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Bu roʻyxatdagi treklarni navbatga qoʻshadi.</string>
     <string name="d_pl_delete_row">Bu roʻyxatni oʻchiradi. Qo\'shiqlar telefonda qoladi.</string>
     <string name="d_pl_export_row">Bu pleylistni .m3u faylga saqlaydi.</string>
+    <string name="d_pl_rename">Saqlangan pleylistni tanlang va unga yangi nom bering. Qoʻshiqlar oʻzgarmaydi.</string>
+    <string name="d_pl_rename_row">Bu pleylist nomini oʻzgartirish.</string>
     <string name="perm_blocked">Halovyn uchun ruxsat oʻchirilgan. Sozlamalarni, soʻng Ruxsatlarni oching va Ruxsat berishni tanlang.</string>
     <string name="energy_room">Musiqa fonda ijro etilsin</string>
     <string name="d_energy_room">Halovyn uchun batareya sozlamalarini ochadi. Ekran o‘chganda telefon musiqani to‘xtatmasligi uchun Cheklovsiz ni tanlang yoki Halovyn’ni batareya optimallashtirishdan chiqaring.</string>

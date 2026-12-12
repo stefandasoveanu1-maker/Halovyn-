@@ -208,6 +208,9 @@
     <string name="pl_delete">Ойнату тізімін жою</string>
     <string name="pl_export">Тізімді экспорттау (.m3u)</string>
     <string name="pl_export_one">Ойнату тізімін экспорттау (.m3u)</string>
+    <string name="pl_rename">Ойнату тізімінің атын өзгерту</string>
+    <string name="pl_renamed">Тізімнің аты өзгертілді.</string>
+    <string name="pl_name_taken">Мұндай аты бар тізім бұрыннан бар.</string>
     <string name="pl_import">Ойнату тізімін импорттау (.m3u)</string>
     <string name="pl_name">Аты</string>
     <string name="pl_saved">Ойнату тізімі сақталды</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Осы тізімдегі жолдарды кезекке қосады.</string>
     <string name="d_pl_delete_row">Бұл тізімді жояды. Әндер телефонда қалады.</string>
     <string name="d_pl_export_row">Бұл ойнату тізімін .m3u файлына сақтайды.</string>
+    <string name="d_pl_rename">Сақталған тізімді таңдап, оған жаңа ат беріңіз. Әндер өзгермейді.</string>
+    <string name="d_pl_rename_row">Осы тізімнің атын өзгерту.</string>
     <string name="perm_blocked">Halovyn үшін рұқсат өшірулі. Параметрлерді, содан кейін Рұқсаттарды ашып, Рұқсат беру тармағын таңдаңыз.</string>
     <string name="energy_room">Музыка фонда ойнай берсін</string>
     <string name="d_energy_room">Halovyn үшін батарея параметрлерін ашады. Экран өшкенде телефон музыканы тоқтатпауы үшін «Шектеусіз» таңдаңыз немесе Halovyn-ды батареяны оңтайландырудан шығарыңыз.</string>

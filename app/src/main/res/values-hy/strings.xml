@@ -208,6 +208,9 @@
     <string name="pl_delete">Ջնջել երգացանկը</string>
     <string name="pl_export">Արտահանել ցանկը (.m3u)</string>
     <string name="pl_export_one">Արտահանել նվագացանկը (.m3u)</string>
+    <string name="pl_rename">Վերանվանել նվագացանկը</string>
+    <string name="pl_renamed">Նվագացանկը վերանվանվեց։</string>
+    <string name="pl_name_taken">Այս անունով նվագացանկ արդեն կա։</string>
     <string name="pl_import">Ներմուծել նվագացանկ (.m3u)</string>
     <string name="pl_name">Անուն</string>
     <string name="pl_saved">Տեսացանկը պահված է</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Այս ցուցակից հետքերը ավելացնում է հերթին:</string>
     <string name="d_pl_delete_row">Ջնջում է այս ցուցակը: Երգերը մնում են հեռախոսով։</string>
     <string name="d_pl_export_row">Պահում է այս նվագացանկը .m3u ֆայլում։</string>
+    <string name="d_pl_rename">Ընտրեք պահված նվագացանկ և տվեք նոր անուն։ Երգերը մնում են նույնը։</string>
+    <string name="d_pl_rename_row">Փոխել այս նվագացանկի անունը։</string>
     <string name="perm_blocked">Halovyn-ի թույլտվությունն անջատված է։ Բացեք Կարգավորումները, ապա Թույլտվությունները և ընտրեք Թույլատրել։</string>
     <string name="energy_room">Թող երաժշտությունը նվագի ֆոնային ռեժիմում</string>
     <string name="d_energy_room">Բացում է Halovyn-ի մարտկոցի կարգավորումները։ Ընտրեք «Առանց սահմանափակումների» կամ հանեք Halovyn-ը մարտկոցի օպտիմալացումից, որ հեռախոսը չդադարեցնի երաժշտությունը անջատված էկրանով։</string>

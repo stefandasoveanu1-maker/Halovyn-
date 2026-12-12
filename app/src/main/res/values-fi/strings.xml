@@ -208,6 +208,9 @@
     <string name="pl_delete">Poista soittolista</string>
     <string name="pl_export">Vie lista (.m3u)</string>
     <string name="pl_export_one">Vie soittolista (.m3u)</string>
+    <string name="pl_rename">Nimeä soittolista uudelleen</string>
+    <string name="pl_renamed">Soittolista nimettiin uudelleen.</string>
+    <string name="pl_name_taken">Tämänniminen soittolista on jo olemassa.</string>
     <string name="pl_import">Tuo soittolista (.m3u)</string>
     <string name="pl_name">Nimi</string>
     <string name="pl_saved">Soittolista tallennettu</string>
@@ -696,6 +699,8 @@
     <string name="d_pl_open_row">Lisää kappaleet tästä luettelosta jonoon.</string>
     <string name="d_pl_delete_row">Poistaa tämän luettelon. Laulut jäävät puhelimeen.</string>
     <string name="d_pl_export_row">Tallentaa tämän soittolistan .m3u-tiedostoon.</string>
+    <string name="d_pl_rename">Valitse tallennettu soittolista ja anna sille uusi nimi. Kappaleet pysyvät samoina.</string>
+    <string name="d_pl_rename_row">Vaihda tämän soittolistan nimi.</string>
     <string name="wizard_pick">Valitse yksi kieli luettelosta. Lista on aakkosjärjestyksessä. Voit muuttaa sen myöhemmin Kieli-painikkeesta.</string>
     <string name="perm_blocked">Lupa on poistettu käytöstä Halovynilta. Avaa Asetukset, sitten Luvat, ja valitse Salli.</string>
     <string name="energy_room">Pidä musiikki soimassa taustalla</string>

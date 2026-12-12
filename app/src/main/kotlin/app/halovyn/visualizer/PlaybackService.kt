@@ -3938,6 +3938,31 @@ class PlaybackService : Service() {
             }
         })
     }
+    // Redenumirea unui playlist salvat, cu piesele lui neatinse: citirea, schimbarea și scrierea se fac pe
+    // firul saveWork (singurul care atinge fișierul cu playlisturi), deci nu se pot amesteca cu o salvare sau
+    // o ștergere. Numele nou nu poate fi al altui playlist (s-ar fi pierdut piesele lui). Întoarce un cod din
+    // PlaylistRename sau SAVE_FAILED dacă fișierul nu s-a putut scrie (card scos, memorie plină).
+    fun renamePlaylist(from: String, raw: String, done: (Int) -> Unit) {
+        this.listWork(PlaylistRename.MISSING, done, {
+            var all: JSONObject = this.readLists()
+            var names: ArrayList<String> = ArrayList<String>()
+            val keys = all.keys()
+            while (keys.hasNext()) {
+                names.add(keys.next())
+            }
+            var verdict: Int = PlaylistRename.decide(names, from, raw)
+            var one: JSONObject? = all.optJSONObject(from)
+            if (verdict != PlaylistRename.OK) {
+                verdict
+            } else if (one == null) {
+                PlaylistRename.MISSING
+            } else {
+                all.remove(from)
+                all.put(FormCheck.list(raw) ?: from, one as Any)
+                if (this.writeBig(BigLists.PLAYLISTS, all.toString())) PlaylistRename.OK else SAVE_FAILED
+            }
+        })
+    }
     // Exportul listei într-un fișier .m3u (UTF-8) ales de utilizator (selectorul de sistem, fără permisiuni noi).
     // Adresele și numele se copiază acum, pe firul principal; căile se află și fișierul se scrie pe un fir
     // propriu, ca o listă de zeci de mii de piese să nu țină nici ecranul, nici salvarea listei (saveWork).

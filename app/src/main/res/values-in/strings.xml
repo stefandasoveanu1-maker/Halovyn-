@@ -208,6 +208,9 @@
     <string name="pl_delete">Hapus daftar putar</string>
     <string name="pl_export">Ekspor daftar (.m3u)</string>
     <string name="pl_export_one">Ekspor playlist (.m3u)</string>
+    <string name="pl_rename">Ganti nama playlist</string>
+    <string name="pl_renamed">Nama playlist diganti.</string>
+    <string name="pl_name_taken">Playlist dengan nama ini sudah ada.</string>
     <string name="pl_import">Impor daftar putar (.m3u)</string>
     <string name="pl_name">Nama</string>
     <string name="pl_saved">Daftar putar disimpan</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Menambahkan trek dari daftar ini ke antrean.</string>
     <string name="d_pl_delete_row">Menghapus daftar ini. Lagu-lagunya tetap ada di telepon.</string>
     <string name="d_pl_export_row">Menyimpan playlist ini ke file .m3u.</string>
+    <string name="d_pl_rename">Pilih playlist tersimpan dan beri nama baru. Lagunya tetap sama.</string>
+    <string name="d_pl_rename_row">Ubah nama playlist ini.</string>
     <string name="perm_blocked">Izin dinonaktifkan untuk Halovyn. Buka Setelan, lalu Izin, dan pilih Izinkan.</string>
     <string name="energy_room">Biarkan musik diputar di latar belakang</string>
     <string name="d_energy_room">Membuka setelan baterai untuk Halovyn. Pilih Tidak dibatasi atau keluarkan Halovyn dari pengoptimalan baterai agar ponsel tidak menghentikan musik saat layar mati.</string>

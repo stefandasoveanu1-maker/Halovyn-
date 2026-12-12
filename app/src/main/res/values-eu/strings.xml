@@ -208,6 +208,9 @@
     <string name="pl_delete">Ezabatu erreprodukzio zerrenda</string>
     <string name="pl_export">Esportatu zerrenda (.m3u)</string>
     <string name="pl_export_one">Esportatu erreprodukzio-zerrenda (.m3u)</string>
+    <string name="pl_rename">Aldatu erreprodukzio-zerrenda baten izena</string>
+    <string name="pl_renamed">Zerrendaren izena aldatu da.</string>
+    <string name="pl_name_taken">Badago izen hori duen zerrenda bat.</string>
     <string name="pl_import">Inportatu erreprodukzio-zerrenda (.m3u)</string>
     <string name="pl_name">Izena</string>
     <string name="pl_saved">Erreprodukzio-zerrenda gorde da</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Zerrenda honetako ibilbideak ilaran gehitzen ditu.</string>
     <string name="d_pl_delete_row">Zerrenda hau ezabatzen du. Abestiak telefonoan geratzen dira.</string>
     <string name="d_pl_export_row">Zerrenda hau .m3u fitxategi batean gordetzen du.</string>
+    <string name="d_pl_rename">Aukeratu gordetako zerrenda bat eta eman izen berri bat. Abestiak berdin geratzen dira.</string>
+    <string name="d_pl_rename_row">Aldatu zerrenda honen izena.</string>
     <string name="perm_blocked">Baimena desaktibatuta dago Halovyn-entzat. Ireki Ezarpenak, gero Baimenak, eta aukeratu Baimendu.</string>
     <string name="energy_room">Utzi musika atzeko planoan jotzen</string>
     <string name="d_energy_room">Halovyn-en bateria-ezarpenak irekitzen ditu. Aukeratu Murriztapenik gabe edo kendu Halovyn bateriaren optimizaziotik, telefonoak musika gelditu ez dezan pantaila itzalita dagoenean.</string>

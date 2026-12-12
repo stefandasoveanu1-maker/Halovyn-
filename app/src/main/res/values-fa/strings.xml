@@ -208,6 +208,9 @@
     <string name="pl_delete">حذف لیست پخش</string>
     <string name="pl_export">صدور فهرست (.m3u)</string>
     <string name="pl_export_one">برون‌بری فهرست پخش (.m3u)</string>
+    <string name="pl_rename">تغییر نام فهرست پخش</string>
+    <string name="pl_renamed">نام فهرست پخش تغییر کرد.</string>
+    <string name="pl_name_taken">فهرست پخشی با این نام از قبل وجود دارد.</string>
     <string name="pl_import">ورود فهرست پخش (.m3u)</string>
     <string name="pl_name">نام</string>
     <string name="pl_saved">لیست پخش ذخیره شد</string>
@@ -696,6 +699,8 @@
     <string name="d_pl_open_row">آهنگ های این لیست را به صف اضافه می کند.</string>
     <string name="d_pl_delete_row">این لیست را حذف می کند. آهنگ ها روی تلفن می ماند.</string>
     <string name="d_pl_export_row">این فهرست پخش را در یک فایل .m3u ذخیره می‌کند.</string>
+    <string name="d_pl_rename">یک فهرست پخش ذخیره‌شده را انتخاب کنید و نام تازه‌ای به آن بدهید. آهنگ‌ها تغییر نمی‌کنند.</string>
+    <string name="d_pl_rename_row">تغییر نام این فهرست پخش.</string>
     <string name="wizard_pick">یک زبان را در لیست علامت بزنید. لیست بر اساس حروف الفبا است. بعداً می‌توانید آن را از دکمه زبان تغییر دهید.</string>
     <string name="perm_blocked">مجوز برای Halovyn خاموش است. تنظیمات و سپس مجوزها را باز کنید و اجازه دادن را انتخاب کنید.</string>
     <string name="energy_room">پخش موسیقی در پس‌زمینه</string>

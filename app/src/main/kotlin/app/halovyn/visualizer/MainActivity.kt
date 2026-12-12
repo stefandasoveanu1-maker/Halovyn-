@@ -2366,6 +2366,8 @@ open class MainActivity : Activity() {
     pickPlaylist(PL_DELETE)
 } else if ("menu:plexp".equals(page)) {
     pickPlaylist(PL_EXPORT)
+} else if ("menu:plren".equals(page)) {
+    pickPlaylist(PL_RENAME)
 } else if (page.startsWith("track:")) {
     trackMenu(trackAt(page!!))
 } else {
@@ -3194,16 +3196,18 @@ open class MainActivity : Activity() {
             openPage("menu:playlist")
             return
         }
-        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
+        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_rename, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
     if (which == 0) {
-        askPlaylistName()
+        askPlaylistName(null, null)
     } else if (which == 1) {
     pickPlaylist(PL_OPEN)
 } else if (which == 2) {
-    pickPlaylist(PL_DELETE)
+    pickPlaylist(PL_RENAME)
 } else if (which == 3) {
-    askExport(null)
+    pickPlaylist(PL_DELETE)
 } else if (which == 4) {
+    askExport(null)
+} else if (which == 5) {
     pickPlaylist(PL_EXPORT)
 } else {
     askImport()
@@ -3299,7 +3303,11 @@ open class MainActivity : Activity() {
             askPermit(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE, LIBRARY_M3U)
         }).setNegativeButton(R.string.not_now, null))
     }
-    private fun askPlaylistName() {
+    // Cu from null salvează lista de acum ca playlist nou; altfel redenumește playlistul salvat „from”,
+    // cu numele vechi deja scris în câmp (selectat, ca să fie înlocuit dintr-o tastare). „taken” sunt
+    // numele citite când s-a deschis alegerea: o ciocnire se arată imediat lângă câmp, iar serviciul o
+    // verifică din nou la scriere (alt playlist poate fi salvat între timp).
+    private fun askPlaylistName(from: String?, taken: Array<String>?) {
         if (player == null) {
             return
         }
@@ -3333,11 +3341,15 @@ open class MainActivity : Activity() {
         })
         // Butonul „Salvează” primește ascultătorul abia după afișare (mai jos): AlertDialog închide singur
         // dialogul la apăsare, iar un nume gol sau cu un semn nepermis se pierdea împreună cu dialogul.
-        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.pl_save).setView(input).setPositiveButton(R.string.pl_save, null).setNegativeButton(R.string.not_now, null))
+        if (from != null) {
+            input.setText(from)
+            input.selectAll()
+        }
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(if (from == null) R.string.pl_save else R.string.pl_rename).setView(input).setPositiveButton(R.string.pl_save, null).setNegativeButton(R.string.not_now, null))
         var shown: AlertDialog = openDialog ?: return
         var save: Button = shown.getButton(AlertDialog.BUTTON_POSITIVE) ?: return
         save.setOnClickListener({ _ ->
-            if (savePlaylistNamed(input)) {
+            if (if (from == null) savePlaylistNamed(input) else renamePlaylistNamed(input, from, taken)) {
                 closeDialog()
             }
         })
@@ -3386,8 +3398,41 @@ open class MainActivity : Activity() {
     })
     return true
     }
+    /**
+     * Verifică numele nou și pornește redenumirea. Întoarce false când numele nu e bun sau e al altui
+     * playlist: eroarea apare lângă câmp, iar dialogul rămâne deschis cu textul scris.
+     */
+    private fun renamePlaylistNamed(input: EditText, from: String, taken: Array<String>?): Boolean {
+        var raw: String = input.getText()?.toString() ?: ""
+        var why: Int = FormCheck.why(raw, FormCheck.LIST, false)
+        var verdict: Int = if (why != FormCheck.OK) PlaylistRename.BAD else PlaylistRename.decide(java.util.Arrays.asList(*(taken ?: arrayOf(from))), from, raw)
+        if (verdict == PlaylistRename.BAD || verdict == PlaylistRename.TAKEN) {
+            var message: Int = if (verdict == PlaylistRename.TAKEN) R.string.pl_name_taken else formMessage(why)
+            try {
+                input.setError(getString(message))
+                input.requestFocus()
+            } catch (ignored: RuntimeException) {
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            }
+            return false
+        }
+        if (verdict == PlaylistRename.SAME) {
+            return true
+        }
+        var service: PlaybackService = player ?: return true
+        // Mesajul vine cu contextul serviciului (limba aleasă), fără să țină fereastra, ca la salvare.
+        var app: android.content.Context = service
+        val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
+        service.renamePlaylist(from, raw, { result ->
+            // Lista de alegere arată din nou numele noi, dacă fereastra mai e pe ea.
+            self.get()?.refreshPlaylists(PL_RENAME)
+            var message: Int = if (result == PlaylistRename.OK || result == PlaylistRename.SAME) R.string.pl_renamed else if (result == PlaylistRename.TAKEN) R.string.pl_name_taken else if (result == PlaybackService.SAVE_FAILED) R.string.list_save_failed else R.string.file_failed
+            Toast.makeText(app, message, if (result == PlaylistRename.OK || result == PlaylistRename.SAME) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
+        })
+        return true
+    }
     private fun pickPlaylist(mode: Int) {
-        var page: String = if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else "menu:pldel"
+        var page: String = if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else "menu:pldel"
         if (!page.equals(pageName())) {
             openPage(page)
             return
@@ -3401,6 +3446,13 @@ open class MainActivity : Activity() {
         val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
         player!!.playlistNames({ names -> self.get()?.showPlaylists(mode, page, names) })
     }
+    private fun refreshPlaylists(mode: Int) {
+        var page: String = if (mode == PL_RENAME) "menu:plren" else "menu:pldel"
+        if (isFinishing() || isDestroyed() || !page.equals(pageName())) {
+            return
+        }
+        pickPlaylist(mode)
+    }
     private fun showPlaylists(mode: Int, page: String, names: Array<String>) {
         if (isFinishing() || isDestroyed() || player == null || !page.equals(pageName())) {
             return
@@ -3410,17 +3462,22 @@ open class MainActivity : Activity() {
             return
         }
         var detail: Array<String?> = arrayOfNulls<String>(names.size)
-        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else R.string.d_pl_delete_row))
-        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else R.string.pl_delete), names, detail, { which -> 
+        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else R.string.d_pl_delete_row))
+        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else R.string.pl_delete), names, detail, { which -> 
     var name = names[which]
     var service: PlaybackService = player ?: return@showChoices
     var app: android.content.Context = service
-    if (mode == PL_EXPORT) {
+    if (mode == PL_RENAME) {
+        askPlaylistName(name, names)
+    } else if (mode == PL_EXPORT) {
         askExport(name)
     } else if (mode == PL_OPEN) {
         service.openPlaylist(name, { added -> Toast.makeText(app, app.getString(R.string.pl_opened, added), Toast.LENGTH_SHORT).show() })
     } else {
+        val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
         service.deletePlaylist(name, { gone ->
+            // Fără reîmprospătare, playlistul șters rămânea în listă, iar atingerea lui nu mai făcea nimic.
+            self.get()?.refreshPlaylists(PL_DELETE)
             if (gone) {
                 Toast.makeText(app, R.string.pl_removed, Toast.LENGTH_SHORT).show()
             }
@@ -7088,6 +7145,7 @@ open class MainActivity : Activity() {
         private const val PL_OPEN = 0
         private const val PL_DELETE = 1
         private const val PL_EXPORT = 2
+        private const val PL_RENAME = 3
         private const val PICK = 4
         private const val MIC = 5
         private const val NOTES = 6

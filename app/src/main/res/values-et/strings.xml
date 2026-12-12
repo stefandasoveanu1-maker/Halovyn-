@@ -208,6 +208,9 @@
     <string name="pl_delete">Kustuta esitusloend</string>
     <string name="pl_export">Ekspordi loend (.m3u)</string>
     <string name="pl_export_one">Ekspordi esitusloend (.m3u)</string>
+    <string name="pl_rename">Nimeta esitusloend ümber</string>
+    <string name="pl_renamed">Esitusloend nimetati ümber.</string>
+    <string name="pl_name_taken">Selle nimega esitusloend on juba olemas.</string>
     <string name="pl_import">Impordi esitusloend (.m3u)</string>
     <string name="pl_name">Nimi</string>
     <string name="pl_saved">Esitusloend on salvestatud</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Lisab selle loendi lood järjekorda.</string>
     <string name="d_pl_delete_row">Kustutab selle loendi. Laulud jäävad telefoni.</string>
     <string name="d_pl_export_row">Salvestab selle esitusloendi .m3u-faili.</string>
+    <string name="d_pl_rename">Vali salvestatud esitusloend ja anna sellele uus nimi. Lood jäävad samaks.</string>
+    <string name="d_pl_rename_row">Muuda selle esitusloendi nime.</string>
     <string name="perm_blocked">Halovyni luba on välja lülitatud. Avage Seaded, seejärel Load, ja valige Luba.</string>
     <string name="energy_room">Muusika mängib taustal edasi</string>
     <string name="d_energy_room">Avab Halovyni akuseaded. Valige Piiranguteta või eemaldage Halovyn aku optimeerimisest, et telefon ei peataks muusikat, kui ekraan on väljas.</string>

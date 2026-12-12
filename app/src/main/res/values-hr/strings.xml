@@ -208,6 +208,9 @@
     <string name="pl_delete">Izbriši popis za reprodukciju</string>
     <string name="pl_export">Izvezi popis (.m3u)</string>
     <string name="pl_export_one">Izvezi popis za reprodukciju (.m3u)</string>
+    <string name="pl_rename">Preimenuj popis za reprodukciju</string>
+    <string name="pl_renamed">Popis je preimenovan.</string>
+    <string name="pl_name_taken">Popis s ovim imenom već postoji.</string>
     <string name="pl_import">Uvezi popis za reprodukciju (.m3u)</string>
     <string name="pl_name">Ime</string>
     <string name="pl_saved">Popis za reprodukciju spremljen</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Dodaje pjesme s ovog popisa u red čekanja.</string>
     <string name="d_pl_delete_row">Briše ovaj popis. Pjesme ostaju na telefonu.</string>
     <string name="d_pl_export_row">Sprema ovaj popis u .m3u datoteku.</string>
+    <string name="d_pl_rename">Odaberi spremljeni popis i daj mu novo ime. Pjesme ostaju iste.</string>
+    <string name="d_pl_rename_row">Promijeni ime ovog popisa.</string>
     <string name="perm_blocked">Dopuštenje je isključeno za Halovyn. Otvorite Postavke, zatim Dopuštenja, i odaberite Dopusti.</string>
     <string name="energy_room">Neka glazba svira u pozadini</string>
     <string name="d_energy_room">Otvara postavke baterije za Halovyn. Odaberite Bez ograničenja ili uklonite Halovyn iz optimizacije baterije kako telefon ne bi zaustavio glazbu kad je zaslon isključen.</string>

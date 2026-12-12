@@ -208,6 +208,9 @@
     <string name="pl_delete">ਪਲੇਲਿਸਟ ਮਿਟਾਓ</string>
     <string name="pl_export">ਸੂਚੀ ਨਿਰਯਾਤ ਕਰੋ (.m3u)</string>
     <string name="pl_export_one">ਪਲੇਲਿਸਟ ਨਿਰਯਾਤ ਕਰੋ (.m3u)</string>
+    <string name="pl_rename">ਪਲੇਲਿਸਟ ਦਾ ਨਾਂ ਬਦਲੋ</string>
+    <string name="pl_renamed">ਪਲੇਲਿਸਟ ਦਾ ਨਾਂ ਬਦਲ ਦਿੱਤਾ ਗਿਆ।</string>
+    <string name="pl_name_taken">ਇਸ ਨਾਂ ਦੀ ਪਲੇਲਿਸਟ ਪਹਿਲਾਂ ਹੀ ਹੈ।</string>
     <string name="pl_import">ਪਲੇਲਿਸਟ ਆਯਾਤ ਕਰੋ (.m3u)</string>
     <string name="pl_name">ਨਾਮ</string>
     <string name="pl_saved">ਪਲੇਲਿਸਟ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">ਇਸ ਸੂਚੀ ਤੋਂ ਟਰੈਕਾਂ ਨੂੰ ਕਤਾਰ ਵਿੱਚ ਜੋੜਦਾ ਹੈ।</string>
     <string name="d_pl_delete_row">ਇਸ ਸੂਚੀ ਨੂੰ ਮਿਟਾਉਂਦਾ ਹੈ। ਗੀਤ ਫ਼ੋਨ \'ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ।</string>
     <string name="d_pl_export_row">ਇਸ ਪਲੇਲਿਸਟ ਨੂੰ .m3u ਫ਼ਾਈਲ ਵਿੱਚ ਰੱਖਿਅਤ ਕਰਦਾ ਹੈ।</string>
+    <string name="d_pl_rename">ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਪਲੇਲਿਸਟ ਚੁਣੋ ਅਤੇ ਉਸਨੂੰ ਨਵਾਂ ਨਾਂ ਦਿਓ। ਗੀਤ ਉਹੀ ਰਹਿਣਗੇ।</string>
+    <string name="d_pl_rename_row">ਇਸ ਪਲੇਲਿਸਟ ਦਾ ਨਾਂ ਬਦਲੋ।</string>
     <string name="perm_blocked">Halovyn ਲਈ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਇਜਾਜ਼ਤਾਂ, ਅਤੇ ਇਜਾਜ਼ਤ ਦਿਓ ਚੁਣੋ।</string>
     <string name="energy_room">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸੰਗੀਤ ਚੱਲਣ ਦਿਓ</string>
     <string name="d_energy_room">Halovyn ਲਈ ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ। ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ \'ਤੇ ਫ਼ੋਨ ਸੰਗੀਤ ਨਾ ਰੋਕੇ, ਇਸ ਲਈ ਪਾਬੰਦੀ-ਰਹਿਤ ਚੁਣੋ ਜਾਂ Halovyn ਨੂੰ ਬੈਟਰੀ ਅਨੁਕੂਲਨ ਤੋਂ ਹਟਾਓ।</string>

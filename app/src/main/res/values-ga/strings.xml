@@ -208,6 +208,9 @@
     <string name="pl_delete">Scrios seinmliosta</string>
     <string name="pl_export">Easpórtáil an liosta (.m3u)</string>
     <string name="pl_export_one">Easpórtáil seinmliosta (.m3u)</string>
+    <string name="pl_rename">Athainmnigh seinmliosta</string>
+    <string name="pl_renamed">Athainmníodh an seinmliosta.</string>
+    <string name="pl_name_taken">Tá seinmliosta leis an ainm seo ann cheana.</string>
     <string name="pl_import">Iompórtáil seinmliosta (.m3u)</string>
     <string name="pl_name">Ainm</string>
     <string name="pl_saved">Seinmliosta sábháilte</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Cuireann sé na rianta ón liosta seo leis an scuaine.</string>
     <string name="d_pl_delete_row">Scrios an liosta seo. Fanann na hamhráin ar an fón íosluchtaigh.</string>
     <string name="d_pl_export_row">Sábhálann sé an seinmliosta seo i gcomhad .m3u.</string>
+    <string name="d_pl_rename">Roghnaigh seinmliosta sábháilte agus tabhair ainm nua air. Fanann na rianta mar an gcéanna.</string>
+    <string name="d_pl_rename_row">Athraigh ainm an tseinmliosta seo.</string>
     <string name="perm_blocked">Tá an cead múchta do Halovyn. Oscail Socruithe, ansin Ceadanna, agus roghnaigh Ceadaigh.</string>
     <string name="energy_room">Lig don cheol seinm sa chúlra</string>
     <string name="d_energy_room">Osclaíonn sé socruithe ceallraí Halovyn. Roghnaigh Gan srian nó bain Halovyn den bharrfheabhsú ceallraí ionas nach stopfaidh an fón an ceol nuair a bhíonn an scáileán múchta.</string>

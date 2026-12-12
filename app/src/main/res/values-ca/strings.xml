@@ -208,6 +208,9 @@
     <string name="pl_delete">Suprimeix la llista de reproducció</string>
     <string name="pl_export">Exporta la llista (.m3u)</string>
     <string name="pl_export_one">Exporta una llista (.m3u)</string>
+    <string name="pl_rename">Canvia el nom d\'una llista</string>
+    <string name="pl_renamed">S\'ha canviat el nom de la llista.</string>
+    <string name="pl_name_taken">Ja hi ha una llista amb aquest nom.</string>
     <string name="pl_import">Importa una llista (.m3u)</string>
     <string name="pl_name">Nom</string>
     <string name="pl_saved">S\'ha desat la llista de reproducció</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Afegeix les pistes d\'aquesta llista a la cua.</string>
     <string name="d_pl_delete_row">Esborra aquesta llista. Les cançons es queden al telèfon.</string>
     <string name="d_pl_export_row">Desa aquesta llista en un fitxer .m3u.</string>
+    <string name="d_pl_rename">Tria una llista desada i posa-li un nom nou. Les cançons no canvien.</string>
+    <string name="d_pl_rename_row">Canvia el nom d\'aquesta llista.</string>
     <string name="perm_blocked">El permís està desactivat per a Halovyn. Obre Configuració, després Permisos, i tria Permet.</string>
     <string name="energy_room">Mantén la música en segon pla</string>
     <string name="d_energy_room">Obre la configuració de bateria de Halovyn. Tria Sense restriccions o treu Halovyn de l\'optimització de bateria perquè el telèfon no aturi la música amb la pantalla apagada.</string>

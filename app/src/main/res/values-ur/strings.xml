@@ -208,6 +208,9 @@
     <string name="pl_delete">پلے لسٹ کو حذف کریں۔</string>
     <string name="pl_export">فہرست برآمد کریں (.m3u)</string>
     <string name="pl_export_one">پلے لسٹ برآمد کریں (.m3u)</string>
+    <string name="pl_rename">پلے لسٹ کا نام بدلیں</string>
+    <string name="pl_renamed">پلے لسٹ کا نام بدل دیا گیا۔</string>
+    <string name="pl_name_taken">اس نام کی پلے لسٹ پہلے سے موجود ہے۔</string>
     <string name="pl_import">پلے لسٹ درآمد کریں (.m3u)</string>
     <string name="pl_name">نام</string>
     <string name="pl_saved">پلے لسٹ محفوظ ہو گئی۔</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">اس فہرست سے ٹریکس کو قطار میں شامل کرتا ہے۔</string>
     <string name="d_pl_delete_row">اس فہرست کو حذف کرتا ہے۔ گانے فون پر ہی رہتے ہیں۔</string>
     <string name="d_pl_export_row">اس پلے لسٹ کو .m3u فائل میں محفوظ کرتا ہے۔</string>
+    <string name="d_pl_rename">محفوظ کی گئی پلے لسٹ چنیں اور اسے نیا نام دیں۔ گانے وہی رہیں گے۔</string>
+    <string name="d_pl_rename_row">اس پلے لسٹ کا نام بدلیں۔</string>
     <string name="perm_blocked">Halovyn کے لیے اجازت بند ہے۔ ترتیبات کھولیں، پھر اجازتیں، اور اجازت دیں منتخب کریں۔</string>
     <string name="energy_room">پس منظر میں موسیقی چلنے دیں</string>
     <string name="d_energy_room">Halovyn کی بیٹری ترتیبات کھولتا ہے۔ اسکرین بند ہونے پر فون موسیقی نہ روکے، اس کے لیے غیر محدود منتخب کریں یا Halovyn کو بیٹری کی بہتری سے ہٹا دیں۔</string>

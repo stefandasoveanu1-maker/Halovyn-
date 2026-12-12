@@ -208,6 +208,9 @@
     <string name="pl_delete">Slett spilleliste</string>
     <string name="pl_export">Eksporter liste (.m3u)</string>
     <string name="pl_export_one">Eksporter en spilleliste (.m3u)</string>
+    <string name="pl_rename">Gi nytt navn til en spilleliste</string>
+    <string name="pl_renamed">Spillelisten har fått nytt navn.</string>
+    <string name="pl_name_taken">Det finnes allerede en spilleliste med dette navnet.</string>
     <string name="pl_import">Importer spilleliste (.m3u)</string>
     <string name="pl_name">Navn</string>
     <string name="pl_saved">Spilleliste lagret</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Legger til sporene fra denne listen i køen.</string>
     <string name="d_pl_delete_row">Sletter denne listen. Sangene blir værende på telefonen.</string>
     <string name="d_pl_export_row">Lagrer denne spillelisten i en .m3u-fil.</string>
+    <string name="d_pl_rename">Velg en lagret spilleliste og gi den et nytt navn. Sporene forblir de samme.</string>
+    <string name="d_pl_rename_row">Endre navnet på denne spillelisten.</string>
     <string name="perm_blocked">Tillatelsen er slått av for Halovyn. Åpne Innstillinger, deretter Tillatelser, og velg Tillat.</string>
     <string name="energy_room">La musikken spille i bakgrunnen</string>
     <string name="d_energy_room">Åpner batteriinnstillingene for Halovyn. Velg Ubegrenset eller fjern Halovyn fra batterioptimalisering, så telefonen ikke stopper musikken når skjermen er av.</string>

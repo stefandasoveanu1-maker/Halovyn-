@@ -208,6 +208,9 @@
     <string name="pl_delete">Usuń playlistę</string>
     <string name="pl_export">Eksportuj listę (.m3u)</string>
     <string name="pl_export_one">Eksportuj playlistę (.m3u)</string>
+    <string name="pl_rename">Zmień nazwę playlisty</string>
+    <string name="pl_renamed">Zmieniono nazwę playlisty.</string>
+    <string name="pl_name_taken">Playlista o tej nazwie już istnieje.</string>
     <string name="pl_import">Importuj playlistę (.m3u)</string>
     <string name="pl_name">Imię</string>
     <string name="pl_saved">Playlista zapisana</string>
@@ -696,6 +699,8 @@
     <string name="d_pl_open_row">Dodaje utwory z tej listy do kolejki.</string>
     <string name="d_pl_delete_row">Usuwa tę listę. Piosenki pozostają w telefonie.</string>
     <string name="d_pl_export_row">Zapisuje tę playlistę w pliku .m3u.</string>
+    <string name="d_pl_rename">Wybierz zapisaną playlistę i nadaj jej nową nazwę. Utwory pozostają te same.</string>
+    <string name="d_pl_rename_row">Zmienia nazwę tej playlisty.</string>
     <string name="wizard_pick">Zaznacz jeden język na liście. Lista jest alfabetyczna. Możesz to zmienić później za pomocą przycisku Język.</string>
     <string name="perm_blocked">Uprawnienie jest wyłączone dla Halovyn. Otwórz Ustawienia, potem Uprawnienia, i wybierz Zezwól.</string>
     <string name="energy_room">Odtwarzaj muzykę w tle</string>

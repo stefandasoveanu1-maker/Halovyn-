@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Захоўвае гэты плэйліст у файл .m3u.</string>
     <string name="d_pl_rename">Выберыце захаваны плэйліст і дайце яму новую назву. Трэкі застаюцца тыя самыя.</string>
     <string name="d_pl_rename_row">Змяніць назву гэтага плэйліста.</string>
+    <string name="pl_copy">Дубляваць плэйліст</string>
+    <string name="pl_copied">Копія плэйліста захавана.</string>
+    <string name="d_pl_copy">Выберыце захаваны плэйліст і зрабіце копію з іншай назвай. Арыгінал застаецца без змен.</string>
+    <string name="d_pl_copy_row">Робіць копію гэтага плэйліста.</string>
     <string name="perm_blocked">Дазвол для Halovyn выключаны. Адкрыйце Налады, потым Дазволы, і выберыце Дазволіць.</string>
     <string name="energy_room">Музыка ў фонавым рэжыме</string>
     <string name="d_energy_room">Адкрывае налады батарэі для Halovyn. Выберыце «Без абмежаванняў» або выключыце Halovyn з аптымізацыі батарэі, каб тэлефон не спыняў музыку пры выключаным экране.</string>

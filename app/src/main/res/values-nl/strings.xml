@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Slaat deze afspeellijst op in een .m3u-bestand.</string>
     <string name="d_pl_rename">Kies een opgeslagen afspeellijst en geef die een nieuwe naam. De nummers blijven hetzelfde.</string>
     <string name="d_pl_rename_row">Wijzigt de naam van deze afspeellijst.</string>
+    <string name="pl_copy">Afspeellijst dupliceren</string>
+    <string name="pl_copied">Kopie van afspeellijst opgeslagen.</string>
+    <string name="d_pl_copy">Kies een opgeslagen afspeellijst en maak een kopie met een andere naam. Het origineel blijft hetzelfde.</string>
+    <string name="d_pl_copy_row">Maakt een kopie van deze afspeellijst.</string>
     <string name="perm_blocked">De toestemming staat uit voor Halovyn. Open Instellingen, dan Rechten, en kies Toestaan.</string>
     <string name="energy_room">Muziek op de achtergrond laten spelen</string>
     <string name="d_energy_room">Opent de batterij-instellingen voor Halovyn. Kies Onbeperkt of haal Halovyn uit batterijoptimalisatie, zodat de telefoon de muziek niet stopt als het scherm uit is.</string>

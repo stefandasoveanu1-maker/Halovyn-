@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Salva esta playlist em um arquivo .m3u.</string>
     <string name="d_pl_rename">Escolha uma playlist salva e dê a ela um novo nome. As faixas continuam as mesmas.</string>
     <string name="d_pl_rename_row">Muda o nome desta playlist.</string>
+    <string name="pl_copy">Duplicar uma playlist</string>
+    <string name="pl_copied">Cópia da playlist salva.</string>
+    <string name="d_pl_copy">Escolha uma playlist salva e faça uma cópia com outro nome. A original continua igual.</string>
+    <string name="d_pl_copy_row">Faz uma cópia desta playlist.</string>
     <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Configurações, depois Permissões, e escolha Permitir.</string>
     <string name="energy_room">Manter a música em segundo plano</string>
     <string name="d_energy_room">Abre as configurações de bateria do Halovyn. Escolha Sem restrições ou tire o Halovyn da otimização de bateria para que o celular não pare a música com a tela desligada.</string>

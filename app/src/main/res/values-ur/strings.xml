@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">اس پلے لسٹ کو .m3u فائل میں محفوظ کرتا ہے۔</string>
     <string name="d_pl_rename">محفوظ کی گئی پلے لسٹ چنیں اور اسے نیا نام دیں۔ گانے وہی رہیں گے۔</string>
     <string name="d_pl_rename_row">اس پلے لسٹ کا نام بدلیں۔</string>
+    <string name="pl_copy">پلے لسٹ کی نقل بنائیں</string>
+    <string name="pl_copied">پلے لسٹ کی نقل محفوظ ہو گئی۔</string>
+    <string name="d_pl_copy">محفوظ پلے لسٹ چنیں اور دوسرے نام سے اس کی نقل بنائیں۔ اصل ویسی ہی رہتی ہے۔</string>
+    <string name="d_pl_copy_row">اس پلے لسٹ کی نقل بناتا ہے۔</string>
     <string name="perm_blocked">Halovyn کے لیے اجازت بند ہے۔ ترتیبات کھولیں، پھر اجازتیں، اور اجازت دیں منتخب کریں۔</string>
     <string name="energy_room">پس منظر میں موسیقی چلنے دیں</string>
     <string name="d_energy_room">Halovyn کی بیٹری ترتیبات کھولتا ہے۔ اسکرین بند ہونے پر فون موسیقی نہ روکے، اس کے لیے غیر محدود منتخب کریں یا Halovyn کو بیٹری کی بہتری سے ہٹا دیں۔</string>

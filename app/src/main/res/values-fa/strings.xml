@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">این فهرست پخش را در یک فایل .m3u ذخیره می‌کند.</string>
     <string name="d_pl_rename">یک فهرست پخش ذخیره‌شده را انتخاب کنید و نام تازه‌ای به آن بدهید. آهنگ‌ها تغییر نمی‌کنند.</string>
     <string name="d_pl_rename_row">تغییر نام این فهرست پخش.</string>
+    <string name="pl_copy">تکثیر فهرست پخش</string>
+    <string name="pl_copied">نسخهٔ فهرست پخش ذخیره شد.</string>
+    <string name="d_pl_copy">یک فهرست پخش ذخیره‌شده را انتخاب کنید و با نام دیگری از آن نسخه بسازید. اصلی تغییری نمی‌کند.</string>
+    <string name="d_pl_copy_row">از این فهرست پخش نسخه می‌سازد.</string>
     <string name="wizard_pick">یک زبان را در لیست علامت بزنید. لیست بر اساس حروف الفبا است. بعداً می‌توانید آن را از دکمه زبان تغییر دهید.</string>
     <string name="perm_blocked">مجوز برای Halovyn خاموش است. تنظیمات و سپس مجوزها را باز کنید و اجازه دادن را انتخاب کنید.</string>
     <string name="energy_room">پخش موسیقی در پس‌زمینه</string>

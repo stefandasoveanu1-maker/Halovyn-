@@ -2368,6 +2368,8 @@ open class MainActivity : Activity() {
     pickPlaylist(PL_EXPORT)
 } else if ("menu:plren".equals(page)) {
     pickPlaylist(PL_RENAME)
+} else if ("menu:plcopy".equals(page)) {
+    pickPlaylist(PL_COPY)
 } else if (page.startsWith("track:")) {
     trackMenu(trackAt(page!!))
 } else {
@@ -3196,18 +3198,20 @@ open class MainActivity : Activity() {
             openPage("menu:playlist")
             return
         }
-        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_rename, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
+        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_rename, R.string.pl_copy, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
     if (which == 0) {
-        askPlaylistName(null, null)
+        askPlaylistName(null, null, false)
     } else if (which == 1) {
     pickPlaylist(PL_OPEN)
 } else if (which == 2) {
     pickPlaylist(PL_RENAME)
 } else if (which == 3) {
-    pickPlaylist(PL_DELETE)
+    pickPlaylist(PL_COPY)
 } else if (which == 4) {
-    askExport(null)
+    pickPlaylist(PL_DELETE)
 } else if (which == 5) {
+    askExport(null)
+} else if (which == 6) {
     pickPlaylist(PL_EXPORT)
 } else {
     askImport()
@@ -3306,8 +3310,9 @@ open class MainActivity : Activity() {
     // Cu from null salvează lista de acum ca playlist nou; altfel redenumește playlistul salvat „from”,
     // cu numele vechi deja scris în câmp (selectat, ca să fie înlocuit dintr-o tastare). „taken” sunt
     // numele citite când s-a deschis alegerea: o ciocnire se arată imediat lângă câmp, iar serviciul o
-    // verifică din nou la scriere (alt playlist poate fi salvat între timp).
-    private fun askPlaylistName(from: String?, taken: Array<String>?) {
+    // verifică din nou la scriere (alt playlist poate fi salvat între timp). Cu copy, „from” e playlistul
+    // duplicat, iar câmpul pornește cu un nume liber propus („Rock 2”), tot selectat.
+    private fun askPlaylistName(from: String?, taken: Array<String>?, copy: Boolean) {
         if (player == null) {
             return
         }
@@ -3342,14 +3347,14 @@ open class MainActivity : Activity() {
         // Butonul „Salvează” primește ascultătorul abia după afișare (mai jos): AlertDialog închide singur
         // dialogul la apăsare, iar un nume gol sau cu un semn nepermis se pierdea împreună cu dialogul.
         if (from != null) {
-            input.setText(from)
+            input.setText(if (copy) PlaylistCopy.suggest(java.util.Arrays.asList(*(taken ?: arrayOf(from))), from) else from)
             input.selectAll()
         }
-        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(if (from == null) R.string.pl_save else R.string.pl_rename).setView(input).setPositiveButton(R.string.pl_save, null).setNegativeButton(R.string.not_now, null))
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(if (from == null) R.string.pl_save else if (copy) R.string.pl_copy else R.string.pl_rename).setView(input).setPositiveButton(R.string.pl_save, null).setNegativeButton(R.string.not_now, null))
         var shown: AlertDialog = openDialog ?: return
         var save: Button = shown.getButton(AlertDialog.BUTTON_POSITIVE) ?: return
         save.setOnClickListener({ _ ->
-            if (if (from == null) savePlaylistNamed(input) else renamePlaylistNamed(input, from, taken)) {
+            if (if (from == null) savePlaylistNamed(input) else if (copy) copyPlaylistNamed(input, from, taken) else renamePlaylistNamed(input, from, taken)) {
                 closeDialog()
             }
         })
@@ -3431,8 +3436,38 @@ open class MainActivity : Activity() {
         })
         return true
     }
+    /**
+     * Verifică numele copiei și pornește duplicarea. Întoarce false când numele nu e bun, e al altui
+     * playlist sau s-a atins limita de playlisturi: mesajul apare lângă câmp, cu dialogul deschis.
+     */
+    private fun copyPlaylistNamed(input: EditText, from: String, taken: Array<String>?): Boolean {
+        var raw: String = input.getText()?.toString() ?: ""
+        var why: Int = FormCheck.why(raw, FormCheck.LIST, false)
+        var verdict: Int = if (why != FormCheck.OK) PlaylistCopy.BAD else PlaylistCopy.decide(java.util.Arrays.asList(*(taken ?: arrayOf(from))), from, raw)
+        if (verdict == PlaylistCopy.BAD || verdict == PlaylistCopy.TAKEN || verdict == PlaylistCopy.FULL) {
+            var message: Int = if (verdict == PlaylistCopy.TAKEN) R.string.pl_name_taken else if (verdict == PlaylistCopy.FULL) R.string.pl_limit else formMessage(why)
+            try {
+                input.setError(getString(message))
+                input.requestFocus()
+            } catch (ignored: RuntimeException) {
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            }
+            return false
+        }
+        var service: PlaybackService = player ?: return true
+        // Mesajul vine cu contextul serviciului (limba aleasă), fără să țină fereastra, ca la redenumire.
+        var app: android.content.Context = service
+        val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
+        service.copyPlaylist(from, raw, { result ->
+            // Lista de alegere arată și copia nouă, dacă fereastra mai e pe ea.
+            self.get()?.refreshPlaylists(PL_COPY)
+            var message: Int = if (result == PlaylistCopy.OK) R.string.pl_copied else if (result == PlaylistCopy.TAKEN) R.string.pl_name_taken else if (result == PlaylistCopy.FULL) R.string.pl_limit else if (result == PlaybackService.SAVE_FAILED) R.string.list_save_failed else R.string.file_failed
+            Toast.makeText(app, message, if (result == PlaylistCopy.OK) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
+        })
+        return true
+    }
     private fun pickPlaylist(mode: Int) {
-        var page: String = if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else "menu:pldel"
+        var page: String = if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else "menu:pldel"
         if (!page.equals(pageName())) {
             openPage(page)
             return
@@ -3447,7 +3482,7 @@ open class MainActivity : Activity() {
         player!!.playlistNames({ names -> self.get()?.showPlaylists(mode, page, names) })
     }
     private fun refreshPlaylists(mode: Int) {
-        var page: String = if (mode == PL_RENAME) "menu:plren" else "menu:pldel"
+        var page: String = if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else "menu:pldel"
         if (isFinishing() || isDestroyed() || !page.equals(pageName())) {
             return
         }
@@ -3462,13 +3497,13 @@ open class MainActivity : Activity() {
             return
         }
         var detail: Array<String?> = arrayOfNulls<String>(names.size)
-        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else R.string.d_pl_delete_row))
-        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else R.string.pl_delete), names, detail, { which -> 
+        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else R.string.d_pl_delete_row))
+        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else R.string.pl_delete), names, detail, { which -> 
     var name = names[which]
     var service: PlaybackService = player ?: return@showChoices
     var app: android.content.Context = service
-    if (mode == PL_RENAME) {
-        askPlaylistName(name, names)
+    if (mode == PL_RENAME || mode == PL_COPY) {
+        askPlaylistName(name, names, mode == PL_COPY)
     } else if (mode == PL_EXPORT) {
         askExport(name)
     } else if (mode == PL_OPEN) {
@@ -7155,6 +7190,7 @@ open class MainActivity : Activity() {
         private const val GESTURE = 13
         private const val EXPORT = 14
         private const val IMPORT = 15
+        private const val PL_COPY = 17
         private const val LIBRARY_M3U = 16
         private val COLORS = intArrayOf(0xFFD6D8E0.toInt(), 0xFFC4C6CE.toInt(), 0xFFD6844E.toInt(), 0xFF38BAAE.toInt(), 0xFFCE607A.toInt(), 0xFF608AD6.toInt())
         private val COLOR_NAMES = intArrayOf(R.string.color_silver, R.string.color_mist, R.string.color_amber, R.string.color_teal, R.string.color_rose, R.string.color_blue)

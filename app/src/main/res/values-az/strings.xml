@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Bu pleylisti .m3u faylında saxlayır.</string>
     <string name="d_pl_rename">Saxlanmış pleylisti seç və ona yeni ad ver. Mahnılar dəyişmir.</string>
     <string name="d_pl_rename_row">Bu pleylistin adını dəyiş.</string>
+    <string name="pl_copy">Pleylisti dublikat et</string>
+    <string name="pl_copied">Pleylistin surəti saxlanıldı.</string>
+    <string name="d_pl_copy">Saxlanılmış pleylisti seçin və başqa adla surətini çıxarın. Orijinal dəyişmir.</string>
+    <string name="d_pl_copy_row">Bu pleylistin surətini çıxarır.</string>
     <string name="perm_blocked">Halovyn üçün icazə söndürülüb. Ayarları, sonra İcazələri açın və İcazə ver seçin.</string>
     <string name="energy_room">Musiqi arxa fonda səslənsin</string>
     <string name="d_energy_room">Halovyn üçün batareya ayarlarını açır. Ekran sönəndə telefon musiqini dayandırmasın deyə Məhdudiyyətsiz seçin və ya Halovyn-i batareya optimallaşdırmasından çıxarın.</string>

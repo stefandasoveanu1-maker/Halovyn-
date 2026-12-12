@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">Записва този плейлист във файл .m3u.</string>
     <string name="d_pl_rename">Изберете запазен плейлист и му дайте ново име. Песните остават същите.</string>
     <string name="d_pl_rename_row">Промяна на името на този плейлист.</string>
+    <string name="pl_copy">Дублиране на плейлист</string>
+    <string name="pl_copied">Копието на плейлиста е запазено.</string>
+    <string name="d_pl_copy">Изберете запазен плейлист и направете копие с друго име. Оригиналът остава същият.</string>
+    <string name="d_pl_copy_row">Прави копие на този плейлист.</string>
     <string name="wizard_pick">Отбележете един език в списъка. Списъкът е по азбучен ред. Можете да го промените по-късно от бутона Език.</string>
     <string name="perm_blocked">Разрешението за Halovyn е изключено. Отворете Настройки, после Разрешения, и изберете Разрешаване.</string>
     <string name="energy_room">Музиката да свири във фонов режим</string>

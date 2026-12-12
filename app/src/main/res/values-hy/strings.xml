@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Պահում է այս նվագացանկը .m3u ֆայլում։</string>
     <string name="d_pl_rename">Ընտրեք պահված նվագացանկ և տվեք նոր անուն։ Երգերը մնում են նույնը։</string>
     <string name="d_pl_rename_row">Փոխել այս նվագացանկի անունը։</string>
+    <string name="pl_copy">Կրկնօրինակել երգացանկը</string>
+    <string name="pl_copied">Երգացանկի պատճենը պահվեց։</string>
+    <string name="d_pl_copy">Ընտրեք պահված երգացանկ և ստեղծեք պատճեն այլ անունով։ Բնօրինակը մնում է նույնը։</string>
+    <string name="d_pl_copy_row">Ստեղծում է այս երգացանկի պատճենը։</string>
     <string name="perm_blocked">Halovyn-ի թույլտվությունն անջատված է։ Բացեք Կարգավորումները, ապա Թույլտվությունները և ընտրեք Թույլատրել։</string>
     <string name="energy_room">Թող երաժշտությունը նվագի ֆոնային ռեժիմում</string>
     <string name="d_energy_room">Բացում է Halovyn-ի մարտկոցի կարգավորումները։ Ընտրեք «Առանց սահմանափակումների» կամ հանեք Halovyn-ը մարտկոցի օպտիմալացումից, որ հեռախոսը չդադարեցնի երաժշտությունը անջատված էկրանով։</string>

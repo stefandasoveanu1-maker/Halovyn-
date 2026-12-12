@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Sprema ovaj popis u .m3u datoteku.</string>
     <string name="d_pl_rename">Odaberi spremljeni popis i daj mu novo ime. Pjesme ostaju iste.</string>
     <string name="d_pl_rename_row">Promijeni ime ovog popisa.</string>
+    <string name="pl_copy">Dupliciraj popis za reprodukciju</string>
+    <string name="pl_copied">Kopija popisa je spremljena.</string>
+    <string name="d_pl_copy">Odaberite spremljeni popis i napravite kopiju s drugim imenom. Izvornik ostaje isti.</string>
+    <string name="d_pl_copy_row">Izrađuje kopiju ovog popisa.</string>
     <string name="perm_blocked">Dopuštenje je isključeno za Halovyn. Otvorite Postavke, zatim Dopuštenja, i odaberite Dopusti.</string>
     <string name="energy_room">Neka glazba svira u pozadini</string>
     <string name="d_energy_room">Otvara postavke baterije za Halovyn. Odaberite Bez ograničenja ili uklonite Halovyn iz optimizacije baterije kako telefon ne bi zaustavio glazbu kad je zaslon isključen.</string>

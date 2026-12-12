@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Garda esta lista nun ficheiro .m3u.</string>
     <string name="d_pl_rename">Escolle unha lista gardada e ponlle un nome novo. As cancións non cambian.</string>
     <string name="d_pl_rename_row">Cambia o nome desta lista.</string>
+    <string name="pl_copy">Duplicar unha lista</string>
+    <string name="pl_copied">Gardouse a copia da lista.</string>
+    <string name="d_pl_copy">Escolle unha lista gardada e fai unha copia con outro nome. A orixinal non cambia.</string>
+    <string name="d_pl_copy_row">Fai unha copia desta lista.</string>
     <string name="perm_blocked">O permiso está desactivado para Halovyn. Abre Configuración, despois Permisos, e escolle Permitir.</string>
     <string name="energy_room">Manter a música en segundo plano</string>
     <string name="d_energy_room">Abre a configuración da batería de Halovyn. Escolle Sen restricións ou quita Halovyn da optimización da batería para que o teléfono non deteña a música coa pantalla apagada.</string>

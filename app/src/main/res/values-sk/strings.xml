@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">Uloží tento playlist do súboru .m3u.</string>
     <string name="d_pl_rename">Vyberte uložený playlist a dajte mu nový názov. Skladby zostanú rovnaké.</string>
     <string name="d_pl_rename_row">Zmeniť názov tohto playlistu.</string>
+    <string name="pl_copy">Duplikovať playlist</string>
+    <string name="pl_copied">Kópia playlistu uložená.</string>
+    <string name="d_pl_copy">Vyberte uložený playlist a vytvorte kópiu s iným názvom. Originál zostane bez zmeny.</string>
+    <string name="d_pl_copy_row">Vytvorí kópiu tohto playlistu.</string>
     <string name="wizard_pick">Zaškrtnite jeden jazyk v zozname. Zoznam je abecedný. Neskôr ho môžete zmeniť pomocou tlačidla Jazyk.</string>
     <string name="perm_blocked">Povolenie je pre Halovyn vypnuté. Otvorte Nastavenia, potom Povolenia, a zvoľte Povoliť.</string>
     <string name="energy_room">Nechať hudbu hrať na pozadí</string>

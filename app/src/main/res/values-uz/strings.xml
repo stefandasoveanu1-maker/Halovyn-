@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Bu pleylistni .m3u faylga saqlaydi.</string>
     <string name="d_pl_rename">Saqlangan pleylistni tanlang va unga yangi nom bering. Qoʻshiqlar oʻzgarmaydi.</string>
     <string name="d_pl_rename_row">Bu pleylist nomini oʻzgartirish.</string>
+    <string name="pl_copy">Pleylistdan nusxa olish</string>
+    <string name="pl_copied">Pleylist nusxasi saqlandi.</string>
+    <string name="d_pl_copy">Saqlangan pleylistni tanlang va boshqa nom bilan nusxasini yarating. Asli o‘zgarmaydi.</string>
+    <string name="d_pl_copy_row">Bu pleylistning nusxasini yaratadi.</string>
     <string name="perm_blocked">Halovyn uchun ruxsat oʻchirilgan. Sozlamalarni, soʻng Ruxsatlarni oching va Ruxsat berishni tanlang.</string>
     <string name="energy_room">Musiqa fonda ijro etilsin</string>
     <string name="d_energy_room">Halovyn uchun batareya sozlamalarini ochadi. Ekran o‘chganda telefon musiqani to‘xtatmasligi uchun Cheklovsiz ni tanlang yoki Halovyn’ni batareya optimallashtirishdan chiqaring.</string>

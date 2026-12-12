@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Энэ жагсаалтыг .m3u файлд хадгална.</string>
     <string name="d_pl_rename">Хадгалсан жагсаалтаа сонгоод шинэ нэр өгнө үү. Дуунууд хэвээр үлдэнэ.</string>
     <string name="d_pl_rename_row">Энэ жагсаалтын нэрийг солих.</string>
+    <string name="pl_copy">Тоглуулах жагсаалтыг хуулбарлах</string>
+    <string name="pl_copied">Жагсаалтын хуулбарыг хадгаллаа.</string>
+    <string name="d_pl_copy">Хадгалсан жагсаалтаа сонгоод өөр нэрээр хуулбар үүсгэнэ үү. Эх хувь нь өөрчлөгдөхгүй.</string>
+    <string name="d_pl_copy_row">Энэ жагсаалтын хуулбарыг үүсгэнэ.</string>
     <string name="perm_blocked">Halovyn-ийн зөвшөөрөл унтраалттай байна. Тохиргоо, дараа нь Зөвшөөрлүүдийг нээж, Зөвшөөрөхийг сонгоно уу.</string>
     <string name="energy_room">Хөгжмийг арын горимд тоглуулах</string>
     <string name="d_energy_room">Halovyn-ийн батерейны тохиргоог нээнэ. Дэлгэц унтарсан үед утас хөгжмийг зогсоохгүйн тулд «Хязгааргүй»-г сонгох эсвэл Halovyn-ийг батерейны оновчлолоос хасна уу.</string>

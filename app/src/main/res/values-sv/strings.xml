@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">Sparar den här spellistan i en .m3u-fil.</string>
     <string name="d_pl_rename">Välj en sparad spellista och ge den ett nytt namn. Låtarna förblir desamma.</string>
     <string name="d_pl_rename_row">Ändra namnet på den här spellistan.</string>
+    <string name="pl_copy">Duplicera en spellista</string>
+    <string name="pl_copied">Kopia av spellistan sparad.</string>
+    <string name="d_pl_copy">Välj en sparad spellista och gör en kopia med ett annat namn. Originalet förblir oförändrat.</string>
+    <string name="d_pl_copy_row">Gör en kopia av den här spellistan.</string>
     <string name="wizard_pick">Markera ett språk i listan. Listan är alfabetisk. Du kan ändra det senare från knappen Språk.</string>
     <string name="perm_blocked">Behörigheten är avstängd för Halovyn. Öppna Inställningar, sedan Behörigheter, och välj Tillåt.</string>
     <string name="energy_room">Låt musiken spela i bakgrunden</string>

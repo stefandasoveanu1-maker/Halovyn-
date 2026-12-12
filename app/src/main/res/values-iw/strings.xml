@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">שומר את הפלייליסט הזה בקובץ .m3u.</string>
     <string name="d_pl_rename">בחרו פלייליסט שמור ותנו לו שם חדש. השירים נשארים אותו דבר.</string>
     <string name="d_pl_rename_row">שינוי השם של הפלייליסט הזה.</string>
+    <string name="pl_copy">שכפול פלייליסט</string>
+    <string name="pl_copied">עותק הפלייליסט נשמר.</string>
+    <string name="d_pl_copy">בחרו פלייליסט שמור וצרו עותק בשם אחר. המקור נשאר ללא שינוי.</string>
+    <string name="d_pl_copy_row">יוצר עותק של הפלייליסט הזה.</string>
     <string name="wizard_pick">סמן שפה אחת ברשימה. הרשימה היא אלפביתית. תוכל לשנות זאת מאוחר יותר מכפתור השפה.</string>
     <string name="perm_blocked">ההרשאה כבויה עבור Halovyn. פתחו את ההגדרות, אחר כך הרשאות, ובחרו לאפשר.</string>
     <string name="energy_room">המוזיקה תמשיך לפעול ברקע</string>

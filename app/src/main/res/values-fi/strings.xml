@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">Tallentaa tämän soittolistan .m3u-tiedostoon.</string>
     <string name="d_pl_rename">Valitse tallennettu soittolista ja anna sille uusi nimi. Kappaleet pysyvät samoina.</string>
     <string name="d_pl_rename_row">Vaihda tämän soittolistan nimi.</string>
+    <string name="pl_copy">Monista soittolista</string>
+    <string name="pl_copied">Soittolistan kopio tallennettu.</string>
+    <string name="d_pl_copy">Valitse tallennettu soittolista ja tee siitä kopio toisella nimellä. Alkuperäinen pysyy ennallaan.</string>
+    <string name="d_pl_copy_row">Tekee tästä soittolistasta kopion.</string>
     <string name="wizard_pick">Valitse yksi kieli luettelosta. Lista on aakkosjärjestyksessä. Voit muuttaa sen myöhemmin Kieli-painikkeesta.</string>
     <string name="perm_blocked">Lupa on poistettu käytöstä Halovynilta. Avaa Asetukset, sitten Luvat, ja valitse Salli.</string>
     <string name="energy_room">Pidä musiikki soimassa taustalla</string>

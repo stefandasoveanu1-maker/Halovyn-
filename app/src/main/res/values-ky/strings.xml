@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Бул ойнотуу тизмесин .m3u файлына сактайт.</string>
     <string name="d_pl_rename">Сакталган тизмени тандап, ага жаңы ат бериңиз. Ырлар өзгөрбөйт.</string>
     <string name="d_pl_rename_row">Бул тизменин атын өзгөртүү.</string>
+    <string name="pl_copy">Ойнотуу тизмесин көчүрүү</string>
+    <string name="pl_copied">Ойнотуу тизмесинин көчүрмөсү сакталды.</string>
+    <string name="d_pl_copy">Сакталган ойнотуу тизмесин тандап, башка ат менен көчүрмөсүн жасаңыз. Түп нуска өзгөрбөйт.</string>
+    <string name="d_pl_copy_row">Бул ойнотуу тизмесинин көчүрмөсүн жасайт.</string>
     <string name="perm_blocked">Halovyn үчүн уруксат өчүрүлгөн. Жөндөөлөрдү, андан кийин Уруксаттарды ачып, Уруксат берүүнү тандаңыз.</string>
     <string name="energy_room">Музыка фондо ойной берсин</string>
     <string name="d_energy_room">Halovyn үчүн батарея жөндөөлөрүн ачат. Экран өчкөндө телефон музыканы токтотпошу үчүн «Чектөөсүз» тандаңыз же Halovyn\'ди батареяны үнөмдөөдөн чыгарыңыз.</string>

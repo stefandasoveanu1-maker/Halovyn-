@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">ಈ ಪ್ಲೇಲಿಸ್ಟ್ ಅನ್ನು .m3u ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸುತ್ತದೆ.</string>
     <string name="d_pl_rename">ಉಳಿಸಿದ ಪ್ಲೇಲಿಸ್ಟ್ ಆರಿಸಿ ಹೊಸ ಹೆಸರು ನೀಡಿ. ಹಾಡುಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.</string>
     <string name="d_pl_rename_row">ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ನ ಹೆಸರು ಬದಲಿಸಿ.</string>
+    <string name="pl_copy">ಪ್ಲೇಪಟ್ಟಿಯ ನಕಲು ಮಾಡಿ</string>
+    <string name="pl_copied">ಪ್ಲೇಪಟ್ಟಿಯ ನಕಲು ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="d_pl_copy">ಉಳಿಸಿದ ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಆರಿಸಿ ಮತ್ತು ಬೇರೆ ಹೆಸರಿನಲ್ಲಿ ನಕಲು ಮಾಡಿ. ಮೂಲವು ಹಾಗೆಯೇ ಇರುತ್ತದೆ.</string>
+    <string name="d_pl_copy_row">ಈ ಪ್ಲೇಪಟ್ಟಿಯ ನಕಲು ಮಾಡುತ್ತದೆ.</string>
     <string name="perm_blocked">Halovyn ಗೆ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ, ನಂತರ ಅನುಮತಿಗಳು, ಮತ್ತು ಅನುಮತಿಸಿ ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="energy_room">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸಂಗೀತ ಮುಂದುವರಿಯಲಿ</string>
     <string name="d_energy_room">Halovyn ಗಾಗಿ ಬ್ಯಾಟರಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ. ಸ್ಕ್ರೀನ್ ಆಫ್ ಆದಾಗ ಫೋನ್ ಸಂಗೀತ ನಿಲ್ಲಿಸದಂತೆ ನಿರ್ಬಂಧವಿಲ್ಲ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ Halovyn ಅನ್ನು ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿ.</string>

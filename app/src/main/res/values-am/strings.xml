@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">ይህን አጫዋች ዝርዝር በ.m3u ፋይል ያስቀምጣል።</string>
     <string name="d_pl_rename">የተቀመጠ አጫዋች ዝርዝር ምረጥና አዲስ ስም ስጠው። ዘፈኖቹ አይቀየሩም።</string>
     <string name="d_pl_rename_row">የዚህን አጫዋች ዝርዝር ስም ቀይር።</string>
+    <string name="pl_copy">አጫዋች ዝርዝር አባዛ</string>
+    <string name="pl_copied">የአጫዋች ዝርዝሩ ቅጂ ተቀምጧል።</string>
+    <string name="d_pl_copy">የተቀመጠ አጫዋች ዝርዝር ይምረጡ እና በሌላ ስም ቅጂ ያድርጉ። ዋናው እንዳለ ይቆያል።</string>
+    <string name="d_pl_copy_row">የዚህን አጫዋች ዝርዝር ቅጂ ያድርጉ።</string>
     <string name="perm_blocked">ፈቃዱ ለHalovyn ጠፍቷል። ቅንብሮችን ይክፈቱ፣ ከዚያ ፈቃዶችን፣ እና ፍቀድን ይምረጡ።</string>
     <string name="energy_room">ሙዚቃ ከበስተጀርባ እንዲጫወት ፍቀድ</string>
     <string name="d_energy_room">የHalovyn የባትሪ ቅንብሮችን ይከፍታል። ማያ ገጹ ሲጠፋ ስልኩ ሙዚቃን እንዳያቆም ያልተገደበ ይምረጡ ወይም Halovynን ከባትሪ ማትባት ያስወግዱ።</string>

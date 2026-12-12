@@ -716,4 +716,7 @@
     <string name="key_next">Następny utwór</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Odtwarzanie</string>
+    <string name="speed_down">Wolniej</string>
+    <string name="speed_up">Szybciej</string>
+    <string name="speed_hold">Przytrzymaj, aby wrócić do 1×</string>
 </resources>

@@ -716,4 +716,7 @@
     <string name="key_next">Hurrengo pista</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Erreprodukzioa</string>
+    <string name="speed_down">Motelago</string>
+    <string name="speed_up">Azkarrago</string>
+    <string name="speed_hold">Eduki sakatuta 1× berreskuratzeko</string>
 </resources>

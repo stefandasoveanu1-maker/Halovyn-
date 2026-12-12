@@ -716,4 +716,7 @@
     <string name="key_next">ਅਗਲਾ ਗੀਤ</string>
     <string name="sleep_min">%1$d ਮਿੰਟ</string>
     <string name="key_group">ਪਲੇਬੈਕ</string>
+    <string name="speed_down">ਹੌਲੀ</string>
+    <string name="speed_up">ਤੇਜ਼</string>
+    <string name="speed_hold">1× ਤੇ ਵਾਪਸ ਜਾਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ</string>
 </resources>

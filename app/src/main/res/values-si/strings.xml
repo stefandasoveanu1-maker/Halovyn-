@@ -716,4 +716,7 @@
     <string name="key_next">ඊළඟ ගීතය</string>
     <string name="sleep_min">මිනි. %1$d</string>
     <string name="key_group">වාදනය</string>
+    <string name="speed_down">සෙමින්</string>
+    <string name="speed_up">වේගයෙන්</string>
+    <string name="speed_hold">1× වෙත ආපසු යාමට ඔබාගෙන සිටින්න</string>
 </resources>

@@ -716,4 +716,7 @@
     <string name="key_next">Кийинки трек</string>
     <string name="sleep_min">%1$d мүн</string>
     <string name="key_group">Ойнотуу</string>
+    <string name="speed_down">Жайыраак</string>
+    <string name="speed_up">Тезирээк</string>
+    <string name="speed_hold">1× маанисине кайтуу үчүн басып туруңуз</string>
 </resources>

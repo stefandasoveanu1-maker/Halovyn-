@@ -716,4 +716,7 @@
     <string name="key_next">Seuraava kappale</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Toisto</string>
+    <string name="speed_down">Hitaammin</string>
+    <string name="speed_up">Nopeammin</string>
+    <string name="speed_hold">Palaa 1×:ään painamalla pitkään</string>
 </resources>

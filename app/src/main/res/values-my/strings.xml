@@ -716,4 +716,7 @@
     <string name="key_next">နောက်သီချင်း</string>
     <string name="sleep_min">%1$d မိနစ်</string>
     <string name="key_group">ဖွင့်ခြင်း</string>
+    <string name="speed_down">ပိုနှေး</string>
+    <string name="speed_up">ပိုမြန်</string>
+    <string name="speed_hold">1× သို့ ပြန်ရန် ဖိထားပါ</string>
 </resources>

@@ -716,4 +716,7 @@
     <string name="key_next">次の曲</string>
     <string name="sleep_min">%1$d 分</string>
     <string name="key_group">再生</string>
+    <string name="speed_down">遅く</string>
+    <string name="speed_up">速く</string>
+    <string name="speed_hold">長押しで1×に戻ります</string>
 </resources>

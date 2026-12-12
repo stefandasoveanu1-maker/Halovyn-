@@ -716,4 +716,7 @@
     <string name="key_next">آهنگ بعدی</string>
     <string name="sleep_min">%1$d دقیقه</string>
     <string name="key_group">پخش</string>
+    <string name="speed_down">آهسته‌تر</string>
+    <string name="speed_up">سریع‌تر</string>
+    <string name="speed_hold">برای بازگشت به 1× نگه دارید</string>
 </resources>

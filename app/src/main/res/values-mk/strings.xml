@@ -716,4 +716,7 @@
     <string name="key_next">Следна песна</string>
     <string name="sleep_min">%1$d мин</string>
     <string name="key_group">Репродукција</string>
+    <string name="speed_down">Побавно</string>
+    <string name="speed_up">Побрзо</string>
+    <string name="speed_hold">Задржете за да се вратите на 1×</string>
 </resources>

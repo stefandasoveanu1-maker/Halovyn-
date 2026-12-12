@@ -716,4 +716,7 @@
     <string name="key_next">Келесі трек</string>
     <string name="sleep_min">%1$d мин</string>
     <string name="key_group">Ойнату</string>
+    <string name="speed_down">Баяуырақ</string>
+    <string name="speed_up">Жылдамырақ</string>
+    <string name="speed_hold">1× мәніне қайту үшін басып тұрыңыз</string>
 </resources>

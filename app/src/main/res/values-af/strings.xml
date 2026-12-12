@@ -716,4 +716,7 @@
     <string name="key_next">Volgende snit</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Afspeel</string>
+    <string name="speed_down">Stadiger</string>
+    <string name="speed_up">Vinniger</string>
+    <string name="speed_hold">Hou in om terug te gaan na 1×</string>
 </resources>

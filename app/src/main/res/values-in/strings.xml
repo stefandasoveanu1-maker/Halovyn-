@@ -716,4 +716,7 @@
     <string name="key_next">Lagu berikutnya</string>
     <string name="sleep_min">%1$d mnt</string>
     <string name="key_group">Pemutaran</string>
+    <string name="speed_down">Lebih lambat</string>
+    <string name="speed_up">Lebih cepat</string>
+    <string name="speed_hold">Tekan lama untuk kembali ke 1×</string>
 </resources>

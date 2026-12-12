@@ -716,4 +716,7 @@
     <string name="key_next">Հաջորդ երգը</string>
     <string name="sleep_min">%1$d րոպե</string>
     <string name="key_group">Նվագարկում</string>
+    <string name="speed_down">Ավելի դանդաղ</string>
+    <string name="speed_up">Ավելի արագ</string>
+    <string name="speed_hold">Սեղմած պահեք՝ 1×-ին վերադառնալու համար</string>
 </resources>

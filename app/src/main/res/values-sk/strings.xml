@@ -716,4 +716,7 @@
     <string name="key_next">Ďalšia skladba</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Prehrávanie</string>
+    <string name="speed_down">Pomalšie</string>
+    <string name="speed_up">Rýchlejšie</string>
+    <string name="speed_hold">Podržaním vrátite 1×</string>
 </resources>

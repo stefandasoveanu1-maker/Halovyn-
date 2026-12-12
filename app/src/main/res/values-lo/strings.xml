@@ -716,4 +716,7 @@
     <string name="key_next">ເພງຕໍ່ໄປ</string>
     <string name="sleep_min">%1$d ນາທີ</string>
     <string name="key_group">ການຫຼິ້ນ</string>
+    <string name="speed_down">ຊ້າລົງ</string>
+    <string name="speed_up">ໄວຂຶ້ນ</string>
+    <string name="speed_hold">ກົດຄ້າງໄວ້ເພື່ອກັບໄປ 1×</string>
 </resources>

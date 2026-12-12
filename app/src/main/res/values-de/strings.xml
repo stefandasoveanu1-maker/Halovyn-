@@ -716,4 +716,7 @@
     <string name="key_next">Nächster Titel</string>
     <string name="sleep_min">%1$d Min.</string>
     <string name="key_group">Wiedergabe</string>
+    <string name="speed_down">Langsamer</string>
+    <string name="speed_up">Schneller</string>
+    <string name="speed_hold">Gedrückt halten, um zu 1× zurückzukehren</string>
 </resources>

@@ -716,4 +716,7 @@
     <string name="key_next">पुढील गाणे</string>
     <string name="sleep_min">%1$d मि</string>
     <string name="key_group">प्लेबॅक</string>
+    <string name="speed_down">हळू</string>
+    <string name="speed_up">जलद</string>
+    <string name="speed_hold">1× वर परत जाण्यासाठी दाबून ठेवा</string>
 </resources>

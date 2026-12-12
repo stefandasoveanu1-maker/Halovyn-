@@ -53,6 +53,18 @@ object SpeedSteps {
         return best
     }
 
+    /**
+     * Treapta după o apăsare pe „−” (step = -1) sau „+” (step = 1), ținută între prima și ultima
+     * treaptă. O poziție necunoscută (lista încă fără selecție) pleacă de la viteza salvată.
+     */
+    @JvmStatic fun nudge(steps: FloatArray, index: Int, saved: Float, step: Int): Int {
+        if (steps.isEmpty()) {
+            return 0
+        }
+        val from = if (index < 0 || index >= steps.size) nearest(steps, saved) else index
+        return Math.max(0, Math.min(steps.size - 1, from + step))
+    }
+
     /** Eticheta treptei în limba aleasă: „1×”, „1,5×”, „0,95×” (cu virgulă sau punct, după limbă). */
     @JvmStatic fun label(value: Float, locale: Locale?): String {
         val format: NumberFormat = try {

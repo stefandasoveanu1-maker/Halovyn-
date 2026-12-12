@@ -716,4 +716,7 @@
     <string name="key_next">Наступны трэк</string>
     <string name="sleep_min">%1$d хв</string>
     <string name="key_group">Прайграванне</string>
+    <string name="speed_down">Павольней</string>
+    <string name="speed_up">Хутчэй</string>
+    <string name="speed_hold">Утрымлівайце, каб вярнуць 1×</string>
 </resources>

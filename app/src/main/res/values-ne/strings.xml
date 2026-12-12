@@ -716,4 +716,7 @@
     <string name="key_next">अर्को गीत</string>
     <string name="sleep_min">%1$d मिनेट</string>
     <string name="key_group">प्लेब्याक</string>
+    <string name="speed_down">ढिलो</string>
+    <string name="speed_up">छिटो</string>
+    <string name="speed_hold">1× मा फर्कन थिचिराख्नुहोस्</string>
 </resources>

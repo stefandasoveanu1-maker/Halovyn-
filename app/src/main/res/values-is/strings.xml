@@ -716,4 +716,7 @@
     <string name="key_next">Næsta lag</string>
     <string name="sleep_min">%1$d mín</string>
     <string name="key_group">Spilun</string>
+    <string name="speed_down">Hægar</string>
+    <string name="speed_up">Hraðar</string>
+    <string name="speed_hold">Haltu inni til að fara aftur í 1×</string>
 </resources>

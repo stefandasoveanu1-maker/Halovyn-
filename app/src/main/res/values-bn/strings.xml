@@ -716,4 +716,7 @@
     <string name="key_next">পরের ট্র্যাক</string>
     <string name="sleep_min">%1$d মিনিট</string>
     <string name="key_group">প্লেব্যাক</string>
+    <string name="speed_down">ধীরে</string>
+    <string name="speed_up">দ্রুত</string>
+    <string name="speed_hold">1×-এ ফিরতে চেপে ধরে রাখুন</string>
 </resources>

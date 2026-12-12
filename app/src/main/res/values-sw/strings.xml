@@ -716,4 +716,7 @@
     <string name="key_next">Wimbo unaofuata</string>
     <string name="sleep_min">Dak %1$d</string>
     <string name="key_group">Uchezaji</string>
+    <string name="speed_down">Polepole zaidi</string>
+    <string name="speed_up">Haraka zaidi</string>
+    <string name="speed_hold">Bonyeza na ushikilie ili kurudi kwa 1×</string>
 </resources>

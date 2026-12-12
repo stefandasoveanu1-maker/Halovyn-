@@ -716,4 +716,7 @@
     <string name="key_next">अगला ट्रैक</string>
     <string name="sleep_min">%1$d मिनट</string>
     <string name="key_group">प्लेबैक</string>
+    <string name="speed_down">धीमा</string>
+    <string name="speed_up">तेज़</string>
+    <string name="speed_hold">1× पर लौटने के लिए दबाकर रखें</string>
 </resources>

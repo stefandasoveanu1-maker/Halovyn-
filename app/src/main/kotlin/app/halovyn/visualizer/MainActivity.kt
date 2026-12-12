@@ -1262,6 +1262,15 @@ open class MainActivity : Activity() {
                     // Mesajul scurt e citit și de TalkBack, deci se aude ce treaptă s-a ales.
                     var left: Int = player!!.sleepLeft()
                     Toast.makeText(this, if (next > 0 && left > 0) getString(R.string.sleep_left, left) else getString(R.string.toggle_off, getString(R.string.time_menu)), Toast.LENGTH_SHORT).show()
+                } else if (act == KeyShort.FAVORITE) {
+                    // Ca butonul „Favorită” de pe ecranul principal, dar cu lista goală tasta nu face
+                    // nimic (nu deschide alegerea fișierelor dintr-o apăsare întâmplătoare).
+                    if (player!!.count() == 0) {
+                        return super.onKeyDown(keyCode, event)
+                    }
+                    player!!.toggleFavorite()
+                    // Mesajul scurt e citit și de TalkBack: se aude dacă piesa are acum steluță.
+                    Toast.makeText(this, getString(if (player!!.favorite()) R.string.toggle_on else R.string.toggle_off, getString(R.string.fav)), Toast.LENGTH_SHORT).show()
                 }
                 return true
             }
@@ -1287,6 +1296,7 @@ open class MainActivity : Activity() {
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed_up), KeyEvent.KEYCODE_RIGHT_BRACKET, 0))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed) + " " + SpeedSteps.label(1f, getResources().getConfiguration().getLocales().get(0)), KeyEvent.KEYCODE_BACKSLASH, 0))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.time_menu), KeyEvent.KEYCODE_T, 0))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.fav) + " / " + getString(R.string.unfav), KeyEvent.KEYCODE_M, 0))
             data.add(android.view.KeyboardShortcutGroup(getString(R.string.key_group), keys))
         } catch (ignored: RuntimeException) {
         }

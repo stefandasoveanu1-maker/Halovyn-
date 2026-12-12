@@ -80,6 +80,7 @@
     <string name="sleep_cancel">Anulează</string>
     <string name="fav_menu">Meniu favorite</string>
     <string name="next_fav">Următoarea favorită</string>
+    <string name="no_favs">Nicio piesă favorită în Listă</string>
     <string name="pick_favs">Bifează favoritele vizibile</string>
     <string name="fav_picks">Pune steluță pe cele bifate</string>
     <string name="unfav_picks">Scoate steluța de pe cele bifate</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">停止計時器</string>
     <string name="fav_menu">收藏夾</string>
     <string name="next_fav">下一個最愛</string>
+    <string name="no_favs">清單中沒有收藏的曲目</string>
     <string name="pick_favs">檢查可見的收藏夾</string>
     <string name="fav_picks">將選取的曲目加註星標</string>
     <string name="unfav_picks">從選取的軌道中刪除星星</string>

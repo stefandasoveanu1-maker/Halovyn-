@@ -75,6 +75,7 @@
     <string name="sleep_off">Apturiet taimeri</string>
     <string name="fav_menu">Izlase</string>
     <string name="next_fav">Nākamais favorīts</string>
+    <string name="no_favs">Sarakstā nav iecienītu dziesmu</string>
     <string name="pick_favs">Pārbaudiet redzamos izlasi</string>
     <string name="fav_picks">Atzīmētās dziesmas ar zvaigznīti</string>
     <string name="unfav_picks">Noņemiet zvaigznīti no atzīmētajiem ierakstiem</string>

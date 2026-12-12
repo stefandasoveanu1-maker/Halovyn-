@@ -75,6 +75,7 @@
     <string name="sleep_off">Taymerni to\'xtating</string>
     <string name="fav_menu">Sevimlilar</string>
     <string name="next_fav">Keyingi sevimli</string>
+    <string name="no_favs">Roʻyxatda sevimli qoʻshiqlar yoʻq</string>
     <string name="pick_favs">Ko\'rinadigan sevimlilarni tekshiring</string>
     <string name="fav_picks">Belgilangan treklarni yulduzcha bilan belgilang</string>
     <string name="unfav_picks">Belgilangan treklardan yulduzni olib tashlang</string>

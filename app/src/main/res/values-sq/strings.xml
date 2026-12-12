@@ -75,6 +75,7 @@
     <string name="sleep_off">Ndalo kohëmatësin</string>
     <string name="fav_menu">Të preferuarat</string>
     <string name="next_fav">E preferuara e radhës</string>
+    <string name="no_favs">Nuk ka këngë të preferuara në listë</string>
     <string name="pick_favs">Kontrolloni të preferuarat e dukshme</string>
     <string name="fav_picks">Ylloni gjurmët e kontrolluara</string>
     <string name="unfav_picks">Hiqni yllin nga gjurmët e kontrolluara</string>

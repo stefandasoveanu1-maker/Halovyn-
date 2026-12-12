@@ -75,6 +75,7 @@
     <string name="sleep_off">Gelditu tenporizadorea</string>
     <string name="fav_menu">Gogokoak</string>
     <string name="next_fav">Hurrengo gogokoena</string>
+    <string name="no_favs">Ez dago pista gogokorik zerrendan</string>
     <string name="pick_favs">Begiratu ikusgai dauden gogokoenak</string>
     <string name="fav_picks">Izar markatutako pistak</string>
     <string name="unfav_picks">Kendu izarra markatutako pistetatik</string>

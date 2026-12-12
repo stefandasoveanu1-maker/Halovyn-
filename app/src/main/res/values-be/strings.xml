@@ -75,6 +75,7 @@
     <string name="sleep_off">Спыніць таймер</string>
     <string name="fav_menu">Выбранае</string>
     <string name="next_fav">Наступны любімы</string>
+    <string name="no_favs">У спісе няма абраных трэкаў</string>
     <string name="pick_favs">Праверце бачныя абраныя</string>
     <string name="fav_picks">Пазначыць адзначаныя трэкі зоркай</string>
     <string name="unfav_picks">Прыбярыце зорку з адзначаных дарожак</string>

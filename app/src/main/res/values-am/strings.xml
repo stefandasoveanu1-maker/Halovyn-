@@ -75,6 +75,7 @@
     <string name="sleep_off">ሰዓት ቆጣሪውን ያቁሙ</string>
     <string name="fav_menu">ተወዳጆች</string>
     <string name="next_fav">ቀጣይ ተወዳጅ</string>
+    <string name="no_favs">በዝርዝሩ ውስጥ ምንም ተወዳጅ ዘፈን የለም</string>
     <string name="pick_favs">የሚታዩትን ተወዳጆች ይፈትሹ</string>
     <string name="fav_picks">ምልክት የተደረገባቸውን ትራኮች ኮከብ ያድርጉ</string>
     <string name="unfav_picks">ኮከቡን ከተመረጡት ትራኮች ያስወግዱት።</string>

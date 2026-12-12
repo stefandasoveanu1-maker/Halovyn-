@@ -75,6 +75,7 @@
     <string name="sleep_off">Ustavite časovnik</string>
     <string name="fav_menu">Priljubljene</string>
     <string name="next_fav">Naslednji najljubši</string>
+    <string name="no_favs">Na seznamu ni priljubljenih skladb</string>
     <string name="pick_favs">Preverite vidne priljubljene</string>
     <string name="fav_picks">Označene skladbe označite z zvezdico</string>
     <string name="unfav_picks">Odstranite zvezdico s označenih sledi</string>

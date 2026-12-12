@@ -75,6 +75,7 @@
     <string name="sleep_off">Arresta il timer</string>
     <string name="fav_menu">Preferiti</string>
     <string name="next_fav">Il prossimo preferito</string>
+    <string name="no_favs">Nessun brano preferito nella lista</string>
     <string name="pick_favs">Controlla i preferiti visibili</string>
     <string name="fav_picks">Assegna a una stella le tracce selezionate</string>
     <string name="unfav_picks">Rimuovi la stella dalle tracce selezionate</string>

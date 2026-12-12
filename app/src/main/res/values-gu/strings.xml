@@ -75,6 +75,7 @@
     <string name="sleep_off">ટાઈમર રોકો</string>
     <string name="fav_menu">મનપસંદ</string>
     <string name="next_fav">આગામી મનપસંદ</string>
+    <string name="no_favs">સૂચિમાં કોઈ મનપસંદ ગીત નથી</string>
     <string name="pick_favs">દૃશ્યમાન મનપસંદ તપાસો</string>
     <string name="fav_picks">ચેક કરેલા ટ્રેકને સ્ટાર કરો</string>
     <string name="unfav_picks">ચેક કરેલ ટ્રેકમાંથી સ્ટાર દૂર કરો</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">Stöðvaðu teljarann</string>
     <string name="fav_menu">Uppáhalds</string>
     <string name="next_fav">Næsta uppáhalds</string>
+    <string name="no_favs">Engin uppáhaldslög á listanum</string>
     <string name="pick_favs">Athugaðu sýnilega eftirlæti</string>
     <string name="fav_picks">Stjörnumerki á merktu lögin</string>
     <string name="unfav_picks">Fjarlægðu stjörnuna af merktu lögunum</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">டைமரை நிறுத்து</string>
     <string name="fav_menu">பிடித்தவை</string>
     <string name="next_fav">அடுத்து பிடித்தது</string>
+    <string name="no_favs">பட்டியலில் பிடித்த பாடல்கள் இல்லை</string>
     <string name="pick_favs">தெரியும் பிடித்தவற்றைச் சரிபார்க்கவும்</string>
     <string name="fav_picks">சரிபார்க்கப்பட்ட டிராக்குகளை நட்சத்திரமிடுங்கள்</string>
     <string name="unfav_picks">சரிபார்க்கப்பட்ட தடங்களில் இருந்து நட்சத்திரத்தை அகற்றவும்</string>

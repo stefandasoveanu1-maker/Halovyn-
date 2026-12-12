@@ -79,6 +79,7 @@
     <string name="sleep_cancel">Cancel</string>
     <string name="fav_menu">Favorites menu</string>
     <string name="next_fav">Next favorite</string>
+    <string name="no_favs">No favorite tracks in the list</string>
     <string name="pick_favs">Check the visible favorites</string>
     <string name="fav_picks">Star the checked tracks</string>
     <string name="unfav_picks">Remove the star from the checked tracks</string>

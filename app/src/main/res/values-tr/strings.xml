@@ -75,6 +75,7 @@
     <string name="sleep_off">Zamanlayıcıyı durdur</string>
     <string name="fav_menu">Favoriler</string>
     <string name="next_fav">Sonraki favori</string>
+    <string name="no_favs">Listede favori parça yok</string>
     <string name="pick_favs">Görünür favorileri kontrol edin</string>
     <string name="fav_picks">İşaretlenen parçalara yıldız ekleyin</string>
     <string name="unfav_picks">İşaretli parçalardan yıldızı kaldırın</string>

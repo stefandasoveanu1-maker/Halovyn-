@@ -75,6 +75,7 @@
     <string name="sleep_off">Σταματήστε το χρονόμετρο</string>
     <string name="fav_menu">Αγαπημένα</string>
     <string name="next_fav">Επόμενο αγαπημένο</string>
+    <string name="no_favs">Δεν υπάρχουν αγαπημένα κομμάτια στη λίστα</string>
     <string name="pick_favs">Ελέγξτε τα ορατά αγαπημένα</string>
     <string name="fav_picks">αστέρι στα επιλεγμένα κομμάτια</string>
     <string name="unfav_picks">Αφαιρέστε το αστέρι από τα επιλεγμένα κομμάτια</string>

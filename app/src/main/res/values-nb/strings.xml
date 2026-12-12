@@ -75,6 +75,7 @@
     <string name="sleep_off">Stopp timeren</string>
     <string name="fav_menu">Favoritter</string>
     <string name="next_fav">Neste favoritt</string>
+    <string name="no_favs">Ingen favorittspor i listen</string>
     <string name="pick_favs">Sjekk de synlige favorittene</string>
     <string name="fav_picks">Stjernemerker de sjekkede sporene</string>
     <string name="unfav_picks">Fjern stjernen fra de sjekkede sporene</string>

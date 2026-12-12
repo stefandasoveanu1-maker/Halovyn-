@@ -75,6 +75,7 @@
     <string name="sleep_off">Peatage taimer</string>
     <string name="fav_menu">Lemmikud</string>
     <string name="next_fav">Järgmine lemmik</string>
+    <string name="no_favs">Loendis pole lemmiklugusid</string>
     <string name="pick_favs">Kontrollige nähtavaid lemmikuid</string>
     <string name="fav_picks">Märgitud rajad tärniga</string>
     <string name="unfav_picks">Eemaldage tärn märgitud radadelt</string>

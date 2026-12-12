@@ -75,6 +75,7 @@
     <string name="sleep_off">Зупиніть таймер</string>
     <string name="fav_menu">Меню обраного</string>
     <string name="next_fav">Наступний фаворит</string>
+    <string name="no_favs">У списку немає улюблених треків</string>
     <string name="pick_favs">Перевірте видимі улюблені</string>
     <string name="fav_picks">Позначені треки зірочкою</string>
     <string name="unfav_picks">Зніміть зірку з позначених доріжок</string>

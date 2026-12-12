@@ -75,6 +75,7 @@
     <string name="sleep_off">Stopiwch yr amserydd</string>
     <string name="fav_menu">Ffefrynnau</string>
     <string name="next_fav">Ffefryn nesaf</string>
+    <string name="no_favs">Dim traciau ffefryn yn y rhestr</string>
     <string name="pick_favs">Gwiriwch y ffefrynnau gweladwy</string>
     <string name="fav_picks">Seren y traciau wedi\'u gwirio</string>
     <string name="unfav_picks">Tynnwch y seren o\'r traciau wedi\'u gwirio</string>

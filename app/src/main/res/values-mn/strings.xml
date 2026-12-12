@@ -75,6 +75,7 @@
     <string name="sleep_off">Таймерыг зогсоо</string>
     <string name="fav_menu">Дуртай</string>
     <string name="next_fav">Дараагийн дуртай</string>
+    <string name="no_favs">Жагсаалтад дуртай дуу алга</string>
     <string name="pick_favs">Харагдах дуртай зүйлсийг шалгана уу</string>
     <string name="fav_picks">Сонгосон дуунуудыг одоор тэмдэглэ</string>
     <string name="unfav_picks">Сонгосон замуудаас одыг арилгана уу</string>

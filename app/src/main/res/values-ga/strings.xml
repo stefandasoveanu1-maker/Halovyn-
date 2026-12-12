@@ -75,6 +75,7 @@
     <string name="sleep_off">Stop an lasc ama</string>
     <string name="fav_menu">Ceanáin</string>
     <string name="next_fav">Eile is fearr leat</string>
+    <string name="no_favs">Níl aon rianta is ansa sa liosta</string>
     <string name="pick_favs">Seiceáil na ceanáin infheicthe</string>
     <string name="fav_picks">Cuir réalta ar na rianta seiceáilte</string>
     <string name="unfav_picks">Bain an réalta ó na rianta seiceáilte</string>

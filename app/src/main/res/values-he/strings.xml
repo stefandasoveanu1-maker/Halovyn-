@@ -75,6 +75,7 @@
     <string name="sleep_off">עצור את הטיימר</string>
     <string name="fav_menu">מועדפים</string>
     <string name="next_fav">האהוב הבא</string>
+    <string name="no_favs">אין רצועות מועדפות ברשימה</string>
     <string name="pick_favs">בדוק את המועדפים הגלויים</string>
     <string name="fav_picks">סמן את המסלולים המסומנים בכוכב</string>
     <string name="unfav_picks">הסר את הכוכב מהמסלולים המסומנים</string>

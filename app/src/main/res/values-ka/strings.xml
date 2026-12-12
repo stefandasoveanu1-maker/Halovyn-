@@ -75,6 +75,7 @@
     <string name="sleep_off">გააჩერეთ ტაიმერი</string>
     <string name="fav_menu">რჩეულები</string>
     <string name="next_fav">შემდეგი საყვარელი</string>
+    <string name="no_favs">სიაში რჩეული ტრეკები არ არის</string>
     <string name="pick_favs">შეამოწმეთ ხილული ფავორიტები</string>
     <string name="fav_picks">მონიშნული ბილიკები ვარსკვლავით</string>
     <string name="unfav_picks">ამოიღეთ ვარსკვლავი შემოწმებული ტრეკებიდან</string>

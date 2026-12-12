@@ -75,6 +75,7 @@
     <string name="sleep_off">Zatrzymaj stoper</string>
     <string name="fav_menu">Ulubione</string>
     <string name="next_fav">Następny ulubiony</string>
+    <string name="no_favs">Brak ulubionych utworów na liście</string>
     <string name="pick_favs">Sprawdź widoczne ulubione</string>
     <string name="fav_picks">Oznacz zaznaczone utwory gwiazdką</string>
     <string name="unfav_picks">Usuń gwiazdkę z zaznaczonych utworów</string>

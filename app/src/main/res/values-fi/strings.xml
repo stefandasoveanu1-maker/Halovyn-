@@ -75,6 +75,7 @@
     <string name="sleep_off">Pysäytä ajastin</string>
     <string name="fav_menu">Suosikit</string>
     <string name="next_fav">Seuraava suosikki</string>
+    <string name="no_favs">Luettelossa ei ole suosikkikappaleita</string>
     <string name="pick_favs">Tarkista näkyvät suosikit</string>
     <string name="fav_picks">Tähdellä valitut kappaleet</string>
     <string name="unfav_picks">Poista tähti valituista kappaleista</string>

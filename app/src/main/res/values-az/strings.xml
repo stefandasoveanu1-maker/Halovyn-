@@ -75,6 +75,7 @@
     <string name="sleep_off">Taymeri dayandırın</string>
     <string name="fav_menu">Sevimlilər</string>
     <string name="next_fav">Növbəti sevimli</string>
+    <string name="no_favs">Siyahıda sevimli mahnı yoxdur</string>
     <string name="pick_favs">Görünən sevimliləri yoxlayın</string>
     <string name="fav_picks">Yoxlanılan parçaları ulduzla</string>
     <string name="unfav_picks">Ulduzu yoxlanılan yollardan çıxarın</string>

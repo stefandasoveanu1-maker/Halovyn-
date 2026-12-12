@@ -7,7 +7,7 @@ Ce s-a unit în main se scoate; ideile noi se adaugă la sfârșit. Fără recla
 servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
-- Scurtătura de tastatură „M” pentru a pune sau scoate steluța piesei curente (mesaj citit de TalkBack) — codul 96.
+- Scurtătura de tastatură „Shift+M” pentru „Următoarea favorită”, cu mesaj când Lista n-are favorite — codul 96.
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
@@ -22,4 +22,5 @@ servicii de internet sau permisiuni sensibile noi.
 - Exportul unui playlist salvat (nu doar al listei de acum) ca .m3u, direct din lista de playlisturi.
 - Import .m3u și ca playlist salvat (cu numele fișierului), nu doar în coadă.
 - Afișarea scurtăturilor de tastatură într-o foaie de ajutor din aplicație (nu doar în lista de sistem Meta+/, care lipsește la unii producători).
-- Scurtătura „Shift+M” pentru „Următoarea favorită” (sare direct la piesa următoare cu steluță).
+- Scurtătura „Shift+Ctrl+M” sau un buton în Coadă pentru „Favorita anterioară”.
+- Căutarea din Coadă: istoricul ultimelor 5 căutări, sub câmp (doar pe telefon).

@@ -75,6 +75,7 @@
     <string name="sleep_off">Спрете таймера</string>
     <string name="fav_menu">Меню любими</string>
     <string name="next_fav">Следващият фаворит</string>
+    <string name="no_favs">Няма любими песни в списъка</string>
     <string name="pick_favs">Проверете видимите фаворити</string>
     <string name="fav_picks">Отбелязаните песни се поставят със звезда</string>
     <string name="unfav_picks">Премахнете звездата от маркираните песни</string>

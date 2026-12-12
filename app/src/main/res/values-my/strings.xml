@@ -75,6 +75,7 @@
     <string name="sleep_off">timer ကို ရပ်ပါ။</string>
     <string name="fav_menu">အကြိုက်ဆုံးများ</string>
     <string name="next_fav">နောက်အကြိုက်</string>
+    <string name="no_favs">စာရင်းထဲတွင် အကြိုက်ဆုံးသီချင်း မရှိပါ</string>
     <string name="pick_favs">မြင်နိုင်သောအကြိုက်ဆုံးများကိုစစ်ဆေးပါ။</string>
     <string name="fav_picks">စစ်ဆေးထားသော သီချင်းများကို ကြယ်ပွင့်ပြပါ။</string>
     <string name="unfav_picks">အမှတ်ခြစ်ထားသော သီချင်းများမှ ကြယ်ပွင့်ကို ဖယ်ရှားပါ။</string>

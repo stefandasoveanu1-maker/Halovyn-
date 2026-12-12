@@ -33,6 +33,18 @@ object KeyShortTest {
         check(KeyShort.action(KeyShort.Z, ctrl or shift, 0) == KeyShort.NONE, "ctrl+shift+z ramane liber")
         check(KeyShort.mirror(KeyShort.UNDO, true) == KeyShort.UNDO, "rtl nu schimba anularea")
 
+        check(KeyShort.action(KeyShort.LEFT_BRACKET, 0, 0) == KeyShort.SLOWER, "[ = mai incet")
+        check(KeyShort.action(KeyShort.RIGHT_BRACKET, 0, 0) == KeyShort.FASTER, "] = mai repede")
+        check(KeyShort.action(KeyShort.RIGHT_BRACKET, caps, 4) == KeyShort.FASTER, "] tinut apasat urca treptat")
+        check(KeyShort.action(KeyShort.RIGHT_BRACKET, 0, 1) == KeyShort.NONE, "] tinut nu schimba viteza la fiecare repetare")
+        check(KeyShort.action(KeyShort.LEFT_BRACKET, 0, 8) == KeyShort.SLOWER, "[ tinut coboara treptat")
+        check(KeyShort.action(KeyShort.LEFT_BRACKET, shift, 0) == KeyShort.NONE, "shift+[ ramane liber")
+        check(KeyShort.action(KeyShort.RIGHT_BRACKET, ctrl, 0) == KeyShort.NONE, "ctrl+] ramane liber")
+        check(KeyShort.action(KeyShort.BACKSLASH, 0, 0) == KeyShort.NORMAL, "\\ = viteza normala")
+        check(KeyShort.action(KeyShort.BACKSLASH, 0, 1) == KeyShort.NONE, "\\ tinut nu repeta")
+        check(KeyShort.action(KeyShort.BACKSLASH, KeyShort.META_ALT_ON, 0) == KeyShort.NONE, "alt+\\ ramane liber")
+        check(KeyShort.mirror(KeyShort.SLOWER, true) == KeyShort.SLOWER, "rtl nu schimba viteza")
+
         check(KeyShort.mirror(KeyShort.NEXT, true) == KeyShort.PREV, "rtl inverseaza piesele")
         check(KeyShort.mirror(KeyShort.FORWARD, true) == KeyShort.BACK, "rtl inverseaza saltul")
         check(KeyShort.mirror(KeyShort.TOGGLE, true) == KeyShort.TOGGLE, "rtl nu schimba spatiul")

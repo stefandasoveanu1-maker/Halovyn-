@@ -9,6 +9,10 @@ package app.halovyn.visualizer
  * - Ctrl+→ / Ctrl+←: piesa următoare / anterioară (o singură dată la o apăsare).
  * - Shift+→ / Shift+←: salt înainte / înapoi cu pasul ales în setări (se repetă cât e ținută).
  * - Ctrl+Z: anulează ultima ordonare a Listei (o singură dată la o apăsare).
+ * - [ / ]: viteza mai mică / mai mare cu o treaptă (0,05×); ținută apăsată, o treaptă la 4 repetări
+ *   (cam 8 pe secundă), ca redarea să nu primească zeci de schimbări de viteză pe secundă.
+ * - \: viteza normală (1×), o singură dată la o apăsare.
+ *   Contează tasta fizică, nu litera: pe tastatura românească aceleași taste scriu „ă”, „î” și „â”.
  *
  * Săgețile simple rămân pentru mutarea între butoane. Valorile sunt cele din android.view.KeyEvent.
  */
@@ -20,11 +24,17 @@ object KeyShort {
     const val FORWARD: Int = 4
     const val BACK: Int = 5
     const val UNDO: Int = 6
+    const val SLOWER: Int = 7
+    const val FASTER: Int = 8
+    const val NORMAL: Int = 9
 
     const val SPACE: Int = 62
     const val LEFT: Int = 21
     const val RIGHT: Int = 22
     const val Z: Int = 54
+    const val LEFT_BRACKET: Int = 71
+    const val RIGHT_BRACKET: Int = 72
+    const val BACKSLASH: Int = 73
 
     const val META_SHIFT_ON: Int = 0x1
     const val META_ALT_ON: Int = 0x2
@@ -43,6 +53,16 @@ object KeyShort {
         }
         if (code == Z) {
             return if (held == META_CTRL_ON && repeat == 0) UNDO else NONE
+        }
+        if (code == LEFT_BRACKET || code == RIGHT_BRACKET) {
+            // Doar fără modificatori: Shift+[ scrie „{”, iar Ctrl/Alt+[ rămân ale sistemului.
+            if (held != 0 || repeat % 4 != 0) {
+                return NONE
+            }
+            return if (code == LEFT_BRACKET) SLOWER else FASTER
+        }
+        if (code == BACKSLASH) {
+            return if (held == 0 && repeat == 0) NORMAL else NONE
         }
         if (code != LEFT && code != RIGHT) {
             return NONE

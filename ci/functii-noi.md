@@ -11,6 +11,7 @@ servicii de internet sau permisiuni sensibile noi.
 - Butoane rapide „−0,05×” / „+0,05×” lângă viteză, cu revenire la 1× prin apăsare lungă — codul 96 (unită).
 - „Anulează ordonarea” în Listă după sortare, inversare, amestecare sau mutare sus (buton în Coadă și în Setări, meniul „Ordine”, Ctrl+Z) — codul 96 (unită).
 - Butonul de viteză pe ecranul principal („1×”, atingerea trece prin 0,75× / 1× / 1,25× / 1,5× / 2×, apăsarea lungă revine la 1×) — codul 96.
+- Scurtături de tastatură pentru viteză: „[” / „]” pentru −0,05× / +0,05×, „\” pentru 1× — codul 96.
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
@@ -23,4 +24,4 @@ servicii de internet sau permisiuni sensibile noi.
 - Ecran „Despre piesă”: format, frecvență, biți, mărime, locul fișierului.
 - Placă rapidă: de verificat întâi pe telefon dacă Android 12+ permite pornirea redării în prim-plan din placă; altfel placa doar deschide aplicația.
 - Anulare în mai mulți pași pentru Listă (ultimele 3–5 schimbări: ștergeri, mutări, ordonări), ținute doar în memorie.
-- Scurtătură de tastatură pentru viteză (de exemplu „[” / „]” pentru −0,05× / +0,05×), pentru tablete cu tastatură.
+- Scurtătură de tastatură pentru temporizatorul de oprire (de exemplu „T” trece prin 15 / 30 / 60 de minute și oprit).

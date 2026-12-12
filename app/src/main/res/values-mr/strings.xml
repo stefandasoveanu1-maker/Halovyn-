@@ -719,4 +719,6 @@
     <string name="speed_down">हळू</string>
     <string name="speed_up">जलद</string>
     <string name="speed_hold">1× वर परत जाण्यासाठी दाबून ठेवा</string>
+    <string name="undo_order">क्रम पूर्ववत करा</string>
+    <string name="order_undone">यादीचा आधीचा क्रम परत आला</string>
 </resources>

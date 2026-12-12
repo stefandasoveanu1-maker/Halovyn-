@@ -719,4 +719,6 @@
     <string name="speed_down">Langzamer</string>
     <string name="speed_up">Sneller</string>
     <string name="speed_hold">Ingedrukt houden om terug te gaan naar 1×</string>
+    <string name="undo_order">Ordening ongedaan maken</string>
+    <string name="order_undone">De vorige volgorde van de lijst is terug</string>
 </resources>

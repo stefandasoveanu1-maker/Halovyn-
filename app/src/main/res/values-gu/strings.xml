@@ -719,4 +719,6 @@
     <string name="speed_down">ધીમું</string>
     <string name="speed_up">ઝડપી</string>
     <string name="speed_hold">1× પર પાછા જવા માટે દબાવી રાખો</string>
+    <string name="undo_order">ક્રમ પૂર્વવત્ કરો</string>
+    <string name="order_undone">સૂચિનો અગાઉનો ક્રમ પાછો આવ્યો</string>
 </resources>

@@ -719,4 +719,6 @@
     <string name="speed_down">遅く</string>
     <string name="speed_up">速く</string>
     <string name="speed_hold">長押しで1×に戻ります</string>
+    <string name="undo_order">並べ替えを元に戻す</string>
+    <string name="order_undone">リストの以前の順序に戻しました</string>
 </resources>

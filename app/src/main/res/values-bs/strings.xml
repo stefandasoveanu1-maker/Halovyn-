@@ -719,4 +719,6 @@
     <string name="speed_down">Sporije</string>
     <string name="speed_up">Brže</string>
     <string name="speed_hold">Držite pritisnuto za povratak na 1×</string>
+    <string name="undo_order">Poništi redoslijed</string>
+    <string name="order_undone">Prethodni redoslijed liste je vraćen</string>
 </resources>

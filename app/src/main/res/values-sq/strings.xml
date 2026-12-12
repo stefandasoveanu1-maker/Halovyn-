@@ -719,4 +719,6 @@
     <string name="speed_down">Më ngadalë</string>
     <string name="speed_up">Më shpejt</string>
     <string name="speed_hold">Mbaj shtypur për t\'u kthyer në 1×</string>
+    <string name="undo_order">Zhbëj renditjen</string>
+    <string name="order_undone">Renditja e mëparshme e listës u kthye</string>
 </resources>

@@ -719,5 +719,7 @@
     <string name="speed_down">Slower</string>
     <string name="speed_up">Faster</string>
     <string name="speed_hold">Press and hold to return to 1×</string>
+    <string name="undo_order">Undo ordering</string>
+    <string name="order_undone">The list\'s previous order is back</string>
 </resources>
 

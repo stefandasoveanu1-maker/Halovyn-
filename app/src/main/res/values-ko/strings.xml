@@ -719,4 +719,6 @@
     <string name="speed_down">느리게</string>
     <string name="speed_up">빠르게</string>
     <string name="speed_hold">길게 누르면 1×로 돌아갑니다</string>
+    <string name="undo_order">정렬 실행취소</string>
+    <string name="order_undone">목록의 이전 순서로 돌아왔습니다</string>
 </resources>

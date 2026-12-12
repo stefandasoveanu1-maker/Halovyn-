@@ -719,4 +719,6 @@
     <string name="speed_down">آہستہ</string>
     <string name="speed_up">تیز</string>
     <string name="speed_hold">1× پر واپس جانے کے لیے دبائے رکھیں</string>
+    <string name="undo_order">ترتیب کالعدم کریں</string>
+    <string name="order_undone">فہرست کی پچھلی ترتیب واپس آ گئی</string>
 </resources>

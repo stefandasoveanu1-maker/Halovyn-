@@ -719,4 +719,6 @@
     <string name="speed_down">மெதுவாக</string>
     <string name="speed_up">வேகமாக</string>
     <string name="speed_hold">1×க்குத் திரும்ப அழுத்திப் பிடிக்கவும்</string>
+    <string name="undo_order">வரிசைப்படுத்தலைச் செயல்தவிர்</string>
+    <string name="order_undone">பட்டியலின் முந்தைய வரிசை திரும்பியது</string>
 </resources>

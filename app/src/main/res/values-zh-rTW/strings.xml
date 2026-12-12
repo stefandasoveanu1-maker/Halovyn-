@@ -719,4 +719,6 @@
     <string name="speed_down">更慢</string>
     <string name="speed_up">更快</string>
     <string name="speed_hold">長按即可恢復為 1×</string>
+    <string name="undo_order">復原排序</string>
+    <string name="order_undone">已恢復清單先前的順序</string>
 </resources>

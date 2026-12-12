@@ -719,4 +719,6 @@
     <string name="speed_down">ช้าลง</string>
     <string name="speed_up">เร็วขึ้น</string>
     <string name="speed_hold">กดค้างเพื่อกลับไปที่ 1×</string>
+    <string name="undo_order">เลิกทำการจัดเรียง</string>
+    <string name="order_undone">ลำดับเดิมของรายการกลับมาแล้ว</string>
 </resources>

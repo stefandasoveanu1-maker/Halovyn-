@@ -719,4 +719,6 @@
     <string name="speed_down">Stadiger</string>
     <string name="speed_up">Vinniger</string>
     <string name="speed_hold">Hou in om terug te gaan na 1×</string>
+    <string name="undo_order">Ontdoen sortering</string>
+    <string name="order_undone">Die vorige volgorde van die lys is terug</string>
 </resources>

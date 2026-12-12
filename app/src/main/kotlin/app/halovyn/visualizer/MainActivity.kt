@@ -1210,6 +1210,13 @@ open class MainActivity : Activity() {
                     player!!.nudge(jumpMs())
                 } else if (act == KeyShort.BACK) {
                     player!!.nudge(-jumpMs())
+                } else if (act == KeyShort.UNDO) {
+                    // Într-un câmp de text (căutarea din Coadă, numele unui playlist) Ctrl+Z rămâne al
+                    // câmpului: scurtăturile lui se cer abia după Activity.onKeyDown.
+                    if (getCurrentFocus() is android.widget.EditText || !player!!.canUndoOrder()) {
+                        return super.onKeyDown(keyCode, event)
+                    }
+                    undoOrder()
                 }
                 return true
             }
@@ -1230,6 +1237,7 @@ open class MainActivity : Activity() {
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_prev), KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_CTRL_ON))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_fwd), KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.META_SHIFT_ON))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_back), KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_SHIFT_ON))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.undo_order), KeyEvent.KEYCODE_Z, KeyEvent.META_CTRL_ON))
             data.add(android.view.KeyboardShortcutGroup(getString(R.string.key_group), keys))
         } catch (ignored: RuntimeException) {
         }
@@ -1834,6 +1842,8 @@ open class MainActivity : Activity() {
         player!!.undoClear()
     }
 })
+        tap(R.id.undo_order, { v -> undoOrder() })
+        tap(R.id.undo_order_set, { v -> undoOrder() })
         tap(R.id.keep_list, { v -> 
     if (player == null) {
         return@tap
@@ -2574,6 +2584,7 @@ open class MainActivity : Activity() {
             }
         }
         findViewById<android.view.View>(R.id.undo_clear).setVisibility(if (player!!.canUndo()) View.VISIBLE else View.GONE)
+        paintUndoOrder()
         var count: Int = names.size
         if (favoriteBuf.size != count) {
             favoriteBuf = BooleanArray(count)
@@ -2951,13 +2962,18 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        showNamed(getString(R.string.order_menu), intArrayOf(R.string.menu_sort, R.string.menu_reverse, R.string.menu_dedupe, R.string.menu_halt), { which -> 
+        // „Anulează ordonarea” apare în meniu doar cât se poate folosi, înaintea ultimului rând.
+        var undo: Boolean = player!!.canUndoOrder()
+        var items: IntArray = if (undo) intArrayOf(R.string.menu_sort, R.string.menu_reverse, R.string.menu_dedupe, R.string.undo_order, R.string.menu_halt) else intArrayOf(R.string.menu_sort, R.string.menu_reverse, R.string.menu_dedupe, R.string.menu_halt)
+        showNamed(getString(R.string.order_menu), items, { which -> 
     if (which == 0) {
         player!!.sortByName()
     } else if (which == 1) {
     player!!.reverse()
 } else if (which == 2) {
     player!!.dedupe()
+} else if (undo && which == 3) {
+    undoOrder()
 } else {
     armHalt()
 }
@@ -4512,6 +4528,7 @@ open class MainActivity : Activity() {
                 repeatButton.setText(if (repeat == 1) R.string.repeat_all else if (repeat == 2) R.string.repeat_one else R.string.repeat_off)
             }
             paintHalt()
+            paintUndoOrder()
             if (playing) {
                 askCapture()
             }
@@ -4567,6 +4584,29 @@ open class MainActivity : Activity() {
             button.setContentDescription((getString(R.string.mix_time)).toString() + ". " + label + ". " + hint)
             paintChoice(ids[i], secs[i] == chosen, true)
         }
+    }
+    // „Anulează ordonarea” apare (în Coadă și în Setări > Listă) doar cât ultima sortare, inversare,
+    // amestecare sau mutare sus se mai poate anula; se stinge singur după orice altă schimbare a Listei.
+    private fun paintUndoOrder() {
+        var open: Boolean = player != null && player!!.canUndoOrder()
+        for (id in intArrayOf(R.id.undo_order, R.id.undo_order_set)) {
+            var button: View = findViewById(id) ?: continue
+            var want: Int = if (open) View.VISIBLE else View.GONE
+            if (button.getVisibility() != want) {
+                if (!open && button.hasFocus()) {
+                    // Cu tastatura, focusul nu se pierde odată cu butonul ascuns: trece la rândul vecin.
+                    button.focusSearch(View.FOCUS_UP)?.requestFocus()
+                }
+                button.setVisibility(want)
+            }
+        }
+    }
+    private fun undoOrder() {
+        if (player == null || !player!!.undoOrder()) {
+            return
+        }
+        Toast.makeText(this, R.string.order_undone, Toast.LENGTH_SHORT).show()
+        fillQueue()
     }
     private fun paintHalt() {
         var halt: CompoundButton? = findViewById(R.id.cb_halt)

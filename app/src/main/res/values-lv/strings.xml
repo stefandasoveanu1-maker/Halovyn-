@@ -719,4 +719,6 @@
     <string name="speed_down">Lēnāk</string>
     <string name="speed_up">Ātrāk</string>
     <string name="speed_hold">Turiet nospiestu, lai atgrieztos pie 1×</string>
+    <string name="undo_order">Atsaukt kārtošanu</string>
+    <string name="order_undone">Saraksta iepriekšējā secība ir atjaunota</string>
 </resources>

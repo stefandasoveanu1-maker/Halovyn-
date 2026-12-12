@@ -27,6 +27,12 @@ object KeyShortTest {
         check(KeyShort.action(66, 0, 0) == KeyShort.NONE, "enter nu e scurtatura")
         check(KeyShort.action(19, ctrl, 0) == KeyShort.NONE, "ctrl+sus nu e scurtatura")
 
+        check(KeyShort.action(KeyShort.Z, ctrl, 0) == KeyShort.UNDO, "ctrl+z = anuleaza ordonarea")
+        check(KeyShort.action(KeyShort.Z, ctrl, 2) == KeyShort.NONE, "ctrl+z tinut nu anuleaza in bucla")
+        check(KeyShort.action(KeyShort.Z, 0, 0) == KeyShort.NONE, "z simplu ramane liber")
+        check(KeyShort.action(KeyShort.Z, ctrl or shift, 0) == KeyShort.NONE, "ctrl+shift+z ramane liber")
+        check(KeyShort.mirror(KeyShort.UNDO, true) == KeyShort.UNDO, "rtl nu schimba anularea")
+
         check(KeyShort.mirror(KeyShort.NEXT, true) == KeyShort.PREV, "rtl inverseaza piesele")
         check(KeyShort.mirror(KeyShort.FORWARD, true) == KeyShort.BACK, "rtl inverseaza saltul")
         check(KeyShort.mirror(KeyShort.TOGGLE, true) == KeyShort.TOGGLE, "rtl nu schimba spatiul")

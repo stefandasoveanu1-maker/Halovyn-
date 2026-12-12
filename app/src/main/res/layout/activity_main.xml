@@ -750,6 +750,13 @@
                 android:layout_height="wrap_content"
                 android:text="@string/undo_clear"
                 android:visibility="gone" />
+
+            <Button
+                android:id="@+id/undo_order"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/undo_order"
+                android:visibility="gone" />
         </LinearLayout>
 
         <ViewStub

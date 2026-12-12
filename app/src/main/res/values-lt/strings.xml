@@ -719,4 +719,6 @@
     <string name="speed_down">Lėčiau</string>
     <string name="speed_up">Greičiau</string>
     <string name="speed_hold">Palaikykite, kad grįžtumėte į 1×</string>
+    <string name="undo_order">Atšaukti rikiavimą</string>
+    <string name="order_undone">Ankstesnė sąrašo tvarka grąžinta</string>
 </resources>

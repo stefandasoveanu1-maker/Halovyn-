@@ -719,4 +719,6 @@
     <string name="speed_down">Mas mabagal</string>
     <string name="speed_up">Mas mabilis</string>
     <string name="speed_hold">Pindutin nang matagal para bumalik sa 1×</string>
+    <string name="undo_order">I-undo ang pagkakaayos</string>
+    <string name="order_undone">Naibalik ang dating ayos ng listahan</string>
 </resources>

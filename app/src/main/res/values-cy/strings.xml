@@ -719,4 +719,6 @@
     <string name="speed_down">Arafach</string>
     <string name="speed_up">Cyflymach</string>
     <string name="speed_hold">Daliwch i lawr i ddychwelyd i 1×</string>
+    <string name="undo_order">Dadwneud y trefnu</string>
+    <string name="order_undone">Mae trefn flaenorol y rhestr yn ôl</string>
 </resources>

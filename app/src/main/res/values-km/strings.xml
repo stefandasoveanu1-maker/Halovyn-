@@ -719,4 +719,6 @@
     <string name="speed_down">យឺតជាង</string>
     <string name="speed_up">លឿនជាង</string>
     <string name="speed_hold">ចុចឱ្យជាប់ដើម្បីត្រឡប់ទៅ 1×</string>
+    <string name="undo_order">មិនធ្វើការតម្រៀបវិញ</string>
+    <string name="order_undone">លំដាប់មុនរបស់បញ្ជីបានត្រឡប់មកវិញ</string>
 </resources>

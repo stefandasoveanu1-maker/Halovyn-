@@ -719,4 +719,6 @@
     <string name="speed_down">Lebih perlahan</string>
     <string name="speed_up">Lebih laju</string>
     <string name="speed_hold">Tekan lama untuk kembali ke 1×</string>
+    <string name="undo_order">Buat asal susunan</string>
+    <string name="order_undone">Susunan senarai sebelumnya telah kembali</string>
 </resources>

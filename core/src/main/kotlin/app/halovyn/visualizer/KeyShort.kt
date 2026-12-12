@@ -8,6 +8,7 @@ package app.halovyn.visualizer
  * - Spațiu: redare / pauză (fără repetare cât timp tasta e ținută apăsată).
  * - Ctrl+→ / Ctrl+←: piesa următoare / anterioară (o singură dată la o apăsare).
  * - Shift+→ / Shift+←: salt înainte / înapoi cu pasul ales în setări (se repetă cât e ținută).
+ * - Ctrl+Z: anulează ultima ordonare a Listei (o singură dată la o apăsare).
  *
  * Săgețile simple rămân pentru mutarea între butoane. Valorile sunt cele din android.view.KeyEvent.
  */
@@ -18,10 +19,12 @@ object KeyShort {
     const val PREV: Int = 3
     const val FORWARD: Int = 4
     const val BACK: Int = 5
+    const val UNDO: Int = 6
 
     const val SPACE: Int = 62
     const val LEFT: Int = 21
     const val RIGHT: Int = 22
+    const val Z: Int = 54
 
     const val META_SHIFT_ON: Int = 0x1
     const val META_ALT_ON: Int = 0x2
@@ -37,6 +40,9 @@ object KeyShort {
         val held: Int = meta and HELD
         if (code == SPACE) {
             return if (held == 0 && repeat == 0) TOGGLE else NONE
+        }
+        if (code == Z) {
+            return if (held == META_CTRL_ON && repeat == 0) UNDO else NONE
         }
         if (code != LEFT && code != RIGHT) {
             return NONE

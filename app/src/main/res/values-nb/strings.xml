@@ -719,4 +719,6 @@
     <string name="speed_down">Saktere</string>
     <string name="speed_up">Raskere</string>
     <string name="speed_hold">Hold inne for å gå tilbake til 1×</string>
+    <string name="undo_order">Angre sortering</string>
+    <string name="order_undone">Listens forrige rekkefølge er tilbake</string>
 </resources>

@@ -719,4 +719,6 @@
     <string name="speed_down">Aeglasemalt</string>
     <string name="speed_up">Kiiremini</string>
     <string name="speed_hold">Hoia all, et naasta 1× juurde</string>
+    <string name="undo_order">Võta järjestamine tagasi</string>
+    <string name="order_undone">Loendi eelmine järjestus on taastatud</string>
 </resources>

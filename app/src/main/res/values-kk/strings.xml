@@ -719,4 +719,6 @@
     <string name="speed_down">Баяуырақ</string>
     <string name="speed_up">Жылдамырақ</string>
     <string name="speed_hold">1× мәніне қайту үшін басып тұрыңыз</string>
+    <string name="undo_order">Реттеуді болдырмау</string>
+    <string name="order_undone">Тізімнің алдыңғы реті қайтарылды</string>
 </resources>

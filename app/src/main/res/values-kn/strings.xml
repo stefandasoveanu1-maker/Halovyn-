@@ -719,4 +719,6 @@
     <string name="speed_down">ನಿಧಾನ</string>
     <string name="speed_up">ವೇಗ</string>
     <string name="speed_hold">1× ಗೆ ಮರಳಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ</string>
+    <string name="undo_order">ಕ್ರಮವನ್ನು ರದ್ದುಮಾಡಿ</string>
+    <string name="order_undone">ಪಟ್ಟಿಯ ಹಿಂದಿನ ಕ್ರಮ ಮರಳಿದೆ</string>
 </resources>

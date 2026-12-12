@@ -719,4 +719,6 @@
     <string name="speed_down">Побавно</string>
     <string name="speed_up">Побрзо</string>
     <string name="speed_hold">Задржете за да се вратите на 1×</string>
+    <string name="undo_order">Поништи подредување</string>
+    <string name="order_undone">Претходниот редослед на листата е вратен</string>
 </resources>

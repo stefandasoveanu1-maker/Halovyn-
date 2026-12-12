@@ -719,4 +719,6 @@
     <string name="speed_down">Медленнее</string>
     <string name="speed_up">Быстрее</string>
     <string name="speed_hold">Удерживайте, чтобы вернуть 1×</string>
+    <string name="undo_order">Отменить упорядочивание</string>
+    <string name="order_undone">Прежний порядок списка восстановлен</string>
 </resources>

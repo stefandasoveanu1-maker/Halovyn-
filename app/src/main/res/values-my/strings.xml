@@ -719,4 +719,6 @@
     <string name="speed_down">ပိုနှေး</string>
     <string name="speed_up">ပိုမြန်</string>
     <string name="speed_hold">1× သို့ ပြန်ရန် ဖိထားပါ</string>
+    <string name="undo_order">စီစဉ်မှုကို ပြန်ဖျက်ရန်</string>
+    <string name="order_undone">စာရင်း၏ ယခင်အစီအစဉ် ပြန်ရောက်လာပါပြီ</string>
 </resources>

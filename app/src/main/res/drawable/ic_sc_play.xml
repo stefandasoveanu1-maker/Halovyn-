@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Iconița scurtăturii „Redare” de pe iconița aplicației (ținută apăsat): cerc închis, semn Material
+     (Apache 2.0) în culoarea Halovyn, centrat cu marginea cerută pentru iconițele scurtăturilor. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="@color/ic_background" android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <group android:translateX="12" android:translateY="12">
+        <path android:fillColor="@color/accent" android:pathData="M8,5v14l11,-7z" />
+    </group>
+</vector>

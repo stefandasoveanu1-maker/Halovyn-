@@ -3348,6 +3348,26 @@ class PlaybackService : Service() {
         }
         this.emit()
     }
+    // Scurtăturile de pe iconiță („Redare”, „Amestecă”). Ca „Redă” din notificare: dacă lista salvată încă
+    // se citește (pornire la rece pe un telefon lent), comanda se face după citire (askEarly / applyRestored).
+    // „Amestecă” pornește amestecul și sare la o piesă la întâmplare. Întoarce false doar dacă lista e goală.
+    fun playAsked(mix: Boolean): Boolean {
+        if (mix && !this.shuffle) {
+            this.setShuffle(true)
+        }
+        if (this.askEarly(if (mix) RestoreAsk.NEXT else RestoreAsk.PLAY)) {
+            return true
+        }
+        if (this.tracks.isEmpty()) {
+            return false
+        }
+        if (mix) {
+            this.next()
+        } else if (!this.isPlaying() && !this.starting()) {
+            this.toggle()
+        }
+        return true
+    }
     fun setShuffle(on: Boolean) {
         this.shuffle = on
         this.prefs!!.edit().putBoolean("shuffle", on).apply()

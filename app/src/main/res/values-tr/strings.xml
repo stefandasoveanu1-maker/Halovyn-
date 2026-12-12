@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">Bu çalma listesini bir .m3u dosyasına kaydeder.</string>
     <string name="d_pl_rename">Kayıtlı bir çalma listesi seç ve ona yeni bir ad ver. Şarkılar aynı kalır.</string>
     <string name="d_pl_rename_row">Bu çalma listesinin adını değiştir.</string>
+    <string name="pl_copy">Çalma listesini çoğalt</string>
+    <string name="pl_copied">Çalma listesinin kopyası kaydedildi.</string>
+    <string name="d_pl_copy">Kayıtlı bir çalma listesi seçin ve başka bir adla kopyasını oluşturun. Orijinal değişmez.</string>
+    <string name="d_pl_copy_row">Bu çalma listesinin kopyasını oluşturur.</string>
     <string name="wizard_pick">Listeden bir dili işaretleyin. Liste alfabetiktir. Daha sonra Dil butonundan değiştirebilirsiniz.</string>
     <string name="perm_blocked">Halovyn için izin kapalı. Ayarlar\'ı, ardından İzinler\'i açın ve İzin ver\'i seçin.</string>
     <string name="energy_room">Müzik arka planda çalmaya devam etsin</string>

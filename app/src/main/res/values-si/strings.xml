@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">මෙම ධාවන ලැයිස්තුව .m3u ගොනුවක සුරකියි.</string>
     <string name="d_pl_rename">සුරැකි ධාවන ලැයිස්තුවක් තෝරා නව නමක් දෙන්න. ගීත එලෙසම පවතී.</string>
     <string name="d_pl_rename_row">මෙම ලැයිස්තුවේ නම වෙනස් කරන්න.</string>
+    <string name="pl_copy">ධාවන ලැයිස්තුව අනුපිටපත් කරන්න</string>
+    <string name="pl_copied">ධාවන ලැයිස්තුවේ පිටපත සුරැකිණි.</string>
+    <string name="d_pl_copy">සුරැකි ධාවන ලැයිස්තුවක් තෝරා වෙනත් නමකින් පිටපතක් සාදන්න. මුල් එක එලෙසම පවතී.</string>
+    <string name="d_pl_copy_row">මෙම ධාවන ලැයිස්තුවේ පිටපතක් සාදයි.</string>
     <string name="perm_blocked">Halovyn සඳහා අවසරය අක්‍රියයි. සැකසීම් විවෘත කර, පසුව අවසර, සහ ඉඩ දෙන්න තෝරන්න.</string>
     <string name="energy_room">පසුබිමේ සංගීතය වාදනය වීමට ඉඩ දෙන්න</string>
     <string name="d_energy_room">Halovyn සඳහා බැටරි සැකසීම් විවෘත කරයි. තිරය අක්‍රිය විට දුරකථනය සංගීතය නතර නොකිරීමට සීමා රහිත තෝරන්න හෝ Halovyn බැටරි ප්‍රශස්තකරණයෙන් ඉවත් කරන්න.</string>

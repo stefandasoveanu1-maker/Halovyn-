@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Ruan këtë listë në një skedar .m3u.</string>
     <string name="d_pl_rename">Zgjidh një listë të ruajtur dhe jepi një emër të ri. Këngët mbeten të njëjtat.</string>
     <string name="d_pl_rename_row">Ndrysho emrin e kësaj liste.</string>
+    <string name="pl_copy">Dyfisho listën e luajtjes</string>
+    <string name="pl_copied">Kopja e listës u ruajt.</string>
+    <string name="d_pl_copy">Zgjidh një listë të ruajtur dhe bëj një kopje me emër tjetër. Origjinali mbetet i njëjtë.</string>
+    <string name="d_pl_copy_row">Bën një kopje të kësaj liste.</string>
     <string name="perm_blocked">Leja është e çaktivizuar për Halovyn. Hap Cilësimet, pastaj Lejet, dhe zgjidh Lejo.</string>
     <string name="energy_room">Lëre muzikën të luajë në sfond</string>
     <string name="d_energy_room">Hap cilësimet e baterisë për Halovyn. Zgjidh Pa kufizime ose hiq Halovyn nga optimizimi i baterisë që telefoni të mos e ndalojë muzikën me ekranin të fikur.</string>

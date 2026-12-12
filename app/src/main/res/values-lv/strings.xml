@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Saglabā šo sarakstu .m3u failā.</string>
     <string name="d_pl_rename">Izvēlieties saglabātu sarakstu un dodiet tam jaunu nosaukumu. Dziesmas paliek tās pašas.</string>
     <string name="d_pl_rename_row">Mainīt šī saraksta nosaukumu.</string>
+    <string name="pl_copy">Dublēt atskaņošanas sarakstu</string>
+    <string name="pl_copied">Saraksta kopija saglabāta.</string>
+    <string name="d_pl_copy">Izvēlieties saglabātu sarakstu un izveidojiet kopiju ar citu nosaukumu. Oriģināls paliek nemainīgs.</string>
+    <string name="d_pl_copy_row">Izveido šī saraksta kopiju.</string>
     <string name="perm_blocked">Halovyn atļauja ir izslēgta. Atveriet Iestatījumus, tad Atļaujas, un izvēlieties Atļaut.</string>
     <string name="energy_room">Ļaut mūzikai skanēt fonā</string>
     <string name="d_energy_room">Atver Halovyn akumulatora iestatījumus. Izvēlieties “Bez ierobežojumiem” vai izņemiet Halovyn no akumulatora optimizācijas, lai tālrunis neapturētu mūziku ar izslēgtu ekrānu.</string>

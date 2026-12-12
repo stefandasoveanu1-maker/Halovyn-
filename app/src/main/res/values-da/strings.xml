@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">Gemmer denne playliste i en .m3u-fil.</string>
     <string name="d_pl_rename">Vælg en gemt playliste, og giv den et nyt navn. Numrene forbliver de samme.</string>
     <string name="d_pl_rename_row">Skift navnet på denne playliste.</string>
+    <string name="pl_copy">Dupliker en playliste</string>
+    <string name="pl_copied">Kopi af playliste gemt.</string>
+    <string name="d_pl_copy">Vælg en gemt playliste, og lav en kopi med et andet navn. Originalen forbliver uændret.</string>
+    <string name="d_pl_copy_row">Laver en kopi af denne playliste.</string>
     <string name="wizard_pick">Sæt kryds i ét sprog på listen. Listen er alfabetisk. Du kan ændre det senere fra knappen Sprog.</string>
     <string name="perm_blocked">Tilladelsen er slået fra for Halovyn. Åbn Indstillinger, derefter Tilladelser, og vælg Tillad.</string>
     <string name="energy_room">Lad musikken spille i baggrunden</string>

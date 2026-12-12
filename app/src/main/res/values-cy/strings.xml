@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Yn cadw\'r rhestr chwarae hon mewn ffeil .m3u.</string>
     <string name="d_pl_rename">Dewiswch restr chwarae wedi\'i chadw a rhowch enw newydd iddi. Mae\'r traciau\'n aros yr un fath.</string>
     <string name="d_pl_rename_row">Newid enw\'r rhestr chwarae hon.</string>
+    <string name="pl_copy">Dyblygu rhestr chwarae</string>
+    <string name="pl_copied">Cadwyd copi o’r rhestr chwarae.</string>
+    <string name="d_pl_copy">Dewiswch restr chwarae wedi’i chadw a gwnewch gopi ag enw arall. Mae’r gwreiddiol yn aros yr un fath.</string>
+    <string name="d_pl_copy_row">Gwneud copi o’r rhestr chwarae hon.</string>
     <string name="perm_blocked">Mae\'r caniatâd wedi\'i ddiffodd ar gyfer Halovyn. Agorwch Gosodiadau, yna Caniatâd, a dewiswch Caniatáu.</string>
     <string name="energy_room">Cadw cerddoriaeth i chwarae yn y cefndir</string>
     <string name="d_energy_room">Yn agor gosodiadau batri Halovyn. Dewiswch Heb gyfyngiad neu tynnwch Halovyn o optimeiddio batri fel nad yw\'r ffôn yn atal y gerddoriaeth pan fo\'r sgrin i ffwrdd.</string>

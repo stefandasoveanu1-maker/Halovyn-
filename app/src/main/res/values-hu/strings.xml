@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Ezt a lejátszási listát .m3u fájlba menti.</string>
     <string name="d_pl_rename">Válassz egy mentett lejátszási listát, és adj neki új nevet. A számok ugyanazok maradnak.</string>
     <string name="d_pl_rename_row">A lejátszási lista nevének módosítása.</string>
+    <string name="pl_copy">Lejátszási lista másolása</string>
+    <string name="pl_copied">A lejátszási lista másolata mentve.</string>
+    <string name="d_pl_copy">Válasszon egy mentett lejátszási listát, és készítsen másolatot más néven. Az eredeti változatlan marad.</string>
+    <string name="d_pl_copy_row">Másolatot készít erről a lejátszási listáról.</string>
     <string name="perm_blocked">Az engedély ki van kapcsolva a Halovyn számára. Nyissa meg a Beállításokat, majd az Engedélyeket, és válassza az Engedélyezés lehetőséget.</string>
     <string name="energy_room">Zene lejátszása a háttérben</string>
     <string name="d_energy_room">Megnyitja a Halovyn akkumulátor-beállításait. Válassza a Korlátlan lehetőséget, vagy vegye ki a Halovynt az akkumulátor-optimalizálásból, hogy a telefon ne állítsa le a zenét kikapcsolt képernyőnél.</string>

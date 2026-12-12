@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">Enregistre cette liste dans un fichier .m3u.</string>
     <string name="d_pl_rename">Choisissez une liste enregistrée et donnez-lui un nouveau nom. Les morceaux restent les mêmes.</string>
     <string name="d_pl_rename_row">Change le nom de cette liste.</string>
+    <string name="pl_copy">Dupliquer une liste</string>
+    <string name="pl_copied">Copie de la liste enregistrée.</string>
+    <string name="d_pl_copy">Choisissez une liste enregistrée et faites-en une copie sous un autre nom. L\'originale reste inchangée.</string>
+    <string name="d_pl_copy_row">Fait une copie de cette liste.</string>
     <string name="wizard_pick">Cochez une langue dans la liste. La liste est alphabétique. Vous pourrez le modifier ultérieurement à partir du bouton Langue.</string>
     <string name="perm_blocked">L\'autorisation est désactivée pour Halovyn. Ouvrez Paramètres, puis Autorisations, et choisissez Autoriser.</string>
     <string name="energy_room">Laisser la musique jouer en arrière-plan</string>

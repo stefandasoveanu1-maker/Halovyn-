@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">将此播放列表保存为 .m3u 文件。</string>
     <string name="d_pl_rename">选择一个已保存的播放列表并为它取新名称。其中的歌曲保持不变。</string>
     <string name="d_pl_rename_row">更改此播放列表的名称。</string>
+    <string name="pl_copy">复制播放列表</string>
+    <string name="pl_copied">已保存播放列表副本。</string>
+    <string name="d_pl_copy">选择一个已保存的播放列表，用另一个名称创建副本。原播放列表保持不变。</string>
+    <string name="d_pl_copy_row">创建此播放列表的副本。</string>
     <string name="wizard_pick">在列表中勾选一种语言。该列表按字母顺序排列。您可以稍后通过“语言”按钮进行更改。</string>
     <string name="perm_blocked">Halovyn 的权限已关闭。请打开“设置”，然后进入“权限”，选择“允许”。</string>
     <string name="energy_room">让音乐在后台继续播放</string>

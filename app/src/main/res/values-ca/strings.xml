@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Desa aquesta llista en un fitxer .m3u.</string>
     <string name="d_pl_rename">Tria una llista desada i posa-li un nom nou. Les cançons no canvien.</string>
     <string name="d_pl_rename_row">Canvia el nom d\'aquesta llista.</string>
+    <string name="pl_copy">Duplica una llista</string>
+    <string name="pl_copied">S\'ha desat la còpia de la llista.</string>
+    <string name="d_pl_copy">Tria una llista desada i fes-ne una còpia amb un altre nom. L\'original no canvia.</string>
+    <string name="d_pl_copy_row">Fa una còpia d\'aquesta llista.</string>
     <string name="perm_blocked">El permís està desactivat per a Halovyn. Obre Configuració, després Permisos, i tria Permet.</string>
     <string name="energy_room">Mantén la música en segon pla</string>
     <string name="d_energy_room">Obre la configuració de bateria de Halovyn. Tria Sense restriccions o treu Halovyn de l\'optimització de bateria perquè el telèfon no aturi la música amb la pantalla apagada.</string>

@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Stoor hierdie snitlys in \'n .m3u-lêer.</string>
     <string name="d_pl_rename">Kies \'n gestoorde snitlys en gee dit \'n nuwe naam. Die snitte bly dieselfde.</string>
     <string name="d_pl_rename_row">Verander die naam van hierdie snitlys.</string>
+    <string name="pl_copy">Dupliseer ’n snitlys</string>
+    <string name="pl_copied">Kopie van snitlys gestoor.</string>
+    <string name="d_pl_copy">Kies ’n gestoorde snitlys en maak ’n kopie met ’n ander naam. Die oorspronklike bly dieselfde.</string>
+    <string name="d_pl_copy_row">Maak ’n kopie van hierdie snitlys.</string>
     <string name="perm_blocked">Die toestemming is vir Halovyn afgeskakel. Maak Instellings oop, dan Toestemmings, en kies Laat toe.</string>
     <string name="energy_room">Hou musiek in die agtergrond aan die speel</string>
     <string name="d_energy_room">Maak die batteryinstellings vir Halovyn oop. Kies Onbeperk of haal Halovyn uit batteryoptimering sodat die foon nie musiek stop as die skerm af is nie.</string>

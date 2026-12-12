@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Zerrenda hau .m3u fitxategi batean gordetzen du.</string>
     <string name="d_pl_rename">Aukeratu gordetako zerrenda bat eta eman izen berri bat. Abestiak berdin geratzen dira.</string>
     <string name="d_pl_rename_row">Aldatu zerrenda honen izena.</string>
+    <string name="pl_copy">Bikoiztu erreprodukzio-zerrenda</string>
+    <string name="pl_copied">Zerrendaren kopia gorde da.</string>
+    <string name="d_pl_copy">Aukeratu gordetako zerrenda bat eta egin kopia beste izen batekin. Jatorrizkoa ez da aldatzen.</string>
+    <string name="d_pl_copy_row">Zerrenda honen kopia egiten du.</string>
     <string name="perm_blocked">Baimena desaktibatuta dago Halovyn-entzat. Ireki Ezarpenak, gero Baimenak, eta aukeratu Baimendu.</string>
     <string name="energy_room">Utzi musika atzeko planoan jotzen</string>
     <string name="d_energy_room">Halovyn-en bateria-ezarpenak irekitzen ditu. Aukeratu Murriztapenik gabe edo kendu Halovyn bateriaren optimizaziotik, telefonoak musika gelditu ez dezan pantaila itzalita dagoenean.</string>

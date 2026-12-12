@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">Zapisuje tę playlistę w pliku .m3u.</string>
     <string name="d_pl_rename">Wybierz zapisaną playlistę i nadaj jej nową nazwę. Utwory pozostają te same.</string>
     <string name="d_pl_rename_row">Zmienia nazwę tej playlisty.</string>
+    <string name="pl_copy">Duplikuj playlistę</string>
+    <string name="pl_copied">Zapisano kopię playlisty.</string>
+    <string name="d_pl_copy">Wybierz zapisaną playlistę i utwórz kopię pod inną nazwą. Oryginał pozostaje bez zmian.</string>
+    <string name="d_pl_copy_row">Tworzy kopię tej playlisty.</string>
     <string name="wizard_pick">Zaznacz jeden język na liście. Lista jest alfabetyczna. Możesz to zmienić później za pomocą przycisku Język.</string>
     <string name="perm_blocked">Uprawnienie jest wyłączone dla Halovyn. Otwórz Ustawienia, potem Uprawnienia, i wybierz Zezwól.</string>
     <string name="energy_room">Odtwarzaj muzykę w tle</string>

@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">यो प्लेलिस्ट .m3u फाइलमा सुरक्षित गर्छ।</string>
     <string name="d_pl_rename">सुरक्षित प्लेलिस्ट छान्नुहोस् र नयाँ नाम दिनुहोस्। गीतहरू उस्तै रहन्छन्।</string>
     <string name="d_pl_rename_row">यो प्लेलिस्टको नाम बदल्नुहोस्।</string>
+    <string name="pl_copy">प्लेलिस्टको प्रतिलिपि बनाउनुहोस्</string>
+    <string name="pl_copied">प्लेलिस्टको प्रतिलिपि सुरक्षित भयो।</string>
+    <string name="d_pl_copy">सुरक्षित गरिएको प्लेलिस्ट छान्नुहोस् र अर्को नाममा प्रतिलिपि बनाउनुहोस्। मूल उस्तै रहन्छ।</string>
+    <string name="d_pl_copy_row">यो प्लेलिस्टको प्रतिलिपि बनाउँछ।</string>
     <string name="perm_blocked">Halovyn का लागि अनुमति बन्द छ। सेटिङ खोल्नुहोस्, त्यसपछि अनुमतिहरू, र अनुमति दिनुहोस् छान्नुहोस्।</string>
     <string name="energy_room">पृष्ठभूमिमा संगीत बज्न दिनुहोस्</string>
     <string name="d_energy_room">Halovyn को ब्याट्री सेटिङ खोल्छ। स्क्रिन बन्द हुँदा फोनले संगीत नरोकोस् भनेर असीमित छान्नुहोस् वा Halovyn लाई ब्याट्री अप्टिमाइजेसनबाट हटाउनुहोस्।</string>

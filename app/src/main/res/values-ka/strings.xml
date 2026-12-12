@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">ინახავს ამ სიას .m3u ფაილში.</string>
     <string name="d_pl_rename">აირჩიეთ შენახული სია და დაარქვით ახალი სახელი. სიმღერები იგივე რჩება.</string>
     <string name="d_pl_rename_row">ამ სიის სახელის შეცვლა.</string>
+    <string name="pl_copy">დასაკრავი სიის დუბლირება</string>
+    <string name="pl_copied">დასაკრავი სიის ასლი შენახულია.</string>
+    <string name="d_pl_copy">აირჩიეთ შენახული დასაკრავი სია და შექმენით ასლი სხვა სახელით. ორიგინალი უცვლელი რჩება.</string>
+    <string name="d_pl_copy_row">ქმნის ამ დასაკრავი სიის ასლს.</string>
     <string name="perm_blocked">Halovyn-ის ნებართვა გამორთულია. გახსენით პარამეტრები, შემდეგ ნებართვები და აირჩიეთ დაშვება.</string>
     <string name="energy_room">მუსიკა ფონურ რეჟიმში</string>
     <string name="d_energy_room">ხსნის Halovyn-ის ბატარეის პარამეტრებს. აირჩიეთ „შეზღუდვის გარეშე“ ან ამოიღეთ Halovyn ბატარეის ოპტიმიზაციიდან, რომ ტელეფონმა გამორთული ეკრანით მუსიკა არ გააჩეროს.</string>

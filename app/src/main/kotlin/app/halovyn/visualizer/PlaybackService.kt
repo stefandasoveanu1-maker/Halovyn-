@@ -3963,6 +3963,30 @@ class PlaybackService : Service() {
             }
         })
     }
+    // Duplicarea unui playlist salvat: o copie a pieselor lui sub alt nume, originalul rămâne neatins. Ca la
+    // redenumire, totul se face pe firul saveWork, iar numele și limita de 12 playlisturi se verifică din nou
+    // aici (alt playlist poate fi salvat între timp). Copia e un obiect JSON nou, nu același obiect pus sub
+    // două chei. Întoarce un cod din PlaylistCopy sau SAVE_FAILED dacă fișierul nu s-a putut scrie.
+    fun copyPlaylist(from: String, raw: String, done: (Int) -> Unit) {
+        this.listWork(PlaylistCopy.MISSING, done, {
+            var all: JSONObject = this.readLists()
+            var names: ArrayList<String> = ArrayList<String>()
+            val keys = all.keys()
+            while (keys.hasNext()) {
+                names.add(keys.next())
+            }
+            var verdict: Int = PlaylistCopy.decide(names, from, raw)
+            var one: JSONObject? = all.optJSONObject(from)
+            if (verdict != PlaylistCopy.OK) {
+                verdict
+            } else if (one == null) {
+                PlaylistCopy.MISSING
+            } else {
+                all.put(FormCheck.list(raw) ?: from, JSONObject(one.toString()) as Any)
+                if (this.writeBig(BigLists.PLAYLISTS, all.toString())) PlaylistCopy.OK else SAVE_FAILED
+            }
+        })
+    }
     // Exportul listei într-un fișier .m3u (UTF-8) ales de utilizator (selectorul de sistem, fără permisiuni noi).
     // Adresele și numele se copiază acum, pe firul principal; căile se află și fișierul se scrie pe un fir
     // propriu, ca o listă de zeci de mii de piese să nu țină nici ecranul, nici salvarea listei (saveWork).

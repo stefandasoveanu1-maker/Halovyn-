@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Чува ову плејлисту у .m3u фајл.</string>
     <string name="d_pl_rename">Изабери сачувану плејлисту и дај јој ново име. Песме остају исте.</string>
     <string name="d_pl_rename_row">Промени име ове плејлисте.</string>
+    <string name="pl_copy">Дуплирај плејлисту</string>
+    <string name="pl_copied">Копија плејлисте је сачувана.</string>
+    <string name="d_pl_copy">Изаберите сачувану плејлисту и направите копију са другим именом. Оригинал остаје исти.</string>
+    <string name="d_pl_copy_row">Прави копију ове плејлисте.</string>
     <string name="perm_blocked">Дозвола је искључена за Halovyn. Отворите Подешавања, затим Дозволе, и изаберите Дозволи.</string>
     <string name="energy_room">Нека музика свира у позадини</string>
     <string name="d_energy_room">Отвара подешавања батерије за Halovyn. Изаберите „Без ограничења“ или уклоните Halovyn из оптимизације батерије да телефон не би зауставио музику кад је екран искључен.</string>

@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Išsaugo šį grojaraštį .m3u faile.</string>
     <string name="d_pl_rename">Pasirinkite išsaugotą grojaraštį ir suteikite jam naują pavadinimą. Dainos lieka tos pačios.</string>
     <string name="d_pl_rename_row">Pakeisti šio grojaraščio pavadinimą.</string>
+    <string name="pl_copy">Dubliuoti grojaraštį</string>
+    <string name="pl_copied">Grojaraščio kopija išsaugota.</string>
+    <string name="d_pl_copy">Pasirinkite išsaugotą grojaraštį ir sukurkite kopiją kitu pavadinimu. Originalas lieka nepakitęs.</string>
+    <string name="d_pl_copy_row">Sukuria šio grojaraščio kopiją.</string>
     <string name="perm_blocked">Halovyn leidimas išjungtas. Atidarykite Nustatymus, tada Leidimus, ir pasirinkite Leisti.</string>
     <string name="energy_room">Leisti muzikai groti fone</string>
     <string name="d_energy_room">Atveria Halovyn akumuliatoriaus nustatymus. Pasirinkite „Neribota“ arba pašalinkite Halovyn iš akumuliatoriaus optimizavimo, kad telefonas nestabdytų muzikos išjungus ekraną.</string>

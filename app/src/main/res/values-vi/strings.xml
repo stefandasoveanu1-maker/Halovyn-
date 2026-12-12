@@ -701,6 +701,10 @@
     <string name="d_pl_export_row">Lưu danh sách phát này vào tệp .m3u.</string>
     <string name="d_pl_rename">Chọn một danh sách phát đã lưu và đặt tên mới. Các bài hát vẫn giữ nguyên.</string>
     <string name="d_pl_rename_row">Đổi tên danh sách phát này.</string>
+    <string name="pl_copy">Nhân bản danh sách phát</string>
+    <string name="pl_copied">Đã lưu bản sao danh sách phát.</string>
+    <string name="d_pl_copy">Chọn một danh sách phát đã lưu và tạo bản sao với tên khác. Bản gốc giữ nguyên.</string>
+    <string name="d_pl_copy_row">Tạo bản sao của danh sách phát này.</string>
     <string name="wizard_pick">Đánh dấu vào một ngôn ngữ trong danh sách. Danh sách này được sắp xếp theo thứ tự bảng chữ cái. Bạn có thể thay đổi nó sau từ nút Ngôn ngữ.</string>
     <string name="perm_blocked">Quyền đã bị tắt cho Halovyn. Mở Cài đặt, rồi Quyền, và chọn Cho phép.</string>
     <string name="energy_room">Cho nhạc phát trong nền</string>

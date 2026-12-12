@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Huhifadhi orodha hii katika faili ya .m3u.</string>
     <string name="d_pl_rename">Chagua orodha iliyohifadhiwa na uipe jina jipya. Nyimbo zinabaki zilezile.</string>
     <string name="d_pl_rename_row">Badilisha jina la orodha hii.</string>
+    <string name="pl_copy">Nakili orodha ya kucheza</string>
+    <string name="pl_copied">Nakala ya orodha imehifadhiwa.</string>
+    <string name="d_pl_copy">Chagua orodha iliyohifadhiwa na utengeneze nakala kwa jina jingine. Ya asili inabaki vile vile.</string>
+    <string name="d_pl_copy_row">Hutengeneza nakala ya orodha hii.</string>
     <string name="perm_blocked">Ruhusa imezimwa kwa Halovyn. Fungua Mipangilio, kisha Ruhusa, na uchague Ruhusu.</string>
     <string name="energy_room">Acha muziki ucheze chinichini</string>
     <string name="d_energy_room">Hufungua mipangilio ya betri ya Halovyn. Chagua Bila vikwazo au ondoa Halovyn kwenye uboreshaji wa betri ili simu isisimamishe muziki skrini ikiwa imezimwa.</string>

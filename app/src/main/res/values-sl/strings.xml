@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Shrani ta seznam v datoteko .m3u.</string>
     <string name="d_pl_rename">Izberite shranjen seznam in mu dajte novo ime. Skladbe ostanejo enake.</string>
     <string name="d_pl_rename_row">Spremeni ime tega seznama.</string>
+    <string name="pl_copy">Podvoji seznam predvajanja</string>
+    <string name="pl_copied">Kopija seznama je shranjena.</string>
+    <string name="d_pl_copy">Izberite shranjen seznam in naredite kopijo z drugim imenom. Izvirnik ostane enak.</string>
+    <string name="d_pl_copy_row">Naredi kopijo tega seznama.</string>
     <string name="perm_blocked">Dovoljenje je za Halovyn izklopljeno. Odprite Nastavitve, nato Dovoljenja, in izberite Dovoli.</string>
     <string name="energy_room">Naj glasba igra v ozadju</string>
     <string name="d_energy_room">Odpre nastavitve baterije za Halovyn. Izberite Brez omejitev ali odstranite Halovyn iz optimizacije baterije, da telefon ne ustavi glasbe pri izklopljenem zaslonu.</string>

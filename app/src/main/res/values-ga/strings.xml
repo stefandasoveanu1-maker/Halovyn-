@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Sábhálann sé an seinmliosta seo i gcomhad .m3u.</string>
     <string name="d_pl_rename">Roghnaigh seinmliosta sábháilte agus tabhair ainm nua air. Fanann na rianta mar an gcéanna.</string>
     <string name="d_pl_rename_row">Athraigh ainm an tseinmliosta seo.</string>
+    <string name="pl_copy">Dúblaigh seinmliosta</string>
+    <string name="pl_copied">Sábháladh cóip den seinmliosta.</string>
+    <string name="d_pl_copy">Roghnaigh seinmliosta sábháilte agus déan cóip le hainm eile. Fanann an bunleagan mar an gcéanna.</string>
+    <string name="d_pl_copy_row">Déanann sé cóip den seinmliosta seo.</string>
     <string name="perm_blocked">Tá an cead múchta do Halovyn. Oscail Socruithe, ansin Ceadanna, agus roghnaigh Ceadaigh.</string>
     <string name="energy_room">Lig don cheol seinm sa chúlra</string>
     <string name="d_energy_room">Osclaíonn sé socruithe ceallraí Halovyn. Roghnaigh Gan srian nó bain Halovyn den bharrfheabhsú ceallraí ionas nach stopfaidh an fón an ceol nuair a bhíonn an scáileán múchta.</string>

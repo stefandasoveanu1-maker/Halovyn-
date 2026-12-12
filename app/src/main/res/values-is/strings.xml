@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Vistar þennan spilunarlista í .m3u-skrá.</string>
     <string name="d_pl_rename">Veldu vistaðan spilunarlista og gefðu honum nýtt nafn. Lögin haldast óbreytt.</string>
     <string name="d_pl_rename_row">Breyta nafni þessa spilunarlista.</string>
+    <string name="pl_copy">Tvöfalda spilunarlista</string>
+    <string name="pl_copied">Afrit af spilunarlista vistað.</string>
+    <string name="d_pl_copy">Veldu vistaðan spilunarlista og gerðu afrit með öðru nafni. Upprunalegi listinn helst óbreyttur.</string>
+    <string name="d_pl_copy_row">Gerir afrit af þessum spilunarlista.</string>
     <string name="perm_blocked">Heimildin er óvirk fyrir Halovyn. Opnaðu Stillingar, síðan Heimildir, og veldu Leyfa.</string>
     <string name="energy_room">Leyfa tónlist að spila í bakgrunni</string>
     <string name="d_energy_room">Opnar rafhlöðustillingar Halovyn. Veldu Ótakmarkað eða fjarlægðu Halovyn úr rafhlöðusparnaði svo síminn stöðvi ekki tónlistina þegar slökkt er á skjánum.</string>

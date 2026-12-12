@@ -702,6 +702,10 @@
     <string name="d_pl_export_row">Menyimpan senarai main ini ke fail .m3u.</string>
     <string name="d_pl_rename">Pilih senarai main yang disimpan dan beri nama baharu. Lagunya kekal sama.</string>
     <string name="d_pl_rename_row">Tukar nama senarai main ini.</string>
+    <string name="pl_copy">Pendua senarai main</string>
+    <string name="pl_copied">Salinan senarai main disimpan.</string>
+    <string name="d_pl_copy">Pilih senarai main yang disimpan dan buat salinan dengan nama lain. Yang asal kekal sama.</string>
+    <string name="d_pl_copy_row">Membuat salinan senarai main ini.</string>
     <string name="perm_blocked">Kebenaran dimatikan untuk Halovyn. Buka Tetapan, kemudian Kebenaran, dan pilih Benarkan.</string>
     <string name="energy_room">Biar muzik dimainkan di latar belakang</string>
     <string name="d_energy_room">Membuka tetapan bateri untuk Halovyn. Pilih Tanpa had atau keluarkan Halovyn daripada pengoptimuman bateri supaya telefon tidak menghentikan muzik apabila skrin dimatikan.</string>

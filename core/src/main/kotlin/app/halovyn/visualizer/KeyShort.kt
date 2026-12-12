@@ -12,6 +12,8 @@ package app.halovyn.visualizer
  * - [ / ]: viteza mai mică / mai mare cu o treaptă (0,05×); ținută apăsată, o treaptă la 4 repetări
  *   (cam 8 pe secundă), ca redarea să nu primească zeci de schimbări de viteză pe secundă.
  * - \: viteza normală (1×), o singură dată la o apăsare.
+ * - T: temporizatorul de oprire trece prin 15 / 30 / 60 de minute și oprit (o singură dată la o
+ *   apăsare; ținută apăsată nu sare prin toate treptele).
  *   Contează tasta fizică, nu litera: pe tastatura românească aceleași taste scriu „ă”, „î” și „â”.
  *
  * Săgețile simple rămân pentru mutarea între butoane. Valorile sunt cele din android.view.KeyEvent.
@@ -27,6 +29,7 @@ object KeyShort {
     const val SLOWER: Int = 7
     const val FASTER: Int = 8
     const val NORMAL: Int = 9
+    const val SLEEP: Int = 10
 
     const val SPACE: Int = 62
     const val LEFT: Int = 21
@@ -35,6 +38,10 @@ object KeyShort {
     const val LEFT_BRACKET: Int = 71
     const val RIGHT_BRACKET: Int = 72
     const val BACKSLASH: Int = 73
+    const val T: Int = 48
+
+    /** Treptele temporizatorului prin care trece tasta T, în minute. */
+    private val SLEEP_STEPS: IntArray = intArrayOf(15, 30, 60)
 
     const val META_SHIFT_ON: Int = 0x1
     const val META_ALT_ON: Int = 0x2
@@ -64,6 +71,10 @@ object KeyShort {
         if (code == BACKSLASH) {
             return if (held == 0 && repeat == 0) NORMAL else NONE
         }
+        if (code == T) {
+            // Doar fără modificatori: Shift+T, Ctrl+T sau Alt+T rămân ale sistemului și ale altor aplicații.
+            return if (held == 0 && repeat == 0) SLEEP else NONE
+        }
         if (code != LEFT && code != RIGHT) {
             return NONE
         }
@@ -78,6 +89,19 @@ object KeyShort {
             return if (forward) FORWARD else BACK
         }
         return NONE
+    }
+
+    /**
+     * Următoarea treaptă a temporizatorului după cea pornită acum (0 = oprit): oprit → 15 → 30 → 60 → oprit.
+     * O valoare aleasă din Setări între trepte (de exemplu 45) trece la treapta mai mare următoare.
+     */
+    @JvmStatic fun nextSleep(running: Int): Int {
+        for (step in SLEEP_STEPS) {
+            if (step > running) {
+                return step
+            }
+        }
+        return 0
     }
 
     /** Pe ecranele de la dreapta la stânga (arabă, ebraică, persană, urdu) săgețile se inversează. */

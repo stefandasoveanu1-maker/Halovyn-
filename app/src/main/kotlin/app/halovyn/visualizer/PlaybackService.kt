@@ -3869,13 +3869,36 @@ class PlaybackService : Service() {
         })
     }
     // Doar pe firul saveWork. Un fișier care există, dar nu poate fi citit (IOException), oprește
-    // operația, ca o salvare să nu scrie peste toate playlisturile; un JSON stricat se ia de la zero, ca înainte.
+    // operația, ca o salvare să nu scrie peste toate playlisturile. Un fișier cu JSON stricat (scris pe
+    // jumătate când redenumirea a eșuat și s-a scris direct, card de memorie sau f2fs deteriorat după o
+    // oprire bruscă) se pune deoparte ca playlists.json.bad, ca la queue.json: înainte, următoarea salvare
+    // scria peste el doar playlistul nou, iar celelalte se pierdeau fără urmă. Dacă nu poate fi pus
+    // deoparte, operația se oprește (valoarea de eșec), fără să scrie peste el.
     private fun readLists(): JSONObject {
-        var raw: String? = BigLists.pick(this.readBig(BigLists.PLAYLISTS), { this.listString(BigLists.LISTS_KEY) })
+        var fromFile: String? = this.readBig(BigLists.PLAYLISTS)
+        var raw: String? = BigLists.pick(fromFile, { this.listString(BigLists.LISTS_KEY) })
         try {
             return JSONObject(raw ?: "{}")
         } catch (ignored: org.json.JSONException) {
+            if (BigLists.setAside(fromFile != null) && !this.setAsideBig(BigLists.PLAYLISTS)) {
+                throw java.io.IOException(BigLists.PLAYLISTS)
+            }
             return JSONObject()
+        }
+    }
+    // Redenumește fișierul stricat din files/lists/ în <nume>.bad (exclus din backup, ca tot dosarul).
+    private fun setAsideBig(name: String): Boolean {
+        synchronized(this.bigLock) {
+            try {
+                var file: java.io.File = this.bigFile(name)
+                var bad: java.io.File = this.bigFile(name + BigLists.BAD)
+                if (bad.exists()) {
+                    bad.delete()
+                }
+                return file.renameTo(bad) || !file.exists()
+            } catch (ignored: RuntimeException) {
+                return false
+            }
         }
     }
     fun dedupe() {

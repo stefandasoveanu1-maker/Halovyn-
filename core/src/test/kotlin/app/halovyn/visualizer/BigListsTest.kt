@@ -26,6 +26,11 @@ object BigListsTest {
         check(BigLists.pick<String>(null, { "vechi" }) == "vechi", "citeste din setari pana la migrare")
         check(BigLists.pick<String>(null, { null }) == null, "nicio lista")
 
+        // JSON stricat: fișierul se pune deoparte înainte de scriere; setările vechi rămân neatinse.
+        check(BigLists.setAside(true), "fisier stricat pus deoparte")
+        check(!BigLists.setAside(false), "setarile vechi nu se redenumesc")
+        check(BigLists.PLAYLISTS + BigLists.BAD == "playlists.json.bad", "numele copiei stricate")
+
         if (failures.isNotEmpty()) {
             throw AssertionError(failures.joinToString("\n"))
         }

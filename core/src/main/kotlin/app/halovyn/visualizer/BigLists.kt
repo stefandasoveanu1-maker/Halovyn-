@@ -39,6 +39,18 @@ object BigLists {
         return if (fileOnDisk) DROP else COPY
     }
 
+    /** Sufixul fișierului stricat pus deoparte (playlists.json.bad), ca queue.json.bad. */
+    const val BAD = ".bad"
+
+    /**
+     * JSON-ul playlisturilor nu se poate citi. Dacă vine din fișier, acesta se pune deoparte înainte de
+     * orice scriere, ca o salvare să nu-l înlocuiască tăcut doar cu playlistul nou. Dacă vine din setările
+     * vechi, acolo rămâne neatins până la migrare, deci se pornește de la o listă goală.
+     */
+    @JvmStatic fun setAside(fromFile: Boolean): Boolean {
+        return fromFile
+    }
+
     /** Citirea pe firul saveWork: fișierul (dacă există) are întâietate față de setările vechi. */
     @JvmStatic fun <T> pick(fromFile: T?, fromPrefs: () -> T?): T? {
         return fromFile ?: fromPrefs()

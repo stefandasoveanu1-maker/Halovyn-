@@ -75,6 +75,7 @@
     <string name="sleep_off">タイマーを停止する</string>
     <string name="fav_menu">お気に入り</string>
     <string name="next_fav">次のお気に入り</string>
+    <string name="no_favs">リストにお気に入りの曲がありません</string>
     <string name="pick_favs">表示されているお気に入りを確認する</string>
     <string name="fav_picks">チェックしたトラックにスターを付けます</string>
     <string name="unfav_picks">チェックしたトラックからスターを削除します</string>

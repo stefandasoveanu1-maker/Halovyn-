@@ -75,6 +75,7 @@
     <string name="sleep_off">ടൈമർ നിർത്തുക</string>
     <string name="fav_menu">പ്രിയപ്പെട്ടവ</string>
     <string name="next_fav">അടുത്ത പ്രിയപ്പെട്ടത്</string>
+    <string name="no_favs">പട്ടികയിൽ പ്രിയപ്പെട്ട പാട്ടുകളൊന്നുമില്ല</string>
     <string name="pick_favs">ദൃശ്യമായ പ്രിയങ്കരങ്ങൾ പരിശോധിക്കുക</string>
     <string name="fav_picks">പരിശോധിച്ച ട്രാക്കുകൾക്ക് നക്ഷത്രമിടുക</string>
     <string name="unfav_picks">പരിശോധിച്ച ട്രാക്കുകളിൽ നിന്ന് നക്ഷത്രം നീക്കം ചെയ്യുക</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">تایمر را متوقف کنید</string>
     <string name="fav_menu">موارد دلخواه</string>
     <string name="next_fav">مورد علاقه بعدی</string>
+    <string name="no_favs">هیچ آهنگ مورد علاقه‌ای در فهرست نیست</string>
     <string name="pick_favs">موارد دلخواه قابل مشاهده را بررسی کنید</string>
     <string name="fav_picks">مسیرهای علامت زده را ستاره دار کنید</string>
     <string name="unfav_picks">ستاره را از مسیرهای علامت زده حذف کنید</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">Zastavte časovač</string>
     <string name="fav_menu">Oblíbené</string>
     <string name="next_fav">Další oblíbený</string>
+    <string name="no_favs">V seznamu nejsou žádné oblíbené skladby</string>
     <string name="pick_favs">Zkontrolujte viditelné oblíbené</string>
     <string name="fav_picks">Označte zaškrtnuté stopy hvězdičkou</string>
     <string name="unfav_picks">Odstraňte hvězdičku ze zaškrtnutých stop</string>

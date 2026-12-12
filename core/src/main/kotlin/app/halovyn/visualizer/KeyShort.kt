@@ -17,6 +17,7 @@ package app.halovyn.visualizer
  *   Contează tasta fizică, nu litera: pe tastatura românească aceleași taste scriu „ă”, „î” și „â”.
  * - M: pune sau scoate steluța (favorita) piesei curente (o singură dată la o apăsare; ținută
  *   apăsată nu o pune și o scoate de zeci de ori pe secundă).
+ * - Shift+M: sare la următoarea piesă cu steluță din Listă (o singură dată la o apăsare).
  *
  * Săgețile simple rămân pentru mutarea între butoane. Valorile sunt cele din android.view.KeyEvent.
  */
@@ -33,6 +34,7 @@ object KeyShort {
     const val NORMAL: Int = 9
     const val SLEEP: Int = 10
     const val FAVORITE: Int = 11
+    const val NEXT_FAVORITE: Int = 12
 
     const val SPACE: Int = 62
     const val LEFT: Int = 21
@@ -80,8 +82,16 @@ object KeyShort {
             return if (held == 0 && repeat == 0) SLEEP else NONE
         }
         if (code == M) {
-            // Doar fără modificatori: Ctrl+M, Shift+M sau Alt+M rămân ale sistemului și ale altor aplicații.
-            return if (held == 0 && repeat == 0) FAVORITE else NONE
+            // Fără modificatori: steluța; cu Shift: următoarea favorită. Ctrl+M, Alt+M și celelalte
+            // combinații rămân ale sistemului și ale altor aplicații.
+            if (repeat != 0) {
+                return NONE
+            }
+            return when (held) {
+                0 -> FAVORITE
+                META_SHIFT_ON -> NEXT_FAVORITE
+                else -> NONE
+            }
         }
         if (code != LEFT && code != RIGHT) {
             return NONE

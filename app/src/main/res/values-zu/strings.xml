@@ -75,6 +75,7 @@
     <string name="sleep_off">Misa isibali sikhathi</string>
     <string name="fav_menu">Izintandokazi</string>
     <string name="next_fav">Intandokazi elandelayo</string>
+    <string name="no_favs">Azikho izingoma ozithandayo ohlwini</string>
     <string name="pick_favs">Hlola izintandokazi ezibonakalayo</string>
     <string name="fav_picks">Faka inkanyezi amathrekhi ahloliwe</string>
     <string name="unfav_picks">Susa inkanyezi kumathrekhi ahloliwe</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">Atura el temporitzador</string>
     <string name="fav_menu">Preferits</string>
     <string name="next_fav">Següent favorit</string>
+    <string name="no_favs">No hi ha cap pista preferida a la llista</string>
     <string name="pick_favs">Comproveu els favorits visibles</string>
     <string name="fav_picks">Destaca les pistes marcades</string>
     <string name="unfav_picks">Traieu l\'estrella de les pistes marcades</string>

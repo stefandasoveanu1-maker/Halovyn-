@@ -75,6 +75,7 @@
     <string name="sleep_off">टाइमर रोक्नुहोस्</string>
     <string name="fav_menu">मनपर्नेहरू</string>
     <string name="next_fav">अर्को मनपर्ने</string>
+    <string name="no_favs">सूचीमा कुनै मनपर्ने गीत छैन</string>
     <string name="pick_favs">दृश्य मनपर्ने जाँच गर्नुहोस्</string>
     <string name="fav_picks">जाँच गरिएका ट्र्याकहरू तारा गर्नुहोस्</string>
     <string name="unfav_picks">जाँच गरिएका ट्र्याकहरूबाट तारा हटाउनुहोस्</string>

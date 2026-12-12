@@ -75,6 +75,7 @@
     <string name="sleep_off">Állítsa le az időzítőt</string>
     <string name="fav_menu">Kedvencek</string>
     <string name="next_fav">Következő kedvenc</string>
+    <string name="no_favs">Nincs kedvenc szám a listán</string>
     <string name="pick_favs">Ellenőrizze a látható kedvenceket</string>
     <string name="fav_picks">Csillagozza meg a bejelölt számokat</string>
     <string name="unfav_picks">Távolítsa el a csillagot a bejelölt számokról</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">ٹائمر بند کرو</string>
     <string name="fav_menu">پسندیدہ</string>
     <string name="next_fav">اگلا پسندیدہ</string>
+    <string name="no_favs">فہرست میں کوئی پسندیدہ گانا نہیں ہے</string>
     <string name="pick_favs">نظر آنے والے پسندیدہ کو چیک کریں۔</string>
     <string name="fav_picks">چیک شدہ پٹریوں پر ستارہ لگائیں۔</string>
     <string name="unfav_picks">چیک شدہ پٹریوں سے ستارے کو ہٹا دیں۔</string>

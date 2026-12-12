@@ -75,6 +75,7 @@
     <string name="sleep_off">ຢຸດໂມງຈັບເວລາ</string>
     <string name="fav_menu">ລາຍການທີ່ມັກ</string>
     <string name="next_fav">ຕໍ່ໄປ favorite</string>
+    <string name="no_favs">ບໍ່ມີເພງທີ່ມັກໃນລາຍການ</string>
     <string name="pick_favs">ກວດເບິ່ງລາຍການທີ່ມັກທີ່ເຫັນໄດ້</string>
     <string name="fav_picks">ຕິດດາວເພງທີ່ກວດແລ້ວ</string>
     <string name="unfav_picks">ເອົາດາວອອກຈາກແທຣັກທີ່ເລືອກ</string>

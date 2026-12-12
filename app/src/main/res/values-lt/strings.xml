@@ -75,6 +75,7 @@
     <string name="sleep_off">Sustabdykite laikmatį</string>
     <string name="fav_menu">Mėgstamiausi</string>
     <string name="next_fav">Kitas mėgstamiausias</string>
+    <string name="no_favs">Sąraše nėra mėgstamų kūrinių</string>
     <string name="pick_favs">Patikrinkite matomus mėgstamiausius</string>
     <string name="fav_picks">Pažymėti takeliai žvaigždute</string>
     <string name="unfav_picks">Pašalinkite žvaigždutę iš pažymėtų takelių</string>

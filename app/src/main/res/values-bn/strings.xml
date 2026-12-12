@@ -75,6 +75,7 @@
     <string name="sleep_off">টাইমার বন্ধ করুন</string>
     <string name="fav_menu">প্রিয়</string>
     <string name="next_fav">পরবর্তী প্রিয়</string>
+    <string name="no_favs">তালিকায় কোনো প্রিয় গান নেই</string>
     <string name="pick_favs">দৃশ্যমান প্রিয় চেক করুন</string>
     <string name="fav_picks">চেক করা ট্র্যাকগুলিকে তারকাচিহ্নিত করুন৷</string>
     <string name="unfav_picks">চেক করা ট্র্যাকগুলি থেকে তারকাটি সরান৷</string>

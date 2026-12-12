@@ -1567,10 +1567,11 @@ class PlaybackService : Service() {
             this.favCache = favs
         }
     }
-    fun nextFavorite() {
+    // Întoarce false dacă în Listă nu e nicio piesă cu steluță (fereastra spune atunci asta).
+    fun nextFavorite(): Boolean {
         var total: Int = this.tracks.size
         if (total == 0) {
-            return
+            return false
         }
         var start: Int = if (this.index < 0) 0 else this.index + 1
         for (step in 0 until total) {
@@ -1579,8 +1580,9 @@ class PlaybackService : Service() {
                 continue
             }
             this.playIndex(at, true)
-            return
+            return true
         }
+        return false
     }
     fun favorite(): Boolean {
         return this.isFavoriteAt(this.index)

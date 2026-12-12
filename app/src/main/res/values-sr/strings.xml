@@ -75,6 +75,7 @@
     <string name="sleep_off">Зауставите тајмер</string>
     <string name="fav_menu">Фаворитес</string>
     <string name="next_fav">Следећи фаворит</string>
+    <string name="no_favs">Нема омиљених песама на листи</string>
     <string name="pick_favs">Проверите видљиве фаворите</string>
     <string name="fav_picks">Означеним нумерама означене звездице</string>
     <string name="unfav_picks">Уклоните звездицу са означених нумера</string>

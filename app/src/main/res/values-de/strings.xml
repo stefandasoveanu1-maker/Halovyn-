@@ -75,6 +75,7 @@
     <string name="sleep_off">Stoppen Sie den Timer</string>
     <string name="fav_menu">Favoriten</string>
     <string name="next_fav">Nächster Favorit</string>
+    <string name="no_favs">Keine Favoriten in der Liste</string>
     <string name="pick_favs">Überprüfen Sie die sichtbaren Favoriten</string>
     <string name="fav_picks">Markieren Sie die markierten Spuren</string>
     <string name="unfav_picks">Entfernen Sie den Stern von den markierten Gleisen</string>

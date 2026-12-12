@@ -75,6 +75,7 @@
     <string name="sleep_off">타이머를 중지하세요</string>
     <string name="fav_menu">즐겨찾기</string>
     <string name="next_fav">다음 즐겨찾기</string>
+    <string name="no_favs">목록에 즐겨찾는 곡이 없습니다</string>
     <string name="pick_favs">보이는 즐겨찾기를 확인하세요</string>
     <string name="fav_picks">선택한 트랙에 별표 표시</string>
     <string name="unfav_picks">체크된 트랙에서 별표를 제거하세요</string>

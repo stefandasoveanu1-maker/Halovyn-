@@ -75,6 +75,7 @@
     <string name="sleep_off">Dừng bộ hẹn giờ</string>
     <string name="fav_menu">Yêu thích</string>
     <string name="next_fav">Yêu thích tiếp theo</string>
+    <string name="no_favs">Không có bài hát yêu thích nào trong danh sách</string>
     <string name="pick_favs">Kiểm tra các mục yêu thích hiển thị</string>
     <string name="fav_picks">Gắn dấu sao cho các bản nhạc đã chọn</string>
     <string name="unfav_picks">Xóa ngôi sao khỏi các bản nhạc đã chọn</string>

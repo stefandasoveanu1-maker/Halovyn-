@@ -75,6 +75,7 @@
     <string name="sleep_off">Таймерди токтотуңуз</string>
     <string name="fav_menu">Сүйүктүүлөр</string>
     <string name="next_fav">Кийинки сүйүктүү</string>
+    <string name="no_favs">Тизмеде тандалган ырлар жок</string>
     <string name="pick_favs">Көрүнгөн сүйүктүүлөрдү текшериңиз</string>
     <string name="fav_picks">Белгиленген тректерге жылдызча коюңуз</string>
     <string name="unfav_picks">Белгиленген тректерден жылдызды алып салыңыз</string>

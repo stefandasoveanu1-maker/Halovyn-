@@ -75,6 +75,7 @@
     <string name="sleep_off">Остановить таймер</string>
     <string name="fav_menu">Меню избранного</string>
     <string name="next_fav">Следующий фаворит</string>
+    <string name="no_favs">В списке нет избранных треков</string>
     <string name="pick_favs">Проверьте видимые избранные</string>
     <string name="fav_picks">Отметьте проверенные треки</string>
     <string name="unfav_picks">Убрать звезду с проверенных треков</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">Stoppa timern</string>
     <string name="fav_menu">Favoriter</string>
     <string name="next_fav">Nästa favorit</string>
+    <string name="no_favs">Inga favoritspår i listan</string>
     <string name="pick_favs">Kolla de synliga favoriterna</string>
     <string name="fav_picks">Stjärnmärk de markerade spåren</string>
     <string name="unfav_picks">Ta bort stjärnan från de markerade spåren</string>

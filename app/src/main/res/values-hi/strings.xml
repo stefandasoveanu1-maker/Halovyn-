@@ -75,6 +75,7 @@
     <string name="sleep_off">टाइमर बंद करो</string>
     <string name="fav_menu">पसंदीदा</string>
     <string name="next_fav">अगला पसंदीदा</string>
+    <string name="no_favs">सूची में कोई पसंदीदा गाना नहीं है</string>
     <string name="pick_favs">दृश्य पसंदीदा की जाँच करें</string>
     <string name="fav_picks">चेक किए गए ट्रैक को तारांकित करें</string>
     <string name="unfav_picks">चेक किए गए ट्रैक से स्टार हटा दें</string>

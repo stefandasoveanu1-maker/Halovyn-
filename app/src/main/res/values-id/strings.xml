@@ -75,6 +75,7 @@
     <string name="sleep_off">Hentikan pengatur waktunya</string>
     <string name="fav_menu">Favorit</string>
     <string name="next_fav">Favorit berikutnya</string>
+    <string name="no_favs">Tidak ada lagu favorit di daftar</string>
     <string name="pick_favs">Periksa favorit yang terlihat</string>
     <string name="fav_picks">Bintangi trek yang dicentang</string>
     <string name="unfav_picks">Hapus bintang dari trek yang dicentang</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">Pare o cronômetro</string>
     <string name="fav_menu">Favoritos</string>
     <string name="next_fav">Próximo favorito</string>
+    <string name="no_favs">Nenhuma faixa favorita na lista</string>
     <string name="pick_favs">Verifique os favoritos visíveis</string>
     <string name="fav_picks">Marque as faixas marcadas com estrela</string>
     <string name="unfav_picks">Remova a estrela das faixas marcadas</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">Դադարեցրեք ժամանակաչափը</string>
     <string name="fav_menu">Ֆավորիտներ</string>
     <string name="next_fav">Հաջորդ սիրելին</string>
+    <string name="no_favs">Ցանկում սիրված երգեր չկան</string>
     <string name="pick_favs">Ստուգեք տեսանելի ֆավորիտները</string>
     <string name="fav_picks">Ստուգված հետքերը աստղանշեք</string>
     <string name="unfav_picks">Հեռացրեք աստղը նշված հետքերից</string>

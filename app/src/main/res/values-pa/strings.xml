@@ -75,6 +75,7 @@
     <string name="sleep_off">ਟਾਈਮਰ ਨੂੰ ਰੋਕੋ</string>
     <string name="fav_menu">ਮਨਪਸੰਦ</string>
     <string name="next_fav">ਅਗਲਾ ਪਸੰਦੀਦਾ</string>
+    <string name="no_favs">ਸੂਚੀ ਵਿੱਚ ਕੋਈ ਮਨਪਸੰਦ ਗੀਤ ਨਹੀਂ ਹੈ</string>
     <string name="pick_favs">ਦਿਖਾਈ ਦੇਣ ਵਾਲੇ ਮਨਪਸੰਦਾਂ ਦੀ ਜਾਂਚ ਕਰੋ</string>
     <string name="fav_picks">ਚੈੱਕ ਕੀਤੇ ਟਰੈਕਾਂ ਨੂੰ ਸਟਾਰ ਕਰੋ</string>
     <string name="unfav_picks">ਚੈੱਕ ਕੀਤੇ ਟਰੈਕਾਂ ਤੋਂ ਸਟਾਰ ਹਟਾਓ</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">បញ្ឈប់កម្មវិធីកំណត់ម៉ោង</string>
     <string name="fav_menu">ចំណូលចិត្ត</string>
     <string name="next_fav">ចំណូលចិត្តបន្ទាប់</string>
+    <string name="no_favs">គ្មានបទចម្រៀងដែលចូលចិត្តក្នុងបញ្ជីទេ</string>
     <string name="pick_favs">ពិនិត្យមើលចំណូលចិត្តដែលមើលឃើញ</string>
     <string name="fav_picks">ដាក់ផ្កាយបទដែលបានពិនិត្យ</string>
     <string name="unfav_picks">ដកផ្កាយចេញពីបទដែលបានពិនិត្យ</string>

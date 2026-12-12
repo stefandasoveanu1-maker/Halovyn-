@@ -75,6 +75,7 @@
     <string name="sleep_off">Zima kipima muda</string>
     <string name="fav_menu">Vipendwa</string>
     <string name="next_fav">Kipendwa kinachofuata</string>
+    <string name="no_favs">Hakuna nyimbo unazopenda kwenye orodha</string>
     <string name="pick_favs">Angalia vipendwa vinavyoonekana</string>
     <string name="fav_picks">Weka nyota kwenye nyimbo zilizochaguliwa</string>
     <string name="unfav_picks">Ondoa nyota kutoka kwa nyimbo zilizochaguliwa</string>

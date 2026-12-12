@@ -75,6 +75,7 @@
     <string name="sleep_off">Itigil ang timer</string>
     <string name="fav_menu">Mga paborito</string>
     <string name="next_fav">Susunod na paborito</string>
+    <string name="no_favs">Walang paboritong kanta sa listahan</string>
     <string name="pick_favs">Suriin ang nakikitang mga paborito</string>
     <string name="fav_picks">Lagyan ng star ang mga naka-check na track</string>
     <string name="unfav_picks">Alisin ang bituin mula sa mga naka-check na track</string>

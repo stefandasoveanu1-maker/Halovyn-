@@ -75,6 +75,7 @@
     <string name="sleep_off">أوقف الموقّت</string>
     <string name="fav_menu">المفضلة</string>
     <string name="next_fav">المفضلة القادمة</string>
+    <string name="no_favs">لا توجد مقاطع مفضلة في القائمة</string>
     <string name="pick_favs">تحقق من المفضلة المرئية</string>
     <string name="fav_picks">قم بتمييز المسارات المحددة بنجمة</string>
     <string name="unfav_picks">قم بإزالة النجمة من المسارات المحددة</string>

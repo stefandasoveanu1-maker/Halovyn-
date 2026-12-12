@@ -75,6 +75,7 @@
     <string name="sleep_off">Stop de timer</string>
     <string name="fav_menu">Favorieten</string>
     <string name="next_fav">Volgende favoriet</string>
+    <string name="no_favs">Geen favoriete nummers in de lijst</string>
     <string name="pick_favs">Controleer de zichtbare favorieten</string>
     <string name="fav_picks">Geef de aangevinkte nummers een ster</string>
     <string name="unfav_picks">Verwijder de ster uit de aangevinkte sporen</string>

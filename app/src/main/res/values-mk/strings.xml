@@ -75,6 +75,7 @@
     <string name="sleep_off">Запрете го тајмерот</string>
     <string name="fav_menu">Омилени</string>
     <string name="next_fav">Следен фаворит</string>
+    <string name="no_favs">Нема омилени песни во листата</string>
     <string name="pick_favs">Проверете ги видливите омилени</string>
     <string name="fav_picks">Ѕвезда на проверените песни</string>
     <string name="unfav_picks">Отстранете ја ѕвездата од проверените патеки</string>

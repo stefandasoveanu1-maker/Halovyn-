@@ -75,6 +75,7 @@
     <string name="sleep_off">หยุดตัวจับเวลา</string>
     <string name="fav_menu">รายการโปรด</string>
     <string name="next_fav">รายการโปรดต่อไป</string>
+    <string name="no_favs">ไม่มีเพลงโปรดในรายการ</string>
     <string name="pick_favs">ตรวจสอบรายการโปรดที่มองเห็นได้</string>
     <string name="fav_picks">ติดดาวแทร็กที่เลือกไว้</string>
     <string name="unfav_picks">ลบดาวออกจากแทร็กที่เลือก</string>

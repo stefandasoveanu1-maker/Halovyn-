@@ -75,6 +75,7 @@
     <string name="sleep_off">Stop die timer</string>
     <string name="fav_menu">Gunstelinge</string>
     <string name="next_fav">Volgende gunsteling</string>
+    <string name="no_favs">Geen gunstelingsnitte in die lys nie</string>
     <string name="pick_favs">Gaan die sigbare gunstelinge na</string>
     <string name="fav_picks">Ster die gemerkte spore</string>
     <string name="unfav_picks">Verwyder die ster van die gemerkte spore</string>

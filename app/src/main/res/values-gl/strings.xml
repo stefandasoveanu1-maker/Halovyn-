@@ -75,6 +75,7 @@
     <string name="sleep_off">Detén o temporizador</string>
     <string name="fav_menu">Favoritos</string>
     <string name="next_fav">Próximo favorito</string>
+    <string name="no_favs">Non hai pistas favoritas na lista</string>
     <string name="pick_favs">Consulta os favoritos visibles</string>
     <string name="fav_picks">Estrela as pistas marcadas</string>
     <string name="unfav_picks">Elimina a estrela das pistas marcadas</string>

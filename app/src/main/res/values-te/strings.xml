@@ -75,6 +75,7 @@
     <string name="sleep_off">టైమర్‌ని ఆపు</string>
     <string name="fav_menu">ఇష్టమైనవి</string>
     <string name="next_fav">తదుపరి ఇష్టమైనది</string>
+    <string name="no_favs">జాబితాలో ఇష్టమైన పాటలు లేవు</string>
     <string name="pick_favs">కనిపించే ఇష్టాలను తనిఖీ చేయండి</string>
     <string name="fav_picks">తనిఖీ చేసిన ట్రాక్‌లకు నక్షత్రం వేయండి</string>
     <string name="unfav_picks">తనిఖీ చేసిన ట్రాక్‌ల నుండి నక్షత్రాన్ని తీసివేయండి</string>

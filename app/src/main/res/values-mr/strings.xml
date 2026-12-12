@@ -75,6 +75,7 @@
     <string name="sleep_off">टाइमर थांबवा</string>
     <string name="fav_menu">आवडी</string>
     <string name="next_fav">पुढचा आवडता</string>
+    <string name="no_favs">यादीत कोणतेही आवडते गाणे नाही</string>
     <string name="pick_favs">दृश्यमान आवडी तपासा</string>
     <string name="fav_picks">तपासलेले ट्रॅक तारांकित करा</string>
     <string name="unfav_picks">तपासलेल्या ट्रॅकमधून तारा काढा</string>

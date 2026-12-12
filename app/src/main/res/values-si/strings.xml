@@ -75,6 +75,7 @@
     <string name="sleep_off">ටයිමරය නවත්වන්න</string>
     <string name="fav_menu">ප්රියතම</string>
     <string name="next_fav">ඊළඟ ප්රියතම</string>
+    <string name="no_favs">ලැයිස්තුවේ ප්‍රියතම ගීත නැත</string>
     <string name="pick_favs">දෘශ්‍ය ප්‍රියතමයන් පරීක්ෂා කරන්න</string>
     <string name="fav_picks">පරීක්ෂා කළ පීලි තරු කරන්න</string>
     <string name="unfav_picks">පරීක්ෂා කළ ධාවන පථවලින් තරුව ඉවත් කරන්න</string>

@@ -75,6 +75,7 @@
     <string name="sleep_off">Zaustavite tajmer</string>
     <string name="fav_menu">Favoriti</string>
     <string name="next_fav">Sledeći favorit</string>
+    <string name="no_favs">Nema omiljenih pjesama na listi</string>
     <string name="pick_favs">Provjerite vidljive favorite</string>
     <string name="fav_picks">Označene numere zvjezdicom</string>
     <string name="unfav_picks">Uklonite zvjezdicu sa označenih staza</string>

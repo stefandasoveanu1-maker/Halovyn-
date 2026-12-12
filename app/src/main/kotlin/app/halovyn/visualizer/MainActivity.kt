@@ -1073,6 +1073,7 @@ open class MainActivity : Activity() {
         } catch (ignored: RuntimeException) {
         }
         releaseLists()
+        saveSearch()
         stopMic()
         // O comandă vocală începută chiar înainte de ieșire ar redeschide microfonul în fundal
         // (onError / onResults cheamă applyVoiceGesture), deci o oprim aici, nu abia în onDestroy.
@@ -1271,12 +1272,29 @@ open class MainActivity : Activity() {
                     player!!.toggleFavorite()
                     // Mesajul scurt e citit și de TalkBack: se aude dacă piesa are acum steluță.
                     Toast.makeText(this, getString(if (player!!.favorite()) R.string.toggle_on else R.string.toggle_off, getString(R.string.fav)), Toast.LENGTH_SHORT).show()
+                } else if (act == KeyShort.NEXT_FAVORITE) {
+                    // Ca „Următoarea favorită” din meniu; cu lista goală tasta nu face nimic.
+                    if (player!!.count() == 0) {
+                        return super.onKeyDown(keyCode, event)
+                    }
+                    nextFavorite()
                 }
                 return true
             }
         } catch (ignored: RuntimeException) {
         }
         return super.onKeyDown(keyCode, event)
+    }
+    // „Următoarea favorită” (meniul favoritelor, meniul redării, Shift+M). Fără nicio piesă cu steluță în
+    // Listă, înainte nu se întâmpla nimic și apăsarea părea pierdută; acum un mesaj scurt, citit și de
+    // TalkBack, spune de ce.
+    private fun nextFavorite() {
+        if (player == null) {
+            return
+        }
+        if (!player!!.nextFavorite()) {
+            Toast.makeText(this, R.string.no_favs, Toast.LENGTH_SHORT).show()
+        }
     }
     // Lista scurtăturilor din ajutorul de sistem (Meta+/ sau „Comenzi rapide de la tastatură”).
     override fun onProvideKeyboardShortcuts(data: MutableList<android.view.KeyboardShortcutGroup>?, menu: android.view.Menu?, deviceId: Int) {
@@ -1297,6 +1315,7 @@ open class MainActivity : Activity() {
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed) + " " + SpeedSteps.label(1f, getResources().getConfiguration().getLocales().get(0)), KeyEvent.KEYCODE_BACKSLASH, 0))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.time_menu), KeyEvent.KEYCODE_T, 0))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.fav) + " / " + getString(R.string.unfav), KeyEvent.KEYCODE_M, 0))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.next_fav), KeyEvent.KEYCODE_M, KeyEvent.META_SHIFT_ON))
             data.add(android.view.KeyboardShortcutGroup(getString(R.string.key_group), keys))
         } catch (ignored: RuntimeException) {
         }
@@ -1572,7 +1591,12 @@ open class MainActivity : Activity() {
     fillQueue()
 })
         }
-        bindCheck(R.id.cb_keep_search, "keepSearch")
+        bindCheck(R.id.cb_keep_search, "keepSearch", { checked ->
+    // Oprită, textul ținut minte se șterge, ca să nu rămână pe telefon o căutare veche.
+    if (!checked && prefs != null) {
+        keepSearchText(prefs!!, "")
+    }
+})
         bindCheck(R.id.cb_back_track, "backToTrack")
         bindCheck(R.id.cb_mirror, "mirrorBars", { checked -> 
     if (wave != null) {
@@ -2264,7 +2288,9 @@ open class MainActivity : Activity() {
             if ("queue".equals(page)) {
                 findViewById<android.view.View>(R.id.queue_page).setVisibility(View.VISIBLE)
                 fillQueue()
-                if (getIntent().getBooleanExtra("reveal", false)) {
+                // „Deschide lista la piesa care cântă” (Setări > Listă) face la fiecare deschidere ce face
+                // „reveal” când lista e cerută anume pentru piesa curentă.
+                if (getIntent().getBooleanExtra("reveal", false) || prefs!!.getBoolean("backToTrack", false)) {
                     scrollToCurrent()
                 }
             } else if (page.startsWith("cat:")) {
@@ -2549,10 +2575,25 @@ open class MainActivity : Activity() {
     private fun showSheet(queue: Boolean) {
         openPage(if (queue) "queue" else "settings")
     }
-    private fun saveUi(queue: Boolean) {
-        var search: EditText? = findViewById(R.id.search)
-        var text: String = if (prefs!!.getBoolean("keepSearch", false) && search != null) search.getText().toString() else ""
-        prefs!!.edit().putString("ui", UiMemory(prefs!!.getInt("settingsTab", 0), if (queue) "queue" else "settings", text).pack()).apply()
+    // „Ține minte căutarea” (Setări > Listă): textul din căutarea Cozii se păstrează când închizi lista și
+    // se pune înapoi la redeschidere (vezi citirea lui „ui” la legarea căutării). Doar pagina Cozii îl
+    // scrie, ca fereastra principală, cu câmpul ei gol, să nu-l șteargă la ieșire. Se scrie doar dacă
+    // s-a schimbat, deci nu se adaugă scrieri pe disc la fiecare ieșire din aplicație.
+    private fun saveSearch() {
+        val store: SharedPreferences = prefs ?: return
+        if (!isPage() || !"queue".equals(pageName())) {
+            return
+        }
+        val search: EditText = findViewById<EditText>(R.id.search) ?: return
+        val text: String = if (store.getBoolean("keepSearch", false)) search.getText().toString() else ""
+        keepSearchText(store, text)
+    }
+    private fun keepSearchText(store: SharedPreferences, text: String) {
+        val memory: UiMemory = UiMemory.unpack(store.getString("ui", ""))
+        val next: UiMemory = UiMemory(memory.tab, memory.page, text)
+        if (next.search != memory.search) {
+            store.edit().putString("ui", next.pack()).apply()
+        }
     }
     private fun scrollToCurrent() {
         if (player == null) {
@@ -2811,7 +2852,7 @@ open class MainActivity : Activity() {
 } else if (which == 5) {
     player!!.sleep(0)
 } else if (which == 6) {
-    player!!.nextFavorite()
+    nextFavorite()
 } else if (which == 7) {
     timeMenu()
 } else if (which == 8) {
@@ -2883,7 +2924,7 @@ open class MainActivity : Activity() {
         }
         showNamed(getString(R.string.fav_menu), intArrayOf(R.string.next_fav, R.string.pick_favs, R.string.fav_picks, R.string.unfav_picks), { which -> 
     if (which == 0) {
-        player!!.nextFavorite()
+        nextFavorite()
     } else if (which == 1) {
     pickFavorites()
 } else if (which == 2) {

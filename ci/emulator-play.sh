@@ -10,6 +10,15 @@ AAB="$1"
 BUNDLETOOL="$2"
 ANTERIOR="${3:-}"
 PKG="app.halovyn.visualizer"
+# Căderea contează doar dacă procesul căzut e Halovyn (și procesul „:crash”): pe emulatoarele cu Google Play,
+# Google Play Services (com.google.android.gms.persistent) cade uneori singur, fără legătură cu aplicația, iar
+# testul pica degeaba. Pe lângă excepțiile Java se prind și căderile native ale aplicației (>>> pachet <<<).
+cadere() {
+  if grep -h -A2 "FATAL EXCEPTION" "$@" 2>/dev/null | grep -qE "Process: $PKG(:[a-z]+)?, PID"; then
+    return 0
+  fi
+  grep -qhE "HalovynCrash|>>> $PKG(:[a-z]+)? <<<" "$@" 2>/dev/null
+}
 OUT="ci/emulator-out/play"
 mkdir -p "$OUT"
 adb wait-for-device
@@ -149,7 +158,7 @@ deschide() {
     head -60 "$OUT/blocare-$eticheta.txt"
     adb shell "rm -f /data/data/$PKG/files/hang.txt" >/dev/null 2>&1 || true
     RAU=1
-  elif grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/crash-$eticheta.txt" "$OUT/logcat-$eticheta.txt"; then
+  elif cadere "$OUT/crash-$eticheta.txt" "$OUT/logcat-$eticheta.txt"; then
     echo "[$eticheta] Aplicația a căzut"
     grep -A40 -E "FATAL EXCEPTION|HalovynCrash" "$OUT/crash-$eticheta.txt" "$OUT/logcat-$eticheta.txt" | head -60
     RAU=1

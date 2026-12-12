@@ -3,6 +3,15 @@
 set -u
 APK="$1"
 PKG="app.halovyn.visualizer"
+# Căderea contează doar dacă procesul căzut e Halovyn (și procesul „:crash”): pe emulatoarele cu Google Play,
+# Google Play Services (com.google.android.gms.persistent) cade uneori singur, fără legătură cu aplicația, iar
+# testul pica degeaba. Pe lângă excepțiile Java se prind și căderile native ale aplicației (>>> pachet <<<).
+cadere() {
+  if grep -h -A2 "FATAL EXCEPTION" "$@" 2>/dev/null | grep -qE "Process: $PKG(:[a-z]+)?, PID"; then
+    return 0
+  fi
+  grep -qhE "HalovynCrash|>>> $PKG(:[a-z]+)? <<<" "$@" 2>/dev/null
+}
 OUT="ci/emulator-out"
 mkdir -p "$OUT"
 adb wait-for-device
@@ -224,7 +233,7 @@ adb shell run-as "$PKG" cat files/crash.txt > "$OUT/raport-aplicatie.txt" 2>/dev
 adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" > "$OUT/activitate.txt" || true
 cat "$OUT/activitate.txt"
 
-if grep -qE "FATAL EXCEPTION|HalovynCrash" "$OUT/logcat.txt" "$OUT/crash.txt" 2>/dev/null || grep -q CrashActivity "$OUT/activitate.txt" || [ -s "$OUT/raport-aplicatie.txt" ]; then
+if cadere "$OUT/logcat.txt" "$OUT/crash.txt" || grep -q CrashActivity "$OUT/activitate.txt" || [ -s "$OUT/raport-aplicatie.txt" ]; then
   echo "Aplicația a căzut:"
   grep -A40 -E "FATAL EXCEPTION|HalovynCrash" "$OUT/crash.txt" "$OUT/logcat.txt" 2>/dev/null | head -120
   cat "$OUT/raport-aplicatie.txt" 2>/dev/null | head -60

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scurtăturile care apar când ții apăsat pe iconița Halovyn (Android 7.1+; pe 7.0 sunt ignorate).
+     Le tratează MainActivity.takeShortcut, după legarea serviciului de redare. Textele sunt cele ale
+     butoanelor din ecranul principal, deci există deja în toate limbile aplicației. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="redare"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_play"
+        android:shortcutShortLabel="@string/play"
+        android:shortcutLongLabel="@string/play">
+        <intent
+            android:action="app.halovyn.visualizer.scurtatura.REDARE"
+            android:targetPackage="app.halovyn.visualizer"
+            android:targetClass="app.halovyn.visualizer.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="amesteca"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_shuffle"
+        android:shortcutShortLabel="@string/shuffle"
+        android:shortcutLongLabel="@string/shuffle">
+        <intent
+            android:action="app.halovyn.visualizer.scurtatura.AMESTECA"
+            android:targetPackage="app.halovyn.visualizer"
+            android:targetClass="app.halovyn.visualizer.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="lista"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_queue"
+        android:shortcutShortLabel="@string/queue"
+        android:shortcutLongLabel="@string/queue">
+        <intent
+            android:action="app.halovyn.visualizer.scurtatura.LISTA"
+            android:targetPackage="app.halovyn.visualizer"
+            android:targetClass="app.halovyn.visualizer.MainActivity" />
+    </shortcut>
+</shortcuts>

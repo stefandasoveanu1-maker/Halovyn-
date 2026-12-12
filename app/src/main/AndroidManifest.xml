@@ -75,6 +75,10 @@
             <meta-data
                 android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
                 android:resource="@xml/usb_audio" />
+            <!-- Scurtăturile de pe iconiță (ține apăsat): Redare, Amestecă, Listă. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
         <activity
             android:name=".PageActivity"

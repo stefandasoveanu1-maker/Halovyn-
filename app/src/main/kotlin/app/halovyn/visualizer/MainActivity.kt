@@ -117,6 +117,7 @@ open class MainActivity : Activity() {
                 reopenSaved()
             }
             render()
+            runShortcut()
             if (wantLibrary) {
                 wantLibrary = false
                 openLibrary()
@@ -462,6 +463,11 @@ open class MainActivity : Activity() {
             // Citit înaintea oricărei alte setări: dacă semnul e vechi, setările citite mai jos pot fi
             // vechi sau noi; dacă e nou, sunt sigur cele readuse din backup.
             shownRestore = prefs!!.getLong(PrefCarry.RESTORED, 0L)
+            // Scurtătura de pe iconiță se ține minte până la legarea serviciului (onStart). La o fereastră
+            // refăcută (savedInstanceState) sistemul dă din nou intenția veche, deci nu se repetă.
+            if (savedInstanceState == null) {
+                takeShortcut(getIntent())
+            }
             oem = OemPace.skin(android.os.Build.MANUFACTURER, android.os.Build.BRAND)
             miui = oem == OemPace.MIUI
             var manager: android.app.ActivityManager? = getSystemService(ACTIVITY_SERVICE) as? android.app.ActivityManager
@@ -1090,6 +1096,7 @@ open class MainActivity : Activity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        takeShortcut(intent)
         askUsb()
         fitPane()
     }
@@ -3824,6 +3831,52 @@ open class MainActivity : Activity() {
         }
         view.setAlpha(1f)
         paintChoice(id, on, true)
+    }
+    // Scurtătura de pe iconiță (ținută apăsat) care așteaptă legarea serviciului (vezi runShortcut).
+    private var pendingShortcut: String = ""
+    // Citește scurtătura din intenție o singură dată: acțiunea se scoate din intenție, ca revenirea din
+    // Recente, refacerea ferestrei sau un al doilea onNewIntent să n-o repete.
+    private fun takeShortcut(intent: Intent?) {
+        if (isPage() || intent == null) {
+            return
+        }
+        val action: String? = intent.getAction()
+        if (action == null || !action.startsWith(SHORTCUT_PREFIX)) {
+            return
+        }
+        val fromHistory: Boolean = (intent.getFlags() and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
+        try {
+            setIntent(Intent(intent).setAction(Intent.ACTION_MAIN))
+        } catch (ignored: RuntimeException) {
+        }
+        if (fromHistory) {
+            return
+        }
+        pendingShortcut = action
+        if (player != null) {
+            runShortcut()
+        }
+    }
+    private fun runShortcut() {
+        val action: String = pendingShortcut
+        pendingShortcut = ""
+        val playing: PlaybackService? = player
+        // Cât e deschis ghidul de început, scurtătura se ignoră: ghidul are întâietate.
+        if (action.isEmpty() || playing == null || wizardOpen || isFinishing() || prefs == null || !prefs!!.getBoolean("wizardDone", false)) {
+            return
+        }
+        try {
+            if (action == SHORTCUT_QUEUE) {
+                showSheet(true)
+                return
+            }
+            askNotes()
+            val mix: Boolean = action == SHORTCUT_SHUFFLE && !prefs!!.getBoolean(PrefKeys.LOCK_SHUFFLE, false)
+            if (!playing.playAsked(mix) && !micOn) {
+                openLibrary()
+            }
+        } catch (ignored: RuntimeException) {
+        }
     }
     private fun playOrPick() {
         askNotes()
@@ -6606,6 +6659,10 @@ open class MainActivity : Activity() {
         // Limba aplicației văzută ultima oară în Setările Android 13+ (vezi LangSync).
         private const val LANG_SYNCED = "langSystem"
         private const val SAVED_PAGE = "halovyn.page"
+        // Acțiunile scurtăturilor din res/xml/shortcuts.xml.
+        private const val SHORTCUT_PREFIX = "app.halovyn.visualizer.scurtatura."
+        private const val SHORTCUT_SHUFFLE = SHORTCUT_PREFIX + "AMESTECA"
+        private const val SHORTCUT_QUEUE = SHORTCUT_PREFIX + "LISTA"
         private const val SAVED_PAGES = "halovyn.pages"
         private const val PICK = 4
         private const val MIC = 5

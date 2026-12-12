@@ -1217,6 +1217,18 @@ open class MainActivity : Activity() {
                         return super.onKeyDown(keyCode, event)
                     }
                     undoOrder()
+                } else if (act == KeyShort.SLOWER || act == KeyShort.FASTER) {
+                    // O treaptă (0,05×) la fiecare apăsare, ca butoanele „−” / „+” din Setări > Viteză;
+                    // la 0,5× și la 2× tasta nu mai schimbă nimic.
+                    var now: Float = nowSpeed()
+                    var next: Int = SpeedSteps.nudge(SPEEDS, SpeedSteps.nearest(SPEEDS, now), now, if (act == KeyShort.SLOWER) -1 else 1)
+                    if (SPEEDS.isNotEmpty() && SPEEDS[next] != now) {
+                        pickSpeed(SPEEDS[next])
+                    }
+                } else if (act == KeyShort.NORMAL) {
+                    if (nowSpeed() != 1f) {
+                        pickSpeed(1f)
+                    }
                 }
                 return true
             }
@@ -1238,6 +1250,9 @@ open class MainActivity : Activity() {
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_fwd), KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.META_SHIFT_ON))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_back), KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_SHIFT_ON))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.undo_order), KeyEvent.KEYCODE_Z, KeyEvent.META_CTRL_ON))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed_down), KeyEvent.KEYCODE_LEFT_BRACKET, 0))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed_up), KeyEvent.KEYCODE_RIGHT_BRACKET, 0))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed) + " " + SpeedSteps.label(1f, getResources().getConfiguration().getLocales().get(0)), KeyEvent.KEYCODE_BACKSLASH, 0))
             data.add(android.view.KeyboardShortcutGroup(getString(R.string.key_group), keys))
         } catch (ignored: RuntimeException) {
         }

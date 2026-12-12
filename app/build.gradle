@@ -73,7 +73,11 @@ android {
     bundle {
         abi { enableSplit = true }
         density { enableSplit = true }
-        language { enableSplit = true }
+        // Limbile NU se împart: aplicația are alegerea limbii în interiorul ei (ghidul de început și
+        // butonul Limbă), iar Google Play instalează doar pachetele cu limbile telefonului. Cu limbile
+        // împărțite, cine alegea germana pe un telefon în engleză primea aplicația în română (textele
+        // de bază), fiindcă textele germane nu erau pe telefon. Toate limbile stau în APK-ul de bază.
+        language { enableSplit = false }
     }
 
     // Lint verifică doar apelurile care pot lipsi pe Android vechi (minSdk 24), fără bază de excepții:

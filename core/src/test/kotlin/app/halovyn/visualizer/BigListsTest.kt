@@ -31,6 +31,24 @@ object BigListsTest {
         check(!BigLists.setAside(false), "setarile vechi nu se redenumesc")
         check(BigLists.PLAYLISTS + BigLists.BAD == "playlists.json.bad", "numele copiei stricate")
 
+        // Adresele se găsesc și în JSON întreg (cu „\\/” cum îl scrie org.json), și în unul tăiat.
+        val whole = "{\"Rock\":{\"u\":[\"content:\\/\\/media\\/1\",\"file:\\/\\/\\/sdcard\\/\\u0219.mp3\"],\"n\":[\"Unu\",\"Doi \\\"2\\\"\"]}}"
+        val found = LinkedHashSet<String>()
+        BigLists.salvage(whole, found)
+        check(found.toList() == listOf("content://media/1", "file:///sdcard/\u0219.mp3"), "adrese din json intreg: " + found)
+        val cut = LinkedHashSet<String>()
+        BigLists.salvage("{\"u\":[\"content://a/1\",\"content://a/2\",\"conte", cut)
+        check(cut.toList() == listOf("content://a/1", "content://a/2"), "adrese din json taiat: " + cut)
+        val none = ArrayList<String>()
+        BigLists.salvage(null, none)
+        BigLists.salvage("", none)
+        BigLists.salvage("\"", none)
+        BigLists.salvage("\"\\", none)
+        BigLists.salvage("\"\\u12\"", none)
+        BigLists.salvage("[\"://x\",\"fara adresa\"]", none)
+        check(none.isEmpty(), "fara adrese: " + none)
+        check(BigLists.KEPT + BigLists.BAD == "kept.json.bad", "copia stricata a listei pastrate")
+
         if (failures.isNotEmpty()) {
             throw AssertionError(failures.joinToString("\n"))
         }

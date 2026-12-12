@@ -1759,44 +1759,20 @@ class PlaybackService : Service() {
                 }
                 // Firul addWork poate citi în timp ce saveWork mută listele în fișiere: citim întâi setările,
                 // apoi fișierele, și le păstrăm pe amândouă. Din setări se șterge doar după ce fișierul e pe
-                // disc, deci o listă găsită lipsă în setări e sigur în fișier.
+                // disc, deci o listă găsită lipsă în setări e sigur în fișier. Adresele se scot cu
+                // BigLists.salvage, care merge și pe un JSON stricat: înainte, un kept.json sau playlists.json
+                // stricat oprea de tot eliberarea, iar pe Android 7.0–10 sistemul ștergea singur permisiunile
+                // cele mai vechi, chiar ale pieselor din listă. Fișierele puse deoparte (.bad) se păstrează și ele.
                 try {
-                    val lists: String? = this.listString(BigLists.LISTS_KEY)
-                    val kept: String? = this.listString("kept")
-                    val listsFile: String? = this.readBig(BigLists.PLAYLISTS)
-                    val keptFile: String? = this.readBig(BigLists.KEPT)
-                    if (kept != null && kept.isNotEmpty()) {
-                        val array: JSONArray = JSONArray(kept)
-                        for (i in 0 until array.length()) {
-                            keep.add(array.optString(i, ""))
-                        }
+                    for (raw in arrayOf(this.listString(BigLists.LISTS_KEY), this.listString("kept"))) {
+                        BigLists.salvage(raw, keep)
                     }
-                    if (keptFile != null && keptFile.isNotEmpty()) {
-                        val array: JSONArray? = JSONObject(keptFile).optJSONArray("u")
-                        if (array != null) {
-                            for (i in 0 until array.length()) {
-                                keep.add(array.optString(i, ""))
-                            }
-                        }
-                    }
-                    for (raw in arrayOf(lists, listsFile)) {
-                        if (raw == null || raw.isEmpty()) {
-                            continue
-                        }
-                        val all: JSONObject = JSONObject(raw)
-                        val names = all.keys()
-                        while (names.hasNext()) {
-                            val one: JSONObject? = all.optJSONObject(names.next())
-                            val uris: JSONArray? = one?.optJSONArray("u")
-                            if (uris != null) {
-                                for (i in 0 until uris.length()) {
-                                    keep.add(uris.optString(i, ""))
-                                }
-                            }
-                        }
+                    for (name in arrayOf(BigLists.PLAYLISTS, BigLists.KEPT, BigLists.PLAYLISTS + BigLists.BAD, BigLists.KEPT + BigLists.BAD)) {
+                        BigLists.salvage(this.readBig(name), keep)
                     }
                 } catch (broken: Exception) {
-                    // Playlisturi sau listă păstrată ilizibile: nu riscăm să eliberăm ceva ce ar putea fi în ele.
+                    // Un fișier care există, dar nu se poate citi deloc (IOException, valoare de alt tip în
+                    // setări): nu riscăm să eliberăm ceva ce ar putea fi în el.
                     return
                 }
             }
@@ -3729,7 +3705,16 @@ class PlaybackService : Service() {
             var array: JSONArray
             var savedNames: JSONArray
             if (fromFile != null) {
-                var one: JSONObject = JSONObject(fromFile)
+                var one: JSONObject
+                try {
+                    one = JSONObject(fromFile)
+                } catch (broken: org.json.JSONException) {
+                    // Fișier stricat (oprire bruscă, card deteriorat): se pune deoparte ca kept.json.bad, ca la
+                    // playlisturi, înainte ca „Păstrează lista” să scrie peste el; adresele din el își păstrează
+                    // permisiunile (makeRoomForGrants citește și fișierele .bad).
+                    this.setAsideBig(BigLists.KEPT)
+                    throw broken
+                }
                 array = one.optJSONArray("u") ?: JSONArray()
                 savedNames = one.optJSONArray("n") ?: JSONArray()
             } else {

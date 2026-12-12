@@ -51,6 +51,81 @@ object BigLists {
         return fromFile
     }
 
+    /**
+     * Adresele de piese (orice text cu „://”) găsite în JSON-ul unei liste, chiar dacă fișierul e stricat
+     * (tăiat la o oprire bruscă, card de memorie deteriorat). Le folosește eliberarea permisiunilor vechi
+     * (makeRoomForGrants): înainte, o listă care nu se putea citi oprea eliberarea de tot, iar pe Android
+     * 7.0–10 (limita de 128) sistemul ștergea singur permisiunile cele mai vechi, chiar ale pieselor din
+     * listă. Se citesc doar textele dintre ghilimele încheiate; ultimul text, tăiat, se lasă deoparte.
+     * Fără expresii regulate (pe fișiere de câțiva MB ar putea umple stiva firului).
+     */
+    @JvmStatic fun salvage(raw: String?, into: MutableCollection<String>) {
+        if (raw == null) {
+            return
+        }
+        val size: Int = raw.length
+        val text = StringBuilder()
+        var i = 0
+        while (i < size) {
+            if (raw[i] != '"') {
+                i++
+                continue
+            }
+            text.setLength(0)
+            var j: Int = i + 1
+            var closed = false
+            while (j < size) {
+                val c: Char = raw[j]
+                if (c == '"') {
+                    closed = true
+                    break
+                }
+                if (c == '\\' && j + 1 < size) {
+                    val e: Char = raw[j + 1]
+                    if (e == 'u' && j + 5 < size) {
+                        val code: Int = hex(raw, j + 2)
+                        if (code >= 0) {
+                            text.append(code.toChar())
+                            j += 6
+                            continue
+                        }
+                    }
+                    text.append(when (e) {
+                        'n' -> '\n'
+                        't' -> '\t'
+                        'r' -> '\r'
+                        'b' -> '\b'
+                        'f' -> '\u000C'
+                        else -> e
+                    })
+                    j += 2
+                    continue
+                }
+                text.append(c)
+                j++
+            }
+            if (!closed) {
+                return
+            }
+            if (text.indexOf("://") > 0) {
+                into.add(text.toString())
+            }
+            i = j + 1
+        }
+    }
+
+    private fun hex(raw: String, from: Int): Int {
+        var value = 0
+        for (k in from until from + 4) {
+            val digit: Int = Character.digit(raw[k], 16)
+            if (digit < 0) {
+                return -1
+            }
+            value = value * 16 + digit
+        }
+        return value
+    }
+
     /** Citirea pe firul saveWork: fișierul (dacă există) are întâietate față de setările vechi. */
     @JvmStatic fun <T> pick(fromFile: T?, fromPrefs: () -> T?): T? {
         return fromFile ?: fromPrefs()

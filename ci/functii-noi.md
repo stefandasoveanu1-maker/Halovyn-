@@ -7,7 +7,7 @@ Ce s-a unit în main se scoate; ideile noi se adaugă la sfârșit. Fără recla
 servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
-- Scurtătura de tastatură „T” pentru temporizatorul de oprire (15 / 30 / 60 de minute și oprit, mesaj citit de TalkBack) — codul 96.
+- Scurtătura de tastatură „M” pentru a pune sau scoate steluța piesei curente (mesaj citit de TalkBack) — codul 96.
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
@@ -21,5 +21,5 @@ servicii de internet sau permisiuni sensibile noi.
 - Anulare în mai mulți pași pentru Listă (ultimele 3–5 schimbări: ștergeri, mutări, ordonări), ținute doar în memorie.
 - Exportul unui playlist salvat (nu doar al listei de acum) ca .m3u, direct din lista de playlisturi.
 - Import .m3u și ca playlist salvat (cu numele fișierului), nu doar în coadă.
-- Scurtătură de tastatură „M” pentru a pune piesa curentă la favorite, cu mesaj citit de TalkBack.
 - Afișarea scurtăturilor de tastatură într-o foaie de ajutor din aplicație (nu doar în lista de sistem Meta+/, care lipsește la unii producători).
+- Scurtătura „Shift+M” pentru „Următoarea favorită” (sare direct la piesa următoare cu steluță).

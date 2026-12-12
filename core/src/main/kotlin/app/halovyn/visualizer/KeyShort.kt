@@ -15,6 +15,8 @@ package app.halovyn.visualizer
  * - T: temporizatorul de oprire trece prin 15 / 30 / 60 de minute și oprit (o singură dată la o
  *   apăsare; ținută apăsată nu sare prin toate treptele).
  *   Contează tasta fizică, nu litera: pe tastatura românească aceleași taste scriu „ă”, „î” și „â”.
+ * - M: pune sau scoate steluța (favorita) piesei curente (o singură dată la o apăsare; ținută
+ *   apăsată nu o pune și o scoate de zeci de ori pe secundă).
  *
  * Săgețile simple rămân pentru mutarea între butoane. Valorile sunt cele din android.view.KeyEvent.
  */
@@ -30,6 +32,7 @@ object KeyShort {
     const val FASTER: Int = 8
     const val NORMAL: Int = 9
     const val SLEEP: Int = 10
+    const val FAVORITE: Int = 11
 
     const val SPACE: Int = 62
     const val LEFT: Int = 21
@@ -39,6 +42,7 @@ object KeyShort {
     const val RIGHT_BRACKET: Int = 72
     const val BACKSLASH: Int = 73
     const val T: Int = 48
+    const val M: Int = 41
 
     /** Treptele temporizatorului prin care trece tasta T, în minute. */
     private val SLEEP_STEPS: IntArray = intArrayOf(15, 30, 60)
@@ -74,6 +78,10 @@ object KeyShort {
         if (code == T) {
             // Doar fără modificatori: Shift+T, Ctrl+T sau Alt+T rămân ale sistemului și ale altor aplicații.
             return if (held == 0 && repeat == 0) SLEEP else NONE
+        }
+        if (code == M) {
+            // Doar fără modificatori: Ctrl+M, Shift+M sau Alt+M rămân ale sistemului și ale altor aplicații.
+            return if (held == 0 && repeat == 0) FAVORITE else NONE
         }
         if (code != LEFT && code != RIGHT) {
             return NONE

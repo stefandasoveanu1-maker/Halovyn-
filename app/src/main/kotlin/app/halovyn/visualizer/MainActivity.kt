@@ -1430,6 +1430,15 @@ open class MainActivity : Activity() {
         player!!.setRepeat((player!!.repeatMode() + 1) % 3)
     }
 })
+        // Butonul de viteză de lângă Amestec / Repetare: fiecare atingere trece la 0,75× / 1× / 1,25× /
+        // 1,5× / 2×, iar ținut apăsat revine la 1×. Pasul fin (0,05×) rămâne în Setări > Viteză.
+        tap(R.id.speed_chip, { v -> pickSpeed(SpeedSteps.cycle(nowSpeed())) })
+        findViewById<View>(R.id.speed_chip)?.setOnLongClickListener({ v ->
+            if (!isFinishing() && !isDestroyed() && !wizardOpen && nowSpeed() != 1f) {
+                pickSpeed(1f)
+            }
+            true
+        })
         tap(R.id.sleep_15, { v -> armSleep(15) })
         tap(R.id.sleep_30, { v -> armSleep(30) })
         tap(R.id.sleep_60, { v -> armSleep(60) })
@@ -3577,6 +3586,8 @@ open class MainActivity : Activity() {
             labels[i] = SpeedSteps.label(SPEEDS[i], locale)
         }
         var selected: Int = SpeedSteps.nearest(SPEEDS, prefs!!.getFloat("speed", 1f))
+        paintSpeed(SPEEDS[selected])
+        speedSpinner = null
         val row: LinearLayout? = findViewById(R.id.speeds)
         val nudges: Array<Button?> = arrayOfNulls<Button>(2)
         val spinner: Spinner? = fillSpinner(row, labels, selected, { index -> 
@@ -3586,11 +3597,13 @@ open class MainActivity : Activity() {
             player!!.setSpeed(SPEEDS[index])
         }
         paintNudges(nudges, labels, index)
+        paintSpeed(SPEEDS[index])
     }
 })
         if (row == null || spinner == null || spinner.getParent() !== row) {
             return
         }
+        speedSpinner = spinner
         // Butoanele „−” și „+” mută viteza cu o treaptă (0,05×) fără să deschidă lista; ținute apăsat,
         // readuc 1×. Schimbarea trece prin listă (setSelection), deci se salvează și se aplică la fel.
         var at: Int = row.indexOfChild(spinner)
@@ -3642,6 +3655,56 @@ open class MainActivity : Activity() {
             for (button in nudges) {
                 button?.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE)
             }
+        }
+    }
+    // Lista vitezelor din Setări, ținută ca butonul de pe ecranul principal s-o mute pe aceeași treaptă.
+    private var speedSpinner: Spinner? = null
+    // Viteza arătată acum pe butonul de pe ecranul principal (NaN până la prima pictare).
+    private var speedShown: Float = Float.NaN
+    private fun nowSpeed(): Float {
+        return SpeedSteps.safe(if (player != null) player!!.speed() else (prefs?.getFloat("speed", 1f) ?: 1f))
+    }
+    // Aplică viteza aleasă din butonul de pe ecranul principal: se salvează, se aplică la redare și se
+    // mută și lista din Setări (care, la rândul ei, ar aplica aceeași viteză, fără alt efect).
+    private fun pickSpeed(value: Float) {
+        var speed: Float = SpeedSteps.safe(value)
+        prefs?.edit()?.putFloat("speed", speed)?.apply()
+        if (player != null) {
+            player!!.setSpeed(speed)
+        }
+        var spinner: Spinner? = speedSpinner
+        var index: Int = SpeedSteps.nearest(SPEEDS, speed)
+        if (spinner != null && spinner.getSelectedItemPosition() != index) {
+            spinner.setSelection(index)
+        }
+        paintSpeed(speed)
+    }
+    // Eticheta butonului („1,25×” în limba aleasă), aprins când viteza nu e 1×; TalkBack spune
+    // „Viteză” cu viteza de acum și indiciul pentru apăsarea lungă.
+    private fun paintSpeed(value: Float) {
+        var button: Button = findViewById(R.id.speed_chip) ?: return
+        var speed: Float = SpeedSteps.safe(value)
+        if (speed == speedShown) {
+            return
+        }
+        var first: Boolean = speedShown.isNaN()
+        speedShown = speed
+        var locale: Locale? = try {
+            getResources().getConfiguration().getLocales().get(0)
+        } catch (ignored: RuntimeException) {
+            null
+        }
+        var label: String = SpeedSteps.label(speed, locale)
+        button.setText(label)
+        paintChoice(R.id.speed_chip, speed != 1f, false)
+        var name: String = getString(R.string.speed)
+        if (Build.VERSION.SDK_INT < 30) {
+            name = name + ", " + label
+        }
+        speak(button, name, label, getString(R.string.speed_hold))
+        if (first && Build.VERSION.SDK_INT < 30) {
+            // Regiunea „live” se pune după prima pictare, ca deschiderea ecranului să nu anunțe nimic.
+            button.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE)
         }
     }
     // Starea butoanelor de viteză: „−” se stinge la 0,5×, „+” la 2×, iar TalkBack spune viteza nouă
@@ -4529,6 +4592,7 @@ open class MainActivity : Activity() {
             }
             paintHalt()
             paintUndoOrder()
+            paintSpeed(player!!.speed())
             if (playing) {
                 askCapture()
             }

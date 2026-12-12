@@ -65,6 +65,24 @@ object SpeedSteps {
         return Math.max(0, Math.min(steps.size - 1, from + step))
     }
 
+    /** Vitezele prin care trece butonul de pe ecranul principal, la fiecare atingere. */
+    private val QUICK: FloatArray = floatArrayOf(0.75f, 1f, 1.25f, 1.5f, 2f)
+
+    /**
+     * Viteza următoare a butonului de pe ecranul principal: prima din 0,75× / 1× / 1,25× / 1,5× / 2×
+     * mai mare decât viteza de acum, iar după 2× revine la 0,75×. O viteză aleasă în Setări între
+     * trepte (de exemplu 1,1×) trece la următoarea treaptă (1,25×); una stricată pleacă de la 1×.
+     */
+    @JvmStatic fun cycle(value: Float): Float {
+        val now = safe(value)
+        for (quick in QUICK) {
+            if (quick > now + 0.001f) {
+                return quick
+            }
+        }
+        return QUICK[0]
+    }
+
     /** Eticheta treptei în limba aleasă: „1×”, „1,5×”, „0,95×” (cu virgulă sau punct, după limbă). */
     @JvmStatic fun label(value: Float, locale: Locale?): String {
         val format: NumberFormat = try {

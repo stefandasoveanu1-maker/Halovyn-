@@ -382,6 +382,10 @@ class PlaybackService : Service() {
     private val faults = FaultLog()
     // Devine true când utilizatorul golește lista de erori sau apare una nouă înainte de citirea de pe disc.
     private var faultsTouched = false
+    // Numărul ultimei salvări cerute (doar pe firul principal) și al celei scrise pe disc (sub faultLock).
+    private var faultSeq: Long = 0L
+    private var faultWritten: Long = 0L
+    private val faultLock = Any()
     private var shownTitle = ""
     private var shownPlaying: Boolean = false
     private var channelReady: Boolean = false
@@ -1058,13 +1062,52 @@ class PlaybackService : Service() {
         } catch (ignored: RuntimeException) {
         }
     }
+    // Jurnalul de erori se schimbă doar pe firul principal, dar se scrie pe firul saveWork: o serie de piese
+    // ilizibile sărite una după alta (card SD scos, fișiere din Google Drive fără rețea) dădea câte o scriere
+    // pe disc pe firul principal pentru fiecare piesă, iar pe eMMC lent (telefoane pe 32 de biți, Android Go)
+    // asta sacada interfața. Pe același fir rulează și citirea jurnalului la pornire, deci scrierea vine
+    // mereu după ea și nu se mai citește un fișier scris pe jumătate.
     private fun saveFaultFile() {
-        var file: java.io.File = java.io.File(this.getFilesDir(), "fault.log")
+        val packed: String = this.faults.pack()
+        val seq: Long = ++this.faultSeq
         try {
-        java.io.FileOutputStream(file, false)?.use { out ->
-                out.write(this.faults.pack().toByteArray(java.nio.charset.StandardCharsets.UTF_8))
+            this.saveWork.execute({ this.writeFaultFile(seq, packed) })
+        } catch (ignored: Throwable) {
+            // Serviciul se închide (RejectedExecutionException) sau firul n-a putut porni (memorie puțină):
+            // jurnalul are cel mult 4 rânduri, deci scrierea aici e scurtă.
+            this.writeFaultFile(seq, packed)
         }
-        } catch (ignored: Exception) {
+    }
+    // Întâi în fault.log.tmp, apoi redenumit: la o oprire bruscă rămâne jurnalul vechi sau cel nou.
+    // Numărul de ordine oprește o copie mai veche, rămasă în coada firului, să scrie peste una mai nouă.
+    private fun writeFaultFile(seq: Long, packed: String) {
+        synchronized(this.faultLock) {
+            if (seq <= this.faultWritten) {
+                return
+            }
+            this.faultWritten = seq
+            var dir: java.io.File = this.getFilesDir()
+            var tmp: java.io.File = java.io.File(dir, "fault.log.tmp")
+            var file: java.io.File = java.io.File(dir, "fault.log")
+            try {
+                var raw: ByteArray = packed.toByteArray(java.nio.charset.StandardCharsets.UTF_8)
+                java.io.FileOutputStream(tmp, false).use { out ->
+                        out.write(raw)
+                        syncQuiet(out)
+                }
+                if (!tmp.renameTo(file)) {
+                    java.io.FileOutputStream(file, false).use { out ->
+                            out.write(raw)
+                    }
+                    tmp.delete()
+                }
+            } catch (ignored: Exception) {
+                try {
+                    tmp.delete()
+                } catch (alsoIgnored: RuntimeException) {
+                }
+            } catch (ignored: OutOfMemoryError) {
+            }
         }
     }
     private fun rememberFault() {

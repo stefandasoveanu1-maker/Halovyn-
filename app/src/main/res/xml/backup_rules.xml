@@ -17,6 +17,7 @@
     <exclude domain="file" path="crash.txt" />
     <exclude domain="file" path="hang.txt" />
     <exclude domain="file" path="fault.log" />
+    <exclude domain="file" path="fault.log.tmp" />
     <exclude domain="file" path="songs/" />
     <!-- Playlisturile și lista păstrată (adrese valabile doar pe acest telefon). -->
     <exclude domain="file" path="lists/" />

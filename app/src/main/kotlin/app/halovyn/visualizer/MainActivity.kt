@@ -439,6 +439,10 @@ open class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         keepSaved(savedInstanceState)
+        var retry: String? = savedInstanceState?.getString(SAVED_IMPORT)
+        if (retry != null && !retry.isEmpty()) {
+            retryImport = Uri.parse(retry)
+        }
         var system: Configuration? = baseConfig
         if (system != null) {
             TongueConfig.probe(this, system)
@@ -926,6 +930,12 @@ open class MainActivity : Activity() {
      */
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        // Pe telefoanele cu memorie puțină sistemul poate închide procesul cât e deschis dialogul de
+        // permisiune; fără asta, după „Permite” importul .m3u nu se mai relua.
+        var retry: Uri? = retryImport
+        if (retry != null) {
+            outState.putString(SAVED_IMPORT, retry.toString())
+        }
         if (isPage() || wizardOpen) {
             return
         }
@@ -1240,6 +1250,18 @@ open class MainActivity : Activity() {
                     if (nowSpeed() != 1f) {
                         pickSpeed(1f)
                     }
+                } else if (act == KeyShort.SLEEP) {
+                    // Treapta următoare a temporizatorului; un temporizator expirat contează ca oprit.
+                    var running: Int = if (player!!.sleepLeft() > 0) player!!.sleepMinutes() else 0
+                    var next: Int = KeyShort.nextSleep(running)
+                    armSleep(next)
+                    // Lista „Temporizator” din Setări, dacă e deschisă, arată treapta nouă.
+                    if (findViewById<View>(R.id.sleeps) != null) {
+                        buildSleep()
+                    }
+                    // Mesajul scurt e citit și de TalkBack, deci se aude ce treaptă s-a ales.
+                    var left: Int = player!!.sleepLeft()
+                    Toast.makeText(this, if (next > 0 && left > 0) getString(R.string.sleep_left, left) else getString(R.string.toggle_off, getString(R.string.time_menu)), Toast.LENGTH_SHORT).show()
                 }
                 return true
             }
@@ -1264,6 +1286,7 @@ open class MainActivity : Activity() {
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed_down), KeyEvent.KEYCODE_LEFT_BRACKET, 0))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed_up), KeyEvent.KEYCODE_RIGHT_BRACKET, 0))
             keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed) + " " + SpeedSteps.label(1f, getResources().getConfiguration().getLocales().get(0)), KeyEvent.KEYCODE_BACKSLASH, 0))
+            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.time_menu), KeyEvent.KEYCODE_T, 0))
             data.add(android.view.KeyboardShortcutGroup(getString(R.string.key_group), keys))
         } catch (ignored: RuntimeException) {
         }
@@ -6979,6 +7002,7 @@ open class MainActivity : Activity() {
         private const val SHORTCUT_SHUFFLE = SHORTCUT_PREFIX + "AMESTECA"
         private const val SHORTCUT_QUEUE = SHORTCUT_PREFIX + "LISTA"
         private const val SAVED_PAGES = "halovyn.pages"
+        private const val SAVED_IMPORT = "halovyn.retryImport"
         private const val PICK = 4
         private const val MIC = 5
         private const val NOTES = 6

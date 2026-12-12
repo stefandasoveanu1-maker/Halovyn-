@@ -205,10 +205,15 @@
     <string name="pl_save">பிளேலிஸ்ட்டை சேமிக்கவும்</string>
     <string name="pl_open">பிளேலிஸ்ட்டைத் திற</string>
     <string name="pl_delete">பிளேலிஸ்ட்டை நீக்கு</string>
+    <string name="pl_export">பட்டியலை ஏற்றுமதி செய் (.m3u)</string>
+    <string name="pl_import">பிளேலிஸ்ட்டை இறக்குமதி செய் (.m3u)</string>
     <string name="pl_name">பெயர்</string>
     <string name="pl_saved">பிளேலிஸ்ட் சேமிக்கப்பட்டது</string>
     <string name="pl_saved_part">பிளேலிஸ்ட் சேமிக்கப்பட்டது: %2$d இல் %1$d பாடல்கள்</string>
     <string name="pl_opened">%1$d டிராக்குகள் சேர்க்கப்பட்டது. பிளேபேக் தானாகவே தொடங்குவதில்லை.</string>
+    <string name="pl_exported">%1$d பாடல்கள் ஏற்றுமதி செய்யப்பட்டன.</string>
+    <string name="pl_imported">%1$d பாடல்கள் சேர்க்கப்பட்டன. %2$d ஃபோனில் கிடைக்கவில்லை.</string>
+    <string name="file_failed">கோப்பைப் படிக்கவோ எழுதவோ முடியவில்லை.</string>
     <string name="pl_removed">பிளேலிஸ்ட் நீக்கப்பட்டது</string>
     <string name="pl_empty">பிளேலிஸ்ட்கள் இல்லை</string>
     <string name="pl_limit">ஏற்கனவே 12 பிளேலிஸ்ட்கள் உள்ளன</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">தற்போதைய பட்டியலை ஒரு பெயரில் சேமிக்கிறது.</string>
     <string name="d_pl_open">சேமித்த பட்டியலில் இருந்து ட்ராக்குகளை வரிசையில் வைக்கிறது.</string>
     <string name="d_pl_delete">சேமித்த பட்டியலை நீக்குகிறது. பாடல்கள் போனில் இருக்கும்.</string>
+    <string name="d_pl_export">தற்போதைய பட்டியலை வேறு பிளேயருக்காக அல்லது காப்புப்பிரதியாக .m3u கோப்பில் சேமிக்கும்.</string>
+    <string name="d_pl_import">.m3u அல்லது .m3u8 கோப்பிலுள்ள பாடல்களை வரிசையில் சேர்க்கும்.</string>
     <string name="d_fault_clear">தொடங்காத பாதைக்கான அறிவிப்பை அழிக்கிறது.</string>
     <string name="d_fault_drop">தொடங்காத தடங்களை பட்டியலிலிருந்து நீக்குகிறது.</string>
     <string name="d_fault_log">தடங்கள் ஏன் தொடங்கவில்லை என்பதைக் காட்டுகிறது.</string>

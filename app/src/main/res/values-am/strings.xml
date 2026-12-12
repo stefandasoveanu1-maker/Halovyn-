@@ -205,10 +205,15 @@
     <string name="pl_save">አጫዋች ዝርዝር ያስቀምጡ</string>
     <string name="pl_open">አጫዋች ዝርዝር ክፈት</string>
     <string name="pl_delete">አጫዋች ዝርዝር ሰርዝ</string>
+    <string name="pl_export">ዝርዝር ላክ (.m3u)</string>
+    <string name="pl_import">የአጫዋች ዝርዝር አስገባ (.m3u)</string>
     <string name="pl_name">ስም</string>
     <string name="pl_saved">አጫዋች ዝርዝር ተቀምጧል</string>
     <string name="pl_saved_part">አጫዋች ዝርዝር ተቀምጧል፦ %1$d ከ%2$d ትራኮች</string>
     <string name="pl_opened">%1$d ትራኮች ታክለዋል። መልሶ ማጫወት በራሱ አይጀምርም።</string>
+    <string name="pl_exported">%1$d ትራኮች ተልከዋል።</string>
+    <string name="pl_imported">%1$d ትራኮች ታክለዋል። %2$d በስልኩ ላይ አልተገኙም።</string>
+    <string name="file_failed">ፋይሉ ሊነበብ ወይም ሊጻፍ አልቻለም።</string>
     <string name="pl_removed">አጫዋች ዝርዝር ተሰርዟል።</string>
     <string name="pl_empty">አጫዋች ዝርዝሮች የሉም</string>
     <string name="pl_limit">ቀድሞውኑ 12 አጫዋች ዝርዝሮች አሉ።</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">የአሁኑን ዝርዝር በስም ያስቀምጣል።</string>
     <string name="d_pl_open">ትራኮቹን ከተቀመጡ ዝርዝር ውስጥ ወደ ወረፋው ያስቀምጣቸዋል.</string>
     <string name="d_pl_delete">የተቀመጠ ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
+    <string name="d_pl_export">የአሁኑን ዝርዝር በ.m3u ፋይል ያስቀምጣል፣ ለሌላ ማጫወቻ ወይም እንደ ምትኬ።</string>
+    <string name="d_pl_import">ከ.m3u ወይም .m3u8 ፋይል ያሉ ትራኮችን ወደ ወረፋው ያክላል።</string>
     <string name="d_fault_clear">ትራክ ላልጀመረው ማስታወቂያ ያጸዳል።</string>
     <string name="d_fault_drop">ያልተጀመሩትን ትራኮች ከዝርዝሩ ያስወግዳል።</string>
     <string name="d_fault_log">ትራኮቹ ለምን እንዳልጀመሩ ያሳያል።</string>

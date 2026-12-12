@@ -205,10 +205,15 @@
     <string name="pl_save">Afspeellijst opslaan</string>
     <string name="pl_open">Afspeellijst openen</string>
     <string name="pl_delete">Speellijst verwijderen</string>
+    <string name="pl_export">Lijst exporteren (.m3u)</string>
+    <string name="pl_import">Afspeellijst importeren (.m3u)</string>
     <string name="pl_name">Naam</string>
     <string name="pl_saved">Afspeellijst opgeslagen</string>
     <string name="pl_saved_part">Afspeellijst opgeslagen: %1$d van %2$d nummers</string>
     <string name="pl_opened">%1$d-tracks toegevoegd. Het afspelen start niet vanzelf.</string>
+    <string name="pl_exported">%1$d nummers geëxporteerd.</string>
+    <string name="pl_imported">%1$d nummers toegevoegd. %2$d niet gevonden op de telefoon.</string>
+    <string name="file_failed">Het bestand kon niet worden gelezen of geschreven.</string>
     <string name="pl_removed">Afspeellijst verwijderd</string>
     <string name="pl_empty">Geen afspeellijsten</string>
     <string name="pl_limit">Er zijn al 12 afspeellijsten</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Slaat de huidige lijst op onder een naam.</string>
     <string name="d_pl_open">Zet de nummers uit een opgeslagen lijst in de wachtrij.</string>
     <string name="d_pl_delete">Verwijdert een opgeslagen lijst. De nummers blijven op de telefoon.</string>
+    <string name="d_pl_export">Slaat de huidige lijst op als .m3u-bestand, voor een andere speler of als back-up.</string>
+    <string name="d_pl_import">Voegt de nummers uit een .m3u- of .m3u8-bestand toe aan de wachtrij.</string>
     <string name="d_fault_clear">Wist de melding voor het nummer dat niet is gestart.</string>
     <string name="d_fault_drop">Verwijdert uit de lijst de nummers die niet zijn gestart.</string>
     <string name="d_fault_log">Laat zien waarom de nummers niet zijn gestart.</string>

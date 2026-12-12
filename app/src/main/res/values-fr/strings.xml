@@ -205,10 +205,15 @@
     <string name="pl_save">Enregistrer la liste de lecture</string>
     <string name="pl_open">Ouvrir la liste de lecture</string>
     <string name="pl_delete">Supprimer la liste de lecture</string>
+    <string name="pl_export">Exporter la liste (.m3u)</string>
+    <string name="pl_import">Importer une playlist (.m3u)</string>
     <string name="pl_name">Nom</string>
     <string name="pl_saved">Liste de lecture enregistrée</string>
     <string name="pl_saved_part">Playlist enregistrée : %1$d titres sur %2$d</string>
     <string name="pl_opened">Ajout des pistes %1$d. La lecture ne démarre pas d\'elle-même.</string>
+    <string name="pl_exported">%1$d titres exportés.</string>
+    <string name="pl_imported">%1$d titres ajoutés. %2$d introuvables sur le téléphone.</string>
+    <string name="file_failed">Impossible de lire ou d\'écrire le fichier.</string>
     <string name="pl_removed">Liste de lecture supprimée</string>
     <string name="pl_empty">Aucune liste de lecture</string>
     <string name="pl_limit">Il y a déjà 12 playlists</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Enregistre la liste actuelle sous un nom.</string>
     <string name="d_pl_open">Place les pistes d\'une liste enregistrée dans la file d\'attente.</string>
     <string name="d_pl_delete">Supprime une liste enregistrée. Les chansons restent au téléphone.</string>
+    <string name="d_pl_export">Enregistre la liste actuelle dans un fichier .m3u, pour un autre lecteur ou comme sauvegarde.</string>
+    <string name="d_pl_import">Ajoute à la file les titres d\'un fichier .m3u ou .m3u8.</string>
     <string name="d_fault_clear">Efface l’avis pour la piste qui n’a pas démarré.</string>
     <string name="d_fault_drop">Supprime de la liste les pistes qui n\'ont pas démarré.</string>
     <string name="d_fault_log">Montre pourquoi les pistes n\'ont pas démarré.</string>

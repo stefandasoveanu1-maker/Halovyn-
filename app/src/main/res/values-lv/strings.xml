@@ -205,10 +205,15 @@
     <string name="pl_save">Saglabāt atskaņošanas sarakstu</string>
     <string name="pl_open">Atvērt atskaņošanas sarakstu</string>
     <string name="pl_delete">Dzēst atskaņošanas sarakstu</string>
+    <string name="pl_export">Eksportēt sarakstu (.m3u)</string>
+    <string name="pl_import">Importēt atskaņošanas sarakstu (.m3u)</string>
     <string name="pl_name">Vārds</string>
     <string name="pl_saved">Atskaņošanas saraksts saglabāts</string>
     <string name="pl_saved_part">Atskaņošanas saraksts saglabāts: %1$d no %2$d dziesmām</string>
     <string name="pl_opened">Pievienotas %1$d dziesmas. Atskaņošana nesākas pati no sevis.</string>
+    <string name="pl_exported">Eksportētas dziesmas: %1$d.</string>
+    <string name="pl_imported">Pievienotas dziesmas: %1$d. Tālrunī netika atrastas: %2$d.</string>
+    <string name="file_failed">Failu neizdevās nolasīt vai ierakstīt.</string>
     <string name="pl_removed">Atskaņošanas saraksts ir izdzēsts</string>
     <string name="pl_empty">Nav atskaņošanas sarakstu</string>
     <string name="pl_limit">Ir jau 12 atskaņošanas saraksti</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Saglabā pašreizējo sarakstu ar nosaukumu.</string>
     <string name="d_pl_open">Ievieto ierakstus no saglabātā saraksta rindā.</string>
     <string name="d_pl_delete">Izdzēš saglabāto sarakstu. Dziesmas paliek telefonā.</string>
+    <string name="d_pl_export">Saglabā pašreizējo sarakstu .m3u failā citam atskaņotājam vai kā rezerves kopiju.</string>
+    <string name="d_pl_import">Pievieno rindai dziesmas no .m3u vai .m3u8 faila.</string>
     <string name="d_fault_clear">Notīra paziņojumu par trasi, kas nesākta.</string>
     <string name="d_fault_drop">Noņem no saraksta dziesmas, kas nesākās.</string>
     <string name="d_fault_log">Parāda, kāpēc trases nesākās.</string>

@@ -205,10 +205,15 @@
     <string name="pl_save">บันทึกเพลย์ลิสต์</string>
     <string name="pl_open">เปิดเพลย์ลิสต์</string>
     <string name="pl_delete">ลบเพลย์ลิสต์</string>
+    <string name="pl_export">ส่งออกรายการ (.m3u)</string>
+    <string name="pl_import">นำเข้าเพลย์ลิสต์ (.m3u)</string>
     <string name="pl_name">ชื่อ</string>
     <string name="pl_saved">บันทึกเพลย์ลิสต์แล้ว</string>
     <string name="pl_saved_part">บันทึกเพลย์ลิสต์แล้ว: %1$d จาก %2$d เพลง</string>
     <string name="pl_opened">เพิ่มแทร็ก %1$d การเล่นไม่ได้เริ่มด้วยตัวเอง</string>
+    <string name="pl_exported">ส่งออกแล้ว %1$d เพลง</string>
+    <string name="pl_imported">เพิ่มแล้ว %1$d เพลง ไม่พบ %2$d เพลงในโทรศัพท์</string>
+    <string name="file_failed">ไม่สามารถอ่านหรือเขียนไฟล์ได้</string>
     <string name="pl_removed">ลบเพลย์ลิสต์แล้ว</string>
     <string name="pl_empty">ไม่มีเพลย์ลิสต์</string>
     <string name="pl_limit">มี 12 เพลย์ลิสต์แล้ว</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">บันทึกรายการปัจจุบันภายใต้ชื่อ</string>
     <string name="d_pl_open">นำแทร็กจากรายการที่บันทึกไว้ไปไว้ในคิว</string>
     <string name="d_pl_delete">ลบรายการที่บันทึกไว้ เพลงยังคงอยู่ในโทรศัพท์</string>
+    <string name="d_pl_export">บันทึกรายการปัจจุบันเป็นไฟล์ .m3u สำหรับเครื่องเล่นอื่นหรือเป็นข้อมูลสำรอง</string>
+    <string name="d_pl_import">เพิ่มเพลงจากไฟล์ .m3u หรือ .m3u8 ลงในคิว</string>
     <string name="d_fault_clear">ล้างการแจ้งเตือนสำหรับแทร็กที่ยังไม่ได้เริ่ม</string>
     <string name="d_fault_drop">ลบแทร็กที่ยังไม่ได้เริ่มออกจากรายการ</string>
     <string name="d_fault_log">แสดงว่าเหตุใดแทร็กจึงไม่เริ่ม</string>

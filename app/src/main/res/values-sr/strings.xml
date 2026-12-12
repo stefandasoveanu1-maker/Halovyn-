@@ -205,10 +205,15 @@
     <string name="pl_save">Сачувај листу песама</string>
     <string name="pl_open">Отвори плејлисту</string>
     <string name="pl_delete">Избриши плејлисту</string>
+    <string name="pl_export">Извези списак (.m3u)</string>
+    <string name="pl_import">Увези плејлисту (.m3u)</string>
     <string name="pl_name">Име</string>
     <string name="pl_saved">Плејлиста је сачувана</string>
     <string name="pl_saved_part">Плејлиста сачувана: %1$d од %2$d песама</string>
     <string name="pl_opened">Added %1$d tracks. Playback does not start by itself.</string>
+    <string name="pl_exported">Извезено песама: %1$d.</string>
+    <string name="pl_imported">Додато песама: %1$d. Није пронађено на телефону: %2$d.</string>
+    <string name="file_failed">Датотека није могла да се прочита или упише.</string>
     <string name="pl_removed">Плејлиста је избрисана</string>
     <string name="pl_empty">Нема плејлиста</string>
     <string name="pl_limit">Већ постоји 12 плејлиста</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Чува тренутну листу под именом.</string>
     <string name="d_pl_open">Ставља нумере са сачуване листе у ред чекања.</string>
     <string name="d_pl_delete">Брише сачувану листу. Песме остају на телефону.</string>
+    <string name="d_pl_export">Чува тренутни списак у .m3u датотеку, за други плејер или као резервну копију.</string>
+    <string name="d_pl_import">Додаје у ред песме из .m3u или .m3u8 датотеке.</string>
     <string name="d_fault_clear">Брише обавештење за нумеру која није почела.</string>
     <string name="d_fault_drop">Уклања са листе нумере које нису започеле.</string>
     <string name="d_fault_log">Показује зашто стазе нису почеле.</string>

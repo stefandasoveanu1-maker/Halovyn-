@@ -205,10 +205,15 @@
     <string name="pl_save">ప్లేజాబితాను సేవ్ చేయండి</string>
     <string name="pl_open">ప్లేజాబితాను తెరవండి</string>
     <string name="pl_delete">ప్లేజాబితాను తొలగించండి</string>
+    <string name="pl_export">జాబితాను ఎగుమతి చేయి (.m3u)</string>
+    <string name="pl_import">ప్లేలిస్ట్‌ను దిగుమతి చేయి (.m3u)</string>
     <string name="pl_name">పేరు</string>
     <string name="pl_saved">ప్లేజాబితా సేవ్ చేయబడింది</string>
     <string name="pl_saved_part">ప్లేలిస్ట్ సేవ్ చేయబడింది: %2$d లో %1$d పాటలు</string>
     <string name="pl_opened">%1$d ట్రాక్‌లు జోడించబడ్డాయి. ప్లేబ్యాక్ స్వయంగా ప్రారంభం కాదు.</string>
+    <string name="pl_exported">%1$d ట్రాక్‌లు ఎగుమతి అయ్యాయి.</string>
+    <string name="pl_imported">%1$d ట్రాక్‌లు జోడించబడ్డాయి. %2$d ఫోన్‌లో కనిపించలేదు.</string>
+    <string name="file_failed">ఫైల్‌ను చదవడం లేదా రాయడం సాధ్యం కాలేదు.</string>
     <string name="pl_removed">ప్లేజాబితా తొలగించబడింది</string>
     <string name="pl_empty">ప్లేజాబితాలు లేవు</string>
     <string name="pl_limit">ఇప్పటికే 12 ప్లేజాబితాలు ఉన్నాయి</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">ప్రస్తుత జాబితాను పేరుతో సేవ్ చేస్తుంది.</string>
     <string name="d_pl_open">సేవ్ చేయబడిన జాబితా నుండి ట్రాక్‌లను క్యూలో ఉంచుతుంది.</string>
     <string name="d_pl_delete">సేవ్ చేసిన జాబితాను తొలగిస్తుంది. పాటలు ఫోన్‌లోనే ఉంటాయి.</string>
+    <string name="d_pl_export">ప్రస్తుత జాబితాను వేరే ప్లేయర్ కోసం లేదా బ్యాకప్‌గా .m3u ఫైల్‌లో సేవ్ చేస్తుంది.</string>
+    <string name="d_pl_import">.m3u లేదా .m3u8 ఫైల్‌లోని ట్రాక్‌లను క్యూలో జోడిస్తుంది.</string>
     <string name="d_fault_clear">ప్రారంభం కాని ట్రాక్ కోసం నోటీసును క్లియర్ చేస్తుంది.</string>
     <string name="d_fault_drop">ప్రారంభం కాని ట్రాక్‌లను జాబితా నుండి తొలగిస్తుంది.</string>
     <string name="d_fault_log">ట్రాక్‌లు ఎందుకు ప్రారంభం కాలేదో చూపిస్తుంది.</string>

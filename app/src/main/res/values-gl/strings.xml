@@ -205,10 +205,15 @@
     <string name="pl_save">Gardar lista de reprodución</string>
     <string name="pl_open">Abrir lista de reprodución</string>
     <string name="pl_delete">Eliminar lista de reprodución</string>
+    <string name="pl_export">Exportar lista (.m3u)</string>
+    <string name="pl_import">Importar lista (.m3u)</string>
     <string name="pl_name">Nome</string>
     <string name="pl_saved">Gardouse a lista de reprodución</string>
     <string name="pl_saved_part">Lista gardada: %1$d de %2$d cancións</string>
     <string name="pl_opened">Engadíronse pistas %1$d. A reprodución non comeza por si mesma.</string>
+    <string name="pl_exported">Exportáronse %1$d pistas.</string>
+    <string name="pl_imported">Engadíronse %1$d pistas. %2$d non se atoparon no teléfono.</string>
+    <string name="file_failed">Non se puido ler nin escribir o ficheiro.</string>
     <string name="pl_removed">Eliminouse a lista de reprodución</string>
     <string name="pl_empty">Non hai listas de reprodución</string>
     <string name="pl_limit">Xa hai 12 listas de reprodución</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Garda a lista actual cun nome.</string>
     <string name="d_pl_open">Pon as pistas dunha lista gardada na cola.</string>
     <string name="d_pl_delete">Elimina unha lista gardada. As cancións quedan no teléfono.</string>
+    <string name="d_pl_export">Garda a lista actual nun ficheiro .m3u, para outro reprodutor ou como copia de seguranza.</string>
+    <string name="d_pl_import">Engade á cola as pistas dun ficheiro .m3u ou .m3u8.</string>
     <string name="d_fault_clear">Borra o aviso da pista que non comezou.</string>
     <string name="d_fault_drop">Elimina da lista as pistas que non comezaron.</string>
     <string name="d_fault_log">Mostra por que as pistas non comezaron.</string>

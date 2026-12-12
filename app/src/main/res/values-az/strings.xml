@@ -205,10 +205,15 @@
     <string name="pl_save">Pleylistini yadda saxla</string>
     <string name="pl_open">Pleylist açın</string>
     <string name="pl_delete">Pleylisti silin</string>
+    <string name="pl_export">Siyahını ixrac et (.m3u)</string>
+    <string name="pl_import">Pleylist idxal et (.m3u)</string>
     <string name="pl_name">ad</string>
     <string name="pl_saved">Pleylist yadda saxlandı</string>
     <string name="pl_saved_part">Pleylist saxlanıldı: %2$d trekdən %1$d</string>
     <string name="pl_opened">%1$d trekləri əlavə edildi. Oxutma öz-özünə başlamır.</string>
+    <string name="pl_exported">%1$d trek ixrac edildi.</string>
+    <string name="pl_imported">%1$d trek əlavə edildi. %2$d telefonda tapılmadı.</string>
+    <string name="file_failed">Fayl oxuna və ya yazıla bilmədi.</string>
     <string name="pl_removed">Pleylist silindi</string>
     <string name="pl_empty">Pleylist yoxdur</string>
     <string name="pl_limit">Artıq 12 pleylist var</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Cari siyahını ad altında saxlayır.</string>
     <string name="d_pl_open">Saxlanmış siyahıdan musiqiləri növbəyə qoyur.</string>
     <string name="d_pl_delete">Saxlanmış siyahını silir. Mahnılar telefonda qalır.</string>
+    <string name="d_pl_export">Cari siyahını başqa pleyer üçün və ya ehtiyat nüsxə kimi .m3u faylına saxlayır.</string>
+    <string name="d_pl_import">.m3u və ya .m3u8 faylındakı trekləri növbəyə əlavə edir.</string>
     <string name="d_fault_clear">Başlamayan trek üçün bildirişi təmizləyir.</string>
     <string name="d_fault_drop">Başlamayan trekləri siyahıdan çıxarır.</string>
     <string name="d_fault_log">Treklərin niyə başlamadığını göstərir.</string>

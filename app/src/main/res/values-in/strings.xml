@@ -205,10 +205,15 @@
     <string name="pl_save">Simpan daftar putar</string>
     <string name="pl_open">Buka daftar putar</string>
     <string name="pl_delete">Hapus daftar putar</string>
+    <string name="pl_export">Ekspor daftar (.m3u)</string>
+    <string name="pl_import">Impor daftar putar (.m3u)</string>
     <string name="pl_name">Nama</string>
     <string name="pl_saved">Daftar putar disimpan</string>
     <string name="pl_saved_part">Playlist disimpan: %1$d dari %2$d lagu</string>
     <string name="pl_opened">Menambahkan trek %1$d. Pemutaran tidak dimulai dengan sendirinya.</string>
+    <string name="pl_exported">%1$d trek diekspor.</string>
+    <string name="pl_imported">%1$d trek ditambahkan. %2$d tidak ditemukan di telepon.</string>
+    <string name="file_failed">File tidak dapat dibaca atau ditulis.</string>
     <string name="pl_removed">Daftar putar dihapus</string>
     <string name="pl_empty">Tidak ada daftar putar</string>
     <string name="pl_limit">Sudah ada 12 playlist</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Menyimpan daftar saat ini dengan nama.</string>
     <string name="d_pl_open">Menempatkan trek dari daftar tersimpan ke dalam antrian.</string>
     <string name="d_pl_delete">Menghapus daftar yang disimpan. Lagu-lagunya tetap ada di telepon.</string>
+    <string name="d_pl_export">Menyimpan daftar saat ini ke file .m3u, untuk pemutar lain atau sebagai cadangan.</string>
+    <string name="d_pl_import">Menambahkan trek dari file .m3u atau .m3u8 ke antrean.</string>
     <string name="d_fault_clear">Menghapus pemberitahuan untuk trek yang tidak dimulai.</string>
     <string name="d_fault_drop">Menghapus dari daftar trek yang tidak dimulai.</string>
     <string name="d_fault_log">Menunjukkan mengapa trek tidak dimulai.</string>

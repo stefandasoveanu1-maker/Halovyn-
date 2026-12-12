@@ -205,10 +205,15 @@
     <string name="pl_save">ذخیره لیست پخش</string>
     <string name="pl_open">لیست پخش را باز کنید</string>
     <string name="pl_delete">حذف لیست پخش</string>
+    <string name="pl_export">صدور فهرست (.m3u)</string>
+    <string name="pl_import">ورود فهرست پخش (.m3u)</string>
     <string name="pl_name">نام</string>
     <string name="pl_saved">لیست پخش ذخیره شد</string>
     <string name="pl_saved_part">فهرست پخش ذخیره شد: %1$d از %2$d آهنگ</string>
     <string name="pl_opened">آهنگ های %1$d اضافه شد. پخش به خودی خود شروع نمی شود.</string>
+    <string name="pl_exported">%1$d آهنگ صادر شد.</string>
+    <string name="pl_imported">%1$d آهنگ اضافه شد. %2$d آهنگ در تلفن پیدا نشد.</string>
+    <string name="file_failed">خواندن یا نوشتن فایل ممکن نشد.</string>
     <string name="pl_removed">لیست پخش حذف شد</string>
     <string name="pl_empty">لیست پخش وجود ندارد</string>
     <string name="pl_limit">در حال حاضر 12 لیست پخش وجود دارد</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">لیست فعلی را تحت یک نام ذخیره می کند.</string>
     <string name="d_pl_open">آهنگ های یک لیست ذخیره شده را در صف قرار می دهد.</string>
     <string name="d_pl_delete">یک لیست ذخیره شده را حذف می کند. آهنگ ها روی تلفن می ماند.</string>
+    <string name="d_pl_export">فهرست فعلی را برای پخش‌کننده‌ای دیگر یا به‌عنوان پشتیبان در فایل .m3u ذخیره می‌کند.</string>
+    <string name="d_pl_import">آهنگ‌های یک فایل .m3u یا .m3u8 را به صف اضافه می‌کند.</string>
     <string name="d_fault_clear">اعلان مسیری را که شروع نشده است پاک می کند.</string>
     <string name="d_fault_drop">آهنگ هایی که شروع نشده اند را از لیست حذف می کند.</string>
     <string name="d_fault_log">نشان می دهد که چرا آهنگ ها شروع نشدند.</string>

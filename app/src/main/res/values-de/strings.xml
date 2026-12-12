@@ -205,10 +205,15 @@
     <string name="pl_save">Playlist speichern</string>
     <string name="pl_open">Playlist öffnen</string>
     <string name="pl_delete">Playlist löschen</string>
+    <string name="pl_export">Liste exportieren (.m3u)</string>
+    <string name="pl_import">Playlist importieren (.m3u)</string>
     <string name="pl_name">Name</string>
     <string name="pl_saved">Playlist gespeichert</string>
     <string name="pl_saved_part">Playlist gespeichert: %1$d von %2$d Titeln</string>
     <string name="pl_opened">%1$d-Spuren hinzugefügt. Die Wiedergabe startet nicht von alleine.</string>
+    <string name="pl_exported">%1$d Titel exportiert.</string>
+    <string name="pl_imported">%1$d Titel hinzugefügt. %2$d wurden auf dem Telefon nicht gefunden.</string>
+    <string name="file_failed">Die Datei konnte nicht gelesen oder geschrieben werden.</string>
     <string name="pl_removed">Playlist gelöscht</string>
     <string name="pl_empty">Keine Playlists</string>
     <string name="pl_limit">Es gibt bereits 12 Playlists</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Speichert die aktuelle Liste unter einem Namen.</string>
     <string name="d_pl_open">Legt die Titel aus einer gespeicherten Liste in die Warteschlange.</string>
     <string name="d_pl_delete">Löscht eine gespeicherte Liste. Die Lieder bleiben am Telefon.</string>
+    <string name="d_pl_export">Speichert die aktuelle Liste als .m3u-Datei, für einen anderen Player oder als Sicherung.</string>
+    <string name="d_pl_import">Fügt die Titel aus einer .m3u- oder .m3u8-Datei zur Warteschlange hinzu.</string>
     <string name="d_fault_clear">Löscht den Hinweis für den Titel, der nicht gestartet wurde.</string>
     <string name="d_fault_drop">Entfernt die Titel aus der Liste, die nicht gestartet wurden.</string>
     <string name="d_fault_log">Zeigt an, warum die Titel nicht gestartet wurden.</string>

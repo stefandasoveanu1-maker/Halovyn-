@@ -205,10 +205,15 @@
     <string name="pl_save">Spremi popis za reprodukciju</string>
     <string name="pl_open">Otvori popis za reprodukciju</string>
     <string name="pl_delete">Izbriši popis za reprodukciju</string>
+    <string name="pl_export">Izvezi popis (.m3u)</string>
+    <string name="pl_import">Uvezi popis za reprodukciju (.m3u)</string>
     <string name="pl_name">Ime</string>
     <string name="pl_saved">Popis za reprodukciju spremljen</string>
     <string name="pl_saved_part">Popis za reprodukciju spremljen: %1$d od %2$d pjesama</string>
     <string name="pl_opened">Dodane %1$d staze. Reprodukcija ne počinje sama od sebe.</string>
+    <string name="pl_exported">Izvezeno pjesama: %1$d.</string>
+    <string name="pl_imported">Dodano pjesama: %1$d. Nije pronađeno na telefonu: %2$d.</string>
+    <string name="file_failed">Datoteku nije moguće pročitati ni zapisati.</string>
     <string name="pl_removed">Popis za reprodukciju izbrisan</string>
     <string name="pl_empty">Nema popisa za reprodukciju</string>
     <string name="pl_limit">Već postoji 12 playlista</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Sprema trenutni popis pod imenom.</string>
     <string name="d_pl_open">Stavlja pjesme sa spremljenog popisa u red čekanja.</string>
     <string name="d_pl_delete">Briše spremljeni popis. Pjesme ostaju na telefonu.</string>
+    <string name="d_pl_export">Sprema trenutačni popis u datoteku .m3u, za drugi player ili kao sigurnosnu kopiju.</string>
+    <string name="d_pl_import">Dodaje u red pjesme iz datoteke .m3u ili .m3u8.</string>
     <string name="d_fault_clear">Briše obavijest za stazu koja nije započela.</string>
     <string name="d_fault_drop">Uklanja s popisa zapise koji nisu započeti.</string>
     <string name="d_fault_log">Pokazuje zašto se staze nisu pokrenule.</string>

@@ -205,10 +205,15 @@
     <string name="pl_save">प्लेलिस्ट जतन करा</string>
     <string name="pl_open">प्लेलिस्ट उघडा</string>
     <string name="pl_delete">प्लेलिस्ट हटवा</string>
+    <string name="pl_export">सूची निर्यात करा (.m3u)</string>
+    <string name="pl_import">प्लेलिस्ट आयात करा (.m3u)</string>
     <string name="pl_name">नाव</string>
     <string name="pl_saved">प्लेलिस्ट सेव्ह केली</string>
     <string name="pl_saved_part">प्लेलिस्ट जतन केली: %2$d पैकी %1$d गाणी</string>
     <string name="pl_opened">%1$d ट्रॅक जोडले. प्लेबॅक स्वतःपासून सुरू होत नाही.</string>
+    <string name="pl_exported">%1$d ट्रॅक निर्यात झाले.</string>
+    <string name="pl_imported">%1$d ट्रॅक जोडले. %2$d फोनवर सापडले नाहीत.</string>
+    <string name="file_failed">फाइल वाचता किंवा लिहिता आली नाही.</string>
     <string name="pl_removed">प्लेलिस्ट हटवली</string>
     <string name="pl_empty">प्लेलिस्ट नाहीत</string>
     <string name="pl_limit">आधीच 12 प्लेलिस्ट आहेत</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">सध्याची यादी नावाखाली सेव्ह करते.</string>
     <string name="d_pl_open">जतन केलेल्या सूचीतील ट्रॅक रांगेत ठेवतो.</string>
     <string name="d_pl_delete">जतन केलेली सूची हटवते. गाणी फोनवरच राहतात.</string>
+    <string name="d_pl_export">सध्याची सूची दुसऱ्या प्लेयरसाठी किंवा बॅकअप म्हणून .m3u फाइलमध्ये जतन करते.</string>
+    <string name="d_pl_import">.m3u किंवा .m3u8 फाइलमधील ट्रॅक रांगेत जोडते.</string>
     <string name="d_fault_clear">सुरू न झालेल्या ट्रॅकसाठी सूचना साफ करते.</string>
     <string name="d_fault_drop">सुरू न झालेले ट्रॅक सूचीमधून काढून टाकते.</string>
     <string name="d_fault_log">ट्रॅक का सुरू झाले नाहीत ते दाखवते.</string>

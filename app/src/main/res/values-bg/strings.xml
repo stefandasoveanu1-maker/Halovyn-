@@ -205,10 +205,15 @@
     <string name="pl_save">Запазване на плейлиста</string>
     <string name="pl_open">Отворете плейлиста</string>
     <string name="pl_delete">Изтриване на плейлист</string>
+    <string name="pl_export">Експортиране на списъка (.m3u)</string>
+    <string name="pl_import">Импортиране на плейлист (.m3u)</string>
     <string name="pl_name">Име</string>
     <string name="pl_saved">Плейлистът е запазен</string>
     <string name="pl_saved_part">Плейлистът е запазен: %1$d от %2$d песни</string>
     <string name="pl_opened">Добавени са %1$d песни. Възпроизвеждането не започва само.</string>
+    <string name="pl_exported">Експортирани песни: %1$d.</string>
+    <string name="pl_imported">Добавени песни: %1$d. Не са намерени на телефона: %2$d.</string>
+    <string name="file_failed">Файлът не можа да бъде прочетен или записан.</string>
     <string name="pl_removed">Плейлистът е изтрит</string>
     <string name="pl_empty">Няма плейлисти</string>
     <string name="pl_limit">Вече има 12 плейлиста</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Запазва текущия списък под име.</string>
     <string name="d_pl_open">Поставя песните от записан списък в опашката.</string>
     <string name="d_pl_delete">Изтрива записан списък. Песните остават на телефона.</string>
+    <string name="d_pl_export">Запазва текущия списък във файл .m3u за друг плейър или като резервно копие.</string>
+    <string name="d_pl_import">Добавя песните от файл .m3u или .m3u8 към опашката.</string>
     <string name="d_fault_clear">Изчиства известието за песента, която не е започнала.</string>
     <string name="d_fault_drop">Премахва от списъка песните, които не са започнали.</string>
     <string name="d_fault_log">Показва защо пистите не стартират.</string>

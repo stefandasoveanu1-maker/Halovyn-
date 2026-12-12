@@ -205,10 +205,15 @@
     <string name="pl_save">پلے لسٹ کو محفوظ کریں۔</string>
     <string name="pl_open">پلے لسٹ کھولیں۔</string>
     <string name="pl_delete">پلے لسٹ کو حذف کریں۔</string>
+    <string name="pl_export">فہرست برآمد کریں (.m3u)</string>
+    <string name="pl_import">پلے لسٹ درآمد کریں (.m3u)</string>
     <string name="pl_name">نام</string>
     <string name="pl_saved">پلے لسٹ محفوظ ہو گئی۔</string>
     <string name="pl_saved_part">پلے لسٹ محفوظ ہو گئی: %2$d میں سے %1$d گانے</string>
     <string name="pl_opened">%1$d ٹریکس شامل کیے گئے۔ پلے بیک خود سے شروع نہیں ہوتا ہے۔</string>
+    <string name="pl_exported">%1$d ٹریکس برآمد ہوئے۔</string>
+    <string name="pl_imported">%1$d ٹریکس شامل ہوئے۔ %2$d فون پر نہیں ملے۔</string>
+    <string name="file_failed">فائل پڑھی یا لکھی نہیں جا سکی۔</string>
     <string name="pl_removed">پلے لسٹ حذف کر دی گئی۔</string>
     <string name="pl_empty">کوئی پلے لسٹس نہیں۔</string>
     <string name="pl_limit">پہلے ہی 12 پلے لسٹس ہیں۔</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">موجودہ فہرست کو ایک نام کے نیچے محفوظ کرتا ہے۔</string>
     <string name="d_pl_open">محفوظ کردہ فہرست سے پٹریوں کو قطار میں رکھتا ہے۔</string>
     <string name="d_pl_delete">محفوظ کردہ فہرست کو حذف کرتا ہے۔ گانے فون پر ہی رہتے ہیں۔</string>
+    <string name="d_pl_export">موجودہ فہرست کو کسی اور پلیئر کے لیے یا بیک اپ کے طور پر .m3u فائل میں محفوظ کرتا ہے۔</string>
+    <string name="d_pl_import">.m3u یا .m3u8 فائل کے ٹریکس قطار میں شامل کرتا ہے۔</string>
     <string name="d_fault_clear">اس ٹریک کے نوٹس کو صاف کرتا ہے جو شروع نہیں ہوا۔</string>
     <string name="d_fault_drop">فہرست سے وہ ٹریک ہٹاتا ہے جو شروع نہیں ہوئے تھے۔</string>
     <string name="d_fault_log">پتہ چلتا ہے کہ پٹری کیوں شروع نہیں ہوئی۔</string>

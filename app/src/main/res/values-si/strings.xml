@@ -205,10 +205,15 @@
     <string name="pl_save">ධාවන ලැයිස්තුව සුරකින්න</string>
     <string name="pl_open">ධාවන ලැයිස්තුව විවෘත කරන්න</string>
     <string name="pl_delete">ධාවන ලැයිස්තුව මකන්න</string>
+    <string name="pl_export">ලැයිස්තුව නිර්යාත කරන්න (.m3u)</string>
+    <string name="pl_import">වාදන ලැයිස්තුව ආයාත කරන්න (.m3u)</string>
     <string name="pl_name">නම</string>
     <string name="pl_saved">ධාවන ලැයිස්තුව සුරකින ලදී</string>
     <string name="pl_saved_part">ධාවන ලැයිස්තුව සුරැකිණි: ගීත %2$d න් %1$d</string>
     <string name="pl_opened">%1$d පීලි එක් කරන ලදී. නැවත ධාවනය තනිවම ආරම්භ නොවේ.</string>
+    <string name="pl_exported">ගීත %1$d ක් නිර්යාත කළා.</string>
+    <string name="pl_imported">ගීත %1$d ක් එක් කළා. %2$d ක් දුරකථනයේ හමු නොවීය.</string>
+    <string name="file_failed">ගොනුව කියවීමට හෝ ලිවීමට නොහැකි විය.</string>
     <string name="pl_removed">ධාවන ලැයිස්තුව මකා ඇත</string>
     <string name="pl_empty">ධාවන ලැයිස්තු නැත</string>
     <string name="pl_limit">දැනටමත් ධාවන ලැයිස්තු 12ක් ඇත</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">නමක් යටතේ වත්මන් ලැයිස්තුව සුරකියි.</string>
     <string name="d_pl_open">සුරකින ලද ලැයිස්තුවකින් ධාවන පථ පෝලිමට තබයි.</string>
     <string name="d_pl_delete">සුරකින ලද ලැයිස්තුවක් මකා දමයි. සිංදු තියෙන්නේ ෆෝන් එකේ.</string>
+    <string name="d_pl_export">වත්මන් ලැයිස්තුව වෙනත් වාදකයකට හෝ උපස්ථයක් ලෙස .m3u ගොනුවක සුරකියි.</string>
+    <string name="d_pl_import">.m3u හෝ .m3u8 ගොනුවක ගීත පෝලිමට එක් කරයි.</string>
     <string name="d_fault_clear">ආරම්භ නොවූ ධාවන පථය සඳහා දැනුම්දීම හිස් කරයි.</string>
     <string name="d_fault_drop">ආරම්භ නොකළ ධාවන පථ ලැයිස්තුවෙන් ඉවත් කරයි.</string>
     <string name="d_fault_log">ධාවන පථ ආරම්භ නොකළේ මන්දැයි පෙන්වයි.</string>

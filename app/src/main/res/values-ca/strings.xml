@@ -205,10 +205,15 @@
     <string name="pl_save">Desa la llista de reproducció</string>
     <string name="pl_open">Obre la llista de reproducció</string>
     <string name="pl_delete">Suprimeix la llista de reproducció</string>
+    <string name="pl_export">Exporta la llista (.m3u)</string>
+    <string name="pl_import">Importa una llista (.m3u)</string>
     <string name="pl_name">Nom</string>
     <string name="pl_saved">S\'ha desat la llista de reproducció</string>
     <string name="pl_saved_part">S\'ha desat la llista: %1$d de %2$d cançons</string>
     <string name="pl_opened">S\'han afegit pistes %1$d. La reproducció no comença per si mateixa.</string>
+    <string name="pl_exported">S\'han exportat %1$d pistes.</string>
+    <string name="pl_imported">S\'han afegit %1$d pistes. %2$d no s\'han trobat al telèfon.</string>
+    <string name="file_failed">No s\'ha pogut llegir ni escriure el fitxer.</string>
     <string name="pl_removed">S\'ha suprimit la llista de reproducció</string>
     <string name="pl_empty">No hi ha llistes de reproducció</string>
     <string name="pl_limit">Ja hi ha 12 llistes de reproducció</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Desa la llista actual sota un nom.</string>
     <string name="d_pl_open">Posa les pistes d\'una llista desada a la cua.</string>
     <string name="d_pl_delete">Esborra una llista desada. Les cançons es queden al telèfon.</string>
+    <string name="d_pl_export">Desa la llista actual en un fitxer .m3u, per a un altre reproductor o com a còpia de seguretat.</string>
+    <string name="d_pl_import">Afegeix a la cua les pistes d\'un fitxer .m3u o .m3u8.</string>
     <string name="d_fault_clear">Esborra l\'avís de la pista que no ha començat.</string>
     <string name="d_fault_drop">Elimina de la llista les pistes que no han començat.</string>
     <string name="d_fault_log">Mostra per què les pistes no van començar.</string>

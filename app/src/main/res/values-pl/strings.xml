@@ -205,10 +205,15 @@
     <string name="pl_save">Zapisz playlistę</string>
     <string name="pl_open">Otwórz playlistę</string>
     <string name="pl_delete">Usuń playlistę</string>
+    <string name="pl_export">Eksportuj listę (.m3u)</string>
+    <string name="pl_import">Importuj playlistę (.m3u)</string>
     <string name="pl_name">Imię</string>
     <string name="pl_saved">Playlista zapisana</string>
     <string name="pl_saved_part">Playlista zapisana: %1$d z %2$d utworów</string>
     <string name="pl_opened">Dodano ścieżki %1$d. Odtwarzanie nie rozpoczyna się samoczynnie.</string>
+    <string name="pl_exported">Wyeksportowano utwory: %1$d.</string>
+    <string name="pl_imported">Dodano utwory: %1$d. Nie znaleziono w telefonie: %2$d.</string>
+    <string name="file_failed">Nie udało się odczytać ani zapisać pliku.</string>
     <string name="pl_removed">Playlista usunięta</string>
     <string name="pl_empty">Brak playlist</string>
     <string name="pl_limit">Jest już 12 playlist</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Zapisuje bieżącą listę pod nazwą.</string>
     <string name="d_pl_open">Umieszcza utwory z zapisanej listy w kolejce.</string>
     <string name="d_pl_delete">Usuwa zapisaną listę. Piosenki pozostają w telefonie.</string>
+    <string name="d_pl_export">Zapisuje bieżącą listę w pliku .m3u dla innego odtwarzacza lub jako kopię zapasową.</string>
+    <string name="d_pl_import">Dodaje do kolejki utwory z pliku .m3u lub .m3u8.</string>
     <string name="d_fault_clear">Usuwa powiadomienie o utworze, który się nie rozpoczął.</string>
     <string name="d_fault_drop">Usuwa z listy utwory, które się nie rozpoczęły.</string>
     <string name="d_fault_log">Pokazuje, dlaczego utwory się nie uruchomiły.</string>

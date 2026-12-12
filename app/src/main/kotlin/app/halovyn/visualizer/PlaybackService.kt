@@ -3934,6 +3934,228 @@ class PlaybackService : Service() {
             }
         })
     }
+    // Exportul listei într-un fișier .m3u (UTF-8) ales de utilizator (selectorul de sistem, fără permisiuni noi).
+    // Adresele și numele se copiază acum, pe firul principal; căile se află și fișierul se scrie pe un fir
+    // propriu, ca o listă de zeci de mii de piese să nu țină nici ecranul, nici salvarea listei (saveWork).
+    // Întoarce câte piese s-au scris sau -1 dacă fișierul nu s-a putut scrie (Drive fără rețea, card scos).
+    fun exportM3u(doc: Uri, done: (Int) -> Unit) {
+        var count: Int = Math.min(this.tracks.size, this.names.size)
+        var uris: ArrayList<Uri> = ArrayList<Uri>(count)
+        var labels: ArrayList<String> = ArrayList<String>(count)
+        for (i in 0 until count) {
+            uris.add(this.tracks.get(i))
+            labels.add(this.names.get(i))
+        }
+        this.fileWork(-1, done, "halovyn-m3u-out", {
+            var places: ArrayList<String> = this.m3uPlaces(uris)
+            var text: ByteArray = M3u.write(places, labels).toByteArray(java.nio.charset.StandardCharsets.UTF_8)
+            var resolver: ContentResolver = this.getContentResolver()
+            // „wt” golește fișierul vechi; unii furnizori (Google Drive, unele „Fișiere” vechi) știu doar „w”.
+            var out: java.io.OutputStream? = try {
+                resolver.openOutputStream(doc, "wt")
+            } catch (unsupported: IllegalArgumentException) {
+                resolver.openOutputStream(doc, "w")
+            } catch (unsupported: java.io.FileNotFoundException) {
+                resolver.openOutputStream(doc, "w")
+            }
+            if (out == null) {
+                -1
+            } else {
+                out.use { stream ->
+                    stream.write(text)
+                    stream.flush()
+                }
+                count
+            }
+        })
+    }
+    // Căile scrise în .m3u: pentru piesele din bibliotecă (content://media/…) calea fișierului, citită
+    // din MediaStore în grupuri de câte 400 (sub limita de 999 de parametri a SQLite de pe Android 7);
+    // pentru documentele din „Fișiere” calea din numele documentului; altfel adresa, pe care Halovyn o
+    // recunoaște la import. Fără permisiunea pentru muzică rămân adresele, fără cădere.
+    private fun m3uPlaces(uris: ArrayList<Uri>): ArrayList<String> {
+        var places: ArrayList<String> = ArrayList<String>(uris.size)
+        var media: HashMap<Long, ArrayList<Int>> = HashMap<Long, ArrayList<Int>>()
+        for (i in 0 until uris.size) {
+            var uri: Uri = uris.get(i)
+            places.add(uri.toString())
+            try {
+                if ("file".equals(uri.getScheme())) {
+                    var path: String? = uri.getPath()
+                    if (!path.isNullOrEmpty()) {
+                        places.set(i, path)
+                    }
+                } else if ("media".equals(uri.getAuthority())) {
+                    var id: Long = ContentUris.parseId(uri)
+                    if (id >= 0) {
+                        media.getOrPut(id, { ArrayList<Int>(1) }).add(i)
+                    }
+                } else if (android.provider.DocumentsContract.isDocumentUri(this, uri)) {
+                    var path: String? = M3u.docPath(uri.getAuthority(), android.provider.DocumentsContract.getDocumentId(uri))
+                    if (path != null) {
+                        places.set(i, path)
+                    }
+                }
+            } catch (ignored: RuntimeException) {
+                // Adresă neobișnuită (id care nu e număr): rămâne adresa întreagă.
+            }
+        }
+        var ids: ArrayList<Long> = ArrayList<Long>(media.keys)
+        var from: Int = 0
+        while (from < ids.size) {
+            var part: kotlin.collections.List<Long> = ids.subList(from, Math.min(from + 400, ids.size))
+            from += part.size
+            var marks: StringBuilder = StringBuilder("_id IN (")
+            var args: Array<String> = Array<String>(part.size, { k -> part.get(k).toString() })
+            for (k in 0 until part.size) {
+                marks.append(if (k == 0) "?" else ",?")
+            }
+            marks.append(")")
+            try {
+                this.getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, arrayOf("_id", "_data"), marks.toString(), args, null)?.use { cursor ->
+                    while (cursor.moveToNext()) {
+                        var path: String? = cursor.getString(1)
+                        var spots: ArrayList<Int>? = media.get(cursor.getLong(0))
+                        if (path.isNullOrEmpty() || spots == null) {
+                            continue
+                        }
+                        for (spot in spots) {
+                            places.set(spot, path)
+                        }
+                    }
+                }
+            } catch (ignored: RuntimeException) {
+                // Fără permisiune (SecurityException) sau bibliotecă indisponibilă: rămân adresele.
+            }
+        }
+        return places
+    }
+    // Importul unui .m3u / .m3u8 ales de utilizator: fișierul se citește și piesele se caută în biblioteca
+    // telefonului pe un fir propriu; adăugarea în listă se face pe firul principal, ca la playlisturi.
+    // Întoarce {adăugate, negăsite} sau null dacă fișierul nu s-a putut citi.
+    fun importM3u(doc: Uri, done: (IntArray?) -> Unit) {
+        this.fileWork<Array<Any>?>(null, { read ->
+            if (this.gone) {
+                // Serviciul s-a oprit între timp: nimic de adăugat și niciun mesaj de eroare.
+            } else if (read == null) {
+                done(null)
+            } else {
+                @Suppress("UNCHECKED_CAST")
+                var added: Int = this.addPlaylist(read[0] as ArrayList<String>, read[1] as ArrayList<String>)
+                done(intArrayOf(added, read[2] as Int))
+            }
+        }, "halovyn-m3u-in", {
+            var raw: ByteArray = this.readSmall(doc)
+            var entries: ArrayList<M3u.Entry> = M3u.parse(String(raw, java.nio.charset.StandardCharsets.UTF_8))
+            var folder: String? = null
+            try {
+                if (android.provider.DocumentsContract.isDocumentUri(this, doc)) {
+                    folder = M3u.folder(M3u.docPath(doc.getAuthority(), android.provider.DocumentsContract.getDocumentId(doc)))
+                } else if ("file".equals(doc.getScheme())) {
+                    folder = M3u.folder(doc.getPath())
+                }
+            } catch (ignored: RuntimeException) {
+            }
+            var byPath: HashMap<String, String>? = null
+            var byName: HashMap<String, String>? = null
+            var outUris: ArrayList<String> = ArrayList<String>(entries.size)
+            var outLabels: ArrayList<String> = ArrayList<String>(entries.size)
+            var missing: Int = 0
+            for (entry in entries) {
+                var place: String = entry.place
+                if (place.regionMatches(0, "content://", 0, 10, ignoreCase = true)) {
+                    outUris.add(place)
+                    outLabels.add(entry.label)
+                    continue
+                }
+                var path: String? = M3u.path(place)
+                if (path == null) {
+                    // Adresă de internet: aplicația nu pornește conexiuni noi.
+                    ++missing
+                    continue
+                }
+                if (byPath == null) {
+                    byPath = HashMap<String, String>()
+                    byName = HashMap<String, String>()
+                    this.mediaIndex(byPath, byName)
+                }
+                var whole: String? = M3u.absolute(path, folder)
+                var found: String? = if (whole == null) null else byPath.get(M3u.key(whole))
+                if (found == null) {
+                    found = byName!!.get(M3u.fileName(path).lowercase())
+                }
+                if (found == null) {
+                    ++missing
+                    continue
+                }
+                outUris.add(found)
+                outLabels.add(entry.label)
+            }
+            arrayOf<Any>(outUris, outLabels, missing)
+        })
+    }
+    // Toate piesele audio ale telefonului, după cale și după numele fișierului (o singură interogare, pe
+    // firul importului). Fără permisiunea pentru muzică (SecurityException) hărțile rămân goale.
+    private fun mediaIndex(byPath: HashMap<String, String>, byName: HashMap<String, String>) {
+        try {
+            this.getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, arrayOf("_id", "_data", "_display_name"), null, null, null)?.use { cursor ->
+                var seen: Int = 0
+                while (cursor.moveToNext() && seen < 50000) {
+                    ++seen
+                    var uri: String = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, cursor.getLong(0)).toString()
+                    var path: String? = cursor.getString(1)
+                    var name: String? = cursor.getString(2)
+                    if (!path.isNullOrEmpty()) {
+                        byPath.put(M3u.key(path), uri)
+                        if (name.isNullOrEmpty()) {
+                            name = M3u.fileName(path)
+                        }
+                    }
+                    if (!name.isNullOrEmpty()) {
+                        var lower: String = name.lowercase()
+                        if (!byName.containsKey(lower)) {
+                            byName.put(lower, uri)
+                        }
+                    }
+                }
+            }
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    // Citește cel mult M3u.MAX_BYTES dintr-un document ales; aruncă IOException dacă nu se poate deschide.
+    private fun readSmall(doc: Uri): ByteArray {
+        var input: java.io.InputStream = this.getContentResolver().openInputStream(doc) ?: throw java.io.IOException("m3u")
+        input.use { stream ->
+            var out: java.io.ByteArrayOutputStream = java.io.ByteArrayOutputStream(16384)
+            var buffer: ByteArray = ByteArray(16384)
+            while (out.size() < M3u.MAX_BYTES) {
+                var read: Int = stream.read(buffer, 0, Math.min(buffer.size, M3u.MAX_BYTES - out.size()))
+                if (read < 0) {
+                    break
+                }
+                out.write(buffer, 0, read)
+            }
+            return out.toByteArray()
+        }
+    }
+    // Lucru cu fișiere alese de utilizator pe un fir propriu (un document din Google Drive poate întârzia
+    // zeci de secunde fără rețea): nu blochează nici ecranul, nici salvarea listei. Rezultatul vine pe
+    // firul principal; orice eroare sau lipsa unui fir nou (memorie puțină) dă valoarea de eșec.
+    private fun <T> fileWork(failed: T, done: (T) -> Unit, label: String, work: () -> T) {
+        var job: Thread = Thread({
+            var result: T = failed
+            try {
+                result = work()
+            } catch (ignored: Throwable) {
+                // Fișier ilizibil, permisiune retrasă, memorie puțină: valoarea de eșec, fără cădere.
+            }
+            val out: T = result
+            this.handler.post({ done(out) })
+        }, label)
+        if (!FireStart.go(job)) {
+            this.handler.post({ done(failed) })
+        }
+    }
     // Doar pe firul saveWork. Un fișier care există, dar nu poate fi citit (IOException), oprește
     // operația, ca o salvare să nu scrie peste toate playlisturile. Un fișier cu JSON stricat (scris pe
     // jumătate când redenumirea a eșuat și s-a scris direct, card de memorie sau f2fs deteriorat după o

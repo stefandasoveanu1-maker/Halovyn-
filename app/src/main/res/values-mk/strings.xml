@@ -205,10 +205,15 @@
     <string name="pl_save">Зачувај плејлиста</string>
     <string name="pl_open">Отворете ја плејлистата</string>
     <string name="pl_delete">Избришете ја плејлистата</string>
+    <string name="pl_export">Извези список (.m3u)</string>
+    <string name="pl_import">Увези плејлиста (.m3u)</string>
     <string name="pl_name">Име</string>
     <string name="pl_saved">Плејлистата е зачувана</string>
     <string name="pl_saved_part">Плејлистата е зачувана: %1$d од %2$d песни</string>
     <string name="pl_opened">Додадени %1$d песни. Репродукцијата не започнува сама по себе.</string>
+    <string name="pl_exported">Извезени песни: %1$d.</string>
+    <string name="pl_imported">Додадени песни: %1$d. Не се пронајдени на телефонот: %2$d.</string>
+    <string name="file_failed">Датотеката не можеше да се прочита или запише.</string>
     <string name="pl_removed">Плејлистата е избришана</string>
     <string name="pl_empty">Нема плејлисти</string>
     <string name="pl_limit">Веќе има 12 плејлисти</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Ја зачувува тековната листа под име.</string>
     <string name="d_pl_open">Ги става песните од зачуваната листа во редот.</string>
     <string name="d_pl_delete">Бришење зачувана листа. Песните остануваат на телефон.</string>
+    <string name="d_pl_export">Го зачувува тековниот список во датотека .m3u, за друг плеер или како резервна копија.</string>
+    <string name="d_pl_import">Ги додава во редот песните од датотека .m3u или .m3u8.</string>
     <string name="d_fault_clear">Го брише известувањето за патеката што не започна.</string>
     <string name="d_fault_drop">Ги отстранува од списокот песните што не започнале.</string>
     <string name="d_fault_log">Покажува зошто патеките не започнале.</string>

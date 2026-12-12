@@ -205,10 +205,15 @@
     <string name="pl_save">Cadw rhestr chwarae</string>
     <string name="pl_open">Agor rhestr chwarae</string>
     <string name="pl_delete">Dileu rhestr chwarae</string>
+    <string name="pl_export">Allforio\'r rhestr (.m3u)</string>
+    <string name="pl_import">Mewnforio rhestr chwarae (.m3u)</string>
     <string name="pl_name">Enw</string>
     <string name="pl_saved">Rhestr chwarae wedi\'i chadw</string>
     <string name="pl_saved_part">Rhestr chwarae wedi\'i chadw: %1$d o %2$d trac</string>
     <string name="pl_opened">Ychwanegwyd traciau %1$d. Nid yw chwarae yn dechrau ar ei ben ei hun.</string>
+    <string name="pl_exported">Wedi allforio %1$d trac.</string>
+    <string name="pl_imported">Wedi ychwanegu %1$d trac. Ni chafwyd hyd i %2$d ar y ffôn.</string>
+    <string name="file_failed">Methu darllen nac ysgrifennu\'r ffeil.</string>
     <string name="pl_removed">Rhestr chwarae wedi\'i dileu</string>
     <string name="pl_empty">Dim rhestri chwarae</string>
     <string name="pl_limit">Mae 12 rhestr chwarae eisoes</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Yn cadw\'r rhestr gyfredol o dan enw.</string>
     <string name="d_pl_open">Yn rhoi\'r traciau o restr sydd wedi\'i chadw yn y ciw.</string>
     <string name="d_pl_delete">Yn dileu rhestr sydd wedi\'i chadw. Mae\'r caneuon yn aros ar y ffôn.</string>
+    <string name="d_pl_export">Yn cadw\'r rhestr bresennol mewn ffeil .m3u, ar gyfer chwaraewr arall neu fel copi wrth gefn.</string>
+    <string name="d_pl_import">Yn ychwanegu\'r traciau o ffeil .m3u neu .m3u8 at y ciw.</string>
     <string name="d_fault_clear">Yn clirio\'r hysbysiad ar gyfer y trac na ddechreuodd.</string>
     <string name="d_fault_drop">Yn dileu\'r traciau na ddechreuodd o\'r rhestr.</string>
     <string name="d_fault_log">Yn dangos pam na ddechreuodd y traciau.</string>

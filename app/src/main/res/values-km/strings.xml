@@ -205,10 +205,15 @@
     <string name="pl_save">រក្សាទុកបញ្ជីចាក់</string>
     <string name="pl_open">បើកបញ្ជីចាក់</string>
     <string name="pl_delete">លុបបញ្ជីចាក់</string>
+    <string name="pl_export">នាំចេញបញ្ជី (.m3u)</string>
+    <string name="pl_import">នាំចូលបញ្ជីចាក់ (.m3u)</string>
     <string name="pl_name">ឈ្មោះ</string>
     <string name="pl_saved">បញ្ជីចាក់ត្រូវបានរក្សាទុក</string>
     <string name="pl_saved_part">បានរក្សាទុកបញ្ជីចាក់៖ %1$d ក្នុងចំណោម %2$d បទ</string>
     <string name="pl_opened">បានបន្ថែមបទ %1$d ។ ការចាក់ឡើងវិញមិនចាប់ផ្តើមដោយខ្លួនឯងទេ។</string>
+    <string name="pl_exported">បាននាំចេញ %1$d បទ។</string>
+    <string name="pl_imported">បានបន្ថែម %1$d បទ។ រកមិនឃើញ %2$d បទនៅលើទូរសព្ទ។</string>
+    <string name="file_failed">មិនអាចអាន ឬសរសេរឯកសារបានទេ។</string>
     <string name="pl_removed">បញ្ជីចាក់ត្រូវបានលុប</string>
     <string name="pl_empty">គ្មាន​បញ្ជី​ចាក់</string>
     <string name="pl_limit">មាន 12 បញ្ជីចាក់រួចហើយ</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">រក្សាទុកបញ្ជីបច្ចុប្បន្នក្រោមឈ្មោះមួយ។</string>
     <string name="d_pl_open">ដាក់បទពីបញ្ជីដែលបានរក្សាទុកទៅក្នុងជួរ។</string>
     <string name="d_pl_delete">លុបបញ្ជីដែលបានរក្សាទុក។ បទ​ចម្រៀង​នៅ​លើ​ទូរសព្ទ។</string>
+    <string name="d_pl_export">រក្សាទុកបញ្ជីបច្ចុប្បន្នក្នុងឯកសារ .m3u សម្រាប់កម្មវិធីចាក់ផ្សេង ឬជាការបម្រុងទុក។</string>
+    <string name="d_pl_import">បន្ថែមបទពីឯកសារ .m3u ឬ .m3u8 ទៅជួរ។</string>
     <string name="d_fault_clear">ជម្រះការជូនដំណឹងសម្រាប់បទដែលមិនបានចាប់ផ្តើម។</string>
     <string name="d_fault_drop">ដកចេញពីបញ្ជីបទដែលមិនបានចាប់ផ្តើម។</string>
     <string name="d_fault_log">បង្ហាញពីមូលហេតុដែលបទមិនចាប់ផ្តើម។</string>

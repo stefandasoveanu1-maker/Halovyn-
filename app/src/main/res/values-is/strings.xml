@@ -205,10 +205,15 @@
     <string name="pl_save">Vista lagalista</string>
     <string name="pl_open">Opna lagalista</string>
     <string name="pl_delete">Eyða lagalista</string>
+    <string name="pl_export">Flytja út lista (.m3u)</string>
+    <string name="pl_import">Flytja inn spilunarlista (.m3u)</string>
     <string name="pl_name">Nafn</string>
     <string name="pl_saved">Lagalisti vistaður</string>
     <string name="pl_saved_part">Lagalisti vistaður: %1$d af %2$d lögum</string>
     <string name="pl_opened">Bætt við %1$d lögum. Spilun byrjar ekki af sjálfu sér.</string>
+    <string name="pl_exported">%1$d lög flutt út.</string>
+    <string name="pl_imported">%1$d lögum bætt við. %2$d fundust ekki í símanum.</string>
+    <string name="file_failed">Ekki tókst að lesa eða skrifa skrána.</string>
     <string name="pl_removed">Lagalista eytt</string>
     <string name="pl_empty">Engir lagalistar</string>
     <string name="pl_limit">Það eru nú þegar 12 lagalistar</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Vistar núverandi lista undir nafni.</string>
     <string name="d_pl_open">Setur lögin af vistuðum lista í biðröðina.</string>
     <string name="d_pl_delete">Eyðir vistuðum lista. Lögin haldast í símanum.</string>
+    <string name="d_pl_export">Vistar núverandi lista í .m3u-skrá, fyrir annan spilara eða sem afrit.</string>
+    <string name="d_pl_import">Bætir lögunum úr .m3u- eða .m3u8-skrá í röðina.</string>
     <string name="d_fault_clear">Hreinsar tilkynninguna fyrir brautina sem byrjaði ekki.</string>
     <string name="d_fault_drop">Fjarlægir af listanum lögin sem byrjuðu ekki.</string>
     <string name="d_fault_log">Sýnir hvers vegna lögin byrjuðu ekki.</string>

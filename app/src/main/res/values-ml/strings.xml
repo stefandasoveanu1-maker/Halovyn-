@@ -205,10 +205,15 @@
     <string name="pl_save">പ്ലേലിസ്റ്റ് സംരക്ഷിക്കുക</string>
     <string name="pl_open">പ്ലേലിസ്റ്റ് തുറക്കുക</string>
     <string name="pl_delete">പ്ലേലിസ്റ്റ് ഇല്ലാതാക്കുക</string>
+    <string name="pl_export">ലിസ്റ്റ് എക്‌സ്‌പോർട്ട് ചെയ്യുക (.m3u)</string>
+    <string name="pl_import">പ്ലേലിസ്റ്റ് ഇമ്പോർട്ട് ചെയ്യുക (.m3u)</string>
     <string name="pl_name">പേര്</string>
     <string name="pl_saved">പ്ലേലിസ്റ്റ് സംരക്ഷിച്ചു</string>
     <string name="pl_saved_part">പ്ലേലിസ്റ്റ് സംരക്ഷിച്ചു: %2$d ൽ %1$d ഗാനങ്ങൾ</string>
     <string name="pl_opened">%1$d ട്രാക്കുകൾ ചേർത്തു. പ്ലേബാക്ക് സ്വയം ആരംഭിക്കുന്നില്ല.</string>
+    <string name="pl_exported">%1$d ട്രാക്കുകൾ എക്‌സ്‌പോർട്ട് ചെയ്തു.</string>
+    <string name="pl_imported">%1$d ട്രാക്കുകൾ ചേർത്തു. %2$d എണ്ണം ഫോണിൽ കണ്ടെത്തിയില്ല.</string>
+    <string name="file_failed">ഫയൽ വായിക്കാനോ എഴുതാനോ കഴിഞ്ഞില്ല.</string>
     <string name="pl_removed">പ്ലേലിസ്റ്റ് ഇല്ലാതാക്കി</string>
     <string name="pl_empty">പ്ലേലിസ്റ്റുകളൊന്നുമില്ല</string>
     <string name="pl_limit">ഇതിനകം 12 പ്ലേലിസ്റ്റുകൾ ഉണ്ട്</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">നിലവിലെ ലിസ്റ്റ് ഒരു പേരിൽ സംരക്ഷിക്കുന്നു.</string>
     <string name="d_pl_open">സംരക്ഷിച്ച ലിസ്റ്റിൽ നിന്നുള്ള ട്രാക്കുകൾ ക്യൂവിൽ ഇടുന്നു.</string>
     <string name="d_pl_delete">സംരക്ഷിച്ച ഒരു ലിസ്റ്റ് ഇല്ലാതാക്കുന്നു. പാട്ടുകൾ ഫോണിൽ തങ്ങി നിൽക്കുന്നു.</string>
+    <string name="d_pl_export">നിലവിലെ ലിസ്റ്റ് മറ്റൊരു പ്ലേയറിനോ ബാക്കപ്പിനോ ആയി .m3u ഫയലിൽ സംരക്ഷിക്കുന്നു.</string>
+    <string name="d_pl_import">.m3u അല്ലെങ്കിൽ .m3u8 ഫയലിലെ ട്രാക്കുകൾ ക്യൂവിൽ ചേർക്കുന്നു.</string>
     <string name="d_fault_clear">ആരംഭിക്കാത്ത ട്രാക്കിൻ്റെ അറിയിപ്പ് മായ്‌ക്കുന്നു.</string>
     <string name="d_fault_drop">ആരംഭിക്കാത്ത ട്രാക്കുകൾ പട്ടികയിൽ നിന്ന് നീക്കംചെയ്യുന്നു.</string>
     <string name="d_fault_log">എന്തുകൊണ്ടാണ് ട്രാക്കുകൾ ആരംഭിക്കാത്തതെന്ന് കാണിക്കുന്നു.</string>

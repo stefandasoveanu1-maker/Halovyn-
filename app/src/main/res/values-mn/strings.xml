@@ -205,10 +205,15 @@
     <string name="pl_save">Тоглуулах жагсаалтыг хадгалах</string>
     <string name="pl_open">Тоглуулах жагсаалтыг нээх</string>
     <string name="pl_delete">Тоглуулах жагсаалтыг устгах</string>
+    <string name="pl_export">Жагсаалт экспортлох (.m3u)</string>
+    <string name="pl_import">Тоглуулах жагсаалт импортлох (.m3u)</string>
     <string name="pl_name">Нэр</string>
     <string name="pl_saved">Тоглуулах жагсаалтыг хадгалсан</string>
     <string name="pl_saved_part">Тоглуулах жагсаалт хадгалагдлаа: %2$d дуунаас %1$d</string>
     <string name="pl_opened">%1$d дууг нэмсэн. Тоглуулах нь өөрөө эхэлдэггүй.</string>
+    <string name="pl_exported">%1$d дуу экспортлосон.</string>
+    <string name="pl_imported">%1$d дуу нэмсэн. %2$d утсанд олдсонгүй.</string>
+    <string name="file_failed">Файлыг уншиж эсвэл бичиж чадсангүй.</string>
     <string name="pl_removed">Тоглуулах жагсаалтыг устгасан</string>
     <string name="pl_empty">Тоглуулах жагсаалт байхгүй</string>
     <string name="pl_limit">Аль хэдийн 12 тоглуулах жагсаалт байна</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Одоогийн жагсаалтыг нэрээр хадгална.</string>
     <string name="d_pl_open">Хадгалсан жагсаалтаас дуунуудыг дараалалд оруулна.</string>
     <string name="d_pl_delete">Хадгалсан жагсаалтыг устгана. Дуунууд утсан дээр үлддэг.</string>
+    <string name="d_pl_export">Одоогийн жагсаалтыг өөр тоглуулагчид эсвэл нөөц болгон .m3u файлд хадгална.</string>
+    <string name="d_pl_import">.m3u эсвэл .m3u8 файлын дууг дараалалд нэмнэ.</string>
     <string name="d_fault_clear">Эхлээгүй дууны мэдэгдлийг арилгана.</string>
     <string name="d_fault_drop">Эхлээгүй дуунуудыг жагсаалтаас хасна.</string>
     <string name="d_fault_log">Замууд яагаад эхлээгүйг харуулж байна.</string>

@@ -205,10 +205,15 @@
     <string name="pl_save">Salvar lista de reprodução</string>
     <string name="pl_open">Abrir lista de reprodução</string>
     <string name="pl_delete">Excluir lista de reprodução</string>
+    <string name="pl_export">Exportar lista (.m3u)</string>
+    <string name="pl_import">Importar lista de reprodução (.m3u)</string>
     <string name="pl_name">Nome</string>
     <string name="pl_saved">Lista de reprodução salva</string>
     <string name="pl_saved_part">Lista guardada: %1$d de %2$d faixas</string>
     <string name="pl_opened">Adicionadas faixas %1$d. A reprodução não inicia sozinha.</string>
+    <string name="pl_exported">%1$d faixas exportadas.</string>
+    <string name="pl_imported">%1$d faixas adicionadas. %2$d não foram encontradas no telemóvel.</string>
+    <string name="file_failed">Não foi possível ler nem escrever o ficheiro.</string>
     <string name="pl_removed">Lista de reprodução excluída</string>
     <string name="pl_empty">Nenhuma lista de reprodução</string>
     <string name="pl_limit">Já existem 12 playlists</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Salva a lista atual com um nome.</string>
     <string name="d_pl_open">Coloca as faixas de uma lista salva na fila.</string>
     <string name="d_pl_delete">Exclui uma lista salva. As músicas ficam no telefone.</string>
+    <string name="d_pl_export">Guarda a lista atual num ficheiro .m3u, para outro leitor ou como cópia de segurança.</string>
+    <string name="d_pl_import">Adiciona à fila as faixas de um ficheiro .m3u ou .m3u8.</string>
     <string name="d_fault_clear">Limpa o aviso da trilha que não foi iniciada.</string>
     <string name="d_fault_drop">Remove da lista as faixas que não foram iniciadas.</string>
     <string name="d_fault_log">Mostra porque as faixas não foram iniciadas.</string>

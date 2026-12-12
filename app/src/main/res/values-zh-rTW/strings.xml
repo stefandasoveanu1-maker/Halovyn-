@@ -205,10 +205,15 @@
     <string name="pl_save">儲存播放列表</string>
     <string name="pl_open">開啟播放清單</string>
     <string name="pl_delete">刪除播放清單</string>
+    <string name="pl_export">匯出清單 (.m3u)</string>
+    <string name="pl_import">匯入播放清單 (.m3u)</string>
     <string name="pl_name">名稱</string>
     <string name="pl_saved">播放清單已儲存</string>
     <string name="pl_saved_part">播放清單已儲存：%2$d 首中的 %1$d 首</string>
     <string name="pl_opened">新增了 %1$d 曲目。播放不會自行開始。</string>
+    <string name="pl_exported">已匯出 %1$d 首曲目。</string>
+    <string name="pl_imported">已加入 %1$d 首曲目。手機上找不到 %2$d 首。</string>
+    <string name="file_failed">無法讀取或寫入該檔案。</string>
     <string name="pl_removed">播放清單已刪除</string>
     <string name="pl_empty">沒有播放列表</string>
     <string name="pl_limit">已有 12 個播放列表</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">以名稱儲存目前清單。</string>
     <string name="d_pl_open">將已儲存清單中的曲目放入佇列中。</string>
     <string name="d_pl_delete">刪除已儲存的清單。歌曲保留在手機上。</string>
+    <string name="d_pl_export">將目前的清單儲存為 .m3u 檔案，供其他播放器使用或作為備份。</string>
+    <string name="d_pl_import">將 .m3u 或 .m3u8 檔案中的曲目加入佇列。</string>
     <string name="d_fault_clear">清除未開始曲目的通知。</string>
     <string name="d_fault_drop">從清單中刪除未開始的曲目。</string>
     <string name="d_fault_log">顯示曲目未開始的原因。</string>

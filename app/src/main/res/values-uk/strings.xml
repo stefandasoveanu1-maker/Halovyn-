@@ -205,10 +205,15 @@
     <string name="pl_save">Зберегти список відтворення</string>
     <string name="pl_open">Відкрити список відтворення</string>
     <string name="pl_delete">Видалити список відтворення</string>
+    <string name="pl_export">Експортувати список (.m3u)</string>
+    <string name="pl_import">Імпортувати плейлист (.m3u)</string>
     <string name="pl_name">Ім\'я</string>
     <string name="pl_saved">Список відтворення збережено</string>
     <string name="pl_saved_part">Плейлист збережено: %1$d з %2$d треків</string>
     <string name="pl_opened">Додано треки %1$d. Відтворення не починається саме по собі.</string>
+    <string name="pl_exported">Експортовано треків: %1$d.</string>
+    <string name="pl_imported">Додано треків: %1$d. Не знайдено на телефоні: %2$d.</string>
+    <string name="file_failed">Не вдалося прочитати або записати файл.</string>
     <string name="pl_removed">Список відтворення видалено</string>
     <string name="pl_empty">Немає списків відтворення</string>
     <string name="pl_limit">Вже є 12 плейлистів</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Зберігає поточний список під іменем.</string>
     <string name="d_pl_open">Поміщає треки зі збереженого списку в чергу.</string>
     <string name="d_pl_delete">Видалення збереженого списку. Пісні залишаються на телефоні.</string>
+    <string name="d_pl_export">Зберігає поточний список у файл .m3u для іншого плеєра або як резервну копію.</string>
+    <string name="d_pl_import">Додає до черги треки з файлу .m3u або .m3u8.</string>
     <string name="d_fault_clear">Очищає сповіщення про трек, який не почався.</string>
     <string name="d_fault_drop">Видаляє зі списку треки, які не запускалися.</string>
     <string name="d_fault_log">Показує, чому треки не запускаються.</string>

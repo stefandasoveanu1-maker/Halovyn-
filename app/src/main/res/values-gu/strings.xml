@@ -205,10 +205,15 @@
     <string name="pl_save">પ્લેલિસ્ટ સાચવો</string>
     <string name="pl_open">પ્લેલિસ્ટ ખોલો</string>
     <string name="pl_delete">પ્લેલિસ્ટ કાઢી નાખો</string>
+    <string name="pl_export">સૂચિ નિકાસ કરો (.m3u)</string>
+    <string name="pl_import">પ્લેલિસ્ટ આયાત કરો (.m3u)</string>
     <string name="pl_name">નામ</string>
     <string name="pl_saved">પ્લેલિસ્ટ સાચવ્યું</string>
     <string name="pl_saved_part">પ્લેલિસ્ટ સાચવી: %2$d માંથી %1$d ગીતો</string>
     <string name="pl_opened">%1$d ટ્રેક ઉમેર્યા. પ્લેબેક પોતે જ શરૂ થતું નથી.</string>
+    <string name="pl_exported">%1$d ટ્રૅક નિકાસ થયા.</string>
+    <string name="pl_imported">%1$d ટ્રૅક ઉમેરાયા. %2$d ફોનમાં મળ્યા નહીં.</string>
+    <string name="file_failed">ફાઇલ વાંચી કે લખી શકાઈ નહીં.</string>
     <string name="pl_removed">પ્લેલિસ્ટ કાઢી નાખ્યું</string>
     <string name="pl_empty">કોઈ પ્લેલિસ્ટ નથી</string>
     <string name="pl_limit">પહેલેથી જ 12 પ્લેલિસ્ટ છે</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">વર્તમાન સૂચિને નામ હેઠળ સાચવે છે.</string>
     <string name="d_pl_open">સાચવેલ સૂચિમાંથી ટ્રેકને કતારમાં મૂકે છે.</string>
     <string name="d_pl_delete">સાચવેલી સૂચિ કાઢી નાખે છે. ગીતો ફોન પર જ રહે છે.</string>
+    <string name="d_pl_export">હાલની સૂચિને બીજા પ્લેયર માટે અથવા બેકઅપ તરીકે .m3u ફાઇલમાં સાચવે છે.</string>
+    <string name="d_pl_import">.m3u અથવા .m3u8 ફાઇલના ટ્રૅક કતારમાં ઉમેરે છે.</string>
     <string name="d_fault_clear">જે ટ્રેક શરૂ થયો નથી તેની સૂચના સાફ કરે છે.</string>
     <string name="d_fault_drop">જે ટ્રેક શરૂ થયા નથી તે યાદીમાંથી દૂર કરે છે.</string>
     <string name="d_fault_log">શા માટે ટ્રેક શરૂ ન થયા તે બતાવે છે.</string>

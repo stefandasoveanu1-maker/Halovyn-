@@ -205,10 +205,15 @@
     <string name="pl_save">Сохранить плейлист</string>
     <string name="pl_open">Открыть плейлист</string>
     <string name="pl_delete">Удалить плейлист</string>
+    <string name="pl_export">Экспорт списка (.m3u)</string>
+    <string name="pl_import">Импорт плейлиста (.m3u)</string>
     <string name="pl_name">Имя</string>
     <string name="pl_saved">Плейлист сохранен.</string>
     <string name="pl_saved_part">Плейлист сохранён: %1$d из %2$d треков</string>
     <string name="pl_opened">Добавлены треки %1$d. Воспроизведение не начинается само по себе.</string>
+    <string name="pl_exported">Экспортировано треков: %1$d.</string>
+    <string name="pl_imported">Добавлено треков: %1$d. Не найдено на телефоне: %2$d.</string>
+    <string name="file_failed">Не удалось прочитать или записать файл.</string>
     <string name="pl_removed">Плейлист удален.</string>
     <string name="pl_empty">Нет плейлистов</string>
     <string name="pl_limit">Уже есть 12 плейлистов</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Сохраняет текущий список под именем.</string>
     <string name="d_pl_open">Помещает треки из сохраненного списка в очередь.</string>
     <string name="d_pl_delete">Удаляет сохраненный список. Песни остаются в телефоне.</string>
+    <string name="d_pl_export">Сохраняет текущий список в файл .m3u для другого плеера или как резервную копию.</string>
+    <string name="d_pl_import">Добавляет в очередь треки из файла .m3u или .m3u8.</string>
     <string name="d_fault_clear">Удаляет уведомление о треке, который не запустился.</string>
     <string name="d_fault_drop">Удаляет из списка треки, которые не запустились.</string>
     <string name="d_fault_log">Показывает, почему не запустились треки.</string>

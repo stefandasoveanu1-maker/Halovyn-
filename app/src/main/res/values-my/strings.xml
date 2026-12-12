@@ -205,10 +205,15 @@
     <string name="pl_save">အစီအစဉ်ကို သိမ်းဆည်းပါ။</string>
     <string name="pl_open">အစီအစဉ်ကိုဖွင့်ပါ။</string>
     <string name="pl_delete">အစီအစဉ်ကို ဖျက်ပါ။</string>
+    <string name="pl_export">စာရင်းကို ထုတ်ယူရန် (.m3u)</string>
+    <string name="pl_import">ဖွင့်စာရင်း သွင်းရန် (.m3u)</string>
     <string name="pl_name">နာမည်</string>
     <string name="pl_saved">အစီအစဉ်ကို သိမ်းဆည်းပြီးပါပြီ။</string>
     <string name="pl_saved_part">ပြသမှုစာရင်း သိမ်းပြီး - သီချင်း %2$d ပုဒ်အနက် %1$d ပုဒ်</string>
     <string name="pl_opened">%1$d သီချင်းများကို ထည့်ထားသည်။ ပြန်ဖွင့်ခြင်းသည် သူ့ဘာသာသူ မစတင်ပါ။</string>
+    <string name="pl_exported">သီချင်း %1$d ပုဒ် ထုတ်ယူပြီးပါပြီ။</string>
+    <string name="pl_imported">သီချင်း %1$d ပုဒ် ထည့်ပြီးပါပြီ။ %2$d ပုဒ်ကို ဖုန်းတွင် မတွေ့ပါ။</string>
+    <string name="file_failed">ဖိုင်ကို ဖတ်၍ သို့မဟုတ် ရေး၍ မရပါ။</string>
     <string name="pl_removed">အစီအစဉ်ကို ဖျက်လိုက်ပါပြီ။</string>
     <string name="pl_empty">အစီအစဉ်များမရှိပါ။</string>
     <string name="pl_limit">အစီအစဉ် 12 ခု ရှိနှင့်ပြီးဖြစ်သည်။</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">အမည်တစ်ခုအောက်တွင် လက်ရှိစာရင်းကို သိမ်းဆည်းပါ။</string>
     <string name="d_pl_open">သိမ်းဆည်းထားသောစာရင်းမှ သီချင်းများကို တန်းစီထဲသို့ ထည့်ပါ။</string>
     <string name="d_pl_delete">သိမ်းဆည်းထားသောစာရင်းကို ဖျက်သည်။ သီချင်းတွေက ဖုန်းထဲမှာ ရှိနေတယ်။</string>
+    <string name="d_pl_export">လက်ရှိစာရင်းကို အခြားပလေယာအတွက် သို့မဟုတ် အရန်အဖြစ် .m3u ဖိုင်တွင် သိမ်းသည်။</string>
+    <string name="d_pl_import">.m3u သို့မဟုတ် .m3u8 ဖိုင်မှ သီချင်းများကို တန်းစီထဲ ထည့်သည်။</string>
     <string name="d_fault_clear">မစတင်ရသေးသော သီချင်းအတွက် သတိပေးချက်ကို ရှင်းပါ။</string>
     <string name="d_fault_drop">မစတင်ရသေးသော သီချင်းများကို စာရင်းမှ ဖယ်ရှားပါ။</string>
     <string name="d_fault_log">တေးသွားများ မစတင်ရခြင်းကို ဖော်ပြသည်။</string>

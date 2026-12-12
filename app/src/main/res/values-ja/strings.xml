@@ -205,10 +205,15 @@
     <string name="pl_save">プレイリストの保存</string>
     <string name="pl_open">プレイリストを開く</string>
     <string name="pl_delete">プレイリストを削除する</string>
+    <string name="pl_export">リストを書き出す (.m3u)</string>
+    <string name="pl_import">プレイリストを読み込む (.m3u)</string>
     <string name="pl_name">名前</string>
     <string name="pl_saved">プレイリストを保存しました</string>
     <string name="pl_saved_part">プレイリストを保存しました: %2$d 曲中 %1$d 曲</string>
     <string name="pl_opened">%1$d トラックを追加しました。再生が勝手に始まりません。</string>
+    <string name="pl_exported">%1$d 曲を書き出しました。</string>
+    <string name="pl_imported">%1$d 曲を追加しました。%2$d 曲はスマートフォンに見つかりませんでした。</string>
+    <string name="file_failed">ファイルを読み書きできませんでした。</string>
     <string name="pl_removed">プレイリストが削除されました</string>
     <string name="pl_empty">プレイリストがありません</string>
     <string name="pl_limit">すでに 12 個のプレイリストがあります</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">現在のリストを名前を付けて保存します。</string>
     <string name="d_pl_open">保存されたリストのトラックをキューに入れます。</string>
     <string name="d_pl_delete">保存されているリストを削除します。曲は電話に残ります。</string>
+    <string name="d_pl_export">現在のリストを .m3u ファイルに保存します。別のプレーヤー用やバックアップに。</string>
+    <string name="d_pl_import">.m3u または .m3u8 ファイルの曲をキューに追加します。</string>
     <string name="d_fault_clear">開始されなかったトラックの通知をクリアします。</string>
     <string name="d_fault_drop">開始されなかったトラックをリストから削除します。</string>
     <string name="d_fault_log">トラックが開始されなかった理由を示します。</string>

@@ -205,10 +205,15 @@
     <string name="pl_save">Pleylistni saqlash</string>
     <string name="pl_open">Pleylistni oching</string>
     <string name="pl_delete">Pleylistni oʻchirish</string>
+    <string name="pl_export">Roʻyxatni eksport qilish (.m3u)</string>
+    <string name="pl_import">Pleylistni import qilish (.m3u)</string>
     <string name="pl_name">Ism</string>
     <string name="pl_saved">Pleylist saqlandi</string>
     <string name="pl_saved_part">Pleylist saqlandi: %2$d ta qoʻshiqdan %1$d ta</string>
     <string name="pl_opened">%1$d treklari qo\'shildi. Ijro o\'z-o\'zidan boshlanmaydi.</string>
+    <string name="pl_exported">%1$d ta trek eksport qilindi.</string>
+    <string name="pl_imported">%1$d ta trek qoʻshildi. %2$d tasi telefonda topilmadi.</string>
+    <string name="file_failed">Faylni oʻqib yoki yozib boʻlmadi.</string>
     <string name="pl_removed">Pleylist oʻchirildi</string>
     <string name="pl_empty">Hech qanday pleylist yoʻq</string>
     <string name="pl_limit">12 ta pleylist allaqachon mavjud</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Joriy roʻyxatni nom ostida saqlaydi.</string>
     <string name="d_pl_open">Saqlangan ro\'yxatdagi treklarni navbatga qo\'yadi.</string>
     <string name="d_pl_delete">Saqlangan ro\'yxatni o\'chiradi. Qo\'shiqlar telefonda qoladi.</string>
+    <string name="d_pl_export">Joriy roʻyxatni boshqa pleyer uchun yoki zaxira sifatida .m3u faylga saqlaydi.</string>
+    <string name="d_pl_import">.m3u yoki .m3u8 fayldagi treklarni navbatga qoʻshadi.</string>
     <string name="d_fault_clear">Boshlanmagan trek uchun bildirishnomani tozalaydi.</string>
     <string name="d_fault_drop">Boshlanmagan treklarni ro\'yxatdan olib tashlaydi.</string>
     <string name="d_fault_log">Nima uchun treklar boshlanmaganligini ko\'rsatadi.</string>

@@ -211,10 +211,15 @@
     <string name="pl_save">Salvează playlist</string>
     <string name="pl_open">Deschide playlist</string>
     <string name="pl_delete">Șterge playlist</string>
+    <string name="pl_export">Exportă lista (.m3u)</string>
+    <string name="pl_import">Importă playlist (.m3u)</string>
     <string name="pl_name">Nume</string>
     <string name="pl_saved">Playlist salvat</string>
     <string name="pl_saved_part">Playlist salvat: %1$d din %2$d de piese</string>
     <string name="pl_opened">S-au adăugat %1$d piese. Redarea nu pornește singură.</string>
+    <string name="pl_exported">S-au exportat %1$d piese.</string>
+    <string name="pl_imported">S-au adăugat %1$d piese. %2$d nu au fost găsite pe telefon.</string>
+    <string name="file_failed">Fișierul nu a putut fi citit sau scris.</string>
     <string name="pl_removed">Playlist șters</string>
     <string name="pl_empty">Nu există playlisturi</string>
     <string name="pl_limit">Sunt deja 12 playlisturi</string>
@@ -682,6 +687,8 @@
     <string name="d_pl_save">Salvează lista de acum sub un nume.</string>
     <string name="d_pl_open">Pune în coadă piesele dintr-o listă salvată.</string>
     <string name="d_pl_delete">Șterge o listă salvată. Melodiile rămân pe telefon.</string>
+    <string name="d_pl_export">Salvează lista de acum într-un fișier .m3u, pentru alt player sau ca rezervă.</string>
+    <string name="d_pl_import">Adaugă în coadă piesele dintr-un fișier .m3u sau .m3u8.</string>
     <string name="d_fault_clear">Șterge anunțul piesei care nu a pornit.</string>
     <string name="d_fault_drop">Scoate din listă piesele care nu au pornit.</string>
     <string name="d_fault_log">Arată de ce nu au pornit piesele.</string>

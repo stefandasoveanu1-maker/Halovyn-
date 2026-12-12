@@ -205,10 +205,15 @@
     <string name="pl_save">Lưu danh sách phát</string>
     <string name="pl_open">Mở danh sách phát</string>
     <string name="pl_delete">Xóa danh sách phát</string>
+    <string name="pl_export">Xuất danh sách (.m3u)</string>
+    <string name="pl_import">Nhập danh sách phát (.m3u)</string>
     <string name="pl_name">Tên</string>
     <string name="pl_saved">Đã lưu danh sách phát</string>
     <string name="pl_saved_part">Đã lưu danh sách phát: %1$d trên %2$d bài</string>
     <string name="pl_opened">Đã thêm các bản nhạc %1$d. Quá trình phát lại không tự bắt đầu.</string>
+    <string name="pl_exported">Đã xuất %1$d bài.</string>
+    <string name="pl_imported">Đã thêm %1$d bài. Không tìm thấy %2$d bài trên điện thoại.</string>
+    <string name="file_failed">Không thể đọc hoặc ghi tệp.</string>
     <string name="pl_removed">Đã xóa danh sách phát</string>
     <string name="pl_empty">Không có danh sách phát</string>
     <string name="pl_limit">Đã có 12 danh sách phát</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Lưu danh sách hiện tại dưới một tên.</string>
     <string name="d_pl_open">Đưa các bản nhạc từ danh sách đã lưu vào hàng đợi.</string>
     <string name="d_pl_delete">Xóa danh sách đã lưu. Các bài hát vẫn còn trên điện thoại.</string>
+    <string name="d_pl_export">Lưu danh sách hiện tại vào tệp .m3u, cho trình phát khác hoặc để sao lưu.</string>
+    <string name="d_pl_import">Thêm các bài từ tệp .m3u hoặc .m3u8 vào hàng đợi.</string>
     <string name="d_fault_clear">Xóa thông báo cho bản nhạc chưa bắt đầu.</string>
     <string name="d_fault_drop">Xóa khỏi danh sách các bản nhạc chưa bắt đầu.</string>
     <string name="d_fault_log">Hiển thị lý do tại sao các bản nhạc không bắt đầu.</string>

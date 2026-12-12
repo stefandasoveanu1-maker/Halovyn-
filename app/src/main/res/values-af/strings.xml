@@ -205,10 +205,15 @@
     <string name="pl_save">Stoor snitlys</string>
     <string name="pl_open">Maak snitlys oop</string>
     <string name="pl_delete">Vee snitlys uit</string>
+    <string name="pl_export">Voer lys uit (.m3u)</string>
+    <string name="pl_import">Voer snitlys in (.m3u)</string>
     <string name="pl_name">Naam</string>
     <string name="pl_saved">Snitlys gestoor</string>
     <string name="pl_saved_part">Snitlys gestoor: %1$d van %2$d snitte</string>
     <string name="pl_opened">Bygevoeg %1$d snitte. Afspeel begin nie vanself nie.</string>
+    <string name="pl_exported">%1$d snitte uitgevoer.</string>
+    <string name="pl_imported">%1$d snitte bygevoeg. %2$d is nie op die foon gevind nie.</string>
+    <string name="file_failed">Die lêer kon nie gelees of geskryf word nie.</string>
     <string name="pl_removed">Snitlys is uitgevee</string>
     <string name="pl_empty">Geen snitlyste nie</string>
     <string name="pl_limit">Daar is reeds 12 snitlyste</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Stoor die huidige lys onder \'n naam.</string>
     <string name="d_pl_open">Plaas die snitte van \'n gestoorde lys in die tou.</string>
     <string name="d_pl_delete">Vee \'n gestoorde lys uit. Die liedjies bly op die telefoon.</string>
+    <string name="d_pl_export">Stoor die huidige lys in \'n .m3u-lêer, vir \'n ander speler of as rugsteun.</string>
+    <string name="d_pl_import">Voeg die snitte uit \'n .m3u- of .m3u8-lêer by die tou.</string>
     <string name="d_fault_clear">Vee die kennisgewing uit vir die baan wat nie begin het nie.</string>
     <string name="d_fault_drop">Verwyder van die lys die snitte wat nie begin het nie.</string>
     <string name="d_fault_log">Wys hoekom die snitte nie begin het nie.</string>

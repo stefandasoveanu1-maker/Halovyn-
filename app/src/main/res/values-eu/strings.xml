@@ -205,10 +205,15 @@
     <string name="pl_save">Gorde erreprodukzio zerrenda</string>
     <string name="pl_open">Ireki erreprodukzio zerrenda</string>
     <string name="pl_delete">Ezabatu erreprodukzio zerrenda</string>
+    <string name="pl_export">Esportatu zerrenda (.m3u)</string>
+    <string name="pl_import">Inportatu erreprodukzio-zerrenda (.m3u)</string>
     <string name="pl_name">Izena</string>
     <string name="pl_saved">Erreprodukzio-zerrenda gorde da</string>
     <string name="pl_saved_part">Zerrenda gorde da: %2$d abestitik %1$d</string>
     <string name="pl_opened">%1$d pistak gehitu dira. Erreprodukzioa ez da berez hasten.</string>
+    <string name="pl_exported">%1$d pista esportatu dira.</string>
+    <string name="pl_imported">%1$d pista gehitu dira. %2$d ez dira telefonoan aurkitu.</string>
+    <string name="file_failed">Ezin izan da fitxategia irakurri edo idatzi.</string>
     <string name="pl_removed">Erreprodukzio-zerrenda ezabatu da</string>
     <string name="pl_empty">Ez dago erreprodukzio-zerrendarik</string>
     <string name="pl_limit">Dagoeneko 12 erreprodukzio zerrenda daude</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Uneko zerrenda izen baten azpian gordetzen du.</string>
     <string name="d_pl_open">Gordetako zerrenda bateko ibilbideak ilaran jartzen ditu.</string>
     <string name="d_pl_delete">Gordetako zerrenda bat ezabatzen du. Abestiak telefonoan geratzen dira.</string>
+    <string name="d_pl_export">Uneko zerrenda .m3u fitxategi batean gordetzen du, beste erreproduzitzaile baterako edo babeskopia gisa.</string>
+    <string name="d_pl_import">.m3u edo .m3u8 fitxategi bateko pistak ilaran gehitzen ditu.</string>
     <string name="d_fault_clear">Hasi ez den pistaren oharra garbitzen du.</string>
     <string name="d_fault_drop">Hasi ez diren ibilbideak zerrendatik kentzen ditu.</string>
     <string name="d_fault_log">Pistak zergatik ez ziren hasi erakusten du.</string>

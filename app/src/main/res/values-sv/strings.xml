@@ -205,10 +205,15 @@
     <string name="pl_save">Spara spellista</string>
     <string name="pl_open">Öppna spellistan</string>
     <string name="pl_delete">Ta bort spellista</string>
+    <string name="pl_export">Exportera lista (.m3u)</string>
+    <string name="pl_import">Importera spellista (.m3u)</string>
     <string name="pl_name">Namn</string>
     <string name="pl_saved">Spellistan har sparats</string>
     <string name="pl_saved_part">Spellistan sparad: %1$d av %2$d låtar</string>
     <string name="pl_opened">Lade till %1$d-spår. Uppspelningen startar inte av sig själv.</string>
+    <string name="pl_exported">%1$d låtar exporterades.</string>
+    <string name="pl_imported">%1$d låtar lades till. %2$d hittades inte på telefonen.</string>
+    <string name="file_failed">Filen kunde inte läsas eller skrivas.</string>
     <string name="pl_removed">Spellistan raderad</string>
     <string name="pl_empty">Inga spellistor</string>
     <string name="pl_limit">Det finns redan 12 spellistor</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Sparar den aktuella listan under ett namn.</string>
     <string name="d_pl_open">Lägger spåren från en sparad lista i kön.</string>
     <string name="d_pl_delete">Raderar en sparad lista. Låtarna stannar på telefonen.</string>
+    <string name="d_pl_export">Sparar den aktuella listan i en .m3u-fil, för en annan spelare eller som säkerhetskopia.</string>
+    <string name="d_pl_import">Lägger till låtarna från en .m3u- eller .m3u8-fil i kön.</string>
     <string name="d_fault_clear">Rensar meddelandet för spåret som inte startade.</string>
     <string name="d_fault_drop">Tar bort de spår som inte startade från listan.</string>
     <string name="d_fault_log">Visar varför spåren inte startade.</string>

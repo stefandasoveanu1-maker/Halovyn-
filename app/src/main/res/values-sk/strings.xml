@@ -205,10 +205,15 @@
     <string name="pl_save">Uložiť zoznam skladieb</string>
     <string name="pl_open">Otvoriť zoznam skladieb</string>
     <string name="pl_delete">Odstrániť zoznam skladieb</string>
+    <string name="pl_export">Exportovať zoznam (.m3u)</string>
+    <string name="pl_import">Importovať playlist (.m3u)</string>
     <string name="pl_name">Meno</string>
     <string name="pl_saved">Zoznam skladieb bol uložený</string>
     <string name="pl_saved_part">Zoznam skladieb uložený: %1$d z %2$d skladieb</string>
     <string name="pl_opened">Pridané skladby %1$d. Prehrávanie sa nespustí samo od seba.</string>
+    <string name="pl_exported">Exportované skladby: %1$d.</string>
+    <string name="pl_imported">Pridané skladby: %1$d. V telefóne sa nenašlo: %2$d.</string>
+    <string name="file_failed">Súbor sa nepodarilo prečítať ani zapísať.</string>
     <string name="pl_removed">Zoznam skladieb bol odstránený</string>
     <string name="pl_empty">Žiadne zoznamy skladieb</string>
     <string name="pl_limit">Existuje už 12 zoznamov skladieb</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Uloží aktuálny zoznam pod názvom.</string>
     <string name="d_pl_open">Zaradí skladby z uloženého zoznamu do frontu.</string>
     <string name="d_pl_delete">Vymaže uložený zoznam. Pesničky zostávajú v telefóne.</string>
+    <string name="d_pl_export">Uloží aktuálny zoznam do súboru .m3u pre iný prehrávač alebo ako zálohu.</string>
+    <string name="d_pl_import">Pridá do frontu skladby zo súboru .m3u alebo .m3u8.</string>
     <string name="d_fault_clear">Vymaže upozornenie pre stopu, ktorá sa nezačala.</string>
     <string name="d_fault_drop">Odstráni zo zoznamu skladby, ktoré nezačali.</string>
     <string name="d_fault_log">Ukazuje, prečo sa stopy nespustili.</string>

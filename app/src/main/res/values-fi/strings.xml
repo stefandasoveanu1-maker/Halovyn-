@@ -205,10 +205,15 @@
     <string name="pl_save">Tallenna soittolista</string>
     <string name="pl_open">Avaa soittolista</string>
     <string name="pl_delete">Poista soittolista</string>
+    <string name="pl_export">Vie lista (.m3u)</string>
+    <string name="pl_import">Tuo soittolista (.m3u)</string>
     <string name="pl_name">Nimi</string>
     <string name="pl_saved">Soittolista tallennettu</string>
     <string name="pl_saved_part">Soittolista tallennettu: %1$d/%2$d kappaletta</string>
     <string name="pl_opened">Lisätty %1$d raidat. Toisto ei ala itsestään.</string>
+    <string name="pl_exported">Vietiin %1$d kappaletta.</string>
+    <string name="pl_imported">Lisättiin %1$d kappaletta. %2$d ei löytynyt puhelimesta.</string>
+    <string name="file_failed">Tiedostoa ei voitu lukea tai kirjoittaa.</string>
     <string name="pl_removed">Soittolista poistettu</string>
     <string name="pl_empty">Ei soittolistoja</string>
     <string name="pl_limit">Soittolistaa on jo 12</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Tallentaa nykyisen luettelon nimellä.</string>
     <string name="d_pl_open">Laittaa kappaleet tallennetusta luettelosta jonoon.</string>
     <string name="d_pl_delete">Poistaa tallennetun luettelon. Laulut jäävät puhelimeen.</string>
+    <string name="d_pl_export">Tallentaa nykyisen listan .m3u-tiedostoon toista soitinta varten tai varmuuskopioksi.</string>
+    <string name="d_pl_import">Lisää jonoon kappaleet .m3u- tai .m3u8-tiedostosta.</string>
     <string name="d_fault_clear">Tyhjentää ilmoituksen kappaleesta, joka ei alkanut.</string>
     <string name="d_fault_drop">Poistaa luettelosta kappaleet, jotka eivät alkaneet.</string>
     <string name="d_fault_log">Näyttää, miksi kappaleet eivät alkaneet.</string>

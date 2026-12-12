@@ -205,10 +205,15 @@
     <string name="pl_save">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಉಳಿಸಿ</string>
     <string name="pl_open">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ತೆರೆಯಿರಿ</string>
     <string name="pl_delete">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಅಳಿಸಿ</string>
+    <string name="pl_export">ಪಟ್ಟಿ ರಫ್ತು ಮಾಡಿ (.m3u)</string>
+    <string name="pl_import">ಪ್ಲೇಲಿಸ್ಟ್ ಆಮದು ಮಾಡಿ (.m3u)</string>
     <string name="pl_name">ಹೆಸರು</string>
     <string name="pl_saved">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲಾಗಿದೆ</string>
     <string name="pl_saved_part">ಪ್ಲೇಪಟ್ಟಿ ಉಳಿಸಲಾಗಿದೆ: %2$d ರಲ್ಲಿ %1$d ಹಾಡುಗಳು</string>
     <string name="pl_opened">%1$d ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ. ಪ್ಲೇಬ್ಯಾಕ್ ಸ್ವತಃ ಪ್ರಾರಂಭವಾಗುವುದಿಲ್ಲ.</string>
+    <string name="pl_exported">%1$d ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="pl_imported">%1$d ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ. %2$d ಫೋನ್‌ನಲ್ಲಿ ಸಿಗಲಿಲ್ಲ.</string>
+    <string name="file_failed">ಫೈಲ್ ಓದಲು ಅಥವಾ ಬರೆಯಲು ಆಗಲಿಲ್ಲ.</string>
     <string name="pl_removed">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಅಳಿಸಲಾಗಿದೆ</string>
     <string name="pl_empty">ಪ್ಲೇಪಟ್ಟಿಗಳಿಲ್ಲ</string>
     <string name="pl_limit">ಈಗಾಗಲೇ 12 ಪ್ಲೇಪಟ್ಟಿಗಳಿವೆ</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">ಪ್ರಸ್ತುತ ಪಟ್ಟಿಯನ್ನು ಹೆಸರಿನಲ್ಲಿ ಉಳಿಸುತ್ತದೆ.</string>
     <string name="d_pl_open">ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಸರದಿಯಲ್ಲಿ ಇರಿಸುತ್ತದೆ.</string>
     <string name="d_pl_delete">ಉಳಿಸಿದ ಪಟ್ಟಿಯನ್ನು ಅಳಿಸುತ್ತದೆ. ಹಾಡುಗಳು ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="d_pl_export">ಈಗಿನ ಪಟ್ಟಿಯನ್ನು ಬೇರೆ ಪ್ಲೇಯರ್‌ಗಾಗಿ ಅಥವಾ ಬ್ಯಾಕಪ್ ಆಗಿ .m3u ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸುತ್ತದೆ.</string>
+    <string name="d_pl_import">.m3u ಅಥವಾ .m3u8 ಫೈಲ್‌ನ ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಸರತಿಗೆ ಸೇರಿಸುತ್ತದೆ.</string>
     <string name="d_fault_clear">ಪ್ರಾರಂಭವಾಗದ ಟ್ರ್ಯಾಕ್‌ಗೆ ಸೂಚನೆಯನ್ನು ತೆರವುಗೊಳಿಸುತ್ತದೆ.</string>
     <string name="d_fault_drop">ಪ್ರಾರಂಭವಾಗದ ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕುತ್ತದೆ.</string>
     <string name="d_fault_log">ಟ್ರ್ಯಾಕ್‌ಗಳು ಏಕೆ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತದೆ.</string>

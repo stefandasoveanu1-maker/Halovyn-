@@ -205,10 +205,15 @@
     <string name="pl_save">Gem afspilningsliste</string>
     <string name="pl_open">Åbn afspilningslisten</string>
     <string name="pl_delete">Slet afspilningsliste</string>
+    <string name="pl_export">Eksportér liste (.m3u)</string>
+    <string name="pl_import">Importér playliste (.m3u)</string>
     <string name="pl_name">Navn</string>
     <string name="pl_saved">Afspilningslisten er gemt</string>
     <string name="pl_saved_part">Playliste gemt: %1$d af %2$d numre</string>
     <string name="pl_opened">Tilføjede %1$d-spor. Afspilningen starter ikke af sig selv.</string>
+    <string name="pl_exported">%1$d numre eksporteret.</string>
+    <string name="pl_imported">%1$d numre tilføjet. %2$d blev ikke fundet på telefonen.</string>
+    <string name="file_failed">Filen kunne ikke læses eller skrives.</string>
     <string name="pl_removed">Playliste slettet</string>
     <string name="pl_empty">Ingen afspilningslister</string>
     <string name="pl_limit">Der er allerede 12 playlister</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Gemmer den aktuelle liste under et navn.</string>
     <string name="d_pl_open">Sætter sporene fra en gemt liste i køen.</string>
     <string name="d_pl_delete">Sletter en gemt liste. Sangene bliver på telefonen.</string>
+    <string name="d_pl_export">Gemmer den aktuelle liste i en .m3u-fil til en anden afspiller eller som backup.</string>
+    <string name="d_pl_import">Føjer numrene fra en .m3u- eller .m3u8-fil til køen.</string>
     <string name="d_fault_clear">Rydder meddelelsen for det spor, der ikke startede.</string>
     <string name="d_fault_drop">Fjerner fra listen de spor, der ikke startede.</string>
     <string name="d_fault_log">Viser hvorfor sporene ikke startede.</string>

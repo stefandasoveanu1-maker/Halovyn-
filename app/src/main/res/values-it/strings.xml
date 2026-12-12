@@ -205,10 +205,15 @@
     <string name="pl_save">Salva playlist</string>
     <string name="pl_open">Apri la playlist</string>
     <string name="pl_delete">Elimina playlist</string>
+    <string name="pl_export">Esporta elenco (.m3u)</string>
+    <string name="pl_import">Importa playlist (.m3u)</string>
     <string name="pl_name">Nome</string>
     <string name="pl_saved">Playlist salvata</string>
     <string name="pl_saved_part">Playlist salvata: %1$d brani su %2$d</string>
     <string name="pl_opened">Aggiunte tracce %1$d. La riproduzione non si avvia da sola.</string>
+    <string name="pl_exported">%1$d brani esportati.</string>
+    <string name="pl_imported">%1$d brani aggiunti. %2$d non trovati sul telefono.</string>
+    <string name="file_failed">Impossibile leggere o scrivere il file.</string>
     <string name="pl_removed">Playlist eliminata</string>
     <string name="pl_empty">Nessuna playlist</string>
     <string name="pl_limit">Ci sono già 12 playlist</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Salva l\'elenco corrente con un nome.</string>
     <string name="d_pl_open">Mette in coda i brani da un elenco salvato.</string>
     <string name="d_pl_delete">Elimina un elenco salvato. Le canzoni restano sul telefono.</string>
+    <string name="d_pl_export">Salva l\'elenco attuale in un file .m3u, per un altro lettore o come backup.</string>
+    <string name="d_pl_import">Aggiunge alla coda i brani di un file .m3u o .m3u8.</string>
     <string name="d_fault_clear">Cancella l\'avviso per la traccia che non è iniziata.</string>
     <string name="d_fault_drop">Rimuove dall\'elenco le tracce che non sono iniziate.</string>
     <string name="d_fault_log">Mostra il motivo per cui le tracce non sono iniziate.</string>

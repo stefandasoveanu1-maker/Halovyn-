@@ -205,10 +205,15 @@
     <string name="pl_save">I-save ang playlist</string>
     <string name="pl_open">Buksan ang playlist</string>
     <string name="pl_delete">Tanggalin ang playlist</string>
+    <string name="pl_export">I-export ang listahan (.m3u)</string>
+    <string name="pl_import">Mag-import ng playlist (.m3u)</string>
     <string name="pl_name">Pangalan</string>
     <string name="pl_saved">Na-save ang playlist</string>
     <string name="pl_saved_part">Na-save ang playlist: %1$d sa %2$d na kanta</string>
     <string name="pl_opened">Nagdagdag ng %1$d na mga track. Ang pag-playback ay hindi nagsisimula nang mag-isa.</string>
+    <string name="pl_exported">Na-export ang %1$d track.</string>
+    <string name="pl_imported">Naidagdag ang %1$d track. Hindi nakita sa telepono ang %2$d.</string>
+    <string name="file_failed">Hindi mabasa o maisulat ang file.</string>
     <string name="pl_removed">Tinanggal ang playlist</string>
     <string name="pl_empty">Walang mga playlist</string>
     <string name="pl_limit">Mayroon nang 12 playlist</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Sine-save ang kasalukuyang listahan sa ilalim ng isang pangalan.</string>
     <string name="d_pl_open">Inilalagay ang mga track mula sa isang naka-save na listahan sa pila.</string>
     <string name="d_pl_delete">Tinatanggal ang isang naka-save na listahan. Ang mga kanta ay nananatili sa telepono.</string>
+    <string name="d_pl_export">Sine-save ang kasalukuyang listahan sa isang .m3u file, para sa ibang player o bilang backup.</string>
+    <string name="d_pl_import">Idinadagdag sa pila ang mga track mula sa isang .m3u o .m3u8 file.</string>
     <string name="d_fault_clear">Tinatanggal ang paunawa para sa track na hindi nagsimula.</string>
     <string name="d_fault_drop">Inaalis sa listahan ang mga track na hindi nagsimula.</string>
     <string name="d_fault_log">Ipinapakita kung bakit hindi nagsimula ang mga track.</string>

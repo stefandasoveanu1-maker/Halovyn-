@@ -205,10 +205,15 @@
     <string name="pl_save">Αποθήκευση λίστας αναπαραγωγής</string>
     <string name="pl_open">Άνοιγμα λίστας αναπαραγωγής</string>
     <string name="pl_delete">Διαγραφή λίστας αναπαραγωγής</string>
+    <string name="pl_export">Εξαγωγή λίστας (.m3u)</string>
+    <string name="pl_import">Εισαγωγή λίστας (.m3u)</string>
     <string name="pl_name">Όνομα</string>
     <string name="pl_saved">Η λίστα αναπαραγωγής αποθηκεύτηκε</string>
     <string name="pl_saved_part">Η λίστα αποθηκεύτηκε: %1$d από %2$d κομμάτια</string>
     <string name="pl_opened">Προστέθηκαν κομμάτια %1$d. Η αναπαραγωγή δεν ξεκινά από μόνη της.</string>
+    <string name="pl_exported">Εξήχθησαν %1$d κομμάτια.</string>
+    <string name="pl_imported">Προστέθηκαν %1$d κομμάτια. %2$d δεν βρέθηκαν στο τηλέφωνο.</string>
+    <string name="file_failed">Δεν ήταν δυνατή η ανάγνωση ή η εγγραφή του αρχείου.</string>
     <string name="pl_removed">Η λίστα αναπαραγωγής διαγράφηκε</string>
     <string name="pl_empty">Δεν υπάρχουν λίστες αναπαραγωγής</string>
     <string name="pl_limit">Υπάρχουν ήδη 12 λίστες αναπαραγωγής</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Αποθηκεύει την τρέχουσα λίστα με ένα όνομα.</string>
     <string name="d_pl_open">Βάζει τα κομμάτια από μια αποθηκευμένη λίστα στην ουρά.</string>
     <string name="d_pl_delete">Διαγράφει μια αποθηκευμένη λίστα. Τα τραγούδια μένουν στο τηλέφωνο.</string>
+    <string name="d_pl_export">Αποθηκεύει την τρέχουσα λίστα σε αρχείο .m3u, για άλλη εφαρμογή ή ως αντίγραφο ασφαλείας.</string>
+    <string name="d_pl_import">Προσθέτει στην ουρά τα κομμάτια από αρχείο .m3u ή .m3u8.</string>
     <string name="d_fault_clear">Διαγράφει την ειδοποίηση για το κομμάτι που δεν ξεκίνησε.</string>
     <string name="d_fault_drop">Αφαιρεί από τη λίστα τα κομμάτια που δεν ξεκίνησαν.</string>
     <string name="d_fault_log">Δείχνει γιατί δεν ξεκίνησαν τα κομμάτια.</string>

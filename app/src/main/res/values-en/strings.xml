@@ -210,10 +210,15 @@
     <string name="pl_save">Save playlist</string>
     <string name="pl_open">Open playlist</string>
     <string name="pl_delete">Delete playlist</string>
+    <string name="pl_export">Export list (.m3u)</string>
+    <string name="pl_import">Import playlist (.m3u)</string>
     <string name="pl_name">Name</string>
     <string name="pl_saved">Playlist saved</string>
     <string name="pl_saved_part">Playlist saved: %1$d of %2$d tracks</string>
     <string name="pl_opened">Added %1$d tracks. Playback does not start by itself.</string>
+    <string name="pl_exported">Exported %1$d tracks.</string>
+    <string name="pl_imported">Added %1$d tracks. %2$d were not found on the phone.</string>
+    <string name="file_failed">The file could not be read or written.</string>
     <string name="pl_removed">Playlist deleted</string>
     <string name="pl_empty">No playlists</string>
     <string name="pl_limit">There are already 12 playlists</string>
@@ -680,6 +685,8 @@
     <string name="d_pl_save">Saves the current list under a name.</string>
     <string name="d_pl_open">Puts the tracks from a saved list into the queue.</string>
     <string name="d_pl_delete">Deletes a saved list. The songs stay on the phone.</string>
+    <string name="d_pl_export">Saves the current list to a .m3u file, for another player or as a backup.</string>
+    <string name="d_pl_import">Adds the tracks from a .m3u or .m3u8 file to the queue.</string>
     <string name="d_fault_clear">Clears the notice for the track that did not start.</string>
     <string name="d_fault_drop">Removes from the list the tracks that did not start.</string>
     <string name="d_fault_log">Shows why the tracks did not start.</string>

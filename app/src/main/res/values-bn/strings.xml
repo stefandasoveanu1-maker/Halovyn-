@@ -205,10 +205,15 @@
     <string name="pl_save">প্লেলিস্ট সংরক্ষণ করুন</string>
     <string name="pl_open">প্লেলিস্ট খুলুন</string>
     <string name="pl_delete">প্লেলিস্ট মুছুন</string>
+    <string name="pl_export">তালিকা রপ্তানি (.m3u)</string>
+    <string name="pl_import">প্লেলিস্ট আমদানি (.m3u)</string>
     <string name="pl_name">নাম</string>
     <string name="pl_saved">প্লেলিস্ট সংরক্ষিত</string>
     <string name="pl_saved_part">প্লেলিস্ট সংরক্ষিত: %2$d টির মধ্যে %1$d টি গান</string>
     <string name="pl_opened">%1$d ট্র্যাক যোগ করা হয়েছে। প্লেব্যাক নিজেই শুরু হয় না।</string>
+    <string name="pl_exported">%1$dটি ট্র্যাক রপ্তানি হয়েছে।</string>
+    <string name="pl_imported">%1$dটি ট্র্যাক যোগ হয়েছে। %2$dটি ফোনে পাওয়া যায়নি।</string>
+    <string name="file_failed">ফাইলটি পড়া বা লেখা যায়নি।</string>
     <string name="pl_removed">প্লেলিস্ট মুছে ফেলা হয়েছে</string>
     <string name="pl_empty">কোনো প্লেলিস্ট নেই</string>
     <string name="pl_limit">ইতিমধ্যে 12টি প্লেলিস্ট রয়েছে৷</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">একটি নামের অধীনে বর্তমান তালিকা সংরক্ষণ করে.</string>
     <string name="d_pl_open">একটি সংরক্ষিত তালিকা থেকে ট্র্যাকগুলিকে সারিতে রাখে৷</string>
     <string name="d_pl_delete">একটি সংরক্ষিত তালিকা মুছে দেয়। গানগুলো ফোনেই থাকে।</string>
+    <string name="d_pl_export">বর্তমান তালিকা অন্য প্লেয়ারের জন্য বা ব্যাকআপ হিসেবে .m3u ফাইলে সংরক্ষণ করে।</string>
+    <string name="d_pl_import">.m3u বা .m3u8 ফাইলের ট্র্যাকগুলো সারিতে যোগ করে।</string>
     <string name="d_fault_clear">যে ট্র্যাকটি শুরু হয়নি তার জন্য বিজ্ঞপ্তি সাফ করে৷</string>
     <string name="d_fault_drop">যে ট্র্যাকগুলি শুরু হয়নি সেগুলিকে তালিকা থেকে সরিয়ে দেয়৷</string>
     <string name="d_fault_log">দেখায় কেন ট্র্যাক শুরু হয়নি।</string>

@@ -205,10 +205,15 @@
     <string name="pl_save">Ойнату тізімін сақтау</string>
     <string name="pl_open">Ойнату тізімін ашу</string>
     <string name="pl_delete">Ойнату тізімін жою</string>
+    <string name="pl_export">Тізімді экспорттау (.m3u)</string>
+    <string name="pl_import">Ойнату тізімін импорттау (.m3u)</string>
     <string name="pl_name">Аты</string>
     <string name="pl_saved">Ойнату тізімі сақталды</string>
     <string name="pl_saved_part">Ойнату тізімі сақталды: %2$d тректің %1$d</string>
     <string name="pl_opened">%1$d тректері қосылды. Ойнату өздігінен басталмайды.</string>
+    <string name="pl_exported">%1$d трек экспортталды.</string>
+    <string name="pl_imported">%1$d трек қосылды. %2$d телефоннан табылмады.</string>
+    <string name="file_failed">Файлды оқу не жазу мүмкін болмады.</string>
     <string name="pl_removed">Ойнату тізімі жойылды</string>
     <string name="pl_empty">Ойнату тізімдері жоқ</string>
     <string name="pl_limit">Қазірдің өзінде 12 ойнату тізімі бар</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Ағымдағы тізімді атпен сақтайды.</string>
     <string name="d_pl_open">Сақталған тізімдегі жолдарды кезекке қояды.</string>
     <string name="d_pl_delete">Сақталған тізімді жояды. Әндер телефонда қалады.</string>
+    <string name="d_pl_export">Ағымдағы тізімді басқа ойнатқыш үшін немесе сақтық көшірме ретінде .m3u файлына сақтайды.</string>
+    <string name="d_pl_import">.m3u немесе .m3u8 файлындағы тректерді кезекке қосады.</string>
     <string name="d_fault_clear">Басталмаған жолдың ескертуін өшіреді.</string>
     <string name="d_fault_drop">Тізімнен басталмаған тректерді жояды.</string>
     <string name="d_fault_log">Жолдардың неге басталмағанын көрсетеді.</string>

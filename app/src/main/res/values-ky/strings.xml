@@ -205,10 +205,15 @@
     <string name="pl_save">Ойнотмо тизмени сактоо</string>
     <string name="pl_open">Ойнотмо тизмесин ачуу</string>
     <string name="pl_delete">Ойнотмо тизмени жок кылуу</string>
+    <string name="pl_export">Тизмени экспорттоо (.m3u)</string>
+    <string name="pl_import">Ойнотуу тизмесин импорттоо (.m3u)</string>
     <string name="pl_name">аты</string>
     <string name="pl_saved">Ойнотмо тизме сакталды</string>
     <string name="pl_saved_part">Ойнотмо тизме сакталды: %2$d тректин %1$d</string>
     <string name="pl_opened">%1$d тректери кошулду. Ойнотуу өзүнөн өзү башталбайт.</string>
+    <string name="pl_exported">%1$d трек экспорттолду.</string>
+    <string name="pl_imported">%1$d трек кошулду. %2$d телефондон табылган жок.</string>
+    <string name="file_failed">Файлды окуу же жазуу мүмкүн болгон жок.</string>
     <string name="pl_removed">Ойнотмо тизме жок кылынды</string>
     <string name="pl_empty">Ойнотмо тизмелер жок</string>
     <string name="pl_limit">Буга чейин 12 ойноо тизмеси бар</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Учурдагы тизмени ат менен сактайт.</string>
     <string name="d_pl_open">Сакталган тизмедеги тректерди кезекке коёт.</string>
     <string name="d_pl_delete">Сакталган тизмени жок кылат. Ырлары телефондо калат.</string>
+    <string name="d_pl_export">Учурдагы тизмени башка ойноткуч үчүн же камдык көчүрмө катары .m3u файлына сактайт.</string>
+    <string name="d_pl_import">.m3u же .m3u8 файлындагы тректерди кезекке кошот.</string>
     <string name="d_fault_clear">Башталбай калган трек үчүн эскертүүнү тазалайт.</string>
     <string name="d_fault_drop">Тизмеден башталбаган тректерди алып салат.</string>
     <string name="d_fault_log">Тректер эмне үчүн башталбаганын көрсөтөт.</string>

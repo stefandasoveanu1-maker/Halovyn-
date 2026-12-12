@@ -205,10 +205,15 @@
     <string name="pl_save">प्लेलिस्ट बचत गर्नुहोस्</string>
     <string name="pl_open">प्लेलिस्ट खोल्नुहोस्</string>
     <string name="pl_delete">प्लेलिस्ट मेटाउनुहोस्</string>
+    <string name="pl_export">सूची निर्यात गर्नुहोस् (.m3u)</string>
+    <string name="pl_import">प्लेलिस्ट आयात गर्नुहोस् (.m3u)</string>
     <string name="pl_name">नाम</string>
     <string name="pl_saved">प्लेलिस्ट सुरक्षित गरियो</string>
     <string name="pl_saved_part">प्लेलिस्ट सुरक्षित भयो: %2$d मध्ये %1$d गीत</string>
     <string name="pl_opened">%1$d ट्र्याकहरू थपियो। प्लेब्याक आफैले सुरु गर्दैन।</string>
+    <string name="pl_exported">%1$d ट्र्याक निर्यात भए।</string>
+    <string name="pl_imported">%1$d ट्र्याक थपिए। %2$d फोनमा भेटिएनन्।</string>
+    <string name="file_failed">फाइल पढ्न वा लेख्न सकिएन।</string>
     <string name="pl_removed">प्लेलिस्ट मेटाइयो</string>
     <string name="pl_empty">कुनै प्लेलिस्टहरू छैनन्</string>
     <string name="pl_limit">त्यहाँ पहिले नै 12 प्लेलिस्टहरू छन्</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">हालको सूचीलाई नाममुनि बचत गर्छ।</string>
     <string name="d_pl_open">सुरक्षित गरिएको सूचीबाट ट्र्याकहरूलाई लाममा राख्छ।</string>
     <string name="d_pl_delete">बचत गरिएको सूची मेटाउँछ। गीतहरू फोनमा रहन्छन्।</string>
+    <string name="d_pl_export">हालको सूचीलाई अर्को प्लेयरका लागि वा ब्याकअपका रूपमा .m3u फाइलमा सुरक्षित गर्छ।</string>
+    <string name="d_pl_import">.m3u वा .m3u8 फाइलका ट्र्याकहरू लाइनमा थप्छ।</string>
     <string name="d_fault_clear">सुरु नभएको ट्र्याकको लागि सूचना खाली गर्दछ।</string>
     <string name="d_fault_drop">सुरु नभएका ट्र्याकहरूलाई सूचीबाट हटाउँछ।</string>
     <string name="d_fault_log">ट्र्याकहरू किन सुरु भएनन् भनेर देखाउँछ।</string>

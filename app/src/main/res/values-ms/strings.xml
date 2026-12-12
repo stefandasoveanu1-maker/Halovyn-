@@ -205,10 +205,15 @@
     <string name="pl_save">Simpan senarai main</string>
     <string name="pl_open">Buka senarai main</string>
     <string name="pl_delete">Padamkan senarai main</string>
+    <string name="pl_export">Eksport senarai (.m3u)</string>
+    <string name="pl_import">Import senarai main (.m3u)</string>
     <string name="pl_name">Nama</string>
     <string name="pl_saved">Senarai main disimpan</string>
     <string name="pl_saved_part">Senarai main disimpan: %1$d daripada %2$d lagu</string>
     <string name="pl_opened">Menambahkan runut %1$d. Main semula tidak bermula dengan sendirinya.</string>
+    <string name="pl_exported">%1$d lagu dieksport.</string>
+    <string name="pl_imported">%1$d lagu ditambah. %2$d tidak ditemui pada telefon.</string>
+    <string name="file_failed">Fail tidak dapat dibaca atau ditulis.</string>
     <string name="pl_removed">Senarai main dipadamkan</string>
     <string name="pl_empty">Tiada senarai main</string>
     <string name="pl_limit">Terdapat 12 senarai main</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Menyimpan senarai semasa di bawah nama.</string>
     <string name="d_pl_open">Meletakkan trek daripada senarai yang disimpan ke dalam baris gilir.</string>
     <string name="d_pl_delete">Memadam senarai yang disimpan. Lagu-lagu kekal di telefon.</string>
+    <string name="d_pl_export">Menyimpan senarai semasa ke fail .m3u, untuk pemain lain atau sebagai sandaran.</string>
+    <string name="d_pl_import">Menambah lagu daripada fail .m3u atau .m3u8 ke baris gilir.</string>
     <string name="d_fault_clear">Membersihkan notis untuk trek yang tidak bermula.</string>
     <string name="d_fault_drop">Mengalih keluar daripada senarai trek yang tidak bermula.</string>
     <string name="d_fault_log">Menunjukkan sebab trek tidak bermula.</string>

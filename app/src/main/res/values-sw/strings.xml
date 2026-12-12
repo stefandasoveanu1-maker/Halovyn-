@@ -205,10 +205,15 @@
     <string name="pl_save">Hifadhi orodha ya kucheza</string>
     <string name="pl_open">Fungua orodha ya kucheza</string>
     <string name="pl_delete">Futa orodha ya kucheza</string>
+    <string name="pl_export">Hamisha orodha (.m3u)</string>
+    <string name="pl_import">Leta orodha ya kucheza (.m3u)</string>
     <string name="pl_name">Jina</string>
     <string name="pl_saved">Orodha ya kucheza imehifadhiwa</string>
     <string name="pl_saved_part">Orodha imehifadhiwa: nyimbo %1$d kati ya %2$d</string>
     <string name="pl_opened">Nyimbo za %1$d zimeongezwa. Uchezaji hauanzi peke yake.</string>
+    <string name="pl_exported">Nyimbo %1$d zimehamishwa.</string>
+    <string name="pl_imported">Nyimbo %1$d zimeongezwa. %2$d hazikupatikana kwenye simu.</string>
+    <string name="file_failed">Faili haikuweza kusomwa au kuandikwa.</string>
     <string name="pl_removed">Orodha ya kucheza imefutwa</string>
     <string name="pl_empty">Hakuna orodha za kucheza</string>
     <string name="pl_limit">Tayari kuna orodha 12 za kucheza</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Huhifadhi orodha ya sasa chini ya jina.</string>
     <string name="d_pl_open">Huweka nyimbo kutoka kwenye orodha iliyohifadhiwa kwenye foleni.</string>
     <string name="d_pl_delete">Inafuta orodha iliyohifadhiwa. Nyimbo hukaa kwenye simu.</string>
+    <string name="d_pl_export">Huhifadhi orodha ya sasa kwenye faili ya .m3u, kwa kicheza kingine au kama nakala rudufu.</string>
+    <string name="d_pl_import">Huongeza nyimbo kutoka faili ya .m3u au .m3u8 kwenye foleni.</string>
     <string name="d_fault_clear">Hufuta arifa ya wimbo ambao haujaanza.</string>
     <string name="d_fault_drop">Huondoa kwenye orodha nyimbo ambazo hazijaanza.</string>
     <string name="d_fault_log">Inaonyesha kwa nini nyimbo hazikuanza.</string>

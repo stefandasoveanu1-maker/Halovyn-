@@ -205,10 +205,15 @@
     <string name="pl_save">Ruaj listën e luajtjes</string>
     <string name="pl_open">Hap listën e luajtjes</string>
     <string name="pl_delete">Fshi listën e luajtjes</string>
+    <string name="pl_export">Eksporto listën (.m3u)</string>
+    <string name="pl_import">Importo listë luajtjeje (.m3u)</string>
     <string name="pl_name">Emri</string>
     <string name="pl_saved">Lista e luajtjes u ruajt</string>
     <string name="pl_saved_part">Lista u ruajt: %1$d nga %2$d këngë</string>
     <string name="pl_opened">U shtuan gjurmët %1$d. Riprodhimi nuk fillon vetvetiu.</string>
+    <string name="pl_exported">U eksportuan %1$d këngë.</string>
+    <string name="pl_imported">U shtuan %1$d këngë. %2$d nuk u gjetën në telefon.</string>
+    <string name="file_failed">Skedari nuk mund të lexohej ose të shkruhej.</string>
     <string name="pl_removed">Lista e luajtjes u fshi</string>
     <string name="pl_empty">Nuk ka lista luajtjeje</string>
     <string name="pl_limit">Ka tashmë 12 lista për luajtje</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Ruan listën aktuale nën një emër.</string>
     <string name="d_pl_open">Vendos gjurmët nga një listë e ruajtur në radhë.</string>
     <string name="d_pl_delete">Fshin një listë të ruajtur. Këngët qëndrojnë në telefon.</string>
+    <string name="d_pl_export">Ruan listën aktuale në një skedar .m3u, për një luajtës tjetër ose si kopje rezervë.</string>
+    <string name="d_pl_import">Shton në radhë këngët nga një skedar .m3u ose .m3u8.</string>
     <string name="d_fault_clear">Pastron njoftimin për pistën që nuk filloi.</string>
     <string name="d_fault_drop">Heq nga lista pjesët që nuk kanë filluar.</string>
     <string name="d_fault_log">Tregon pse gjurmët nuk filluan.</string>

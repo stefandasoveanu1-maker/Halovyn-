@@ -205,10 +205,15 @@
     <string name="pl_save">Londoloza uhlu lwadlalwayo</string>
     <string name="pl_open">Vula uhlu lwadlalwayo</string>
     <string name="pl_delete">Susa uhlu lwadlalwayo</string>
+    <string name="pl_export">Thumela uhlu (.m3u)</string>
+    <string name="pl_import">Ngenisa uhlu lokudlala (.m3u)</string>
     <string name="pl_name">Igama</string>
     <string name="pl_saved">Uhlu lwadlalwayo lulondoloziwe</string>
     <string name="pl_saved_part">Uhlu lokudlala lulondoloziwe: %1$d kwezingu-%2$d</string>
     <string name="pl_opened">Kungezwe amathrekhi we-%1$d. Ukudlala akuqali ngokwakho.</string>
+    <string name="pl_exported">Kuthunyelwe amathrekhi angu-%1$d.</string>
+    <string name="pl_imported">Kungezwe amathrekhi angu-%1$d. Angu-%2$d awatholakalanga efonini.</string>
+    <string name="file_failed">Ifayela alikwazanga ukufundwa noma ukubhalwa.</string>
     <string name="pl_removed">Uhlu lokudlalayo lususiwe</string>
     <string name="pl_empty">Alukho uhlu lwadlalwayo</string>
     <string name="pl_limit">Sekuvele kunezinhla zokudlalayo eziyi-12</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Ilondoloza uhlu lwamanje ngaphansi kwegama.</string>
     <string name="d_pl_open">Ibeka amathrekhi asuka ohlwini olugciniwe emgqeni.</string>
     <string name="d_pl_delete">Isusa uhlu olugciniwe. Izingoma zihlala ocingweni.</string>
+    <string name="d_pl_export">Ilondoloza uhlu lwamanje efayeleni le-.m3u, ukuze kusetshenziswe esinye isidlali noma njengesipele.</string>
+    <string name="d_pl_import">Yengeza amathrekhi asuka efayeleni le-.m3u noma le-.m3u8 kulayini.</string>
     <string name="d_fault_clear">Isula isaziso sengoma engazange iqale.</string>
     <string name="d_fault_drop">Isusa ohlwini amathrekhi angaqali.</string>
     <string name="d_fault_log">Ibonisa ukuthi kungani amathrekhi engaqali.</string>

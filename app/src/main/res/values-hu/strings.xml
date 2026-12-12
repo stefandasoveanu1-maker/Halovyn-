@@ -205,10 +205,15 @@
     <string name="pl_save">Lejátszási lista mentése</string>
     <string name="pl_open">Lejátszási lista megnyitása</string>
     <string name="pl_delete">Lejátszási lista törlése</string>
+    <string name="pl_export">Lista exportálása (.m3u)</string>
+    <string name="pl_import">Lejátszási lista importálása (.m3u)</string>
     <string name="pl_name">Név</string>
     <string name="pl_saved">Lejátszási lista mentve</string>
     <string name="pl_saved_part">Lejátszási lista mentve: %2$d számból %1$d</string>
     <string name="pl_opened">%1$d sávok hozzáadva. A lejátszás nem indul el magától.</string>
+    <string name="pl_exported">%1$d zeneszám exportálva.</string>
+    <string name="pl_imported">%1$d zeneszám hozzáadva. %2$d nem található a telefonon.</string>
+    <string name="file_failed">A fájlt nem sikerült beolvasni vagy írni.</string>
     <string name="pl_removed">Lejátszási lista törölve</string>
     <string name="pl_empty">Nincsenek lejátszási listák</string>
     <string name="pl_limit">Már 12 lejátszási lista van</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Elmenti az aktuális listát egy név alatt.</string>
     <string name="d_pl_open">A sorba helyezi a számokat egy mentett listáról.</string>
     <string name="d_pl_delete">Törli a mentett listát. A dalok a telefonban maradnak.</string>
+    <string name="d_pl_export">Az aktuális listát .m3u fájlba menti egy másik lejátszóhoz vagy biztonsági másolatként.</string>
+    <string name="d_pl_import">Hozzáadja a sorhoz egy .m3u vagy .m3u8 fájl zeneszámait.</string>
     <string name="d_fault_clear">Törli a nem induló pálya értesítését.</string>
     <string name="d_fault_drop">Eltávolítja a listáról azokat a számokat, amelyek nem indultak el.</string>
     <string name="d_fault_log">Megmutatja, miért nem indultak el a számok.</string>

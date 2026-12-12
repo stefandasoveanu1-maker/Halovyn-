@@ -417,6 +417,7 @@ object SessionStateTest {
         SongPumpTest.main(args)
         HintWrapTest.main(args)
         BreathTest.main(args)
+        M3uTest.main(args)
         FireStartTest.main(args)
         QueueRestoreTest.main(args)
         QueueFileTest.main(args)

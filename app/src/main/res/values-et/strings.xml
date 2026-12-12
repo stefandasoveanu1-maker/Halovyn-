@@ -205,10 +205,15 @@
     <string name="pl_save">Salvesta esitusloend</string>
     <string name="pl_open">Ava esitusloend</string>
     <string name="pl_delete">Kustuta esitusloend</string>
+    <string name="pl_export">Ekspordi loend (.m3u)</string>
+    <string name="pl_import">Impordi esitusloend (.m3u)</string>
     <string name="pl_name">Nimi</string>
     <string name="pl_saved">Esitusloend on salvestatud</string>
     <string name="pl_saved_part">Esitusloend salvestatud: %1$d lugu %2$d-st</string>
     <string name="pl_opened">Lisatud %1$d rajad. Taasesitus ei alga iseenesest.</string>
+    <string name="pl_exported">Eksporditud lugusid: %1$d.</string>
+    <string name="pl_imported">Lisatud lugusid: %1$d. Telefonist ei leitud: %2$d.</string>
+    <string name="file_failed">Faili ei õnnestunud lugeda ega kirjutada.</string>
     <string name="pl_removed">Esitusloend on kustutatud</string>
     <string name="pl_empty">Esitusloendeid pole</string>
     <string name="pl_limit">Esitusloendeid on juba 12</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Salvestab praeguse loendi nime all.</string>
     <string name="d_pl_open">Asetab lood salvestatud loendist järjekorda.</string>
     <string name="d_pl_delete">Kustutab salvestatud loendi. Laulud jäävad telefoni.</string>
+    <string name="d_pl_export">Salvestab praeguse loendi .m3u-faili teise mängija jaoks või varukoopiana.</string>
+    <string name="d_pl_import">Lisab järjekorda lood .m3u- või .m3u8-failist.</string>
     <string name="d_fault_clear">Kustutab teatise raja kohta, mis ei alanud.</string>
     <string name="d_fault_drop">Eemaldab loendist lood, mis ei alanud.</string>
     <string name="d_fault_log">Näitab, miks rajad ei alanud.</string>

@@ -205,10 +205,15 @@
     <string name="pl_save">ਪਲੇਲਿਸਟ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
     <string name="pl_open">ਪਲੇਲਿਸਟ ਖੋਲ੍ਹੋ</string>
     <string name="pl_delete">ਪਲੇਲਿਸਟ ਮਿਟਾਓ</string>
+    <string name="pl_export">ਸੂਚੀ ਨਿਰਯਾਤ ਕਰੋ (.m3u)</string>
+    <string name="pl_import">ਪਲੇਲਿਸਟ ਆਯਾਤ ਕਰੋ (.m3u)</string>
     <string name="pl_name">ਨਾਮ</string>
     <string name="pl_saved">ਪਲੇਲਿਸਟ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ</string>
     <string name="pl_saved_part">ਪਲੇਲਿਸਟ ਸੰਭਾਲੀ ਗਈ: %2$d ਵਿੱਚੋਂ %1$d ਗੀਤ</string>
     <string name="pl_opened">%1$d ਟਰੈਕ ਸ਼ਾਮਲ ਕੀਤੇ ਗਏ। ਪਲੇਬੈਕ ਆਪਣੇ ਆਪ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦਾ।</string>
+    <string name="pl_exported">%1$d ਟਰੈਕ ਨਿਰਯਾਤ ਹੋਏ।</string>
+    <string name="pl_imported">%1$d ਟਰੈਕ ਜੋੜੇ ਗਏ। %2$d ਫ਼ੋਨ ਵਿੱਚ ਨਹੀਂ ਮਿਲੇ।</string>
+    <string name="file_failed">ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਜਾਂ ਲਿਖੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
     <string name="pl_removed">ਪਲੇਲਿਸਟ ਮਿਟਾਈ ਗਈ</string>
     <string name="pl_empty">ਕੋਈ ਪਲੇਲਿਸਟ ਨਹੀਂ</string>
     <string name="pl_limit">ਪਹਿਲਾਂ ਹੀ 12 ਪਲੇਲਿਸਟਾਂ ਹਨ</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">ਮੌਜੂਦਾ ਸੂਚੀ ਨੂੰ ਇੱਕ ਨਾਮ ਹੇਠ ਸੁਰੱਖਿਅਤ ਕਰਦਾ ਹੈ।</string>
     <string name="d_pl_open">ਇੱਕ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਸੂਚੀ ਵਿੱਚੋਂ ਟਰੈਕਾਂ ਨੂੰ ਕਤਾਰ ਵਿੱਚ ਰੱਖਦਾ ਹੈ।</string>
     <string name="d_pl_delete">ਇੱਕ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਸੂਚੀ ਨੂੰ ਮਿਟਾਉਂਦਾ ਹੈ। ਗੀਤ ਫ਼ੋਨ \'ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ।</string>
+    <string name="d_pl_export">ਮੌਜੂਦਾ ਸੂਚੀ ਨੂੰ ਕਿਸੇ ਹੋਰ ਪਲੇਅਰ ਲਈ ਜਾਂ ਬੈਕਅੱਪ ਵਜੋਂ .m3u ਫ਼ਾਈਲ ਵਿੱਚ ਰੱਖਿਅਤ ਕਰਦਾ ਹੈ।</string>
+    <string name="d_pl_import">.m3u ਜਾਂ .m3u8 ਫ਼ਾਈਲ ਦੇ ਟਰੈਕ ਕਤਾਰ ਵਿੱਚ ਜੋੜਦਾ ਹੈ।</string>
     <string name="d_fault_clear">ਉਸ ਟਰੈਕ ਲਈ ਨੋਟਿਸ ਕਲੀਅਰ ਕਰਦਾ ਹੈ ਜੋ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ।</string>
     <string name="d_fault_drop">ਸੂਚੀ ਵਿੱਚੋਂ ਉਹਨਾਂ ਟਰੈਕਾਂ ਨੂੰ ਹਟਾਉਂਦਾ ਹੈ ਜੋ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਏ ਸਨ।</string>
     <string name="d_fault_log">ਇਹ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ ਟਰੈਕ ਕਿਉਂ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਏ।</string>

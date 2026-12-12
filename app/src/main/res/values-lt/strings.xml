@@ -205,10 +205,15 @@
     <string name="pl_save">Išsaugoti grojaraštį</string>
     <string name="pl_open">Atidaryti grojaraštį</string>
     <string name="pl_delete">Ištrinti grojaraštį</string>
+    <string name="pl_export">Eksportuoti sąrašą (.m3u)</string>
+    <string name="pl_import">Importuoti grojaraštį (.m3u)</string>
     <string name="pl_name">Vardas</string>
     <string name="pl_saved">Grojaraštis išsaugotas</string>
     <string name="pl_saved_part">Grojaraštis išsaugotas: %1$d iš %2$d kūrinių</string>
     <string name="pl_opened">Pridėta %1$d takelių. Atkūrimas neprasideda savaime.</string>
+    <string name="pl_exported">Eksportuota takelių: %1$d.</string>
+    <string name="pl_imported">Pridėta takelių: %1$d. Telefone nerasta: %2$d.</string>
+    <string name="file_failed">Nepavyko perskaityti ar įrašyti failo.</string>
     <string name="pl_removed">Grojaraštis ištrintas</string>
     <string name="pl_empty">Nėra grojaraščių</string>
     <string name="pl_limit">Jau yra 12 grojaraščių</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Išsaugo dabartinį sąrašą pavadinimu.</string>
     <string name="d_pl_open">Įtraukia takelius iš išsaugoto sąrašo į eilę.</string>
     <string name="d_pl_delete">Ištrina išsaugotą sąrašą. Dainos lieka telefone.</string>
+    <string name="d_pl_export">Išsaugo dabartinį sąrašą .m3u faile kitam grotuvui arba kaip atsarginę kopiją.</string>
+    <string name="d_pl_import">Į eilę prideda takelius iš .m3u arba .m3u8 failo.</string>
     <string name="d_fault_clear">Išvalo pranešimą apie neprasidėjusį takelį.</string>
     <string name="d_fault_drop">Iš sąrašo pašalinami neprasidėję takeliai.</string>
     <string name="d_fault_log">Rodo, kodėl takeliai neprasidėjo.</string>

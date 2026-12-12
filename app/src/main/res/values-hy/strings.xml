@@ -205,10 +205,15 @@
     <string name="pl_save">Պահպանել երգացանկը</string>
     <string name="pl_open">Բացեք երգացանկը</string>
     <string name="pl_delete">Ջնջել երգացանկը</string>
+    <string name="pl_export">Արտահանել ցանկը (.m3u)</string>
+    <string name="pl_import">Ներմուծել նվագացանկ (.m3u)</string>
     <string name="pl_name">Անուն</string>
     <string name="pl_saved">Տեսացանկը պահված է</string>
     <string name="pl_saved_part">Երգացանկը պահպանվեց՝ %1$d՝ %2$d երգից</string>
     <string name="pl_opened">Ավելացվեց %1$d հետքերը: Նվագարկումն ինքնին չի սկսվում:</string>
+    <string name="pl_exported">Արտահանվեց %1$d երգ։</string>
+    <string name="pl_imported">Ավելացվեց %1$d երգ։ %2$d-ը հեռախոսում չգտնվեց։</string>
+    <string name="file_failed">Չհաջողվեց կարդալ կամ գրել ֆայլը։</string>
     <string name="pl_removed">Տեսացանկը ջնջված է</string>
     <string name="pl_empty">Տեսացանկ չկա</string>
     <string name="pl_limit">Արդեն 12 երգացանկ կա</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Պահպանում է ընթացիկ ցուցակը անվան տակ:</string>
     <string name="d_pl_open">Պահված ցուցակից հետքերը դնում է հերթի մեջ:</string>
     <string name="d_pl_delete">Ջնջում է պահպանված ցուցակը: Երգերը մնում են հեռախոսով։</string>
+    <string name="d_pl_export">Պահում է ընթացիկ ցանկը .m3u ֆայլում՝ այլ նվագարկչի համար կամ որպես պահուստ։</string>
+    <string name="d_pl_import">Հերթին ավելացնում է .m3u կամ .m3u8 ֆայլի երգերը։</string>
     <string name="d_fault_clear">Մաքրում է չսկսված ուղու ծանուցումը:</string>
     <string name="d_fault_drop">Ցանկից հեռացնում է չսկսված հետքերը:</string>
     <string name="d_fault_log">Ցույց է տալիս, թե ինչու հետքերը չեն սկսվել:</string>

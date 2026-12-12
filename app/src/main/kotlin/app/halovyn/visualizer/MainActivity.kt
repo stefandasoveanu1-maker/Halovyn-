@@ -128,6 +128,11 @@ open class MainActivity : Activity() {
                 player!!.add(picks)
                 closeSheet()
             }
+            var m3u: Uri? = pendingM3u
+            if (m3u != null) {
+                pendingM3u = null
+                sendM3u(pendingExport, m3u)
+            }
         } catch (ignored: Throwable) {
         }
     }
@@ -316,6 +321,12 @@ open class MainActivity : Activity() {
     private var entered: Boolean = false
     private var wantLibrary: Boolean = false
     private val pendingPicks = ArrayList<Uri>()
+    // Fișierul .m3u ales cât fereastra era refăcută (telefonul a oprit-o ca să elibereze memorie):
+    // se trimite serviciului imediat ce se leagă, ca la pendingPicks.
+    private var pendingM3u: Uri? = null
+    private var pendingExport: Boolean = false
+    // Fișierul .m3u de importat din nou după ce utilizatorul dă acces la muzică.
+    private var retryImport: Uri? = null
     private var wizardOpen: Boolean = false
     // Ghidul arată pasul „Gata” (după alegerea limbii); „Înapoi” se întoarce atunci la limbă.
     private var wizardReady: Boolean = false
@@ -3098,15 +3109,98 @@ open class MainActivity : Activity() {
             openPage("menu:playlist")
             return
         }
-        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_delete), { which -> 
+        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_delete, R.string.pl_export, R.string.pl_import), { which -> 
     if (which == 0) {
         askPlaylistName()
     } else if (which == 1) {
     pickPlaylist(true)
-} else {
+} else if (which == 2) {
     pickPlaylist(false)
+} else if (which == 3) {
+    askExport()
+} else {
+    askImport()
 }
 })
+    }
+    // Exportul listei ca .m3u (scris în UTF-8): utilizatorul alege locul și numele în selectorul de sistem (Android 4.4+,
+    // fără permisiuni noi; merge și spre card SD, stick USB sau Google Drive). Fără selector (unele
+    // telefoane Android Go sau fără „Fișiere”), un mesaj în loc de cădere.
+    private fun askExport() {
+        var service: PlaybackService? = player
+        if (service == null || service.count() == 0) {
+            Toast.makeText(this, R.string.state_empty, Toast.LENGTH_SHORT).show()
+            return
+        }
+        try {
+            var intent: Intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+            intent.addCategory(Intent.CATEGORY_OPENABLE)
+            intent.setType("audio/x-mpegurl")
+            // „.m3u”, potrivit cu tipul: cu „.m3u8” selectorul de sistem mai adaugă o dată „.m3u” la nume.
+            intent.putExtra(Intent.EXTRA_TITLE, "Halovyn.m3u")
+            startActivityForResult(intent, EXPORT)
+        } catch (failed: RuntimeException) {
+            Toast.makeText(this, R.string.file_failed, Toast.LENGTH_LONG).show()
+        }
+    }
+    // Importul unui .m3u / .m3u8: tipurile sub care îl arată furnizorii diferă (audio/x-mpegurl,
+    // application/vnd.apple.mpegurl, text/plain sau application/octet-stream pe telefoanele mai vechi).
+    private fun askImport() {
+        if (player == null) {
+            return
+        }
+        try {
+            var intent: Intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            intent.addCategory(Intent.CATEGORY_OPENABLE)
+            intent.setType("*/*")
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("audio/x-mpegurl", "audio/mpegurl", "application/x-mpegurl", "application/vnd.apple.mpegurl", "audio/m3u", "text/plain", "application/octet-stream"))
+            startActivityForResult(intent, IMPORT)
+        } catch (failed: RuntimeException) {
+            Toast.makeText(this, R.string.file_failed, Toast.LENGTH_LONG).show()
+        }
+    }
+    // Rezultatul vine pe contextul serviciului (are limba aleasă), iar fereastra e ținută doar slab.
+    private fun sendM3u(export: Boolean, doc: Uri) {
+        var service: PlaybackService? = player
+        if (service == null) {
+            pendingM3u = doc
+            pendingExport = export
+            return
+        }
+        var app: android.content.Context = service
+        if (export) {
+            service.exportM3u(doc, { written ->
+                if (written < 0) {
+                    Toast.makeText(app, R.string.file_failed, Toast.LENGTH_LONG).show()
+                } else {
+                    Toast.makeText(app, app.getString(R.string.pl_exported, written), Toast.LENGTH_SHORT).show()
+                }
+            })
+            return
+        }
+        val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
+        service.importM3u(doc, { counts ->
+            if (counts == null) {
+                Toast.makeText(app, R.string.file_failed, Toast.LENGTH_LONG).show()
+            } else if (counts[1] > 0) {
+                Toast.makeText(app, app.getString(R.string.pl_imported, counts[0], counts[1]), Toast.LENGTH_LONG).show()
+                // Fără acces la muzică piesele nu pot fi căutate pe telefon: aceeași explicație ca la Bibliotecă.
+                self.get()?.offerLibraryAccess(doc)
+            } else {
+                Toast.makeText(app, app.getString(R.string.pl_opened, counts[0]), Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+    // După acord, importul se reia pe același fișier (piesele deja adăugate nu se dublează), în loc să se
+    // deschidă lista de albume ca la Bibliotecă.
+    private fun offerLibraryAccess(doc: Uri) {
+        if (isFinishing() || isDestroyed() || libraryAllowed()) {
+            return
+        }
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.library_title).setMessage(R.string.library_body).setPositiveButton(R.string.allow, { dialog, which ->
+            retryImport = doc
+            askPermit(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE, LIBRARY_M3U)
+        }).setNegativeButton(R.string.not_now, null))
     }
     private fun askPlaylistName() {
         if (player == null) {
@@ -4173,6 +4267,13 @@ open class MainActivity : Activity() {
     }
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
         super.onActivityResult(request, result, data)
+        if ((request == EXPORT || request == IMPORT) && result == RESULT_OK) {
+            var doc: Uri? = data?.getData()
+            if (doc != null) {
+                sendM3u(request == EXPORT, doc)
+            }
+            return
+        }
         if (request != PICK || result != RESULT_OK || data == null) {
             return
         }
@@ -4329,6 +4430,19 @@ open class MainActivity : Activity() {
                 } else {
                     Toast.makeText(this, R.string.library_denied, Toast.LENGTH_SHORT).show()
                 }
+            }
+        }
+        if (request == LIBRARY_M3U) {
+            var doc: Uri? = retryImport
+            retryImport = null
+            if (results.size > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
+                if (doc != null) {
+                    sendM3u(false, doc)
+                }
+            } else if (permitBlocked) {
+                askSettings()
+            } else {
+                Toast.makeText(this, R.string.library_denied, Toast.LENGTH_SHORT).show()
             }
         }
         if (request == VOICE) {
@@ -6872,6 +6986,9 @@ open class MainActivity : Activity() {
         private const val LIBRARY = 9
         private const val VOICE = 11
         private const val GESTURE = 13
+        private const val EXPORT = 14
+        private const val IMPORT = 15
+        private const val LIBRARY_M3U = 16
         private val COLORS = intArrayOf(0xFFD6D8E0.toInt(), 0xFFC4C6CE.toInt(), 0xFFD6844E.toInt(), 0xFF38BAAE.toInt(), 0xFFCE607A.toInt(), 0xFF608AD6.toInt())
         private val COLOR_NAMES = intArrayOf(R.string.color_silver, R.string.color_mist, R.string.color_amber, R.string.color_teal, R.string.color_rose, R.string.color_blue)
         private val PRESETS = arrayOf("flat", "pop", "rock", "jazz", "dance", "vocal", "classic", "bass", "treble")

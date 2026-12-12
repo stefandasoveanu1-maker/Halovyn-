@@ -205,10 +205,15 @@
     <string name="pl_save">Захаваць плэйліст</string>
     <string name="pl_open">Адкрыць спіс прайгравання</string>
     <string name="pl_delete">Выдаліць спіс прайгравання</string>
+    <string name="pl_export">Экспартаваць спіс (.m3u)</string>
+    <string name="pl_import">Імпартаваць плэйліст (.m3u)</string>
     <string name="pl_name">Імя</string>
     <string name="pl_saved">Спіс прайгравання захаваны</string>
     <string name="pl_saved_part">Плэйліст захаваны: %1$d з %2$d трэкаў</string>
     <string name="pl_opened">Дададзены трэкі %1$d. Прайграванне не пачынаецца само па сабе.</string>
+    <string name="pl_exported">Экспартавана трэкаў: %1$d.</string>
+    <string name="pl_imported">Дададзена трэкаў: %1$d. Не знойдзена на тэлефоне: %2$d.</string>
+    <string name="file_failed">Не ўдалося прачытаць або запісаць файл.</string>
     <string name="pl_removed">Спіс прайгравання выдалены</string>
     <string name="pl_empty">Няма спісаў прайгравання</string>
     <string name="pl_limit">Ужо ёсць 12 плэйлістоў</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Захоўвае бягучы спіс пад імем.</string>
     <string name="d_pl_open">Ставіць трэкі з захаванага спісу ў чаргу.</string>
     <string name="d_pl_delete">Выдаляе захаваны спіс. Песні застаюцца на тэлефон.</string>
+    <string name="d_pl_export">Захоўвае бягучы спіс у файл .m3u для іншага плэера або як рэзервовую копію.</string>
+    <string name="d_pl_import">Дадае ў чаргу трэкі з файла .m3u або .m3u8.</string>
     <string name="d_fault_clear">Ачышчае паведамленне для трэка, які не пачаўся.</string>
     <string name="d_fault_drop">Выдаляе са спісу трэкі, якія не запусціліся.</string>
     <string name="d_fault_log">Паказвае, чаму не запускаюцца трэкі.</string>

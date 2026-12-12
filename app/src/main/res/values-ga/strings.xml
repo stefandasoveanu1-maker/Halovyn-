@@ -205,10 +205,15 @@
     <string name="pl_save">Sábháil seinmliosta</string>
     <string name="pl_open">Oscail seinmliosta</string>
     <string name="pl_delete">Scrios seinmliosta</string>
+    <string name="pl_export">Easpórtáil an liosta (.m3u)</string>
+    <string name="pl_import">Iompórtáil seinmliosta (.m3u)</string>
     <string name="pl_name">Ainm</string>
     <string name="pl_saved">Seinmliosta sábháilte</string>
     <string name="pl_saved_part">Seinmliosta sábháilte: %1$d as %2$d rian</string>
     <string name="pl_opened">Cuireadh rianta %1$d leis. Ní thosaíonn athsheinm leis féin.</string>
+    <string name="pl_exported">Easpórtáladh %1$d rian.</string>
+    <string name="pl_imported">Cuireadh %1$d rian leis. Níor aimsíodh %2$d ar an bhfón.</string>
+    <string name="file_failed">Níorbh fhéidir an comhad a léamh ná a scríobh.</string>
     <string name="pl_removed">Scriosadh an seinmliosta</string>
     <string name="pl_empty">Gan seinmliostaí</string>
     <string name="pl_limit">Tá 12 seinmliosta ann cheana féin</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Sábháiltear an liosta reatha faoi ainm.</string>
     <string name="d_pl_open">Cuireann sé na rianta ó liosta shábháilte sa scuaine.</string>
     <string name="d_pl_delete">Scriosann liosta sábháilte. Fanann na hamhráin ar an fón íosluchtaigh.</string>
+    <string name="d_pl_export">Sábhálann sé an liosta reatha i gcomhad .m3u, do sheinnteoir eile nó mar chúltaca.</string>
+    <string name="d_pl_import">Cuireann sé na rianta ó chomhad .m3u nó .m3u8 leis an scuaine.</string>
     <string name="d_fault_clear">Glanann an fógra don rian nár thosaigh.</string>
     <string name="d_fault_drop">Baintear as an liosta na rianta nár thosaigh.</string>
     <string name="d_fault_log">Léiríonn sé cén fáth nár thosaigh na rianta.</string>

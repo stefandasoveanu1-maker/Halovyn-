@@ -205,10 +205,15 @@
     <string name="pl_save">שמור רשימת השמעה</string>
     <string name="pl_open">פתח רשימת השמעה</string>
     <string name="pl_delete">מחק רשימת השמעה</string>
+    <string name="pl_export">ייצוא הרשימה (.m3u)</string>
+    <string name="pl_import">ייבוא פלייליסט (.m3u)</string>
     <string name="pl_name">שם</string>
     <string name="pl_saved">הפלייליסט נשמר</string>
     <string name="pl_saved_part">רשימת ההשמעה נשמרה: %1$d מתוך %2$d שירים</string>
     <string name="pl_opened">נוספו רצועות %1$d. ההשמעה לא מתחילה מעצמה.</string>
+    <string name="pl_exported">יוצאו %1$d שירים.</string>
+    <string name="pl_imported">נוספו %1$d שירים. %2$d לא נמצאו בטלפון.</string>
+    <string name="file_failed">לא ניתן היה לקרוא או לכתוב את הקובץ.</string>
     <string name="pl_removed">הפלייליסט נמחק</string>
     <string name="pl_empty">אין רשימות השמעה</string>
     <string name="pl_limit">יש כבר 12 רשימות השמעה</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">שומר את הרשימה הנוכחית תחת שם.</string>
     <string name="d_pl_open">מכניס את הרצועות מרשימה שמורה לתור.</string>
     <string name="d_pl_delete">מוחק רשימה שמורה. השירים נשארים בטלפון.</string>
+    <string name="d_pl_export">שומר את הרשימה הנוכחית בקובץ .m3u, לנגן אחר או כגיבוי.</string>
+    <string name="d_pl_import">מוסיף לתור את השירים מקובץ .m3u או .m3u8.</string>
     <string name="d_fault_clear">מנקה את ההודעה עבור המסלול שלא התחיל.</string>
     <string name="d_fault_drop">מסיר מהרשימה את הרצועות שלא התחילו.</string>
     <string name="d_fault_log">מראה מדוע הרצועות לא התחילו.</string>

@@ -205,10 +205,15 @@
     <string name="pl_save">დასაკრავი სიის შენახვა</string>
     <string name="pl_open">გახსენით დასაკრავი სია</string>
     <string name="pl_delete">დასაკრავი სიის წაშლა</string>
+    <string name="pl_export">სიის ექსპორტი (.m3u)</string>
+    <string name="pl_import">დასაკრავი სიის იმპორტი (.m3u)</string>
     <string name="pl_name">სახელი</string>
     <string name="pl_saved">დასაკრავი სია შენახულია</string>
     <string name="pl_saved_part">დასაკრავი სია შენახულია: %1$d / %2$d ტრეკი</string>
     <string name="pl_opened">დამატებულია %1$d ტრეკები. დაკვრა თავისთავად არ იწყება.</string>
+    <string name="pl_exported">ექსპორტირდა %1$d ტრეკი.</string>
+    <string name="pl_imported">დაემატა %1$d ტრეკი. %2$d ტელეფონში ვერ მოიძებნა.</string>
+    <string name="file_failed">ფაილის წაკითხვა ან ჩაწერა ვერ მოხერხდა.</string>
     <string name="pl_removed">დასაკრავი სია წაშლილია</string>
     <string name="pl_empty">დასაკრავი სიები არ არის</string>
     <string name="pl_limit">უკვე 12 დასაკრავი სიაა</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">ინახავს მიმდინარე სიას სახელის ქვეშ.</string>
     <string name="d_pl_open">დებს ტრეკებს შენახული სიიდან რიგში.</string>
     <string name="d_pl_delete">შლის შენახულ სიას. სიმღერები ტელეფონზე რჩება.</string>
+    <string name="d_pl_export">ინახავს მიმდინარე სიას .m3u ფაილში სხვა პლეერისთვის ან სარეზერვოდ.</string>
+    <string name="d_pl_import">რიგში ამატებს ტრეკებს .m3u ან .m3u8 ფაილიდან.</string>
     <string name="d_fault_clear">ასუფთავებს შეტყობინებას ბილიკის შესახებ, რომელიც არ დაიწყო.</string>
     <string name="d_fault_drop">ამოიღებს სიიდან იმ ტრეკებს, რომლებიც არ დაწყებულა.</string>
     <string name="d_fault_log">აჩვენებს, რატომ არ დაიწყო ტრეკები.</string>

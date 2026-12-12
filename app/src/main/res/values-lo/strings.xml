@@ -205,10 +205,15 @@
     <string name="pl_save">ບັນທຶກລາຍການຫຼິ້ນ</string>
     <string name="pl_open">ເປີດລາຍການຫຼິ້ນ</string>
     <string name="pl_delete">ລຶບລາຍການຫຼິ້ນ</string>
+    <string name="pl_export">ສົ່ງອອກລາຍການ (.m3u)</string>
+    <string name="pl_import">ນຳເຂົ້າລາຍການຫຼິ້ນ (.m3u)</string>
     <string name="pl_name">ຊື່</string>
     <string name="pl_saved">ບັນທຶກລາຍການຫຼິ້ນແລ້ວ</string>
     <string name="pl_saved_part">ບັນທຶກລາຍການຫຼິ້ນແລ້ວ: %1$d ຈາກ %2$d ເພງ</string>
     <string name="pl_opened">ເພີ່ມເພງ %1$d. ການຫຼິ້ນຄືນບໍ່ໄດ້ເລີ່ມຕົ້ນດ້ວຍຕົວມັນເອງ.</string>
+    <string name="pl_exported">ສົ່ງອອກ %1$d ເພງແລ້ວ.</string>
+    <string name="pl_imported">ເພີ່ມ %1$d ເພງແລ້ວ. ບໍ່ພົບ %2$d ເພງໃນໂທລະສັບ.</string>
+    <string name="file_failed">ບໍ່ສາມາດອ່ານ ຫຼື ຂຽນໄຟລ໌ໄດ້.</string>
     <string name="pl_removed">ລຶບລາຍການຫຼິ້ນແລ້ວ</string>
     <string name="pl_empty">ບໍ່ມີລາຍການຫຼິ້ນ</string>
     <string name="pl_limit">ມີ 12 ລາຍການຫຼິ້ນແລ້ວ</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">ບັນທຶກລາຍຊື່ປະຈຸບັນພາຍໃຕ້ຊື່.</string>
     <string name="d_pl_open">ເອົາເພງຈາກບັນຊີລາຍຊື່ທີ່ບັນທຶກໄວ້ເຂົ້າໄປໃນແຖວ.</string>
     <string name="d_pl_delete">ລຶບລາຍຊື່ທີ່ບັນທຶກໄວ້. ເພງຢູ່ໃນໂທລະສັບ.</string>
+    <string name="d_pl_export">ບັນທຶກລາຍການປັດຈຸບັນໄວ້ໃນໄຟລ໌ .m3u ສຳລັບເຄື່ອງຫຼິ້ນອື່ນ ຫຼື ເປັນການສຳຮອງ.</string>
+    <string name="d_pl_import">ເພີ່ມເພງຈາກໄຟລ໌ .m3u ຫຼື .m3u8 ເຂົ້າຄິວ.</string>
     <string name="d_fault_clear">ລຶບລ້າງແຈ້ງການສຳລັບການຕິດຕາມທີ່ບໍ່ໄດ້ເລີ່ມຕົ້ນ.</string>
     <string name="d_fault_drop">ເອົາອອກຈາກລາຍການເພງທີ່ບໍ່ໄດ້ເລີ່ມຕົ້ນ.</string>
     <string name="d_fault_log">ສະແດງໃຫ້ເຫັນວ່າເປັນຫຍັງການຕິດຕາມບໍ່ໄດ້ເລີ່ມຕົ້ນ.</string>

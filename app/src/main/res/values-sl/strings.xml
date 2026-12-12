@@ -205,10 +205,15 @@
     <string name="pl_save">Shrani seznam predvajanja</string>
     <string name="pl_open">Odpri seznam predvajanja</string>
     <string name="pl_delete">Izbriši seznam predvajanja</string>
+    <string name="pl_export">Izvozi seznam (.m3u)</string>
+    <string name="pl_import">Uvozi seznam predvajanja (.m3u)</string>
     <string name="pl_name">Ime</string>
     <string name="pl_saved">Seznam predvajanja shranjen</string>
     <string name="pl_saved_part">Seznam predvajanja shranjen: %1$d od %2$d skladb</string>
     <string name="pl_opened">Dodane sledi %1$d. Predvajanje se ne začne samo od sebe.</string>
+    <string name="pl_exported">Izvoženih skladb: %1$d.</string>
+    <string name="pl_imported">Dodanih skladb: %1$d. V telefonu ni bilo najdenih: %2$d.</string>
+    <string name="file_failed">Datoteke ni bilo mogoče prebrati ali zapisati.</string>
     <string name="pl_removed">Seznam predvajanja izbrisan</string>
     <string name="pl_empty">Ni seznamov predvajanja</string>
     <string name="pl_limit">Obstaja že 12 seznamov predvajanja</string>
@@ -663,6 +668,8 @@
     <string name="d_pl_save">Shrani trenutni seznam pod imenom.</string>
     <string name="d_pl_open">Postavi skladbe s shranjenega seznama v čakalno vrsto.</string>
     <string name="d_pl_delete">Izbriše shranjen seznam. Pesmi ostanejo na telefonu.</string>
+    <string name="d_pl_export">Shrani trenutni seznam v datoteko .m3u za drug predvajalnik ali kot varnostno kopijo.</string>
+    <string name="d_pl_import">V čakalno vrsto doda skladbe iz datoteke .m3u ali .m3u8.</string>
     <string name="d_fault_clear">Počisti obvestilo za skladbo, ki se ni začela.</string>
     <string name="d_fault_drop">S seznama odstrani skladbe, ki se niso začele.</string>
     <string name="d_fault_log">Prikazuje, zakaj se skladbe niso začele.</string>

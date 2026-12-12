@@ -205,10 +205,15 @@
     <string name="pl_save">Çalma listesini kaydet</string>
     <string name="pl_open">Çalma listesini aç</string>
     <string name="pl_delete">Çalma listesini sil</string>
+    <string name="pl_export">Listeyi dışa aktar (.m3u)</string>
+    <string name="pl_import">Çalma listesi içe aktar (.m3u)</string>
     <string name="pl_name">İsim</string>
     <string name="pl_saved">Oynatma listesi kaydedildi</string>
     <string name="pl_saved_part">Çalma listesi kaydedildi: %2$d parçadan %1$d</string>
     <string name="pl_opened">%1$d parçaları eklendi. Oynatma kendi kendine başlamıyor.</string>
+    <string name="pl_exported">%1$d parça dışa aktarıldı.</string>
+    <string name="pl_imported">%1$d parça eklendi. %2$d parça telefonda bulunamadı.</string>
+    <string name="file_failed">Dosya okunamadı veya yazılamadı.</string>
     <string name="pl_removed">Oynatma listesi silindi</string>
     <string name="pl_empty">Oynatma listesi yok</string>
     <string name="pl_limit">Zaten 12 oynatma listesi var</string>
@@ -662,6 +667,8 @@
     <string name="d_pl_save">Geçerli listeyi bir adla kaydeder.</string>
     <string name="d_pl_open">Kayıtlı bir listedeki parçaları sıraya koyar.</string>
     <string name="d_pl_delete">Kaydedilmiş bir listeyi siler. Şarkılar telefonda kalıyor.</string>
+    <string name="d_pl_export">Geçerli listeyi başka bir oynatıcı için veya yedek olarak .m3u dosyasına kaydeder.</string>
+    <string name="d_pl_import">.m3u veya .m3u8 dosyasındaki parçaları sıraya ekler.</string>
     <string name="d_fault_clear">Başlamayan parçaya ilişkin bildirimi temizler.</string>
     <string name="d_fault_drop">Başlatılmayan parçaları listeden kaldırır.</string>
     <string name="d_fault_log">Parçaların neden başlamadığını gösterir.</string>

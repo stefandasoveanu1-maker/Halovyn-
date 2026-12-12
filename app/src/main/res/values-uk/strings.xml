@@ -207,6 +207,7 @@
     <string name="pl_open">Відкрити список відтворення</string>
     <string name="pl_delete">Видалити список відтворення</string>
     <string name="pl_export">Експортувати список (.m3u)</string>
+    <string name="pl_export_one">Експортувати плейлист (.m3u)</string>
     <string name="pl_import">Імпортувати плейлист (.m3u)</string>
     <string name="pl_name">Ім\'я</string>
     <string name="pl_saved">Список відтворення збережено</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">Поміщає треки зі збереженого списку в чергу.</string>
     <string name="d_pl_delete">Видалення збереженого списку. Пісні залишаються на телефоні.</string>
     <string name="d_pl_export">Зберігає поточний список у файл .m3u для іншого плеєра або як резервну копію.</string>
+    <string name="d_pl_export_one">Виберіть збережений плейлист і запишіть його у файл .m3u.</string>
     <string name="d_pl_import">Додає до черги треки з файлу .m3u або .m3u8.</string>
     <string name="d_fault_clear">Очищає сповіщення про трек, який не почався.</string>
     <string name="d_fault_drop">Видаляє зі списку треки, які не запускалися.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">Видаляє композицію зі списку. Файл залишається на телефоні.</string>
     <string name="d_pl_open_row">Додає треки з цього списку до черги.</string>
     <string name="d_pl_delete_row">Видаляє цей список. Пісні залишаються на телефоні.</string>
+    <string name="d_pl_export_row">Зберігає цей плейлист у файл .m3u.</string>
     <string name="wizard_pick">Позначте одну мову в списку. Список складається за алфавітом. Ви можете змінити його пізніше за допомогою кнопки «Мова».</string>
     <string name="perm_blocked">Дозвіл для Halovyn вимкнено. Відкрийте Налаштування, потім Дозволи, і виберіть Дозволити.</string>
     <string name="energy_room">Музика у фоновому режимі</string>

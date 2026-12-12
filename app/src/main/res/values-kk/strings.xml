@@ -207,6 +207,7 @@
     <string name="pl_open">Ойнату тізімін ашу</string>
     <string name="pl_delete">Ойнату тізімін жою</string>
     <string name="pl_export">Тізімді экспорттау (.m3u)</string>
+    <string name="pl_export_one">Ойнату тізімін экспорттау (.m3u)</string>
     <string name="pl_import">Ойнату тізімін импорттау (.m3u)</string>
     <string name="pl_name">Аты</string>
     <string name="pl_saved">Ойнату тізімі сақталды</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Сақталған тізімдегі жолдарды кезекке қояды.</string>
     <string name="d_pl_delete">Сақталған тізімді жояды. Әндер телефонда қалады.</string>
     <string name="d_pl_export">Ағымдағы тізімді басқа ойнатқыш үшін немесе сақтық көшірме ретінде .m3u файлына сақтайды.</string>
+    <string name="d_pl_export_one">Сақталған ойнату тізімін таңдап, оны .m3u файлы ретінде сақтаңыз.</string>
     <string name="d_pl_import">.m3u немесе .m3u8 файлындағы тректерді кезекке қосады.</string>
     <string name="d_fault_clear">Басталмаған жолдың ескертуін өшіреді.</string>
     <string name="d_fault_drop">Тізімнен басталмаған тректерді жояды.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Жолды тізімнен жояды. Файл телефонда қалады.</string>
     <string name="d_pl_open_row">Осы тізімдегі жолдарды кезекке қосады.</string>
     <string name="d_pl_delete_row">Бұл тізімді жояды. Әндер телефонда қалады.</string>
+    <string name="d_pl_export_row">Бұл ойнату тізімін .m3u файлына сақтайды.</string>
     <string name="perm_blocked">Halovyn үшін рұқсат өшірулі. Параметрлерді, содан кейін Рұқсаттарды ашып, Рұқсат беру тармағын таңдаңыз.</string>
     <string name="energy_room">Музыка фонда ойнай берсін</string>
     <string name="d_energy_room">Halovyn үшін батарея параметрлерін ашады. Экран өшкенде телефон музыканы тоқтатпауы үшін «Шектеусіз» таңдаңыз немесе Halovyn-ды батареяны оңтайландырудан шығарыңыз.</string>

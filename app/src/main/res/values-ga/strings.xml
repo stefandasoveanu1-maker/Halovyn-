@@ -207,6 +207,7 @@
     <string name="pl_open">Oscail seinmliosta</string>
     <string name="pl_delete">Scrios seinmliosta</string>
     <string name="pl_export">Easpórtáil an liosta (.m3u)</string>
+    <string name="pl_export_one">Easpórtáil seinmliosta (.m3u)</string>
     <string name="pl_import">Iompórtáil seinmliosta (.m3u)</string>
     <string name="pl_name">Ainm</string>
     <string name="pl_saved">Seinmliosta sábháilte</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Cuireann sé na rianta ó liosta shábháilte sa scuaine.</string>
     <string name="d_pl_delete">Scriosann liosta sábháilte. Fanann na hamhráin ar an fón íosluchtaigh.</string>
     <string name="d_pl_export">Sábhálann sé an liosta reatha i gcomhad .m3u, do sheinnteoir eile nó mar chúltaca.</string>
+    <string name="d_pl_export_one">Roghnaigh seinmliosta sábháilte agus sábháil é mar chomhad .m3u.</string>
     <string name="d_pl_import">Cuireann sé na rianta ó chomhad .m3u nó .m3u8 leis an scuaine.</string>
     <string name="d_fault_clear">Glanann an fógra don rian nár thosaigh.</string>
     <string name="d_fault_drop">Baintear as an liosta na rianta nár thosaigh.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Baineann sé an rian as an liosta. Fanann an comhad ar an bhfón.</string>
     <string name="d_pl_open_row">Cuireann sé na rianta ón liosta seo leis an scuaine.</string>
     <string name="d_pl_delete_row">Scrios an liosta seo. Fanann na hamhráin ar an fón íosluchtaigh.</string>
+    <string name="d_pl_export_row">Sábhálann sé an seinmliosta seo i gcomhad .m3u.</string>
     <string name="perm_blocked">Tá an cead múchta do Halovyn. Oscail Socruithe, ansin Ceadanna, agus roghnaigh Ceadaigh.</string>
     <string name="energy_room">Lig don cheol seinm sa chúlra</string>
     <string name="d_energy_room">Osclaíonn sé socruithe ceallraí Halovyn. Roghnaigh Gan srian nó bain Halovyn den bharrfheabhsú ceallraí ionas nach stopfaidh an fón an ceol nuair a bhíonn an scáileán múchta.</string>

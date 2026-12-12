@@ -207,6 +207,7 @@
     <string name="pl_open">Öppna spellistan</string>
     <string name="pl_delete">Ta bort spellista</string>
     <string name="pl_export">Exportera lista (.m3u)</string>
+    <string name="pl_export_one">Exportera en spellista (.m3u)</string>
     <string name="pl_import">Importera spellista (.m3u)</string>
     <string name="pl_name">Namn</string>
     <string name="pl_saved">Spellistan har sparats</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">Lägger spåren från en sparad lista i kön.</string>
     <string name="d_pl_delete">Raderar en sparad lista. Låtarna stannar på telefonen.</string>
     <string name="d_pl_export">Sparar den aktuella listan i en .m3u-fil, för en annan spelare eller som säkerhetskopia.</string>
+    <string name="d_pl_export_one">Välj en sparad spellista och spara den som en .m3u-fil.</string>
     <string name="d_pl_import">Lägger till låtarna från en .m3u- eller .m3u8-fil i kön.</string>
     <string name="d_fault_clear">Rensar meddelandet för spåret som inte startade.</string>
     <string name="d_fault_drop">Tar bort de spår som inte startade från listan.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">Tar bort spåret från listan. Filen ligger kvar i telefonen.</string>
     <string name="d_pl_open_row">Lägger till spåren från den här listan i kön.</string>
     <string name="d_pl_delete_row">Tar bort den här listan. Låtarna stannar på telefonen.</string>
+    <string name="d_pl_export_row">Sparar den här spellistan i en .m3u-fil.</string>
     <string name="wizard_pick">Markera ett språk i listan. Listan är alfabetisk. Du kan ändra det senare från knappen Språk.</string>
     <string name="perm_blocked">Behörigheten är avstängd för Halovyn. Öppna Inställningar, sedan Behörigheter, och välj Tillåt.</string>
     <string name="energy_room">Låt musiken spela i bakgrunden</string>

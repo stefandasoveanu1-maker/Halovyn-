@@ -207,6 +207,7 @@
     <string name="pl_open">Vula uhlu lwadlalwayo</string>
     <string name="pl_delete">Susa uhlu lwadlalwayo</string>
     <string name="pl_export">Thumela uhlu (.m3u)</string>
+    <string name="pl_export_one">Thumela uhlu lokudlala (.m3u)</string>
     <string name="pl_import">Ngenisa uhlu lokudlala (.m3u)</string>
     <string name="pl_name">Igama</string>
     <string name="pl_saved">Uhlu lwadlalwayo lulondoloziwe</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Ibeka amathrekhi asuka ohlwini olugciniwe emgqeni.</string>
     <string name="d_pl_delete">Isusa uhlu olugciniwe. Izingoma zihlala ocingweni.</string>
     <string name="d_pl_export">Ilondoloza uhlu lwamanje efayeleni le-.m3u, ukuze kusetshenziswe esinye isidlali noma njengesipele.</string>
+    <string name="d_pl_export_one">Khetha uhlu lokudlala olulondoloziwe bese ululondoloza njengefayela le-.m3u.</string>
     <string name="d_pl_import">Yengeza amathrekhi asuka efayeleni le-.m3u noma le-.m3u8 kulayini.</string>
     <string name="d_fault_clear">Isula isaziso sengoma engazange iqale.</string>
     <string name="d_fault_drop">Isusa ohlwini amathrekhi angaqali.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Isusa ithrekhi ohlwini. Ifayela lihlala ocingweni.</string>
     <string name="d_pl_open_row">Yengeza amathrekhi asuka kulolu hlu kuya kulayini.</string>
     <string name="d_pl_delete_row">Isusa lolu hlu. Izingoma zihlala ocingweni.</string>
+    <string name="d_pl_export_row">Ilondoloza lolu hlu lokudlala efayeleni le-.m3u.</string>
     <string name="perm_blocked">Imvume ivaliwe ku-Halovyn. Vula Izilungiselelo, bese Izimvume, bese ukhetha Vumela.</string>
     <string name="energy_room">Vumela umculo udlale ngemuva</string>
     <string name="d_energy_room">Ivula izilungiselelo zebhethri ze-Halovyn. Khetha Akunamkhawulo noma ukhiphe i-Halovyn ekuthuthukisweni kwebhethri ukuze ifoni ingawumisi umculo uma isikrini sicishiwe.</string>

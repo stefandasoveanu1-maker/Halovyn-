@@ -207,6 +207,7 @@
     <string name="pl_open">Abrir lista de reprodução</string>
     <string name="pl_delete">Excluir lista de reprodução</string>
     <string name="pl_export">Exportar lista (.m3u)</string>
+    <string name="pl_export_one">Exportar uma playlist (.m3u)</string>
     <string name="pl_import">Importar playlist (.m3u)</string>
     <string name="pl_name">Nome</string>
     <string name="pl_saved">Lista de reprodução salva</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Coloca as faixas de uma lista salva na fila.</string>
     <string name="d_pl_delete">Exclui uma lista salva. As músicas ficam no telefone.</string>
     <string name="d_pl_export">Salva a lista atual em um arquivo .m3u, para outro player ou como backup.</string>
+    <string name="d_pl_export_one">Escolha uma playlist salva e salve-a como arquivo .m3u.</string>
     <string name="d_pl_import">Adiciona à fila as faixas de um arquivo .m3u ou .m3u8.</string>
     <string name="d_fault_clear">Limpa o aviso da trilha que não foi iniciada.</string>
     <string name="d_fault_drop">Remove da lista as faixas que não foram iniciadas.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Remove a faixa da lista. O arquivo permanece no telefone.</string>
     <string name="d_pl_open_row">Adiciona as faixas desta lista à fila.</string>
     <string name="d_pl_delete_row">Exclui esta lista. As músicas ficam no telefone.</string>
+    <string name="d_pl_export_row">Salva esta playlist em um arquivo .m3u.</string>
     <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Configurações, depois Permissões, e escolha Permitir.</string>
     <string name="energy_room">Manter a música em segundo plano</string>
     <string name="d_energy_room">Abre as configurações de bateria do Halovyn. Escolha Sem restrições ou tire o Halovyn da otimização de bateria para que o celular não pare a música com a tela desligada.</string>

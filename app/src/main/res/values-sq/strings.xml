@@ -207,6 +207,7 @@
     <string name="pl_open">Hap listën e luajtjes</string>
     <string name="pl_delete">Fshi listën e luajtjes</string>
     <string name="pl_export">Eksporto listën (.m3u)</string>
+    <string name="pl_export_one">Eksporto një listë luajtjeje (.m3u)</string>
     <string name="pl_import">Importo listë luajtjeje (.m3u)</string>
     <string name="pl_name">Emri</string>
     <string name="pl_saved">Lista e luajtjes u ruajt</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Vendos gjurmët nga një listë e ruajtur në radhë.</string>
     <string name="d_pl_delete">Fshin një listë të ruajtur. Këngët qëndrojnë në telefon.</string>
     <string name="d_pl_export">Ruan listën aktuale në një skedar .m3u, për një luajtës tjetër ose si kopje rezervë.</string>
+    <string name="d_pl_export_one">Zgjidhni një listë të ruajtur dhe ruajeni si skedar .m3u.</string>
     <string name="d_pl_import">Shton në radhë këngët nga një skedar .m3u ose .m3u8.</string>
     <string name="d_fault_clear">Pastron njoftimin për pistën që nuk filloi.</string>
     <string name="d_fault_drop">Heq nga lista pjesët që nuk kanë filluar.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Heq këngën nga lista. Skedari qëndron në telefon.</string>
     <string name="d_pl_open_row">Shton pjesët nga kjo listë në radhë.</string>
     <string name="d_pl_delete_row">Fshin këtë listë. Këngët qëndrojnë në telefon.</string>
+    <string name="d_pl_export_row">Ruan këtë listë në një skedar .m3u.</string>
     <string name="perm_blocked">Leja është e çaktivizuar për Halovyn. Hap Cilësimet, pastaj Lejet, dhe zgjidh Lejo.</string>
     <string name="energy_room">Lëre muzikën të luajë në sfond</string>
     <string name="d_energy_room">Hap cilësimet e baterisë për Halovyn. Zgjidh Pa kufizime ose hiq Halovyn nga optimizimi i baterisë që telefoni të mos e ndalojë muzikën me ekranin të fikur.</string>

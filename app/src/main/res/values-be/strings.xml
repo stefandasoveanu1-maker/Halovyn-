@@ -207,6 +207,7 @@
     <string name="pl_open">Адкрыць спіс прайгравання</string>
     <string name="pl_delete">Выдаліць спіс прайгравання</string>
     <string name="pl_export">Экспартаваць спіс (.m3u)</string>
+    <string name="pl_export_one">Экспартаваць плэйліст (.m3u)</string>
     <string name="pl_import">Імпартаваць плэйліст (.m3u)</string>
     <string name="pl_name">Імя</string>
     <string name="pl_saved">Спіс прайгравання захаваны</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Ставіць трэкі з захаванага спісу ў чаргу.</string>
     <string name="d_pl_delete">Выдаляе захаваны спіс. Песні застаюцца на тэлефон.</string>
     <string name="d_pl_export">Захоўвае бягучы спіс у файл .m3u для іншага плэера або як рэзервовую копію.</string>
+    <string name="d_pl_export_one">Выберыце захаваны плэйліст і запішыце яго ў файл .m3u.</string>
     <string name="d_pl_import">Дадае ў чаргу трэкі з файла .m3u або .m3u8.</string>
     <string name="d_fault_clear">Ачышчае паведамленне для трэка, які не пачаўся.</string>
     <string name="d_fault_drop">Выдаляе са спісу трэкі, якія не запусціліся.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Выдаляе трэк са спісу. Файл застаецца на тэлефоне.</string>
     <string name="d_pl_open_row">Дадае трэкі з гэтага спісу ў чаргу.</string>
     <string name="d_pl_delete_row">Выдаляе гэты спіс. Песні застаюцца на тэлефон.</string>
+    <string name="d_pl_export_row">Захоўвае гэты плэйліст у файл .m3u.</string>
     <string name="perm_blocked">Дазвол для Halovyn выключаны. Адкрыйце Налады, потым Дазволы, і выберыце Дазволіць.</string>
     <string name="energy_room">Музыка ў фонавым рэжыме</string>
     <string name="d_energy_room">Адкрывае налады батарэі для Halovyn. Выберыце «Без абмежаванняў» або выключыце Halovyn з аптымізацыі батарэі, каб тэлефон не спыняў музыку пры выключаным экране.</string>

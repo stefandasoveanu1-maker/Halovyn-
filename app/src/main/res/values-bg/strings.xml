@@ -207,6 +207,7 @@
     <string name="pl_open">Отворете плейлиста</string>
     <string name="pl_delete">Изтриване на плейлист</string>
     <string name="pl_export">Експортиране на списъка (.m3u)</string>
+    <string name="pl_export_one">Експортиране на плейлист (.m3u)</string>
     <string name="pl_import">Импортиране на плейлист (.m3u)</string>
     <string name="pl_name">Име</string>
     <string name="pl_saved">Плейлистът е запазен</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">Поставя песните от записан списък в опашката.</string>
     <string name="d_pl_delete">Изтрива записан списък. Песните остават на телефона.</string>
     <string name="d_pl_export">Запазва текущия списък във файл .m3u за друг плейър или като резервно копие.</string>
+    <string name="d_pl_export_one">Изберете запазен плейлист и го запишете като файл .m3u.</string>
     <string name="d_pl_import">Добавя песните от файл .m3u или .m3u8 към опашката.</string>
     <string name="d_fault_clear">Изчиства известието за песента, която не е започнала.</string>
     <string name="d_fault_drop">Премахва от списъка песните, които не са започнали.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">Премахва песента от списъка. Файлът остава в телефона.</string>
     <string name="d_pl_open_row">Добавя песните от този списък към опашката.</string>
     <string name="d_pl_delete_row">Изтрива този списък. Песните остават на телефона.</string>
+    <string name="d_pl_export_row">Записва този плейлист във файл .m3u.</string>
     <string name="wizard_pick">Отбележете един език в списъка. Списъкът е по азбучен ред. Можете да го промените по-късно от бутона Език.</string>
     <string name="perm_blocked">Разрешението за Halovyn е изключено. Отворете Настройки, после Разрешения, и изберете Разрешаване.</string>
     <string name="energy_room">Музиката да свири във фонов режим</string>

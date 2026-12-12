@@ -3883,22 +3883,24 @@ class PlaybackService : Service() {
     fun openPlaylist(name: String, done: (Int) -> Unit) {
         this.listWork<Array<ArrayList<String>>?>(null, { read ->
             done(if (read == null || this.gone) 0 else this.addPlaylist(read[0], read[1]))
-        }, {
-            var one: JSONObject? = this.readLists().optJSONObject(name)
-            var uris: JSONArray? = one?.optJSONArray("u")
-            if (one == null || uris == null) {
-                null
-            } else {
-                var labels: JSONArray? = one.optJSONArray("n")
-                var outUris: ArrayList<String> = ArrayList<String>(uris.length())
-                var outLabels: ArrayList<String> = ArrayList<String>(uris.length())
-                for (i in 0 until uris.length()) {
-                    outUris.add(uris.optString(i, ""))
-                    outLabels.add(if (labels == null) "" else labels.optString(i, ""))
-                }
-                arrayOf(outUris, outLabels)
-            }
-        })
+        }, { this.readPlaylist(name) })
+    }
+    // Doar pe firul saveWork (ca readLists): adresele și numele pieselor unui playlist salvat, sau null
+    // dacă playlistul nu mai există (șters între timp) ori fișierul nu poate fi citit.
+    private fun readPlaylist(name: String): Array<ArrayList<String>>? {
+        var one: JSONObject? = this.readLists().optJSONObject(name)
+        var uris: JSONArray? = one?.optJSONArray("u")
+        if (one == null || uris == null) {
+            return null
+        }
+        var labels: JSONArray? = one.optJSONArray("n")
+        var outUris: ArrayList<String> = ArrayList<String>(uris.length())
+        var outLabels: ArrayList<String> = ArrayList<String>(uris.length())
+        for (i in 0 until uris.length()) {
+            outUris.add(uris.optString(i, ""))
+            outLabels.add(if (labels == null) "" else labels.optString(i, ""))
+        }
+        return arrayOf(outUris, outLabels)
     }
     private fun addPlaylist(uris: ArrayList<String>, labels: ArrayList<String>): Int {
         var added: Int = 0
@@ -3948,6 +3950,36 @@ class PlaybackService : Service() {
             uris.add(this.tracks.get(i))
             labels.add(this.names.get(i))
         }
+        this.writeM3u(doc, uris, labels, done)
+    }
+    // Exportul unui playlist salvat, direct din lista de playlisturi, fără să-l mai deschizi în coadă.
+    // Playlistul se citește pe firul saveWork (singurul care citește și scrie fișierul cu playlisturi),
+    // iar căile se află și fișierul se scrie pe un fir propriu, ca la exportul listei. Piesele fără nume
+    // salvat primesc numele fișierului, ca la deschiderea playlistului. Întoarce câte piese s-au scris
+    // sau -1 dacă playlistul nu mai există ori fișierul nu s-a putut scrie.
+    fun exportPlaylist(name: String, doc: Uri, done: (Int) -> Unit) {
+        this.listWork<Array<ArrayList<String>>?>(null, { read ->
+            if (read == null || this.gone) {
+                done(-1)
+            } else {
+                var uris: ArrayList<Uri> = ArrayList<Uri>(read[0].size)
+                var labels: ArrayList<String> = ArrayList<String>(read[0].size)
+                for (i in 0 until read[0].size) {
+                    var raw: String = read[0].get(i)
+                    if (raw.isEmpty()) {
+                        continue
+                    }
+                    var uri: Uri = Uri.parse(raw)
+                    var label: String = if (i < read[1].size) read[1].get(i) else ""
+                    uris.add(uri)
+                    labels.add(if (label.isEmpty()) this.shortName(uri) else label)
+                }
+                this.writeM3u(doc, uris, labels, done)
+            }
+        }, { this.readPlaylist(name) })
+    }
+    private fun writeM3u(doc: Uri, uris: ArrayList<Uri>, labels: ArrayList<String>, done: (Int) -> Unit) {
+        var count: Int = uris.size
         this.fileWork(-1, done, "halovyn-m3u-out", {
             var places: ArrayList<String> = this.m3uPlaces(uris)
             var text: ByteArray = M3u.write(places, labels).toByteArray(java.nio.charset.StandardCharsets.UTF_8)

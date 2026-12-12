@@ -207,6 +207,7 @@
     <string name="pl_open">Afspeellijst openen</string>
     <string name="pl_delete">Speellijst verwijderen</string>
     <string name="pl_export">Lijst exporteren (.m3u)</string>
+    <string name="pl_export_one">Afspeellijst exporteren (.m3u)</string>
     <string name="pl_import">Afspeellijst importeren (.m3u)</string>
     <string name="pl_name">Naam</string>
     <string name="pl_saved">Afspeellijst opgeslagen</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Zet de nummers uit een opgeslagen lijst in de wachtrij.</string>
     <string name="d_pl_delete">Verwijdert een opgeslagen lijst. De nummers blijven op de telefoon.</string>
     <string name="d_pl_export">Slaat de huidige lijst op als .m3u-bestand, voor een andere speler of als back-up.</string>
+    <string name="d_pl_export_one">Kies een opgeslagen afspeellijst en sla die op als .m3u-bestand.</string>
     <string name="d_pl_import">Voegt de nummers uit een .m3u- of .m3u8-bestand toe aan de wachtrij.</string>
     <string name="d_fault_clear">Wist de melding voor het nummer dat niet is gestart.</string>
     <string name="d_fault_drop">Verwijdert uit de lijst de nummers die niet zijn gestart.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Verwijdert het nummer uit de lijst. Het bestand blijft op de telefoon staan.</string>
     <string name="d_pl_open_row">Voegt de nummers uit deze lijst toe aan de wachtrij.</string>
     <string name="d_pl_delete_row">Verwijdert deze lijst. De nummers blijven op de telefoon.</string>
+    <string name="d_pl_export_row">Slaat deze afspeellijst op in een .m3u-bestand.</string>
     <string name="perm_blocked">De toestemming staat uit voor Halovyn. Open Instellingen, dan Rechten, en kies Toestaan.</string>
     <string name="energy_room">Muziek op de achtergrond laten spelen</string>
     <string name="d_energy_room">Opent de batterij-instellingen voor Halovyn. Kies Onbeperkt of haal Halovyn uit batterijoptimalisatie, zodat de telefoon de muziek niet stopt als het scherm uit is.</string>

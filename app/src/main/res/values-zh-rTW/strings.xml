@@ -207,6 +207,7 @@
     <string name="pl_open">開啟播放清單</string>
     <string name="pl_delete">刪除播放清單</string>
     <string name="pl_export">匯出清單 (.m3u)</string>
+    <string name="pl_export_one">匯出播放清單 (.m3u)</string>
     <string name="pl_import">匯入播放清單 (.m3u)</string>
     <string name="pl_name">名稱</string>
     <string name="pl_saved">播放清單已儲存</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">將已儲存清單中的曲目放入佇列中。</string>
     <string name="d_pl_delete">刪除已儲存的清單。歌曲保留在手機上。</string>
     <string name="d_pl_export">將目前的清單儲存為 .m3u 檔案，供其他播放器使用或作為備份。</string>
+    <string name="d_pl_export_one">選擇已儲存的播放清單並儲存為 .m3u 檔案。</string>
     <string name="d_pl_import">將 .m3u 或 .m3u8 檔案中的曲目加入佇列。</string>
     <string name="d_fault_clear">清除未開始曲目的通知。</string>
     <string name="d_fault_drop">從清單中刪除未開始的曲目。</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">從清單中刪除曲目。該文件保留在手機上。</string>
     <string name="d_pl_open_row">將此列表中的曲目新增至佇列。</string>
     <string name="d_pl_delete_row">刪除此清單。歌曲保留在手機上。</string>
+    <string name="d_pl_export_row">將此播放清單儲存為 .m3u 檔案。</string>
     <string name="wizard_pick">在清單中勾選一種語言。此列表按字母順序排列。您可以稍後透過“語言”按鈕進行更改。</string>
     <string name="perm_blocked">Halovyn 的權限已關閉。請開啟「設定」，然後進入「權限」，選擇「允許」。</string>
     <string name="energy_room">讓音樂在背景繼續播放</string>

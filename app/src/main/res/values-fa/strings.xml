@@ -207,6 +207,7 @@
     <string name="pl_open">لیست پخش را باز کنید</string>
     <string name="pl_delete">حذف لیست پخش</string>
     <string name="pl_export">صدور فهرست (.m3u)</string>
+    <string name="pl_export_one">برون‌بری فهرست پخش (.m3u)</string>
     <string name="pl_import">ورود فهرست پخش (.m3u)</string>
     <string name="pl_name">نام</string>
     <string name="pl_saved">لیست پخش ذخیره شد</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">آهنگ های یک لیست ذخیره شده را در صف قرار می دهد.</string>
     <string name="d_pl_delete">یک لیست ذخیره شده را حذف می کند. آهنگ ها روی تلفن می ماند.</string>
     <string name="d_pl_export">فهرست فعلی را برای پخش‌کننده‌ای دیگر یا به‌عنوان پشتیبان در فایل .m3u ذخیره می‌کند.</string>
+    <string name="d_pl_export_one">یک فهرست پخش ذخیره‌شده را انتخاب کنید و آن را به‌صورت فایل .m3u ذخیره کنید.</string>
     <string name="d_pl_import">آهنگ‌های یک فایل .m3u یا .m3u8 را به صف اضافه می‌کند.</string>
     <string name="d_fault_clear">اعلان مسیری را که شروع نشده است پاک می کند.</string>
     <string name="d_fault_drop">آهنگ هایی که شروع نشده اند را از لیست حذف می کند.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">آهنگ را از لیست حذف می کند. فایل روی گوشی می ماند.</string>
     <string name="d_pl_open_row">آهنگ های این لیست را به صف اضافه می کند.</string>
     <string name="d_pl_delete_row">این لیست را حذف می کند. آهنگ ها روی تلفن می ماند.</string>
+    <string name="d_pl_export_row">این فهرست پخش را در یک فایل .m3u ذخیره می‌کند.</string>
     <string name="wizard_pick">یک زبان را در لیست علامت بزنید. لیست بر اساس حروف الفبا است. بعداً می‌توانید آن را از دکمه زبان تغییر دهید.</string>
     <string name="perm_blocked">مجوز برای Halovyn خاموش است. تنظیمات و سپس مجوزها را باز کنید و اجازه دادن را انتخاب کنید.</string>
     <string name="energy_room">پخش موسیقی در پس‌زمینه</string>

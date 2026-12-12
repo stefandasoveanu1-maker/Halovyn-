@@ -207,6 +207,7 @@
     <string name="pl_open">Ireki erreprodukzio zerrenda</string>
     <string name="pl_delete">Ezabatu erreprodukzio zerrenda</string>
     <string name="pl_export">Esportatu zerrenda (.m3u)</string>
+    <string name="pl_export_one">Esportatu erreprodukzio-zerrenda (.m3u)</string>
     <string name="pl_import">Inportatu erreprodukzio-zerrenda (.m3u)</string>
     <string name="pl_name">Izena</string>
     <string name="pl_saved">Erreprodukzio-zerrenda gorde da</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Gordetako zerrenda bateko ibilbideak ilaran jartzen ditu.</string>
     <string name="d_pl_delete">Gordetako zerrenda bat ezabatzen du. Abestiak telefonoan geratzen dira.</string>
     <string name="d_pl_export">Uneko zerrenda .m3u fitxategi batean gordetzen du, beste erreproduzitzaile baterako edo babeskopia gisa.</string>
+    <string name="d_pl_export_one">Aukeratu gordetako zerrenda bat eta gorde .m3u fitxategi gisa.</string>
     <string name="d_pl_import">.m3u edo .m3u8 fitxategi bateko pistak ilaran gehitzen ditu.</string>
     <string name="d_fault_clear">Hasi ez den pistaren oharra garbitzen du.</string>
     <string name="d_fault_drop">Hasi ez diren ibilbideak zerrendatik kentzen ditu.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Pista zerrendatik kentzen du. Fitxategia telefonoan geratzen da.</string>
     <string name="d_pl_open_row">Zerrenda honetako ibilbideak ilaran gehitzen ditu.</string>
     <string name="d_pl_delete_row">Zerrenda hau ezabatzen du. Abestiak telefonoan geratzen dira.</string>
+    <string name="d_pl_export_row">Zerrenda hau .m3u fitxategi batean gordetzen du.</string>
     <string name="perm_blocked">Baimena desaktibatuta dago Halovyn-entzat. Ireki Ezarpenak, gero Baimenak, eta aukeratu Baimendu.</string>
     <string name="energy_room">Utzi musika atzeko planoan jotzen</string>
     <string name="d_energy_room">Halovyn-en bateria-ezarpenak irekitzen ditu. Aukeratu Murriztapenik gabe edo kendu Halovyn bateriaren optimizaziotik, telefonoak musika gelditu ez dezan pantaila itzalita dagoenean.</string>

@@ -207,6 +207,7 @@
     <string name="pl_open">Åbn afspilningslisten</string>
     <string name="pl_delete">Slet afspilningsliste</string>
     <string name="pl_export">Eksportér liste (.m3u)</string>
+    <string name="pl_export_one">Eksportér en playliste (.m3u)</string>
     <string name="pl_import">Importér playliste (.m3u)</string>
     <string name="pl_name">Navn</string>
     <string name="pl_saved">Afspilningslisten er gemt</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">Sætter sporene fra en gemt liste i køen.</string>
     <string name="d_pl_delete">Sletter en gemt liste. Sangene bliver på telefonen.</string>
     <string name="d_pl_export">Gemmer den aktuelle liste i en .m3u-fil til en anden afspiller eller som backup.</string>
+    <string name="d_pl_export_one">Vælg en gemt playliste, og gem den som en .m3u-fil.</string>
     <string name="d_pl_import">Føjer numrene fra en .m3u- eller .m3u8-fil til køen.</string>
     <string name="d_fault_clear">Rydder meddelelsen for det spor, der ikke startede.</string>
     <string name="d_fault_drop">Fjerner fra listen de spor, der ikke startede.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">Fjerner sporet fra listen. Filen bliver på telefonen.</string>
     <string name="d_pl_open_row">Tilføjer numrene fra denne liste til køen.</string>
     <string name="d_pl_delete_row">Sletter denne liste. Sangene bliver på telefonen.</string>
+    <string name="d_pl_export_row">Gemmer denne playliste i en .m3u-fil.</string>
     <string name="wizard_pick">Sæt kryds i ét sprog på listen. Listen er alfabetisk. Du kan ændre det senere fra knappen Sprog.</string>
     <string name="perm_blocked">Tilladelsen er slået fra for Halovyn. Åbn Indstillinger, derefter Tilladelser, og vælg Tillad.</string>
     <string name="energy_room">Lad musikken spille i baggrunden</string>

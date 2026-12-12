@@ -207,6 +207,7 @@
     <string name="pl_open">Pleylist açın</string>
     <string name="pl_delete">Pleylisti silin</string>
     <string name="pl_export">Siyahını ixrac et (.m3u)</string>
+    <string name="pl_export_one">Pleylisti ixrac et (.m3u)</string>
     <string name="pl_import">Pleylist idxal et (.m3u)</string>
     <string name="pl_name">ad</string>
     <string name="pl_saved">Pleylist yadda saxlandı</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Saxlanmış siyahıdan musiqiləri növbəyə qoyur.</string>
     <string name="d_pl_delete">Saxlanmış siyahını silir. Mahnılar telefonda qalır.</string>
     <string name="d_pl_export">Cari siyahını başqa pleyer üçün və ya ehtiyat nüsxə kimi .m3u faylına saxlayır.</string>
+    <string name="d_pl_export_one">Saxlanmış pleylisti seçin və .m3u faylı kimi saxlayın.</string>
     <string name="d_pl_import">.m3u və ya .m3u8 faylındakı trekləri növbəyə əlavə edir.</string>
     <string name="d_fault_clear">Başlamayan trek üçün bildirişi təmizləyir.</string>
     <string name="d_fault_drop">Başlamayan trekləri siyahıdan çıxarır.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Treki siyahıdan silir. Fayl telefonda qalır.</string>
     <string name="d_pl_open_row">Bu siyahıdan trekləri növbəyə əlavə edir.</string>
     <string name="d_pl_delete_row">Bu siyahını silir. Mahnılar telefonda qalır.</string>
+    <string name="d_pl_export_row">Bu pleylisti .m3u faylında saxlayır.</string>
     <string name="perm_blocked">Halovyn üçün icazə söndürülüb. Ayarları, sonra İcazələri açın və İcazə ver seçin.</string>
     <string name="energy_room">Musiqi arxa fonda səslənsin</string>
     <string name="d_energy_room">Halovyn üçün batareya ayarlarını açır. Ekran sönəndə telefon musiqini dayandırmasın deyə Məhdudiyyətsiz seçin və ya Halovyn-i batareya optimallaşdırmasından çıxarın.</string>

@@ -207,6 +207,7 @@
     <string name="pl_open">प्लेलिस्ट खोलें</string>
     <string name="pl_delete">प्लेलिस्ट हटाएँ</string>
     <string name="pl_export">सूची निर्यात करें (.m3u)</string>
+    <string name="pl_export_one">प्लेलिस्ट निर्यात करें (.m3u)</string>
     <string name="pl_import">प्लेलिस्ट आयात करें (.m3u)</string>
     <string name="pl_name">नाम</string>
     <string name="pl_saved">प्लेलिस्ट सहेजी गई</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">सहेजी गई सूची से ट्रैक को कतार में रखता है।</string>
     <string name="d_pl_delete">सहेजी गई सूची हटाता है. गाने फोन पर बने रहते हैं.</string>
     <string name="d_pl_export">मौजूदा सूची को दूसरे प्लेयर के लिए या बैकअप के रूप में .m3u फ़ाइल में सहेजता है।</string>
+    <string name="d_pl_export_one">सहेजी गई प्लेलिस्ट चुनें और उसे .m3u फ़ाइल के रूप में सहेजें।</string>
     <string name="d_pl_import">.m3u या .m3u8 फ़ाइल के ट्रैक कतार में जोड़ता है।</string>
     <string name="d_fault_clear">जो ट्रैक शुरू नहीं हुआ उसके लिए नोटिस साफ़ करता है।</string>
     <string name="d_fault_drop">सूची से उन ट्रैक को हटा देता है जो प्रारंभ नहीं हुए।</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">ट्रैक को सूची से हटा देता है. फ़ाइल फ़ोन पर रहती है.</string>
     <string name="d_pl_open_row">इस सूची से ट्रैक को कतार में जोड़ता है।</string>
     <string name="d_pl_delete_row">इस सूची को हटा देता है. गाने फोन पर बने रहते हैं.</string>
+    <string name="d_pl_export_row">इस प्लेलिस्ट को .m3u फ़ाइल में सहेजता है।</string>
     <string name="perm_blocked">Halovyn के लिए अनुमति बंद है। सेटिंग खोलें, फिर अनुमतियां, और अनुमति दें चुनें।</string>
     <string name="energy_room">बैकग्राउंड में संगीत चलने दें</string>
     <string name="d_energy_room">Halovyn की बैटरी सेटिंग खोलता है। स्क्रीन बंद होने पर फ़ोन संगीत न रोके, इसके लिए बिना पाबंदी चुनें या Halovyn को बैटरी ऑप्टिमाइज़ेशन से हटाएँ।</string>

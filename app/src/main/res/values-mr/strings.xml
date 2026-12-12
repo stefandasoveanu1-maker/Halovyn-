@@ -207,6 +207,7 @@
     <string name="pl_open">प्लेलिस्ट उघडा</string>
     <string name="pl_delete">प्लेलिस्ट हटवा</string>
     <string name="pl_export">सूची निर्यात करा (.m3u)</string>
+    <string name="pl_export_one">प्लेलिस्ट निर्यात करा (.m3u)</string>
     <string name="pl_import">प्लेलिस्ट आयात करा (.m3u)</string>
     <string name="pl_name">नाव</string>
     <string name="pl_saved">प्लेलिस्ट सेव्ह केली</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">जतन केलेल्या सूचीतील ट्रॅक रांगेत ठेवतो.</string>
     <string name="d_pl_delete">जतन केलेली सूची हटवते. गाणी फोनवरच राहतात.</string>
     <string name="d_pl_export">सध्याची सूची दुसऱ्या प्लेयरसाठी किंवा बॅकअप म्हणून .m3u फाइलमध्ये जतन करते.</string>
+    <string name="d_pl_export_one">जतन केलेली प्लेलिस्ट निवडा आणि ती .m3u फाइल म्हणून जतन करा.</string>
     <string name="d_pl_import">.m3u किंवा .m3u8 फाइलमधील ट्रॅक रांगेत जोडते.</string>
     <string name="d_fault_clear">सुरू न झालेल्या ट्रॅकसाठी सूचना साफ करते.</string>
     <string name="d_fault_drop">सुरू न झालेले ट्रॅक सूचीमधून काढून टाकते.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">सूचीमधून ट्रॅक काढून टाकते. फाईल फोनवरच राहते.</string>
     <string name="d_pl_open_row">या सूचीतील ट्रॅक रांगेत जोडते.</string>
     <string name="d_pl_delete_row">ही यादी हटवते. गाणी फोनवरच राहतात.</string>
+    <string name="d_pl_export_row">ही प्लेलिस्ट .m3u फाइलमध्ये जतन करते.</string>
     <string name="perm_blocked">Halovyn साठी परवानगी बंद आहे. सेटिंग्ज उघडा, नंतर परवानग्या, आणि अनुमती द्या निवडा.</string>
     <string name="energy_room">पार्श्वभूमीत संगीत चालू ठेवा</string>
     <string name="d_energy_room">Halovyn साठी बॅटरी सेटिंग्ज उघडते. स्क्रीन बंद असताना फोनने संगीत थांबवू नये म्हणून निर्बंधरहित निवडा किंवा Halovyn ला बॅटरी ऑप्टिमायझेशनमधून काढा.</string>

@@ -207,6 +207,7 @@
     <string name="pl_open">Тоглуулах жагсаалтыг нээх</string>
     <string name="pl_delete">Тоглуулах жагсаалтыг устгах</string>
     <string name="pl_export">Жагсаалт экспортлох (.m3u)</string>
+    <string name="pl_export_one">Тоглуулах жагсаалт экспортлох (.m3u)</string>
     <string name="pl_import">Тоглуулах жагсаалт импортлох (.m3u)</string>
     <string name="pl_name">Нэр</string>
     <string name="pl_saved">Тоглуулах жагсаалтыг хадгалсан</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Хадгалсан жагсаалтаас дуунуудыг дараалалд оруулна.</string>
     <string name="d_pl_delete">Хадгалсан жагсаалтыг устгана. Дуунууд утсан дээр үлддэг.</string>
     <string name="d_pl_export">Одоогийн жагсаалтыг өөр тоглуулагчид эсвэл нөөц болгон .m3u файлд хадгална.</string>
+    <string name="d_pl_export_one">Хадгалсан жагсаалтаа сонгоод .m3u файл болгон хадгална уу.</string>
     <string name="d_pl_import">.m3u эсвэл .m3u8 файлын дууг дараалалд нэмнэ.</string>
     <string name="d_fault_clear">Эхлээгүй дууны мэдэгдлийг арилгана.</string>
     <string name="d_fault_drop">Эхлээгүй дуунуудыг жагсаалтаас хасна.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Жагсаалтаас дууг устгана. Файл утсан дээр үлдэнэ.</string>
     <string name="d_pl_open_row">Энэ жагсаалтын дуунуудыг дараалалд нэмнэ.</string>
     <string name="d_pl_delete_row">Энэ жагсаалтыг устгана. Дуунууд утсан дээр үлддэг.</string>
+    <string name="d_pl_export_row">Энэ жагсаалтыг .m3u файлд хадгална.</string>
     <string name="perm_blocked">Halovyn-ийн зөвшөөрөл унтраалттай байна. Тохиргоо, дараа нь Зөвшөөрлүүдийг нээж, Зөвшөөрөхийг сонгоно уу.</string>
     <string name="energy_room">Хөгжмийг арын горимд тоглуулах</string>
     <string name="d_energy_room">Halovyn-ийн батерейны тохиргоог нээнэ. Дэлгэц унтарсан үед утас хөгжмийг зогсоохгүйн тулд «Хязгааргүй»-г сонгох эсвэл Halovyn-ийг батерейны оновчлолоос хасна уу.</string>

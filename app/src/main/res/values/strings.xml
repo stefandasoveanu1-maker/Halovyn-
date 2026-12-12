@@ -213,6 +213,7 @@
     <string name="pl_open">Deschide playlist</string>
     <string name="pl_delete">Șterge playlist</string>
     <string name="pl_export">Exportă lista (.m3u)</string>
+    <string name="pl_export_one">Exportă un playlist (.m3u)</string>
     <string name="pl_import">Importă playlist (.m3u)</string>
     <string name="pl_name">Nume</string>
     <string name="pl_saved">Playlist salvat</string>
@@ -689,6 +690,7 @@
     <string name="d_pl_open">Pune în coadă piesele dintr-o listă salvată.</string>
     <string name="d_pl_delete">Șterge o listă salvată. Melodiile rămân pe telefon.</string>
     <string name="d_pl_export">Salvează lista de acum într-un fișier .m3u, pentru alt player sau ca rezervă.</string>
+    <string name="d_pl_export_one">Alege un playlist salvat și scrie-l într-un fișier .m3u, fără să-l deschizi în coadă.</string>
     <string name="d_pl_import">Adaugă în coadă piesele dintr-un fișier .m3u sau .m3u8.</string>
     <string name="d_fault_clear">Șterge anunțul piesei care nu a pornit.</string>
     <string name="d_fault_drop">Scoate din listă piesele care nu au pornit.</string>
@@ -713,6 +715,7 @@
     <string name="d_remove">Scoate piesa din listă. Fișierul rămâne pe telefon.</string>
     <string name="d_pl_open_row">Adaugă piesele din lista aceasta în coadă.</string>
     <string name="d_pl_delete_row">Șterge lista aceasta. Melodiile rămân pe telefon.</string>
+    <string name="d_pl_export_row">Salvează playlistul acesta într-un fișier .m3u.</string>
     <string name="crash_title">Halovyn s-a oprit</string>
     <string name="hang_title">Halovyn s-a blocat data trecută</string>
     <string name="hang_body">Aplicația nu a răspuns câteva secunde. Mai jos este locul unde s-a oprit. Apasă Copiază sau Trimite și dă-l mai departe ca să poată fi reparat.</string>

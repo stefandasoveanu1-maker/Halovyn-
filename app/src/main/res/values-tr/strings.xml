@@ -207,6 +207,7 @@
     <string name="pl_open">Çalma listesini aç</string>
     <string name="pl_delete">Çalma listesini sil</string>
     <string name="pl_export">Listeyi dışa aktar (.m3u)</string>
+    <string name="pl_export_one">Çalma listesini dışa aktar (.m3u)</string>
     <string name="pl_import">Çalma listesi içe aktar (.m3u)</string>
     <string name="pl_name">İsim</string>
     <string name="pl_saved">Oynatma listesi kaydedildi</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">Kayıtlı bir listedeki parçaları sıraya koyar.</string>
     <string name="d_pl_delete">Kaydedilmiş bir listeyi siler. Şarkılar telefonda kalıyor.</string>
     <string name="d_pl_export">Geçerli listeyi başka bir oynatıcı için veya yedek olarak .m3u dosyasına kaydeder.</string>
+    <string name="d_pl_export_one">Kayıtlı bir çalma listesi seçin ve .m3u dosyası olarak kaydedin.</string>
     <string name="d_pl_import">.m3u veya .m3u8 dosyasındaki parçaları sıraya ekler.</string>
     <string name="d_fault_clear">Başlamayan parçaya ilişkin bildirimi temizler.</string>
     <string name="d_fault_drop">Başlatılmayan parçaları listeden kaldırır.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">Parçayı listeden kaldırır. Dosya telefonda kalıyor.</string>
     <string name="d_pl_open_row">Bu listedeki parçaları sıraya ekler.</string>
     <string name="d_pl_delete_row">Bu listeyi siler. Şarkılar telefonda kalıyor.</string>
+    <string name="d_pl_export_row">Bu çalma listesini bir .m3u dosyasına kaydeder.</string>
     <string name="wizard_pick">Listeden bir dili işaretleyin. Liste alfabetiktir. Daha sonra Dil butonundan değiştirebilirsiniz.</string>
     <string name="perm_blocked">Halovyn için izin kapalı. Ayarlar\'ı, ardından İzinler\'i açın ve İzin ver\'i seçin.</string>
     <string name="energy_room">Müzik arka planda çalmaya devam etsin</string>

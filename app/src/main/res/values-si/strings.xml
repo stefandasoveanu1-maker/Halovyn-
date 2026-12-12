@@ -207,6 +207,7 @@
     <string name="pl_open">ධාවන ලැයිස්තුව විවෘත කරන්න</string>
     <string name="pl_delete">ධාවන ලැයිස්තුව මකන්න</string>
     <string name="pl_export">ලැයිස්තුව නිර්යාත කරන්න (.m3u)</string>
+    <string name="pl_export_one">ධාවන ලැයිස්තුව නිර්යාත කරන්න (.m3u)</string>
     <string name="pl_import">වාදන ලැයිස්තුව ආයාත කරන්න (.m3u)</string>
     <string name="pl_name">නම</string>
     <string name="pl_saved">ධාවන ලැයිස්තුව සුරකින ලදී</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">සුරකින ලද ලැයිස්තුවකින් ධාවන පථ පෝලිමට තබයි.</string>
     <string name="d_pl_delete">සුරකින ලද ලැයිස්තුවක් මකා දමයි. සිංදු තියෙන්නේ ෆෝන් එකේ.</string>
     <string name="d_pl_export">වත්මන් ලැයිස්තුව වෙනත් වාදකයකට හෝ උපස්ථයක් ලෙස .m3u ගොනුවක සුරකියි.</string>
+    <string name="d_pl_export_one">සුරැකි ධාවන ලැයිස්තුවක් තෝරා .m3u ගොනුවක් ලෙස සුරකින්න.</string>
     <string name="d_pl_import">.m3u හෝ .m3u8 ගොනුවක ගීත පෝලිමට එක් කරයි.</string>
     <string name="d_fault_clear">ආරම්භ නොවූ ධාවන පථය සඳහා දැනුම්දීම හිස් කරයි.</string>
     <string name="d_fault_drop">ආරම්භ නොකළ ධාවන පථ ලැයිස්තුවෙන් ඉවත් කරයි.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">ලැයිස්තුවෙන් ධාවන පථය ඉවත් කරයි. ගොනුව දුරකථනයේ පවතී.</string>
     <string name="d_pl_open_row">මෙම ලැයිස්තුවෙන් ධාවන පථ පෝලිමට එක් කරයි.</string>
     <string name="d_pl_delete_row">මෙම ලැයිස්තුව මකා දමයි. සිංදු තියෙන්නේ ෆෝන් එකේ.</string>
+    <string name="d_pl_export_row">මෙම ධාවන ලැයිස්තුව .m3u ගොනුවක සුරකියි.</string>
     <string name="perm_blocked">Halovyn සඳහා අවසරය අක්‍රියයි. සැකසීම් විවෘත කර, පසුව අවසර, සහ ඉඩ දෙන්න තෝරන්න.</string>
     <string name="energy_room">පසුබිමේ සංගීතය වාදනය වීමට ඉඩ දෙන්න</string>
     <string name="d_energy_room">Halovyn සඳහා බැටරි සැකසීම් විවෘත කරයි. තිරය අක්‍රිය විට දුරකථනය සංගීතය නතර නොකිරීමට සීමා රහිත තෝරන්න හෝ Halovyn බැටරි ප්‍රශස්තකරණයෙන් ඉවත් කරන්න.</string>

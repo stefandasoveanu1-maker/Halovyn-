@@ -719,4 +719,6 @@
     <string name="speed_down">Ավելի դանդաղ</string>
     <string name="speed_up">Ավելի արագ</string>
     <string name="speed_hold">Սեղմած պահեք՝ 1×-ին վերադառնալու համար</string>
+    <string name="undo_order">Չեղարկել դասավորումը</string>
+    <string name="order_undone">Ցանկի նախորդ հերթականությունը վերադարձվեց</string>
 </resources>

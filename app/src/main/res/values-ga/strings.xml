@@ -719,4 +719,6 @@
     <string name="speed_down">Níos moille</string>
     <string name="speed_up">Níos tapúla</string>
     <string name="speed_hold">Coinnigh brúite chun filleadh ar 1×</string>
+    <string name="undo_order">Cealaigh an t-ordú</string>
+    <string name="order_undone">Tá an t-ord roimhe seo ar ais sa liosta</string>
 </resources>

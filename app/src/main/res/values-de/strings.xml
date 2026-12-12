@@ -719,4 +719,6 @@
     <string name="speed_down">Langsamer</string>
     <string name="speed_up">Schneller</string>
     <string name="speed_hold">Gedrückt halten, um zu 1× zurückzukehren</string>
+    <string name="undo_order">Sortierung rückgängig</string>
+    <string name="order_undone">Die vorherige Reihenfolge der Liste ist zurück</string>
 </resources>

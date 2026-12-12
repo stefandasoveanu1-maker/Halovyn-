@@ -719,4 +719,6 @@
     <string name="speed_down">വേഗം കുറയ്ക്കുക</string>
     <string name="speed_up">വേഗം കൂട്ടുക</string>
     <string name="speed_hold">1×-ലേക്ക് മടങ്ങാൻ അമർത്തിപ്പിടിക്കുക</string>
+    <string name="undo_order">ക്രമീകരണം പഴയപടിയാക്കുക</string>
+    <string name="order_undone">ലിസ്റ്റിന്റെ മുൻ ക്രമം തിരികെ വന്നു</string>
 </resources>

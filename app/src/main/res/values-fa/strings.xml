@@ -719,4 +719,6 @@
     <string name="speed_down">آهسته‌تر</string>
     <string name="speed_up">سریع‌تر</string>
     <string name="speed_hold">برای بازگشت به 1× نگه دارید</string>
+    <string name="undo_order">واگرد مرتب‌سازی</string>
+    <string name="order_undone">ترتیب قبلی فهرست برگشت</string>
 </resources>

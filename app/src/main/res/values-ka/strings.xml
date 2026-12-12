@@ -719,4 +719,6 @@
     <string name="speed_down">უფრო ნელა</string>
     <string name="speed_up">უფრო სწრაფად</string>
     <string name="speed_hold">ხანგრძლივად დააჭირეთ 1×-ზე დასაბრუნებლად</string>
+    <string name="undo_order">დალაგების გაუქმება</string>
+    <string name="order_undone">სიის წინა თანმიმდევრობა დაბრუნდა</string>
 </resources>

@@ -719,4 +719,6 @@
     <string name="speed_down">Kancane</string>
     <string name="speed_up">Ngokushesha</string>
     <string name="speed_hold">Cindezela futhi ubambe ukuze ubuyele ku-1×</string>
+    <string name="undo_order">Hlehlisa ukuhlela</string>
+    <string name="order_undone">Ukuhleleka kwangaphambilini kohlu kubuyile</string>
 </resources>

@@ -719,4 +719,6 @@
     <string name="speed_down">Motelago</string>
     <string name="speed_up">Azkarrago</string>
     <string name="speed_hold">Eduki sakatuta 1× berreskuratzeko</string>
+    <string name="undo_order">Desegin ordenatzea</string>
+    <string name="order_undone">Zerrendaren aurreko ordena itzuli da</string>
 </resources>

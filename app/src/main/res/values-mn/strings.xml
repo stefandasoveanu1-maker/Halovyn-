@@ -719,4 +719,6 @@
     <string name="speed_down">Удаан</string>
     <string name="speed_up">Хурдан</string>
     <string name="speed_hold">1× руу буцахын тулд удаан дарна уу</string>
+    <string name="undo_order">Эрэмбэлэлтийг буцаах</string>
+    <string name="order_undone">Жагсаалтын өмнөх дараалал сэргэлээ</string>
 </resources>

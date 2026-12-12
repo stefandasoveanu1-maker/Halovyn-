@@ -720,5 +720,7 @@
     <string name="speed_down">Mai încet</string>
     <string name="speed_up">Mai repede</string>
     <string name="speed_hold">Ține apăsat ca să revii la 1×</string>
+    <string name="undo_order">Anulează ordonarea</string>
+    <string name="order_undone">Ordinea de dinainte a Listei a revenit</string>
 </resources>
 

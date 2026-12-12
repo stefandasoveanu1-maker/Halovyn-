@@ -719,4 +719,6 @@
     <string name="speed_down">Chậm hơn</string>
     <string name="speed_up">Nhanh hơn</string>
     <string name="speed_hold">Nhấn giữ để trở về 1×</string>
+    <string name="undo_order">Hoàn tác sắp xếp</string>
+    <string name="order_undone">Đã khôi phục thứ tự trước đó của danh sách</string>
 </resources>

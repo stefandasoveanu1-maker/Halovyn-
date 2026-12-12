@@ -719,4 +719,6 @@
     <string name="speed_down">धीमा</string>
     <string name="speed_up">तेज़</string>
     <string name="speed_hold">1× पर लौटने के लिए दबाकर रखें</string>
+    <string name="undo_order">क्रम पूर्ववत करें</string>
+    <string name="order_undone">सूची का पिछला क्रम वापस आ गया</string>
 </resources>

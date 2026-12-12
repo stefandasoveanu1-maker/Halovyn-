@@ -719,4 +719,6 @@
     <string name="speed_down">Hægar</string>
     <string name="speed_up">Hraðar</string>
     <string name="speed_hold">Haltu inni til að fara aftur í 1×</string>
+    <string name="undo_order">Afturkalla röðun</string>
+    <string name="order_undone">Fyrri röð listans er komin aftur</string>
 </resources>

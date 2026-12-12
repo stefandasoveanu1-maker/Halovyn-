@@ -8,16 +8,18 @@ servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
 - Viteză de redare cu pași mici (0,05×, între 0,5× și 2×), cu tonul păstrat — codul 96 (unită).
-- Butoane rapide „−0,05×” / „+0,05×” lângă viteză, cu revenire la 1× prin apăsare lungă — codul 96.
+- Butoane rapide „−0,05×” / „+0,05×” lângă viteză, cu revenire la 1× prin apăsare lungă — codul 96 (unită).
+- „Anulează ordonarea” în Listă după sortare, inversare, amestecare sau mutare sus (buton în Coadă și în Setări, meniul „Ordine”, Ctrl+Z) — codul 96.
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
 - Export și import de playlisturi ca fișier .m3u (prin selectorul de sistem, fără permisiuni noi).
 - Statistici de ascultare locale: piesele cele mai ascultate, timpul total (doar pe telefon, fără trimitere nicăieri).
-- Sortarea Listei după album, durată sau data adăugării, cu „Anulează” (după nume și artist există deja).
+- Sortarea Listei după album, durată sau data adăugării („Anulează ordonarea” există deja; metadatele se citesc în fundal, cu cache, ca să nu țină firul principal pe listele mari).
 - Placă rapidă (Quick Settings tile, Android 7.0+) pentru Redare/Pauză.
 - Mai multe teme de culori pentru vizualizator, cu previzualizare.
 - Trecere lină configurabilă la pauză și la reluare (stingere/aprindere în 0–2 s).
 - Ecran „Despre piesă”: format, frecvență, biți, mărime, locul fișierului.
 - Placă rapidă: de verificat întâi pe telefon dacă Android 12+ permite pornirea redării în prim-plan din placă; altfel placa doar deschide aplicația.
 - Viteza piesei și pe ecranul principal (un buton mic cu „1×” care se schimbă prin atingere), nu doar în Setări.
+- Anulare în mai mulți pași pentru Listă (ultimele 3–5 schimbări: ștergeri, mutări, ordonări), ținute doar în memorie.

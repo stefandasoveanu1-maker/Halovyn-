@@ -719,4 +719,6 @@
     <string name="speed_down">ቀስ ያለ</string>
     <string name="speed_up">ፈጣን</string>
     <string name="speed_hold">ወደ 1× ለመመለስ ተጭነው ይያዙ</string>
+    <string name="undo_order">ቅደም ተከተሉን ቀልብስ</string>
+    <string name="order_undone">የዝርዝሩ ቀዳሚ ቅደም ተከተል ተመልሷል</string>
 </resources>

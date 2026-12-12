@@ -719,4 +719,6 @@
     <string name="speed_down">Daha yavaş</string>
     <string name="speed_up">Daha sürətli</string>
     <string name="speed_hold">1×-ə qayıtmaq üçün basıb saxlayın</string>
+    <string name="undo_order">Sıralamanı geri al</string>
+    <string name="order_undone">Siyahının əvvəlki sırası bərpa olundu</string>
 </resources>

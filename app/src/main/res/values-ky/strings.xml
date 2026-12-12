@@ -719,4 +719,6 @@
     <string name="speed_down">Жайыраак</string>
     <string name="speed_up">Тезирээк</string>
     <string name="speed_hold">1× маанисине кайтуу үчүн басып туруңуз</string>
+    <string name="undo_order">Иреттөөнү жокко чыгаруу</string>
+    <string name="order_undone">Тизменин мурунку тартиби кайтарылды</string>
 </resources>

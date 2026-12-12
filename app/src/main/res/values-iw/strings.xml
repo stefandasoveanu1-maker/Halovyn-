@@ -719,4 +719,6 @@
     <string name="speed_down">לאט יותר</string>
     <string name="speed_up">מהר יותר</string>
     <string name="speed_hold">לחיצה ארוכה לחזרה ל־1×</string>
+    <string name="undo_order">ביטול הסידור</string>
+    <string name="order_undone">הסדר הקודם של הרשימה חזר</string>
 </resources>

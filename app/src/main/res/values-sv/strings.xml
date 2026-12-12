@@ -719,4 +719,6 @@
     <string name="speed_down">Långsammare</string>
     <string name="speed_up">Snabbare</string>
     <string name="speed_hold">Håll ned för att återgå till 1×</string>
+    <string name="undo_order">Ångra sortering</string>
+    <string name="order_undone">Listans tidigare ordning är tillbaka</string>
 </resources>

@@ -719,4 +719,6 @@
     <string name="speed_down">Mais lento</string>
     <string name="speed_up">Mais rápido</string>
     <string name="speed_hold">Mantenha premido para voltar a 1×</string>
+    <string name="undo_order">Anular ordenação</string>
+    <string name="order_undone">A ordem anterior da lista foi reposta</string>
 </resources>

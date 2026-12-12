@@ -1365,6 +1365,7 @@ class PlaybackService : Service() {
             return
         }
         var current: Uri? = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        this.keepOrder()
         i = total - 1
         while (i > 0) {
             var swap: Int = this.random.nextInt(i + 1)
@@ -1384,6 +1385,7 @@ class PlaybackService : Service() {
                 }
             }
         }
+        this.markOrder()
         this.saveQueue()
         this.emit()
     }
@@ -3422,6 +3424,53 @@ class PlaybackService : Service() {
     fun sleepLeft(): Int {
         return NativeCore.minutesLeft(this.sleepUntil, android.os.SystemClock.elapsedRealtime())
     }
+    // „Anulează ordonarea”: ordinea Listei dinaintea ultimei sortări, inversări, amestecări sau mutări
+    // a piesei curente sus. Se ține doar în memorie (o copie a adreselor, fără nume) și e valabilă cât
+    // lista a rămas exact cum a lăsat-o ordonarea: amprenta (hashCode pe adrese, O(n), fără alocări)
+    // se schimbă la orice adăugare, ștergere sau mutare de mână, iar butonul se stinge singur.
+    private var orderUndo: ArrayList<Uri>? = null
+    private var orderMark: Int = 0
+    private fun keepOrder() {
+        this.orderUndo = ArrayList<Uri>(this.tracks)
+    }
+    private fun markOrder() {
+        this.orderMark = this.tracks.hashCode()
+        // Lista era deja în ordinea cerută: nu e nimic de anulat, deci butonul nu apare degeaba.
+        if (this.orderUndo == this.tracks) {
+            this.orderUndo = null
+        }
+    }
+    fun canUndoOrder(): Boolean {
+        var kept: ArrayList<Uri> = this.orderUndo ?: return false
+        return kept.size == this.tracks.size && this.names.size == this.tracks.size && this.orderMark == this.tracks.hashCode()
+    }
+    fun undoOrder(): Boolean {
+        var ok: Boolean = this.canUndoOrder()
+        var kept: ArrayList<Uri>? = this.orderUndo
+        this.orderUndo = null
+        // Numele se iau din lista de acum (pot fi citite din etichete după ordonare), nu din copie.
+        var spots: IntArray? = if (ok && kept != null) OrderUndo.map(kept, this.tracks) else null
+        if (kept == null || spots == null) {
+            this.emit()
+            return false
+        }
+        var nextNames: ArrayList<String> = ArrayList<String>(spots.size)
+        var nextIndex: Int = this.index
+        for (i in 0 until spots.size) {
+            nextNames.add(this.names.get(spots[i]))
+            if (spots[i] == this.index) {
+                nextIndex = i
+            }
+        }
+        this.tracks.clear()
+        this.tracks.addAll(kept)
+        this.names.clear()
+        this.names.addAll(nextNames)
+        this.index = nextIndex
+        this.saveQueue()
+        this.emit()
+        return true
+    }
     fun sortByName() {
         this.sortByName(true)
     }
@@ -3435,6 +3484,7 @@ class PlaybackService : Service() {
         for (i in 0 until total) {
             order[i] = i
         }
+        this.keepOrder()
         Arrays.sort(order, { a, b -> 
     var cmp: Int = this.names.get((a)!!.toInt())!!.compareTo(this.names.get((b)!!.toInt())!!, ignoreCase = true)
     return@sort if (ascending) cmp else -cmp
@@ -3455,6 +3505,7 @@ class PlaybackService : Service() {
         this.names.clear()
         this.names.addAll(nextNames)
         this.index = nextIndex
+        this.markOrder()
         this.saveQueue()
         this.emit()
         if (this.prefs!!.getBoolean("sortRestart", false) && !this.tracks.isEmpty()) {
@@ -3471,6 +3522,7 @@ class PlaybackService : Service() {
         for (i in 0 until total) {
             order[i] = i
         }
+        this.keepOrder()
         Arrays.sort(order, { a, b -> 
     var cmp: Int = this.artistKey(this.names.get((a)!!.toInt())!!).compareTo(this.artistKey(this.names.get((b)!!.toInt())!!), ignoreCase = true)
     if (cmp == 0) {
@@ -3494,6 +3546,7 @@ class PlaybackService : Service() {
         this.names.clear()
         this.names.addAll(nextNames)
         this.index = nextIndex
+        this.markOrder()
         this.saveQueue()
         this.emit()
     }
@@ -3532,6 +3585,7 @@ class PlaybackService : Service() {
             return
         }
         var current: Uri? = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        this.keepOrder()
         Collections.reverse(this.tracks)
         Collections.reverse(this.names)
         if (current != null) {
@@ -3543,6 +3597,7 @@ class PlaybackService : Service() {
                 break
             }
         }
+        this.markOrder()
         this.saveQueue()
         this.emit()
     }
@@ -3658,11 +3713,13 @@ class PlaybackService : Service() {
         if (this.index <= 0 || this.index >= this.tracks.size) {
             return
         }
+        this.keepOrder()
         var current: Uri = this.tracks.removeAt(this.index)
         var name: String = this.names.removeAt(this.index)
         this.tracks.add(0, current)
         this.names.add(0, name)
         this.index = 0
+        this.markOrder()
         this.saveQueue()
         this.emit()
     }
@@ -6166,6 +6223,7 @@ class PlaybackService : Service() {
         super.onTrimMemory(level)
         var skin: Int = OemPace.skin(Build.MANUFACTURER, Build.BRAND)
         if (MemoryTrim.dropUndo(level) || OemPace.earlyTrim(skin, level)) {
+            this.orderUndo = null
             if (!this.tracks.isEmpty()) {
                 this.undoTracks.clear()
                 this.undoNames.clear()

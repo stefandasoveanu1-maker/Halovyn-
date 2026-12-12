@@ -719,4 +719,6 @@
     <string name="speed_down">සෙමින්</string>
     <string name="speed_up">වේගයෙන්</string>
     <string name="speed_hold">1× වෙත ආපසු යාමට ඔබාගෙන සිටින්න</string>
+    <string name="undo_order">පිළිවෙළ අහෝසි කරන්න</string>
+    <string name="order_undone">ලැයිස්තුවේ පෙර පිළිවෙළ නැවත පැමිණියේය</string>
 </resources>

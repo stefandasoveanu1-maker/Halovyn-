@@ -719,4 +719,6 @@
     <string name="speed_down">Sekinroq</string>
     <string name="speed_up">Tezroq</string>
     <string name="speed_hold">1× ga qaytish uchun bosib turing</string>
+    <string name="undo_order">Tartiblashni bekor qilish</string>
+    <string name="order_undone">Roʻyxatning oldingi tartibi qaytdi</string>
 </resources>

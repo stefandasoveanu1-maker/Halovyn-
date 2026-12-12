@@ -719,4 +719,6 @@
     <string name="speed_down">أبطأ</string>
     <string name="speed_up">أسرع</string>
     <string name="speed_hold">اضغط مطولًا للعودة إلى 1×</string>
+    <string name="undo_order">التراجع عن الترتيب</string>
+    <string name="order_undone">عاد الترتيب السابق للقائمة</string>
 </resources>

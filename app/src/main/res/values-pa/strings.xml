@@ -719,4 +719,6 @@
     <string name="speed_down">ਹੌਲੀ</string>
     <string name="speed_up">ਤੇਜ਼</string>
     <string name="speed_hold">1× ਤੇ ਵਾਪਸ ਜਾਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ</string>
+    <string name="undo_order">ਕ੍ਰਮ ਵਾਪਸ ਲਓ</string>
+    <string name="order_undone">ਸੂਚੀ ਦਾ ਪਿਛਲਾ ਕ੍ਰਮ ਵਾਪਸ ਆ ਗਿਆ</string>
 </resources>

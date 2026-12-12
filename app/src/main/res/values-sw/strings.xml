@@ -719,4 +719,6 @@
     <string name="speed_down">Polepole zaidi</string>
     <string name="speed_up">Haraka zaidi</string>
     <string name="speed_hold">Bonyeza na ushikilie ili kurudi kwa 1×</string>
+    <string name="undo_order">Tendua mpangilio</string>
+    <string name="order_undone">Mpangilio wa awali wa orodha umerudi</string>
 </resources>

@@ -719,4 +719,6 @@
     <string name="speed_down">Hitaammin</string>
     <string name="speed_up">Nopeammin</string>
     <string name="speed_hold">Palaa 1×:ään painamalla pitkään</string>
+    <string name="undo_order">Kumoa järjestys</string>
+    <string name="order_undone">Luettelon aiempi järjestys palautettiin</string>
 </resources>

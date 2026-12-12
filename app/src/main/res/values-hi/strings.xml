@@ -706,6 +706,13 @@
     <string name="pl_copied">प्लेलिस्ट की कॉपी सहेजी गई।</string>
     <string name="d_pl_copy">सहेजी गई प्लेलिस्ट चुनें और दूसरे नाम से उसकी कॉपी बनाएँ। मूल वैसी ही रहती है।</string>
     <string name="d_pl_copy_row">इस प्लेलिस्ट की कॉपी बनाता है।</string>
+    <string name="pl_add_current">मौजूदा गाना किसी प्लेलिस्ट में जोड़ें</string>
+    <string name="d_pl_add_current">चल रहे गाने को सहेजी गई प्लेलिस्ट के अंत में, उसे फिर से सहेजे बिना जोड़ता है।</string>
+    <string name="d_pl_add_row">चल रहे गाने को इस प्लेलिस्ट में जोड़ता है।</string>
+    <string name="pl_added_current">गाना प्लेलिस्ट में जोड़ दिया गया।</string>
+    <string name="pl_has_current">यह गाना पहले से इस प्लेलिस्ट में है।</string>
+    <string name="pl_full">प्लेलिस्ट में गानों की अधिकतम संख्या पूरी हो गई है।</string>
+    <string name="pl_add_nothing">अभी कोई गाना नहीं चल रहा।</string>
     <string name="perm_blocked">Halovyn के लिए अनुमति बंद है। सेटिंग खोलें, फिर अनुमतियां, और अनुमति दें चुनें।</string>
     <string name="energy_room">बैकग्राउंड में संगीत चलने दें</string>
     <string name="d_energy_room">Halovyn की बैटरी सेटिंग खोलता है। स्क्रीन बंद होने पर फ़ोन संगीत न रोके, इसके लिए बिना पाबंदी चुनें या Halovyn को बैटरी ऑप्टिमाइज़ेशन से हटाएँ।</string>

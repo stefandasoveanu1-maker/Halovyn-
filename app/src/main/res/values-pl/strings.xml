@@ -705,6 +705,13 @@
     <string name="pl_copied">Zapisano kopię playlisty.</string>
     <string name="d_pl_copy">Wybierz zapisaną playlistę i utwórz kopię pod inną nazwą. Oryginał pozostaje bez zmian.</string>
     <string name="d_pl_copy_row">Tworzy kopię tej playlisty.</string>
+    <string name="pl_add_current">Dodaj bieżący utwór do playlisty</string>
+    <string name="d_pl_add_current">Dodaje odtwarzany utwór na koniec zapisanej playlisty bez ponownego jej zapisywania.</string>
+    <string name="d_pl_add_row">Dodaje odtwarzany utwór do tej playlisty.</string>
+    <string name="pl_added_current">Utwór dodano do playlisty.</string>
+    <string name="pl_has_current">Ten utwór jest już na tej playliście.</string>
+    <string name="pl_full">Playlista osiągnęła maksymalną liczbę utworów.</string>
+    <string name="pl_add_nothing">Teraz nie jest odtwarzany żaden utwór.</string>
     <string name="wizard_pick">Zaznacz jeden język na liście. Lista jest alfabetyczna. Możesz to zmienić później za pomocą przycisku Język.</string>
     <string name="perm_blocked">Uprawnienie jest wyłączone dla Halovyn. Otwórz Ustawienia, potem Uprawnienia, i wybierz Zezwól.</string>
     <string name="energy_room">Odtwarzaj muzykę w tle</string>

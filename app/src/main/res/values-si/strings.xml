@@ -706,6 +706,13 @@
     <string name="pl_copied">ධාවන ලැයිස්තුවේ පිටපත සුරැකිණි.</string>
     <string name="d_pl_copy">සුරැකි ධාවන ලැයිස්තුවක් තෝරා වෙනත් නමකින් පිටපතක් සාදන්න. මුල් එක එලෙසම පවතී.</string>
     <string name="d_pl_copy_row">මෙම ධාවන ලැයිස්තුවේ පිටපතක් සාදයි.</string>
+    <string name="pl_add_current">වත්මන් ගීතය ධාවන ලැයිස්තුවකට එක් කරන්න</string>
+    <string name="d_pl_add_current">වාදනය වන ගීතය සුරැකි ලැයිස්තුවක අගට, නැවත නොසුරැකම එක් කරයි.</string>
+    <string name="d_pl_add_row">වාදනය වන ගීතය මෙම ලැයිස්තුවට එක් කරයි.</string>
+    <string name="pl_added_current">ගීතය ලැයිස්තුවට එක් කළා.</string>
+    <string name="pl_has_current">මෙම ගීතය දැනටමත් මෙම ලැයිස්තුවේ ඇත.</string>
+    <string name="pl_full">ලැයිස්තුව උපරිම ගීත ගණනට ළඟා විය.</string>
+    <string name="pl_add_nothing">දැන් කිසිදු ගීතයක් වාදනය නොවේ.</string>
     <string name="perm_blocked">Halovyn සඳහා අවසරය අක්‍රියයි. සැකසීම් විවෘත කර, පසුව අවසර, සහ ඉඩ දෙන්න තෝරන්න.</string>
     <string name="energy_room">පසුබිමේ සංගීතය වාදනය වීමට ඉඩ දෙන්න</string>
     <string name="d_energy_room">Halovyn සඳහා බැටරි සැකසීම් විවෘත කරයි. තිරය අක්‍රිය විට දුරකථනය සංගීතය නතර නොකිරීමට සීමා රහිත තෝරන්න හෝ Halovyn බැටරි ප්‍රශස්තකරණයෙන් ඉවත් කරන්න.</string>

@@ -705,6 +705,13 @@
     <string name="pl_copied">Đã lưu bản sao danh sách phát.</string>
     <string name="d_pl_copy">Chọn một danh sách phát đã lưu và tạo bản sao với tên khác. Bản gốc giữ nguyên.</string>
     <string name="d_pl_copy_row">Tạo bản sao của danh sách phát này.</string>
+    <string name="pl_add_current">Thêm bài hiện tại vào danh sách phát</string>
+    <string name="d_pl_add_current">Đặt bài đang phát vào cuối một danh sách đã lưu mà không cần lưu lại.</string>
+    <string name="d_pl_add_row">Thêm bài đang phát vào danh sách này.</string>
+    <string name="pl_added_current">Đã thêm bài vào danh sách.</string>
+    <string name="pl_has_current">Bài này đã có trong danh sách.</string>
+    <string name="pl_full">Danh sách đã đạt số bài tối đa.</string>
+    <string name="pl_add_nothing">Hiện không có bài nào đang phát.</string>
     <string name="wizard_pick">Đánh dấu vào một ngôn ngữ trong danh sách. Danh sách này được sắp xếp theo thứ tự bảng chữ cái. Bạn có thể thay đổi nó sau từ nút Ngôn ngữ.</string>
     <string name="perm_blocked">Quyền đã bị tắt cho Halovyn. Mở Cài đặt, rồi Quyền, và chọn Cho phép.</string>
     <string name="energy_room">Cho nhạc phát trong nền</string>

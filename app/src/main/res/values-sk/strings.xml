@@ -705,6 +705,13 @@
     <string name="pl_copied">Kópia playlistu uložená.</string>
     <string name="d_pl_copy">Vyberte uložený playlist a vytvorte kópiu s iným názvom. Originál zostane bez zmeny.</string>
     <string name="d_pl_copy_row">Vytvorí kópiu tohto playlistu.</string>
+    <string name="pl_add_current">Pridať aktuálnu skladbu do playlistu</string>
+    <string name="d_pl_add_current">Pridá prehrávanú skladbu na koniec uloženého playlistu bez jeho opätovného uloženia.</string>
+    <string name="d_pl_add_row">Pridá prehrávanú skladbu do tohto playlistu.</string>
+    <string name="pl_added_current">Skladba bola pridaná do playlistu.</string>
+    <string name="pl_has_current">Skladba už v tomto playliste je.</string>
+    <string name="pl_full">Playlist dosiahol maximálny počet skladieb.</string>
+    <string name="pl_add_nothing">Práve sa neprehráva žiadna skladba.</string>
     <string name="wizard_pick">Zaškrtnite jeden jazyk v zozname. Zoznam je abecedný. Neskôr ho môžete zmeniť pomocou tlačidla Jazyk.</string>
     <string name="perm_blocked">Povolenie je pre Halovyn vypnuté. Otvorte Nastavenia, potom Povolenia, a zvoľte Povoliť.</string>
     <string name="energy_room">Nechať hudbu hrať na pozadí</string>

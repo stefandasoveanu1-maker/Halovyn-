@@ -725,6 +725,13 @@
     <string name="pl_copied">Copia playlistului a fost salvată.</string>
     <string name="d_pl_copy">Alege un playlist salvat și fă o copie cu alt nume. Originalul rămâne neschimbat.</string>
     <string name="d_pl_copy_row">Face o copie a acestui playlist.</string>
+    <string name="pl_add_current">Adaugă piesa curentă într-un playlist</string>
+    <string name="d_pl_add_current">Pune piesa care cântă la capătul unui playlist salvat, fără să-l salvezi din nou.</string>
+    <string name="d_pl_add_row">Adaugă piesa care cântă în acest playlist.</string>
+    <string name="pl_added_current">Piesa a fost adăugată în playlist.</string>
+    <string name="pl_has_current">Piesa e deja în acest playlist.</string>
+    <string name="pl_full">Playlistul a atins numărul maxim de piese.</string>
+    <string name="pl_add_nothing">Nicio piesă nu cântă acum.</string>
     <string name="crash_title">Halovyn s-a oprit</string>
     <string name="hang_title">Halovyn s-a blocat data trecută</string>
     <string name="hang_body">Aplicația nu a răspuns câteva secunde. Mai jos este locul unde s-a oprit. Apasă Copiază sau Trimite și dă-l mai departe ca să poată fi reparat.</string>

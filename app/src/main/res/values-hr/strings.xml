@@ -706,6 +706,13 @@
     <string name="pl_copied">Kopija popisa je spremljena.</string>
     <string name="d_pl_copy">Odaberite spremljeni popis i napravite kopiju s drugim imenom. Izvornik ostaje isti.</string>
     <string name="d_pl_copy_row">Izrađuje kopiju ovog popisa.</string>
+    <string name="pl_add_current">Dodaj trenutnu pjesmu na popis za reprodukciju</string>
+    <string name="d_pl_add_current">Stavlja pjesmu koja svira na kraj spremljenog popisa, bez ponovnog spremanja.</string>
+    <string name="d_pl_add_row">Dodaje pjesmu koja svira na ovaj popis.</string>
+    <string name="pl_added_current">Pjesma je dodana na popis.</string>
+    <string name="pl_has_current">Pjesma je već na ovom popisu.</string>
+    <string name="pl_full">Popis je dosegao najveći broj pjesama.</string>
+    <string name="pl_add_nothing">Trenutno ne svira nijedna pjesma.</string>
     <string name="perm_blocked">Dopuštenje je isključeno za Halovyn. Otvorite Postavke, zatim Dopuštenja, i odaberite Dopusti.</string>
     <string name="energy_room">Neka glazba svira u pozadini</string>
     <string name="d_energy_room">Otvara postavke baterije za Halovyn. Odaberite Bez ograničenja ili uklonite Halovyn iz optimizacije baterije kako telefon ne bi zaustavio glazbu kad je zaslon isključen.</string>

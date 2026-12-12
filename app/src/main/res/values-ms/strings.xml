@@ -706,6 +706,13 @@
     <string name="pl_copied">Salinan senarai main disimpan.</string>
     <string name="d_pl_copy">Pilih senarai main yang disimpan dan buat salinan dengan nama lain. Yang asal kekal sama.</string>
     <string name="d_pl_copy_row">Membuat salinan senarai main ini.</string>
+    <string name="pl_add_current">Tambah lagu semasa ke senarai main</string>
+    <string name="d_pl_add_current">Meletakkan lagu yang dimainkan di hujung senarai main yang disimpan tanpa menyimpannya semula.</string>
+    <string name="d_pl_add_row">Menambah lagu yang dimainkan ke senarai main ini.</string>
+    <string name="pl_added_current">Lagu ditambah ke senarai main.</string>
+    <string name="pl_has_current">Lagu sudah ada dalam senarai main ini.</string>
+    <string name="pl_full">Senarai main telah mencapai bilangan lagu maksimum.</string>
+    <string name="pl_add_nothing">Tiada lagu dimainkan sekarang.</string>
     <string name="perm_blocked">Kebenaran dimatikan untuk Halovyn. Buka Tetapan, kemudian Kebenaran, dan pilih Benarkan.</string>
     <string name="energy_room">Biar muzik dimainkan di latar belakang</string>
     <string name="d_energy_room">Membuka tetapan bateri untuk Halovyn. Pilih Tanpa had atau keluarkan Halovyn daripada pengoptimuman bateri supaya telefon tidak menghentikan muzik apabila skrin dimatikan.</string>

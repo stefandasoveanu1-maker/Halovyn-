@@ -705,6 +705,13 @@
     <string name="pl_copied">Kopi af playliste gemt.</string>
     <string name="d_pl_copy">Vælg en gemt playliste, og lav en kopi med et andet navn. Originalen forbliver uændret.</string>
     <string name="d_pl_copy_row">Laver en kopi af denne playliste.</string>
+    <string name="pl_add_current">Føj det aktuelle nummer til en playliste</string>
+    <string name="d_pl_add_current">Sætter det spillende nummer sidst i en gemt playliste uden at gemme den igen.</string>
+    <string name="d_pl_add_row">Føjer det spillende nummer til denne playliste.</string>
+    <string name="pl_added_current">Nummeret er føjet til playlisten.</string>
+    <string name="pl_has_current">Nummeret er allerede i denne playliste.</string>
+    <string name="pl_full">Playlisten har nået det maksimale antal numre.</string>
+    <string name="pl_add_nothing">Der spilles ikke noget nummer nu.</string>
     <string name="wizard_pick">Sæt kryds i ét sprog på listen. Listen er alfabetisk. Du kan ændre det senere fra knappen Sprog.</string>
     <string name="perm_blocked">Tilladelsen er slået fra for Halovyn. Åbn Indstillinger, derefter Tilladelser, og vælg Tillad.</string>
     <string name="energy_room">Lad musikken spille i baggrunden</string>

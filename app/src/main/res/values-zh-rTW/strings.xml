@@ -705,6 +705,13 @@
     <string name="pl_copied">已儲存播放清單副本。</string>
     <string name="d_pl_copy">選擇一個已儲存的播放清單，以另一個名稱建立副本。原播放清單保持不變。</string>
     <string name="d_pl_copy_row">建立此播放清單的副本。</string>
+    <string name="pl_add_current">將目前歌曲加入播放清單</string>
+    <string name="d_pl_add_current">將正在播放的歌曲加到已儲存播放清單的末尾，無須重新儲存。</string>
+    <string name="d_pl_add_row">將正在播放的歌曲加入此播放清單。</string>
+    <string name="pl_added_current">已將歌曲加入播放清單。</string>
+    <string name="pl_has_current">這首歌曲已在此播放清單中。</string>
+    <string name="pl_full">播放清單的歌曲數量已達上限。</string>
+    <string name="pl_add_nothing">目前沒有正在播放的歌曲。</string>
     <string name="wizard_pick">在清單中勾選一種語言。此列表按字母順序排列。您可以稍後透過“語言”按鈕進行更改。</string>
     <string name="perm_blocked">Halovyn 的權限已關閉。請開啟「設定」，然後進入「權限」，選擇「允許」。</string>
     <string name="energy_room">讓音樂在背景繼續播放</string>

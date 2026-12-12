@@ -706,6 +706,13 @@
     <string name="pl_copied">S\'ha desat la còpia de la llista.</string>
     <string name="d_pl_copy">Tria una llista desada i fes-ne una còpia amb un altre nom. L\'original no canvia.</string>
     <string name="d_pl_copy_row">Fa una còpia d\'aquesta llista.</string>
+    <string name="pl_add_current">Afegeix la cançó actual a una llista</string>
+    <string name="d_pl_add_current">Posa la cançó que sona al final d\'una llista desada, sense desar-la de nou.</string>
+    <string name="d_pl_add_row">Afegeix la cançó que sona a aquesta llista.</string>
+    <string name="pl_added_current">Cançó afegida a la llista.</string>
+    <string name="pl_has_current">La cançó ja és en aquesta llista.</string>
+    <string name="pl_full">La llista ha arribat al nombre màxim de cançons.</string>
+    <string name="pl_add_nothing">Ara no sona cap cançó.</string>
     <string name="perm_blocked">El permís està desactivat per a Halovyn. Obre Configuració, després Permisos, i tria Permet.</string>
     <string name="energy_room">Mantén la música en segon pla</string>
     <string name="d_energy_room">Obre la configuració de bateria de Halovyn. Tria Sense restriccions o treu Halovyn de l\'optimització de bateria perquè el telèfon no aturi la música amb la pantalla apagada.</string>

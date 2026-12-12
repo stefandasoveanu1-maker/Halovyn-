@@ -2370,6 +2370,8 @@ open class MainActivity : Activity() {
     pickPlaylist(PL_RENAME)
 } else if ("menu:plcopy".equals(page)) {
     pickPlaylist(PL_COPY)
+} else if ("menu:pladd".equals(page)) {
+    pickPlaylist(PL_ADD)
 } else if (page.startsWith("track:")) {
     trackMenu(trackAt(page!!))
 } else {
@@ -3198,20 +3200,22 @@ open class MainActivity : Activity() {
             openPage("menu:playlist")
             return
         }
-        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_rename, R.string.pl_copy, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
+        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_add_current, R.string.pl_open, R.string.pl_rename, R.string.pl_copy, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
     if (which == 0) {
         askPlaylistName(null, null, false)
     } else if (which == 1) {
-    pickPlaylist(PL_OPEN)
+    addCurrent()
 } else if (which == 2) {
-    pickPlaylist(PL_RENAME)
+    pickPlaylist(PL_OPEN)
 } else if (which == 3) {
-    pickPlaylist(PL_COPY)
+    pickPlaylist(PL_RENAME)
 } else if (which == 4) {
-    pickPlaylist(PL_DELETE)
+    pickPlaylist(PL_COPY)
 } else if (which == 5) {
-    askExport(null)
+    pickPlaylist(PL_DELETE)
 } else if (which == 6) {
+    askExport(null)
+} else if (which == 7) {
     pickPlaylist(PL_EXPORT)
 } else {
     askImport()
@@ -3466,8 +3470,18 @@ open class MainActivity : Activity() {
         })
         return true
     }
+    // „Adaugă piesa curentă”: fără piesă care cântă (listă goală, serviciu încă nelegat) nu are sens lista
+    // de playlisturi, așa că un mesaj scurt (citit și de TalkBack) spune de ce nu se întâmplă nimic.
+    private fun addCurrent() {
+        var service: PlaybackService? = player
+        if (service == null || service.index() < 0 || service.index() >= service.count()) {
+            Toast.makeText(this, R.string.pl_add_nothing, Toast.LENGTH_SHORT).show()
+            return
+        }
+        pickPlaylist(PL_ADD)
+    }
     private fun pickPlaylist(mode: Int) {
-        var page: String = if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else "menu:pldel"
+        var page: String = if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else if (mode == PL_ADD) "menu:pladd" else "menu:pldel"
         if (!page.equals(pageName())) {
             openPage(page)
             return
@@ -3497,8 +3511,8 @@ open class MainActivity : Activity() {
             return
         }
         var detail: Array<String?> = arrayOfNulls<String>(names.size)
-        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else R.string.d_pl_delete_row))
-        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else R.string.pl_delete), names, detail, { which -> 
+        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else if (mode == PL_ADD) R.string.d_pl_add_row else R.string.d_pl_delete_row))
+        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else if (mode == PL_ADD) R.string.pl_add_current else R.string.pl_delete), names, detail, { which -> 
     var name = names[which]
     var service: PlaybackService = player ?: return@showChoices
     var app: android.content.Context = service
@@ -3508,6 +3522,13 @@ open class MainActivity : Activity() {
         askExport(name)
     } else if (mode == PL_OPEN) {
         service.openPlaylist(name, { added -> Toast.makeText(app, app.getString(R.string.pl_opened, added), Toast.LENGTH_SHORT).show() })
+    } else if (mode == PL_ADD) {
+        // Mesajul vine cu contextul serviciului (limba aleasă), fără să țină fereastra; lista de alegere
+        // rămâne deschisă, ca aceeași piesă să poată fi pusă și în alt playlist.
+        service.addCurrentToPlaylist(name, { result ->
+            var message: Int = if (result == PlaylistAdd.OK) R.string.pl_added_current else if (result == PlaylistAdd.ALREADY) R.string.pl_has_current else if (result == PlaylistAdd.FULL) R.string.pl_full else if (result == PlaylistAdd.NOTHING) R.string.pl_add_nothing else if (result == PlaybackService.SAVE_FAILED) R.string.list_save_failed else R.string.file_failed
+            Toast.makeText(app, message, if (result == PlaylistAdd.OK || result == PlaylistAdd.ALREADY) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
+        })
     } else {
         val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
         service.deletePlaylist(name, { gone ->
@@ -7191,6 +7212,7 @@ open class MainActivity : Activity() {
         private const val EXPORT = 14
         private const val IMPORT = 15
         private const val PL_COPY = 17
+        private const val PL_ADD = 18
         private const val LIBRARY_M3U = 16
         private val COLORS = intArrayOf(0xFFD6D8E0.toInt(), 0xFFC4C6CE.toInt(), 0xFFD6844E.toInt(), 0xFF38BAAE.toInt(), 0xFFCE607A.toInt(), 0xFF608AD6.toInt())
         private val COLOR_NAMES = intArrayOf(R.string.color_silver, R.string.color_mist, R.string.color_amber, R.string.color_teal, R.string.color_rose, R.string.color_blue)

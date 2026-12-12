@@ -706,6 +706,13 @@
     <string name="pl_copied">Ойнату тізімінің көшірмесі сақталды.</string>
     <string name="d_pl_copy">Сақталған ойнату тізімін таңдап, басқа атпен көшірмесін жасаңыз. Түпнұсқа өзгермейді.</string>
     <string name="d_pl_copy_row">Осы ойнату тізімінің көшірмесін жасайды.</string>
+    <string name="pl_add_current">Ағымдағы тректі ойнату тізіміне қосу</string>
+    <string name="d_pl_add_current">Ойнап тұрған тректі сақталған тізімнің соңына, оны қайта сақтамай қосады.</string>
+    <string name="d_pl_add_row">Ойнап тұрған тректі осы тізімге қосады.</string>
+    <string name="pl_added_current">Трек тізімге қосылды.</string>
+    <string name="pl_has_current">Бұл трек осы тізімде бар.</string>
+    <string name="pl_full">Тізім тректердің ең көп санына жетті.</string>
+    <string name="pl_add_nothing">Қазір ештеңе ойнап тұрған жоқ.</string>
     <string name="perm_blocked">Halovyn үшін рұқсат өшірулі. Параметрлерді, содан кейін Рұқсаттарды ашып, Рұқсат беру тармағын таңдаңыз.</string>
     <string name="energy_room">Музыка фонда ойнай берсін</string>
     <string name="d_energy_room">Halovyn үшін батарея параметрлерін ашады. Экран өшкенде телефон музыканы тоқтатпауы үшін «Шектеусіз» таңдаңыз немесе Halovyn-ды батареяны оңтайландырудан шығарыңыз.</string>

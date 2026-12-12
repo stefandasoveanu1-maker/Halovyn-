@@ -705,6 +705,13 @@
     <string name="pl_copied">Kopia av spellistan sparad.</string>
     <string name="d_pl_copy">Välj en sparad spellista och gör en kopia med ett annat namn. Originalet förblir oförändrat.</string>
     <string name="d_pl_copy_row">Gör en kopia av den här spellistan.</string>
+    <string name="pl_add_current">Lägg till aktuellt spår i en spellista</string>
+    <string name="d_pl_add_current">Lägger spåret som spelas sist i en sparad spellista utan att spara den igen.</string>
+    <string name="d_pl_add_row">Lägger till spåret som spelas i den här spellistan.</string>
+    <string name="pl_added_current">Spåret har lagts till i spellistan.</string>
+    <string name="pl_has_current">Spåret finns redan i den här spellistan.</string>
+    <string name="pl_full">Spellistan har nått högsta antalet spår.</string>
+    <string name="pl_add_nothing">Inget spår spelas just nu.</string>
     <string name="wizard_pick">Markera ett språk i listan. Listan är alfabetisk. Du kan ändra det senare från knappen Språk.</string>
     <string name="perm_blocked">Behörigheten är avstängd för Halovyn. Öppna Inställningar, sedan Behörigheter, och välj Tillåt.</string>
     <string name="energy_room">Låt musiken spela i bakgrunden</string>

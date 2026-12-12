@@ -705,6 +705,13 @@
     <string name="pl_copied">Копието на плейлиста е запазено.</string>
     <string name="d_pl_copy">Изберете запазен плейлист и направете копие с друго име. Оригиналът остава същият.</string>
     <string name="d_pl_copy_row">Прави копие на този плейлист.</string>
+    <string name="pl_add_current">Добавяне на текущата песен в плейлист</string>
+    <string name="d_pl_add_current">Добавя песента, която звучи, в края на запазен плейлист, без да го запазвате отново.</string>
+    <string name="d_pl_add_row">Добавя песента, която звучи, в този плейлист.</string>
+    <string name="pl_added_current">Песента е добавена в плейлиста.</string>
+    <string name="pl_has_current">Песента вече е в този плейлист.</string>
+    <string name="pl_full">Плейлистът достигна максималния брой песни.</string>
+    <string name="pl_add_nothing">В момента не звучи песен.</string>
     <string name="wizard_pick">Отбележете един език в списъка. Списъкът е по азбучен ред. Можете да го промените по-късно от бутона Език.</string>
     <string name="perm_blocked">Разрешението за Halovyn е изключено. Отворете Настройки, после Разрешения, и изберете Разрешаване.</string>
     <string name="energy_room">Музиката да свири във фонов режим</string>

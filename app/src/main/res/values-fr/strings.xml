@@ -705,6 +705,13 @@
     <string name="pl_copied">Copie de la liste enregistrée.</string>
     <string name="d_pl_copy">Choisissez une liste enregistrée et faites-en une copie sous un autre nom. L\'originale reste inchangée.</string>
     <string name="d_pl_copy_row">Fait une copie de cette liste.</string>
+    <string name="pl_add_current">Ajouter le titre en cours à une liste</string>
+    <string name="d_pl_add_current">Ajoute le titre en cours à la fin d\'une liste enregistrée, sans l\'enregistrer de nouveau.</string>
+    <string name="d_pl_add_row">Ajoute le titre en cours à cette liste.</string>
+    <string name="pl_added_current">Titre ajouté à la liste.</string>
+    <string name="pl_has_current">Ce titre est déjà dans cette liste.</string>
+    <string name="pl_full">La liste a atteint le nombre maximal de titres.</string>
+    <string name="pl_add_nothing">Aucun titre n\'est en cours de lecture.</string>
     <string name="wizard_pick">Cochez une langue dans la liste. La liste est alphabétique. Vous pourrez le modifier ultérieurement à partir du bouton Langue.</string>
     <string name="perm_blocked">L\'autorisation est désactivée pour Halovyn. Ouvrez Paramètres, puis Autorisations, et choisissez Autoriser.</string>
     <string name="energy_room">Laisser la musique jouer en arrière-plan</string>

@@ -723,6 +723,13 @@
     <string name="pl_copied">Playlist copy saved.</string>
     <string name="d_pl_copy">Pick a saved playlist and make a copy with another name. The original stays the same.</string>
     <string name="d_pl_copy_row">Make a copy of this playlist.</string>
+    <string name="pl_add_current">Add current track to a playlist</string>
+    <string name="d_pl_add_current">Put the playing track at the end of a saved playlist without saving it again.</string>
+    <string name="d_pl_add_row">Add the playing track to this playlist.</string>
+    <string name="pl_added_current">Track added to the playlist.</string>
+    <string name="pl_has_current">The track is already in this playlist.</string>
+    <string name="pl_full">The playlist has reached the maximum number of tracks.</string>
+    <string name="pl_add_nothing">No track is playing right now.</string>
     <string name="crash_title">Halovyn stopped</string>
     <string name="hang_title">Halovyn froze last time</string>
     <string name="hang_body">The app did not respond for a few seconds. Below is where it stopped. Tap Copy or Send and pass it on so it can be fixed.</string>

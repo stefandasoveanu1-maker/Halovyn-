@@ -705,6 +705,13 @@
     <string name="pl_copied">تم حفظ نسخة قائمة التشغيل.</string>
     <string name="d_pl_copy">اختر قائمة تشغيل محفوظة وأنشئ نسخة منها باسم آخر. تبقى الأصلية كما هي.</string>
     <string name="d_pl_copy_row">إنشاء نسخة من قائمة التشغيل هذه.</string>
+    <string name="pl_add_current">إضافة المقطع الحالي إلى قائمة تشغيل</string>
+    <string name="d_pl_add_current">يضع المقطع قيد التشغيل في نهاية قائمة محفوظة دون حفظها من جديد.</string>
+    <string name="d_pl_add_row">يضيف المقطع قيد التشغيل إلى هذه القائمة.</string>
+    <string name="pl_added_current">تمت إضافة المقطع إلى القائمة.</string>
+    <string name="pl_has_current">المقطع موجود بالفعل في هذه القائمة.</string>
+    <string name="pl_full">بلغت القائمة الحد الأقصى لعدد المقاطع.</string>
+    <string name="pl_add_nothing">لا يتم تشغيل أي مقطع الآن.</string>
     <string name="wizard_pick">حدد لغة واحدة في القائمة. القائمة أبجدية. يمكنك تغييره لاحقًا من زر اللغة.</string>
     <string name="perm_blocked">الإذن متوقف لتطبيق Halovyn. افتح الإعدادات، ثم الأذونات، واختر السماح.</string>
     <string name="energy_room">استمرار تشغيل الموسيقى في الخلفية</string>

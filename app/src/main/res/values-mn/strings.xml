@@ -706,6 +706,13 @@
     <string name="pl_copied">Жагсаалтын хуулбарыг хадгаллаа.</string>
     <string name="d_pl_copy">Хадгалсан жагсаалтаа сонгоод өөр нэрээр хуулбар үүсгэнэ үү. Эх хувь нь өөрчлөгдөхгүй.</string>
     <string name="d_pl_copy_row">Энэ жагсаалтын хуулбарыг үүсгэнэ.</string>
+    <string name="pl_add_current">Одоогийн дууг тоглуулах жагсаалтад нэмэх</string>
+    <string name="d_pl_add_current">Тоглож буй дууг хадгалсан жагсаалтын төгсгөлд дахин хадгалахгүйгээр нэмнэ.</string>
+    <string name="d_pl_add_row">Тоглож буй дууг энэ жагсаалтад нэмнэ.</string>
+    <string name="pl_added_current">Дууг жагсаалтад нэмлээ.</string>
+    <string name="pl_has_current">Энэ дуу аль хэдийн жагсаалтад байна.</string>
+    <string name="pl_full">Жагсаалт дууны дээд хэмжээнд хүрсэн.</string>
+    <string name="pl_add_nothing">Одоо ямар ч дуу тоглохгүй байна.</string>
     <string name="perm_blocked">Halovyn-ийн зөвшөөрөл унтраалттай байна. Тохиргоо, дараа нь Зөвшөөрлүүдийг нээж, Зөвшөөрөхийг сонгоно уу.</string>
     <string name="energy_room">Хөгжмийг арын горимд тоглуулах</string>
     <string name="d_energy_room">Halovyn-ийн батерейны тохиргоог нээнэ. Дэлгэц унтарсан үед утас хөгжмийг зогсоохгүйн тулд «Хязгааргүй»-г сонгох эсвэл Halovyn-ийг батерейны оновчлолоос хасна уу.</string>

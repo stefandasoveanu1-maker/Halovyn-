@@ -706,6 +706,13 @@
     <string name="pl_copied">Zerrendaren kopia gorde da.</string>
     <string name="d_pl_copy">Aukeratu gordetako zerrenda bat eta egin kopia beste izen batekin. Jatorrizkoa ez da aldatzen.</string>
     <string name="d_pl_copy_row">Zerrenda honen kopia egiten du.</string>
+    <string name="pl_add_current">Gehitu uneko abestia erreprodukzio-zerrenda bati</string>
+    <string name="d_pl_add_current">Erreproduzitzen ari den abestia gordetako zerrenda baten amaieran jartzen du, berriro gorde gabe.</string>
+    <string name="d_pl_add_row">Erreproduzitzen ari den abestia zerrenda honi gehitzen dio.</string>
+    <string name="pl_added_current">Abestia zerrendara gehitu da.</string>
+    <string name="pl_has_current">Abestia dagoeneko zerrenda honetan dago.</string>
+    <string name="pl_full">Zerrendak abesti kopuru maximoa lortu du.</string>
+    <string name="pl_add_nothing">Ez dago abestirik erreproduzitzen.</string>
     <string name="perm_blocked">Baimena desaktibatuta dago Halovyn-entzat. Ireki Ezarpenak, gero Baimenak, eta aukeratu Baimendu.</string>
     <string name="energy_room">Utzi musika atzeko planoan jotzen</string>
     <string name="d_energy_room">Halovyn-en bateria-ezarpenak irekitzen ditu. Aukeratu Murriztapenik gabe edo kendu Halovyn bateriaren optimizaziotik, telefonoak musika gelditu ez dezan pantaila itzalita dagoenean.</string>

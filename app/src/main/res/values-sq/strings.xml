@@ -706,6 +706,13 @@
     <string name="pl_copied">Kopja e listës u ruajt.</string>
     <string name="d_pl_copy">Zgjidh një listë të ruajtur dhe bëj një kopje me emër tjetër. Origjinali mbetet i njëjtë.</string>
     <string name="d_pl_copy_row">Bën një kopje të kësaj liste.</string>
+    <string name="pl_add_current">Shto këngën aktuale në një listë luajtjeje</string>
+    <string name="d_pl_add_current">Vendos këngën që po luhet në fund të një liste të ruajtur, pa e ruajtur përsëri.</string>
+    <string name="d_pl_add_row">Shton këngën që po luhet në këtë listë.</string>
+    <string name="pl_added_current">Kënga u shtua në listë.</string>
+    <string name="pl_has_current">Kënga është tashmë në këtë listë.</string>
+    <string name="pl_full">Lista ka arritur numrin maksimal të këngëve.</string>
+    <string name="pl_add_nothing">Tani nuk po luhet asnjë këngë.</string>
     <string name="perm_blocked">Leja është e çaktivizuar për Halovyn. Hap Cilësimet, pastaj Lejet, dhe zgjidh Lejo.</string>
     <string name="energy_room">Lëre muzikën të luajë në sfond</string>
     <string name="d_energy_room">Hap cilësimet e baterisë për Halovyn. Zgjidh Pa kufizime ose hiq Halovyn nga optimizimi i baterisë që telefoni të mos e ndalojë muzikën me ekranin të fikur.</string>

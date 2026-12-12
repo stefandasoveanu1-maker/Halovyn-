@@ -705,6 +705,13 @@
     <string name="pl_copied">Copia de la lista guardada.</string>
     <string name="d_pl_copy">Elige una lista guardada y haz una copia con otro nombre. La original no cambia.</string>
     <string name="d_pl_copy_row">Hace una copia de esta lista.</string>
+    <string name="pl_add_current">Añadir la canción actual a una lista</string>
+    <string name="d_pl_add_current">Pone la canción que suena al final de una lista guardada, sin volver a guardarla.</string>
+    <string name="d_pl_add_row">Añade la canción que suena a esta lista.</string>
+    <string name="pl_added_current">Canción añadida a la lista.</string>
+    <string name="pl_has_current">La canción ya está en esta lista.</string>
+    <string name="pl_full">La lista ha alcanzado el número máximo de canciones.</string>
+    <string name="pl_add_nothing">No suena ninguna canción ahora.</string>
     <string name="wizard_pick">Marque un idioma en la lista. La lista es alfabética. Puedes cambiarlo más tarde desde el botón Idioma.</string>
     <string name="perm_blocked">El permiso está desactivado para Halovyn. Abre Ajustes, luego Permisos, y elige Permitir.</string>
     <string name="energy_room">Mantener la música en segundo plano</string>

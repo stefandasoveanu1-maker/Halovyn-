@@ -716,4 +716,7 @@
     <string name="key_next">Naslednja skladba</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Predvajanje</string>
+    <string name="speed_down">Počasneje</string>
+    <string name="speed_up">Hitreje</string>
+    <string name="speed_hold">Pridržite za vrnitev na 1×</string>
 </resources>

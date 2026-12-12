@@ -7,7 +7,8 @@ Ce s-a unit în main se scoate; ideile noi se adaugă la sfârșit. Fără recla
 servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
-- Viteză de redare cu pași mici (0,05×, între 0,5× și 2×), cu tonul păstrat — codul 96.
+- Viteză de redare cu pași mici (0,05×, între 0,5× și 2×), cu tonul păstrat — codul 96 (unită).
+- Butoane rapide „−0,05×” / „+0,05×” lângă viteză, cu revenire la 1× prin apăsare lungă — codul 96.
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
@@ -19,4 +20,4 @@ servicii de internet sau permisiuni sensibile noi.
 - Trecere lină configurabilă la pauză și la reluare (stingere/aprindere în 0–2 s).
 - Ecran „Despre piesă”: format, frecvență, biți, mărime, locul fișierului.
 - Placă rapidă: de verificat întâi pe telefon dacă Android 12+ permite pornirea redării în prim-plan din placă; altfel placa doar deschide aplicația.
-- Butoane rapide „−0,05×” / „+0,05×” lângă viteză, cu revenire la 1× prin apăsare lungă.
+- Viteza piesei și pe ecranul principal (un buton mic cu „1×” care se schimbă prin atingere), nu doar în Setări.

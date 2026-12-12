@@ -3230,12 +3230,15 @@ open class MainActivity : Activity() {
     private fun jumpMs(): Int {
         return prefs!!.getInt("jump", 10) * 1000
     }
-    private fun fillSpinner(row: LinearLayout?, labels: Array<out String?>?, selectedIn: Int, pick: java.util.function.IntConsumer) {
+    private fun fillSpinner(row: LinearLayout?, labels: Array<out String?>?, selectedIn: Int, pick: java.util.function.IntConsumer): Spinner? {
         var selected = selectedIn
         if (row == null || labels == null || labels.size == 0) {
-            return
+            return null
         }
         row.removeAllViews()
+        // Rândul e orizontal în layout, iar lista ia toată lățimea: textul explicativ (d_…) pus după ea
+        // primea lățime 0 și nu se vedea deloc. Vertical, explicația apare sub listă pe orice ecran.
+        row.setOrientation(LinearLayout.VERTICAL)
         var spinner: Spinner = Spinner(this, Spinner.MODE_DROPDOWN)
         // Lista ia mereu lățimea rândului: o lățime fixă (320 dp) ieșea din ecran pe telefoanele mici,
         // în ecranul împărțit și în ferestrele înguste de pe tablete și pliabile, cu săgeata ascunsă.
@@ -3281,6 +3284,7 @@ open class MainActivity : Activity() {
                 spinner.setContentDescription(getString(hint))
             }
         }
+        return spinner
     }
     private fun chainRow(ids: IntArray) {
         var rtl: Boolean = rtlLayout()
@@ -3557,14 +3561,88 @@ open class MainActivity : Activity() {
             labels[i] = SpeedSteps.label(SPEEDS[i], locale)
         }
         var selected: Int = SpeedSteps.nearest(SPEEDS, prefs!!.getFloat("speed", 1f))
-        fillSpinner(findViewById(R.id.speeds), labels, selected, { index -> 
+        val row: LinearLayout? = findViewById(R.id.speeds)
+        val nudges: Array<Button?> = arrayOfNulls<Button>(2)
+        val spinner: Spinner? = fillSpinner(row, labels, selected, { index -> 
     if (index >= 0 && index < SPEEDS.size) {
         prefs!!.edit().putFloat("speed", SPEEDS[index]).apply()
         if (player != null) {
             player!!.setSpeed(SPEEDS[index])
         }
+        paintNudges(nudges, labels, index)
     }
 })
+        if (row == null || spinner == null || spinner.getParent() !== row) {
+            return
+        }
+        // Butoanele „−” și „+” mută viteza cu o treaptă (0,05×) fără să deschidă lista; ținute apăsat,
+        // readuc 1×. Schimbarea trece prin listă (setSelection), deci se salvează și se aplică la fel.
+        var at: Int = row.indexOfChild(spinner)
+        row.removeView(spinner)
+        var line: LinearLayout = LinearLayout(this)
+        line.setOrientation(LinearLayout.HORIZONTAL)
+        line.setGravity(Gravity.CENTER_VERTICAL)
+        line.setLayoutParams(LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        spinner.setLayoutParams(LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        var one: Int = SpeedSteps.nearest(SPEEDS, 1f)
+        for (side in 0 until 2) {
+            var step: Int = if (side == 0) -1 else 1
+            var button: Button = Button(this)
+            button.setId(View.generateViewId())
+            button.setText(if (side == 0) "\u2212" else "+")
+            button.setAllCaps(false)
+            button.setTextSize(22f)
+            button.setTextColor(getColor(R.color.on_surface))
+            button.setBackgroundResource(R.drawable.bg_chip)
+            button.setMinWidth(dp(56))
+            button.setMinimumWidth(dp(56))
+            button.setMinHeight(dp(48))
+            button.setMinimumHeight(dp(48))
+            var params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            params.setMargins(dp(4), 0, dp(4), 0)
+            button.setLayoutParams(params)
+            click(button, { v -> 
+    var now: Int = spinner.getSelectedItemPosition()
+    var next: Int = SpeedSteps.nudge(SPEEDS, now, prefs!!.getFloat("speed", 1f), step)
+    if (next != now) {
+        spinner.setSelection(next)
+    }
+})
+            button.setOnLongClickListener({ v ->
+                if (!isFinishing() && !isDestroyed() && spinner.getSelectedItemPosition() != one) {
+                    spinner.setSelection(one)
+                }
+                true
+            })
+            nudges[side] = button
+        }
+        line.addView(nudges[0])
+        line.addView(spinner)
+        line.addView(nudges[1])
+        row.addView(line, at)
+        paintNudges(nudges, labels, selected)
+        if (Build.VERSION.SDK_INT < 30) {
+            // Regiunea „live” se pune după prima pictare, ca deschiderea Setărilor să nu anunțe nimic.
+            for (button in nudges) {
+                button?.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE)
+            }
+        }
+    }
+    // Starea butoanelor de viteză: „−” se stinge la 0,5×, „+” la 2×, iar TalkBack spune viteza nouă
+    // (pe Android 11+ ca stare a butonului, mai devreme în numele lui, anunțat prin regiunea „live”).
+    private fun paintNudges(nudges: Array<Button?>, labels: Array<String?>, index: Int) {
+        var now: String = if (index >= 0 && index < labels.size) labels[index] ?: "" else ""
+        for (side in 0 until nudges.size) {
+            var button: Button = nudges[side] ?: continue
+            var open: Boolean = if (side == 0) index > 0 else index < SPEEDS.size - 1
+            button.setEnabled(open)
+            button.setAlpha(if (open) 1f else 0.4f)
+            var name: String = getString(if (side == 0) R.string.speed_down else R.string.speed_up)
+            if (Build.VERSION.SDK_INT < 30) {
+                name = name + ", " + now
+            }
+            speak(button, name, now, getString(R.string.speed_hold))
+        }
     }
     private fun buildSleep() {
         // Etichetele vin din resurse (înainte „Off” și „ min” erau scrise în engleză, în toate limbile),

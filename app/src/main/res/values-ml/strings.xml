@@ -716,4 +716,7 @@
     <string name="key_next">അടുത്ത ഗാനം</string>
     <string name="sleep_min">%1$d മിനിറ്റ്</string>
     <string name="key_group">പ്ലേബാക്ക്</string>
+    <string name="speed_down">വേഗം കുറയ്ക്കുക</string>
+    <string name="speed_up">വേഗം കൂട്ടുക</string>
+    <string name="speed_hold">1×-ലേക്ക് മടങ്ങാൻ അമർത്തിപ്പിടിക്കുക</string>
 </resources>

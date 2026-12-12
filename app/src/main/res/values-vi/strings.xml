@@ -716,4 +716,7 @@
     <string name="key_next">Bài tiếp theo</string>
     <string name="sleep_min">%1$d phút</string>
     <string name="key_group">Phát nhạc</string>
+    <string name="speed_down">Chậm hơn</string>
+    <string name="speed_up">Nhanh hơn</string>
+    <string name="speed_hold">Nhấn giữ để trở về 1×</string>
 </resources>

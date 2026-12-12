@@ -716,4 +716,7 @@
     <string name="key_next">Növbəti trek</string>
     <string name="sleep_min">%1$d dəq</string>
     <string name="key_group">Oxutma</string>
+    <string name="speed_down">Daha yavaş</string>
+    <string name="speed_up">Daha sürətli</string>
+    <string name="speed_hold">1×-ə qayıtmaq üçün basıb saxlayın</string>
 </resources>

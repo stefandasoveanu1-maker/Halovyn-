@@ -716,4 +716,7 @@
     <string name="key_next">Ithrekhi elandelayo</string>
     <string name="sleep_min">%1$d imiz</string>
     <string name="key_group">Ukudlala</string>
+    <string name="speed_down">Kancane</string>
+    <string name="speed_up">Ngokushesha</string>
+    <string name="speed_hold">Cindezela futhi ubambe ukuze ubuyele ku-1×</string>
 </resources>

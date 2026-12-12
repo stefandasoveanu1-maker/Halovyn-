@@ -716,5 +716,8 @@
     <string name="d_energy_room">Opens the battery settings for Halovyn. Choose Unrestricted or remove Halovyn from battery optimization so the phone does not stop music with the screen off.</string>
     <string name="menu_failed">The menu couldn\'t open. Please try again.</string>
     <string name="mic_busy">The microphone is in use by another app (a call, voice assistant or recording). Close it and tap Microphone again.</string>
+    <string name="speed_down">Slower</string>
+    <string name="speed_up">Faster</string>
+    <string name="speed_hold">Press and hold to return to 1×</string>
 </resources>
 

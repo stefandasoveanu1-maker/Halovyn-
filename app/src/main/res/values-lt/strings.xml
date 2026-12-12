@@ -716,4 +716,7 @@
     <string name="key_next">Kitas takelis</string>
     <string name="sleep_min">%1$d min.</string>
     <string name="key_group">Atkūrimas</string>
+    <string name="speed_down">Lėčiau</string>
+    <string name="speed_up">Greičiau</string>
+    <string name="speed_hold">Palaikykite, kad grįžtumėte į 1×</string>
 </resources>

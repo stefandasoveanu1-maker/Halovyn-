@@ -716,4 +716,7 @@
     <string name="key_next">Susunod na track</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Pag-playback</string>
+    <string name="speed_down">Mas mabagal</string>
+    <string name="speed_up">Mas mabilis</string>
+    <string name="speed_hold">Pindutin nang matagal para bumalik sa 1×</string>
 </resources>

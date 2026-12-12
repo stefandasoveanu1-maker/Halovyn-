@@ -716,4 +716,7 @@
     <string name="key_next">An chéad rian eile</string>
     <string name="sleep_min">%1$d nóim</string>
     <string name="key_group">Athsheinm</string>
+    <string name="speed_down">Níos moille</string>
+    <string name="speed_up">Níos tapúla</string>
+    <string name="speed_hold">Coinnigh brúite chun filleadh ar 1×</string>
 </resources>

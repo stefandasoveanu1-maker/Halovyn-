@@ -716,4 +716,7 @@
     <string name="key_next">下一首</string>
     <string name="sleep_min">%1$d 分钟</string>
     <string name="key_group">播放</string>
+    <string name="speed_down">更慢</string>
+    <string name="speed_up">更快</string>
+    <string name="speed_hold">长按可恢复为 1×</string>
 </resources>

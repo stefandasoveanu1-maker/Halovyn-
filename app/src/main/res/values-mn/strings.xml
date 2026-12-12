@@ -716,4 +716,7 @@
     <string name="key_next">Дараагийн дуу</string>
     <string name="sleep_min">%1$d мин</string>
     <string name="key_group">Тоглуулах</string>
+    <string name="speed_down">Удаан</string>
+    <string name="speed_up">Хурдан</string>
+    <string name="speed_hold">1× руу буцахын тулд удаан дарна уу</string>
 </resources>

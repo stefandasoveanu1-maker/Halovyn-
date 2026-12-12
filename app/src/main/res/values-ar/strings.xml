@@ -716,4 +716,7 @@
     <string name="key_next">المقطع التالي</string>
     <string name="sleep_min">%1$d دقيقة</string>
     <string name="key_group">التشغيل</string>
+    <string name="speed_down">أبطأ</string>
+    <string name="speed_up">أسرع</string>
+    <string name="speed_hold">اضغط مطولًا للعودة إلى 1×</string>
 </resources>

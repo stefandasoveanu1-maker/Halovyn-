@@ -716,4 +716,7 @@
     <string name="key_next">తదుపరి పాట</string>
     <string name="sleep_min">%1$d నిమి</string>
     <string name="key_group">ప్లేబ్యాక్</string>
+    <string name="speed_down">నెమ్మదిగా</string>
+    <string name="speed_up">వేగంగా</string>
+    <string name="speed_hold">1×కి తిరిగి రావడానికి నొక్కి పట్టుకోండి</string>
 </resources>

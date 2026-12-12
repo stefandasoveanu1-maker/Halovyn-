@@ -716,4 +716,7 @@
     <string name="key_next">Pista seguinte</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Reprodución</string>
+    <string name="speed_down">Máis lento</string>
+    <string name="speed_up">Máis rápido</string>
+    <string name="speed_hold">Mantén premido para volver a 1×</string>
 </resources>

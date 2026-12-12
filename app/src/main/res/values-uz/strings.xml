@@ -716,4 +716,7 @@
     <string name="key_next">Keyingi trek</string>
     <string name="sleep_min">%1$d daq</string>
     <string name="key_group">Ijro</string>
+    <string name="speed_down">Sekinroq</string>
+    <string name="speed_up">Tezroq</string>
+    <string name="speed_hold">1× ga qaytish uchun bosib turing</string>
 </resources>

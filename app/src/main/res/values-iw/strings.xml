@@ -716,4 +716,7 @@
     <string name="key_next">הרצועה הבאה</string>
     <string name="sleep_min">%1$d דק\'</string>
     <string name="key_group">הפעלה</string>
+    <string name="speed_down">לאט יותר</string>
+    <string name="speed_up">מהר יותר</string>
+    <string name="speed_hold">לחיצה ארוכה לחזרה ל־1×</string>
 </resources>

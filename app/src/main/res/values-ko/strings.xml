@@ -716,4 +716,7 @@
     <string name="key_next">다음 곡</string>
     <string name="sleep_min">%1$d분</string>
     <string name="key_group">재생</string>
+    <string name="speed_down">느리게</string>
+    <string name="speed_up">빠르게</string>
+    <string name="speed_hold">길게 누르면 1×로 돌아갑니다</string>
 </resources>

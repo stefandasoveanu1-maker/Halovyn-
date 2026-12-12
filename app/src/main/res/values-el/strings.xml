@@ -716,4 +716,7 @@
     <string name="key_next">Επόμενο κομμάτι</string>
     <string name="sleep_min">%1$d λεπ.</string>
     <string name="key_group">Αναπαραγωγή</string>
+    <string name="speed_down">Πιο αργά</string>
+    <string name="speed_up">Πιο γρήγορα</string>
+    <string name="speed_hold">Πατήστε παρατεταμένα για επιστροφή στο 1×</string>
 </resources>

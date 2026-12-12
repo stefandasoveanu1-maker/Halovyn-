@@ -716,4 +716,7 @@
     <string name="key_next">Sonraki parça</string>
     <string name="sleep_min">%1$d dk</string>
     <string name="key_group">Oynatma</string>
+    <string name="speed_down">Daha yavaş</string>
+    <string name="speed_up">Daha hızlı</string>
+    <string name="speed_hold">1× hızına dönmek için basılı tutun</string>
 </resources>

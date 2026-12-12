@@ -716,4 +716,7 @@
     <string name="key_next">Trac nesaf</string>
     <string name="sleep_min">%1$d mun</string>
     <string name="key_group">Chwarae</string>
+    <string name="speed_down">Arafach</string>
+    <string name="speed_up">Cyflymach</string>
+    <string name="speed_hold">Daliwch i lawr i ddychwelyd i 1×</string>
 </resources>

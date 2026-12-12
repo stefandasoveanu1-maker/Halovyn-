@@ -716,4 +716,7 @@
     <string name="key_next">Volgend nummer</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Afspelen</string>
+    <string name="speed_down">Langzamer</string>
+    <string name="speed_up">Sneller</string>
+    <string name="speed_hold">Ingedrukt houden om terug te gaan naar 1×</string>
 </resources>

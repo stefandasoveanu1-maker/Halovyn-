@@ -716,4 +716,7 @@
     <string name="key_next">Nākamais ieraksts</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Atskaņošana</string>
+    <string name="speed_down">Lēnāk</string>
+    <string name="speed_up">Ātrāk</string>
+    <string name="speed_hold">Turiet nospiestu, lai atgrieztos pie 1×</string>
 </resources>

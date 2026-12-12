@@ -716,4 +716,7 @@
     <string name="key_next">เพลงถัดไป</string>
     <string name="sleep_min">%1$d นาที</string>
     <string name="key_group">การเล่น</string>
+    <string name="speed_down">ช้าลง</string>
+    <string name="speed_up">เร็วขึ้น</string>
+    <string name="speed_hold">กดค้างเพื่อกลับไปที่ 1×</string>
 </resources>

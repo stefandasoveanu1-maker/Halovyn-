@@ -30,6 +30,15 @@ object SpeedStepsTest {
         check(SpeedSteps.safe(0.1f) == 0.5f && SpeedSteps.safe(9f) == 2f, "margini")
         check(steps[SpeedSteps.nearest(steps, 1.07f)] == 1.05f, "cea mai apropiată treaptă")
         check(SpeedSteps.nearest(FloatArray(0), 1f) == 0, "listă goală")
+        // Butoanele „−” / „+”: o treaptă, oprite la margini, fără selecție pleacă de la viteza salvată.
+        val one = SpeedSteps.nearest(steps, 1f)
+        check(steps[SpeedSteps.nudge(steps, one, 1f, 1)] == 1.05f, "+ de la 1×")
+        check(steps[SpeedSteps.nudge(steps, one, 1f, -1)] == 0.95f, "− de la 1×")
+        check(SpeedSteps.nudge(steps, 0, 1f, -1) == 0, "− la 0,5× rămâne")
+        check(SpeedSteps.nudge(steps, steps.size - 1, 1f, 1) == steps.size - 1, "+ la 2× rămâne")
+        check(steps[SpeedSteps.nudge(steps, -1, 1.25f, 1)] == 1.3f, "fără selecție, de la viteza salvată")
+        check(steps[SpeedSteps.nudge(steps, 99, Float.NaN, -1)] == 0.95f, "viteză stricată și poziție greșită")
+        check(SpeedSteps.nudge(FloatArray(0), 0, 1f, 1) == 0, "listă goală la apăsare")
         // Etichete în limba aleasă.
         check(SpeedSteps.label(1f, Locale.forLanguageTag("ro")) == "1×", "1× în română")
         check(SpeedSteps.label(1.5f, Locale.forLanguageTag("ro")) == "1,5×", "1,5× în română")

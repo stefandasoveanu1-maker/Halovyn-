@@ -716,4 +716,7 @@
     <string name="key_next">Következő szám</string>
     <string name="sleep_min">%1$d perc</string>
     <string name="key_group">Lejátszás</string>
+    <string name="speed_down">Lassabban</string>
+    <string name="speed_up">Gyorsabban</string>
+    <string name="speed_hold">Tartsa lenyomva az 1× visszaállításához</string>
 </resources>

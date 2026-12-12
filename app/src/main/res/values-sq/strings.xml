@@ -716,4 +716,7 @@
     <string name="key_next">Pjesa tjetër</string>
     <string name="sleep_min">%1$d min</string>
     <string name="key_group">Luajtja</string>
+    <string name="speed_down">Më ngadalë</string>
+    <string name="speed_up">Më shpejt</string>
+    <string name="speed_hold">Mbaj shtypur për t\'u kthyer në 1×</string>
 </resources>

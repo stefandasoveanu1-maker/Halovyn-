@@ -39,6 +39,19 @@ object SpeedStepsTest {
         check(steps[SpeedSteps.nudge(steps, -1, 1.25f, 1)] == 1.3f, "fără selecție, de la viteza salvată")
         check(steps[SpeedSteps.nudge(steps, 99, Float.NaN, -1)] == 0.95f, "viteză stricată și poziție greșită")
         check(SpeedSteps.nudge(FloatArray(0), 0, 1f, 1) == 0, "listă goală la apăsare")
+        // Butonul de pe ecranul principal: 0,75× → 1× → 1,25× → 1,5× → 2× → 0,75×.
+        check(SpeedSteps.cycle(1f) == 1.25f, "1× → 1,25×")
+        check(SpeedSteps.cycle(1.25f) == 1.5f, "1,25× → 1,5×")
+        check(SpeedSteps.cycle(1.5f) == 2f, "1,5× → 2×")
+        check(SpeedSteps.cycle(2f) == 0.75f, "2× → 0,75×")
+        check(SpeedSteps.cycle(0.75f) == 1f, "0,75× → 1×")
+        check(SpeedSteps.cycle(0.5f) == 0.75f, "0,5× → 0,75×")
+        check(SpeedSteps.cycle(1.1f) == 1.25f, "între trepte, la următoarea")
+        check(SpeedSteps.cycle(1.95f) == 2f, "1,95× → 2×")
+        check(SpeedSteps.cycle(Float.NaN) == 1.25f, "stricată, de la 1×")
+        for (step in steps) {
+            check(SpeedSteps.safe(SpeedSteps.cycle(step)) == SpeedSteps.cycle(step), "în interval de la $step")
+        }
         // Etichete în limba aleasă.
         check(SpeedSteps.label(1f, Locale.forLanguageTag("ro")) == "1×", "1× în română")
         check(SpeedSteps.label(1.5f, Locale.forLanguageTag("ro")) == "1,5×", "1,5× în română")

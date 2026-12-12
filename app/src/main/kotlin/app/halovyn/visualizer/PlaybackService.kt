@@ -1096,10 +1096,14 @@ class PlaybackService : Service() {
                         syncQuiet(out)
                 }
                 if (!tmp.renameTo(file)) {
+                    // Ca la lista de redare: și scrierea de rezervă ajunge pe disc înainte de ștergerea copiei.
                     java.io.FileOutputStream(file, false).use { out ->
                             out.write(raw)
+                            syncQuiet(out)
                     }
-                    tmp.delete()
+                    if (tmp.exists() && !tmp.delete()) {
+                        tmp.deleteOnExit()
+                    }
                 }
             } catch (ignored: Exception) {
                 try {

@@ -361,12 +361,25 @@
                     android:maxLines="2"
                     android:minHeight="48dp"
                     android:nextFocusLeft="@id/shuffle"
+                    android:nextFocusRight="@id/speed_chip"
                     android:nextFocusUp="@id/next"
                     android:nextFocusDown="@id/mode_rings"
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:text="@string/repeat_off"
                     android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/speed_chip"
+                    style="@style/TextControl"
+                    android:minWidth="64dp"
+                    android:minHeight="48dp"
+                    android:maxLines="1"
+                    android:nextFocusLeft="@id/repeat"
+                    android:nextFocusUp="@id/next"
+                    android:nextFocusDown="@id/mode_rings"
+                    android:contentDescription="@string/speed"
+                    android:text="1×" />
             </LinearLayout>
 
             <LinearLayout

@@ -626,7 +626,7 @@ class PlaybackService : Service() {
         try {
             this.volume = this.prefs!!.getFloat("volume", 1.0f)
             this.balance = this.prefs!!.getInt("balance", 0)
-            this.speed = this.prefs!!.getFloat("speed", 1.0f)
+            this.speed = SpeedSteps.safe(this.prefs!!.getFloat("speed", 1.0f))
             this.sensitivity = this.prefs!!.getFloat("sens", 1.15f)
             this.shuffle = this.prefs!!.getBoolean("shuffle", false)
             this.repeat = this.prefs!!.getInt("repeat", 0)
@@ -3336,7 +3336,7 @@ class PlaybackService : Service() {
         return "vol:" + (rank).toString()
     }
     fun setSpeed(value: Float) {
-        this.speed = value
+        this.speed = SpeedSteps.safe(value)
         this.prefs!!.edit().putFloat("speed", this.speed).apply()
         this.applySpeed()
     }

@@ -3546,19 +3546,23 @@ open class MainActivity : Activity() {
         }
     }
     private fun buildSpeeds() {
-        var current: Float = prefs!!.getFloat("speed", 1f)
-        var labels: Array<String?> = arrayOfNulls<String>(SPEEDS.size)
-        var selected: Int = 1
-        for (i in 0 until SPEEDS.size) {
-            labels[i] = if (SPEEDS[i] == 1f) "1×" else (SPEEDS[i]).toString() + "×"
-            if (SPEEDS[i] == current) {
-                selected = i
-            }
+        // Trepte de 0,05× între 0,5× și 2×, cu eticheta în limba aleasă („1,25×” în română, „1.25×” în engleză).
+        var locale: Locale? = try {
+            getResources().getConfiguration().getLocales().get(0)
+        } catch (ignored: RuntimeException) {
+            null
         }
+        var labels: Array<String?> = arrayOfNulls<String>(SPEEDS.size)
+        for (i in 0 until SPEEDS.size) {
+            labels[i] = SpeedSteps.label(SPEEDS[i], locale)
+        }
+        var selected: Int = SpeedSteps.nearest(SPEEDS, prefs!!.getFloat("speed", 1f))
         fillSpinner(findViewById(R.id.speeds), labels, selected, { index -> 
-    prefs!!.edit().putFloat("speed", SPEEDS[index]).apply()
-    if (player != null) {
-        player!!.setSpeed(SPEEDS[index])
+    if (index >= 0 && index < SPEEDS.size) {
+        prefs!!.edit().putFloat("speed", SPEEDS[index]).apply()
+        if (player != null) {
+            player!!.setSpeed(SPEEDS[index])
+        }
     }
 })
     }
@@ -6675,7 +6679,7 @@ open class MainActivity : Activity() {
         private val COLOR_NAMES = intArrayOf(R.string.color_silver, R.string.color_mist, R.string.color_amber, R.string.color_teal, R.string.color_rose, R.string.color_blue)
         private val PRESETS = arrayOf("flat", "pop", "rock", "jazz", "dance", "vocal", "classic", "bass", "treble")
         private val PRESET_NAMES = intArrayOf(R.string.preset_flat, R.string.preset_pop, R.string.preset_rock, R.string.preset_jazz, R.string.preset_dance, R.string.preset_vocal, R.string.preset_classic, R.string.preset_bass, R.string.preset_treble)
-        private val SPEEDS = floatArrayOf(0.75f, 1f, 1.25f, 1.5f)
+        private val SPEEDS: FloatArray = SpeedSteps.all()
         private val SLEEPS = intArrayOf(0, 15, 30, 45, 60)
         private const val USB_GRANT = "app.halovyn.visualizer.USB_GRANT"
         @JvmStatic private fun one(ratio: Double): String {

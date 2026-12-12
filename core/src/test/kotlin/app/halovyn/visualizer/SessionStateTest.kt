@@ -450,6 +450,7 @@ object SessionStateTest {
         EndOnceTest.main(args)
         SeekSpotTest.main(args)
         PickNextTest.main(args)
+        SpeedStepsTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

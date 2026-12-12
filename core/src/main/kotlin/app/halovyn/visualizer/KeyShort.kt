@@ -14,9 +14,9 @@ package app.halovyn.visualizer
  * - \: viteza normală (1×), o singură dată la o apăsare.
  * - T: temporizatorul de oprire trece prin 15 / 30 / 60 de minute și oprit (o singură dată la o
  *   apăsare; ținută apăsată nu sare prin toate treptele).
+ *   Contează tasta fizică, nu litera: pe tastatura românească aceleași taste scriu „ă”, „î” și „â”.
  * - M: pune sau scoate steluța (favorita) piesei curente (o singură dată la o apăsare; ținută
  *   apăsată nu o pune și o scoate de zeci de ori pe secundă).
- *   Contează tasta fizică, nu litera: pe tastatura românească aceleași taste scriu „ă”, „î” și „â”.
  *
  * Săgețile simple rămân pentru mutarea între butoane. Valorile sunt cele din android.view.KeyEvent.
  */

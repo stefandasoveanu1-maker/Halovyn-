@@ -208,6 +208,9 @@
     <string name="pl_delete">Eliminar lista de reproducción</string>
     <string name="pl_export">Exportar lista (.m3u)</string>
     <string name="pl_export_one">Exportar una lista (.m3u)</string>
+    <string name="pl_rename">Cambiar el nombre de una lista</string>
+    <string name="pl_renamed">Lista renombrada.</string>
+    <string name="pl_name_taken">Ya existe una lista con este nombre.</string>
     <string name="pl_import">Importar lista (.m3u)</string>
     <string name="pl_name">Nombre</string>
     <string name="pl_saved">Lista de reproducción guardada</string>
@@ -696,6 +699,8 @@
     <string name="d_pl_open_row">Agrega las pistas de esta lista a la cola.</string>
     <string name="d_pl_delete_row">Elimina esta lista. Las canciones se quedan en el teléfono.</string>
     <string name="d_pl_export_row">Guarda esta lista en un archivo .m3u.</string>
+    <string name="d_pl_rename">Elige una lista guardada y ponle un nombre nuevo. Las canciones no cambian.</string>
+    <string name="d_pl_rename_row">Cambia el nombre de esta lista.</string>
     <string name="wizard_pick">Marque un idioma en la lista. La lista es alfabética. Puedes cambiarlo más tarde desde el botón Idioma.</string>
     <string name="perm_blocked">El permiso está desactivado para Halovyn. Abre Ajustes, luego Permisos, y elige Permitir.</string>
     <string name="energy_room">Mantener la música en segundo plano</string>

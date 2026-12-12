@@ -208,6 +208,9 @@
     <string name="pl_delete">Elimina playlist</string>
     <string name="pl_export">Esporta elenco (.m3u)</string>
     <string name="pl_export_one">Esporta una playlist (.m3u)</string>
+    <string name="pl_rename">Rinomina una playlist</string>
+    <string name="pl_renamed">Playlist rinominata.</string>
+    <string name="pl_name_taken">Esiste già una playlist con questo nome.</string>
     <string name="pl_import">Importa playlist (.m3u)</string>
     <string name="pl_name">Nome</string>
     <string name="pl_saved">Playlist salvata</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Aggiunge le tracce da questo elenco alla coda.</string>
     <string name="d_pl_delete_row">Elimina questo elenco. Le canzoni restano sul telefono.</string>
     <string name="d_pl_export_row">Salva questa playlist in un file .m3u.</string>
+    <string name="d_pl_rename">Scegli una playlist salvata e dalle un nuovo nome. I brani restano gli stessi.</string>
+    <string name="d_pl_rename_row">Cambia il nome di questa playlist.</string>
     <string name="perm_blocked">L\'autorizzazione è disattivata per Halovyn. Apri Impostazioni, poi Autorizzazioni, e scegli Consenti.</string>
     <string name="energy_room">Continua la musica in background</string>
     <string name="d_energy_room">Apre le impostazioni della batteria di Halovyn. Scegli Senza restrizioni o togli Halovyn dall\'ottimizzazione della batteria, così il telefono non ferma la musica a schermo spento.</string>

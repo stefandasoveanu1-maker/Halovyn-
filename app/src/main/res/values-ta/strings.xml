@@ -208,6 +208,9 @@
     <string name="pl_delete">பிளேலிஸ்ட்டை நீக்கு</string>
     <string name="pl_export">பட்டியலை ஏற்றுமதி செய் (.m3u)</string>
     <string name="pl_export_one">பிளேலிஸ்ட்டை ஏற்றுமதி செய் (.m3u)</string>
+    <string name="pl_rename">பிளேலிஸ்ட்டின் பெயரை மாற்று</string>
+    <string name="pl_renamed">பிளேலிஸ்ட்டின் பெயர் மாற்றப்பட்டது.</string>
+    <string name="pl_name_taken">இந்தப் பெயரில் பிளேலிஸ்ட் ஏற்கெனவே உள்ளது.</string>
     <string name="pl_import">பிளேலிஸ்ட்டை இறக்குமதி செய் (.m3u)</string>
     <string name="pl_name">பெயர்</string>
     <string name="pl_saved">பிளேலிஸ்ட் சேமிக்கப்பட்டது</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">இந்த பட்டியலில் இருந்து ட்ராக்குகளை வரிசையில் சேர்க்கிறது.</string>
     <string name="d_pl_delete_row">இந்தப் பட்டியலை நீக்குகிறது. பாடல்கள் போனில் இருக்கும்.</string>
     <string name="d_pl_export_row">இந்தப் பிளேலிஸ்ட்டை .m3u கோப்பில் சேமிக்கிறது.</string>
+    <string name="d_pl_rename">சேமித்த பிளேலிஸ்ட்டைத் தேர்ந்தெடுத்து புதிய பெயர் கொடுக்கவும். பாடல்கள் அப்படியே இருக்கும்.</string>
+    <string name="d_pl_rename_row">இந்த பிளேலிஸ்ட்டின் பெயரை மாற்று.</string>
     <string name="perm_blocked">Halovyn-க்கான அனுமதி முடக்கப்பட்டுள்ளது. அமைப்புகளைத் திறந்து, பிறகு அனுமதிகள், அனுமதி என்பதைத் தேர்வுசெய்யவும்.</string>
     <string name="energy_room">பின்னணியில் இசை தொடரட்டும்</string>
     <string name="d_energy_room">Halovyn-க்கான பேட்டரி அமைப்புகளைத் திறக்கும். திரை அணைந்ததும் மொபைல் இசையை நிறுத்தாமல் இருக்க கட்டுப்பாடற்றது என்பதைத் தேர்ந்தெடுக்கவும் அல்லது Halovyn-ஐ பேட்டரி மேம்படுத்தலில் இருந்து நீக்கவும்.</string>

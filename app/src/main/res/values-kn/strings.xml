@@ -208,6 +208,9 @@
     <string name="pl_delete">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಅಳಿಸಿ</string>
     <string name="pl_export">ಪಟ್ಟಿ ರಫ್ತು ಮಾಡಿ (.m3u)</string>
     <string name="pl_export_one">ಪ್ಲೇಲಿಸ್ಟ್ ರಫ್ತು ಮಾಡಿ (.m3u)</string>
+    <string name="pl_rename">ಪ್ಲೇಲಿಸ್ಟ್ ಮರುಹೆಸರಿಸಿ</string>
+    <string name="pl_renamed">ಪ್ಲೇಲಿಸ್ಟ್ ಮರುಹೆಸರಿಸಲಾಗಿದೆ.</string>
+    <string name="pl_name_taken">ಈ ಹೆಸರಿನ ಪ್ಲೇಲಿಸ್ಟ್ ಈಗಾಗಲೇ ಇದೆ.</string>
     <string name="pl_import">ಪ್ಲೇಲಿಸ್ಟ್ ಆಮದು ಮಾಡಿ (.m3u)</string>
     <string name="pl_name">ಹೆಸರು</string>
     <string name="pl_saved">ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲಾಗಿದೆ</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">ಈ ಪಟ್ಟಿಯಿಂದ ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಕ್ಯೂಗೆ ಸೇರಿಸುತ್ತದೆ.</string>
     <string name="d_pl_delete_row">ಈ ಪಟ್ಟಿಯನ್ನು ಅಳಿಸುತ್ತದೆ. ಹಾಡುಗಳು ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</string>
     <string name="d_pl_export_row">ಈ ಪ್ಲೇಲಿಸ್ಟ್ ಅನ್ನು .m3u ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸುತ್ತದೆ.</string>
+    <string name="d_pl_rename">ಉಳಿಸಿದ ಪ್ಲೇಲಿಸ್ಟ್ ಆರಿಸಿ ಹೊಸ ಹೆಸರು ನೀಡಿ. ಹಾಡುಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.</string>
+    <string name="d_pl_rename_row">ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ನ ಹೆಸರು ಬದಲಿಸಿ.</string>
     <string name="perm_blocked">Halovyn ಗೆ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ, ನಂತರ ಅನುಮತಿಗಳು, ಮತ್ತು ಅನುಮತಿಸಿ ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="energy_room">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸಂಗೀತ ಮುಂದುವರಿಯಲಿ</string>
     <string name="d_energy_room">Halovyn ಗಾಗಿ ಬ್ಯಾಟರಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ. ಸ್ಕ್ರೀನ್ ಆಫ್ ಆದಾಗ ಫೋನ್ ಸಂಗೀತ ನಿಲ್ಲಿಸದಂತೆ ನಿರ್ಬಂಧವಿಲ್ಲ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ Halovyn ಅನ್ನು ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿ.</string>

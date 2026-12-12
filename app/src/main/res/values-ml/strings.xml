@@ -208,6 +208,9 @@
     <string name="pl_delete">പ്ലേലിസ്റ്റ് ഇല്ലാതാക്കുക</string>
     <string name="pl_export">ലിസ്റ്റ് എക്‌സ്‌പോർട്ട് ചെയ്യുക (.m3u)</string>
     <string name="pl_export_one">പ്ലേലിസ്റ്റ് എക്സ്പോർട്ട് ചെയ്യുക (.m3u)</string>
+    <string name="pl_rename">പ്ലേലിസ്റ്റിന്റെ പേര് മാറ്റുക</string>
+    <string name="pl_renamed">പ്ലേലിസ്റ്റിന്റെ പേര് മാറ്റി.</string>
+    <string name="pl_name_taken">ഈ പേരിൽ ഒരു പ്ലേലിസ്റ്റ് ഇതിനകം ഉണ്ട്.</string>
     <string name="pl_import">പ്ലേലിസ്റ്റ് ഇമ്പോർട്ട് ചെയ്യുക (.m3u)</string>
     <string name="pl_name">പേര്</string>
     <string name="pl_saved">പ്ലേലിസ്റ്റ് സംരക്ഷിച്ചു</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">ഈ ലിസ്റ്റിൽ നിന്നുള്ള ട്രാക്കുകൾ ക്യൂവിലേക്ക് ചേർക്കുന്നു.</string>
     <string name="d_pl_delete_row">ഈ ലിസ്റ്റ് ഇല്ലാതാക്കുന്നു. പാട്ടുകൾ ഫോണിൽ തങ്ങി നിൽക്കുന്നു.</string>
     <string name="d_pl_export_row">ഈ പ്ലേലിസ്റ്റ് ഒരു .m3u ഫയലിൽ സംരക്ഷിക്കുന്നു.</string>
+    <string name="d_pl_rename">സംരക്ഷിച്ച പ്ലേലിസ്റ്റ് തിരഞ്ഞെടുത്ത് പുതിയ പേര് നൽകുക. പാട്ടുകൾ അതേപടി തുടരും.</string>
+    <string name="d_pl_rename_row">ഈ പ്ലേലിസ്റ്റിന്റെ പേര് മാറ്റുക.</string>
     <string name="perm_blocked">Halovyn-നുള്ള അനുമതി ഓഫാണ്. ക്രമീകരണം തുറക്കുക, തുടർന്ന് അനുമതികൾ, അനുവദിക്കുക തിരഞ്ഞെടുക്കുക.</string>
     <string name="energy_room">പശ്ചാത്തലത്തിൽ സംഗീതം തുടരട്ടെ</string>
     <string name="d_energy_room">Halovyn-ന്റെ ബാറ്ററി ക്രമീകരണം തുറക്കുന്നു. സ്ക്രീൻ ഓഫായാൽ ഫോൺ സംഗീതം നിർത്താതിരിക്കാൻ നിയന്ത്രണമില്ല തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ Halovyn-നെ ബാറ്ററി ഒപ്റ്റിമൈസേഷനിൽ നിന്ന് നീക്കുക.</string>

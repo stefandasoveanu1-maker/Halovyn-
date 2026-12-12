@@ -208,6 +208,9 @@
     <string name="pl_delete">အစီအစဉ်ကို ဖျက်ပါ။</string>
     <string name="pl_export">စာရင်းကို ထုတ်ယူရန် (.m3u)</string>
     <string name="pl_export_one">ဖွင့်စာရင်းကို ထုတ်ယူရန် (.m3u)</string>
+    <string name="pl_rename">ဖွင့်စာရင်းကို အမည်ပြောင်းရန်</string>
+    <string name="pl_renamed">ဖွင့်စာရင်းကို အမည်ပြောင်းပြီးပါပြီ။</string>
+    <string name="pl_name_taken">ဤအမည်ဖြင့် ဖွင့်စာရင်း ရှိပြီးသားဖြစ်သည်။</string>
     <string name="pl_import">ဖွင့်စာရင်း သွင်းရန် (.m3u)</string>
     <string name="pl_name">နာမည်</string>
     <string name="pl_saved">အစီအစဉ်ကို သိမ်းဆည်းပြီးပါပြီ။</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">ဤစာရင်းမှ သီချင်းများကို တန်းစီရန် ပေါင်းထည့်သည်။</string>
     <string name="d_pl_delete_row">ဤစာရင်းကို ဖျက်သည်။ သီချင်းတွေက ဖုန်းထဲမှာ ရှိနေတယ်။</string>
     <string name="d_pl_export_row">ဤဖွင့်စာရင်းကို .m3u ဖိုင်တွင် သိမ်းသည်။</string>
+    <string name="d_pl_rename">သိမ်းထားသော ဖွင့်စာရင်းကို ရွေးပြီး အမည်အသစ်ပေးပါ။ သီချင်းများ မပြောင်းပါ။</string>
+    <string name="d_pl_rename_row">ဤဖွင့်စာရင်း၏ အမည်ကို ပြောင်းရန်။</string>
     <string name="perm_blocked">Halovyn အတွက် ခွင့်ပြုချက် ပိတ်ထားသည်။ ဆက်တင်များ၊ ထို့နောက် ခွင့်ပြုချက်များကို ဖွင့်ပြီး ခွင့်ပြုရန် ကို ရွေးပါ။</string>
     <string name="energy_room">နောက်ခံတွင် တေးဂီတ ဆက်ဖွင့်ပါ</string>
     <string name="d_energy_room">Halovyn အတွက် ဘက်ထရီဆက်တင်များကို ဖွင့်သည်။ မျက်နှာပြင်ပိတ်ထားစဉ် ဖုန်းက တေးဂီတကို မရပ်စေရန် ကန့်သတ်ချက်မရှိ ကို ရွေးပါ သို့မဟုတ် Halovyn ကို ဘက်ထရီ အကောင်းဆုံးပြင်ဆင်ခြင်းမှ ဖယ်ပါ။</string>

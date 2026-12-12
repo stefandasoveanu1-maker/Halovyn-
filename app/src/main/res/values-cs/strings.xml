@@ -208,6 +208,9 @@
     <string name="pl_delete">Smazat seznam skladeb</string>
     <string name="pl_export">Exportovat seznam (.m3u)</string>
     <string name="pl_export_one">Exportovat playlist (.m3u)</string>
+    <string name="pl_rename">Přejmenovat playlist</string>
+    <string name="pl_renamed">Playlist přejmenován.</string>
+    <string name="pl_name_taken">Playlist s tímto názvem už existuje.</string>
     <string name="pl_import">Importovat playlist (.m3u)</string>
     <string name="pl_name">Jméno</string>
     <string name="pl_saved">Playlist uložen</string>
@@ -696,6 +699,8 @@
     <string name="d_pl_open_row">Přidá skladby z tohoto seznamu do fronty.</string>
     <string name="d_pl_delete_row">Smaže tento seznam. Písničky zůstávají v telefonu.</string>
     <string name="d_pl_export_row">Uloží tento playlist do souboru .m3u.</string>
+    <string name="d_pl_rename">Vyberte uložený playlist a dejte mu nový název. Skladby zůstanou stejné.</string>
+    <string name="d_pl_rename_row">Změnit název tohoto playlistu.</string>
     <string name="wizard_pick">Zaškrtněte jeden jazyk v seznamu. Seznam je abecední. Můžete jej později změnit pomocí tlačítka Jazyk.</string>
     <string name="perm_blocked">Oprávnění je pro Halovyn vypnuté. Otevřete Nastavení, potom Oprávnění, a zvolte Povolit.</string>
     <string name="energy_room">Nechat hudbu hrát na pozadí</string>

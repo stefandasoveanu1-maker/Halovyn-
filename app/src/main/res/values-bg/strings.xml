@@ -208,6 +208,9 @@
     <string name="pl_delete">Изтриване на плейлист</string>
     <string name="pl_export">Експортиране на списъка (.m3u)</string>
     <string name="pl_export_one">Експортиране на плейлист (.m3u)</string>
+    <string name="pl_rename">Преименуване на плейлист</string>
+    <string name="pl_renamed">Плейлистът е преименуван.</string>
+    <string name="pl_name_taken">Вече има плейлист с това име.</string>
     <string name="pl_import">Импортиране на плейлист (.m3u)</string>
     <string name="pl_name">Име</string>
     <string name="pl_saved">Плейлистът е запазен</string>
@@ -696,6 +699,8 @@
     <string name="d_pl_open_row">Добавя песните от този списък към опашката.</string>
     <string name="d_pl_delete_row">Изтрива този списък. Песните остават на телефона.</string>
     <string name="d_pl_export_row">Записва този плейлист във файл .m3u.</string>
+    <string name="d_pl_rename">Изберете запазен плейлист и му дайте ново име. Песните остават същите.</string>
+    <string name="d_pl_rename_row">Промяна на името на този плейлист.</string>
     <string name="wizard_pick">Отбележете един език в списъка. Списъкът е по азбучен ред. Можете да го промените по-късно от бутона Език.</string>
     <string name="perm_blocked">Разрешението за Halovyn е изключено. Отворете Настройки, после Разрешения, и изберете Разрешаване.</string>
     <string name="energy_room">Музиката да свири във фонов режим</string>

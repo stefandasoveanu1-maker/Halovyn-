@@ -208,6 +208,9 @@
     <string name="pl_delete">પ્લેલિસ્ટ કાઢી નાખો</string>
     <string name="pl_export">સૂચિ નિકાસ કરો (.m3u)</string>
     <string name="pl_export_one">પ્લેલિસ્ટ નિકાસ કરો (.m3u)</string>
+    <string name="pl_rename">પ્લેલિસ્ટનું નામ બદલો</string>
+    <string name="pl_renamed">પ્લેલિસ્ટનું નામ બદલાયું.</string>
+    <string name="pl_name_taken">આ નામની પ્લેલિસ્ટ પહેલેથી છે.</string>
     <string name="pl_import">પ્લેલિસ્ટ આયાત કરો (.m3u)</string>
     <string name="pl_name">નામ</string>
     <string name="pl_saved">પ્લેલિસ્ટ સાચવ્યું</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">આ સૂચિમાંથી ટ્રેકને કતારમાં ઉમેરે છે.</string>
     <string name="d_pl_delete_row">આ સૂચિ કાઢી નાખે છે. ગીતો ફોન પર જ રહે છે.</string>
     <string name="d_pl_export_row">આ પ્લેલિસ્ટને .m3u ફાઇલમાં સાચવે છે.</string>
+    <string name="d_pl_rename">સાચવેલી પ્લેલિસ્ટ પસંદ કરો અને તેને નવું નામ આપો. ગીતો એ જ રહેશે.</string>
+    <string name="d_pl_rename_row">આ પ્લેલિસ્ટનું નામ બદલો.</string>
     <string name="perm_blocked">Halovyn માટે પરવાનગી બંધ છે. સેટિંગ્સ ખોલો, પછી પરવાનગીઓ, અને મંજૂરી આપો પસંદ કરો.</string>
     <string name="energy_room">બેકગ્રાઉન્ડમાં સંગીત ચાલુ રાખો</string>
     <string name="d_energy_room">Halovyn માટે બૅટરી સેટિંગ ખોલે છે. સ્ક્રીન બંધ હોય ત્યારે ફોન સંગીત બંધ ન કરે તે માટે પ્રતિબંધ વિના પસંદ કરો અથવા Halovyn ને બૅટરી ઑપ્ટિમાઇઝેશનમાંથી દૂર કરો.</string>

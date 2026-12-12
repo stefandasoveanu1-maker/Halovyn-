@@ -452,6 +452,7 @@ object SessionStateTest {
         SeekSpotTest.main(args)
         PickNextTest.main(args)
         SpeedStepsTest.main(args)
+        PlaylistRenameTest.main(args)
         OrderUndoTest.main(args)
         System.out.println("sesiune ok")
     }

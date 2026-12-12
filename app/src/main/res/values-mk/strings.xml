@@ -208,6 +208,9 @@
     <string name="pl_delete">Избришете ја плејлистата</string>
     <string name="pl_export">Извези список (.m3u)</string>
     <string name="pl_export_one">Извези плејлиста (.m3u)</string>
+    <string name="pl_rename">Преименувај плејлиста</string>
+    <string name="pl_renamed">Плејлистата е преименувана.</string>
+    <string name="pl_name_taken">Веќе постои плејлиста со ова име.</string>
     <string name="pl_import">Увези плејлиста (.m3u)</string>
     <string name="pl_name">Име</string>
     <string name="pl_saved">Плејлистата е зачувана</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Ги додава песните од оваа листа во редот.</string>
     <string name="d_pl_delete_row">Ја брише оваа листа. Песните остануваат на телефон.</string>
     <string name="d_pl_export_row">Ја зачувува оваа плејлиста во датотека .m3u.</string>
+    <string name="d_pl_rename">Избери зачувана плејлиста и дај ѝ ново име. Песните остануваат исти.</string>
+    <string name="d_pl_rename_row">Смени го името на оваа плејлиста.</string>
     <string name="perm_blocked">Дозволата е исклучена за Halovyn. Отворете Поставки, потоа Дозволи, и изберете Дозволи.</string>
     <string name="energy_room">Музиката да свири во заднина</string>
     <string name="d_energy_room">Ги отвора поставките за батерија за Halovyn. Изберете „Без ограничување“ или извадете го Halovyn од оптимизацијата на батеријата, за телефонот да не ја запре музиката при исклучен екран.</string>

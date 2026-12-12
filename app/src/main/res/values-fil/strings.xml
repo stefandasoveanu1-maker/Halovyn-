@@ -208,6 +208,9 @@
     <string name="pl_delete">Tanggalin ang playlist</string>
     <string name="pl_export">I-export ang listahan (.m3u)</string>
     <string name="pl_export_one">I-export ang isang playlist (.m3u)</string>
+    <string name="pl_rename">Palitan ang pangalan ng playlist</string>
+    <string name="pl_renamed">Napalitan ang pangalan ng playlist.</string>
+    <string name="pl_name_taken">May playlist na sa pangalang ito.</string>
     <string name="pl_import">Mag-import ng playlist (.m3u)</string>
     <string name="pl_name">Pangalan</string>
     <string name="pl_saved">Na-save ang playlist</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Idinaragdag ang mga track mula sa listahang ito sa pila.</string>
     <string name="d_pl_delete_row">Tinatanggal ang listahang ito. Ang mga kanta ay nananatili sa telepono.</string>
     <string name="d_pl_export_row">Sine-save ang playlist na ito sa isang .m3u file.</string>
+    <string name="d_pl_rename">Pumili ng naka-save na playlist at bigyan ito ng bagong pangalan. Hindi nagbabago ang mga track.</string>
+    <string name="d_pl_rename_row">Palitan ang pangalan ng playlist na ito.</string>
     <string name="perm_blocked">Naka-off ang pahintulot para sa Halovyn. Buksan ang Mga Setting, pagkatapos ang Mga Pahintulot, at piliin ang Payagan.</string>
     <string name="energy_room">Hayaang tumugtog ang musika sa background</string>
     <string name="d_energy_room">Binubuksan ang mga setting ng baterya para sa Halovyn. Piliin ang Walang paghihigpit o alisin ang Halovyn sa battery optimization para hindi ihinto ng telepono ang musika kapag nakapatay ang screen.</string>

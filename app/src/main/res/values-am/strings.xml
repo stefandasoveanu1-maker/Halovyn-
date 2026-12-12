@@ -208,6 +208,9 @@
     <string name="pl_delete">አጫዋች ዝርዝር ሰርዝ</string>
     <string name="pl_export">ዝርዝር ላክ (.m3u)</string>
     <string name="pl_export_one">አጫዋች ዝርዝር ላክ (.m3u)</string>
+    <string name="pl_rename">አጫዋች ዝርዝርን እንደገና ሰይም</string>
+    <string name="pl_renamed">አጫዋች ዝርዝሩ እንደገና ተሰይሟል።</string>
+    <string name="pl_name_taken">በዚህ ስም አጫዋች ዝርዝር አስቀድሞ አለ።</string>
     <string name="pl_import">የአጫዋች ዝርዝር አስገባ (.m3u)</string>
     <string name="pl_name">ስም</string>
     <string name="pl_saved">አጫዋች ዝርዝር ተቀምጧል</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">ትራኮቹን ከዚህ ዝርዝር ወደ ወረፋ ያክላል።</string>
     <string name="d_pl_delete_row">ይህን ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
     <string name="d_pl_export_row">ይህን አጫዋች ዝርዝር በ.m3u ፋይል ያስቀምጣል።</string>
+    <string name="d_pl_rename">የተቀመጠ አጫዋች ዝርዝር ምረጥና አዲስ ስም ስጠው። ዘፈኖቹ አይቀየሩም።</string>
+    <string name="d_pl_rename_row">የዚህን አጫዋች ዝርዝር ስም ቀይር።</string>
     <string name="perm_blocked">ፈቃዱ ለHalovyn ጠፍቷል። ቅንብሮችን ይክፈቱ፣ ከዚያ ፈቃዶችን፣ እና ፍቀድን ይምረጡ።</string>
     <string name="energy_room">ሙዚቃ ከበስተጀርባ እንዲጫወት ፍቀድ</string>
     <string name="d_energy_room">የHalovyn የባትሪ ቅንብሮችን ይከፍታል። ማያ ገጹ ሲጠፋ ስልኩ ሙዚቃን እንዳያቆም ያልተገደበ ይምረጡ ወይም Halovynን ከባትሪ ማትባት ያስወግዱ።</string>

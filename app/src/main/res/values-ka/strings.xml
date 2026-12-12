@@ -208,6 +208,9 @@
     <string name="pl_delete">დასაკრავი სიის წაშლა</string>
     <string name="pl_export">სიის ექსპორტი (.m3u)</string>
     <string name="pl_export_one">დასაკრავი სიის ექსპორტი (.m3u)</string>
+    <string name="pl_rename">დასაკრავი სიის გადარქმევა</string>
+    <string name="pl_renamed">სიას სახელი გადაერქვა.</string>
+    <string name="pl_name_taken">ამ სახელით სია უკვე არსებობს.</string>
     <string name="pl_import">დასაკრავი სიის იმპორტი (.m3u)</string>
     <string name="pl_name">სახელი</string>
     <string name="pl_saved">დასაკრავი სია შენახულია</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">ამ სიიდან ტრეკებს ამატებს რიგში.</string>
     <string name="d_pl_delete_row">შლის ამ სიას. სიმღერები ტელეფონზე რჩება.</string>
     <string name="d_pl_export_row">ინახავს ამ სიას .m3u ფაილში.</string>
+    <string name="d_pl_rename">აირჩიეთ შენახული სია და დაარქვით ახალი სახელი. სიმღერები იგივე რჩება.</string>
+    <string name="d_pl_rename_row">ამ სიის სახელის შეცვლა.</string>
     <string name="perm_blocked">Halovyn-ის ნებართვა გამორთულია. გახსენით პარამეტრები, შემდეგ ნებართვები და აირჩიეთ დაშვება.</string>
     <string name="energy_room">მუსიკა ფონურ რეჟიმში</string>
     <string name="d_energy_room">ხსნის Halovyn-ის ბატარეის პარამეტრებს. აირჩიეთ „შეზღუდვის გარეშე“ ან ამოიღეთ Halovyn ბატარეის ოპტიმიზაციიდან, რომ ტელეფონმა გამორთული ეკრანით მუსიკა არ გააჩეროს.</string>

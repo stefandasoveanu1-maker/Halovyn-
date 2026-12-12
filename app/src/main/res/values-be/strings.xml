@@ -208,6 +208,9 @@
     <string name="pl_delete">Выдаліць спіс прайгравання</string>
     <string name="pl_export">Экспартаваць спіс (.m3u)</string>
     <string name="pl_export_one">Экспартаваць плэйліст (.m3u)</string>
+    <string name="pl_rename">Перайменаваць плэйліст</string>
+    <string name="pl_renamed">Плэйліст перайменаваны.</string>
+    <string name="pl_name_taken">Плэйліст з такой назвай ужо ёсць.</string>
     <string name="pl_import">Імпартаваць плэйліст (.m3u)</string>
     <string name="pl_name">Імя</string>
     <string name="pl_saved">Спіс прайгравання захаваны</string>
@@ -697,6 +700,8 @@
     <string name="d_pl_open_row">Дадае трэкі з гэтага спісу ў чаргу.</string>
     <string name="d_pl_delete_row">Выдаляе гэты спіс. Песні застаюцца на тэлефон.</string>
     <string name="d_pl_export_row">Захоўвае гэты плэйліст у файл .m3u.</string>
+    <string name="d_pl_rename">Выберыце захаваны плэйліст і дайце яму новую назву. Трэкі застаюцца тыя самыя.</string>
+    <string name="d_pl_rename_row">Змяніць назву гэтага плэйліста.</string>
     <string name="perm_blocked">Дазвол для Halovyn выключаны. Адкрыйце Налады, потым Дазволы, і выберыце Дазволіць.</string>
     <string name="energy_room">Музыка ў фонавым рэжыме</string>
     <string name="d_energy_room">Адкрывае налады батарэі для Halovyn. Выберыце «Без абмежаванняў» або выключыце Halovyn з аптымізацыі батарэі, каб тэлефон не спыняў музыку пры выключаным экране.</string>

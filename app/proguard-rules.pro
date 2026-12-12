@@ -21,3 +21,10 @@
 -keepclasseswithmembernames class app.halovyn.visualizer.NativeDsd {
     native <methods>;
 }
+
+# Versiunea de lansare nu scrie jurnale de depanare (cerință pentru producție în Google Play):
+# R8 scoate apelurile Log.v și Log.d. Avertismentele și erorile (Log.w, Log.e) rămân.
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+}

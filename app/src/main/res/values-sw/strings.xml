@@ -207,6 +207,7 @@
     <string name="pl_open">Fungua orodha ya kucheza</string>
     <string name="pl_delete">Futa orodha ya kucheza</string>
     <string name="pl_export">Hamisha orodha (.m3u)</string>
+    <string name="pl_export_one">Hamisha orodha ya kucheza (.m3u)</string>
     <string name="pl_import">Leta orodha ya kucheza (.m3u)</string>
     <string name="pl_name">Jina</string>
     <string name="pl_saved">Orodha ya kucheza imehifadhiwa</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Huweka nyimbo kutoka kwenye orodha iliyohifadhiwa kwenye foleni.</string>
     <string name="d_pl_delete">Inafuta orodha iliyohifadhiwa. Nyimbo hukaa kwenye simu.</string>
     <string name="d_pl_export">Huhifadhi orodha ya sasa kwenye faili ya .m3u, kwa kicheza kingine au kama nakala rudufu.</string>
+    <string name="d_pl_export_one">Chagua orodha iliyohifadhiwa na uihifadhi kama faili ya .m3u.</string>
     <string name="d_pl_import">Huongeza nyimbo kutoka faili ya .m3u au .m3u8 kwenye foleni.</string>
     <string name="d_fault_clear">Hufuta arifa ya wimbo ambao haujaanza.</string>
     <string name="d_fault_drop">Huondoa kwenye orodha nyimbo ambazo hazijaanza.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Huondoa wimbo kutoka kwenye orodha. Faili inabaki kwenye simu.</string>
     <string name="d_pl_open_row">Huongeza nyimbo kutoka kwenye orodha hii hadi kwenye foleni.</string>
     <string name="d_pl_delete_row">Inafuta orodha hii. Nyimbo hukaa kwenye simu.</string>
+    <string name="d_pl_export_row">Huhifadhi orodha hii katika faili ya .m3u.</string>
     <string name="perm_blocked">Ruhusa imezimwa kwa Halovyn. Fungua Mipangilio, kisha Ruhusa, na uchague Ruhusu.</string>
     <string name="energy_room">Acha muziki ucheze chinichini</string>
     <string name="d_energy_room">Hufungua mipangilio ya betri ya Halovyn. Chagua Bila vikwazo au ondoa Halovyn kwenye uboreshaji wa betri ili simu isisimamishe muziki skrini ikiwa imezimwa.</string>

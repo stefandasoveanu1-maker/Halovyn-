@@ -207,6 +207,7 @@
     <string name="pl_open">ਪਲੇਲਿਸਟ ਖੋਲ੍ਹੋ</string>
     <string name="pl_delete">ਪਲੇਲਿਸਟ ਮਿਟਾਓ</string>
     <string name="pl_export">ਸੂਚੀ ਨਿਰਯਾਤ ਕਰੋ (.m3u)</string>
+    <string name="pl_export_one">ਪਲੇਲਿਸਟ ਨਿਰਯਾਤ ਕਰੋ (.m3u)</string>
     <string name="pl_import">ਪਲੇਲਿਸਟ ਆਯਾਤ ਕਰੋ (.m3u)</string>
     <string name="pl_name">ਨਾਮ</string>
     <string name="pl_saved">ਪਲੇਲਿਸਟ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">ਇੱਕ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਸੂਚੀ ਵਿੱਚੋਂ ਟਰੈਕਾਂ ਨੂੰ ਕਤਾਰ ਵਿੱਚ ਰੱਖਦਾ ਹੈ।</string>
     <string name="d_pl_delete">ਇੱਕ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਸੂਚੀ ਨੂੰ ਮਿਟਾਉਂਦਾ ਹੈ। ਗੀਤ ਫ਼ੋਨ \'ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ।</string>
     <string name="d_pl_export">ਮੌਜੂਦਾ ਸੂਚੀ ਨੂੰ ਕਿਸੇ ਹੋਰ ਪਲੇਅਰ ਲਈ ਜਾਂ ਬੈਕਅੱਪ ਵਜੋਂ .m3u ਫ਼ਾਈਲ ਵਿੱਚ ਰੱਖਿਅਤ ਕਰਦਾ ਹੈ।</string>
+    <string name="d_pl_export_one">ਰੱਖਿਅਤ ਪਲੇਲਿਸਟ ਚੁਣੋ ਅਤੇ ਇਸਨੂੰ .m3u ਫ਼ਾਈਲ ਵਜੋਂ ਰੱਖਿਅਤ ਕਰੋ।</string>
     <string name="d_pl_import">.m3u ਜਾਂ .m3u8 ਫ਼ਾਈਲ ਦੇ ਟਰੈਕ ਕਤਾਰ ਵਿੱਚ ਜੋੜਦਾ ਹੈ।</string>
     <string name="d_fault_clear">ਉਸ ਟਰੈਕ ਲਈ ਨੋਟਿਸ ਕਲੀਅਰ ਕਰਦਾ ਹੈ ਜੋ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ।</string>
     <string name="d_fault_drop">ਸੂਚੀ ਵਿੱਚੋਂ ਉਹਨਾਂ ਟਰੈਕਾਂ ਨੂੰ ਹਟਾਉਂਦਾ ਹੈ ਜੋ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਏ ਸਨ।</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">ਸੂਚੀ ਵਿੱਚੋਂ ਟਰੈਕ ਨੂੰ ਹਟਾਉਂਦਾ ਹੈ। ਫਾਈਲ ਫ਼ੋਨ \'ਤੇ ਹੀ ਰਹਿੰਦੀ ਹੈ।</string>
     <string name="d_pl_open_row">ਇਸ ਸੂਚੀ ਤੋਂ ਟਰੈਕਾਂ ਨੂੰ ਕਤਾਰ ਵਿੱਚ ਜੋੜਦਾ ਹੈ।</string>
     <string name="d_pl_delete_row">ਇਸ ਸੂਚੀ ਨੂੰ ਮਿਟਾਉਂਦਾ ਹੈ। ਗੀਤ ਫ਼ੋਨ \'ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ।</string>
+    <string name="d_pl_export_row">ਇਸ ਪਲੇਲਿਸਟ ਨੂੰ .m3u ਫ਼ਾਈਲ ਵਿੱਚ ਰੱਖਿਅਤ ਕਰਦਾ ਹੈ।</string>
     <string name="perm_blocked">Halovyn ਲਈ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਇਜਾਜ਼ਤਾਂ, ਅਤੇ ਇਜਾਜ਼ਤ ਦਿਓ ਚੁਣੋ।</string>
     <string name="energy_room">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸੰਗੀਤ ਚੱਲਣ ਦਿਓ</string>
     <string name="d_energy_room">Halovyn ਲਈ ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ। ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ \'ਤੇ ਫ਼ੋਨ ਸੰਗੀਤ ਨਾ ਰੋਕੇ, ਇਸ ਲਈ ਪਾਬੰਦੀ-ਰਹਿਤ ਚੁਣੋ ਜਾਂ Halovyn ਨੂੰ ਬੈਟਰੀ ਅਨੁਕੂਲਨ ਤੋਂ ਹਟਾਓ।</string>

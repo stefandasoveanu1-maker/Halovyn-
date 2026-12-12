@@ -207,6 +207,7 @@
     <string name="pl_open">Atvērt atskaņošanas sarakstu</string>
     <string name="pl_delete">Dzēst atskaņošanas sarakstu</string>
     <string name="pl_export">Eksportēt sarakstu (.m3u)</string>
+    <string name="pl_export_one">Eksportēt atskaņošanas sarakstu (.m3u)</string>
     <string name="pl_import">Importēt atskaņošanas sarakstu (.m3u)</string>
     <string name="pl_name">Vārds</string>
     <string name="pl_saved">Atskaņošanas saraksts saglabāts</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Ievieto ierakstus no saglabātā saraksta rindā.</string>
     <string name="d_pl_delete">Izdzēš saglabāto sarakstu. Dziesmas paliek telefonā.</string>
     <string name="d_pl_export">Saglabā pašreizējo sarakstu .m3u failā citam atskaņotājam vai kā rezerves kopiju.</string>
+    <string name="d_pl_export_one">Izvēlieties saglabātu sarakstu un saglabājiet to kā .m3u failu.</string>
     <string name="d_pl_import">Pievieno rindai dziesmas no .m3u vai .m3u8 faila.</string>
     <string name="d_fault_clear">Notīra paziņojumu par trasi, kas nesākta.</string>
     <string name="d_fault_drop">Noņem no saraksta dziesmas, kas nesākās.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Noņem ierakstu no saraksta. Fails paliek tālrunī.</string>
     <string name="d_pl_open_row">Pievieno ierakstus no šī saraksta rindai.</string>
     <string name="d_pl_delete_row">Dzēš šo sarakstu. Dziesmas paliek telefonā.</string>
+    <string name="d_pl_export_row">Saglabā šo sarakstu .m3u failā.</string>
     <string name="perm_blocked">Halovyn atļauja ir izslēgta. Atveriet Iestatījumus, tad Atļaujas, un izvēlieties Atļaut.</string>
     <string name="energy_room">Ļaut mūzikai skanēt fonā</string>
     <string name="d_energy_room">Atver Halovyn akumulatora iestatījumus. Izvēlieties “Bez ierobežojumiem” vai izņemiet Halovyn no akumulatora optimizācijas, lai tālrunis neapturētu mūziku ar izslēgtu ekrānu.</string>

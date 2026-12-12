@@ -207,6 +207,7 @@
     <string name="pl_open">Buka senarai main</string>
     <string name="pl_delete">Padamkan senarai main</string>
     <string name="pl_export">Eksport senarai (.m3u)</string>
+    <string name="pl_export_one">Eksport senarai main (.m3u)</string>
     <string name="pl_import">Import senarai main (.m3u)</string>
     <string name="pl_name">Nama</string>
     <string name="pl_saved">Senarai main disimpan</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Meletakkan trek daripada senarai yang disimpan ke dalam baris gilir.</string>
     <string name="d_pl_delete">Memadam senarai yang disimpan. Lagu-lagu kekal di telefon.</string>
     <string name="d_pl_export">Menyimpan senarai semasa ke fail .m3u, untuk pemain lain atau sebagai sandaran.</string>
+    <string name="d_pl_export_one">Pilih senarai main yang disimpan dan simpan sebagai fail .m3u.</string>
     <string name="d_pl_import">Menambah lagu daripada fail .m3u atau .m3u8 ke baris gilir.</string>
     <string name="d_fault_clear">Membersihkan notis untuk trek yang tidak bermula.</string>
     <string name="d_fault_drop">Mengalih keluar daripada senarai trek yang tidak bermula.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Mengalih keluar trek daripada senarai. Fail kekal di telefon.</string>
     <string name="d_pl_open_row">Menambahkan trek dari senarai ini ke baris gilir.</string>
     <string name="d_pl_delete_row">Memadamkan senarai ini. Lagu-lagu kekal di telefon.</string>
+    <string name="d_pl_export_row">Menyimpan senarai main ini ke fail .m3u.</string>
     <string name="perm_blocked">Kebenaran dimatikan untuk Halovyn. Buka Tetapan, kemudian Kebenaran, dan pilih Benarkan.</string>
     <string name="energy_room">Biar muzik dimainkan di latar belakang</string>
     <string name="d_energy_room">Membuka tetapan bateri untuk Halovyn. Pilih Tanpa had atau keluarkan Halovyn daripada pengoptimuman bateri supaya telefon tidak menghentikan muzik apabila skrin dimatikan.</string>

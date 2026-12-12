@@ -207,6 +207,7 @@
     <string name="pl_open">Otvori plejlistu</string>
     <string name="pl_delete">Izbriši plejlistu</string>
     <string name="pl_export">Izvezi listu (.m3u)</string>
+    <string name="pl_export_one">Izvezi listu za reprodukciju (.m3u)</string>
     <string name="pl_import">Uvezi plejlistu (.m3u)</string>
     <string name="pl_name">Ime</string>
     <string name="pl_saved">Plejlista je sačuvana</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Stavlja numere sa sačuvane liste u red čekanja.</string>
     <string name="d_pl_delete">Briše sačuvanu listu. Pjesme ostaju na telefonu.</string>
     <string name="d_pl_export">Sprema trenutnu listu u .m3u fajl, za drugi plejer ili kao rezervnu kopiju.</string>
+    <string name="d_pl_export_one">Odaberite sačuvanu listu i sačuvajte je kao .m3u fajl.</string>
     <string name="d_pl_import">Dodaje pjesme iz .m3u ili .m3u8 fajla u red.</string>
     <string name="d_fault_clear">Briše obavještenje za numeru koja nije započela.</string>
     <string name="d_fault_drop">Uklanja sa liste numere koje nisu započele.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Uklanja numeru sa liste. Fajl ostaje na telefonu.</string>
     <string name="d_pl_open_row">Dodaje numere sa ove liste u red čekanja.</string>
     <string name="d_pl_delete_row">Briše ovu listu. Pjesme ostaju na telefonu.</string>
+    <string name="d_pl_export_row">Sprema ovu listu u .m3u fajl.</string>
     <string name="perm_blocked">Dozvola je isključena za Halovyn. Otvorite Postavke, zatim Dozvole, i odaberite Dozvoli.</string>
     <string name="energy_room">Neka muzika svira u pozadini</string>
     <string name="d_energy_room">Otvara postavke baterije za Halovyn. Odaberite Bez ograničenja ili uklonite Halovyn iz optimizacije baterije kako telefon ne bi zaustavio muziku kad je ekran ugašen.</string>

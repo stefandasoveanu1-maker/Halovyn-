@@ -207,6 +207,7 @@
     <string name="pl_open">Pleylistni oching</string>
     <string name="pl_delete">Pleylistni oʻchirish</string>
     <string name="pl_export">Roʻyxatni eksport qilish (.m3u)</string>
+    <string name="pl_export_one">Pleylistni eksport qilish (.m3u)</string>
     <string name="pl_import">Pleylistni import qilish (.m3u)</string>
     <string name="pl_name">Ism</string>
     <string name="pl_saved">Pleylist saqlandi</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Saqlangan ro\'yxatdagi treklarni navbatga qo\'yadi.</string>
     <string name="d_pl_delete">Saqlangan ro\'yxatni o\'chiradi. Qo\'shiqlar telefonda qoladi.</string>
     <string name="d_pl_export">Joriy roʻyxatni boshqa pleyer uchun yoki zaxira sifatida .m3u faylga saqlaydi.</string>
+    <string name="d_pl_export_one">Saqlangan pleylistni tanlang va uni .m3u fayl sifatida saqlang.</string>
     <string name="d_pl_import">.m3u yoki .m3u8 fayldagi treklarni navbatga qoʻshadi.</string>
     <string name="d_fault_clear">Boshlanmagan trek uchun bildirishnomani tozalaydi.</string>
     <string name="d_fault_drop">Boshlanmagan treklarni ro\'yxatdan olib tashlaydi.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Trekni ro\'yxatdan o\'chiradi. Fayl telefonda qoladi.</string>
     <string name="d_pl_open_row">Bu roʻyxatdagi treklarni navbatga qoʻshadi.</string>
     <string name="d_pl_delete_row">Bu roʻyxatni oʻchiradi. Qo\'shiqlar telefonda qoladi.</string>
+    <string name="d_pl_export_row">Bu pleylistni .m3u faylga saqlaydi.</string>
     <string name="perm_blocked">Halovyn uchun ruxsat oʻchirilgan. Sozlamalarni, soʻng Ruxsatlarni oching va Ruxsat berishni tanlang.</string>
     <string name="energy_room">Musiqa fonda ijro etilsin</string>
     <string name="d_energy_room">Halovyn uchun batareya sozlamalarini ochadi. Ekran o‘chganda telefon musiqani to‘xtatmasligi uchun Cheklovsiz ni tanlang yoki Halovyn’ni batareya optimallashtirishdan chiqaring.</string>

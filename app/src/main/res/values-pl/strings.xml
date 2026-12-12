@@ -207,6 +207,7 @@
     <string name="pl_open">Otwórz playlistę</string>
     <string name="pl_delete">Usuń playlistę</string>
     <string name="pl_export">Eksportuj listę (.m3u)</string>
+    <string name="pl_export_one">Eksportuj playlistę (.m3u)</string>
     <string name="pl_import">Importuj playlistę (.m3u)</string>
     <string name="pl_name">Imię</string>
     <string name="pl_saved">Playlista zapisana</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">Umieszcza utwory z zapisanej listy w kolejce.</string>
     <string name="d_pl_delete">Usuwa zapisaną listę. Piosenki pozostają w telefonie.</string>
     <string name="d_pl_export">Zapisuje bieżącą listę w pliku .m3u dla innego odtwarzacza lub jako kopię zapasową.</string>
+    <string name="d_pl_export_one">Wybierz zapisaną playlistę i zapisz ją jako plik .m3u.</string>
     <string name="d_pl_import">Dodaje do kolejki utwory z pliku .m3u lub .m3u8.</string>
     <string name="d_fault_clear">Usuwa powiadomienie o utworze, który się nie rozpoczął.</string>
     <string name="d_fault_drop">Usuwa z listy utwory, które się nie rozpoczęły.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">Usuwa utwór z listy. Plik pozostaje w telefonie.</string>
     <string name="d_pl_open_row">Dodaje utwory z tej listy do kolejki.</string>
     <string name="d_pl_delete_row">Usuwa tę listę. Piosenki pozostają w telefonie.</string>
+    <string name="d_pl_export_row">Zapisuje tę playlistę w pliku .m3u.</string>
     <string name="wizard_pick">Zaznacz jeden język na liście. Lista jest alfabetyczna. Możesz to zmienić później za pomocą przycisku Język.</string>
     <string name="perm_blocked">Uprawnienie jest wyłączone dla Halovyn. Otwórz Ustawienia, potem Uprawnienia, i wybierz Zezwól.</string>
     <string name="energy_room">Odtwarzaj muzykę w tle</string>

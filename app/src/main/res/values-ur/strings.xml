@@ -207,6 +207,7 @@
     <string name="pl_open">پلے لسٹ کھولیں۔</string>
     <string name="pl_delete">پلے لسٹ کو حذف کریں۔</string>
     <string name="pl_export">فہرست برآمد کریں (.m3u)</string>
+    <string name="pl_export_one">پلے لسٹ برآمد کریں (.m3u)</string>
     <string name="pl_import">پلے لسٹ درآمد کریں (.m3u)</string>
     <string name="pl_name">نام</string>
     <string name="pl_saved">پلے لسٹ محفوظ ہو گئی۔</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">محفوظ کردہ فہرست سے پٹریوں کو قطار میں رکھتا ہے۔</string>
     <string name="d_pl_delete">محفوظ کردہ فہرست کو حذف کرتا ہے۔ گانے فون پر ہی رہتے ہیں۔</string>
     <string name="d_pl_export">موجودہ فہرست کو کسی اور پلیئر کے لیے یا بیک اپ کے طور پر .m3u فائل میں محفوظ کرتا ہے۔</string>
+    <string name="d_pl_export_one">محفوظ پلے لسٹ منتخب کریں اور اسے .m3u فائل کے طور پر محفوظ کریں۔</string>
     <string name="d_pl_import">.m3u یا .m3u8 فائل کے ٹریکس قطار میں شامل کرتا ہے۔</string>
     <string name="d_fault_clear">اس ٹریک کے نوٹس کو صاف کرتا ہے جو شروع نہیں ہوا۔</string>
     <string name="d_fault_drop">فہرست سے وہ ٹریک ہٹاتا ہے جو شروع نہیں ہوئے تھے۔</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">فہرست سے ٹریک کو ہٹاتا ہے۔ فائل فون پر ہی رہتی ہے۔</string>
     <string name="d_pl_open_row">اس فہرست سے ٹریکس کو قطار میں شامل کرتا ہے۔</string>
     <string name="d_pl_delete_row">اس فہرست کو حذف کرتا ہے۔ گانے فون پر ہی رہتے ہیں۔</string>
+    <string name="d_pl_export_row">اس پلے لسٹ کو .m3u فائل میں محفوظ کرتا ہے۔</string>
     <string name="perm_blocked">Halovyn کے لیے اجازت بند ہے۔ ترتیبات کھولیں، پھر اجازتیں، اور اجازت دیں منتخب کریں۔</string>
     <string name="energy_room">پس منظر میں موسیقی چلنے دیں</string>
     <string name="d_energy_room">Halovyn کی بیٹری ترتیبات کھولتا ہے۔ اسکرین بند ہونے پر فون موسیقی نہ روکے، اس کے لیے غیر محدود منتخب کریں یا Halovyn کو بیٹری کی بہتری سے ہٹا دیں۔</string>

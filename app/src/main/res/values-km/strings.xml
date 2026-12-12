@@ -207,6 +207,7 @@
     <string name="pl_open">បើកបញ្ជីចាក់</string>
     <string name="pl_delete">លុបបញ្ជីចាក់</string>
     <string name="pl_export">នាំចេញបញ្ជី (.m3u)</string>
+    <string name="pl_export_one">នាំចេញបញ្ជីចាក់ (.m3u)</string>
     <string name="pl_import">នាំចូលបញ្ជីចាក់ (.m3u)</string>
     <string name="pl_name">ឈ្មោះ</string>
     <string name="pl_saved">បញ្ជីចាក់ត្រូវបានរក្សាទុក</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">ដាក់បទពីបញ្ជីដែលបានរក្សាទុកទៅក្នុងជួរ។</string>
     <string name="d_pl_delete">លុបបញ្ជីដែលបានរក្សាទុក។ បទ​ចម្រៀង​នៅ​លើ​ទូរសព្ទ។</string>
     <string name="d_pl_export">រក្សាទុកបញ្ជីបច្ចុប្បន្នក្នុងឯកសារ .m3u សម្រាប់កម្មវិធីចាក់ផ្សេង ឬជាការបម្រុងទុក។</string>
+    <string name="d_pl_export_one">ជ្រើសរើសបញ្ជីចាក់ដែលបានរក្សាទុក ហើយរក្សាទុកវាជាឯកសារ .m3u។</string>
     <string name="d_pl_import">បន្ថែមបទពីឯកសារ .m3u ឬ .m3u8 ទៅជួរ។</string>
     <string name="d_fault_clear">ជម្រះការជូនដំណឹងសម្រាប់បទដែលមិនបានចាប់ផ្តើម។</string>
     <string name="d_fault_drop">ដកចេញពីបញ្ជីបទដែលមិនបានចាប់ផ្តើម។</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">ដកបទចេញពីបញ្ជី។ ឯកសារនៅតែមាននៅលើទូរស័ព្ទ។</string>
     <string name="d_pl_open_row">បន្ថែមបទពីបញ្ជីនេះទៅជួរ។</string>
     <string name="d_pl_delete_row">លុបបញ្ជីនេះ។ បទ​ចម្រៀង​នៅ​លើ​ទូរសព្ទ។</string>
+    <string name="d_pl_export_row">រក្សាទុកបញ្ជីចាក់នេះក្នុងឯកសារ .m3u។</string>
     <string name="perm_blocked">ការអនុញ្ញាតត្រូវបានបិទសម្រាប់ Halovyn។ បើកការកំណត់ បន្ទាប់មកការអនុញ្ញាត ហើយជ្រើសរើសអនុញ្ញាត។</string>
     <string name="energy_room">ឲ្យតន្ត្រីលេងនៅផ្ទៃខាងក្រោយ</string>
     <string name="d_energy_room">បើកការកំណត់ថ្មសម្រាប់ Halovyn។ ជ្រើសរើស គ្មានការដាក់កំហិត ឬដក Halovyn ចេញពីការបង្កើនប្រសិទ្ធភាពថ្ម ដើម្បីកុំឲ្យទូរសព្ទបញ្ឈប់តន្ត្រីពេលអេក្រង់បិទ។</string>

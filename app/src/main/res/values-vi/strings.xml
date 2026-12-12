@@ -207,6 +207,7 @@
     <string name="pl_open">Mở danh sách phát</string>
     <string name="pl_delete">Xóa danh sách phát</string>
     <string name="pl_export">Xuất danh sách (.m3u)</string>
+    <string name="pl_export_one">Xuất danh sách phát (.m3u)</string>
     <string name="pl_import">Nhập danh sách phát (.m3u)</string>
     <string name="pl_name">Tên</string>
     <string name="pl_saved">Đã lưu danh sách phát</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">Đưa các bản nhạc từ danh sách đã lưu vào hàng đợi.</string>
     <string name="d_pl_delete">Xóa danh sách đã lưu. Các bài hát vẫn còn trên điện thoại.</string>
     <string name="d_pl_export">Lưu danh sách hiện tại vào tệp .m3u, cho trình phát khác hoặc để sao lưu.</string>
+    <string name="d_pl_export_one">Chọn một danh sách phát đã lưu và lưu thành tệp .m3u.</string>
     <string name="d_pl_import">Thêm các bài từ tệp .m3u hoặc .m3u8 vào hàng đợi.</string>
     <string name="d_fault_clear">Xóa thông báo cho bản nhạc chưa bắt đầu.</string>
     <string name="d_fault_drop">Xóa khỏi danh sách các bản nhạc chưa bắt đầu.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">Xóa bản nhạc khỏi danh sách. Tập tin vẫn còn trên điện thoại.</string>
     <string name="d_pl_open_row">Thêm các bản nhạc từ danh sách này vào hàng đợi.</string>
     <string name="d_pl_delete_row">Xóa danh sách này. Các bài hát vẫn còn trên điện thoại.</string>
+    <string name="d_pl_export_row">Lưu danh sách phát này vào tệp .m3u.</string>
     <string name="wizard_pick">Đánh dấu vào một ngôn ngữ trong danh sách. Danh sách này được sắp xếp theo thứ tự bảng chữ cái. Bạn có thể thay đổi nó sau từ nút Ngôn ngữ.</string>
     <string name="perm_blocked">Quyền đã bị tắt cho Halovyn. Mở Cài đặt, rồi Quyền, và chọn Cho phép.</string>
     <string name="energy_room">Cho nhạc phát trong nền</string>

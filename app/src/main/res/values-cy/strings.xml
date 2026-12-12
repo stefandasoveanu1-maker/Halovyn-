@@ -207,6 +207,7 @@
     <string name="pl_open">Agor rhestr chwarae</string>
     <string name="pl_delete">Dileu rhestr chwarae</string>
     <string name="pl_export">Allforio\'r rhestr (.m3u)</string>
+    <string name="pl_export_one">Allforio rhestr chwarae (.m3u)</string>
     <string name="pl_import">Mewnforio rhestr chwarae (.m3u)</string>
     <string name="pl_name">Enw</string>
     <string name="pl_saved">Rhestr chwarae wedi\'i chadw</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">Yn rhoi\'r traciau o restr sydd wedi\'i chadw yn y ciw.</string>
     <string name="d_pl_delete">Yn dileu rhestr sydd wedi\'i chadw. Mae\'r caneuon yn aros ar y ffôn.</string>
     <string name="d_pl_export">Yn cadw\'r rhestr bresennol mewn ffeil .m3u, ar gyfer chwaraewr arall neu fel copi wrth gefn.</string>
+    <string name="d_pl_export_one">Dewiswch restr chwarae wedi\'i chadw a\'i chadw fel ffeil .m3u.</string>
     <string name="d_pl_import">Yn ychwanegu\'r traciau o ffeil .m3u neu .m3u8 at y ciw.</string>
     <string name="d_fault_clear">Yn clirio\'r hysbysiad ar gyfer y trac na ddechreuodd.</string>
     <string name="d_fault_drop">Yn dileu\'r traciau na ddechreuodd o\'r rhestr.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Yn tynnu\'r trac o\'r rhestr. Mae\'r ffeil yn aros ar y ffôn.</string>
     <string name="d_pl_open_row">Yn ychwanegu\'r traciau o\'r rhestr hon i\'r ciw.</string>
     <string name="d_pl_delete_row">Yn dileu\'r rhestr hon. Mae\'r caneuon yn aros ar y ffôn.</string>
+    <string name="d_pl_export_row">Yn cadw\'r rhestr chwarae hon mewn ffeil .m3u.</string>
     <string name="perm_blocked">Mae\'r caniatâd wedi\'i ddiffodd ar gyfer Halovyn. Agorwch Gosodiadau, yna Caniatâd, a dewiswch Caniatáu.</string>
     <string name="energy_room">Cadw cerddoriaeth i chwarae yn y cefndir</string>
     <string name="d_energy_room">Yn agor gosodiadau batri Halovyn. Dewiswch Heb gyfyngiad neu tynnwch Halovyn o optimeiddio batri fel nad yw\'r ffôn yn atal y gerddoriaeth pan fo\'r sgrin i ffwrdd.</string>

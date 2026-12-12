@@ -207,6 +207,7 @@
     <string name="pl_open">പ്ലേലിസ്റ്റ് തുറക്കുക</string>
     <string name="pl_delete">പ്ലേലിസ്റ്റ് ഇല്ലാതാക്കുക</string>
     <string name="pl_export">ലിസ്റ്റ് എക്‌സ്‌പോർട്ട് ചെയ്യുക (.m3u)</string>
+    <string name="pl_export_one">പ്ലേലിസ്റ്റ് എക്സ്പോർട്ട് ചെയ്യുക (.m3u)</string>
     <string name="pl_import">പ്ലേലിസ്റ്റ് ഇമ്പോർട്ട് ചെയ്യുക (.m3u)</string>
     <string name="pl_name">പേര്</string>
     <string name="pl_saved">പ്ലേലിസ്റ്റ് സംരക്ഷിച്ചു</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">സംരക്ഷിച്ച ലിസ്റ്റിൽ നിന്നുള്ള ട്രാക്കുകൾ ക്യൂവിൽ ഇടുന്നു.</string>
     <string name="d_pl_delete">സംരക്ഷിച്ച ഒരു ലിസ്റ്റ് ഇല്ലാതാക്കുന്നു. പാട്ടുകൾ ഫോണിൽ തങ്ങി നിൽക്കുന്നു.</string>
     <string name="d_pl_export">നിലവിലെ ലിസ്റ്റ് മറ്റൊരു പ്ലേയറിനോ ബാക്കപ്പിനോ ആയി .m3u ഫയലിൽ സംരക്ഷിക്കുന്നു.</string>
+    <string name="d_pl_export_one">സംരക്ഷിച്ച പ്ലേലിസ്റ്റ് തിരഞ്ഞെടുത്ത് .m3u ഫയലായി സംരക്ഷിക്കുക.</string>
     <string name="d_pl_import">.m3u അല്ലെങ്കിൽ .m3u8 ഫയലിലെ ട്രാക്കുകൾ ക്യൂവിൽ ചേർക്കുന്നു.</string>
     <string name="d_fault_clear">ആരംഭിക്കാത്ത ട്രാക്കിൻ്റെ അറിയിപ്പ് മായ്‌ക്കുന്നു.</string>
     <string name="d_fault_drop">ആരംഭിക്കാത്ത ട്രാക്കുകൾ പട്ടികയിൽ നിന്ന് നീക്കംചെയ്യുന്നു.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">പട്ടികയിൽ നിന്ന് ട്രാക്ക് നീക്കം ചെയ്യുന്നു. ഫയൽ ഫോണിൽ തന്നെ കിടക്കും.</string>
     <string name="d_pl_open_row">ഈ ലിസ്റ്റിൽ നിന്നുള്ള ട്രാക്കുകൾ ക്യൂവിലേക്ക് ചേർക്കുന്നു.</string>
     <string name="d_pl_delete_row">ഈ ലിസ്റ്റ് ഇല്ലാതാക്കുന്നു. പാട്ടുകൾ ഫോണിൽ തങ്ങി നിൽക്കുന്നു.</string>
+    <string name="d_pl_export_row">ഈ പ്ലേലിസ്റ്റ് ഒരു .m3u ഫയലിൽ സംരക്ഷിക്കുന്നു.</string>
     <string name="perm_blocked">Halovyn-നുള്ള അനുമതി ഓഫാണ്. ക്രമീകരണം തുറക്കുക, തുടർന്ന് അനുമതികൾ, അനുവദിക്കുക തിരഞ്ഞെടുക്കുക.</string>
     <string name="energy_room">പശ്ചാത്തലത്തിൽ സംഗീതം തുടരട്ടെ</string>
     <string name="d_energy_room">Halovyn-ന്റെ ബാറ്ററി ക്രമീകരണം തുറക്കുന്നു. സ്ക്രീൻ ഓഫായാൽ ഫോൺ സംഗീതം നിർത്താതിരിക്കാൻ നിയന്ത്രണമില്ല തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ Halovyn-നെ ബാറ്ററി ഒപ്റ്റിമൈസേഷനിൽ നിന്ന് നീക്കുക.</string>

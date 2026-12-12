@@ -207,6 +207,7 @@
     <string name="pl_open">เปิดเพลย์ลิสต์</string>
     <string name="pl_delete">ลบเพลย์ลิสต์</string>
     <string name="pl_export">ส่งออกรายการ (.m3u)</string>
+    <string name="pl_export_one">ส่งออกเพลย์ลิสต์ (.m3u)</string>
     <string name="pl_import">นำเข้าเพลย์ลิสต์ (.m3u)</string>
     <string name="pl_name">ชื่อ</string>
     <string name="pl_saved">บันทึกเพลย์ลิสต์แล้ว</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">นำแทร็กจากรายการที่บันทึกไว้ไปไว้ในคิว</string>
     <string name="d_pl_delete">ลบรายการที่บันทึกไว้ เพลงยังคงอยู่ในโทรศัพท์</string>
     <string name="d_pl_export">บันทึกรายการปัจจุบันเป็นไฟล์ .m3u สำหรับเครื่องเล่นอื่นหรือเป็นข้อมูลสำรอง</string>
+    <string name="d_pl_export_one">เลือกเพลย์ลิสต์ที่บันทึกไว้และบันทึกเป็นไฟล์ .m3u</string>
     <string name="d_pl_import">เพิ่มเพลงจากไฟล์ .m3u หรือ .m3u8 ลงในคิว</string>
     <string name="d_fault_clear">ล้างการแจ้งเตือนสำหรับแทร็กที่ยังไม่ได้เริ่ม</string>
     <string name="d_fault_drop">ลบแทร็กที่ยังไม่ได้เริ่มออกจากรายการ</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">ลบแทร็กออกจากรายการ ไฟล์จะยังคงอยู่ในโทรศัพท์</string>
     <string name="d_pl_open_row">เพิ่มแทร็กจากรายการนี้ลงในคิว</string>
     <string name="d_pl_delete_row">ลบรายการนี้ เพลงยังคงอยู่ในโทรศัพท์</string>
+    <string name="d_pl_export_row">บันทึกเพลย์ลิสต์นี้เป็นไฟล์ .m3u</string>
     <string name="wizard_pick">เลือกหนึ่งภาษาในรายการ รายการเรียงตามตัวอักษร คุณสามารถเปลี่ยนได้ในภายหลังจากปุ่มภาษา</string>
     <string name="perm_blocked">สิทธิ์ของ Halovyn ถูกปิดอยู่ เปิดการตั้งค่า แล้วไปที่สิทธิ์ และเลือกอนุญาต</string>
     <string name="energy_room">ให้เพลงเล่นต่อในเบื้องหลัง</string>

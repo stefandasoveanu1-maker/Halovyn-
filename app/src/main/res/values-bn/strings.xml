@@ -207,6 +207,7 @@
     <string name="pl_open">প্লেলিস্ট খুলুন</string>
     <string name="pl_delete">প্লেলিস্ট মুছুন</string>
     <string name="pl_export">তালিকা রপ্তানি (.m3u)</string>
+    <string name="pl_export_one">একটি প্লেলিস্ট রপ্তানি করুন (.m3u)</string>
     <string name="pl_import">প্লেলিস্ট আমদানি (.m3u)</string>
     <string name="pl_name">নাম</string>
     <string name="pl_saved">প্লেলিস্ট সংরক্ষিত</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">একটি সংরক্ষিত তালিকা থেকে ট্র্যাকগুলিকে সারিতে রাখে৷</string>
     <string name="d_pl_delete">একটি সংরক্ষিত তালিকা মুছে দেয়। গানগুলো ফোনেই থাকে।</string>
     <string name="d_pl_export">বর্তমান তালিকা অন্য প্লেয়ারের জন্য বা ব্যাকআপ হিসেবে .m3u ফাইলে সংরক্ষণ করে।</string>
+    <string name="d_pl_export_one">একটি সংরক্ষিত প্লেলিস্ট বেছে নিন এবং .m3u ফাইল হিসেবে সংরক্ষণ করুন।</string>
     <string name="d_pl_import">.m3u বা .m3u8 ফাইলের ট্র্যাকগুলো সারিতে যোগ করে।</string>
     <string name="d_fault_clear">যে ট্র্যাকটি শুরু হয়নি তার জন্য বিজ্ঞপ্তি সাফ করে৷</string>
     <string name="d_fault_drop">যে ট্র্যাকগুলি শুরু হয়নি সেগুলিকে তালিকা থেকে সরিয়ে দেয়৷</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">তালিকা থেকে ট্র্যাক সরান. ফাইল ফোনে থাকে।</string>
     <string name="d_pl_open_row">সারিতে এই তালিকা থেকে ট্র্যাক যোগ করে।</string>
     <string name="d_pl_delete_row">এই তালিকা মুছে দেয়. গানগুলো ফোনেই থাকে।</string>
+    <string name="d_pl_export_row">এই প্লেলিস্টটি একটি .m3u ফাইলে সংরক্ষণ করে।</string>
     <string name="wizard_pick">তালিকায় একটি ভাষাতে টিক দিন। তালিকাটি বর্ণানুক্রমিক। আপনি ভাষা বোতাম থেকে পরে এটি পরিবর্তন করতে পারেন।</string>
     <string name="perm_blocked">Halovyn-এর জন্য অনুমতি বন্ধ আছে। সেটিংস খুলুন, তারপর অনুমতি, এবং অনুমতি দিন বেছে নিন।</string>
     <string name="energy_room">ব্যাকগ্রাউন্ডে গান চালু রাখুন</string>

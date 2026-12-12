@@ -207,6 +207,7 @@
     <string name="pl_open">プレイリストを開く</string>
     <string name="pl_delete">プレイリストを削除する</string>
     <string name="pl_export">リストを書き出す (.m3u)</string>
+    <string name="pl_export_one">プレイリストを書き出す (.m3u)</string>
     <string name="pl_import">プレイリストを読み込む (.m3u)</string>
     <string name="pl_name">名前</string>
     <string name="pl_saved">プレイリストを保存しました</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">保存されたリストのトラックをキューに入れます。</string>
     <string name="d_pl_delete">保存されているリストを削除します。曲は電話に残ります。</string>
     <string name="d_pl_export">現在のリストを .m3u ファイルに保存します。別のプレーヤー用やバックアップに。</string>
+    <string name="d_pl_export_one">保存したプレイリストを選んで .m3u ファイルとして保存します。</string>
     <string name="d_pl_import">.m3u または .m3u8 ファイルの曲をキューに追加します。</string>
     <string name="d_fault_clear">開始されなかったトラックの通知をクリアします。</string>
     <string name="d_fault_drop">開始されなかったトラックをリストから削除します。</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">リストからトラックを削除します。ファイルは電話機に残ります。</string>
     <string name="d_pl_open_row">このリストのトラックをキューに追加します。</string>
     <string name="d_pl_delete_row">このリストを削除します。曲は電話に残ります。</string>
+    <string name="d_pl_export_row">このプレイリストを .m3u ファイルに保存します。</string>
     <string name="wizard_pick">リスト内の 1 つの言語にチェックを入れます。リストはアルファベット順です。後から「言語」ボタンから変更できます。</string>
     <string name="perm_blocked">Halovyn の権限がオフになっています。設定を開き、権限を選んで「許可する」を選択してください。</string>
     <string name="energy_room">バックグラウンドで音楽を再生し続ける</string>

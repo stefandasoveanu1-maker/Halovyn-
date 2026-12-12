@@ -327,6 +327,10 @@ open class MainActivity : Activity() {
     private var pendingExport: Boolean = false
     // Fișierul .m3u de importat din nou după ce utilizatorul dă acces la muzică.
     private var retryImport: Uri? = null
+    // Numele playlistului salvat ales pentru export, cât e deschis selectorul de fișiere; null pentru
+    // exportul listei de acum. Se păstrează în onSaveInstanceState, ca după oprirea procesului de
+    // către telefon (1-2 GB RAM, Android Go) fișierul ales să primească tot playlistul ales.
+    private var exportName: String? = null
     private var wizardOpen: Boolean = false
     // Ghidul arată pasul „Gata” (după alegerea limbii); „Înapoi” se întoarce atunci la limbă.
     private var wizardReady: Boolean = false
@@ -443,6 +447,7 @@ open class MainActivity : Activity() {
         if (retry != null && !retry.isEmpty()) {
             retryImport = Uri.parse(retry)
         }
+        exportName = savedInstanceState?.getString(SAVED_EXPORT_NAME)
         var system: Configuration? = baseConfig
         if (system != null) {
             TongueConfig.probe(this, system)
@@ -935,6 +940,10 @@ open class MainActivity : Activity() {
         var retry: Uri? = retryImport
         if (retry != null) {
             outState.putString(SAVED_IMPORT, retry.toString())
+        }
+        var named: String? = exportName
+        if (named != null) {
+            outState.putString(SAVED_EXPORT_NAME, named)
         }
         if (isPage() || wizardOpen) {
             return
@@ -2352,9 +2361,11 @@ open class MainActivity : Activity() {
 } else if ("menu:playlist".equals(page)) {
     playlistMenu()
 } else if ("menu:plopen".equals(page)) {
-    pickPlaylist(true)
+    pickPlaylist(PL_OPEN)
 } else if ("menu:pldel".equals(page)) {
-    pickPlaylist(false)
+    pickPlaylist(PL_DELETE)
+} else if ("menu:plexp".equals(page)) {
+    pickPlaylist(PL_EXPORT)
 } else if (page.startsWith("track:")) {
     trackMenu(trackAt(page!!))
 } else {
@@ -3183,26 +3194,29 @@ open class MainActivity : Activity() {
             openPage("menu:playlist")
             return
         }
-        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_delete, R.string.pl_export, R.string.pl_import), { which -> 
+        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_open, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
     if (which == 0) {
         askPlaylistName()
     } else if (which == 1) {
-    pickPlaylist(true)
+    pickPlaylist(PL_OPEN)
 } else if (which == 2) {
-    pickPlaylist(false)
+    pickPlaylist(PL_DELETE)
 } else if (which == 3) {
-    askExport()
+    askExport(null)
+} else if (which == 4) {
+    pickPlaylist(PL_EXPORT)
 } else {
     askImport()
 }
 })
     }
-    // Exportul listei ca .m3u (scris în UTF-8): utilizatorul alege locul și numele în selectorul de sistem (Android 4.4+,
+    // Exportul ca .m3u (scris în UTF-8): utilizatorul alege locul și numele în selectorul de sistem (Android 4.4+,
     // fără permisiuni noi; merge și spre card SD, stick USB sau Google Drive). Fără selector (unele
-    // telefoane Android Go sau fără „Fișiere”), un mesaj în loc de cădere.
-    private fun askExport() {
+    // telefoane Android Go sau fără „Fișiere”), un mesaj în loc de cădere. Cu name null se exportă lista
+    // de acum, altfel playlistul salvat cu acel nume (iar fișierul propus poartă numele lui).
+    private fun askExport(name: String?) {
         var service: PlaybackService? = player
-        if (service == null || service.count() == 0) {
+        if (service == null || (name == null && service.count() == 0)) {
             Toast.makeText(this, R.string.state_empty, Toast.LENGTH_SHORT).show()
             return
         }
@@ -3211,9 +3225,11 @@ open class MainActivity : Activity() {
             intent.addCategory(Intent.CATEGORY_OPENABLE)
             intent.setType("audio/x-mpegurl")
             // „.m3u”, potrivit cu tipul: cu „.m3u8” selectorul de sistem mai adaugă o dată „.m3u” la nume.
-            intent.putExtra(Intent.EXTRA_TITLE, "Halovyn.m3u")
+            intent.putExtra(Intent.EXTRA_TITLE, (name ?: "Halovyn") + ".m3u")
+            exportName = name
             startActivityForResult(intent, EXPORT)
         } catch (failed: RuntimeException) {
+            exportName = null
             Toast.makeText(this, R.string.file_failed, Toast.LENGTH_LONG).show()
         }
     }
@@ -3243,13 +3259,20 @@ open class MainActivity : Activity() {
         }
         var app: android.content.Context = service
         if (export) {
-            service.exportM3u(doc, { written ->
+            var named: String? = exportName
+            exportName = null
+            val told: (Int) -> Unit = { written ->
                 if (written < 0) {
                     Toast.makeText(app, R.string.file_failed, Toast.LENGTH_LONG).show()
                 } else {
                     Toast.makeText(app, app.getString(R.string.pl_exported, written), Toast.LENGTH_SHORT).show()
                 }
-            })
+            }
+            if (named == null) {
+                service.exportM3u(doc, told)
+            } else {
+                service.exportPlaylist(named, doc, told)
+            }
             return
         }
         val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
@@ -3363,8 +3386,8 @@ open class MainActivity : Activity() {
     })
     return true
     }
-    private fun pickPlaylist(open: Boolean) {
-        var page: String = if (open) "menu:plopen" else "menu:pldel"
+    private fun pickPlaylist(mode: Int) {
+        var page: String = if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else "menu:pldel"
         if (!page.equals(pageName())) {
             openPage(page)
             return
@@ -3376,9 +3399,9 @@ open class MainActivity : Activity() {
         // doar dacă activitatea mai e deschisă și pe aceeași pagină când vine rezultatul. Serviciul ține
         // fereastra doar slab (vezi weakSelf), ca o fereastră închisă să nu rămână în memorie.
         val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
-        player!!.playlistNames({ names -> self.get()?.showPlaylists(open, page, names) })
+        player!!.playlistNames({ names -> self.get()?.showPlaylists(mode, page, names) })
     }
-    private fun showPlaylists(open: Boolean, page: String, names: Array<String>) {
+    private fun showPlaylists(mode: Int, page: String, names: Array<String>) {
         if (isFinishing() || isDestroyed() || player == null || !page.equals(pageName())) {
             return
         }
@@ -3387,12 +3410,14 @@ open class MainActivity : Activity() {
             return
         }
         var detail: Array<String?> = arrayOfNulls<String>(names.size)
-        java.util.Arrays.fill(detail, getString(if (open) R.string.d_pl_open_row else R.string.d_pl_delete_row))
-        showChoices(getString(if (open) R.string.pl_open else R.string.pl_delete), names, detail, { which -> 
+        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else R.string.d_pl_delete_row))
+        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else R.string.pl_delete), names, detail, { which -> 
     var name = names[which]
     var service: PlaybackService = player ?: return@showChoices
     var app: android.content.Context = service
-    if (open) {
+    if (mode == PL_EXPORT) {
+        askExport(name)
+    } else if (mode == PL_OPEN) {
         service.openPlaylist(name, { added -> Toast.makeText(app, app.getString(R.string.pl_opened, added), Toast.LENGTH_SHORT).show() })
     } else {
         service.deletePlaylist(name, { gone ->
@@ -4346,6 +4371,11 @@ open class MainActivity : Activity() {
             if (doc != null) {
                 sendM3u(request == EXPORT, doc)
             }
+            return
+        }
+        if (request == EXPORT) {
+            // Selectorul închis fără fișier: următorul export al listei nu mai ia playlistul ales acum.
+            exportName = null
             return
         }
         if (request != PICK || result != RESULT_OK || data == null) {
@@ -7054,6 +7084,10 @@ open class MainActivity : Activity() {
         private const val SHORTCUT_QUEUE = SHORTCUT_PREFIX + "LISTA"
         private const val SAVED_PAGES = "halovyn.pages"
         private const val SAVED_IMPORT = "halovyn.retryImport"
+        private const val SAVED_EXPORT_NAME = "halovyn.exportName"
+        private const val PL_OPEN = 0
+        private const val PL_DELETE = 1
+        private const val PL_EXPORT = 2
         private const val PICK = 4
         private const val MIC = 5
         private const val NOTES = 6

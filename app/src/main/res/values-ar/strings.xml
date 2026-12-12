@@ -207,6 +207,7 @@
     <string name="pl_open">افتح قائمة التشغيل</string>
     <string name="pl_delete">حذف قائمة التشغيل</string>
     <string name="pl_export">تصدير القائمة (.m3u)</string>
+    <string name="pl_export_one">تصدير قائمة تشغيل (.m3u)</string>
     <string name="pl_import">استيراد قائمة تشغيل (.m3u)</string>
     <string name="pl_name">الاسم</string>
     <string name="pl_saved">تم حفظ قائمة التشغيل</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">يضع المسارات من قائمة محفوظة في قائمة الانتظار.</string>
     <string name="d_pl_delete">يحذف قائمة محفوظة. الأغاني تبقى على الهاتف.</string>
     <string name="d_pl_export">يحفظ القائمة الحالية في ملف .m3u لمشغل آخر أو كنسخة احتياطية.</string>
+    <string name="d_pl_export_one">اختر قائمة تشغيل محفوظة واحفظها كملف .m3u.</string>
     <string name="d_pl_import">يضيف المقاطع من ملف .m3u أو .m3u8 إلى قائمة الانتظار.</string>
     <string name="d_fault_clear">مسح الإشعار الخاص بالمسار الذي لم يبدأ.</string>
     <string name="d_fault_drop">يزيل من القائمة المسارات التي لم تبدأ.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">إزالة المسار من القائمة. يبقى الملف على الهاتف.</string>
     <string name="d_pl_open_row">إضافة المسارات من هذه القائمة إلى قائمة الانتظار.</string>
     <string name="d_pl_delete_row">يحذف هذه القائمة. الأغاني تبقى على الهاتف.</string>
+    <string name="d_pl_export_row">يحفظ قائمة التشغيل هذه في ملف .m3u.</string>
     <string name="wizard_pick">حدد لغة واحدة في القائمة. القائمة أبجدية. يمكنك تغييره لاحقًا من زر اللغة.</string>
     <string name="perm_blocked">الإذن متوقف لتطبيق Halovyn. افتح الإعدادات، ثم الأذونات، واختر السماح.</string>
     <string name="energy_room">استمرار تشغيل الموسيقى في الخلفية</string>

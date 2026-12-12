@@ -207,6 +207,7 @@
     <string name="pl_open">פתח רשימת השמעה</string>
     <string name="pl_delete">מחק רשימת השמעה</string>
     <string name="pl_export">ייצוא הרשימה (.m3u)</string>
+    <string name="pl_export_one">ייצוא פלייליסט (.m3u)</string>
     <string name="pl_import">ייבוא פלייליסט (.m3u)</string>
     <string name="pl_name">שם</string>
     <string name="pl_saved">הפלייליסט נשמר</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">מכניס את הרצועות מרשימה שמורה לתור.</string>
     <string name="d_pl_delete">מוחק רשימה שמורה. השירים נשארים בטלפון.</string>
     <string name="d_pl_export">שומר את הרשימה הנוכחית בקובץ .m3u, לנגן אחר או כגיבוי.</string>
+    <string name="d_pl_export_one">בחרו פלייליסט שמור ושמרו אותו כקובץ .m3u.</string>
     <string name="d_pl_import">מוסיף לתור את השירים מקובץ .m3u או .m3u8.</string>
     <string name="d_fault_clear">מנקה את ההודעה עבור המסלול שלא התחיל.</string>
     <string name="d_fault_drop">מסיר מהרשימה את הרצועות שלא התחילו.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">מסיר את הרצועה מהרשימה. הקובץ נשאר בטלפון.</string>
     <string name="d_pl_open_row">מוסיף את הרצועות מרשימה זו לתור.</string>
     <string name="d_pl_delete_row">מוחק רשימה זו. השירים נשארים בטלפון.</string>
+    <string name="d_pl_export_row">שומר את הפלייליסט הזה בקובץ .m3u.</string>
     <string name="wizard_pick">סמן שפה אחת ברשימה. הרשימה היא אלפביתית. תוכל לשנות זאת מאוחר יותר מכפתור השפה.</string>
     <string name="perm_blocked">ההרשאה כבויה עבור Halovyn. פתחו את ההגדרות, אחר כך הרשאות, ובחרו לאפשר.</string>
     <string name="energy_room">המוזיקה תמשיך לפעול ברקע</string>

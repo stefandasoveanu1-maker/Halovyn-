@@ -207,6 +207,7 @@
     <string name="pl_open">Lejátszási lista megnyitása</string>
     <string name="pl_delete">Lejátszási lista törlése</string>
     <string name="pl_export">Lista exportálása (.m3u)</string>
+    <string name="pl_export_one">Lejátszási lista exportálása (.m3u)</string>
     <string name="pl_import">Lejátszási lista importálása (.m3u)</string>
     <string name="pl_name">Név</string>
     <string name="pl_saved">Lejátszási lista mentve</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">A sorba helyezi a számokat egy mentett listáról.</string>
     <string name="d_pl_delete">Törli a mentett listát. A dalok a telefonban maradnak.</string>
     <string name="d_pl_export">Az aktuális listát .m3u fájlba menti egy másik lejátszóhoz vagy biztonsági másolatként.</string>
+    <string name="d_pl_export_one">Válasszon egy mentett lejátszási listát, és mentse .m3u fájlként.</string>
     <string name="d_pl_import">Hozzáadja a sorhoz egy .m3u vagy .m3u8 fájl zeneszámait.</string>
     <string name="d_fault_clear">Törli a nem induló pálya értesítését.</string>
     <string name="d_fault_drop">Eltávolítja a listáról azokat a számokat, amelyek nem indultak el.</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">Eltávolítja a számot a listáról. A fájl a telefonon marad.</string>
     <string name="d_pl_open_row">Hozzáadja a számokat a listáról a sorhoz.</string>
     <string name="d_pl_delete_row">Törli ezt a listát. A dalok a telefonban maradnak.</string>
+    <string name="d_pl_export_row">Ezt a lejátszási listát .m3u fájlba menti.</string>
     <string name="perm_blocked">Az engedély ki van kapcsolva a Halovyn számára. Nyissa meg a Beállításokat, majd az Engedélyeket, és válassza az Engedélyezés lehetőséget.</string>
     <string name="energy_room">Zene lejátszása a háttérben</string>
     <string name="d_energy_room">Megnyitja a Halovyn akkumulátor-beállításait. Válassza a Korlátlan lehetőséget, vagy vegye ki a Halovynt az akkumulátor-optimalizálásból, hogy a telefon ne állítsa le a zenét kikapcsolt képernyőnél.</string>

@@ -207,6 +207,7 @@
     <string name="pl_open">Άνοιγμα λίστας αναπαραγωγής</string>
     <string name="pl_delete">Διαγραφή λίστας αναπαραγωγής</string>
     <string name="pl_export">Εξαγωγή λίστας (.m3u)</string>
+    <string name="pl_export_one">Εξαγωγή λίστας αναπαραγωγής (.m3u)</string>
     <string name="pl_import">Εισαγωγή λίστας (.m3u)</string>
     <string name="pl_name">Όνομα</string>
     <string name="pl_saved">Η λίστα αναπαραγωγής αποθηκεύτηκε</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">Βάζει τα κομμάτια από μια αποθηκευμένη λίστα στην ουρά.</string>
     <string name="d_pl_delete">Διαγράφει μια αποθηκευμένη λίστα. Τα τραγούδια μένουν στο τηλέφωνο.</string>
     <string name="d_pl_export">Αποθηκεύει την τρέχουσα λίστα σε αρχείο .m3u, για άλλη εφαρμογή ή ως αντίγραφο ασφαλείας.</string>
+    <string name="d_pl_export_one">Επιλέξτε μια αποθηκευμένη λίστα και αποθηκεύστε την ως αρχείο .m3u.</string>
     <string name="d_pl_import">Προσθέτει στην ουρά τα κομμάτια από αρχείο .m3u ή .m3u8.</string>
     <string name="d_fault_clear">Διαγράφει την ειδοποίηση για το κομμάτι που δεν ξεκίνησε.</string>
     <string name="d_fault_drop">Αφαιρεί από τη λίστα τα κομμάτια που δεν ξεκίνησαν.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">Αφαιρεί το κομμάτι από τη λίστα. Το αρχείο παραμένει στο τηλέφωνο.</string>
     <string name="d_pl_open_row">Προσθέτει τα κομμάτια από αυτήν τη λίστα στην ουρά.</string>
     <string name="d_pl_delete_row">Διαγράφει αυτήν τη λίστα. Τα τραγούδια μένουν στο τηλέφωνο.</string>
+    <string name="d_pl_export_row">Αποθηκεύει αυτή τη λίστα σε αρχείο .m3u.</string>
     <string name="wizard_pick">Επιλέξτε μία γλώσσα στη λίστα. Η λίστα είναι αλφαβητική. Μπορείτε να το αλλάξετε αργότερα από το κουμπί Γλώσσα.</string>
     <string name="perm_blocked">Η άδεια είναι απενεργοποιημένη για το Halovyn. Ανοίξτε τις Ρυθμίσεις, μετά τις Άδειες, και επιλέξτε Να επιτρέπεται.</string>
     <string name="energy_room">Η μουσική να παίζει στο παρασκήνιο</string>

@@ -207,6 +207,7 @@
     <string name="pl_open">Otevřít seznam skladeb</string>
     <string name="pl_delete">Smazat seznam skladeb</string>
     <string name="pl_export">Exportovat seznam (.m3u)</string>
+    <string name="pl_export_one">Exportovat playlist (.m3u)</string>
     <string name="pl_import">Importovat playlist (.m3u)</string>
     <string name="pl_name">Jméno</string>
     <string name="pl_saved">Playlist uložen</string>
@@ -669,6 +670,7 @@
     <string name="d_pl_open">Zařadí skladby z uloženého seznamu do fronty.</string>
     <string name="d_pl_delete">Smaže uložený seznam. Písničky zůstávají v telefonu.</string>
     <string name="d_pl_export">Uloží aktuální seznam do souboru .m3u pro jiný přehrávač nebo jako zálohu.</string>
+    <string name="d_pl_export_one">Vyberte uložený playlist a uložte jej jako soubor .m3u.</string>
     <string name="d_pl_import">Přidá do fronty skladby ze souboru .m3u nebo .m3u8.</string>
     <string name="d_fault_clear">Vymaže upozornění pro stopu, která nezačala.</string>
     <string name="d_fault_drop">Odebere ze seznamu skladby, které nezačaly.</string>
@@ -693,6 +695,7 @@
     <string name="d_remove">Odebere skladbu ze seznamu. Soubor zůstane v telefonu.</string>
     <string name="d_pl_open_row">Přidá skladby z tohoto seznamu do fronty.</string>
     <string name="d_pl_delete_row">Smaže tento seznam. Písničky zůstávají v telefonu.</string>
+    <string name="d_pl_export_row">Uloží tento playlist do souboru .m3u.</string>
     <string name="wizard_pick">Zaškrtněte jeden jazyk v seznamu. Seznam je abecední. Můžete jej později změnit pomocí tlačítka Jazyk.</string>
     <string name="perm_blocked">Oprávnění je pro Halovyn vypnuté. Otevřete Nastavení, potom Oprávnění, a zvolte Povolit.</string>
     <string name="energy_room">Nechat hudbu hrát na pozadí</string>

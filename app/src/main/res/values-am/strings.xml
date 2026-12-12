@@ -207,6 +207,7 @@
     <string name="pl_open">አጫዋች ዝርዝር ክፈት</string>
     <string name="pl_delete">አጫዋች ዝርዝር ሰርዝ</string>
     <string name="pl_export">ዝርዝር ላክ (.m3u)</string>
+    <string name="pl_export_one">አጫዋች ዝርዝር ላክ (.m3u)</string>
     <string name="pl_import">የአጫዋች ዝርዝር አስገባ (.m3u)</string>
     <string name="pl_name">ስም</string>
     <string name="pl_saved">አጫዋች ዝርዝር ተቀምጧል</string>
@@ -670,6 +671,7 @@
     <string name="d_pl_open">ትራኮቹን ከተቀመጡ ዝርዝር ውስጥ ወደ ወረፋው ያስቀምጣቸዋል.</string>
     <string name="d_pl_delete">የተቀመጠ ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
     <string name="d_pl_export">የአሁኑን ዝርዝር በ.m3u ፋይል ያስቀምጣል፣ ለሌላ ማጫወቻ ወይም እንደ ምትኬ።</string>
+    <string name="d_pl_export_one">የተቀመጠ አጫዋች ዝርዝር ይምረጡና እንደ .m3u ፋይል ያስቀምጡት።</string>
     <string name="d_pl_import">ከ.m3u ወይም .m3u8 ፋይል ያሉ ትራኮችን ወደ ወረፋው ያክላል።</string>
     <string name="d_fault_clear">ትራክ ላልጀመረው ማስታወቂያ ያጸዳል።</string>
     <string name="d_fault_drop">ያልተጀመሩትን ትራኮች ከዝርዝሩ ያስወግዳል።</string>
@@ -694,6 +696,7 @@
     <string name="d_remove">ትራኩን ከዝርዝሩ ያስወግዳል። ፋይሉ ስልኩ ላይ ይቆያል።</string>
     <string name="d_pl_open_row">ትራኮቹን ከዚህ ዝርዝር ወደ ወረፋ ያክላል።</string>
     <string name="d_pl_delete_row">ይህን ዝርዝር ይሰርዛል። ዘፈኖቹ በስልክ ላይ ይቆያሉ.</string>
+    <string name="d_pl_export_row">ይህን አጫዋች ዝርዝር በ.m3u ፋይል ያስቀምጣል።</string>
     <string name="perm_blocked">ፈቃዱ ለHalovyn ጠፍቷል። ቅንብሮችን ይክፈቱ፣ ከዚያ ፈቃዶችን፣ እና ፍቀድን ይምረጡ።</string>
     <string name="energy_room">ሙዚቃ ከበስተጀርባ እንዲጫወት ፍቀድ</string>
     <string name="d_energy_room">የHalovyn የባትሪ ቅንብሮችን ይከፍታል። ማያ ገጹ ሲጠፋ ስልኩ ሙዚቃን እንዳያቆም ያልተገደበ ይምረጡ ወይም Halovynን ከባትሪ ማትባት ያስወግዱ።</string>

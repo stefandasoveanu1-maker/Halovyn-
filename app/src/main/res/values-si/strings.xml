@@ -716,6 +716,12 @@
     <string name="pl_add_track">ධාවන ලැයිස්තුවට එක් කරන්න</string>
     <string name="d_pl_add_track">ගීතය සුරැකි ධාවන ලැයිස්තුවක අගට දමයි.</string>
     <string name="pl_track_gone">ගීතය තවදුරටත් ලැයිස්තුවේ නැත.</string>
+    <string name="pl_trim">ධාවන ලැයිස්තුවෙන් ගීතයක් ඉවත් කරන්න</string>
+    <string name="d_pl_trim">සුරැකි ධාවන ලැයිස්තුව විවෘත නොකර එයින් ගීත ඉවත් කරන්න. ගොනු දුරකථනයේම පවතී.</string>
+    <string name="d_pl_trim_row">මෙම ලැයිස්තුවේ ගීත පෙන්වන්න.</string>
+    <string name="d_pl_trim_track">ලැයිස්තුවෙන් ඉවත් කිරීමට තට්ටු කරන්න.</string>
+    <string name="pl_trimmed">ගීතය ලැයිස්තුවෙන් ඉවත් කළා.</string>
+    <string name="pl_no_tracks">ලැයිස්තුවේ ගීත නැත.</string>
     <string name="perm_blocked">Halovyn සඳහා අවසරය අක්‍රියයි. සැකසීම් විවෘත කර, පසුව අවසර, සහ ඉඩ දෙන්න තෝරන්න.</string>
     <string name="energy_room">පසුබිමේ සංගීතය වාදනය වීමට ඉඩ දෙන්න</string>
     <string name="d_energy_room">Halovyn සඳහා බැටරි සැකසීම් විවෘත කරයි. තිරය අක්‍රිය විට දුරකථනය සංගීතය නතර නොකිරීමට සීමා රහිත තෝරන්න හෝ Halovyn බැටරි ප්‍රශස්තකරණයෙන් ඉවත් කරන්න.</string>

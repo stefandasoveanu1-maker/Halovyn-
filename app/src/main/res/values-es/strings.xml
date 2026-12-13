@@ -715,6 +715,12 @@
     <string name="pl_add_track">Añadir a una lista</string>
     <string name="d_pl_add_track">Pone la pista al final de una lista guardada.</string>
     <string name="pl_track_gone">La pista ya no está en la lista.</string>
+    <string name="pl_trim">Quitar una canción de una lista</string>
+    <string name="d_pl_trim">Quita canciones de una lista guardada sin abrirla. Los archivos se quedan en el teléfono.</string>
+    <string name="d_pl_trim_row">Mostrar las canciones de esta lista.</string>
+    <string name="d_pl_trim_track">Toca para quitarla de la lista.</string>
+    <string name="pl_trimmed">La canción se quitó de la lista.</string>
+    <string name="pl_no_tracks">La lista no tiene canciones.</string>
     <string name="wizard_pick">Marque un idioma en la lista. La lista es alfabética. Puedes cambiarlo más tarde desde el botón Idioma.</string>
     <string name="perm_blocked">El permiso está desactivado para Halovyn. Abre Ajustes, luego Permisos, y elige Permitir.</string>
     <string name="energy_room">Mantener la música en segundo plano</string>

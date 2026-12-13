@@ -715,6 +715,12 @@
     <string name="pl_add_track">Добавяне в плейлист</string>
     <string name="d_pl_add_track">Добавя песента в края на запазен плейлист.</string>
     <string name="pl_track_gone">Песента вече не е в списъка.</string>
+    <string name="pl_trim">Премахни песен от плейлист</string>
+    <string name="d_pl_trim">Премахвайте песни от запазен плейлист, без да го отваряте. Файловете остават на телефона.</string>
+    <string name="d_pl_trim_row">Покажи песните в този плейлист.</string>
+    <string name="d_pl_trim_track">Докоснете, за да я премахнете от плейлиста.</string>
+    <string name="pl_trimmed">Песента е премахната от плейлиста.</string>
+    <string name="pl_no_tracks">Плейлистът няма песни.</string>
     <string name="wizard_pick">Отбележете един език в списъка. Списъкът е по азбучен ред. Можете да го промените по-късно от бутона Език.</string>
     <string name="perm_blocked">Разрешението за Halovyn е изключено. Отворете Настройки, после Разрешения, и изберете Разрешаване.</string>
     <string name="energy_room">Музиката да свири във фонов режим</string>

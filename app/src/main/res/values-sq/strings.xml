@@ -716,6 +716,12 @@
     <string name="pl_add_track">Shto në listë luajtjeje</string>
     <string name="d_pl_add_track">E vendos këngën në fund të një liste të ruajtur.</string>
     <string name="pl_track_gone">Kënga nuk është më në listë.</string>
+    <string name="pl_trim">Hiq një këngë nga lista</string>
+    <string name="d_pl_trim">Hiq këngë nga një listë e ruajtur pa e hapur. Skedarët mbeten në telefon.</string>
+    <string name="d_pl_trim_row">Shfaq këngët e kësaj liste.</string>
+    <string name="d_pl_trim_track">Prek për ta hequr nga lista.</string>
+    <string name="pl_trimmed">Kënga u hoq nga lista.</string>
+    <string name="pl_no_tracks">Lista nuk ka këngë.</string>
     <string name="perm_blocked">Leja është e çaktivizuar për Halovyn. Hap Cilësimet, pastaj Lejet, dhe zgjidh Lejo.</string>
     <string name="energy_room">Lëre muzikën të luajë në sfond</string>
     <string name="d_energy_room">Hap cilësimet e baterisë për Halovyn. Zgjidh Pa kufizime ose hiq Halovyn nga optimizimi i baterisë që telefoni të mos e ndalojë muzikën me ekranin të fikur.</string>

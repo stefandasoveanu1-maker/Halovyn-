@@ -715,6 +715,12 @@
     <string name="pl_add_track">Thêm vào danh sách phát</string>
     <string name="d_pl_add_track">Đặt bài hát vào cuối một danh sách phát đã lưu.</string>
     <string name="pl_track_gone">Bài hát không còn trong danh sách.</string>
+    <string name="pl_trim">Xóa bài hát khỏi danh sách phát</string>
+    <string name="d_pl_trim">Xóa bài hát khỏi danh sách phát đã lưu mà không cần mở. Tệp vẫn ở trên điện thoại.</string>
+    <string name="d_pl_trim_row">Hiện các bài hát trong danh sách phát này.</string>
+    <string name="d_pl_trim_track">Nhấn để xóa khỏi danh sách phát.</string>
+    <string name="pl_trimmed">Đã xóa bài hát khỏi danh sách phát.</string>
+    <string name="pl_no_tracks">Danh sách phát không có bài hát.</string>
     <string name="wizard_pick">Đánh dấu vào một ngôn ngữ trong danh sách. Danh sách này được sắp xếp theo thứ tự bảng chữ cái. Bạn có thể thay đổi nó sau từ nút Ngôn ngữ.</string>
     <string name="perm_blocked">Quyền đã bị tắt cho Halovyn. Mở Cài đặt, rồi Quyền, và chọn Cho phép.</string>
     <string name="energy_room">Cho nhạc phát trong nền</string>

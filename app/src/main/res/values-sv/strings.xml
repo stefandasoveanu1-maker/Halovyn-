@@ -715,6 +715,12 @@
     <string name="pl_add_track">Lägg till i en spellista</string>
     <string name="d_pl_add_track">Lägger låten sist i en sparad spellista.</string>
     <string name="pl_track_gone">Låten finns inte längre i listan.</string>
+    <string name="pl_trim">Ta bort ett spår från en spellista</string>
+    <string name="d_pl_trim">Ta bort spår från en sparad spellista utan att öppna den. Filerna finns kvar på telefonen.</string>
+    <string name="d_pl_trim_row">Visa spåren i den här spellistan.</string>
+    <string name="d_pl_trim_track">Tryck för att ta bort det från spellistan.</string>
+    <string name="pl_trimmed">Spåret togs bort från spellistan.</string>
+    <string name="pl_no_tracks">Spellistan har inga spår.</string>
     <string name="wizard_pick">Markera ett språk i listan. Listan är alfabetisk. Du kan ändra det senare från knappen Språk.</string>
     <string name="perm_blocked">Behörigheten är avstängd för Halovyn. Öppna Inställningar, sedan Behörigheter, och välj Tillåt.</string>
     <string name="energy_room">Låt musiken spela i bakgrunden</string>

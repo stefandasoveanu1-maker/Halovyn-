@@ -716,6 +716,12 @@
     <string name="pl_add_track">Toevoegen aan een afspeellijst</string>
     <string name="d_pl_add_track">Zet het nummer achteraan in een opgeslagen afspeellijst.</string>
     <string name="pl_track_gone">Het nummer staat niet meer in de lijst.</string>
+    <string name="pl_trim">Nummer uit een afspeellijst verwijderen</string>
+    <string name="d_pl_trim">Verwijder nummers uit een opgeslagen afspeellijst zonder die te openen. De bestanden blijven op de telefoon.</string>
+    <string name="d_pl_trim_row">De nummers in deze afspeellijst tonen.</string>
+    <string name="d_pl_trim_track">Tik om het uit de afspeellijst te verwijderen.</string>
+    <string name="pl_trimmed">Het nummer is uit de afspeellijst verwijderd.</string>
+    <string name="pl_no_tracks">De afspeellijst heeft geen nummers.</string>
     <string name="perm_blocked">De toestemming staat uit voor Halovyn. Open Instellingen, dan Rechten, en kies Toestaan.</string>
     <string name="energy_room">Muziek op de achtergrond laten spelen</string>
     <string name="d_energy_room">Opent de batterij-instellingen voor Halovyn. Kies Onbeperkt of haal Halovyn uit batterijoptimalisatie, zodat de telefoon de muziek niet stopt als het scherm uit is.</string>

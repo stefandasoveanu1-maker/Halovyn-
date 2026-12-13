@@ -715,6 +715,12 @@
     <string name="pl_add_track">Προσθήκη σε λίστα</string>
     <string name="d_pl_add_track">Βάζει το κομμάτι στο τέλος μιας αποθηκευμένης λίστας.</string>
     <string name="pl_track_gone">Το κομμάτι δεν είναι πια στη λίστα.</string>
+    <string name="pl_trim">Αφαίρεση κομματιού από λίστα</string>
+    <string name="d_pl_trim">Αφαιρέστε κομμάτια από μια αποθηκευμένη λίστα χωρίς να την ανοίξετε. Τα αρχεία μένουν στο τηλέφωνο.</string>
+    <string name="d_pl_trim_row">Εμφάνιση των κομματιών αυτής της λίστας.</string>
+    <string name="d_pl_trim_track">Πατήστε για αφαίρεση από τη λίστα.</string>
+    <string name="pl_trimmed">Το κομμάτι αφαιρέθηκε από τη λίστα.</string>
+    <string name="pl_no_tracks">Η λίστα δεν έχει κομμάτια.</string>
     <string name="wizard_pick">Επιλέξτε μία γλώσσα στη λίστα. Η λίστα είναι αλφαβητική. Μπορείτε να το αλλάξετε αργότερα από το κουμπί Γλώσσα.</string>
     <string name="perm_blocked">Η άδεια είναι απενεργοποιημένη για το Halovyn. Ανοίξτε τις Ρυθμίσεις, μετά τις Άδειες, και επιλέξτε Να επιτρέπεται.</string>
     <string name="energy_room">Η μουσική να παίζει στο παρασκήνιο</string>

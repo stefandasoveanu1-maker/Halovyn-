@@ -716,6 +716,12 @@
     <string name="pl_add_track">Dodaj na popis za reprodukciju</string>
     <string name="d_pl_add_track">Stavlja pjesmu na kraj spremljenog popisa za reprodukciju.</string>
     <string name="pl_track_gone">Pjesma više nije na popisu.</string>
+    <string name="pl_trim">Ukloni pjesmu s popisa za reprodukciju</string>
+    <string name="d_pl_trim">Uklonite pjesme sa spremljenog popisa bez otvaranja. Datoteke ostaju na telefonu.</string>
+    <string name="d_pl_trim_row">Prikaži pjesme na ovom popisu.</string>
+    <string name="d_pl_trim_track">Dodirnite da je uklonite s popisa.</string>
+    <string name="pl_trimmed">Pjesma je uklonjena s popisa.</string>
+    <string name="pl_no_tracks">Popis nema pjesama.</string>
     <string name="perm_blocked">Dopuštenje je isključeno za Halovyn. Otvorite Postavke, zatim Dopuštenja, i odaberite Dopusti.</string>
     <string name="energy_room">Neka glazba svira u pozadini</string>
     <string name="d_energy_room">Otvara postavke baterije za Halovyn. Odaberite Bez ograničenja ili uklonite Halovyn iz optimizacije baterije kako telefon ne bi zaustavio glazbu kad je zaslon isključen.</string>

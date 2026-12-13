@@ -715,6 +715,12 @@
     <string name="pl_add_track">Føj til en playliste</string>
     <string name="d_pl_add_track">Sætter nummeret sidst i en gemt playliste.</string>
     <string name="pl_track_gone">Nummeret er ikke længere på listen.</string>
+    <string name="pl_trim">Fjern et nummer fra en playliste</string>
+    <string name="d_pl_trim">Fjern numre fra en gemt playliste uden at åbne den. Filerne bliver på telefonen.</string>
+    <string name="d_pl_trim_row">Vis numrene i denne playliste.</string>
+    <string name="d_pl_trim_track">Tryk for at fjerne det fra playlisten.</string>
+    <string name="pl_trimmed">Nummeret blev fjernet fra playlisten.</string>
+    <string name="pl_no_tracks">Playlisten har ingen numre.</string>
     <string name="wizard_pick">Sæt kryds i ét sprog på listen. Listen er alfabetisk. Du kan ændre det senere fra knappen Sprog.</string>
     <string name="perm_blocked">Tilladelsen er slået fra for Halovyn. Åbn Indstillinger, derefter Tilladelser, og vælg Tillad.</string>
     <string name="energy_room">Lad musikken spille i baggrunden</string>

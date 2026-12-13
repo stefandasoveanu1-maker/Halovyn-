@@ -716,6 +716,12 @@
     <string name="pl_add_track">Legg til i en spilleliste</string>
     <string name="d_pl_add_track">Legger sporet sist i en lagret spilleliste.</string>
     <string name="pl_track_gone">Sporet er ikke lenger i listen.</string>
+    <string name="pl_trim">Fjern et spor fra en spilleliste</string>
+    <string name="d_pl_trim">Fjern spor fra en lagret spilleliste uten å åpne den. Filene blir værende på telefonen.</string>
+    <string name="d_pl_trim_row">Vis sporene i denne spillelisten.</string>
+    <string name="d_pl_trim_track">Trykk for å fjerne det fra spillelisten.</string>
+    <string name="pl_trimmed">Sporet ble fjernet fra spillelisten.</string>
+    <string name="pl_no_tracks">Spillelisten har ingen spor.</string>
     <string name="perm_blocked">Tillatelsen er slått av for Halovyn. Åpne Innstillinger, deretter Tillatelser, og velg Tillat.</string>
     <string name="energy_room">La musikken spille i bakgrunnen</string>
     <string name="d_energy_room">Åpner batteriinnstillingene for Halovyn. Velg Ubegrenset eller fjern Halovyn fra batterioptimalisering, så telefonen ikke stopper musikken når skjermen er av.</string>

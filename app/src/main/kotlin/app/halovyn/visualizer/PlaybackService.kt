@@ -4041,6 +4041,59 @@ class PlaybackService : Service() {
             }
         })
     }
+    // Piesele unui playlist salvat, pentru „Scoate o piesă dintr-un playlist”: adresele și numele, citite
+    // pe firul saveWork (fișierul poate avea câțiva MB). Piesele fără nume salvat primesc numele fișierului,
+    // ca la deschiderea playlistului. null dacă playlistul nu mai există sau fișierul nu poate fi citit.
+    fun playlistTracks(name: String, done: (Array<ArrayList<String>>?) -> Unit) {
+        this.listWork<Array<ArrayList<String>>?>(null, done, {
+            var read: Array<ArrayList<String>>? = this.readPlaylist(name)
+            if (read != null) {
+                var labels: ArrayList<String> = read[1]
+                for (i in 0 until labels.size) {
+                    if (labels.get(i).isEmpty()) {
+                        labels.set(i, this.shortName(Uri.parse(read[0].get(i))))
+                    }
+                }
+            }
+            read
+        })
+    }
+    // Scoaterea unei piese dintr-un playlist salvat, fără să-l deschizi în coadă. Piesa se caută după adresă
+    // lângă poziția atinsă (o scoatere de dinainte, încă nescrisă când s-a atins, poate muta pozițiile); citirea,
+    // schimbarea și scrierea se fac pe firul saveWork, ca la celelalte operații cu playlisturi. Întoarce un cod
+    // din PlaylistTrim sau SAVE_FAILED dacă fișierul nu s-a putut scrie (card scos, memorie plină).
+    fun removeFromPlaylist(name: String, uri: String, hint: Int, done: (Int) -> Unit) {
+        this.listWork(PlaylistTrim.MISSING, done, {
+            var all: JSONObject = this.readLists()
+            var one: JSONObject? = all.optJSONObject(name)
+            var uris: JSONArray? = one?.optJSONArray("u")
+            if (one == null || uris == null) {
+                PlaylistTrim.MISSING
+            } else {
+                var have: ArrayList<String> = ArrayList<String>(uris.length())
+                for (i in 0 until uris.length()) {
+                    have.add(uris.optString(i, ""))
+                }
+                var at: Int = PlaylistTrim.at(have, uri, hint)
+                if (at < 0) {
+                    PlaylistTrim.GONE
+                } else {
+                    var labels: JSONArray? = one.optJSONArray("n")
+                    var oldLabels: ArrayList<String> = ArrayList<String>()
+                    if (labels != null) {
+                        for (i in 0 until labels.length()) {
+                            oldLabels.add(labels.optString(i, ""))
+                        }
+                    }
+                    var keep: ArrayList<String> = PlaylistTrim.labelsWithout(oldLabels, have.size, at)
+                    have.removeAt(at)
+                    one.put("u", JSONArray(have) as Any)
+                    one.put("n", JSONArray(keep) as Any)
+                    if (this.writeBig(BigLists.PLAYLISTS, all.toString())) PlaylistTrim.OK else SAVE_FAILED
+                }
+            }
+        })
+    }
     // Exportul listei într-un fișier .m3u (UTF-8) ales de utilizator (selectorul de sistem, fără permisiuni noi).
     // Adresele și numele se copiază acum, pe firul principal; căile se află și fișierul se scrie pe un fir
     // propriu, ca o listă de zeci de mii de piese să nu țină nici ecranul, nici salvarea listei (saveWork).

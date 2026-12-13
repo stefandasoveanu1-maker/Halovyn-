@@ -716,6 +716,12 @@
     <string name="pl_add_track">Додај во плејлиста</string>
     <string name="d_pl_add_track">Ја става песната на крајот од зачувана плејлиста.</string>
     <string name="pl_track_gone">Песната веќе не е во листата.</string>
+    <string name="pl_trim">Отстрани песна од плејлиста</string>
+    <string name="d_pl_trim">Отстранувајте песни од зачувана плејлиста без да ја отворате. Датотеките остануваат на телефонот.</string>
+    <string name="d_pl_trim_row">Прикажи ги песните во оваа плејлиста.</string>
+    <string name="d_pl_trim_track">Допрете за да ја отстраните од плејлистата.</string>
+    <string name="pl_trimmed">Песната е отстранета од плејлистата.</string>
+    <string name="pl_no_tracks">Плејлистата нема песни.</string>
     <string name="perm_blocked">Дозволата е исклучена за Halovyn. Отворете Поставки, потоа Дозволи, и изберете Дозволи.</string>
     <string name="energy_room">Музиката да свири во заднина</string>
     <string name="d_energy_room">Ги отвора поставките за батерија за Halovyn. Изберете „Без ограничување“ или извадете го Halovyn од оптимизацијата на батеријата, за телефонот да не ја запре музиката при исклучен екран.</string>

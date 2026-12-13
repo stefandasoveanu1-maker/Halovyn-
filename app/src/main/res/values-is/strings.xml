@@ -716,6 +716,12 @@
     <string name="pl_add_track">Bæta við spilunarlista</string>
     <string name="d_pl_add_track">Setur lagið aftast á vistaðan spilunarlista.</string>
     <string name="pl_track_gone">Lagið er ekki lengur á listanum.</string>
+    <string name="pl_trim">Fjarlægja lag af spilunarlista</string>
+    <string name="d_pl_trim">Fjarlægðu lög af vistuðum spilunarlista án þess að opna hann. Skrárnar verða áfram í símanum.</string>
+    <string name="d_pl_trim_row">Sýna lögin á þessum spilunarlista.</string>
+    <string name="d_pl_trim_track">Ýttu til að fjarlægja það af listanum.</string>
+    <string name="pl_trimmed">Lagið var fjarlægt af spilunarlistanum.</string>
+    <string name="pl_no_tracks">Spilunarlistinn er tómur.</string>
     <string name="perm_blocked">Heimildin er óvirk fyrir Halovyn. Opnaðu Stillingar, síðan Heimildir, og veldu Leyfa.</string>
     <string name="energy_room">Leyfa tónlist að spila í bakgrunni</string>
     <string name="d_energy_room">Opnar rafhlöðustillingar Halovyn. Veldu Ótakmarkað eða fjarlægðu Halovyn úr rafhlöðusparnaði svo síminn stöðvi ekki tónlistina þegar slökkt er á skjánum.</string>

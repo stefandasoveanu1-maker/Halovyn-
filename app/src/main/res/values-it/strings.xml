@@ -716,6 +716,12 @@
     <string name="pl_add_track">Aggiungi a una playlist</string>
     <string name="d_pl_add_track">Mette il brano alla fine di una playlist salvata.</string>
     <string name="pl_track_gone">Il brano non è più nella lista.</string>
+    <string name="pl_trim">Rimuovi un brano da una playlist</string>
+    <string name="d_pl_trim">Rimuovi brani da una playlist salvata senza aprirla. I file restano sul telefono.</string>
+    <string name="d_pl_trim_row">Mostra i brani di questa playlist.</string>
+    <string name="d_pl_trim_track">Tocca per rimuoverlo dalla playlist.</string>
+    <string name="pl_trimmed">Il brano è stato rimosso dalla playlist.</string>
+    <string name="pl_no_tracks">La playlist non ha brani.</string>
     <string name="perm_blocked">L\'autorizzazione è disattivata per Halovyn. Apri Impostazioni, poi Autorizzazioni, e scegli Consenti.</string>
     <string name="energy_room">Continua la musica in background</string>
     <string name="d_energy_room">Apre le impostazioni della batteria di Halovyn. Scegli Senza restrizioni o togli Halovyn dall\'ottimizzazione della batteria, così il telefono non ferma la musica a schermo spento.</string>

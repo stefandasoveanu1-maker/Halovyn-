@@ -716,6 +716,12 @@
     <string name="pl_add_track">ወደ አጫዋች ዝርዝር አክል</string>
     <string name="d_pl_add_track">ዘፈኑን በተቀመጠ አጫዋች ዝርዝር መጨረሻ ላይ ያስቀምጣል።</string>
     <string name="pl_track_gone">ዘፈኑ ከእንግዲህ በዝርዝሩ ውስጥ የለም።</string>
+    <string name="pl_trim">ዘፈን ከአጫዋች ዝርዝር አስወግድ</string>
+    <string name="d_pl_trim">ሳይከፍቱት ከተቀመጠ አጫዋች ዝርዝር ዘፈኖችን ያስወግዱ። ፋይሎቹ በስልኩ ላይ ይቆያሉ።</string>
+    <string name="d_pl_trim_row">በዚህ አጫዋች ዝርዝር ውስጥ ያሉትን ዘፈኖች አሳይ።</string>
+    <string name="d_pl_trim_track">ከአጫዋች ዝርዝሩ ለማስወገድ መታ ያድርጉ።</string>
+    <string name="pl_trimmed">ዘፈኑ ከአጫዋች ዝርዝሩ ተወግዷል።</string>
+    <string name="pl_no_tracks">አጫዋች ዝርዝሩ ዘፈኖች የሉትም።</string>
     <string name="perm_blocked">ፈቃዱ ለHalovyn ጠፍቷል። ቅንብሮችን ይክፈቱ፣ ከዚያ ፈቃዶችን፣ እና ፍቀድን ይምረጡ።</string>
     <string name="energy_room">ሙዚቃ ከበስተጀርባ እንዲጫወት ፍቀድ</string>
     <string name="d_energy_room">የHalovyn የባትሪ ቅንብሮችን ይከፍታል። ማያ ገጹ ሲጠፋ ስልኩ ሙዚቃን እንዳያቆም ያልተገደበ ይምረጡ ወይም Halovynን ከባትሪ ማትባት ያስወግዱ።</string>

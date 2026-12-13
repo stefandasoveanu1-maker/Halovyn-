@@ -716,6 +716,12 @@
     <string name="pl_add_track">Ойнотуу тизмесине кошуу</string>
     <string name="d_pl_add_track">Ырды сакталган ойнотуу тизмесинин аягына коёт.</string>
     <string name="pl_track_gone">Ыр мындан ары тизмеде жок.</string>
+    <string name="pl_trim">Ойнотуу тизмесинен ырды алып салуу</string>
+    <string name="d_pl_trim">Сакталган тизмени ачпай туруп андан ырларды алып салыңыз. Файлдар телефондо калат.</string>
+    <string name="d_pl_trim_row">Бул тизмедеги ырларды көрсөтүү.</string>
+    <string name="d_pl_trim_track">Тизмеден алып салуу үчүн таптаңыз.</string>
+    <string name="pl_trimmed">Ыр тизмеден алынды.</string>
+    <string name="pl_no_tracks">Тизмеде ыр жок.</string>
     <string name="perm_blocked">Halovyn үчүн уруксат өчүрүлгөн. Жөндөөлөрдү, андан кийин Уруксаттарды ачып, Уруксат берүүнү тандаңыз.</string>
     <string name="energy_room">Музыка фондо ойной берсин</string>
     <string name="d_energy_room">Halovyn үчүн батарея жөндөөлөрүн ачат. Экран өчкөндө телефон музыканы токтотпошу үчүн «Чектөөсүз» тандаңыз же Halovyn\'ди батареяны үнөмдөөдөн чыгарыңыз.</string>

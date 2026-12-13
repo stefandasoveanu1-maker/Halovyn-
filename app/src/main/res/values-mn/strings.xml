@@ -716,6 +716,12 @@
     <string name="pl_add_track">Тоглуулах жагсаалтад нэмэх</string>
     <string name="d_pl_add_track">Дууг хадгалсан тоглуулах жагсаалтын төгсгөлд нэмнэ.</string>
     <string name="pl_track_gone">Дуу жагсаалтад байхгүй болсон.</string>
+    <string name="pl_trim">Тоглуулах жагсаалтаас дуу хасах</string>
+    <string name="d_pl_trim">Хадгалсан жагсаалтыг нээлгүйгээр дуунуудыг хасна. Файлууд утсандаа үлдэнэ.</string>
+    <string name="d_pl_trim_row">Энэ жагсаалтын дуунуудыг харуулах.</string>
+    <string name="d_pl_trim_track">Жагсаалтаас хасахын тулд товшино уу.</string>
+    <string name="pl_trimmed">Дууг жагсаалтаас хаслаа.</string>
+    <string name="pl_no_tracks">Жагсаалтад дуу алга.</string>
     <string name="perm_blocked">Halovyn-ийн зөвшөөрөл унтраалттай байна. Тохиргоо, дараа нь Зөвшөөрлүүдийг нээж, Зөвшөөрөхийг сонгоно уу.</string>
     <string name="energy_room">Хөгжмийг арын горимд тоглуулах</string>
     <string name="d_energy_room">Halovyn-ийн батерейны тохиргоог нээнэ. Дэлгэц унтарсан үед утас хөгжмийг зогсоохгүйн тулд «Хязгааргүй»-г сонгох эсвэл Halovyn-ийг батерейны оновчлолоос хасна уу.</string>

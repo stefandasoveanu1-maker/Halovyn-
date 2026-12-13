@@ -716,6 +716,12 @@
     <string name="pl_add_track">Cuir le seinmliosta</string>
     <string name="d_pl_add_track">Cuireann sé an rian ag deireadh seinmliosta sábháilte.</string>
     <string name="pl_track_gone">Níl an rian sa liosta a thuilleadh.</string>
+    <string name="pl_trim">Bain rian as seinmliosta</string>
+    <string name="d_pl_trim">Bain rianta as seinmliosta sábháilte gan é a oscailt. Fanann na comhaid ar an bhfón.</string>
+    <string name="d_pl_trim_row">Taispeáin na rianta sa seinmliosta seo.</string>
+    <string name="d_pl_trim_track">Tapáil chun é a bhaint as an seinmliosta.</string>
+    <string name="pl_trimmed">Baineadh an rian as an seinmliosta.</string>
+    <string name="pl_no_tracks">Níl aon rianta sa seinmliosta.</string>
     <string name="perm_blocked">Tá an cead múchta do Halovyn. Oscail Socruithe, ansin Ceadanna, agus roghnaigh Ceadaigh.</string>
     <string name="energy_room">Lig don cheol seinm sa chúlra</string>
     <string name="d_energy_room">Osclaíonn sé socruithe ceallraí Halovyn. Roghnaigh Gan srian nó bain Halovyn den bharrfheabhsú ceallraí ionas nach stopfaidh an fón an ceol nuair a bhíonn an scáileán múchta.</string>

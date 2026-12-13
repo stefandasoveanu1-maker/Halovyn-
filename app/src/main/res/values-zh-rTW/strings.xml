@@ -715,6 +715,12 @@
     <string name="pl_add_track">加入播放清單</string>
     <string name="d_pl_add_track">將曲目放到已儲存播放清單的末尾。</string>
     <string name="pl_track_gone">此曲目已不在清單中。</string>
+    <string name="pl_trim">從播放清單中移除歌曲</string>
+    <string name="d_pl_trim">不必開啟即可從已儲存的播放清單中移除歌曲。檔案仍保留在手機上。</string>
+    <string name="d_pl_trim_row">顯示此播放清單中的歌曲。</string>
+    <string name="d_pl_trim_track">輕觸即可從播放清單中移除。</string>
+    <string name="pl_trimmed">已從播放清單中移除歌曲。</string>
+    <string name="pl_no_tracks">播放清單中沒有歌曲。</string>
     <string name="wizard_pick">在清單中勾選一種語言。此列表按字母順序排列。您可以稍後透過“語言”按鈕進行更改。</string>
     <string name="perm_blocked">Halovyn 的權限已關閉。請開啟「設定」，然後進入「權限」，選擇「允許」。</string>
     <string name="energy_room">讓音樂在背景繼續播放</string>

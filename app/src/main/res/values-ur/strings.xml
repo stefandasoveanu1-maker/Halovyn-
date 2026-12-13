@@ -716,6 +716,12 @@
     <string name="pl_add_track">پلے لسٹ میں شامل کریں</string>
     <string name="d_pl_add_track">گانے کو محفوظ پلے لسٹ کے آخر میں رکھتا ہے۔</string>
     <string name="pl_track_gone">گانا اب فہرست میں نہیں ہے۔</string>
+    <string name="pl_trim">پلے لسٹ سے ٹریک ہٹائیں</string>
+    <string name="d_pl_trim">محفوظ پلے لسٹ کھولے بغیر اس سے ٹریک ہٹائیں۔ فائلیں فون پر ہی رہتی ہیں۔</string>
+    <string name="d_pl_trim_row">اس پلے لسٹ کے ٹریک دکھائیں۔</string>
+    <string name="d_pl_trim_track">پلے لسٹ سے ہٹانے کے لیے تھپتھپائیں۔</string>
+    <string name="pl_trimmed">ٹریک پلے لسٹ سے ہٹا دیا گیا۔</string>
+    <string name="pl_no_tracks">پلے لسٹ میں کوئی ٹریک نہیں۔</string>
     <string name="perm_blocked">Halovyn کے لیے اجازت بند ہے۔ ترتیبات کھولیں، پھر اجازتیں، اور اجازت دیں منتخب کریں۔</string>
     <string name="energy_room">پس منظر میں موسیقی چلنے دیں</string>
     <string name="d_energy_room">Halovyn کی بیٹری ترتیبات کھولتا ہے۔ اسکرین بند ہونے پر فون موسیقی نہ روکے، اس کے لیے غیر محدود منتخب کریں یا Halovyn کو بیٹری کی بہتری سے ہٹا دیں۔</string>

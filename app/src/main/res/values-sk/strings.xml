@@ -715,6 +715,12 @@
     <string name="pl_add_track">Pridať do playlistu</string>
     <string name="d_pl_add_track">Pridá skladbu na koniec uloženého playlistu.</string>
     <string name="pl_track_gone">Skladba už nie je v zozname.</string>
+    <string name="pl_trim">Odstrániť skladbu zo zoznamu</string>
+    <string name="d_pl_trim">Odstraňujte skladby z uloženého zoznamu bez jeho otvorenia. Súbory zostanú v telefóne.</string>
+    <string name="d_pl_trim_row">Zobraziť skladby v tomto zozname.</string>
+    <string name="d_pl_trim_track">Klepnutím ju odstránite zo zoznamu.</string>
+    <string name="pl_trimmed">Skladba bola odstránená zo zoznamu.</string>
+    <string name="pl_no_tracks">Zoznam nemá žiadne skladby.</string>
     <string name="wizard_pick">Zaškrtnite jeden jazyk v zozname. Zoznam je abecedný. Neskôr ho môžete zmeniť pomocou tlačidla Jazyk.</string>
     <string name="perm_blocked">Povolenie je pre Halovyn vypnuté. Otvorte Nastavenia, potom Povolenia, a zvoľte Povoliť.</string>
     <string name="energy_room">Nechať hudbu hrať na pozadí</string>

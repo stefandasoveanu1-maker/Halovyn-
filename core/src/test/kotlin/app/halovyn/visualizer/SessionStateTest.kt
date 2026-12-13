@@ -455,6 +455,7 @@ object SessionStateTest {
         PlaylistRenameTest.main(args)
         PlaylistCopyTest.main(args)
         PlaylistAddTest.main(args)
+        PlaylistTrimTest.main(args)
         OrderUndoTest.main(args)
         System.out.println("sesiune ok")
     }

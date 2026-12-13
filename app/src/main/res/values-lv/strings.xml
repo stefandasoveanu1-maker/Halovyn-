@@ -716,6 +716,12 @@
     <string name="pl_add_track">Pievienot atskaņošanas sarakstam</string>
     <string name="d_pl_add_track">Ievieto dziesmu saglabāta atskaņošanas saraksta beigās.</string>
     <string name="pl_track_gone">Dziesmas sarakstā vairs nav.</string>
+    <string name="pl_trim">Noņemt dziesmu no atskaņošanas saraksta</string>
+    <string name="d_pl_trim">Noņemiet dziesmas no saglabāta saraksta, to neatverot. Faili paliek tālrunī.</string>
+    <string name="d_pl_trim_row">Rādīt šī saraksta dziesmas.</string>
+    <string name="d_pl_trim_track">Pieskarieties, lai noņemtu no saraksta.</string>
+    <string name="pl_trimmed">Dziesma noņemta no saraksta.</string>
+    <string name="pl_no_tracks">Sarakstā nav dziesmu.</string>
     <string name="perm_blocked">Halovyn atļauja ir izslēgta. Atveriet Iestatījumus, tad Atļaujas, un izvēlieties Atļaut.</string>
     <string name="energy_room">Ļaut mūzikai skanēt fonā</string>
     <string name="d_energy_room">Atver Halovyn akumulatora iestatījumus. Izvēlieties “Bez ierobežojumiem” vai izņemiet Halovyn no akumulatora optimizācijas, lai tālrunis neapturētu mūziku ar izslēgtu ekrānu.</string>

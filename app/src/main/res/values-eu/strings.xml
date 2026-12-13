@@ -716,6 +716,12 @@
     <string name="pl_add_track">Gehitu erreprodukzio-zerrendara</string>
     <string name="d_pl_add_track">Pista gordetako zerrenda baten amaieran jartzen du.</string>
     <string name="pl_track_gone">Pista jada ez dago zerrendan.</string>
+    <string name="pl_trim">Kendu abesti bat erreprodukzio-zerrendatik</string>
+    <string name="d_pl_trim">Kendu abestiak gordetako zerrenda batetik ireki gabe. Fitxategiak telefonoan geratzen dira.</string>
+    <string name="d_pl_trim_row">Erakutsi zerrenda honetako abestiak.</string>
+    <string name="d_pl_trim_track">Sakatu zerrendatik kentzeko.</string>
+    <string name="pl_trimmed">Abestia zerrendatik kendu da.</string>
+    <string name="pl_no_tracks">Zerrendak ez du abestirik.</string>
     <string name="perm_blocked">Baimena desaktibatuta dago Halovyn-entzat. Ireki Ezarpenak, gero Baimenak, eta aukeratu Baimendu.</string>
     <string name="energy_room">Utzi musika atzeko planoan jotzen</string>
     <string name="d_energy_room">Halovyn-en bateria-ezarpenak irekitzen ditu. Aukeratu Murriztapenik gabe edo kendu Halovyn bateriaren optimizaziotik, telefonoak musika gelditu ez dezan pantaila itzalita dagoenean.</string>

@@ -716,6 +716,12 @@
     <string name="pl_add_track">प्लेलिस्ट में जोड़ें</string>
     <string name="d_pl_add_track">गाने को सहेजी गई प्लेलिस्ट के अंत में रखता है।</string>
     <string name="pl_track_gone">गाना अब सूची में नहीं है।</string>
+    <string name="pl_trim">प्लेलिस्ट से ट्रैक हटाएँ</string>
+    <string name="d_pl_trim">सहेजी गई प्लेलिस्ट को खोले बिना उससे ट्रैक हटाएँ। फ़ाइलें फ़ोन पर ही रहती हैं।</string>
+    <string name="d_pl_trim_row">इस प्लेलिस्ट के ट्रैक दिखाएँ।</string>
+    <string name="d_pl_trim_track">प्लेलिस्ट से हटाने के लिए टैप करें।</string>
+    <string name="pl_trimmed">ट्रैक प्लेलिस्ट से हटा दिया गया।</string>
+    <string name="pl_no_tracks">प्लेलिस्ट में कोई ट्रैक नहीं है।</string>
     <string name="perm_blocked">Halovyn के लिए अनुमति बंद है। सेटिंग खोलें, फिर अनुमतियां, और अनुमति दें चुनें।</string>
     <string name="energy_room">बैकग्राउंड में संगीत चलने दें</string>
     <string name="d_energy_room">Halovyn की बैटरी सेटिंग खोलता है। स्क्रीन बंद होने पर फ़ोन संगीत न रोके, इसके लिए बिना पाबंदी चुनें या Halovyn को बैटरी ऑप्टिमाइज़ेशन से हटाएँ।</string>

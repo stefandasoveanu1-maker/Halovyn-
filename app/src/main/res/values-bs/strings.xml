@@ -716,6 +716,12 @@
     <string name="pl_add_track">Dodaj u playlistu</string>
     <string name="d_pl_add_track">Stavlja pjesmu na kraj sačuvane playliste.</string>
     <string name="pl_track_gone">Pjesma više nije na listi.</string>
+    <string name="pl_trim">Ukloni pjesmu s playliste</string>
+    <string name="d_pl_trim">Uklonite pjesme sa sačuvane playliste bez otvaranja. Datoteke ostaju na telefonu.</string>
+    <string name="d_pl_trim_row">Prikaži pjesme na ovoj playlisti.</string>
+    <string name="d_pl_trim_track">Dodirnite da je uklonite s playliste.</string>
+    <string name="pl_trimmed">Pjesma je uklonjena s playliste.</string>
+    <string name="pl_no_tracks">Playlista nema pjesama.</string>
     <string name="perm_blocked">Dozvola je isključena za Halovyn. Otvorite Postavke, zatim Dozvole, i odaberite Dozvoli.</string>
     <string name="energy_room">Neka muzika svira u pozadini</string>
     <string name="d_energy_room">Otvara postavke baterije za Halovyn. Odaberite Bez ograničenja ili uklonite Halovyn iz optimizacije baterije kako telefon ne bi zaustavio muziku kad je ekran ugašen.</string>

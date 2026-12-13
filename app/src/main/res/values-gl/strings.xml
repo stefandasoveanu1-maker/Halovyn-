@@ -716,6 +716,12 @@
     <string name="pl_add_track">Engadir a unha lista</string>
     <string name="d_pl_add_track">Pon a pista ao final dunha lista gardada.</string>
     <string name="pl_track_gone">A pista xa non está na lista.</string>
+    <string name="pl_trim">Quitar unha canción dunha lista</string>
+    <string name="d_pl_trim">Quita cancións dunha lista gardada sen abrila. Os ficheiros quedan no teléfono.</string>
+    <string name="d_pl_trim_row">Mostrar as cancións desta lista.</string>
+    <string name="d_pl_trim_track">Toca para quitala da lista.</string>
+    <string name="pl_trimmed">A canción quitouse da lista.</string>
+    <string name="pl_no_tracks">A lista non ten cancións.</string>
     <string name="perm_blocked">O permiso está desactivado para Halovyn. Abre Configuración, despois Permisos, e escolle Permitir.</string>
     <string name="energy_room">Manter a música en segundo plano</string>
     <string name="d_energy_room">Abre a configuración da batería de Halovyn. Escolle Sen restricións ou quita Halovyn da optimización da batería para que o teléfono non deteña a música coa pantalla apagada.</string>

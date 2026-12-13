@@ -7,7 +7,7 @@ Ce s-a unit în main se scoate; ideile noi se adaugă la sfârșit. Fără recla
 servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
-- „Adaugă într-un playlist” din meniul oricărei piese din Coadă — codul 96.
+- „Scoate o piesă dintr-un playlist” din meniul „Playlisturi” — codul 96.
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
@@ -25,5 +25,6 @@ servicii de internet sau permisiuni sensibile noi.
 - Căutarea din Coadă: istoricul ultimelor 5 căutări, sub câmp (doar pe telefon).
 - Exportul tuturor playlisturilor salvate odată, într-un dosar ales (câte un .m3u pentru fiecare).
 - Ordonarea playlisturilor salvate după nume sau după data salvării, în lista de alegere.
-- Scoaterea unei piese dintr-un playlist salvat, fără să-l deschizi în coadă.
 - Adăugarea mai multor piese bifate din Coadă într-un playlist salvat, dintr-o singură alegere.
+- Mutarea unei piese în sus sau în jos într-un playlist salvat, din același ecran cu scoaterea.
+- Anularea ultimei scoateri dintr-un playlist („Anulează”, cât lista e încă deschisă).

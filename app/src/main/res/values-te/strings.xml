@@ -716,6 +716,12 @@
     <string name="pl_add_track">ప్లేలిస్ట్‌కు జోడించు</string>
     <string name="d_pl_add_track">పాటను సేవ్ చేసిన ప్లేలిస్ట్ చివర ఉంచుతుంది.</string>
     <string name="pl_track_gone">పాట ఇక జాబితాలో లేదు.</string>
+    <string name="pl_trim">ప్లేలిస్ట్ నుండి ట్రాక్‌ను తీసివేయండి</string>
+    <string name="d_pl_trim">సేవ్ చేసిన ప్లేలిస్ట్‌ను తెరవకుండానే దాని నుండి ట్రాక్‌లను తీసివేయండి. ఫైల్‌లు ఫోన్‌లోనే ఉంటాయి.</string>
+    <string name="d_pl_trim_row">ఈ ప్లేలిస్ట్‌లోని ట్రాక్‌లను చూపించు.</string>
+    <string name="d_pl_trim_track">ప్లేలిస్ట్ నుండి తీసివేయడానికి నొక్కండి.</string>
+    <string name="pl_trimmed">ట్రాక్ ప్లేలిస్ట్ నుండి తీసివేయబడింది.</string>
+    <string name="pl_no_tracks">ప్లేలిస్ట్‌లో ట్రాక్‌లు లేవు.</string>
     <string name="perm_blocked">Halovyn కోసం అనుమతి ఆఫ్‌లో ఉంది. సెట్టింగ్‌లను తెరిచి, ఆపై అనుమతులు, అనుమతించు ఎంచుకోండి.</string>
     <string name="energy_room">నేపథ్యంలో సంగీతం కొనసాగనివ్వండి</string>
     <string name="d_energy_room">Halovyn కోసం బ్యాటరీ సెట్టింగ్‌లను తెరుస్తుంది. స్క్రీన్ ఆఫ్ అయినప్పుడు ఫోన్ సంగీతం ఆపకుండా పరిమితి లేదు ఎంచుకోండి లేదా Halovyn ని బ్యాటరీ ఆప్టిమైజేషన్ నుండి తీసివేయండి.</string>

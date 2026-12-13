@@ -716,6 +716,12 @@
     <string name="pl_add_track">ਪਲੇਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="d_pl_add_track">ਗੀਤ ਨੂੰ ਸੰਭਾਲੀ ਪਲੇਲਿਸਟ ਦੇ ਅੰਤ ਵਿੱਚ ਰੱਖਦਾ ਹੈ।</string>
     <string name="pl_track_gone">ਗੀਤ ਹੁਣ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ।</string>
+    <string name="pl_trim">ਪਲੇਲਿਸਟ ਵਿੱਚੋਂ ਟਰੈਕ ਹਟਾਓ</string>
+    <string name="d_pl_trim">ਸੁਰੱਖਿਅਤ ਪਲੇਲਿਸਟ ਖੋਲ੍ਹੇ ਬਿਨਾਂ ਉਸ ਵਿੱਚੋਂ ਟਰੈਕ ਹਟਾਓ। ਫ਼ਾਈਲਾਂ ਫ਼ੋਨ ’ਤੇ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+    <string name="d_pl_trim_row">ਇਸ ਪਲੇਲਿਸਟ ਦੇ ਟਰੈਕ ਦਿਖਾਓ।</string>
+    <string name="d_pl_trim_track">ਪਲੇਲਿਸਟ ਵਿੱਚੋਂ ਹਟਾਉਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
+    <string name="pl_trimmed">ਟਰੈਕ ਪਲੇਲਿਸਟ ਵਿੱਚੋਂ ਹਟਾਇਆ ਗਿਆ।</string>
+    <string name="pl_no_tracks">ਪਲੇਲਿਸਟ ਵਿੱਚ ਕੋਈ ਟਰੈਕ ਨਹੀਂ।</string>
     <string name="perm_blocked">Halovyn ਲਈ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਇਜਾਜ਼ਤਾਂ, ਅਤੇ ਇਜਾਜ਼ਤ ਦਿਓ ਚੁਣੋ।</string>
     <string name="energy_room">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸੰਗੀਤ ਚੱਲਣ ਦਿਓ</string>
     <string name="d_energy_room">Halovyn ਲਈ ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ। ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ \'ਤੇ ਫ਼ੋਨ ਸੰਗੀਤ ਨਾ ਰੋਕੇ, ਇਸ ਲਈ ਪਾਬੰਦੀ-ਰਹਿਤ ਚੁਣੋ ਜਾਂ Halovyn ਨੂੰ ਬੈਟਰੀ ਅਨੁਕੂਲਨ ਤੋਂ ਹਟਾਓ।</string>

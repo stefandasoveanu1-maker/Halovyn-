@@ -715,6 +715,12 @@
     <string name="pl_add_track">প্লেলিস্টে যোগ করুন</string>
     <string name="d_pl_add_track">গানটি একটি সংরক্ষিত প্লেলিস্টের শেষে রাখে।</string>
     <string name="pl_track_gone">গানটি আর তালিকায় নেই।</string>
+    <string name="pl_trim">প্লেলিস্ট থেকে একটি ট্র্যাক সরান</string>
+    <string name="d_pl_trim">সংরক্ষিত প্লেলিস্ট না খুলেই তা থেকে ট্র্যাক সরান। ফাইলগুলো ফোনেই থাকে।</string>
+    <string name="d_pl_trim_row">এই প্লেলিস্টের ট্র্যাকগুলো দেখান।</string>
+    <string name="d_pl_trim_track">প্লেলিস্ট থেকে সরাতে ট্যাপ করুন।</string>
+    <string name="pl_trimmed">ট্র্যাকটি প্লেলিস্ট থেকে সরানো হয়েছে।</string>
+    <string name="pl_no_tracks">প্লেলিস্টে কোনো ট্র্যাক নেই।</string>
     <string name="wizard_pick">তালিকায় একটি ভাষাতে টিক দিন। তালিকাটি বর্ণানুক্রমিক। আপনি ভাষা বোতাম থেকে পরে এটি পরিবর্তন করতে পারেন।</string>
     <string name="perm_blocked">Halovyn-এর জন্য অনুমতি বন্ধ আছে। সেটিংস খুলুন, তারপর অনুমতি, এবং অনুমতি দিন বেছে নিন।</string>
     <string name="energy_room">ব্যাকগ্রাউন্ডে গান চালু রাখুন</string>

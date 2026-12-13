@@ -715,6 +715,12 @@
     <string name="pl_add_track">הוספה לפלייליסט</string>
     <string name="d_pl_add_track">מוסיף את השיר לסוף פלייליסט שמור.</string>
     <string name="pl_track_gone">השיר כבר לא ברשימה.</string>
+    <string name="pl_trim">הסרת שיר מפלייליסט</string>
+    <string name="d_pl_trim">הסירו שירים מפלייליסט שמור בלי לפתוח אותו. הקבצים נשארים בטלפון.</string>
+    <string name="d_pl_trim_row">הצגת השירים בפלייליסט הזה.</string>
+    <string name="d_pl_trim_track">הקישו כדי להסיר אותו מהפלייליסט.</string>
+    <string name="pl_trimmed">השיר הוסר מהפלייליסט.</string>
+    <string name="pl_no_tracks">אין שירים בפלייליסט.</string>
     <string name="wizard_pick">סמן שפה אחת ברשימה. הרשימה היא אלפביתית. תוכל לשנות זאת מאוחר יותר מכפתור השפה.</string>
     <string name="perm_blocked">ההרשאה כבויה עבור Halovyn. פתחו את ההגדרות, אחר כך הרשאות, ובחרו לאפשר.</string>
     <string name="energy_room">המוזיקה תמשיך לפעול ברקע</string>

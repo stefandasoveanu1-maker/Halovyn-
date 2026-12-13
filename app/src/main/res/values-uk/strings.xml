@@ -715,6 +715,12 @@
     <string name="pl_add_track">Додати до плейлиста</string>
     <string name="d_pl_add_track">Додає трек у кінець збереженого плейлиста.</string>
     <string name="pl_track_gone">Трека більше немає у списку.</string>
+    <string name="pl_trim">Прибрати трек із плейлиста</string>
+    <string name="d_pl_trim">Прибирайте треки зі збереженого плейлиста, не відкриваючи його. Файли залишаються на телефоні.</string>
+    <string name="d_pl_trim_row">Показати треки цього плейлиста.</string>
+    <string name="d_pl_trim_track">Торкніться, щоб прибрати його з плейлиста.</string>
+    <string name="pl_trimmed">Трек прибрано з плейлиста.</string>
+    <string name="pl_no_tracks">У плейлисті немає треків.</string>
     <string name="wizard_pick">Позначте одну мову в списку. Список складається за алфавітом. Ви можете змінити його пізніше за допомогою кнопки «Мова».</string>
     <string name="perm_blocked">Дозвіл для Halovyn вимкнено. Відкрийте Налаштування, потім Дозволи, і виберіть Дозволити.</string>
     <string name="energy_room">Музика у фоновому режимі</string>

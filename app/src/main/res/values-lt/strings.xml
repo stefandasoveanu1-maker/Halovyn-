@@ -716,6 +716,12 @@
     <string name="pl_add_track">Pridėti į grojaraštį</string>
     <string name="d_pl_add_track">Įdeda kūrinį į išsaugoto grojaraščio pabaigą.</string>
     <string name="pl_track_gone">Kūrinio sąraše nebėra.</string>
+    <string name="pl_trim">Pašalinti dainą iš grojaraščio</string>
+    <string name="d_pl_trim">Šalinkite dainas iš išsaugoto grojaraščio jo neatidarę. Failai lieka telefone.</string>
+    <string name="d_pl_trim_row">Rodyti šio grojaraščio dainas.</string>
+    <string name="d_pl_trim_track">Palieskite, kad pašalintumėte iš grojaraščio.</string>
+    <string name="pl_trimmed">Daina pašalinta iš grojaraščio.</string>
+    <string name="pl_no_tracks">Grojaraštyje nėra dainų.</string>
     <string name="perm_blocked">Halovyn leidimas išjungtas. Atidarykite Nustatymus, tada Leidimus, ir pasirinkite Leisti.</string>
     <string name="energy_room">Leisti muzikai groti fone</string>
     <string name="d_energy_room">Atveria Halovyn akumuliatoriaus nustatymus. Pasirinkite „Neribota“ arba pašalinkite Halovyn iš akumuliatoriaus optimizavimo, kad telefonas nestabdytų muzikos išjungus ekraną.</string>

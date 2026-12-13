@@ -715,6 +715,12 @@
     <string name="pl_add_track">Lisää soittolistaan</string>
     <string name="d_pl_add_track">Lisää kappaleen tallennetun soittolistan loppuun.</string>
     <string name="pl_track_gone">Kappale ei ole enää listalla.</string>
+    <string name="pl_trim">Poista kappale soittolistalta</string>
+    <string name="d_pl_trim">Poista kappaleita tallennetulta soittolistalta avaamatta sitä. Tiedostot jäävät puhelimeen.</string>
+    <string name="d_pl_trim_row">Näytä tämän soittolistan kappaleet.</string>
+    <string name="d_pl_trim_track">Poista soittolistalta napauttamalla.</string>
+    <string name="pl_trimmed">Kappale poistettiin soittolistalta.</string>
+    <string name="pl_no_tracks">Soittolistalla ei ole kappaleita.</string>
     <string name="wizard_pick">Valitse yksi kieli luettelosta. Lista on aakkosjärjestyksessä. Voit muuttaa sen myöhemmin Kieli-painikkeesta.</string>
     <string name="perm_blocked">Lupa on poistettu käytöstä Halovynilta. Avaa Asetukset, sitten Luvat, ja valitse Salli.</string>
     <string name="energy_room">Pidä musiikki soimassa taustalla</string>

@@ -715,6 +715,12 @@
     <string name="pl_add_track">Çalma listesine ekle</string>
     <string name="d_pl_add_track">Parçayı kayıtlı bir çalma listesinin sonuna koyar.</string>
     <string name="pl_track_gone">Parça artık listede değil.</string>
+    <string name="pl_trim">Çalma listesinden parça kaldır</string>
+    <string name="d_pl_trim">Kayıtlı bir çalma listesini açmadan ondan parça kaldırın. Dosyalar telefonda kalır.</string>
+    <string name="d_pl_trim_row">Bu çalma listesindeki parçaları göster.</string>
+    <string name="d_pl_trim_track">Çalma listesinden kaldırmak için dokunun.</string>
+    <string name="pl_trimmed">Parça çalma listesinden kaldırıldı.</string>
+    <string name="pl_no_tracks">Çalma listesinde parça yok.</string>
     <string name="wizard_pick">Listeden bir dili işaretleyin. Liste alfabetiktir. Daha sonra Dil butonundan değiştirebilirsiniz.</string>
     <string name="perm_blocked">Halovyn için izin kapalı. Ayarlar\'ı, ardından İzinler\'i açın ve İzin ver\'i seçin.</string>
     <string name="energy_room">Müzik arka planda çalmaya devam etsin</string>

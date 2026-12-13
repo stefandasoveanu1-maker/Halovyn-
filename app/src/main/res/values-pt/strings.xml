@@ -715,6 +715,12 @@
     <string name="pl_add_track">Adicionar a uma playlist</string>
     <string name="d_pl_add_track">Coloca a faixa no fim de uma playlist guardada.</string>
     <string name="pl_track_gone">A faixa já não está na lista.</string>
+    <string name="pl_trim">Remover uma faixa de uma playlist</string>
+    <string name="d_pl_trim">Remova faixas de uma playlist guardada sem a abrir. Os ficheiros ficam no telemóvel.</string>
+    <string name="d_pl_trim_row">Mostrar as faixas desta playlist.</string>
+    <string name="d_pl_trim_track">Toque para a remover da playlist.</string>
+    <string name="pl_trimmed">A faixa foi removida da playlist.</string>
+    <string name="pl_no_tracks">A playlist não tem faixas.</string>
     <string name="wizard_pick">Marque um idioma na lista. A lista é alfabética. Você pode alterá-lo posteriormente no botão Idioma.</string>
     <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Definições, depois Autorizações, e escolha Permitir.</string>
     <string name="energy_room">Manter a música em segundo plano</string>

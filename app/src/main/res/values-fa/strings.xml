@@ -715,6 +715,12 @@
     <string name="pl_add_track">افزودن به فهرست پخش</string>
     <string name="d_pl_add_track">آهنگ را به انتهای یک فهرست پخش ذخیره‌شده اضافه می‌کند.</string>
     <string name="pl_track_gone">آهنگ دیگر در فهرست نیست.</string>
+    <string name="pl_trim">حذف آهنگ از فهرست پخش</string>
+    <string name="d_pl_trim">آهنگ‌ها را بدون باز کردن فهرست پخش ذخیره‌شده از آن حذف کنید. فایل‌ها روی تلفن می‌مانند.</string>
+    <string name="d_pl_trim_row">نمایش آهنگ‌های این فهرست پخش.</string>
+    <string name="d_pl_trim_track">برای حذف از فهرست پخش ضربه بزنید.</string>
+    <string name="pl_trimmed">آهنگ از فهرست پخش حذف شد.</string>
+    <string name="pl_no_tracks">فهرست پخش آهنگی ندارد.</string>
     <string name="wizard_pick">یک زبان را در لیست علامت بزنید. لیست بر اساس حروف الفبا است. بعداً می‌توانید آن را از دکمه زبان تغییر دهید.</string>
     <string name="perm_blocked">مجوز برای Halovyn خاموش است. تنظیمات و سپس مجوزها را باز کنید و اجازه دادن را انتخاب کنید.</string>
     <string name="energy_room">پخش موسیقی در پس‌زمینه</string>

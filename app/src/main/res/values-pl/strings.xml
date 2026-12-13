@@ -715,6 +715,12 @@
     <string name="pl_add_track">Dodaj do playlisty</string>
     <string name="d_pl_add_track">Dodaje utwór na koniec zapisanej playlisty.</string>
     <string name="pl_track_gone">Utworu nie ma już na liście.</string>
+    <string name="pl_trim">Usuń utwór z playlisty</string>
+    <string name="d_pl_trim">Usuwaj utwory z zapisanej playlisty bez jej otwierania. Pliki zostają w telefonie.</string>
+    <string name="d_pl_trim_row">Pokaż utwory z tej playlisty.</string>
+    <string name="d_pl_trim_track">Kliknij, aby usunąć go z playlisty.</string>
+    <string name="pl_trimmed">Utwór usunięto z playlisty.</string>
+    <string name="pl_no_tracks">Playlista nie ma utworów.</string>
     <string name="wizard_pick">Zaznacz jeden język na liście. Lista jest alfabetyczna. Możesz to zmienić później za pomocą przycisku Język.</string>
     <string name="perm_blocked">Uprawnienie jest wyłączone dla Halovyn. Otwórz Ustawienia, potem Uprawnienia, i wybierz Zezwól.</string>
     <string name="energy_room">Odtwarzaj muzykę w tle</string>

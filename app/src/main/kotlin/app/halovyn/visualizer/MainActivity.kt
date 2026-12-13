@@ -2378,6 +2378,10 @@ open class MainActivity : Activity() {
     pickPlaylist(PL_COPY)
 } else if ("menu:pladd".equals(page)) {
     pickPlaylist(PL_ADD)
+} else if ("menu:pltrim".equals(page)) {
+    pickPlaylist(PL_TRIM)
+} else if (page.startsWith(PL_TRIM_PAGE)) {
+    trimPlaylist(page.substring(PL_TRIM_PAGE.length), -1, 0)
 } else if (page.startsWith(PL_TRACK_PAGE)) {
     pickPlaylist(PL_TRACK, page)
 } else if (page.startsWith("track:")) {
@@ -3213,7 +3217,7 @@ open class MainActivity : Activity() {
             openPage("menu:playlist")
             return
         }
-        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_add_current, R.string.pl_open, R.string.pl_rename, R.string.pl_copy, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
+        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_add_current, R.string.pl_open, R.string.pl_rename, R.string.pl_copy, R.string.pl_trim, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
     if (which == 0) {
         askPlaylistName(null, null, false)
     } else if (which == 1) {
@@ -3225,10 +3229,12 @@ open class MainActivity : Activity() {
 } else if (which == 4) {
     pickPlaylist(PL_COPY)
 } else if (which == 5) {
-    pickPlaylist(PL_DELETE)
+    pickPlaylist(PL_TRIM)
 } else if (which == 6) {
-    askExport(null)
+    pickPlaylist(PL_DELETE)
 } else if (which == 7) {
+    askExport(null)
+} else if (which == 8) {
     pickPlaylist(PL_EXPORT)
 } else {
     askImport()
@@ -3494,7 +3500,7 @@ open class MainActivity : Activity() {
         pickPlaylist(PL_ADD)
     }
     private fun pickPlaylist(mode: Int, given: String? = null) {
-        var page: String = if (given != null) given else if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else if (mode == PL_ADD) "menu:pladd" else "menu:pldel"
+        var page: String = if (given != null) given else if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else if (mode == PL_ADD) "menu:pladd" else if (mode == PL_TRIM) "menu:pltrim" else "menu:pldel"
         if (!page.equals(pageName())) {
             openPage(page)
             return
@@ -3524,8 +3530,8 @@ open class MainActivity : Activity() {
             return
         }
         var detail: Array<String?> = arrayOfNulls<String>(names.size)
-        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else if (mode == PL_ADD) R.string.d_pl_add_row else if (mode == PL_TRACK) R.string.d_pl_add_track else R.string.d_pl_delete_row))
-        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else if (mode == PL_ADD) R.string.pl_add_current else if (mode == PL_TRACK) R.string.pl_add_track else R.string.pl_delete), names, detail, { which -> 
+        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else if (mode == PL_ADD) R.string.d_pl_add_row else if (mode == PL_TRACK) R.string.d_pl_add_track else if (mode == PL_TRIM) R.string.d_pl_trim_row else R.string.d_pl_delete_row))
+        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else if (mode == PL_ADD) R.string.pl_add_current else if (mode == PL_TRACK) R.string.pl_add_track else if (mode == PL_TRIM) R.string.pl_trim else R.string.pl_delete), names, detail, { which -> 
     var name = names[which]
     var service: PlaybackService = player ?: return@showChoices
     var app: android.content.Context = service
@@ -3533,6 +3539,9 @@ open class MainActivity : Activity() {
         askPlaylistName(name, names, mode == PL_COPY)
     } else if (mode == PL_EXPORT) {
         askExport(name)
+    } else if (mode == PL_TRIM) {
+        // Piesele playlistului se deschid ca pagină nouă: „Înapoi” revine la lista de playlisturi.
+        openPage(PL_TRIM_PAGE + name)
     } else if (mode == PL_OPEN) {
         service.openPlaylist(name, { added -> Toast.makeText(app, app.getString(R.string.pl_opened, added), Toast.LENGTH_SHORT).show() })
     } else if (mode == PL_ADD || mode == PL_TRACK) {
@@ -3563,6 +3572,75 @@ open class MainActivity : Activity() {
         })
     }
 })
+    }
+    // „Scoate o piesă dintr-un playlist”: piesele unui playlist salvat, citite în fundal; o atingere scoate piesa
+    // din playlist (coada și fișierele rămân neatinse). Lista rămâne deschisă și se reface după fiecare
+    // scoatere pe același loc (primul rând vizibil și distanța lui față de margine), ca mai multe piese să poată
+    // fi scoase la rând. Serviciul ține fereastra doar slab (weakSelf), ca o fereastră închisă între timp să nu
+    // rămână în memorie.
+    private fun trimPlaylist(name: String, keep: Int, keepTop: Int) {
+        var page: String = PL_TRIM_PAGE + name
+        if (!page.equals(pageName())) {
+            openPage(page)
+            return
+        }
+        var service: PlaybackService = player ?: return
+        val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
+        service.playlistTracks(name, { read -> self.get()?.showTrim(page, name, read, keep, keepTop) })
+    }
+    private fun showTrim(page: String, name: String, read: Array<ArrayList<String>>?, keep: Int, keepTop: Int) {
+        if (isFinishing() || isDestroyed() || player == null || !page.equals(pageName())) {
+            return
+        }
+        if (read == null) {
+            // Playlistul a fost șters între timp (din altă fereastră) sau fișierul nu poate fi citit.
+            Toast.makeText(this, R.string.file_failed, Toast.LENGTH_LONG).show()
+            return
+        }
+        val uris: ArrayList<String> = read[0]
+        var labels: Array<String> = read[1].toTypedArray()
+        var detail: Array<String?> = arrayOfNulls<String>(labels.size)
+        java.util.Arrays.fill(detail, getString(R.string.d_pl_trim_track))
+        showChoices(name, labels, detail, { which ->
+    var service: PlaybackService = player ?: return@showChoices
+    if (which < 0 || which >= uris.size) {
+        return@showChoices
+    }
+    var app: android.content.Context = service
+    val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
+    var shown: ListView? = findViewById(R.id.menu_list)
+    val first: Int = if (shown == null) 0 else shown.getFirstVisiblePosition()
+    var head: View? = shown?.getChildAt(0)
+    val top: Int = if (head == null) 0 else head.getTop()
+    service.removeFromPlaylist(name, uris.get(which), which, { result ->
+        // Mesajul vine cu contextul serviciului (limba aleasă) și e citit și de TalkBack.
+        if (result == PlaylistTrim.OK) {
+            Toast.makeText(app, R.string.pl_trimmed, Toast.LENGTH_SHORT).show()
+        } else if (result == PlaybackService.SAVE_FAILED) {
+            Toast.makeText(app, R.string.list_save_failed, Toast.LENGTH_LONG).show()
+        } else if (result == PlaylistTrim.MISSING) {
+            Toast.makeText(app, R.string.file_failed, Toast.LENGTH_LONG).show()
+        }
+        // Și când piesa fusese deja scoasă (GONE), lista se reface după fișier.
+        self.get()?.refreshTrim(page, name, first, top)
+    })
+})
+        if (labels.size == 0) {
+            Toast.makeText(this, R.string.pl_no_tracks, Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (keep >= 0) {
+            var list: ListView? = findViewById(R.id.menu_list)
+            if (list != null) {
+                list.setSelectionFromTop(Math.min(keep, labels.size - 1), keepTop)
+            }
+        }
+    }
+    private fun refreshTrim(page: String, name: String, keep: Int, keepTop: Int) {
+        if (isFinishing() || isDestroyed() || !page.equals(pageName())) {
+            return
+        }
+        trimPlaylist(name, keep, keepTop)
     }
     private fun returnToTrack() {
         prefs!!.edit().putBoolean("favOnly", false).apply()
@@ -7238,6 +7316,8 @@ open class MainActivity : Activity() {
         private const val PL_ADD = 18
         private const val PL_TRACK = 19
         private const val PL_TRACK_PAGE = "pltrack:"
+        private const val PL_TRIM = 20
+        private const val PL_TRIM_PAGE = "pltrim:"
         private const val LIBRARY_M3U = 16
         private val COLORS = intArrayOf(0xFFD6D8E0.toInt(), 0xFFC4C6CE.toInt(), 0xFFD6844E.toInt(), 0xFF38BAAE.toInt(), 0xFFCE607A.toInt(), 0xFF608AD6.toInt())
         private val COLOR_NAMES = intArrayOf(R.string.color_silver, R.string.color_mist, R.string.color_amber, R.string.color_teal, R.string.color_rose, R.string.color_blue)

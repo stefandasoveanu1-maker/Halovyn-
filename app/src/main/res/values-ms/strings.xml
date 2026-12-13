@@ -716,6 +716,12 @@
     <string name="pl_add_track">Tambah ke senarai main</string>
     <string name="d_pl_add_track">Meletakkan lagu di hujung senarai main yang disimpan.</string>
     <string name="pl_track_gone">Lagu itu tiada lagi dalam senarai.</string>
+    <string name="pl_trim">Alih keluar lagu daripada senarai main</string>
+    <string name="d_pl_trim">Alih keluar lagu daripada senarai main yang disimpan tanpa membukanya. Fail kekal pada telefon.</string>
+    <string name="d_pl_trim_row">Tunjukkan lagu dalam senarai main ini.</string>
+    <string name="d_pl_trim_track">Ketik untuk mengalih keluarnya daripada senarai main.</string>
+    <string name="pl_trimmed">Lagu dialih keluar daripada senarai main.</string>
+    <string name="pl_no_tracks">Senarai main tiada lagu.</string>
     <string name="perm_blocked">Kebenaran dimatikan untuk Halovyn. Buka Tetapan, kemudian Kebenaran, dan pilih Benarkan.</string>
     <string name="energy_room">Biar muzik dimainkan di latar belakang</string>
     <string name="d_energy_room">Membuka tetapan bateri untuk Halovyn. Pilih Tanpa had atau keluarkan Halovyn daripada pengoptimuman bateri supaya telefon tidak menghentikan muzik apabila skrin dimatikan.</string>

@@ -713,6 +713,9 @@
     <string name="pl_has_current">Песната веќе е во оваа плејлиста.</string>
     <string name="pl_full">Плејлистата го достигна најголемиот број песни.</string>
     <string name="pl_add_nothing">Моментално не свири ниедна песна.</string>
+    <string name="pl_add_track">Додај во плејлиста</string>
+    <string name="d_pl_add_track">Ја става песната на крајот од зачувана плејлиста.</string>
+    <string name="pl_track_gone">Песната веќе не е во листата.</string>
     <string name="perm_blocked">Дозволата е исклучена за Halovyn. Отворете Поставки, потоа Дозволи, и изберете Дозволи.</string>
     <string name="energy_room">Музиката да свири во заднина</string>
     <string name="d_energy_room">Ги отвора поставките за батерија за Halovyn. Изберете „Без ограничување“ или извадете го Halovyn од оптимизацијата на батеријата, за телефонот да не ја запре музиката при исклучен екран.</string>

@@ -713,6 +713,9 @@
     <string name="pl_has_current">මෙම ගීතය දැනටමත් මෙම ලැයිස්තුවේ ඇත.</string>
     <string name="pl_full">ලැයිස්තුව උපරිම ගීත ගණනට ළඟා විය.</string>
     <string name="pl_add_nothing">දැන් කිසිදු ගීතයක් වාදනය නොවේ.</string>
+    <string name="pl_add_track">ධාවන ලැයිස්තුවට එක් කරන්න</string>
+    <string name="d_pl_add_track">ගීතය සුරැකි ධාවන ලැයිස්තුවක අගට දමයි.</string>
+    <string name="pl_track_gone">ගීතය තවදුරටත් ලැයිස්තුවේ නැත.</string>
     <string name="perm_blocked">Halovyn සඳහා අවසරය අක්‍රියයි. සැකසීම් විවෘත කර, පසුව අවසර, සහ ඉඩ දෙන්න තෝරන්න.</string>
     <string name="energy_room">පසුබිමේ සංගීතය වාදනය වීමට ඉඩ දෙන්න</string>
     <string name="d_energy_room">Halovyn සඳහා බැටරි සැකසීම් විවෘත කරයි. තිරය අක්‍රිය විට දුරකථනය සංගීතය නතර නොකිරීමට සීමා රහිත තෝරන්න හෝ Halovyn බැටරි ප්‍රශස්තකරණයෙන් ඉවත් කරන්න.</string>

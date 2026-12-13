@@ -712,6 +712,9 @@
     <string name="pl_has_current">Spåret finns redan i den här spellistan.</string>
     <string name="pl_full">Spellistan har nått högsta antalet spår.</string>
     <string name="pl_add_nothing">Inget spår spelas just nu.</string>
+    <string name="pl_add_track">Lägg till i en spellista</string>
+    <string name="d_pl_add_track">Lägger låten sist i en sparad spellista.</string>
+    <string name="pl_track_gone">Låten finns inte längre i listan.</string>
     <string name="wizard_pick">Markera ett språk i listan. Listan är alfabetisk. Du kan ändra det senare från knappen Språk.</string>
     <string name="perm_blocked">Behörigheten är avstängd för Halovyn. Öppna Inställningar, sedan Behörigheter, och välj Tillåt.</string>
     <string name="energy_room">Låt musiken spela i bakgrunden</string>

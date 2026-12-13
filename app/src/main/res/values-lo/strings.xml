@@ -713,6 +713,9 @@
     <string name="pl_has_current">ເພງນີ້ຢູ່ໃນລາຍການນີ້ແລ້ວ</string>
     <string name="pl_full">ລາຍການມີຈຳນວນເພງສູງສຸດແລ້ວ</string>
     <string name="pl_add_nothing">ຕອນນີ້ບໍ່ມີເພງທີ່ກຳລັງຫຼິ້ນ</string>
+    <string name="pl_add_track">ເພີ່ມໃສ່ລາຍການຫຼິ້ນ</string>
+    <string name="d_pl_add_track">ວາງເພງໄວ້ທ້າຍລາຍການຫຼິ້ນທີ່ບັນທຶກໄວ້.</string>
+    <string name="pl_track_gone">ເພງບໍ່ຢູ່ໃນລາຍການແລ້ວ.</string>
     <string name="perm_blocked">ການອະນຸຍາດສຳລັບ Halovyn ຖືກປິດຢູ່. ເປີດການຕັ້ງຄ່າ, ຈາກນັ້ນການອະນຸຍາດ, ແລ້ວເລືອກອະນຸຍາດ.</string>
     <string name="energy_room">ໃຫ້ເພງຫຼິ້ນຢູ່ເບື້ອງຫຼັງ</string>
     <string name="d_energy_room">ເປີດການຕັ້ງຄ່າແບັດເຕີຣີຂອງ Halovyn. ເລືອກ ບໍ່ຈຳກັດ ຫຼື ເອົາ Halovyn ອອກຈາກການປັບແບັດເຕີຣີໃຫ້ເໝາະສົມ ເພື່ອບໍ່ໃຫ້ໂທລະສັບຢຸດເພງເມື່ອປິດໜ້າຈໍ.</string>

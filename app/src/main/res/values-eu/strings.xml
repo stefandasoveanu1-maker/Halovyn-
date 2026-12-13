@@ -713,6 +713,9 @@
     <string name="pl_has_current">Abestia dagoeneko zerrenda honetan dago.</string>
     <string name="pl_full">Zerrendak abesti kopuru maximoa lortu du.</string>
     <string name="pl_add_nothing">Ez dago abestirik erreproduzitzen.</string>
+    <string name="pl_add_track">Gehitu erreprodukzio-zerrendara</string>
+    <string name="d_pl_add_track">Pista gordetako zerrenda baten amaieran jartzen du.</string>
+    <string name="pl_track_gone">Pista jada ez dago zerrendan.</string>
     <string name="perm_blocked">Baimena desaktibatuta dago Halovyn-entzat. Ireki Ezarpenak, gero Baimenak, eta aukeratu Baimendu.</string>
     <string name="energy_room">Utzi musika atzeko planoan jotzen</string>
     <string name="d_energy_room">Halovyn-en bateria-ezarpenak irekitzen ditu. Aukeratu Murriztapenik gabe edo kendu Halovyn bateriaren optimizaziotik, telefonoak musika gelditu ez dezan pantaila itzalita dagoenean.</string>

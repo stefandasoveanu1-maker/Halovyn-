@@ -712,6 +712,9 @@
     <string name="pl_has_current">Bài này đã có trong danh sách.</string>
     <string name="pl_full">Danh sách đã đạt số bài tối đa.</string>
     <string name="pl_add_nothing">Hiện không có bài nào đang phát.</string>
+    <string name="pl_add_track">Thêm vào danh sách phát</string>
+    <string name="d_pl_add_track">Đặt bài hát vào cuối một danh sách phát đã lưu.</string>
+    <string name="pl_track_gone">Bài hát không còn trong danh sách.</string>
     <string name="wizard_pick">Đánh dấu vào một ngôn ngữ trong danh sách. Danh sách này được sắp xếp theo thứ tự bảng chữ cái. Bạn có thể thay đổi nó sau từ nút Ngôn ngữ.</string>
     <string name="perm_blocked">Quyền đã bị tắt cho Halovyn. Mở Cài đặt, rồi Quyền, và chọn Cho phép.</string>
     <string name="energy_room">Cho nhạc phát trong nền</string>

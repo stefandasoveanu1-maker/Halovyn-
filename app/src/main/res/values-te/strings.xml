@@ -713,6 +713,9 @@
     <string name="pl_has_current">ఈ పాట ఇప్పటికే ఈ ప్లేలిస్ట్‌లో ఉంది.</string>
     <string name="pl_full">ప్లేలిస్ట్ గరిష్ఠ పాటల సంఖ్యకు చేరింది.</string>
     <string name="pl_add_nothing">ఇప్పుడు ఏ పాటా ప్లే అవ్వడం లేదు.</string>
+    <string name="pl_add_track">ప్లేలిస్ట్‌కు జోడించు</string>
+    <string name="d_pl_add_track">పాటను సేవ్ చేసిన ప్లేలిస్ట్ చివర ఉంచుతుంది.</string>
+    <string name="pl_track_gone">పాట ఇక జాబితాలో లేదు.</string>
     <string name="perm_blocked">Halovyn కోసం అనుమతి ఆఫ్‌లో ఉంది. సెట్టింగ్‌లను తెరిచి, ఆపై అనుమతులు, అనుమతించు ఎంచుకోండి.</string>
     <string name="energy_room">నేపథ్యంలో సంగీతం కొనసాగనివ్వండి</string>
     <string name="d_energy_room">Halovyn కోసం బ్యాటరీ సెట్టింగ్‌లను తెరుస్తుంది. స్క్రీన్ ఆఫ్ అయినప్పుడు ఫోన్ సంగీతం ఆపకుండా పరిమితి లేదు ఎంచుకోండి లేదా Halovyn ని బ్యాటరీ ఆప్టిమైజేషన్ నుండి తీసివేయండి.</string>

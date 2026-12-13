@@ -713,6 +713,9 @@
     <string name="pl_has_current">हे गाणे आधीच या प्लेलिस्टमध्ये आहे.</string>
     <string name="pl_full">प्लेलिस्टमध्ये गाण्यांची कमाल संख्या झाली आहे.</string>
     <string name="pl_add_nothing">आता कोणतेही गाणे चालू नाही.</string>
+    <string name="pl_add_track">प्लेलिस्टमध्ये जोडा</string>
+    <string name="d_pl_add_track">गाणे जतन केलेल्या प्लेलिस्टच्या शेवटी ठेवते.</string>
+    <string name="pl_track_gone">गाणे आता यादीत नाही.</string>
     <string name="perm_blocked">Halovyn साठी परवानगी बंद आहे. सेटिंग्ज उघडा, नंतर परवानग्या, आणि अनुमती द्या निवडा.</string>
     <string name="energy_room">पार्श्वभूमीत संगीत चालू ठेवा</string>
     <string name="d_energy_room">Halovyn साठी बॅटरी सेटिंग्ज उघडते. स्क्रीन बंद असताना फोनने संगीत थांबवू नये म्हणून निर्बंधरहित निवडा किंवा Halovyn ला बॅटरी ऑप्टिमायझेशनमधून काढा.</string>

@@ -713,6 +713,9 @@
     <string name="pl_has_current">یہ ٹریک پہلے سے اس پلے لسٹ میں ہے۔</string>
     <string name="pl_full">پلے لسٹ ٹریکس کی زیادہ سے زیادہ تعداد تک پہنچ گئی ہے۔</string>
     <string name="pl_add_nothing">ابھی کوئی ٹریک نہیں چل رہا۔</string>
+    <string name="pl_add_track">پلے لسٹ میں شامل کریں</string>
+    <string name="d_pl_add_track">گانے کو محفوظ پلے لسٹ کے آخر میں رکھتا ہے۔</string>
+    <string name="pl_track_gone">گانا اب فہرست میں نہیں ہے۔</string>
     <string name="perm_blocked">Halovyn کے لیے اجازت بند ہے۔ ترتیبات کھولیں، پھر اجازتیں، اور اجازت دیں منتخب کریں۔</string>
     <string name="energy_room">پس منظر میں موسیقی چلنے دیں</string>
     <string name="d_energy_room">Halovyn کی بیٹری ترتیبات کھولتا ہے۔ اسکرین بند ہونے پر فون موسیقی نہ روکے، اس کے لیے غیر محدود منتخب کریں یا Halovyn کو بیٹری کی بہتری سے ہٹا دیں۔</string>

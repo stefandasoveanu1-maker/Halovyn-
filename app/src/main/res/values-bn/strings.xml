@@ -712,6 +712,9 @@
     <string name="pl_has_current">গানটি আগে থেকেই এই প্লেলিস্টে আছে।</string>
     <string name="pl_full">প্লেলিস্টে গানের সর্বোচ্চ সংখ্যা পূর্ণ হয়েছে।</string>
     <string name="pl_add_nothing">এখন কোনো গান চলছে না।</string>
+    <string name="pl_add_track">প্লেলিস্টে যোগ করুন</string>
+    <string name="d_pl_add_track">গানটি একটি সংরক্ষিত প্লেলিস্টের শেষে রাখে।</string>
+    <string name="pl_track_gone">গানটি আর তালিকায় নেই।</string>
     <string name="wizard_pick">তালিকায় একটি ভাষাতে টিক দিন। তালিকাটি বর্ণানুক্রমিক। আপনি ভাষা বোতাম থেকে পরে এটি পরিবর্তন করতে পারেন।</string>
     <string name="perm_blocked">Halovyn-এর জন্য অনুমতি বন্ধ আছে। সেটিংস খুলুন, তারপর অনুমতি, এবং অনুমতি দিন বেছে নিন।</string>
     <string name="energy_room">ব্যাকগ্রাউন্ডে গান চালু রাখুন</string>

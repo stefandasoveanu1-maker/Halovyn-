@@ -712,6 +712,9 @@
     <string name="pl_has_current">この曲はすでにこのプレイリストにあります。</string>
     <string name="pl_full">プレイリストの曲数が上限に達しました。</string>
     <string name="pl_add_nothing">現在再生中の曲はありません。</string>
+    <string name="pl_add_track">プレイリストに追加</string>
+    <string name="d_pl_add_track">曲を保存済みプレイリストの最後に追加します。</string>
+    <string name="pl_track_gone">この曲はもうリストにありません。</string>
     <string name="wizard_pick">リスト内の 1 つの言語にチェックを入れます。リストはアルファベット順です。後から「言語」ボタンから変更できます。</string>
     <string name="perm_blocked">Halovyn の権限がオフになっています。設定を開き、権限を選んで「許可する」を選択してください。</string>
     <string name="energy_room">バックグラウンドで音楽を再生し続ける</string>

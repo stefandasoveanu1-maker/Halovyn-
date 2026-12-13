@@ -712,6 +712,9 @@
     <string name="pl_has_current">این آهنگ از قبل در این فهرست است.</string>
     <string name="pl_full">فهرست به حداکثر تعداد آهنگ رسیده است.</string>
     <string name="pl_add_nothing">اکنون هیچ آهنگی پخش نمی‌شود.</string>
+    <string name="pl_add_track">افزودن به فهرست پخش</string>
+    <string name="d_pl_add_track">آهنگ را به انتهای یک فهرست پخش ذخیره‌شده اضافه می‌کند.</string>
+    <string name="pl_track_gone">آهنگ دیگر در فهرست نیست.</string>
     <string name="wizard_pick">یک زبان را در لیست علامت بزنید. لیست بر اساس حروف الفبا است. بعداً می‌توانید آن را از دکمه زبان تغییر دهید.</string>
     <string name="perm_blocked">مجوز برای Halovyn خاموش است. تنظیمات و سپس مجوزها را باز کنید و اجازه دادن را انتخاب کنید.</string>
     <string name="energy_room">پخش موسیقی در پس‌زمینه</string>

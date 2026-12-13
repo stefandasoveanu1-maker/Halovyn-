@@ -712,6 +712,9 @@
     <string name="pl_has_current">Kappale on jo tässä soittolistassa.</string>
     <string name="pl_full">Soittolistassa on jo enimmäismäärä kappaleita.</string>
     <string name="pl_add_nothing">Mitään kappaletta ei soiteta nyt.</string>
+    <string name="pl_add_track">Lisää soittolistaan</string>
+    <string name="d_pl_add_track">Lisää kappaleen tallennetun soittolistan loppuun.</string>
+    <string name="pl_track_gone">Kappale ei ole enää listalla.</string>
     <string name="wizard_pick">Valitse yksi kieli luettelosta. Lista on aakkosjärjestyksessä. Voit muuttaa sen myöhemmin Kieli-painikkeesta.</string>
     <string name="perm_blocked">Lupa on poistettu käytöstä Halovynilta. Avaa Asetukset, sitten Luvat, ja valitse Salli.</string>
     <string name="energy_room">Pidä musiikki soimassa taustalla</string>

@@ -713,6 +713,9 @@
     <string name="pl_has_current">Lugu on juba selles esitusloendis.</string>
     <string name="pl_full">Esitusloendis on juba suurim lubatud lugude arv.</string>
     <string name="pl_add_nothing">Praegu ei mängi ükski lugu.</string>
+    <string name="pl_add_track">Lisa esitusloendisse</string>
+    <string name="d_pl_add_track">Paneb loo salvestatud esitusloendi lõppu.</string>
+    <string name="pl_track_gone">Lugu pole enam loendis.</string>
     <string name="perm_blocked">Halovyni luba on välja lülitatud. Avage Seaded, seejärel Load, ja valige Luba.</string>
     <string name="energy_room">Muusika mängib taustal edasi</string>
     <string name="d_energy_room">Avab Halovyni akuseaded. Valige Piiranguteta või eemaldage Halovyn aku optimeerimisest, et telefon ei peataks muusikat, kui ekraan on väljas.</string>

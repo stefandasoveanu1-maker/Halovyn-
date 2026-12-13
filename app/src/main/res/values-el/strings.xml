@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">Πατήστε για αφαίρεση από τη λίστα.</string>
     <string name="pl_trimmed">Το κομμάτι αφαιρέθηκε από τη λίστα.</string>
     <string name="pl_no_tracks">Η λίστα δεν έχει κομμάτια.</string>
+    <string name="pl_trim_undo">Αναίρεση τελευταίας αφαίρεσης</string>
+    <string name="pl_trim_undone">Το κομμάτι επέστρεψε στη λίστα.</string>
     <string name="wizard_pick">Επιλέξτε μία γλώσσα στη λίστα. Η λίστα είναι αλφαβητική. Μπορείτε να το αλλάξετε αργότερα από το κουμπί Γλώσσα.</string>
     <string name="perm_blocked">Η άδεια είναι απενεργοποιημένη για το Halovyn. Ανοίξτε τις Ρυθμίσεις, μετά τις Άδειες, και επιλέξτε Να επιτρέπεται.</string>
     <string name="energy_room">Η μουσική να παίζει στο παρασκήνιο</string>

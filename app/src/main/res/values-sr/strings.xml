@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Додирните да је уклоните са плејлисте.</string>
     <string name="pl_trimmed">Песма је уклоњена са плејлисте.</string>
     <string name="pl_no_tracks">Плејлиста нема песама.</string>
+    <string name="pl_trim_undo">Опозови последње уклањање</string>
+    <string name="pl_trim_undone">Песма је враћена на плејлисту.</string>
     <string name="perm_blocked">Дозвола је искључена за Halovyn. Отворите Подешавања, затим Дозволе, и изаберите Дозволи.</string>
     <string name="energy_room">Нека музика свира у позадини</string>
     <string name="d_energy_room">Отвара подешавања батерије за Halovyn. Изаберите „Без ограничења“ или уклоните Halovyn из оптимизације батерије да телефон не би зауставио музику кад је екран искључен.</string>

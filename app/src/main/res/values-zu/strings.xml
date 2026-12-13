@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Thepha ukuze uyisuse ohlwini.</string>
     <string name="pl_trimmed">Ingoma isusiwe ohlwini lokudlala.</string>
     <string name="pl_no_tracks">Uhlu alunazo izingoma.</string>
+    <string name="pl_trim_undo">Hlehlisa ukususa kokugcina</string>
+    <string name="pl_trim_undone">Ingoma ibuyiselwe ohlwini lokudlala.</string>
     <string name="perm_blocked">Imvume ivaliwe ku-Halovyn. Vula Izilungiselelo, bese Izimvume, bese ukhetha Vumela.</string>
     <string name="energy_room">Vumela umculo udlale ngemuva</string>
     <string name="d_energy_room">Ivula izilungiselelo zebhethri ze-Halovyn. Khetha Akunamkhawulo noma ukhiphe i-Halovyn ekuthuthukisweni kwebhethri ukuze ifoni ingawumisi umculo uma isikrini sicishiwe.</string>

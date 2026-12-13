@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Sakatu zerrendatik kentzeko.</string>
     <string name="pl_trimmed">Abestia zerrendatik kendu da.</string>
     <string name="pl_no_tracks">Zerrendak ez du abestirik.</string>
+    <string name="pl_trim_undo">Desegin azken kentzea</string>
+    <string name="pl_trim_undone">Abestia zerrendara itzuli da.</string>
     <string name="perm_blocked">Baimena desaktibatuta dago Halovyn-entzat. Ireki Ezarpenak, gero Baimenak, eta aukeratu Baimendu.</string>
     <string name="energy_room">Utzi musika atzeko planoan jotzen</string>
     <string name="d_energy_room">Halovyn-en bateria-ezarpenak irekitzen ditu. Aukeratu Murriztapenik gabe edo kendu Halovyn bateriaren optimizaziotik, telefonoak musika gelditu ez dezan pantaila itzalita dagoenean.</string>

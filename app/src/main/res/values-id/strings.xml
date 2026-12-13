@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Ketuk untuk menghapusnya dari playlist.</string>
     <string name="pl_trimmed">Lagu dihapus dari playlist.</string>
     <string name="pl_no_tracks">Playlist tidak berisi lagu.</string>
+    <string name="pl_trim_undo">Urungkan penghapusan terakhir</string>
+    <string name="pl_trim_undone">Lagu dikembalikan ke playlist.</string>
     <string name="perm_blocked">Izin dinonaktifkan untuk Halovyn. Buka Setelan, lalu Izin, dan pilih Izinkan.</string>
     <string name="energy_room">Biarkan musik diputar di latar belakang</string>
     <string name="d_energy_room">Membuka setelan baterai untuk Halovyn. Pilih Tidak dibatasi atau keluarkan Halovyn dari pengoptimalan baterai agar ponsel tidak menghentikan musik saat layar mati.</string>

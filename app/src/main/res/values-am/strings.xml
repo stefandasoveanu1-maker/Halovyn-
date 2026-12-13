@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">ከአጫዋች ዝርዝሩ ለማስወገድ መታ ያድርጉ።</string>
     <string name="pl_trimmed">ዘፈኑ ከአጫዋች ዝርዝሩ ተወግዷል።</string>
     <string name="pl_no_tracks">አጫዋች ዝርዝሩ ዘፈኖች የሉትም።</string>
+    <string name="pl_trim_undo">የመጨረሻውን ማስወገድ ቀልብስ</string>
+    <string name="pl_trim_undone">ዘፈኑ ወደ አጫዋች ዝርዝሩ ተመልሷል።</string>
     <string name="perm_blocked">ፈቃዱ ለHalovyn ጠፍቷል። ቅንብሮችን ይክፈቱ፣ ከዚያ ፈቃዶችን፣ እና ፍቀድን ይምረጡ።</string>
     <string name="energy_room">ሙዚቃ ከበስተጀርባ እንዲጫወት ፍቀድ</string>
     <string name="d_energy_room">የHalovyn የባትሪ ቅንብሮችን ይከፍታል። ማያ ገጹ ሲጠፋ ስልኩ ሙዚቃን እንዳያቆም ያልተገደበ ይምረጡ ወይም Halovynን ከባትሪ ማትባት ያስወግዱ።</string>

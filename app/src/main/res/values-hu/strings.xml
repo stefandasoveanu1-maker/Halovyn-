@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Koppintson az eltávolításhoz a listáról.</string>
     <string name="pl_trimmed">A szám lekerült a listáról.</string>
     <string name="pl_no_tracks">A listán nincsenek számok.</string>
+    <string name="pl_trim_undo">Utolsó eltávolítás visszavonása</string>
+    <string name="pl_trim_undone">A szám visszakerült a listára.</string>
     <string name="perm_blocked">Az engedély ki van kapcsolva a Halovyn számára. Nyissa meg a Beállításokat, majd az Engedélyeket, és válassza az Engedélyezés lehetőséget.</string>
     <string name="energy_room">Zene lejátszása a háttérben</string>
     <string name="d_energy_room">Megnyitja a Halovyn akkumulátor-beállításait. Válassza a Korlátlan lehetőséget, vagy vegye ki a Halovynt az akkumulátor-optimalizálásból, hogy a telefon ne állítsa le a zenét kikapcsolt képernyőnél.</string>

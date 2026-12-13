@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Gusa ili kuuondoa kwenye orodha.</string>
     <string name="pl_trimmed">Wimbo umeondolewa kwenye orodha.</string>
     <string name="pl_no_tracks">Orodha haina nyimbo.</string>
+    <string name="pl_trim_undo">Tendua uondoaji wa mwisho</string>
+    <string name="pl_trim_undone">Wimbo umerudishwa kwenye orodha.</string>
     <string name="perm_blocked">Ruhusa imezimwa kwa Halovyn. Fungua Mipangilio, kisha Ruhusa, na uchague Ruhusu.</string>
     <string name="energy_room">Acha muziki ucheze chinichini</string>
     <string name="d_energy_room">Hufungua mipangilio ya betri ya Halovyn. Chagua Bila vikwazo au ondoa Halovyn kwenye uboreshaji wa betri ili simu isisimamishe muziki skrini ikiwa imezimwa.</string>

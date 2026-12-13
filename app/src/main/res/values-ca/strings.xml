@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Toca per treure-la de la llista.</string>
     <string name="pl_trimmed">La cançó s\'ha tret de la llista.</string>
     <string name="pl_no_tracks">La llista no té cançons.</string>
+    <string name="pl_trim_undo">Desfés l\'última eliminació</string>
+    <string name="pl_trim_undone">La cançó ha tornat a la llista.</string>
     <string name="perm_blocked">El permís està desactivat per a Halovyn. Obre Configuració, després Permisos, i tria Permet.</string>
     <string name="energy_room">Mantén la música en segon pla</string>
     <string name="d_energy_room">Obre la configuració de bateria de Halovyn. Tria Sense restriccions o treu Halovyn de l\'optimització de bateria perquè el telèfon no aturi la música amb la pantalla apagada.</string>

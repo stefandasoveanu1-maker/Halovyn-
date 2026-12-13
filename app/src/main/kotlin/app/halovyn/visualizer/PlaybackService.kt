@@ -4094,6 +4094,50 @@ class PlaybackService : Service() {
             }
         })
     }
+    // „Anulează ultima scoatere”: piesa scoasă ultima dată se pune la loc în playlist, pe poziția de dinainte
+    // (cel mult la capăt, dacă între timp s-au scos alte piese), cu numele ei. Pe firul saveWork, ca scoaterea,
+    // deci după orice scoatere încă nescrisă. FULL la limita de piese.
+    fun restoreToPlaylist(name: String, uri: String, label: String, at: Int, done: (Int) -> Unit) {
+        this.listWork(PlaylistTrim.MISSING, done, {
+            var all: JSONObject = this.readLists()
+            var one: JSONObject? = all.optJSONObject(name)
+            var uris: JSONArray? = one?.optJSONArray("u")
+            if (one == null || uris == null) {
+                PlaylistTrim.MISSING
+            } else {
+                var have: ArrayList<String> = ArrayList<String>(uris.length() + 1)
+                for (i in 0 until uris.length()) {
+                    have.add(uris.optString(i, ""))
+                }
+                var place: Int = PlaylistTrim.restoreAt(have, uri, at, PLAYLIST_MAX)
+                if (place < 0) {
+                    PlaylistAdd.FULL
+                } else {
+                    var labels: JSONArray? = one.optJSONArray("n")
+                    var oldLabels: ArrayList<String> = ArrayList<String>()
+                    if (labels != null) {
+                        for (i in 0 until labels.length()) {
+                            oldLabels.add(labels.optString(i, ""))
+                        }
+                    }
+                    // Numele arătat era cel al fișierului când piesa nu avea nume salvat: se pune la loc tot gol,
+                    // ca playlistul să rămână exact ca înainte de scoatere.
+                    var saved: String = label
+                    try {
+                        if (label.equals(this.shortName(Uri.parse(uri)))) {
+                            saved = ""
+                        }
+                    } catch (ignored: RuntimeException) {
+                    }
+                    var keep: ArrayList<String> = PlaylistTrim.labelsWith(oldLabels, have.size, place, saved)
+                    have.add(place, uri)
+                    one.put("u", JSONArray(have) as Any)
+                    one.put("n", JSONArray(keep) as Any)
+                    if (this.writeBig(BigLists.PLAYLISTS, all.toString())) PlaylistTrim.OK else SAVE_FAILED
+                }
+            }
+        })
+    }
     // Exportul listei într-un fișier .m3u (UTF-8) ales de utilizator (selectorul de sistem, fără permisiuni noi).
     // Adresele și numele se copiază acum, pe firul principal; căile se află și fișierul se scrie pe un fir
     // propriu, ca o listă de zeci de mii de piese să nu țină nici ecranul, nici salvarea listei (saveWork).

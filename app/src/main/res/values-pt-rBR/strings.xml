@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Toque para removê-la da playlist.</string>
     <string name="pl_trimmed">A faixa foi removida da playlist.</string>
     <string name="pl_no_tracks">A playlist não tem faixas.</string>
+    <string name="pl_trim_undo">Desfazer a última remoção</string>
+    <string name="pl_trim_undone">A faixa voltou para a playlist.</string>
     <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Configurações, depois Permissões, e escolha Permitir.</string>
     <string name="energy_room">Manter a música em segundo plano</string>
     <string name="d_energy_room">Abre as configurações de bateria do Halovyn. Escolha Sem restrições ou tire o Halovyn da otimização de bateria para que o celular não pare a música com a tela desligada.</string>

@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Dodirnite da je uklonite s popisa.</string>
     <string name="pl_trimmed">Pjesma je uklonjena s popisa.</string>
     <string name="pl_no_tracks">Popis nema pjesama.</string>
+    <string name="pl_trim_undo">Poništi zadnje uklanjanje</string>
+    <string name="pl_trim_undone">Pjesma je vraćena na popis.</string>
     <string name="perm_blocked">Dopuštenje je isključeno za Halovyn. Otvorite Postavke, zatim Dopuštenja, i odaberite Dopusti.</string>
     <string name="energy_room">Neka glazba svira u pozadini</string>
     <string name="d_energy_room">Otvara postavke baterije za Halovyn. Odaberite Bez ograničenja ili uklonite Halovyn iz optimizacije baterije kako telefon ne bi zaustavio glazbu kad je zaslon isključen.</string>

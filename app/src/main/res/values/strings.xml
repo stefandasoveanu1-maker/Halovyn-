@@ -741,6 +741,8 @@
     <string name="d_pl_trim_track">Atinge ca s-o scoți din playlist.</string>
     <string name="pl_trimmed">Piesa a fost scoasă din playlist.</string>
     <string name="pl_no_tracks">Playlistul nu are piese.</string>
+    <string name="pl_trim_undo">Anulează ultima scoatere</string>
+    <string name="pl_trim_undone">Piesa a fost pusă la loc în playlist.</string>
     <string name="crash_title">Halovyn s-a oprit</string>
     <string name="hang_title">Halovyn s-a blocat data trecută</string>
     <string name="hang_body">Aplicația nu a răspuns câteva secunde. Mai jos este locul unde s-a oprit. Apasă Copiază sau Trimite și dă-l mai departe ca să poată fi reparat.</string>

@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">Çalma listesinden kaldırmak için dokunun.</string>
     <string name="pl_trimmed">Parça çalma listesinden kaldırıldı.</string>
     <string name="pl_no_tracks">Çalma listesinde parça yok.</string>
+    <string name="pl_trim_undo">Son kaldırmayı geri al</string>
+    <string name="pl_trim_undone">Parça çalma listesine geri kondu.</string>
     <string name="wizard_pick">Listeden bir dili işaretleyin. Liste alfabetiktir. Daha sonra Dil butonundan değiştirebilirsiniz.</string>
     <string name="perm_blocked">Halovyn için izin kapalı. Ayarlar\'ı, ardından İzinler\'i açın ve İzin ver\'i seçin.</string>
     <string name="energy_room">Müzik arka planda çalmaya devam etsin</string>

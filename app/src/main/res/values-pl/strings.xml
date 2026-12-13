@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">Kliknij, aby usunąć go z playlisty.</string>
     <string name="pl_trimmed">Utwór usunięto z playlisty.</string>
     <string name="pl_no_tracks">Playlista nie ma utworów.</string>
+    <string name="pl_trim_undo">Cofnij ostatnie usunięcie</string>
+    <string name="pl_trim_undone">Utwór wrócił na playlistę.</string>
     <string name="wizard_pick">Zaznacz jeden język na liście. Lista jest alfabetyczna. Możesz to zmienić później za pomocą przycisku Język.</string>
     <string name="perm_blocked">Uprawnienie jest wyłączone dla Halovyn. Otwórz Ustawienia, potem Uprawnienia, i wybierz Zezwól.</string>
     <string name="energy_room">Odtwarzaj muzykę w tle</string>

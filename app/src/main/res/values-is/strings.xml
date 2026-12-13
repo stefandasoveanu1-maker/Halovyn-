@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Ýttu til að fjarlægja það af listanum.</string>
     <string name="pl_trimmed">Lagið var fjarlægt af spilunarlistanum.</string>
     <string name="pl_no_tracks">Spilunarlistinn er tómur.</string>
+    <string name="pl_trim_undo">Afturkalla síðustu fjarlægingu</string>
+    <string name="pl_trim_undone">Lagið var sett aftur á spilunarlistann.</string>
     <string name="perm_blocked">Heimildin er óvirk fyrir Halovyn. Opnaðu Stillingar, síðan Heimildir, og veldu Leyfa.</string>
     <string name="energy_room">Leyfa tónlist að spila í bakgrunni</string>
     <string name="d_energy_room">Opnar rafhlöðustillingar Halovyn. Veldu Ótakmarkað eða fjarlægðu Halovyn úr rafhlöðusparnaði svo síminn stöðvi ekki tónlistina þegar slökkt er á skjánum.</string>

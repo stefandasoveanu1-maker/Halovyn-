@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">タップしてプレイリストから削除します。</string>
     <string name="pl_trimmed">曲をプレイリストから削除しました。</string>
     <string name="pl_no_tracks">プレイリストに曲がありません。</string>
+    <string name="pl_trim_undo">最後の削除を取り消す</string>
+    <string name="pl_trim_undone">曲をプレイリストに戻しました。</string>
     <string name="wizard_pick">リスト内の 1 つの言語にチェックを入れます。リストはアルファベット順です。後から「言語」ボタンから変更できます。</string>
     <string name="perm_blocked">Halovyn の権限がオフになっています。設定を開き、権限を選んで「許可する」を選択してください。</string>
     <string name="energy_room">バックグラウンドで音楽を再生し続ける</string>

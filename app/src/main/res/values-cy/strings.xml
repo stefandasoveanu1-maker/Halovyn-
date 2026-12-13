@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Tapiwch i\'w dynnu o\'r rhestr chwarae.</string>
     <string name="pl_trimmed">Tynnwyd y trac o\'r rhestr chwarae.</string>
     <string name="pl_no_tracks">Does dim traciau yn y rhestr chwarae.</string>
+    <string name="pl_trim_undo">Dadwneud y tynnu olaf</string>
+    <string name="pl_trim_undone">Rhoddwyd y trac yn ôl yn y rhestr chwarae.</string>
     <string name="perm_blocked">Mae\'r caniatâd wedi\'i ddiffodd ar gyfer Halovyn. Agorwch Gosodiadau, yna Caniatâd, a dewiswch Caniatáu.</string>
     <string name="energy_room">Cadw cerddoriaeth i chwarae yn y cefndir</string>
     <string name="d_energy_room">Yn agor gosodiadau batri Halovyn. Dewiswch Heb gyfyngiad neu tynnwch Halovyn o optimeiddio batri fel nad yw\'r ffôn yn atal y gerddoriaeth pan fo\'r sgrin i ffwrdd.</string>

@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Հպեք՝ երգացանկից հեռացնելու համար։</string>
     <string name="pl_trimmed">Երգը հեռացվեց երգացանկից։</string>
     <string name="pl_no_tracks">Երգացանկում երգեր չկան։</string>
+    <string name="pl_trim_undo">Չեղարկել վերջին հեռացումը</string>
+    <string name="pl_trim_undone">Երգը վերադարձվեց երգացանկ։</string>
     <string name="perm_blocked">Halovyn-ի թույլտվությունն անջատված է։ Բացեք Կարգավորումները, ապա Թույլտվությունները և ընտրեք Թույլատրել։</string>
     <string name="energy_room">Թող երաժշտությունը նվագի ֆոնային ռեժիմում</string>
     <string name="d_energy_room">Բացում է Halovyn-ի մարտկոցի կարգավորումները։ Ընտրեք «Առանց սահմանափակումների» կամ հանեք Halovyn-ը մարտկոցի օպտիմալացումից, որ հեռախոսը չդադարեցնի երաժշտությունը անջատված էկրանով։</string>

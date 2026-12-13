@@ -739,6 +739,8 @@
     <string name="d_pl_trim_track">Tap to remove it from the playlist.</string>
     <string name="pl_trimmed">The track was removed from the playlist.</string>
     <string name="pl_no_tracks">The playlist has no tracks.</string>
+    <string name="pl_trim_undo">Undo last removal</string>
+    <string name="pl_trim_undone">The track was put back in the playlist.</string>
     <string name="crash_title">Halovyn stopped</string>
     <string name="hang_title">Halovyn froze last time</string>
     <string name="hang_body">The app did not respond for a few seconds. Below is where it stopped. Tap Copy or Send and pass it on so it can be fixed.</string>

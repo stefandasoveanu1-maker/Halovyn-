@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Pleylistdən çıxarmaq üçün toxunun.</string>
     <string name="pl_trimmed">Mahnı pleylistdən çıxarıldı.</string>
     <string name="pl_no_tracks">Pleylistdə mahnı yoxdur.</string>
+    <string name="pl_trim_undo">Son çıxarmanı geri al</string>
+    <string name="pl_trim_undone">Mahnı pleylistə qaytarıldı.</string>
     <string name="perm_blocked">Halovyn üçün icazə söndürülüb. Ayarları, sonra İcazələri açın və İcazə ver seçin.</string>
     <string name="energy_room">Musiqi arxa fonda səslənsin</string>
     <string name="d_energy_room">Halovyn üçün batareya ayarlarını açır. Ekran sönəndə telefon musiqini dayandırmasın deyə Məhdudiyyətsiz seçin və ya Halovyn-i batareya optimallaşdırmasından çıxarın.</string>

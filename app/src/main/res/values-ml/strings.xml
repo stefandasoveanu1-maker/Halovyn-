@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">പ്ലേലിസ്റ്റിൽ നിന്ന് നീക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
     <string name="pl_trimmed">ട്രാക്ക് പ്ലേലിസ്റ്റിൽ നിന്ന് നീക്കി.</string>
     <string name="pl_no_tracks">പ്ലേലിസ്റ്റിൽ ട്രാക്കുകളില്ല.</string>
+    <string name="pl_trim_undo">അവസാനത്തെ നീക്കൽ പഴയപടിയാക്കുക</string>
+    <string name="pl_trim_undone">ട്രാക്ക് പ്ലേലിസ്റ്റിലേക്ക് തിരികെ ചേർത്തു.</string>
     <string name="perm_blocked">Halovyn-നുള്ള അനുമതി ഓഫാണ്. ക്രമീകരണം തുറക്കുക, തുടർന്ന് അനുമതികൾ, അനുവദിക്കുക തിരഞ്ഞെടുക്കുക.</string>
     <string name="energy_room">പശ്ചാത്തലത്തിൽ സംഗീതം തുടരട്ടെ</string>
     <string name="d_energy_room">Halovyn-ന്റെ ബാറ്ററി ക്രമീകരണം തുറക്കുന്നു. സ്ക്രീൻ ഓഫായാൽ ഫോൺ സംഗീതം നിർത്താതിരിക്കാൻ നിയന്ത്രണമില്ല തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ Halovyn-നെ ബാറ്ററി ഒപ്റ്റിമൈസേഷനിൽ നിന്ന് നീക്കുക.</string>

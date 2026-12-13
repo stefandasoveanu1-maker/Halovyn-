@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Puuduta, et see esitusloendist eemaldada.</string>
     <string name="pl_trimmed">Lugu eemaldati esitusloendist.</string>
     <string name="pl_no_tracks">Esitusloendis pole lugusid.</string>
+    <string name="pl_trim_undo">Võta viimane eemaldamine tagasi</string>
+    <string name="pl_trim_undone">Lugu pandi esitusloendisse tagasi.</string>
     <string name="perm_blocked">Halovyni luba on välja lülitatud. Avage Seaded, seejärel Load, ja valige Luba.</string>
     <string name="energy_room">Muusika mängib taustal edasi</string>
     <string name="d_energy_room">Avab Halovyni akuseaded. Valige Piiranguteta või eemaldage Halovyn aku optimeerimisest, et telefon ei peataks muusikat, kui ekraan on väljas.</string>

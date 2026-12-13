@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">ಪ್ಲೇಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="pl_trimmed">ಹಾಡನ್ನು ಪ್ಲೇಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.</string>
     <string name="pl_no_tracks">ಪ್ಲೇಲಿಸ್ಟ್‌ನಲ್ಲಿ ಹಾಡುಗಳಿಲ್ಲ.</string>
+    <string name="pl_trim_undo">ಕೊನೆಯ ತೆಗೆದುಹಾಕುವಿಕೆ ರದ್ದುಮಾಡಿ</string>
+    <string name="pl_trim_undone">ಹಾಡನ್ನು ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಮರಳಿ ಸೇರಿಸಲಾಗಿದೆ.</string>
     <string name="perm_blocked">Halovyn ಗೆ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ, ನಂತರ ಅನುಮತಿಗಳು, ಮತ್ತು ಅನುಮತಿಸಿ ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="energy_room">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸಂಗೀತ ಮುಂದುವರಿಯಲಿ</string>
     <string name="d_energy_room">Halovyn ಗಾಗಿ ಬ್ಯಾಟರಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ. ಸ್ಕ್ರೀನ್ ಆಫ್ ಆದಾಗ ಫೋನ್ ಸಂಗೀತ ನಿಲ್ಲಿಸದಂತೆ ನಿರ್ಬಂಧವಿಲ್ಲ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ Halovyn ಅನ್ನು ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿ.</string>

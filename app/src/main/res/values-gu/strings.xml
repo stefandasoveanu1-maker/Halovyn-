@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">પ્લેલિસ્ટમાંથી દૂર કરવા ટૅપ કરો.</string>
     <string name="pl_trimmed">ટ્રૅક પ્લેલિસ્ટમાંથી દૂર કરાયો.</string>
     <string name="pl_no_tracks">પ્લેલિસ્ટમાં કોઈ ટ્રૅક નથી.</string>
+    <string name="pl_trim_undo">છેલ્લું દૂર કરવું રદ કરો</string>
+    <string name="pl_trim_undone">ટ્રૅક પ્લેલિસ્ટમાં પાછો મુકાયો.</string>
     <string name="perm_blocked">Halovyn માટે પરવાનગી બંધ છે. સેટિંગ્સ ખોલો, પછી પરવાનગીઓ, અને મંજૂરી આપો પસંદ કરો.</string>
     <string name="energy_room">બેકગ્રાઉન્ડમાં સંગીત ચાલુ રાખો</string>
     <string name="d_energy_room">Halovyn માટે બૅટરી સેટિંગ ખોલે છે. સ્ક્રીન બંધ હોય ત્યારે ફોન સંગીત બંધ ન કરે તે માટે પ્રતિબંધ વિના પસંદ કરો અથવા Halovyn ને બૅટરી ઑપ્ટિમાઇઝેશનમાંથી દૂર કરો.</string>

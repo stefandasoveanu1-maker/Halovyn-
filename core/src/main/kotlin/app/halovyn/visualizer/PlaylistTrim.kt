@@ -33,4 +33,30 @@ object PlaylistTrim {
         }
         return out
     }
+
+    /**
+     * Locul unde se pune la loc piesa scoasă ultima dată („Anulează ultima scoatere”): poziția de dinainte,
+     * cel mult capătul playlistului (între timp pot fi scoase alte piese). -1 dacă piesa nu are adresă, dacă
+     * playlistul nu mai există sau dacă a atins limita de piese. Aceeași adresă poate fi deja în playlist
+     * (o piesă pusă de două ori, din care s-a scos una), deci nu se refuză; o a doua anulare o oprește fereastra.
+     */
+    @JvmStatic fun restoreAt(uris: Collection<String>?, uri: String?, at: Int, max: Int): Int {
+        if (uris == null || uri == null || uri.isEmpty() || uris.size >= max) {
+            return -1
+        }
+        return Math.max(0, Math.min(at, uris.size))
+    }
+
+    /**
+     * Numele pieselor după punerea la loc a piesei `label` pe poziția `at`, cu numele lipsă completate cu
+     * goluri, ca fiecare nume să rămână în dreptul adresei lui.
+     */
+    @JvmStatic fun labelsWith(labels: List<String>, count: Int, at: Int, label: String): ArrayList<String> {
+        val out = ArrayList<String>(count + 1)
+        for (i in 0 until count) {
+            out.add(if (i < labels.size) labels[i] else "")
+        }
+        out.add(Math.max(0, Math.min(at, count)), label)
+        return out
+    }
 }

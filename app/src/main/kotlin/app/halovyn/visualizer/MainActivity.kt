@@ -2507,6 +2507,9 @@ open class MainActivity : Activity() {
         }
     }
     private var choiceDetail: Array<String?>? = null
+    // Ultima piesă scoasă dintr-un playlist (numele playlistului, adresa, numele piesei) și poziția ei.
+    private var trimUndo: Array<String>? = null
+    private var trimUndoAt: Int = 0
     private fun showChoices(title: String, items: Array<String>?, action: java.util.function.IntConsumer) {
         showChoices(title!!, items, null, action)
     }
@@ -3598,24 +3601,61 @@ open class MainActivity : Activity() {
             return
         }
         val uris: ArrayList<String> = read[0]
-        var labels: Array<String> = read[1].toTypedArray()
-        var detail: Array<String?> = arrayOfNulls<String>(labels.size)
+        val names: ArrayList<String> = read[1]
+        // „Anulează ultima scoatere” stă primul în listă cât timp ultima piesă scoasă e din acest playlist.
+        // Se ține doar în memorie, în fereastră: după închiderea aplicației nu mai apare.
+        val undo: Array<String>? = trimUndo
+        val off: Int = if (undo != null && undo[0].equals(name)) 1 else 0
+        var labels: Array<String?> = arrayOfNulls<String>(names.size + off)
+        var detail: Array<String?> = arrayOfNulls<String>(names.size + off)
         java.util.Arrays.fill(detail, getString(R.string.d_pl_trim_track))
-        showChoices(name, labels, detail, { which ->
+        if (off == 1) {
+            labels[0] = getString(R.string.pl_trim_undo)
+            detail[0] = undo!![2]
+        }
+        for (i in 0 until names.size) {
+            labels[i + off] = names.get(i)
+        }
+        showChoices(name, labels, detail, { row ->
     var service: PlaybackService = player ?: return@showChoices
-    if (which < 0 || which >= uris.size) {
-        return@showChoices
-    }
     var app: android.content.Context = service
     val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
     var shown: ListView? = findViewById(R.id.menu_list)
-    val first: Int = if (shown == null) 0 else shown.getFirstVisiblePosition()
+    val first: Int = Math.max(0, (if (shown == null) 0 else shown.getFirstVisiblePosition()) - off)
     var head: View? = shown?.getChildAt(0)
     val top: Int = if (head == null) 0 else head.getTop()
-    service.removeFromPlaylist(name, uris.get(which), which, { result ->
+    if (off == 1 && row == 0) {
+        val back: Array<String> = undo!!
+        // Un singur pas: a doua atingere, cât scrierea e în curs, nu mai pune piesa încă o dată.
+        trimUndo = null
+        val backAt: Int = trimUndoAt
+        service.restoreToPlaylist(name, back[1], back[2], backAt, { result ->
+            if (result == PlaylistTrim.OK) {
+                Toast.makeText(app, R.string.pl_trim_undone, Toast.LENGTH_SHORT).show()
+            } else if (result == PlaylistAdd.FULL) {
+                Toast.makeText(app, R.string.pl_full, Toast.LENGTH_LONG).show()
+            } else if (result == PlaybackService.SAVE_FAILED) {
+                // Memorie plină sau card scos: anularea rămâne, ca să poată fi încercată din nou.
+                Toast.makeText(app, R.string.list_save_failed, Toast.LENGTH_LONG).show()
+                self.get()?.rememberTrim(name, back[1], back[2], backAt)
+            } else {
+                Toast.makeText(app, R.string.file_failed, Toast.LENGTH_LONG).show()
+            }
+            self.get()?.refreshTrim(page, name, first, top)
+        })
+        return@showChoices
+    }
+    val which: Int = row - off
+    if (which < 0 || which >= uris.size) {
+        return@showChoices
+    }
+    val uri: String = uris.get(which)
+    val label: String = names.get(which)
+    service.removeFromPlaylist(name, uri, which, { result ->
         // Mesajul vine cu contextul serviciului (limba aleasă) și e citit și de TalkBack.
         if (result == PlaylistTrim.OK) {
             Toast.makeText(app, R.string.pl_trimmed, Toast.LENGTH_SHORT).show()
+            self.get()?.rememberTrim(name, uri, label, which)
         } else if (result == PlaybackService.SAVE_FAILED) {
             Toast.makeText(app, R.string.list_save_failed, Toast.LENGTH_LONG).show()
         } else if (result == PlaylistTrim.MISSING) {
@@ -3625,16 +3665,23 @@ open class MainActivity : Activity() {
         self.get()?.refreshTrim(page, name, first, top)
     })
 })
-        if (labels.size == 0) {
+        if (names.size == 0 && off == 0) {
             Toast.makeText(this, R.string.pl_no_tracks, Toast.LENGTH_SHORT).show()
             return
         }
         if (keep >= 0) {
             var list: ListView? = findViewById(R.id.menu_list)
             if (list != null) {
-                list.setSelectionFromTop(Math.min(keep, labels.size - 1), keepTop)
+                list.setSelectionFromTop(Math.min(keep + off, labels.size - 1), keepTop)
             }
         }
+    }
+    private fun rememberTrim(name: String, uri: String, label: String, at: Int) {
+        if (isFinishing() || isDestroyed()) {
+            return
+        }
+        trimUndo = arrayOf(name, uri, label)
+        trimUndoAt = at
     }
     private fun refreshTrim(page: String, name: String, keep: Int, keepTop: Int) {
         if (isFinishing() || isDestroyed() || !page.equals(pageName())) {

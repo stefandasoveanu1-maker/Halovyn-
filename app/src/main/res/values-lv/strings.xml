@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Pieskarieties, lai noņemtu no saraksta.</string>
     <string name="pl_trimmed">Dziesma noņemta no saraksta.</string>
     <string name="pl_no_tracks">Sarakstā nav dziesmu.</string>
+    <string name="pl_trim_undo">Atsaukt pēdējo noņemšanu</string>
+    <string name="pl_trim_undone">Dziesma atgriezta sarakstā.</string>
     <string name="perm_blocked">Halovyn atļauja ir izslēgta. Atveriet Iestatījumus, tad Atļaujas, un izvēlieties Atļaut.</string>
     <string name="energy_room">Ļaut mūzikai skanēt fonā</string>
     <string name="d_energy_room">Atver Halovyn akumulatora iestatījumus. Izvēlieties “Bez ierobežojumiem” vai izņemiet Halovyn no akumulatora optimizācijas, lai tālrunis neapturētu mūziku ar izslēgtu ekrānu.</string>

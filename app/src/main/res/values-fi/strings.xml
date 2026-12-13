@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">Poista soittolistalta napauttamalla.</string>
     <string name="pl_trimmed">Kappale poistettiin soittolistalta.</string>
     <string name="pl_no_tracks">Soittolistalla ei ole kappaleita.</string>
+    <string name="pl_trim_undo">Kumoa viimeisin poisto</string>
+    <string name="pl_trim_undone">Kappale palautettiin soittolistalle.</string>
     <string name="wizard_pick">Valitse yksi kieli luettelosta. Lista on aakkosjärjestyksessä. Voit muuttaa sen myöhemmin Kieli-painikkeesta.</string>
     <string name="perm_blocked">Lupa on poistettu käytöstä Halovynilta. Avaa Asetukset, sitten Luvat, ja valitse Salli.</string>
     <string name="energy_room">Pidä musiikki soimassa taustalla</string>

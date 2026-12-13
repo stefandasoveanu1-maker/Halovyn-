@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Tik om het uit de afspeellijst te verwijderen.</string>
     <string name="pl_trimmed">Het nummer is uit de afspeellijst verwijderd.</string>
     <string name="pl_no_tracks">De afspeellijst heeft geen nummers.</string>
+    <string name="pl_trim_undo">Laatste verwijdering ongedaan maken</string>
+    <string name="pl_trim_undone">Het nummer staat weer in de afspeellijst.</string>
     <string name="perm_blocked">De toestemming staat uit voor Halovyn. Open Instellingen, dan Rechten, en kies Toestaan.</string>
     <string name="energy_room">Muziek op de achtergrond laten spelen</string>
     <string name="d_energy_room">Opent de batterij-instellingen voor Halovyn. Kies Onbeperkt of haal Halovyn uit batterijoptimalisatie, zodat de telefoon de muziek niet stopt als het scherm uit is.</string>

@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Pleylistdan olib tashlash uchun bosing.</string>
     <string name="pl_trimmed">Trek pleylistdan olib tashlandi.</string>
     <string name="pl_no_tracks">Pleylistda trek yo‘q.</string>
+    <string name="pl_trim_undo">Oxirgi olib tashlashni bekor qilish</string>
+    <string name="pl_trim_undone">Trek pleylistga qaytarildi.</string>
     <string name="perm_blocked">Halovyn uchun ruxsat oʻchirilgan. Sozlamalarni, soʻng Ruxsatlarni oching va Ruxsat berishni tanlang.</string>
     <string name="energy_room">Musiqa fonda ijro etilsin</string>
     <string name="d_energy_room">Halovyn uchun batareya sozlamalarini ochadi. Ekran o‘chganda telefon musiqani to‘xtatmasligi uchun Cheklovsiz ni tanlang yoki Halovyn’ni batareya optimallashtirishdan chiqaring.</string>

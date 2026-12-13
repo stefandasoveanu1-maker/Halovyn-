@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Націсніце, каб выдаліць з плэй-ліста.</string>
     <string name="pl_trimmed">Трэк выдалены з плэй-ліста.</string>
     <string name="pl_no_tracks">У плэй-лісце няма трэкаў.</string>
+    <string name="pl_trim_undo">Адмяніць апошняе выдаленне</string>
+    <string name="pl_trim_undone">Трэк вернуты ў плэй-ліст.</string>
     <string name="perm_blocked">Дазвол для Halovyn выключаны. Адкрыйце Налады, потым Дазволы, і выберыце Дазволіць.</string>
     <string name="energy_room">Музыка ў фонавым рэжыме</string>
     <string name="d_energy_room">Адкрывае налады батарэі для Halovyn. Выберыце «Без абмежаванняў» або выключыце Halovyn з аптымізацыі батарэі, каб тэлефон не спыняў музыку пры выключаным экране.</string>

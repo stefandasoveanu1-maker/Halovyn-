@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">Докоснете, за да я премахнете от плейлиста.</string>
     <string name="pl_trimmed">Песента е премахната от плейлиста.</string>
     <string name="pl_no_tracks">Плейлистът няма песни.</string>
+    <string name="pl_trim_undo">Отмени последното премахване</string>
+    <string name="pl_trim_undone">Песента е върната в плейлиста.</string>
     <string name="wizard_pick">Отбележете един език в списъка. Списъкът е по азбучен ред. Можете да го промените по-късно от бутона Език.</string>
     <string name="perm_blocked">Разрешението за Halovyn е изключено. Отворете Настройки, после Разрешения, и изберете Разрешаване.</string>
     <string name="energy_room">Музиката да свири във фонов режим</string>

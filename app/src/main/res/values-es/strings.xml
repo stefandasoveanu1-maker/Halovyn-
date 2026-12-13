@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">Toca para quitarla de la lista.</string>
     <string name="pl_trimmed">La canción se quitó de la lista.</string>
     <string name="pl_no_tracks">La lista no tiene canciones.</string>
+    <string name="pl_trim_undo">Deshacer la última eliminación</string>
+    <string name="pl_trim_undone">La canción volvió a la lista.</string>
     <string name="wizard_pick">Marque un idioma en la lista. La lista es alfabética. Puedes cambiarlo más tarde desde el botón Idioma.</string>
     <string name="perm_blocked">El permiso está desactivado para Halovyn. Abre Ajustes, luego Permisos, y elige Permitir.</string>
     <string name="energy_room">Mantener la música en segundo plano</string>

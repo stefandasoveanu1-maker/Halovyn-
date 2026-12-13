@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">შეეხეთ სიიდან ამოსაშლელად.</string>
     <string name="pl_trimmed">სიმღერა ამოიშალა სიიდან.</string>
     <string name="pl_no_tracks">სიაში სიმღერები არ არის.</string>
+    <string name="pl_trim_undo">ბოლო ამოშლის გაუქმება</string>
+    <string name="pl_trim_undone">სიმღერა სიაში დაბრუნდა.</string>
     <string name="perm_blocked">Halovyn-ის ნებართვა გამორთულია. გახსენით პარამეტრები, შემდეგ ნებართვები და აირჩიეთ დაშვება.</string>
     <string name="energy_room">მუსიკა ფონურ რეჟიმში</string>
     <string name="d_energy_room">ხსნის Halovyn-ის ბატარეის პარამეტრებს. აირჩიეთ „შეზღუდვის გარეშე“ ან ამოიღეთ Halovyn ბატარეის ოპტიმიზაციიდან, რომ ტელეფონმა გამორთული ეკრანით მუსიკა არ გააჩეროს.</string>

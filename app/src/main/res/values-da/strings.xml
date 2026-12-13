@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">Tryk for at fjerne det fra playlisten.</string>
     <string name="pl_trimmed">Nummeret blev fjernet fra playlisten.</string>
     <string name="pl_no_tracks">Playlisten har ingen numre.</string>
+    <string name="pl_trim_undo">Fortryd seneste fjernelse</string>
+    <string name="pl_trim_undone">Nummeret er sat tilbage i playlisten.</string>
     <string name="wizard_pick">Sæt kryds i ét sprog på listen. Listen er alfabetisk. Du kan ændre det senere fra knappen Sprog.</string>
     <string name="perm_blocked">Tilladelsen er slået fra for Halovyn. Åbn Indstillinger, derefter Tilladelser, og vælg Tillad.</string>
     <string name="energy_room">Lad musikken spille i baggrunden</string>

@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Жагсаалтаас хасахын тулд товшино уу.</string>
     <string name="pl_trimmed">Дууг жагсаалтаас хаслаа.</string>
     <string name="pl_no_tracks">Жагсаалтад дуу алга.</string>
+    <string name="pl_trim_undo">Сүүлийн хасалтыг буцаах</string>
+    <string name="pl_trim_undone">Дууг жагсаалтад буцааж нэмлээ.</string>
     <string name="perm_blocked">Halovyn-ийн зөвшөөрөл унтраалттай байна. Тохиргоо, дараа нь Зөвшөөрлүүдийг нээж, Зөвшөөрөхийг сонгоно уу.</string>
     <string name="energy_room">Хөгжмийг арын горимд тоглуулах</string>
     <string name="d_energy_room">Halovyn-ийн батерейны тохиргоог нээнэ. Дэлгэц унтарсан үед утас хөгжмийг зогсоохгүйн тулд «Хязгааргүй»-г сонгох эсвэл Halovyn-ийг батерейны оновчлолоос хасна уу.</string>

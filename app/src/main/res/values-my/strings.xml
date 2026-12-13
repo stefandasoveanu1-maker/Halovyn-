@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">စာရင်းမှ ဖယ်ရှားရန် တို့ပါ။</string>
     <string name="pl_trimmed">သီချင်းကို စာရင်းမှ ဖယ်ရှားပြီးပါပြီ။</string>
     <string name="pl_no_tracks">စာရင်းတွင် သီချင်းမရှိပါ။</string>
+    <string name="pl_trim_undo">နောက်ဆုံးဖယ်ရှားမှုကို ပြန်ဖျက်ရန်</string>
+    <string name="pl_trim_undone">သီချင်းကို စာရင်းထဲ ပြန်ထည့်ပြီးပါပြီ။</string>
     <string name="perm_blocked">Halovyn အတွက် ခွင့်ပြုချက် ပိတ်ထားသည်။ ဆက်တင်များ၊ ထို့နောက် ခွင့်ပြုချက်များကို ဖွင့်ပြီး ခွင့်ပြုရန် ကို ရွေးပါ။</string>
     <string name="energy_room">နောက်ခံတွင် တေးဂီတ ဆက်ဖွင့်ပါ</string>
     <string name="d_energy_room">Halovyn အတွက် ဘက်ထရီဆက်တင်များကို ဖွင့်သည်။ မျက်နှာပြင်ပိတ်ထားစဉ် ဖုန်းက တေးဂီတကို မရပ်စေရန် ကန့်သတ်ချက်မရှိ ကို ရွေးပါ သို့မဟုတ် Halovyn ကို ဘက်ထရီ အကောင်းဆုံးပြင်ဆင်ခြင်းမှ ဖယ်ပါ။</string>

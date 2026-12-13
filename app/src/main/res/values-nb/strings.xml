@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Trykk for å fjerne det fra spillelisten.</string>
     <string name="pl_trimmed">Sporet ble fjernet fra spillelisten.</string>
     <string name="pl_no_tracks">Spillelisten har ingen spor.</string>
+    <string name="pl_trim_undo">Angre siste fjerning</string>
+    <string name="pl_trim_undone">Sporet er lagt tilbake i spillelisten.</string>
     <string name="perm_blocked">Tillatelsen er slått av for Halovyn. Åpne Innstillinger, deretter Tillatelser, og velg Tillat.</string>
     <string name="energy_room">La musikken spille i bakgrunnen</string>
     <string name="d_energy_room">Åpner batteriinnstillingene for Halovyn. Velg Ubegrenset eller fjern Halovyn fra batterioptimalisering, så telefonen ikke stopper musikken når skjermen er av.</string>

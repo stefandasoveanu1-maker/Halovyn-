@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">הקישו כדי להסיר אותו מהפלייליסט.</string>
     <string name="pl_trimmed">השיר הוסר מהפלייליסט.</string>
     <string name="pl_no_tracks">אין שירים בפלייליסט.</string>
+    <string name="pl_trim_undo">ביטול ההסרה האחרונה</string>
+    <string name="pl_trim_undone">השיר הוחזר לפלייליסט.</string>
     <string name="wizard_pick">סמן שפה אחת ברשימה. הרשימה היא אלפביתית. תוכל לשנות זאת מאוחר יותר מכפתור השפה.</string>
     <string name="perm_blocked">ההרשאה כבויה עבור Halovyn. פתחו את ההגדרות, אחר כך הרשאות, ובחרו לאפשר.</string>
     <string name="energy_room">המוזיקה תמשיך לפעול ברקע</string>

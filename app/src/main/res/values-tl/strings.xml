@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">I-tap para alisin ito sa playlist.</string>
     <string name="pl_trimmed">Naalis ang kanta sa playlist.</string>
     <string name="pl_no_tracks">Walang kanta ang playlist.</string>
+    <string name="pl_trim_undo">I-undo ang huling pag-alis</string>
+    <string name="pl_trim_undone">Ibinalik ang kanta sa playlist.</string>
     <string name="perm_blocked">Naka-off ang pahintulot para sa Halovyn. Buksan ang Mga Setting, pagkatapos ang Mga Pahintulot, at piliin ang Payagan.</string>
     <string name="energy_room">Hayaang tumugtog ang musika sa background</string>
     <string name="d_energy_room">Binubuksan ang mga setting ng baterya para sa Halovyn. Piliin ang Walang paghihigpit o alisin ang Halovyn sa battery optimization para hindi ihinto ng telepono ang musika kapag nakapatay ang screen.</string>

@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">برای حذف از فهرست پخش ضربه بزنید.</string>
     <string name="pl_trimmed">آهنگ از فهرست پخش حذف شد.</string>
     <string name="pl_no_tracks">فهرست پخش آهنگی ندارد.</string>
+    <string name="pl_trim_undo">واگرد آخرین حذف</string>
+    <string name="pl_trim_undone">آهنگ به فهرست پخش برگشت.</string>
     <string name="wizard_pick">یک زبان را در لیست علامت بزنید. لیست بر اساس حروف الفبا است. بعداً می‌توانید آن را از دکمه زبان تغییر دهید.</string>
     <string name="perm_blocked">مجوز برای Halovyn خاموش است. تنظیمات و سپس مجوزها را باز کنید و اجازه دادن را انتخاب کنید.</string>
     <string name="energy_room">پخش موسیقی در پس‌زمینه</string>

@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Тизмеден алып салуу үчүн таптаңыз.</string>
     <string name="pl_trimmed">Ыр тизмеден алынды.</string>
     <string name="pl_no_tracks">Тизмеде ыр жок.</string>
+    <string name="pl_trim_undo">Акыркы алып салууну жокко чыгаруу</string>
+    <string name="pl_trim_undone">Ыр тизмеге кайтарылды.</string>
     <string name="perm_blocked">Halovyn үчүн уруксат өчүрүлгөн. Жөндөөлөрдү, андан кийин Уруксаттарды ачып, Уруксат берүүнү тандаңыз.</string>
     <string name="energy_room">Музыка фондо ойной берсин</string>
     <string name="d_energy_room">Halovyn үчүн батарея жөндөөлөрүн ачат. Экран өчкөндө телефон музыканы токтотпошу үчүн «Чектөөсүз» тандаңыз же Halovyn\'ди батареяны үнөмдөөдөн чыгарыңыз.</string>

@@ -722,6 +722,8 @@
     <string name="d_pl_trim_track">Tik om dit uit die snitlys te verwyder.</string>
     <string name="pl_trimmed">Die snit is uit die snitlys verwyder.</string>
     <string name="pl_no_tracks">Die snitlys het geen snitte nie.</string>
+    <string name="pl_trim_undo">Ontdoen laaste verwydering</string>
+    <string name="pl_trim_undone">Die snit is terug in die snitlys.</string>
     <string name="perm_blocked">Die toestemming is vir Halovyn afgeskakel. Maak Instellings oop, dan Toestemmings, en kies Laat toe.</string>
     <string name="energy_room">Hou musiek in die agtergrond aan die speel</string>
     <string name="d_energy_room">Maak die batteryinstellings vir Halovyn oop. Kies Onbeperk of haal Halovyn uit batteryoptimering sodat die foon nie musiek stop as die skerm af is nie.</string>

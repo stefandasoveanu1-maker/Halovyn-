@@ -721,6 +721,8 @@
     <string name="d_pl_trim_track">Klepnutím ju odstránite zo zoznamu.</string>
     <string name="pl_trimmed">Skladba bola odstránená zo zoznamu.</string>
     <string name="pl_no_tracks">Zoznam nemá žiadne skladby.</string>
+    <string name="pl_trim_undo">Vrátiť posledné odstránenie</string>
+    <string name="pl_trim_undone">Skladba bola vrátená do zoznamu.</string>
     <string name="wizard_pick">Zaškrtnite jeden jazyk v zozname. Zoznam je abecedný. Neskôr ho môžete zmeniť pomocou tlačidla Jazyk.</string>
     <string name="perm_blocked">Povolenie je pre Halovyn vypnuté. Otvorte Nastavenia, potom Povolenia, a zvoľte Povoliť.</string>
     <string name="energy_room">Nechať hudbu hrať na pozadí</string>

@@ -705,6 +705,13 @@
     <string name="pl_copied">Kopie der Playlist gespeichert.</string>
     <string name="d_pl_copy">Wähle eine gespeicherte Playlist und erstelle eine Kopie mit anderem Namen. Das Original bleibt unverändert.</string>
     <string name="d_pl_copy_row">Erstellt eine Kopie dieser Playlist.</string>
+    <string name="pl_add_current">Aktuellen Titel zu einer Playlist hinzufügen</string>
+    <string name="d_pl_add_current">Fügt den laufenden Titel am Ende einer gespeicherten Playlist hinzu, ohne sie neu zu speichern.</string>
+    <string name="d_pl_add_row">Fügt den laufenden Titel zu dieser Playlist hinzu.</string>
+    <string name="pl_added_current">Titel zur Playlist hinzugefügt.</string>
+    <string name="pl_has_current">Der Titel ist bereits in dieser Playlist.</string>
+    <string name="pl_full">Die Playlist hat die maximale Anzahl an Titeln erreicht.</string>
+    <string name="pl_add_nothing">Gerade wird kein Titel abgespielt.</string>
     <string name="wizard_pick">Markieren Sie eine Sprache in der Liste. Die Liste ist alphabetisch geordnet. Sie können die Sprache später über die Schaltfläche „Sprache“ ändern.</string>
     <string name="perm_blocked">Die Berechtigung ist für Halovyn deaktiviert. Öffnen Sie Einstellungen, dann Berechtigungen, und wählen Sie Erlauben.</string>
     <string name="energy_room">Musik im Hintergrund weiterspielen</string>

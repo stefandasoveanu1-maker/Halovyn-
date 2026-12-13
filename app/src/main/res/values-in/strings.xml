@@ -706,6 +706,13 @@
     <string name="pl_copied">Salinan playlist disimpan.</string>
     <string name="d_pl_copy">Pilih playlist tersimpan dan buat salinan dengan nama lain. Aslinya tetap sama.</string>
     <string name="d_pl_copy_row">Membuat salinan playlist ini.</string>
+    <string name="pl_add_current">Tambahkan lagu saat ini ke playlist</string>
+    <string name="d_pl_add_current">Menaruh lagu yang diputar di akhir playlist tersimpan tanpa menyimpannya lagi.</string>
+    <string name="d_pl_add_row">Menambahkan lagu yang diputar ke playlist ini.</string>
+    <string name="pl_added_current">Lagu ditambahkan ke playlist.</string>
+    <string name="pl_has_current">Lagu sudah ada di playlist ini.</string>
+    <string name="pl_full">Playlist sudah mencapai jumlah lagu maksimum.</string>
+    <string name="pl_add_nothing">Tidak ada lagu yang diputar sekarang.</string>
     <string name="perm_blocked">Izin dinonaktifkan untuk Halovyn. Buka Setelan, lalu Izin, dan pilih Izinkan.</string>
     <string name="energy_room">Biarkan musik diputar di latar belakang</string>
     <string name="d_energy_room">Membuka setelan baterai untuk Halovyn. Pilih Tidak dibatasi atau keluarkan Halovyn dari pengoptimalan baterai agar ponsel tidak menghentikan musik saat layar mati.</string>

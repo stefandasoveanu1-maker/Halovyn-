@@ -706,6 +706,13 @@
     <string name="pl_copied">Na-save ang kopya ng playlist.</string>
     <string name="d_pl_copy">Pumili ng naka-save na playlist at gumawa ng kopya na may ibang pangalan. Hindi nagbabago ang orihinal.</string>
     <string name="d_pl_copy_row">Gumagawa ng kopya ng playlist na ito.</string>
+    <string name="pl_add_current">Idagdag ang kasalukuyang kanta sa playlist</string>
+    <string name="d_pl_add_current">Inilalagay ang tumutugtog na kanta sa dulo ng naka-save na playlist nang hindi ito sine-save ulit.</string>
+    <string name="d_pl_add_row">Idinadagdag ang tumutugtog na kanta sa playlist na ito.</string>
+    <string name="pl_added_current">Naidagdag ang kanta sa playlist.</string>
+    <string name="pl_has_current">Nasa playlist na ito ang kanta.</string>
+    <string name="pl_full">Naabot na ng playlist ang pinakamaraming bilang ng kanta.</string>
+    <string name="pl_add_nothing">Walang tumutugtog na kanta ngayon.</string>
     <string name="perm_blocked">Naka-off ang pahintulot para sa Halovyn. Buksan ang Mga Setting, pagkatapos ang Mga Pahintulot, at piliin ang Payagan.</string>
     <string name="energy_room">Hayaang tumugtog ang musika sa background</string>
     <string name="d_energy_room">Binubuksan ang mga setting ng baterya para sa Halovyn. Piliin ang Walang paghihigpit o alisin ang Halovyn sa battery optimization para hindi ihinto ng telepono ang musika kapag nakapatay ang screen.</string>

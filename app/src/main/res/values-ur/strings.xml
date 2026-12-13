@@ -706,6 +706,13 @@
     <string name="pl_copied">پلے لسٹ کی نقل محفوظ ہو گئی۔</string>
     <string name="d_pl_copy">محفوظ پلے لسٹ چنیں اور دوسرے نام سے اس کی نقل بنائیں۔ اصل ویسی ہی رہتی ہے۔</string>
     <string name="d_pl_copy_row">اس پلے لسٹ کی نقل بناتا ہے۔</string>
+    <string name="pl_add_current">موجودہ ٹریک کو پلے لسٹ میں شامل کریں</string>
+    <string name="d_pl_add_current">چلتا ہوا ٹریک محفوظ پلے لسٹ کے آخر میں دوبارہ محفوظ کیے بغیر شامل کرتا ہے۔</string>
+    <string name="d_pl_add_row">چلتا ہوا ٹریک اس پلے لسٹ میں شامل کرتا ہے۔</string>
+    <string name="pl_added_current">ٹریک پلے لسٹ میں شامل ہو گیا۔</string>
+    <string name="pl_has_current">یہ ٹریک پہلے سے اس پلے لسٹ میں ہے۔</string>
+    <string name="pl_full">پلے لسٹ ٹریکس کی زیادہ سے زیادہ تعداد تک پہنچ گئی ہے۔</string>
+    <string name="pl_add_nothing">ابھی کوئی ٹریک نہیں چل رہا۔</string>
     <string name="perm_blocked">Halovyn کے لیے اجازت بند ہے۔ ترتیبات کھولیں، پھر اجازتیں، اور اجازت دیں منتخب کریں۔</string>
     <string name="energy_room">پس منظر میں موسیقی چلنے دیں</string>
     <string name="d_energy_room">Halovyn کی بیٹری ترتیبات کھولتا ہے۔ اسکرین بند ہونے پر فون موسیقی نہ روکے، اس کے لیے غیر محدود منتخب کریں یا Halovyn کو بیٹری کی بہتری سے ہٹا دیں۔</string>

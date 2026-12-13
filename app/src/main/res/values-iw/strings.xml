@@ -705,6 +705,13 @@
     <string name="pl_copied">עותק הפלייליסט נשמר.</string>
     <string name="d_pl_copy">בחרו פלייליסט שמור וצרו עותק בשם אחר. המקור נשאר ללא שינוי.</string>
     <string name="d_pl_copy_row">יוצר עותק של הפלייליסט הזה.</string>
+    <string name="pl_add_current">הוספת השיר הנוכחי לפלייליסט</string>
+    <string name="d_pl_add_current">מוסיף את השיר המתנגן לסוף פלייליסט שמור, בלי לשמור אותו מחדש.</string>
+    <string name="d_pl_add_row">מוסיף את השיר המתנגן לפלייליסט הזה.</string>
+    <string name="pl_added_current">השיר נוסף לפלייליסט.</string>
+    <string name="pl_has_current">השיר כבר נמצא בפלייליסט הזה.</string>
+    <string name="pl_full">הפלייליסט הגיע למספר השירים המרבי.</string>
+    <string name="pl_add_nothing">אין שיר מתנגן כרגע.</string>
     <string name="wizard_pick">סמן שפה אחת ברשימה. הרשימה היא אלפביתית. תוכל לשנות זאת מאוחר יותר מכפתור השפה.</string>
     <string name="perm_blocked">ההרשאה כבויה עבור Halovyn. פתחו את ההגדרות, אחר כך הרשאות, ובחרו לאפשר.</string>
     <string name="energy_room">המוזיקה תמשיך לפעול ברקע</string>

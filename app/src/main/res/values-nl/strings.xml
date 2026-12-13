@@ -706,6 +706,13 @@
     <string name="pl_copied">Kopie van afspeellijst opgeslagen.</string>
     <string name="d_pl_copy">Kies een opgeslagen afspeellijst en maak een kopie met een andere naam. Het origineel blijft hetzelfde.</string>
     <string name="d_pl_copy_row">Maakt een kopie van deze afspeellijst.</string>
+    <string name="pl_add_current">Huidig nummer aan een afspeellijst toevoegen</string>
+    <string name="d_pl_add_current">Zet het spelende nummer aan het einde van een opgeslagen afspeellijst, zonder die opnieuw op te slaan.</string>
+    <string name="d_pl_add_row">Voegt het spelende nummer toe aan deze afspeellijst.</string>
+    <string name="pl_added_current">Nummer toegevoegd aan de afspeellijst.</string>
+    <string name="pl_has_current">Het nummer staat al in deze afspeellijst.</string>
+    <string name="pl_full">De afspeellijst heeft het maximale aantal nummers bereikt.</string>
+    <string name="pl_add_nothing">Er speelt nu geen nummer.</string>
     <string name="perm_blocked">De toestemming staat uit voor Halovyn. Open Instellingen, dan Rechten, en kies Toestaan.</string>
     <string name="energy_room">Muziek op de achtergrond laten spelen</string>
     <string name="d_energy_room">Opent de batterij-instellingen voor Halovyn. Kies Onbeperkt of haal Halovyn uit batterijoptimalisatie, zodat de telefoon de muziek niet stopt als het scherm uit is.</string>

@@ -706,6 +706,13 @@
     <string name="pl_copied">ಪ್ಲೇಪಟ್ಟಿಯ ನಕಲು ಉಳಿಸಲಾಗಿದೆ.</string>
     <string name="d_pl_copy">ಉಳಿಸಿದ ಪ್ಲೇಪಟ್ಟಿಯನ್ನು ಆರಿಸಿ ಮತ್ತು ಬೇರೆ ಹೆಸರಿನಲ್ಲಿ ನಕಲು ಮಾಡಿ. ಮೂಲವು ಹಾಗೆಯೇ ಇರುತ್ತದೆ.</string>
     <string name="d_pl_copy_row">ಈ ಪ್ಲೇಪಟ್ಟಿಯ ನಕಲು ಮಾಡುತ್ತದೆ.</string>
+    <string name="pl_add_current">ಪ್ರಸ್ತುತ ಹಾಡನ್ನು ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಸೇರಿಸಿ</string>
+    <string name="d_pl_add_current">ಪ್ಲೇ ಆಗುತ್ತಿರುವ ಹಾಡನ್ನು ಉಳಿಸಿದ ಪ್ಲೇಲಿಸ್ಟ್‌ನ ಕೊನೆಗೆ, ಮತ್ತೆ ಉಳಿಸದೆ ಸೇರಿಸುತ್ತದೆ.</string>
+    <string name="d_pl_add_row">ಪ್ಲೇ ಆಗುತ್ತಿರುವ ಹಾಡನ್ನು ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಸೇರಿಸುತ್ತದೆ.</string>
+    <string name="pl_added_current">ಹಾಡನ್ನು ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ.</string>
+    <string name="pl_has_current">ಈ ಹಾಡು ಈಗಾಗಲೇ ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ನಲ್ಲಿದೆ.</string>
+    <string name="pl_full">ಪ್ಲೇಲಿಸ್ಟ್ ಗರಿಷ್ಠ ಹಾಡುಗಳ ಸಂಖ್ಯೆಯನ್ನು ತಲುಪಿದೆ.</string>
+    <string name="pl_add_nothing">ಈಗ ಯಾವ ಹಾಡೂ ಪ್ಲೇ ಆಗುತ್ತಿಲ್ಲ.</string>
     <string name="perm_blocked">Halovyn ಗೆ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ, ನಂತರ ಅನುಮತಿಗಳು, ಮತ್ತು ಅನುಮತಿಸಿ ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="energy_room">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸಂಗೀತ ಮುಂದುವರಿಯಲಿ</string>
     <string name="d_energy_room">Halovyn ಗಾಗಿ ಬ್ಯಾಟರಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ. ಸ್ಕ್ರೀನ್ ಆಫ್ ಆದಾಗ ಫೋನ್ ಸಂಗೀತ ನಿಲ್ಲಿಸದಂತೆ ನಿರ್ಬಂಧವಿಲ್ಲ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ Halovyn ಅನ್ನು ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿ.</string>

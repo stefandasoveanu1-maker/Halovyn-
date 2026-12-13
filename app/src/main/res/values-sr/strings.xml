@@ -706,6 +706,13 @@
     <string name="pl_copied">Копија плејлисте је сачувана.</string>
     <string name="d_pl_copy">Изаберите сачувану плејлисту и направите копију са другим именом. Оригинал остаје исти.</string>
     <string name="d_pl_copy_row">Прави копију ове плејлисте.</string>
+    <string name="pl_add_current">Додај тренутну песму на плејлисту</string>
+    <string name="d_pl_add_current">Ставља песму која свира на крај сачуване плејлисте, без поновног чувања.</string>
+    <string name="d_pl_add_row">Додаје песму која свира на ову плејлисту.</string>
+    <string name="pl_added_current">Песма је додата на плејлисту.</string>
+    <string name="pl_has_current">Песма је већ на овој плејлисти.</string>
+    <string name="pl_full">Плејлиста је достигла највећи број песама.</string>
+    <string name="pl_add_nothing">Тренутно не свира ниједна песма.</string>
     <string name="perm_blocked">Дозвола је искључена за Halovyn. Отворите Подешавања, затим Дозволе, и изаберите Дозволи.</string>
     <string name="energy_room">Нека музика свира у позадини</string>
     <string name="d_energy_room">Отвара подешавања батерије за Halovyn. Изаберите „Без ограничења“ или уклоните Halovyn из оптимизације батерије да телефон не би зауставио музику кад је екран искључен.</string>

@@ -706,6 +706,13 @@
     <string name="pl_copied">Copia della playlist salvata.</string>
     <string name="d_pl_copy">Scegli una playlist salvata e creane una copia con un altro nome. L\'originale resta invariata.</string>
     <string name="d_pl_copy_row">Crea una copia di questa playlist.</string>
+    <string name="pl_add_current">Aggiungi il brano attuale a una playlist</string>
+    <string name="d_pl_add_current">Mette il brano in riproduzione alla fine di una playlist salvata, senza salvarla di nuovo.</string>
+    <string name="d_pl_add_row">Aggiunge il brano in riproduzione a questa playlist.</string>
+    <string name="pl_added_current">Brano aggiunto alla playlist.</string>
+    <string name="pl_has_current">Il brano è già in questa playlist.</string>
+    <string name="pl_full">La playlist ha raggiunto il numero massimo di brani.</string>
+    <string name="pl_add_nothing">Nessun brano in riproduzione.</string>
     <string name="perm_blocked">L\'autorizzazione è disattivata per Halovyn. Apri Impostazioni, poi Autorizzazioni, e scegli Consenti.</string>
     <string name="energy_room">Continua la musica in background</string>
     <string name="d_energy_room">Apre le impostazioni della batteria di Halovyn. Scegli Senza restrizioni o togli Halovyn dall\'ottimizzazione della batteria, così il telefono non ferma la musica a schermo spento.</string>

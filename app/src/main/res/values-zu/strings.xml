@@ -706,6 +706,13 @@
     <string name="pl_copied">Ikhophi yohlu lokudlala ilondoloziwe.</string>
     <string name="d_pl_copy">Khetha uhlu lokudlala olulondoloziwe bese wenza ikhophi ngelinye igama. Olokuqala luhlala lunjalo.</string>
     <string name="d_pl_copy_row">Kwenza ikhophi yalolu hlu lokudlala.</string>
+    <string name="pl_add_current">Engeza ingoma yamanje ohlwini lokudlala</string>
+    <string name="d_pl_add_current">Ibeka ingoma edlalayo ekugcineni kohlu olulondoloziwe ngaphandle kokululondoloza futhi.</string>
+    <string name="d_pl_add_row">Yengeza ingoma edlalayo kulolu hlu.</string>
+    <string name="pl_added_current">Ingoma yengezwe ohlwini.</string>
+    <string name="pl_has_current">Ingoma isivele ikulolu hlu.</string>
+    <string name="pl_full">Uhlu selufinyelele inani eliphezulu lezingoma.</string>
+    <string name="pl_add_nothing">Ayikho ingoma edlalayo manje.</string>
     <string name="perm_blocked">Imvume ivaliwe ku-Halovyn. Vula Izilungiselelo, bese Izimvume, bese ukhetha Vumela.</string>
     <string name="energy_room">Vumela umculo udlale ngemuva</string>
     <string name="d_energy_room">Ivula izilungiselelo zebhethri ze-Halovyn. Khetha Akunamkhawulo noma ukhiphe i-Halovyn ekuthuthukisweni kwebhethri ukuze ifoni ingawumisi umculo uma isikrini sicishiwe.</string>

@@ -706,6 +706,13 @@
     <string name="pl_copied">Grojaraščio kopija išsaugota.</string>
     <string name="d_pl_copy">Pasirinkite išsaugotą grojaraštį ir sukurkite kopiją kitu pavadinimu. Originalas lieka nepakitęs.</string>
     <string name="d_pl_copy_row">Sukuria šio grojaraščio kopiją.</string>
+    <string name="pl_add_current">Pridėti dabartinį kūrinį į grojaraštį</string>
+    <string name="d_pl_add_current">Įdeda grojamą kūrinį į išsaugoto grojaraščio pabaigą, jo neišsaugant iš naujo.</string>
+    <string name="d_pl_add_row">Prideda grojamą kūrinį į šį grojaraštį.</string>
+    <string name="pl_added_current">Kūrinys pridėtas į grojaraštį.</string>
+    <string name="pl_has_current">Kūrinys jau yra šiame grojaraštyje.</string>
+    <string name="pl_full">Grojaraštyje jau yra didžiausias kūrinių skaičius.</string>
+    <string name="pl_add_nothing">Šiuo metu negrojamas joks kūrinys.</string>
     <string name="perm_blocked">Halovyn leidimas išjungtas. Atidarykite Nustatymus, tada Leidimus, ir pasirinkite Leisti.</string>
     <string name="energy_room">Leisti muzikai groti fone</string>
     <string name="d_energy_room">Atveria Halovyn akumuliatoriaus nustatymus. Pasirinkite „Neribota“ arba pašalinkite Halovyn iš akumuliatoriaus optimizavimo, kad telefonas nestabdytų muzikos išjungus ekraną.</string>

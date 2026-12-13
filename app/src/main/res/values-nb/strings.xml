@@ -706,6 +706,13 @@
     <string name="pl_copied">Kopi av spillelisten er lagret.</string>
     <string name="d_pl_copy">Velg en lagret spilleliste og lag en kopi med et annet navn. Originalen forblir uendret.</string>
     <string name="d_pl_copy_row">Lager en kopi av denne spillelisten.</string>
+    <string name="pl_add_current">Legg til gjeldende spor i en spilleliste</string>
+    <string name="d_pl_add_current">Legger sporet som spilles, sist i en lagret spilleliste uten å lagre den på nytt.</string>
+    <string name="d_pl_add_row">Legger sporet som spilles, til denne spillelisten.</string>
+    <string name="pl_added_current">Sporet er lagt til i spillelisten.</string>
+    <string name="pl_has_current">Sporet er allerede i denne spillelisten.</string>
+    <string name="pl_full">Spillelisten har nådd maksimalt antall spor.</string>
+    <string name="pl_add_nothing">Ingen spor spilles nå.</string>
     <string name="perm_blocked">Tillatelsen er slått av for Halovyn. Åpne Innstillinger, deretter Tillatelser, og velg Tillat.</string>
     <string name="energy_room">La musikken spille i bakgrunnen</string>
     <string name="d_energy_room">Åpner batteriinnstillingene for Halovyn. Velg Ubegrenset eller fjern Halovyn fra batterioptimalisering, så telefonen ikke stopper musikken når skjermen er av.</string>

@@ -705,6 +705,13 @@
     <string name="pl_copied">Çalma listesinin kopyası kaydedildi.</string>
     <string name="d_pl_copy">Kayıtlı bir çalma listesi seçin ve başka bir adla kopyasını oluşturun. Orijinal değişmez.</string>
     <string name="d_pl_copy_row">Bu çalma listesinin kopyasını oluşturur.</string>
+    <string name="pl_add_current">Çalan parçayı bir çalma listesine ekle</string>
+    <string name="d_pl_add_current">Çalan parçayı kayıtlı bir listenin sonuna, listeyi yeniden kaydetmeden ekler.</string>
+    <string name="d_pl_add_row">Çalan parçayı bu listeye ekler.</string>
+    <string name="pl_added_current">Parça listeye eklendi.</string>
+    <string name="pl_has_current">Parça zaten bu listede.</string>
+    <string name="pl_full">Liste en fazla parça sayısına ulaştı.</string>
+    <string name="pl_add_nothing">Şu anda çalan parça yok.</string>
     <string name="wizard_pick">Listeden bir dili işaretleyin. Liste alfabetiktir. Daha sonra Dil butonundan değiştirebilirsiniz.</string>
     <string name="perm_blocked">Halovyn için izin kapalı. Ayarlar\'ı, ardından İzinler\'i açın ve İzin ver\'i seçin.</string>
     <string name="energy_room">Müzik arka planda çalmaya devam etsin</string>

@@ -706,6 +706,13 @@
     <string name="pl_copied">Pleylist nusxasi saqlandi.</string>
     <string name="d_pl_copy">Saqlangan pleylistni tanlang va boshqa nom bilan nusxasini yarating. Asli o‘zgarmaydi.</string>
     <string name="d_pl_copy_row">Bu pleylistning nusxasini yaratadi.</string>
+    <string name="pl_add_current">Joriy qo‘shiqni pleylistga qo‘shish</string>
+    <string name="d_pl_add_current">Ijro etilayotgan qo‘shiqni saqlangan pleylist oxiriga, uni qayta saqlamasdan qo‘shadi.</string>
+    <string name="d_pl_add_row">Ijro etilayotgan qo‘shiqni shu pleylistga qo‘shadi.</string>
+    <string name="pl_added_current">Qo‘shiq pleylistga qo‘shildi.</string>
+    <string name="pl_has_current">Qo‘shiq allaqachon shu pleylistda.</string>
+    <string name="pl_full">Pleylist eng ko‘p qo‘shiqlar soniga yetdi.</string>
+    <string name="pl_add_nothing">Hozir hech qanday qo‘shiq ijro etilmayapti.</string>
     <string name="perm_blocked">Halovyn uchun ruxsat oʻchirilgan. Sozlamalarni, soʻng Ruxsatlarni oching va Ruxsat berishni tanlang.</string>
     <string name="energy_room">Musiqa fonda ijro etilsin</string>
     <string name="d_energy_room">Halovyn uchun batareya sozlamalarini ochadi. Ekran o‘chganda telefon musiqani to‘xtatmasligi uchun Cheklovsiz ni tanlang yoki Halovyn’ni batareya optimallashtirishdan chiqaring.</string>

@@ -706,6 +706,13 @@
     <string name="pl_copied">დასაკრავი სიის ასლი შენახულია.</string>
     <string name="d_pl_copy">აირჩიეთ შენახული დასაკრავი სია და შექმენით ასლი სხვა სახელით. ორიგინალი უცვლელი რჩება.</string>
     <string name="d_pl_copy_row">ქმნის ამ დასაკრავი სიის ასლს.</string>
+    <string name="pl_add_current">მიმდინარე ტრეკის დამატება დასაკრავ სიაში</string>
+    <string name="d_pl_add_current">დაკვრადი ტრეკი შენახული სიის ბოლოს ემატება, ხელახლა შენახვის გარეშე.</string>
+    <string name="d_pl_add_row">ამატებს დაკვრად ტრეკს ამ სიაში.</string>
+    <string name="pl_added_current">ტრეკი დაემატა სიას.</string>
+    <string name="pl_has_current">ეს ტრეკი უკვე ამ სიაშია.</string>
+    <string name="pl_full">სიამ ტრეკების მაქსიმალურ რაოდენობას მიაღწია.</string>
+    <string name="pl_add_nothing">ახლა არაფერი უკრავს.</string>
     <string name="perm_blocked">Halovyn-ის ნებართვა გამორთულია. გახსენით პარამეტრები, შემდეგ ნებართვები და აირჩიეთ დაშვება.</string>
     <string name="energy_room">მუსიკა ფონურ რეჟიმში</string>
     <string name="d_energy_room">ხსნის Halovyn-ის ბატარეის პარამეტრებს. აირჩიეთ „შეზღუდვის გარეშე“ ან ამოიღეთ Halovyn ბატარეის ოპტიმიზაციიდან, რომ ტელეფონმა გამორთული ეკრანით მუსიკა არ გააჩეროს.</string>

@@ -706,6 +706,13 @@
     <string name="pl_copied">Gardouse a copia da lista.</string>
     <string name="d_pl_copy">Escolle unha lista gardada e fai unha copia con outro nome. A orixinal non cambia.</string>
     <string name="d_pl_copy_row">Fai unha copia desta lista.</string>
+    <string name="pl_add_current">Engadir a canción actual a unha lista</string>
+    <string name="d_pl_add_current">Pon a canción que soa ao final dunha lista gardada, sen gardala de novo.</string>
+    <string name="d_pl_add_row">Engade a canción que soa a esta lista.</string>
+    <string name="pl_added_current">Canción engadida á lista.</string>
+    <string name="pl_has_current">A canción xa está nesta lista.</string>
+    <string name="pl_full">A lista chegou ao número máximo de cancións.</string>
+    <string name="pl_add_nothing">Agora non soa ningunha canción.</string>
     <string name="perm_blocked">O permiso está desactivado para Halovyn. Abre Configuración, despois Permisos, e escolle Permitir.</string>
     <string name="energy_room">Manter a música en segundo plano</string>
     <string name="d_energy_room">Abre a configuración da batería de Halovyn. Escolle Sen restricións ou quita Halovyn da optimización da batería para que o teléfono non deteña a música coa pantalla apagada.</string>

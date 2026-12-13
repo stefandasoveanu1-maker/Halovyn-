@@ -706,6 +706,13 @@
     <string name="pl_copied">ਪਲੇਲਿਸਟ ਦੀ ਕਾਪੀ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ।</string>
     <string name="d_pl_copy">ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਪਲੇਲਿਸਟ ਚੁਣੋ ਅਤੇ ਹੋਰ ਨਾਮ ਨਾਲ ਉਸ ਦੀ ਕਾਪੀ ਬਣਾਓ। ਅਸਲ ਉਵੇਂ ਹੀ ਰਹਿੰਦੀ ਹੈ।</string>
     <string name="d_pl_copy_row">ਇਸ ਪਲੇਲਿਸਟ ਦੀ ਕਾਪੀ ਬਣਾਉਂਦਾ ਹੈ।</string>
+    <string name="pl_add_current">ਮੌਜੂਦਾ ਗੀਤ ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜੋ</string>
+    <string name="d_pl_add_current">ਚੱਲ ਰਿਹਾ ਗੀਤ ਸੰਭਾਲੀ ਪਲੇਲਿਸਟ ਦੇ ਅੰਤ ਵਿੱਚ, ਦੁਬਾਰਾ ਸੰਭਾਲੇ ਬਿਨਾਂ ਜੋੜਦਾ ਹੈ।</string>
+    <string name="d_pl_add_row">ਚੱਲ ਰਿਹਾ ਗੀਤ ਇਸ ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜਦਾ ਹੈ।</string>
+    <string name="pl_added_current">ਗੀਤ ਪਲੇਲਿਸਟ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ।</string>
+    <string name="pl_has_current">ਇਹ ਗੀਤ ਪਹਿਲਾਂ ਹੀ ਇਸ ਪਲੇਲਿਸਟ ਵਿੱਚ ਹੈ।</string>
+    <string name="pl_full">ਪਲੇਲਿਸਟ ਵਿੱਚ ਗੀਤਾਂ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਗਿਣਤੀ ਹੋ ਗਈ ਹੈ।</string>
+    <string name="pl_add_nothing">ਹੁਣ ਕੋਈ ਗੀਤ ਨਹੀਂ ਚੱਲ ਰਿਹਾ।</string>
     <string name="perm_blocked">Halovyn ਲਈ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਇਜਾਜ਼ਤਾਂ, ਅਤੇ ਇਜਾਜ਼ਤ ਦਿਓ ਚੁਣੋ।</string>
     <string name="energy_room">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸੰਗੀਤ ਚੱਲਣ ਦਿਓ</string>
     <string name="d_energy_room">Halovyn ਲਈ ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ। ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ \'ਤੇ ਫ਼ੋਨ ਸੰਗੀਤ ਨਾ ਰੋਕੇ, ਇਸ ਲਈ ਪਾਬੰਦੀ-ਰਹਿਤ ਚੁਣੋ ਜਾਂ Halovyn ਨੂੰ ਬੈਟਰੀ ਅਨੁਕੂਲਨ ਤੋਂ ਹਟਾਓ।</string>

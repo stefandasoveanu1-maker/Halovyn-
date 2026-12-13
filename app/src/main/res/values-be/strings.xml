@@ -706,6 +706,13 @@
     <string name="pl_copied">Копія плэйліста захавана.</string>
     <string name="d_pl_copy">Выберыце захаваны плэйліст і зрабіце копію з іншай назвай. Арыгінал застаецца без змен.</string>
     <string name="d_pl_copy_row">Робіць копію гэтага плэйліста.</string>
+    <string name="pl_add_current">Дадаць бягучы трэк у плэйліст</string>
+    <string name="d_pl_add_current">Дадае трэк, які грае, у канец захаванага плэйліста без паўторнага захавання.</string>
+    <string name="d_pl_add_row">Дадае трэк, які грае, у гэты плэйліст.</string>
+    <string name="pl_added_current">Трэк дададзены ў плэйліст.</string>
+    <string name="pl_has_current">Гэты трэк ужо ёсць у плэйлісце.</string>
+    <string name="pl_full">У плэйлісце ўжо найбольшая колькасць трэкаў.</string>
+    <string name="pl_add_nothing">Зараз нічога не грае.</string>
     <string name="perm_blocked">Дазвол для Halovyn выключаны. Адкрыйце Налады, потым Дазволы, і выберыце Дазволіць.</string>
     <string name="energy_room">Музыка ў фонавым рэжыме</string>
     <string name="d_energy_room">Адкрывае налады батарэі для Halovyn. Выберыце «Без абмежаванняў» або выключыце Halovyn з аптымізацыі батарэі, каб тэлефон не спыняў музыку пры выключаным экране.</string>

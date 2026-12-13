@@ -705,6 +705,13 @@
     <string name="pl_copied">บันทึกสำเนาเพลย์ลิสต์แล้ว</string>
     <string name="d_pl_copy">เลือกเพลย์ลิสต์ที่บันทึกไว้แล้วทำสำเนาด้วยชื่ออื่น ต้นฉบับยังคงเหมือนเดิม</string>
     <string name="d_pl_copy_row">ทำสำเนาเพลย์ลิสต์นี้</string>
+    <string name="pl_add_current">เพิ่มเพลงปัจจุบันลงในเพลย์ลิสต์</string>
+    <string name="d_pl_add_current">เพิ่มเพลงที่กำลังเล่นไว้ท้ายเพลย์ลิสต์ที่บันทึกไว้ โดยไม่ต้องบันทึกใหม่</string>
+    <string name="d_pl_add_row">เพิ่มเพลงที่กำลังเล่นลงในเพลย์ลิสต์นี้</string>
+    <string name="pl_added_current">เพิ่มเพลงลงในเพลย์ลิสต์แล้ว</string>
+    <string name="pl_has_current">เพลงนี้อยู่ในเพลย์ลิสต์นี้แล้ว</string>
+    <string name="pl_full">เพลย์ลิสต์มีจำนวนเพลงสูงสุดแล้ว</string>
+    <string name="pl_add_nothing">ขณะนี้ไม่มีเพลงที่กำลังเล่น</string>
     <string name="wizard_pick">เลือกหนึ่งภาษาในรายการ รายการเรียงตามตัวอักษร คุณสามารถเปลี่ยนได้ในภายหลังจากปุ่มภาษา</string>
     <string name="perm_blocked">สิทธิ์ของ Halovyn ถูกปิดอยู่ เปิดการตั้งค่า แล้วไปที่สิทธิ์ และเลือกอนุญาต</string>
     <string name="energy_room">ให้เพลงเล่นต่อในเบื้องหลัง</string>

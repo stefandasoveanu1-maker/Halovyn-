@@ -706,6 +706,13 @@
     <string name="pl_copied">បានរក្សាទុកច្បាប់ចម្លងនៃបញ្ជីចាក់។</string>
     <string name="d_pl_copy">ជ្រើសបញ្ជីចាក់ដែលបានរក្សាទុក ហើយបង្កើតច្បាប់ចម្លងដោយឈ្មោះផ្សេង។ ច្បាប់ដើមនៅដដែល។</string>
     <string name="d_pl_copy_row">បង្កើតច្បាប់ចម្លងនៃបញ្ជីចាក់នេះ។</string>
+    <string name="pl_add_current">បន្ថែមបទបច្ចុប្បន្នទៅបញ្ជីចាក់</string>
+    <string name="d_pl_add_current">ដាក់បទដែលកំពុងចាក់នៅចុងបញ្ជីចាក់ដែលបានរក្សាទុក ដោយមិនចាំបាច់រក្សាទុកម្ដងទៀត។</string>
+    <string name="d_pl_add_row">បន្ថែមបទដែលកំពុងចាក់ទៅបញ្ជីចាក់នេះ។</string>
+    <string name="pl_added_current">បានបន្ថែមបទទៅបញ្ជីចាក់។</string>
+    <string name="pl_has_current">បទនេះមាននៅក្នុងបញ្ជីចាក់នេះរួចហើយ។</string>
+    <string name="pl_full">បញ្ជីចាក់បានដល់ចំនួនបទអតិបរមា។</string>
+    <string name="pl_add_nothing">ឥឡូវនេះគ្មានបទកំពុងចាក់ទេ។</string>
     <string name="perm_blocked">ការអនុញ្ញាតត្រូវបានបិទសម្រាប់ Halovyn។ បើកការកំណត់ បន្ទាប់មកការអនុញ្ញាត ហើយជ្រើសរើសអនុញ្ញាត។</string>
     <string name="energy_room">ឲ្យតន្ត្រីលេងនៅផ្ទៃខាងក្រោយ</string>
     <string name="d_energy_room">បើកការកំណត់ថ្មសម្រាប់ Halovyn។ ជ្រើសរើស គ្មានការដាក់កំហិត ឬដក Halovyn ចេញពីការបង្កើនប្រសិទ្ធភាពថ្ម ដើម្បីកុំឲ្យទូរសព្ទបញ្ឈប់តន្ត្រីពេលអេក្រង់បិទ។</string>

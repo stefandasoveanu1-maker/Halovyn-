@@ -706,6 +706,13 @@
     <string name="pl_copied">Երգացանկի պատճենը պահվեց։</string>
     <string name="d_pl_copy">Ընտրեք պահված երգացանկ և ստեղծեք պատճեն այլ անունով։ Բնօրինակը մնում է նույնը։</string>
     <string name="d_pl_copy_row">Ստեղծում է այս երգացանկի պատճենը։</string>
+    <string name="pl_add_current">Ավելացնել ընթացիկ երգը երգացանկ</string>
+    <string name="d_pl_add_current">Նվագող երգը դնում է պահված երգացանկի վերջում՝ առանց այն կրկին պահելու։</string>
+    <string name="d_pl_add_row">Ավելացնում է նվագող երգը այս երգացանկ։</string>
+    <string name="pl_added_current">Երգը ավելացվեց երգացանկ։</string>
+    <string name="pl_has_current">Երգն արդեն այս երգացանկում է։</string>
+    <string name="pl_full">Երգացանկը հասել է երգերի առավելագույն քանակին։</string>
+    <string name="pl_add_nothing">Այժմ ոչ մի երգ չի նվագում։</string>
     <string name="perm_blocked">Halovyn-ի թույլտվությունն անջատված է։ Բացեք Կարգավորումները, ապա Թույլտվությունները և ընտրեք Թույլատրել։</string>
     <string name="energy_room">Թող երաժշտությունը նվագի ֆոնային ռեժիմում</string>
     <string name="d_energy_room">Բացում է Halovyn-ի մարտկոցի կարգավորումները։ Ընտրեք «Առանց սահմանափակումների» կամ հանեք Halovyn-ը մարտկոցի օպտիմալացումից, որ հեռախոսը չդադարեցնի երաժշտությունը անջատված էկրանով։</string>

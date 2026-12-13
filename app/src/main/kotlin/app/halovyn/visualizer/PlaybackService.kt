@@ -3987,6 +3987,48 @@ class PlaybackService : Service() {
             }
         })
     }
+    // Adăugarea piesei care cântă la capătul unui playlist salvat, fără să salvezi din nou toată lista.
+    // Adresa și numele piesei se copiază acum, pe firul principal (piesa de la apăsare, chiar dacă redarea
+    // trece la următoarea până la scriere); citirea, verificarea și scrierea se fac pe firul saveWork, ca la
+    // celelalte operații cu playlisturi. O piesă aflată deja în playlist nu se pune a doua oară. Întoarce un
+    // cod din PlaylistAdd sau SAVE_FAILED dacă fișierul nu s-a putut scrie (card scos, memorie plină).
+    fun addCurrentToPlaylist(name: String, done: (Int) -> Unit) {
+        var at: Int = this.index
+        if (at < 0 || at >= this.tracks.size || at >= this.names.size) {
+            this.handler.post({ done(PlaylistAdd.NOTHING) })
+            return
+        }
+        val uri: String = this.tracks.get(at).toString()
+        val label: String = this.names.get(at)
+        this.listWork(PlaylistAdd.MISSING, done, {
+            var all: JSONObject = this.readLists()
+            var one: JSONObject? = all.optJSONObject(name)
+            var uris: JSONArray? = one?.optJSONArray("u")
+            var have: ArrayList<String>? = null
+            if (uris != null) {
+                have = ArrayList<String>(uris.length())
+                for (i in 0 until uris.length()) {
+                    have.add(uris.optString(i, ""))
+                }
+            }
+            var verdict: Int = PlaylistAdd.decide(have, uri, PLAYLIST_MAX)
+            if (verdict != PlaylistAdd.OK || one == null || uris == null || have == null) {
+                verdict
+            } else {
+                // Numele vechi pot lipsi sau fi mai puține (playlisturi scrise de versiuni vechi): se completează
+                // cu goluri, ca numele piesei noi să stea în dreptul adresei ei.
+                var labels: JSONArray = one.optJSONArray("n") ?: JSONArray()
+                var fixed: JSONArray = JSONArray()
+                for (i in 0 until have.size) {
+                    fixed.put(if (i < labels.length()) labels.optString(i, "") else "")
+                }
+                fixed.put(label)
+                uris.put(uri)
+                one.put("n", fixed as Any)
+                if (this.writeBig(BigLists.PLAYLISTS, all.toString())) PlaylistAdd.OK else SAVE_FAILED
+            }
+        })
+    }
     // Exportul listei într-un fișier .m3u (UTF-8) ales de utilizator (selectorul de sistem, fără permisiuni noi).
     // Adresele și numele se copiază acum, pe firul principal; căile se află și fișierul se scrie pe un fir
     // propriu, ca o listă de zeci de mii de piese să nu țină nici ecranul, nici salvarea listei (saveWork).

@@ -705,6 +705,13 @@
     <string name="pl_copied">نسخهٔ فهرست پخش ذخیره شد.</string>
     <string name="d_pl_copy">یک فهرست پخش ذخیره‌شده را انتخاب کنید و با نام دیگری از آن نسخه بسازید. اصلی تغییری نمی‌کند.</string>
     <string name="d_pl_copy_row">از این فهرست پخش نسخه می‌سازد.</string>
+    <string name="pl_add_current">افزودن آهنگ فعلی به فهرست پخش</string>
+    <string name="d_pl_add_current">آهنگ در حال پخش را بدون ذخیرهٔ دوباره، به انتهای یک فهرست ذخیره‌شده اضافه می‌کند.</string>
+    <string name="d_pl_add_row">آهنگ در حال پخش را به این فهرست اضافه می‌کند.</string>
+    <string name="pl_added_current">آهنگ به فهرست اضافه شد.</string>
+    <string name="pl_has_current">این آهنگ از قبل در این فهرست است.</string>
+    <string name="pl_full">فهرست به حداکثر تعداد آهنگ رسیده است.</string>
+    <string name="pl_add_nothing">اکنون هیچ آهنگی پخش نمی‌شود.</string>
     <string name="wizard_pick">یک زبان را در لیست علامت بزنید. لیست بر اساس حروف الفبا است. بعداً می‌توانید آن را از دکمه زبان تغییر دهید.</string>
     <string name="perm_blocked">مجوز برای Halovyn خاموش است. تنظیمات و سپس مجوزها را باز کنید و اجازه دادن را انتخاب کنید.</string>
     <string name="energy_room">پخش موسیقی در پس‌زمینه</string>

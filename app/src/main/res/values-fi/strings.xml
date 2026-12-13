@@ -705,6 +705,13 @@
     <string name="pl_copied">Soittolistan kopio tallennettu.</string>
     <string name="d_pl_copy">Valitse tallennettu soittolista ja tee siitä kopio toisella nimellä. Alkuperäinen pysyy ennallaan.</string>
     <string name="d_pl_copy_row">Tekee tästä soittolistasta kopion.</string>
+    <string name="pl_add_current">Lisää nykyinen kappale soittolistaan</string>
+    <string name="d_pl_add_current">Lisää soivan kappaleen tallennetun soittolistan loppuun tallentamatta sitä uudelleen.</string>
+    <string name="d_pl_add_row">Lisää soivan kappaleen tähän soittolistaan.</string>
+    <string name="pl_added_current">Kappale lisätty soittolistaan.</string>
+    <string name="pl_has_current">Kappale on jo tässä soittolistassa.</string>
+    <string name="pl_full">Soittolistassa on jo enimmäismäärä kappaleita.</string>
+    <string name="pl_add_nothing">Mitään kappaletta ei soiteta nyt.</string>
     <string name="wizard_pick">Valitse yksi kieli luettelosta. Lista on aakkosjärjestyksessä. Voit muuttaa sen myöhemmin Kieli-painikkeesta.</string>
     <string name="perm_blocked">Lupa on poistettu käytöstä Halovynilta. Avaa Asetukset, sitten Luvat, ja valitse Salli.</string>
     <string name="energy_room">Pidä musiikki soimassa taustalla</string>

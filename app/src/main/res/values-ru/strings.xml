@@ -705,6 +705,13 @@
     <string name="pl_copied">Копия плейлиста сохранена.</string>
     <string name="d_pl_copy">Выберите сохранённый плейлист и сделайте копию с другим названием. Оригинал останется без изменений.</string>
     <string name="d_pl_copy_row">Создаёт копию этого плейлиста.</string>
+    <string name="pl_add_current">Добавить текущий трек в плейлист</string>
+    <string name="d_pl_add_current">Добавляет играющий трек в конец сохранённого плейлиста без повторного сохранения.</string>
+    <string name="d_pl_add_row">Добавляет играющий трек в этот плейлист.</string>
+    <string name="pl_added_current">Трек добавлен в плейлист.</string>
+    <string name="pl_has_current">Этот трек уже есть в плейлисте.</string>
+    <string name="pl_full">В плейлисте уже максимальное число треков.</string>
+    <string name="pl_add_nothing">Сейчас ничего не играет.</string>
     <string name="wizard_pick">Отметьте один язык в списке. Список в алфавитном порядке. Вы можете изменить его позже, нажав кнопку «Язык».</string>
     <string name="perm_blocked">Разрешение для Halovyn отключено. Откройте Настройки, затем Разрешения, и выберите Разрешить.</string>
     <string name="energy_room">Музыка в фоновом режиме</string>

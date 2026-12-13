@@ -713,6 +713,9 @@
     <string name="pl_has_current">Tá an rian sa seinmliosta seo cheana.</string>
     <string name="pl_full">Tá an líon uasta rianta sa seinmliosta.</string>
     <string name="pl_add_nothing">Níl aon rian á sheinm anois.</string>
+    <string name="pl_add_track">Cuir le seinmliosta</string>
+    <string name="d_pl_add_track">Cuireann sé an rian ag deireadh seinmliosta sábháilte.</string>
+    <string name="pl_track_gone">Níl an rian sa liosta a thuilleadh.</string>
     <string name="perm_blocked">Tá an cead múchta do Halovyn. Oscail Socruithe, ansin Ceadanna, agus roghnaigh Ceadaigh.</string>
     <string name="energy_room">Lig don cheol seinm sa chúlra</string>
     <string name="d_energy_room">Osclaíonn sé socruithe ceallraí Halovyn. Roghnaigh Gan srian nó bain Halovyn den bharrfheabhsú ceallraí ionas nach stopfaidh an fón an ceol nuair a bhíonn an scáileán múchta.</string>

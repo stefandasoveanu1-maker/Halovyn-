@@ -712,6 +712,9 @@
     <string name="pl_has_current">Цей трек уже є в плейлисті.</string>
     <string name="pl_full">У плейлисті вже найбільша кількість треків.</string>
     <string name="pl_add_nothing">Зараз нічого не грає.</string>
+    <string name="pl_add_track">Додати до плейлиста</string>
+    <string name="d_pl_add_track">Додає трек у кінець збереженого плейлиста.</string>
+    <string name="pl_track_gone">Трека більше немає у списку.</string>
     <string name="wizard_pick">Позначте одну мову в списку. Список складається за алфавітом. Ви можете змінити його пізніше за допомогою кнопки «Мова».</string>
     <string name="perm_blocked">Дозвіл для Halovyn вимкнено. Відкрийте Налаштування, потім Дозволи, і виберіть Дозволити.</string>
     <string name="energy_room">Музика у фоновому режимі</string>

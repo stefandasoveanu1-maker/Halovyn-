@@ -713,6 +713,9 @@
     <string name="pl_has_current">Sporet er allerede i denne spillelisten.</string>
     <string name="pl_full">Spillelisten har nådd maksimalt antall spor.</string>
     <string name="pl_add_nothing">Ingen spor spilles nå.</string>
+    <string name="pl_add_track">Legg til i en spilleliste</string>
+    <string name="d_pl_add_track">Legger sporet sist i en lagret spilleliste.</string>
+    <string name="pl_track_gone">Sporet er ikke lenger i listen.</string>
     <string name="perm_blocked">Tillatelsen er slått av for Halovyn. Åpne Innstillinger, deretter Tillatelser, og velg Tillat.</string>
     <string name="energy_room">La musikken spille i bakgrunnen</string>
     <string name="d_energy_room">Åpner batteriinnstillingene for Halovyn. Velg Ubegrenset eller fjern Halovyn fra batterioptimalisering, så telefonen ikke stopper musikken når skjermen er av.</string>

@@ -713,6 +713,9 @@
     <string name="pl_has_current">Die snit is reeds in hierdie speellys.</string>
     <string name="pl_full">Die speellys het die maksimum aantal snitte bereik.</string>
     <string name="pl_add_nothing">Geen snit speel nou nie.</string>
+    <string name="pl_add_track">Voeg by ’n speellys</string>
+    <string name="d_pl_add_track">Sit die snit aan die einde van ’n gestoorde speellys.</string>
+    <string name="pl_track_gone">Die snit is nie meer in die lys nie.</string>
     <string name="perm_blocked">Die toestemming is vir Halovyn afgeskakel. Maak Instellings oop, dan Toestemmings, en kies Laat toe.</string>
     <string name="energy_room">Hou musiek in die agtergrond aan die speel</string>
     <string name="d_energy_room">Maak die batteryinstellings vir Halovyn oop. Kies Onbeperk of haal Halovyn uit batteryoptimering sodat die foon nie musiek stop as die skerm af is nie.</string>

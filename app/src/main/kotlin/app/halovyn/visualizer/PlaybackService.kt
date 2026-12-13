@@ -3998,8 +3998,20 @@ class PlaybackService : Service() {
             this.handler.post({ done(PlaylistAdd.NOTHING) })
             return
         }
-        val uri: String = this.tracks.get(at).toString()
-        val label: String = this.names.get(at)
+        this.addToPlaylist(name, this.tracks.get(at).toString(), this.names.get(at), done)
+    }
+    // Adăugarea unei piese oarecare din coadă (meniul piesei), după cheie (adresa ei): piesa se caută lângă
+    // poziția știută, fiindcă lista se poate schimba cât e deschisă alegerea playlistului. Dacă piesa a fost
+    // scoasă între timp din coadă, întoarce PlaylistAdd.NOTHING, fără să scrie nimic.
+    fun addKeyToPlaylist(name: String, key: String, hint: Int, done: (Int) -> Unit) {
+        var at: Int = KeyNear.find(key, hint, Math.min(this.tracks.size, this.names.size), { i -> this.trackKey(i) })
+        if (at < 0) {
+            this.handler.post({ done(PlaylistAdd.NOTHING) })
+            return
+        }
+        this.addToPlaylist(name, key, this.names.get(at), done)
+    }
+    private fun addToPlaylist(name: String, uri: String, label: String, done: (Int) -> Unit) {
         this.listWork(PlaylistAdd.MISSING, done, {
             var all: JSONObject = this.readLists()
             var one: JSONObject? = all.optJSONObject(name)

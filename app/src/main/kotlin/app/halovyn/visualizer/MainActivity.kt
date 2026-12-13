@@ -1073,6 +1073,9 @@ open class MainActivity : Activity() {
     override fun onStop() {
         ui.removeCallbacks(clock)
         ui.removeCallbacks(pageTick)
+        // Căutarea din Coadă întârziată cu 140 ms ar reface lista după releaseLists(), în fundal, adică
+        // exact memoria tocmai eliberată. La revenire, render() reface oricum coada vizibilă.
+        ui.removeCallbacks(searchTask)
         if (batteryTick != null) {
             ui.removeCallbacks(batteryTick!!)
         }
@@ -1152,6 +1155,9 @@ open class MainActivity : Activity() {
             }
             bound = false
         }
+        // Tot ce mai așteaptă pe firul ecranului (explicațiile de după 5 s, căutarea întârziată, pașii
+        // explicațiilor) ținea fereastra închisă în memorie până la rulare, de exemplu la fiecare rotire.
+        ui.removeCallbacksAndMessages(null)
         super.onDestroy()
     }
     private fun fitWindow() {
@@ -2372,6 +2378,8 @@ open class MainActivity : Activity() {
     pickPlaylist(PL_COPY)
 } else if ("menu:pladd".equals(page)) {
     pickPlaylist(PL_ADD)
+} else if (page.startsWith(PL_TRACK_PAGE)) {
+    pickPlaylist(PL_TRACK, page)
 } else if (page.startsWith("track:")) {
     trackMenu(trackAt(page!!))
 } else {
@@ -2983,7 +2991,7 @@ open class MainActivity : Activity() {
         var name: String = player!!.names().get(at)
         var fav: Boolean = player!!.isFavoriteAt(at)
         var key: String = player!!.trackKey(at)
-        showChoices(name, arrayOf(getString(R.string.move_up), getString(R.string.move_down), getString(if (fav) R.string.unfav else R.string.fav), getString(R.string.play_next), getString(R.string.move_end), getString(R.string.copy_name), getString(R.string.pick_same), getString(R.string.remove)), arrayOf(getString(R.string.d_move_up), getString(R.string.d_move_down), getString(if (fav) R.string.d_unfav else R.string.d_fav), getString(R.string.d_play_next), getString(R.string.d_move_end), getString(R.string.d_copy_name), getString(R.string.d_pick_same), getString(R.string.d_remove)), { which -> trackAction(key, at, which, name) })
+        showChoices(name, arrayOf(getString(R.string.move_up), getString(R.string.move_down), getString(if (fav) R.string.unfav else R.string.fav), getString(R.string.play_next), getString(R.string.move_end), getString(R.string.copy_name), getString(R.string.pick_same), getString(R.string.pl_add_track), getString(R.string.remove)), arrayOf(getString(R.string.d_move_up), getString(R.string.d_move_down), getString(if (fav) R.string.d_unfav else R.string.d_fav), getString(R.string.d_play_next), getString(R.string.d_move_end), getString(R.string.d_copy_name), getString(R.string.d_pick_same), getString(R.string.d_pl_add_track), getString(R.string.d_remove)), { which -> trackAction(key, at, which, name) })
     }
     // Acțiunea aleasă în meniul unei piese. Meniul rămâne deschis după „Mută în sus/jos”, „Favorit” etc.,
     // iar lista se poate schimba între timp (altă acțiune, trecerea la piesa următoare, notificarea):
@@ -3021,6 +3029,11 @@ open class MainActivity : Activity() {
             pickSameKind(now)
             dropQueue()
             fillQueue()
+            return
+        } else if (which == 7) {
+            // Alegerea playlistului ține cheia piesei (adresa) și poziția de acum ca indiciu: dacă lista se
+            // schimbă între timp, piesa se caută după cheie, ca în meniul piesei.
+            pickPlaylist(PL_TRACK, PL_TRACK_PAGE + (now).toString() + ":" + key)
             return
         } else {
             service.removeAt(now)
@@ -3480,8 +3493,8 @@ open class MainActivity : Activity() {
         }
         pickPlaylist(PL_ADD)
     }
-    private fun pickPlaylist(mode: Int) {
-        var page: String = if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else if (mode == PL_ADD) "menu:pladd" else "menu:pldel"
+    private fun pickPlaylist(mode: Int, given: String? = null) {
+        var page: String = if (given != null) given else if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else if (mode == PL_ADD) "menu:pladd" else "menu:pldel"
         if (!page.equals(pageName())) {
             openPage(page)
             return
@@ -3511,8 +3524,8 @@ open class MainActivity : Activity() {
             return
         }
         var detail: Array<String?> = arrayOfNulls<String>(names.size)
-        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else if (mode == PL_ADD) R.string.d_pl_add_row else R.string.d_pl_delete_row))
-        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else if (mode == PL_ADD) R.string.pl_add_current else R.string.pl_delete), names, detail, { which -> 
+        java.util.Arrays.fill(detail, getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else if (mode == PL_ADD) R.string.d_pl_add_row else if (mode == PL_TRACK) R.string.d_pl_add_track else R.string.d_pl_delete_row))
+        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else if (mode == PL_ADD) R.string.pl_add_current else if (mode == PL_TRACK) R.string.pl_add_track else R.string.pl_delete), names, detail, { which -> 
     var name = names[which]
     var service: PlaybackService = player ?: return@showChoices
     var app: android.content.Context = service
@@ -3522,13 +3535,23 @@ open class MainActivity : Activity() {
         askExport(name)
     } else if (mode == PL_OPEN) {
         service.openPlaylist(name, { added -> Toast.makeText(app, app.getString(R.string.pl_opened, added), Toast.LENGTH_SHORT).show() })
-    } else if (mode == PL_ADD) {
+    } else if (mode == PL_ADD || mode == PL_TRACK) {
         // Mesajul vine cu contextul serviciului (limba aleasă), fără să țină fereastra; lista de alegere
         // rămâne deschisă, ca aceeași piesă să poată fi pusă și în alt playlist.
-        service.addCurrentToPlaylist(name, { result ->
-            var message: Int = if (result == PlaylistAdd.OK) R.string.pl_added_current else if (result == PlaylistAdd.ALREADY) R.string.pl_has_current else if (result == PlaylistAdd.FULL) R.string.pl_full else if (result == PlaylistAdd.NOTHING) R.string.pl_add_nothing else if (result == PlaybackService.SAVE_FAILED) R.string.list_save_failed else R.string.file_failed
+        val nothing: Int = if (mode == PL_TRACK) R.string.pl_track_gone else R.string.pl_add_nothing
+        val shown: (Int) -> Unit = { result ->
+            var message: Int = if (result == PlaylistAdd.OK) R.string.pl_added_current else if (result == PlaylistAdd.ALREADY) R.string.pl_has_current else if (result == PlaylistAdd.FULL) R.string.pl_full else if (result == PlaylistAdd.NOTHING) nothing else if (result == PlaybackService.SAVE_FAILED) R.string.list_save_failed else R.string.file_failed
             Toast.makeText(app, message, if (result == PlaylistAdd.OK || result == PlaylistAdd.ALREADY) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show()
-        })
+        }
+        if (mode == PL_ADD) {
+            service.addCurrentToPlaylist(name, shown)
+        } else {
+            // Pagina e „pltrack:<poziție>:<cheie>”; cheia (adresa piesei) poate conține și ea „:”.
+            var rest: String = page.substring(PL_TRACK_PAGE.length)
+            var cut: Int = rest.indexOf(':')
+            var hint: Int = if (cut > 0) (rest.substring(0, cut).toIntOrNull() ?: 0) else 0
+            service.addKeyToPlaylist(name, if (cut >= 0) rest.substring(cut + 1) else "", hint, shown)
+        }
     } else {
         val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
         service.deletePlaylist(name, { gone ->
@@ -7213,6 +7236,8 @@ open class MainActivity : Activity() {
         private const val IMPORT = 15
         private const val PL_COPY = 17
         private const val PL_ADD = 18
+        private const val PL_TRACK = 19
+        private const val PL_TRACK_PAGE = "pltrack:"
         private const val LIBRARY_M3U = 16
         private val COLORS = intArrayOf(0xFFD6D8E0.toInt(), 0xFFC4C6CE.toInt(), 0xFFD6844E.toInt(), 0xFF38BAAE.toInt(), 0xFFCE607A.toInt(), 0xFF608AD6.toInt())
         private val COLOR_NAMES = intArrayOf(R.string.color_silver, R.string.color_mist, R.string.color_amber, R.string.color_teal, R.string.color_rose, R.string.color_blue)

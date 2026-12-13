@@ -713,6 +713,9 @@
     <string name="pl_has_current">Il brano è già in questa playlist.</string>
     <string name="pl_full">La playlist ha raggiunto il numero massimo di brani.</string>
     <string name="pl_add_nothing">Nessun brano in riproduzione.</string>
+    <string name="pl_add_track">Aggiungi a una playlist</string>
+    <string name="d_pl_add_track">Mette il brano alla fine di una playlist salvata.</string>
+    <string name="pl_track_gone">Il brano non è più nella lista.</string>
     <string name="perm_blocked">L\'autorizzazione è disattivata per Halovyn. Apri Impostazioni, poi Autorizzazioni, e scegli Consenti.</string>
     <string name="energy_room">Continua la musica in background</string>
     <string name="d_energy_room">Apre le impostazioni della batteria di Halovyn. Scegli Senza restrizioni o togli Halovyn dall\'ottimizzazione della batteria, così il telefono non ferma la musica a schermo spento.</string>

@@ -713,6 +713,9 @@
     <string name="pl_has_current">Skladba je že na tem seznamu.</string>
     <string name="pl_full">Seznam je dosegel največje število skladb.</string>
     <string name="pl_add_nothing">Trenutno se ne predvaja nobena skladba.</string>
+    <string name="pl_add_track">Dodaj na seznam predvajanja</string>
+    <string name="d_pl_add_track">Doda skladbo na konec shranjenega seznama predvajanja.</string>
+    <string name="pl_track_gone">Skladbe ni več na seznamu.</string>
     <string name="perm_blocked">Dovoljenje je za Halovyn izklopljeno. Odprite Nastavitve, nato Dovoljenja, in izberite Dovoli.</string>
     <string name="energy_room">Naj glasba igra v ozadju</string>
     <string name="d_energy_room">Odpre nastavitve baterije za Halovyn. Izberite Brez omejitev ali odstranite Halovyn iz optimizacije baterije, da telefon ne ustavi glasbe pri izklopljenem zaslonu.</string>

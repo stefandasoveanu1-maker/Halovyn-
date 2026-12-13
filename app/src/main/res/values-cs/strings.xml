@@ -712,6 +712,9 @@
     <string name="pl_has_current">Skladba už v tomto playlistu je.</string>
     <string name="pl_full">Playlist dosáhl maximálního počtu skladeb.</string>
     <string name="pl_add_nothing">Právě se nepřehrává žádná skladba.</string>
+    <string name="pl_add_track">Přidat do playlistu</string>
+    <string name="d_pl_add_track">Přidá skladbu na konec uloženého playlistu.</string>
+    <string name="pl_track_gone">Skladba už v seznamu není.</string>
     <string name="wizard_pick">Zaškrtněte jeden jazyk v seznamu. Seznam je abecední. Můžete jej později změnit pomocí tlačítka Jazyk.</string>
     <string name="perm_blocked">Oprávnění je pro Halovyn vypnuté. Otevřete Nastavení, potom Oprávnění, a zvolte Povolit.</string>
     <string name="energy_room">Nechat hudbu hrát na pozadí</string>

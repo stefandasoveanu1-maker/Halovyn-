@@ -712,6 +712,9 @@
     <string name="pl_has_current">Το κομμάτι υπάρχει ήδη σε αυτή τη λίστα.</string>
     <string name="pl_full">Η λίστα έφτασε τον μέγιστο αριθμό κομματιών.</string>
     <string name="pl_add_nothing">Δεν παίζει κανένα κομμάτι τώρα.</string>
+    <string name="pl_add_track">Προσθήκη σε λίστα</string>
+    <string name="d_pl_add_track">Βάζει το κομμάτι στο τέλος μιας αποθηκευμένης λίστας.</string>
+    <string name="pl_track_gone">Το κομμάτι δεν είναι πια στη λίστα.</string>
     <string name="wizard_pick">Επιλέξτε μία γλώσσα στη λίστα. Η λίστα είναι αλφαβητική. Μπορείτε να το αλλάξετε αργότερα από το κουμπί Γλώσσα.</string>
     <string name="perm_blocked">Η άδεια είναι απενεργοποιημένη για το Halovyn. Ανοίξτε τις Ρυθμίσεις, μετά τις Άδειες, και επιλέξτε Να επιτρέπεται.</string>
     <string name="energy_room">Η μουσική να παίζει στο παρασκήνιο</string>

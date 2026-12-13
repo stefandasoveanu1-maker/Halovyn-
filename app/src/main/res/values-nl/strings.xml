@@ -713,6 +713,9 @@
     <string name="pl_has_current">Het nummer staat al in deze afspeellijst.</string>
     <string name="pl_full">De afspeellijst heeft het maximale aantal nummers bereikt.</string>
     <string name="pl_add_nothing">Er speelt nu geen nummer.</string>
+    <string name="pl_add_track">Toevoegen aan een afspeellijst</string>
+    <string name="d_pl_add_track">Zet het nummer achteraan in een opgeslagen afspeellijst.</string>
+    <string name="pl_track_gone">Het nummer staat niet meer in de lijst.</string>
     <string name="perm_blocked">De toestemming staat uit voor Halovyn. Open Instellingen, dan Rechten, en kies Toestaan.</string>
     <string name="energy_room">Muziek op de achtergrond laten spelen</string>
     <string name="d_energy_room">Opent de batterij-instellingen voor Halovyn. Kies Onbeperkt of haal Halovyn uit batterijoptimalisatie, zodat de telefoon de muziek niet stopt als het scherm uit is.</string>

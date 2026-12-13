@@ -713,6 +713,9 @@
     <string name="pl_has_current">ეს ტრეკი უკვე ამ სიაშია.</string>
     <string name="pl_full">სიამ ტრეკების მაქსიმალურ რაოდენობას მიაღწია.</string>
     <string name="pl_add_nothing">ახლა არაფერი უკრავს.</string>
+    <string name="pl_add_track">დასაკრავ სიაში დამატება</string>
+    <string name="d_pl_add_track">სიმღერას ათავსებს შენახული დასაკრავი სიის ბოლოში.</string>
+    <string name="pl_track_gone">სიმღერა აღარ არის სიაში.</string>
     <string name="perm_blocked">Halovyn-ის ნებართვა გამორთულია. გახსენით პარამეტრები, შემდეგ ნებართვები და აირჩიეთ დაშვება.</string>
     <string name="energy_room">მუსიკა ფონურ რეჟიმში</string>
     <string name="d_energy_room">ხსნის Halovyn-ის ბატარეის პარამეტრებს. აირჩიეთ „შეზღუდვის გარეშე“ ან ამოიღეთ Halovyn ბატარეის ოპტიმიზაციიდან, რომ ტელეფონმა გამორთული ეკრანით მუსიკა არ გააჩეროს.</string>

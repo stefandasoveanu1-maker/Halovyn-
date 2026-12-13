@@ -712,6 +712,9 @@
     <string name="pl_has_current">Этот трек уже есть в плейлисте.</string>
     <string name="pl_full">В плейлисте уже максимальное число треков.</string>
     <string name="pl_add_nothing">Сейчас ничего не играет.</string>
+    <string name="pl_add_track">Добавить в плейлист</string>
+    <string name="d_pl_add_track">Добавляет трек в конец сохранённого плейлиста.</string>
+    <string name="pl_track_gone">Трека больше нет в списке.</string>
     <string name="wizard_pick">Отметьте один язык в списке. Список в алфавитном порядке. Вы можете изменить его позже, нажав кнопку «Язык».</string>
     <string name="perm_blocked">Разрешение для Halovyn отключено. Откройте Настройки, затем Разрешения, и выберите Разрешить.</string>
     <string name="energy_room">Музыка в фоновом режиме</string>

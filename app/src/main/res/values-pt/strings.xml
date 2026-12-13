@@ -712,6 +712,9 @@
     <string name="pl_has_current">A faixa já está nesta lista.</string>
     <string name="pl_full">A lista atingiu o número máximo de faixas.</string>
     <string name="pl_add_nothing">Nenhuma faixa está a tocar agora.</string>
+    <string name="pl_add_track">Adicionar a uma playlist</string>
+    <string name="d_pl_add_track">Coloca a faixa no fim de uma playlist guardada.</string>
+    <string name="pl_track_gone">A faixa já não está na lista.</string>
     <string name="wizard_pick">Marque um idioma na lista. A lista é alfabética. Você pode alterá-lo posteriormente no botão Idioma.</string>
     <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Definições, depois Autorizações, e escolha Permitir.</string>
     <string name="energy_room">Manter a música em segundo plano</string>

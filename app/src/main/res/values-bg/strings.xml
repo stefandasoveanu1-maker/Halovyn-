@@ -712,6 +712,9 @@
     <string name="pl_has_current">Песента вече е в този плейлист.</string>
     <string name="pl_full">Плейлистът достигна максималния брой песни.</string>
     <string name="pl_add_nothing">В момента не звучи песен.</string>
+    <string name="pl_add_track">Добавяне в плейлист</string>
+    <string name="d_pl_add_track">Добавя песента в края на запазен плейлист.</string>
+    <string name="pl_track_gone">Песента вече не е в списъка.</string>
     <string name="wizard_pick">Отбележете един език в списъка. Списъкът е по азбучен ред. Можете да го промените по-късно от бутона Език.</string>
     <string name="perm_blocked">Разрешението за Halovyn е изключено. Отворете Настройки, после Разрешения, и изберете Разрешаване.</string>
     <string name="energy_room">Музиката да свири във фонов режим</string>

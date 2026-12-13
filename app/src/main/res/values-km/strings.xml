@@ -713,6 +713,9 @@
     <string name="pl_has_current">បទនេះមាននៅក្នុងបញ្ជីចាក់នេះរួចហើយ។</string>
     <string name="pl_full">បញ្ជីចាក់បានដល់ចំនួនបទអតិបរមា។</string>
     <string name="pl_add_nothing">ឥឡូវនេះគ្មានបទកំពុងចាក់ទេ។</string>
+    <string name="pl_add_track">បន្ថែមទៅបញ្ជីចាក់</string>
+    <string name="d_pl_add_track">ដាក់បទនៅចុងបញ្ជីចាក់ដែលបានរក្សាទុក។</string>
+    <string name="pl_track_gone">បទលែងនៅក្នុងបញ្ជីទៀតហើយ។</string>
     <string name="perm_blocked">ការអនុញ្ញាតត្រូវបានបិទសម្រាប់ Halovyn។ បើកការកំណត់ បន្ទាប់មកការអនុញ្ញាត ហើយជ្រើសរើសអនុញ្ញាត។</string>
     <string name="energy_room">ឲ្យតន្ត្រីលេងនៅផ្ទៃខាងក្រោយ</string>
     <string name="d_energy_room">បើកការកំណត់ថ្មសម្រាប់ Halovyn។ ជ្រើសរើស គ្មានការដាក់កំហិត ឬដក Halovyn ចេញពីការបង្កើនប្រសិទ្ធភាពថ្ម ដើម្បីកុំឲ្យទូរសព្ទបញ្ឈប់តន្ត្រីពេលអេក្រង់បិទ។</string>

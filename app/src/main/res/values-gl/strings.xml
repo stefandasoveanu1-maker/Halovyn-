@@ -713,6 +713,9 @@
     <string name="pl_has_current">A canción xa está nesta lista.</string>
     <string name="pl_full">A lista chegou ao número máximo de cancións.</string>
     <string name="pl_add_nothing">Agora non soa ningunha canción.</string>
+    <string name="pl_add_track">Engadir a unha lista</string>
+    <string name="d_pl_add_track">Pon a pista ao final dunha lista gardada.</string>
+    <string name="pl_track_gone">A pista xa non está na lista.</string>
     <string name="perm_blocked">O permiso está desactivado para Halovyn. Abre Configuración, despois Permisos, e escolle Permitir.</string>
     <string name="energy_room">Manter a música en segundo plano</string>
     <string name="d_energy_room">Abre a configuración da batería de Halovyn. Escolle Sen restricións ou quita Halovyn da optimización da batería para que o teléfono non deteña a música coa pantalla apagada.</string>

@@ -713,6 +713,9 @@
     <string name="pl_has_current">Երգն արդեն այս երգացանկում է։</string>
     <string name="pl_full">Երգացանկը հասել է երգերի առավելագույն քանակին։</string>
     <string name="pl_add_nothing">Այժմ ոչ մի երգ չի նվագում։</string>
+    <string name="pl_add_track">Ավելացնել երգացանկ</string>
+    <string name="d_pl_add_track">Երգը դնում է պահված երգացանկի վերջում։</string>
+    <string name="pl_track_gone">Երգն այլևս ցանկում չէ։</string>
     <string name="perm_blocked">Halovyn-ի թույլտվությունն անջատված է։ Բացեք Կարգավորումները, ապա Թույլտվությունները և ընտրեք Թույլատրել։</string>
     <string name="energy_room">Թող երաժշտությունը նվագի ֆոնային ռեժիմում</string>
     <string name="d_energy_room">Բացում է Halovyn-ի մարտկոցի կարգավորումները։ Ընտրեք «Առանց սահմանափակումների» կամ հանեք Halovyn-ը մարտկոցի օպտիմալացումից, որ հեռախոսը չդադարեցնի երաժշտությունը անջատված էկրանով։</string>

@@ -713,6 +713,10 @@
     <string name="pl_has_current">Nasa playlist na ito ang kanta.</string>
     <string name="pl_full">Naabot na ng playlist ang pinakamaraming bilang ng kanta.</string>
     <string name="pl_add_nothing">Walang tumutugtog na kanta ngayon.</string>
+    <string name="pl_add_track">Idagdag sa playlist</string>
+    <string name="d_pl_add_track">Ilagay ang track sa dulo ng naka-save na playlist.</string>
+    <string name="d_pl_add_track_row">Idagdag ang track sa playlist na ito.</string>
+    <string name="pl_track_gone">Wala na sa listahan ang track.</string>
     <string name="perm_blocked">Naka-off ang pahintulot para sa Halovyn. Buksan ang Mga Setting, pagkatapos ang Mga Pahintulot, at piliin ang Payagan.</string>
     <string name="energy_room">Hayaang tumugtog ang musika sa background</string>
     <string name="d_energy_room">Binubuksan ang mga setting ng baterya para sa Halovyn. Piliin ang Walang paghihigpit o alisin ang Halovyn sa battery optimization para hindi ihinto ng telepono ang musika kapag nakapatay ang screen.</string>

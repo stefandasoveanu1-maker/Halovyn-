@@ -713,6 +713,10 @@
     <string name="pl_has_current">Lagu sudah ada dalam senarai main ini.</string>
     <string name="pl_full">Senarai main telah mencapai bilangan lagu maksimum.</string>
     <string name="pl_add_nothing">Tiada lagu dimainkan sekarang.</string>
+    <string name="pl_add_track">Tambah ke senarai main</string>
+    <string name="d_pl_add_track">Letakkan lagu di hujung senarai main yang disimpan.</string>
+    <string name="d_pl_add_track_row">Tambah lagu ke senarai main ini.</string>
+    <string name="pl_track_gone">Lagu tiada lagi dalam senarai.</string>
     <string name="perm_blocked">Kebenaran dimatikan untuk Halovyn. Buka Tetapan, kemudian Kebenaran, dan pilih Benarkan.</string>
     <string name="energy_room">Biar muzik dimainkan di latar belakang</string>
     <string name="d_energy_room">Membuka tetapan bateri untuk Halovyn. Pilih Tanpa had atau keluarkan Halovyn daripada pengoptimuman bateri supaya telefon tidak menghentikan muzik apabila skrin dimatikan.</string>

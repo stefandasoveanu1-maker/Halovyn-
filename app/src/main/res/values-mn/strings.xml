@@ -713,6 +713,10 @@
     <string name="pl_has_current">Энэ дуу аль хэдийн жагсаалтад байна.</string>
     <string name="pl_full">Жагсаалт дууны дээд хэмжээнд хүрсэн.</string>
     <string name="pl_add_nothing">Одоо ямар ч дуу тоглохгүй байна.</string>
+    <string name="pl_add_track">Тоглуулах жагсаалтад нэмэх</string>
+    <string name="d_pl_add_track">Дууг хадгалсан жагсаалтын төгсгөлд нэмнэ.</string>
+    <string name="d_pl_add_track_row">Дууг энэ жагсаалтад нэмэх.</string>
+    <string name="pl_track_gone">Дуу жагсаалтад байхгүй болсон.</string>
     <string name="perm_blocked">Halovyn-ийн зөвшөөрөл унтраалттай байна. Тохиргоо, дараа нь Зөвшөөрлүүдийг нээж, Зөвшөөрөхийг сонгоно уу.</string>
     <string name="energy_room">Хөгжмийг арын горимд тоглуулах</string>
     <string name="d_energy_room">Halovyn-ийн батерейны тохиргоог нээнэ. Дэлгэц унтарсан үед утас хөгжмийг зогсоохгүйн тулд «Хязгааргүй»-г сонгох эсвэл Halovyn-ийг батерейны оновчлолоос хасна уу.</string>

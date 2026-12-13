@@ -713,6 +713,10 @@
     <string name="pl_has_current">A faixa já está nesta playlist.</string>
     <string name="pl_full">A playlist atingiu o número máximo de faixas.</string>
     <string name="pl_add_nothing">Nenhuma faixa está tocando agora.</string>
+    <string name="pl_add_track">Adicionar a uma playlist</string>
+    <string name="d_pl_add_track">Coloca a faixa no fim de uma playlist salva.</string>
+    <string name="d_pl_add_track_row">Adicionar a faixa a esta playlist.</string>
+    <string name="pl_track_gone">A faixa não está mais na lista.</string>
     <string name="perm_blocked">A permissão está desativada para o Halovyn. Abra Configurações, depois Permissões, e escolha Permitir.</string>
     <string name="energy_room">Manter a música em segundo plano</string>
     <string name="d_energy_room">Abre as configurações de bateria do Halovyn. Escolha Sem restrições ou tire o Halovyn da otimização de bateria para que o celular não pare a música com a tela desligada.</string>

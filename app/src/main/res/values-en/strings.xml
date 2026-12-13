@@ -730,6 +730,10 @@
     <string name="pl_has_current">The track is already in this playlist.</string>
     <string name="pl_full">The playlist has reached the maximum number of tracks.</string>
     <string name="pl_add_nothing">No track is playing right now.</string>
+    <string name="pl_add_track">Add to a playlist</string>
+    <string name="d_pl_add_track">Put the track at the end of a saved playlist.</string>
+    <string name="d_pl_add_track_row">Add the track to this playlist.</string>
+    <string name="pl_track_gone">The track is no longer in the list.</string>
     <string name="crash_title">Halovyn stopped</string>
     <string name="hang_title">Halovyn froze last time</string>
     <string name="hang_body">The app did not respond for a few seconds. Below is where it stopped. Tap Copy or Send and pass it on so it can be fixed.</string>

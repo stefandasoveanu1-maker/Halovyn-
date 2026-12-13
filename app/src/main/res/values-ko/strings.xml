@@ -712,6 +712,10 @@
     <string name="pl_has_current">이 곡은 이미 이 재생목록에 있습니다.</string>
     <string name="pl_full">재생목록의 곡 수가 최대에 도달했습니다.</string>
     <string name="pl_add_nothing">지금 재생 중인 곡이 없습니다.</string>
+    <string name="pl_add_track">재생목록에 추가</string>
+    <string name="d_pl_add_track">곡을 저장된 재생목록의 끝에 추가합니다.</string>
+    <string name="d_pl_add_track_row">이 재생목록에 곡을 추가합니다.</string>
+    <string name="pl_track_gone">곡이 더 이상 목록에 없습니다.</string>
     <string name="wizard_pick">목록에서 하나의 언어를 선택하세요. 목록은 알파벳순입니다. 나중에 언어 버튼에서 변경할 수 있습니다.</string>
     <string name="perm_blocked">Halovyn의 권한이 꺼져 있습니다. 설정을 열고 권한에서 허용을 선택하세요.</string>
     <string name="energy_room">백그라운드에서 음악 계속 재생</string>

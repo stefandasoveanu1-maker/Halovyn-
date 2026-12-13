@@ -712,6 +712,10 @@
     <string name="pl_has_current">Ten utwór jest już na tej playliście.</string>
     <string name="pl_full">Playlista osiągnęła maksymalną liczbę utworów.</string>
     <string name="pl_add_nothing">Teraz nie jest odtwarzany żaden utwór.</string>
+    <string name="pl_add_track">Dodaj do playlisty</string>
+    <string name="d_pl_add_track">Dodaje utwór na koniec zapisanej playlisty.</string>
+    <string name="d_pl_add_track_row">Dodaj utwór do tej playlisty.</string>
+    <string name="pl_track_gone">Utworu nie ma już na liście.</string>
     <string name="wizard_pick">Zaznacz jeden język na liście. Lista jest alfabetyczna. Możesz to zmienić później za pomocą przycisku Język.</string>
     <string name="perm_blocked">Uprawnienie jest wyłączone dla Halovyn. Otwórz Ustawienia, potem Uprawnienia, i wybierz Zezwól.</string>
     <string name="energy_room">Odtwarzaj muzykę w tle</string>

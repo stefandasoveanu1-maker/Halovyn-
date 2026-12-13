@@ -712,6 +712,10 @@
     <string name="pl_has_current">这首歌曲已在此播放列表中。</string>
     <string name="pl_full">播放列表的歌曲数量已达上限。</string>
     <string name="pl_add_nothing">当前没有正在播放的歌曲。</string>
+    <string name="pl_add_track">添加到播放列表</string>
+    <string name="d_pl_add_track">将曲目添加到已保存播放列表的末尾。</string>
+    <string name="d_pl_add_track_row">将曲目添加到此播放列表。</string>
+    <string name="pl_track_gone">该曲目已不在列表中。</string>
     <string name="wizard_pick">在列表中勾选一种语言。该列表按字母顺序排列。您可以稍后通过“语言”按钮进行更改。</string>
     <string name="perm_blocked">Halovyn 的权限已关闭。请打开“设置”，然后进入“权限”，选择“允许”。</string>
     <string name="energy_room">让音乐在后台继续播放</string>

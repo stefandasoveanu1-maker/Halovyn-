@@ -713,6 +713,10 @@
     <string name="pl_has_current">Qo‘shiq allaqachon shu pleylistda.</string>
     <string name="pl_full">Pleylist eng ko‘p qo‘shiqlar soniga yetdi.</string>
     <string name="pl_add_nothing">Hozir hech qanday qo‘shiq ijro etilmayapti.</string>
+    <string name="pl_add_track">Pleylistga qo‘shish</string>
+    <string name="d_pl_add_track">Trekni saqlangan pleylist oxiriga qo‘yadi.</string>
+    <string name="d_pl_add_track_row">Trekni shu pleylistga qo‘shish.</string>
+    <string name="pl_track_gone">Trek endi ro‘yxatda yo‘q.</string>
     <string name="perm_blocked">Halovyn uchun ruxsat oʻchirilgan. Sozlamalarni, soʻng Ruxsatlarni oching va Ruxsat berishni tanlang.</string>
     <string name="energy_room">Musiqa fonda ijro etilsin</string>
     <string name="d_energy_room">Halovyn uchun batareya sozlamalarini ochadi. Ekran o‘chganda telefon musiqani to‘xtatmasligi uchun Cheklovsiz ni tanlang yoki Halovyn’ni batareya optimallashtirishdan chiqaring.</string>

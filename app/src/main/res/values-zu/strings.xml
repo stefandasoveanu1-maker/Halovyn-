@@ -713,6 +713,10 @@
     <string name="pl_has_current">Ingoma isivele ikulolu hlu.</string>
     <string name="pl_full">Uhlu selufinyelele inani eliphezulu lezingoma.</string>
     <string name="pl_add_nothing">Ayikho ingoma edlalayo manje.</string>
+    <string name="pl_add_track">Engeza ohlwini lokudlala</string>
+    <string name="d_pl_add_track">Faka ingoma ekugcineni kohlu lokudlala olulondoloziwe.</string>
+    <string name="d_pl_add_track_row">Engeza ingoma kulolu hlu lokudlala.</string>
+    <string name="pl_track_gone">Ingoma ayisekho ohlwini.</string>
     <string name="perm_blocked">Imvume ivaliwe ku-Halovyn. Vula Izilungiselelo, bese Izimvume, bese ukhetha Vumela.</string>
     <string name="energy_room">Vumela umculo udlale ngemuva</string>
     <string name="d_energy_room">Ivula izilungiselelo zebhethri ze-Halovyn. Khetha Akunamkhawulo noma ukhiphe i-Halovyn ekuthuthukisweni kwebhethri ukuze ifoni ingawumisi umculo uma isikrini sicishiwe.</string>

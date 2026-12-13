@@ -713,6 +713,10 @@
     <string name="pl_has_current">Wimbo tayari uko kwenye orodha hii.</string>
     <string name="pl_full">Orodha imefikia idadi ya juu ya nyimbo.</string>
     <string name="pl_add_nothing">Hakuna wimbo unaocheza sasa.</string>
+    <string name="pl_add_track">Ongeza kwenye orodha ya kucheza</string>
+    <string name="d_pl_add_track">Weka wimbo mwishoni mwa orodha iliyohifadhiwa.</string>
+    <string name="d_pl_add_track_row">Ongeza wimbo kwenye orodha hii.</string>
+    <string name="pl_track_gone">Wimbo haupo tena kwenye orodha.</string>
     <string name="perm_blocked">Ruhusa imezimwa kwa Halovyn. Fungua Mipangilio, kisha Ruhusa, na uchague Ruhusu.</string>
     <string name="energy_room">Acha muziki ucheze chinichini</string>
     <string name="d_energy_room">Hufungua mipangilio ya betri ya Halovyn. Chagua Bila vikwazo au ondoa Halovyn kwenye uboreshaji wa betri ili simu isisimamishe muziki skrini ikiwa imezimwa.</string>

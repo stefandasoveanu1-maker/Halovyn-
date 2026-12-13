@@ -713,6 +713,10 @@
     <string name="pl_has_current">Lagu sudah ada di playlist ini.</string>
     <string name="pl_full">Playlist sudah mencapai jumlah lagu maksimum.</string>
     <string name="pl_add_nothing">Tidak ada lagu yang diputar sekarang.</string>
+    <string name="pl_add_track">Tambahkan ke playlist</string>
+    <string name="d_pl_add_track">Taruh lagu di akhir playlist tersimpan.</string>
+    <string name="d_pl_add_track_row">Tambahkan lagu ke playlist ini.</string>
+    <string name="pl_track_gone">Lagu sudah tidak ada di daftar.</string>
     <string name="perm_blocked">Izin dinonaktifkan untuk Halovyn. Buka Setelan, lalu Izin, dan pilih Izinkan.</string>
     <string name="energy_room">Biarkan musik diputar di latar belakang</string>
     <string name="d_energy_room">Membuka setelan baterai untuk Halovyn. Pilih Tidak dibatasi atau keluarkan Halovyn dari pengoptimalan baterai agar ponsel tidak menghentikan musik saat layar mati.</string>

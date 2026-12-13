@@ -713,6 +713,10 @@
     <string name="pl_has_current">ഈ ഗാനം ഇതിനകം ഈ പ്ലേലിസ്റ്റിലുണ്ട്.</string>
     <string name="pl_full">പ്ലേലിസ്റ്റ് പരമാവധി ഗാനങ്ങളുടെ എണ്ണത്തിലെത്തി.</string>
     <string name="pl_add_nothing">ഇപ്പോൾ ഒരു ഗാനവും പ്ലേ ചെയ്യുന്നില്ല.</string>
+    <string name="pl_add_track">പ്ലേലിസ്റ്റിലേക്ക് ചേർക്കുക</string>
+    <string name="d_pl_add_track">ട്രാക്ക് സംരക്ഷിച്ച പ്ലേലിസ്റ്റിന്റെ അവസാനം ചേർക്കുന്നു.</string>
+    <string name="d_pl_add_track_row">ട്രാക്ക് ഈ പ്ലേലിസ്റ്റിലേക്ക് ചേർക്കുക.</string>
+    <string name="pl_track_gone">ട്രാക്ക് ഇനി പട്ടികയിലില്ല.</string>
     <string name="perm_blocked">Halovyn-നുള്ള അനുമതി ഓഫാണ്. ക്രമീകരണം തുറക്കുക, തുടർന്ന് അനുമതികൾ, അനുവദിക്കുക തിരഞ്ഞെടുക്കുക.</string>
     <string name="energy_room">പശ്ചാത്തലത്തിൽ സംഗീതം തുടരട്ടെ</string>
     <string name="d_energy_room">Halovyn-ന്റെ ബാറ്ററി ക്രമീകരണം തുറക്കുന്നു. സ്ക്രീൻ ഓഫായാൽ ഫോൺ സംഗീതം നിർത്താതിരിക്കാൻ നിയന്ത്രണമില്ല തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ Halovyn-നെ ബാറ്ററി ഒപ്റ്റിമൈസേഷനിൽ നിന്ന് നീക്കുക.</string>

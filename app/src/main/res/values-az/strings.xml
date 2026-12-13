@@ -713,6 +713,10 @@
     <string name="pl_has_current">Mahnı artıq bu pleylistdədir.</string>
     <string name="pl_full">Pleylist maksimum mahnı sayına çatıb.</string>
     <string name="pl_add_nothing">Hazırda heç bir mahnı çalmır.</string>
+    <string name="pl_add_track">Pleylistə əlavə et</string>
+    <string name="d_pl_add_track">Treki yadda saxlanmış pleylistin sonuna qoyun.</string>
+    <string name="d_pl_add_track_row">Treki bu pleylistə əlavə et.</string>
+    <string name="pl_track_gone">Trek artıq siyahıda deyil.</string>
     <string name="perm_blocked">Halovyn üçün icazə söndürülüb. Ayarları, sonra İcazələri açın və İcazə ver seçin.</string>
     <string name="energy_room">Musiqi arxa fonda səslənsin</string>
     <string name="d_energy_room">Halovyn üçün batareya ayarlarını açır. Ekran sönəndə telefon musiqini dayandırmasın deyə Məhdudiyyətsiz seçin və ya Halovyn-i batareya optimallaşdırmasından çıxarın.</string>

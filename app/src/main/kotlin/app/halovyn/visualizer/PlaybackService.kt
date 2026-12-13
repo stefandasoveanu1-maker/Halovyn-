@@ -3993,7 +3993,10 @@ class PlaybackService : Service() {
     // celelalte operații cu playlisturi. O piesă aflată deja în playlist nu se pune a doua oară. Întoarce un
     // cod din PlaylistAdd sau SAVE_FAILED dacă fișierul nu s-a putut scrie (card scos, memorie plină).
     fun addCurrentToPlaylist(name: String, done: (Int) -> Unit) {
-        var at: Int = this.index
+        this.addToPlaylist(name, this.index, done)
+    }
+    // Aceeași adăugare pentru orice piesă din listă (meniul unei piese din Coadă), după poziția ei de acum.
+    fun addToPlaylist(name: String, at: Int, done: (Int) -> Unit) {
         if (at < 0 || at >= this.tracks.size || at >= this.names.size) {
             this.handler.post({ done(PlaylistAdd.NOTHING) })
             return

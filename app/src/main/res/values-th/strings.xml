@@ -712,6 +712,10 @@
     <string name="pl_has_current">เพลงนี้อยู่ในเพลย์ลิสต์นี้แล้ว</string>
     <string name="pl_full">เพลย์ลิสต์มีจำนวนเพลงสูงสุดแล้ว</string>
     <string name="pl_add_nothing">ขณะนี้ไม่มีเพลงที่กำลังเล่น</string>
+    <string name="pl_add_track">เพิ่มลงในเพลย์ลิสต์</string>
+    <string name="d_pl_add_track">ใส่เพลงไว้ท้ายเพลย์ลิสต์ที่บันทึกไว้</string>
+    <string name="d_pl_add_track_row">เพิ่มเพลงลงในเพลย์ลิสต์นี้</string>
+    <string name="pl_track_gone">เพลงไม่อยู่ในรายการแล้ว</string>
     <string name="wizard_pick">เลือกหนึ่งภาษาในรายการ รายการเรียงตามตัวอักษร คุณสามารถเปลี่ยนได้ในภายหลังจากปุ่มภาษา</string>
     <string name="perm_blocked">สิทธิ์ของ Halovyn ถูกปิดอยู่ เปิดการตั้งค่า แล้วไปที่สิทธิ์ และเลือกอนุญาต</string>
     <string name="energy_room">ให้เพลงเล่นต่อในเบื้องหลัง</string>

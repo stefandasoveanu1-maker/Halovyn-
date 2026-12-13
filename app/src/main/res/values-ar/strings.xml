@@ -712,6 +712,10 @@
     <string name="pl_has_current">المقطع موجود بالفعل في هذه القائمة.</string>
     <string name="pl_full">بلغت القائمة الحد الأقصى لعدد المقاطع.</string>
     <string name="pl_add_nothing">لا يتم تشغيل أي مقطع الآن.</string>
+    <string name="pl_add_track">إضافة إلى قائمة تشغيل</string>
+    <string name="d_pl_add_track">ضع المقطع في نهاية قائمة تشغيل محفوظة.</string>
+    <string name="d_pl_add_track_row">إضافة المقطع إلى قائمة التشغيل هذه.</string>
+    <string name="pl_track_gone">لم يعد المقطع في القائمة.</string>
     <string name="wizard_pick">حدد لغة واحدة في القائمة. القائمة أبجدية. يمكنك تغييره لاحقًا من زر اللغة.</string>
     <string name="perm_blocked">الإذن متوقف لتطبيق Halovyn. افتح الإعدادات، ثم الأذونات، واختر السماح.</string>
     <string name="energy_room">استمرار تشغيل الموسيقى في الخلفية</string>

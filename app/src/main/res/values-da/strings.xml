@@ -712,6 +712,10 @@
     <string name="pl_has_current">Nummeret er allerede i denne playliste.</string>
     <string name="pl_full">Playlisten har nået det maksimale antal numre.</string>
     <string name="pl_add_nothing">Der spilles ikke noget nummer nu.</string>
+    <string name="pl_add_track">Føj til en playliste</string>
+    <string name="d_pl_add_track">Sætter nummeret sidst i en gemt playliste.</string>
+    <string name="d_pl_add_track_row">Føj nummeret til denne playliste.</string>
+    <string name="pl_track_gone">Nummeret er ikke længere på listen.</string>
     <string name="wizard_pick">Sæt kryds i ét sprog på listen. Listen er alfabetisk. Du kan ændre det senere fra knappen Sprog.</string>
     <string name="perm_blocked">Tilladelsen er slået fra for Halovyn. Åbn Indstillinger, derefter Tilladelser, og vælg Tillad.</string>
     <string name="energy_room">Lad musikken spille i baggrunden</string>

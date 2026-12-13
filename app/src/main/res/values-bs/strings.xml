@@ -713,6 +713,10 @@
     <string name="pl_has_current">Pjesma je već na ovoj listi.</string>
     <string name="pl_full">Lista je dostigla najveći broj pjesama.</string>
     <string name="pl_add_nothing">Trenutno ne svira nijedna pjesma.</string>
+    <string name="pl_add_track">Dodaj na plejlistu</string>
+    <string name="d_pl_add_track">Stavlja pjesmu na kraj sačuvane plejliste.</string>
+    <string name="d_pl_add_track_row">Dodaj pjesmu na ovu plejlistu.</string>
+    <string name="pl_track_gone">Pjesma više nije na listi.</string>
     <string name="perm_blocked">Dozvola je isključena za Halovyn. Otvorite Postavke, zatim Dozvole, i odaberite Dozvoli.</string>
     <string name="energy_room">Neka muzika svira u pozadini</string>
     <string name="d_energy_room">Otvara postavke baterije za Halovyn. Odaberite Bez ograničenja ili uklonite Halovyn iz optimizacije baterije kako telefon ne bi zaustavio muziku kad je ekran ugašen.</string>

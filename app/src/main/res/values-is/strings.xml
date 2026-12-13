@@ -713,6 +713,10 @@
     <string name="pl_has_current">Lagið er nú þegar í þessum spilunarlista.</string>
     <string name="pl_full">Spilunarlistinn hefur náð hámarksfjölda laga.</string>
     <string name="pl_add_nothing">Ekkert lag er í spilun núna.</string>
+    <string name="pl_add_track">Bæta við spilunarlista</string>
+    <string name="d_pl_add_track">Setur lagið aftast í vistaðan spilunarlista.</string>
+    <string name="d_pl_add_track_row">Bæta laginu við þennan spilunarlista.</string>
+    <string name="pl_track_gone">Lagið er ekki lengur á listanum.</string>
     <string name="perm_blocked">Heimildin er óvirk fyrir Halovyn. Opnaðu Stillingar, síðan Heimildir, og veldu Leyfa.</string>
     <string name="energy_room">Leyfa tónlist að spila í bakgrunni</string>
     <string name="d_energy_room">Opnar rafhlöðustillingar Halovyn. Veldu Ótakmarkað eða fjarlægðu Halovyn úr rafhlöðusparnaði svo síminn stöðvi ekki tónlistina þegar slökkt er á skjánum.</string>

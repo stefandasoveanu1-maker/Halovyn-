@@ -713,6 +713,10 @@
     <string name="pl_has_current">ਇਹ ਗੀਤ ਪਹਿਲਾਂ ਹੀ ਇਸ ਪਲੇਲਿਸਟ ਵਿੱਚ ਹੈ।</string>
     <string name="pl_full">ਪਲੇਲਿਸਟ ਵਿੱਚ ਗੀਤਾਂ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਗਿਣਤੀ ਹੋ ਗਈ ਹੈ।</string>
     <string name="pl_add_nothing">ਹੁਣ ਕੋਈ ਗੀਤ ਨਹੀਂ ਚੱਲ ਰਿਹਾ।</string>
+    <string name="pl_add_track">ਪਲੇਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="d_pl_add_track">ਟਰੈਕ ਨੂੰ ਸੁਰੱਖਿਅਤ ਪਲੇਲਿਸਟ ਦੇ ਅੰਤ ਵਿੱਚ ਰੱਖੋ।</string>
+    <string name="d_pl_add_track_row">ਟਰੈਕ ਨੂੰ ਇਸ ਪਲੇਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।</string>
+    <string name="pl_track_gone">ਟਰੈਕ ਹੁਣ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ।</string>
     <string name="perm_blocked">Halovyn ਲਈ ਇਜਾਜ਼ਤ ਬੰਦ ਹੈ। ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਇਜਾਜ਼ਤਾਂ, ਅਤੇ ਇਜਾਜ਼ਤ ਦਿਓ ਚੁਣੋ।</string>
     <string name="energy_room">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸੰਗੀਤ ਚੱਲਣ ਦਿਓ</string>
     <string name="d_energy_room">Halovyn ਲਈ ਬੈਟਰੀ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ। ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ \'ਤੇ ਫ਼ੋਨ ਸੰਗੀਤ ਨਾ ਰੋਕੇ, ਇਸ ਲਈ ਪਾਬੰਦੀ-ਰਹਿਤ ਚੁਣੋ ਜਾਂ Halovyn ਨੂੰ ਬੈਟਰੀ ਅਨੁਕੂਲਨ ਤੋਂ ਹਟਾਓ।</string>

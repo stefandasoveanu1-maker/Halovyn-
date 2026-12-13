@@ -713,6 +713,10 @@
     <string name="pl_has_current">Dziesma jau ir šajā sarakstā.</string>
     <string name="pl_full">Sarakstā jau ir maksimālais dziesmu skaits.</string>
     <string name="pl_add_nothing">Pašlaik netiek atskaņota neviena dziesma.</string>
+    <string name="pl_add_track">Pievienot atskaņošanas sarakstam</string>
+    <string name="d_pl_add_track">Ievieto dziesmu saglabāta saraksta beigās.</string>
+    <string name="d_pl_add_track_row">Pievienot dziesmu šim sarakstam.</string>
+    <string name="pl_track_gone">Dziesmas vairs nav sarakstā.</string>
     <string name="perm_blocked">Halovyn atļauja ir izslēgta. Atveriet Iestatījumus, tad Atļaujas, un izvēlieties Atļaut.</string>
     <string name="energy_room">Ļaut mūzikai skanēt fonā</string>
     <string name="d_energy_room">Atver Halovyn akumulatora iestatījumus. Izvēlieties “Bez ierobežojumiem” vai izņemiet Halovyn no akumulatora optimizācijas, lai tālrunis neapturētu mūziku ar izslēgtu ekrānu.</string>

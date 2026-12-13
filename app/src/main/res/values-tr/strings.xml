@@ -712,6 +712,10 @@
     <string name="pl_has_current">Parça zaten bu listede.</string>
     <string name="pl_full">Liste en fazla parça sayısına ulaştı.</string>
     <string name="pl_add_nothing">Şu anda çalan parça yok.</string>
+    <string name="pl_add_track">Çalma listesine ekle</string>
+    <string name="d_pl_add_track">Parçayı kayıtlı bir çalma listesinin sonuna koyar.</string>
+    <string name="d_pl_add_track_row">Parçayı bu çalma listesine ekle.</string>
+    <string name="pl_track_gone">Parça artık listede değil.</string>
     <string name="wizard_pick">Listeden bir dili işaretleyin. Liste alfabetiktir. Daha sonra Dil butonundan değiştirebilirsiniz.</string>
     <string name="perm_blocked">Halovyn için izin kapalı. Ayarlar\'ı, ardından İzinler\'i açın ve İzin ver\'i seçin.</string>
     <string name="energy_room">Müzik arka planda çalmaya devam etsin</string>

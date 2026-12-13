@@ -713,6 +713,10 @@
     <string name="pl_has_current">A szám már szerepel ebben a listában.</string>
     <string name="pl_full">A lista elérte a számok legnagyobb számát.</string>
     <string name="pl_add_nothing">Most nem szól szám.</string>
+    <string name="pl_add_track">Hozzáadás lejátszási listához</string>
+    <string name="d_pl_add_track">A számot egy mentett lista végére teszi.</string>
+    <string name="d_pl_add_track_row">A szám hozzáadása ehhez a listához.</string>
+    <string name="pl_track_gone">A szám már nincs a listában.</string>
     <string name="perm_blocked">Az engedély ki van kapcsolva a Halovyn számára. Nyissa meg a Beállításokat, majd az Engedélyeket, és válassza az Engedélyezés lehetőséget.</string>
     <string name="energy_room">Zene lejátszása a háttérben</string>
     <string name="d_energy_room">Megnyitja a Halovyn akkumulátor-beállításait. Válassza a Korlátlan lehetőséget, vagy vegye ki a Halovynt az akkumulátor-optimalizálásból, hogy a telefon ne állítsa le a zenét kikapcsolt képernyőnél.</string>

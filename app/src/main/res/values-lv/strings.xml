@@ -759,4 +759,6 @@
     <string name="speed_hold">Turiet nospiestu, lai atgrieztos pie 1×</string>
     <string name="undo_order">Atsaukt kārtošanu</string>
     <string name="order_undone">Saraksta iepriekšējā secība ir atjaunota</string>
+    <string name="keys_help">Īsinājumtaustiņi</string>
+    <string name="key_space">Atstarpe</string>
 </resources>

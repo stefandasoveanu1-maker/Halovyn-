@@ -7,7 +7,7 @@ Ce s-a unit în main se scoate; ideile noi se adaugă la sfârșit. Fără recla
 servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
-- „Anulează ultima scoatere” în lista pieselor unui playlist (Scoate o piesă dintr-un playlist) — codul 96.
+- Foaia „Scurtături de tastatură” în Setări, cu Ctrl+/ și „?” — codul 96.
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
@@ -20,7 +20,6 @@ servicii de internet sau permisiuni sensibile noi.
 - Placă rapidă: de verificat întâi pe telefon dacă Android 12+ permite pornirea redării în prim-plan din placă; altfel placa doar deschide aplicația.
 - Anulare în mai mulți pași pentru Listă (ultimele 3–5 schimbări: ștergeri, mutări, ordonări), ținute doar în memorie.
 - Import .m3u și ca playlist salvat (cu numele fișierului), nu doar în coadă.
-- Afișarea scurtăturilor de tastatură într-o foaie de ajutor din aplicație (nu doar în lista de sistem Meta+/, care lipsește la unii producători).
 - Scurtătura „Shift+Ctrl+M” sau un buton în Coadă pentru „Favorita anterioară”.
 - Căutarea din Coadă: istoricul ultimelor 5 căutări, sub câmp (doar pe telefon).
 - Exportul tuturor playlisturilor salvate odată, într-un dosar ales (câte un .m3u pentru fiecare).
@@ -28,3 +27,5 @@ servicii de internet sau permisiuni sensibile noi.
 - Adăugarea mai multor piese bifate din Coadă într-un playlist salvat, dintr-o singură alegere.
 - Mutarea unei piese în sus sau în jos într-un playlist salvat, din același ecran cu scoaterea.
 - Anularea în mai mulți pași a scoaterilor dintr-un playlist (ultimele 3–5 piese scoase, doar în memorie).
+- Butonul „Scurtături de tastatură” să apară doar când e conectată o tastatură fizică (urmărind schimbarea configurației keyboard).
+- Scurtături de tastatură pentru Coadă („/” sau Ctrl+F deschide căutarea, Ctrl+L deschide Lista).

@@ -759,4 +759,6 @@
     <string name="speed_hold">Πατήστε παρατεταμένα για επιστροφή στο 1×</string>
     <string name="undo_order">Αναίρεση ταξινόμησης</string>
     <string name="order_undone">Η προηγούμενη σειρά της λίστας επανήλθε</string>
+    <string name="keys_help">Συντομεύσεις πληκτρολογίου</string>
+    <string name="key_space">Διάστημα</string>
 </resources>

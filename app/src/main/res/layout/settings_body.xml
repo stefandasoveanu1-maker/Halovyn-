@@ -1082,6 +1082,12 @@
                     android:text="@string/about" />
 
                 <Button
+                    android:id="@+id/keys_help"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/keys_help" />
+
+                <Button
                     android:id="@+id/trim_marks"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

@@ -1228,7 +1228,12 @@ open class MainActivity : Activity() {
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         try {
             var act: Int = KeyShort.action(keyCode, event.getMetaState(), event.getRepeatCount())
-            if (act != KeyShort.NONE && !wizardOpen && player != null && !isFinishing()) {
+            if (act == KeyShort.HELP && !wizardOpen && !isFinishing()) {
+                // Foaia scurtăturilor merge și fără serviciul de redare legat (nu atinge muzica).
+                showKeys()
+                return true
+            }
+            if (act != KeyShort.NONE && act != KeyShort.HELP && !wizardOpen && player != null && !isFinishing()) {
                 act = KeyShort.mirror(act, getWindow().getDecorView().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL)
                 if (act == KeyShort.TOGGLE) {
                     // Pe Android 7.x butoanele nu folosesc încă Spațiul: îl transformăm în apăsare pe
@@ -1311,6 +1316,28 @@ open class MainActivity : Activity() {
             Toast.makeText(this, R.string.no_favs, Toast.LENGTH_SHORT).show()
         }
     }
+    // Scurtăturile de tastatură, câte un rând (nume, tastă, modificatori): aceeași listă pentru
+    // ajutorul de sistem (Meta+/) și pentru foaia din aplicație (Setări > Scurtături de tastatură,
+    // Ctrl+/ sau „?”), care lipsește la unii producători. Pe ecranele de la dreapta la stânga
+    // săgețile se inversează, ca în onKeyDown.
+    private fun keyRows(): ArrayList<Triple<String, Int, Int>> {
+        var rtl: Boolean = getWindow().getDecorView().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+        var rows: ArrayList<Triple<String, Int, Int>> = ArrayList()
+        rows.add(Triple(getString(R.string.key_toggle), KeyEvent.KEYCODE_SPACE, 0))
+        rows.add(Triple(getString(R.string.key_next), KeyShort.arrow(true, rtl), KeyEvent.META_CTRL_ON))
+        rows.add(Triple(getString(R.string.key_prev), KeyShort.arrow(false, rtl), KeyEvent.META_CTRL_ON))
+        rows.add(Triple(getString(R.string.key_fwd), KeyShort.arrow(true, rtl), KeyEvent.META_SHIFT_ON))
+        rows.add(Triple(getString(R.string.key_back), KeyShort.arrow(false, rtl), KeyEvent.META_SHIFT_ON))
+        rows.add(Triple(getString(R.string.undo_order), KeyEvent.KEYCODE_Z, KeyEvent.META_CTRL_ON))
+        rows.add(Triple(getString(R.string.speed_down), KeyEvent.KEYCODE_LEFT_BRACKET, 0))
+        rows.add(Triple(getString(R.string.speed_up), KeyEvent.KEYCODE_RIGHT_BRACKET, 0))
+        rows.add(Triple(getString(R.string.speed) + " " + SpeedSteps.label(1f, getResources().getConfiguration().getLocales().get(0)), KeyEvent.KEYCODE_BACKSLASH, 0))
+        rows.add(Triple(getString(R.string.time_menu), KeyEvent.KEYCODE_T, 0))
+        rows.add(Triple(getString(R.string.fav) + " / " + getString(R.string.unfav), KeyEvent.KEYCODE_M, 0))
+        rows.add(Triple(getString(R.string.next_fav), KeyEvent.KEYCODE_M, KeyEvent.META_SHIFT_ON))
+        rows.add(Triple(getString(R.string.keys_help), KeyEvent.KEYCODE_SLASH, KeyEvent.META_CTRL_ON))
+        return rows
+    }
     // Lista scurtăturilor din ajutorul de sistem (Meta+/ sau „Comenzi rapide de la tastatură”).
     override fun onProvideKeyboardShortcuts(data: MutableList<android.view.KeyboardShortcutGroup>?, menu: android.view.Menu?, deviceId: Int) {
         super.onProvideKeyboardShortcuts(data, menu, deviceId)
@@ -1319,19 +1346,33 @@ open class MainActivity : Activity() {
         }
         try {
             var keys: ArrayList<android.view.KeyboardShortcutInfo> = ArrayList()
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_toggle), KeyEvent.KEYCODE_SPACE, 0))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_next), KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.META_CTRL_ON))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_prev), KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_CTRL_ON))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_fwd), KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.META_SHIFT_ON))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.key_back), KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_SHIFT_ON))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.undo_order), KeyEvent.KEYCODE_Z, KeyEvent.META_CTRL_ON))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed_down), KeyEvent.KEYCODE_LEFT_BRACKET, 0))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed_up), KeyEvent.KEYCODE_RIGHT_BRACKET, 0))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.speed) + " " + SpeedSteps.label(1f, getResources().getConfiguration().getLocales().get(0)), KeyEvent.KEYCODE_BACKSLASH, 0))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.time_menu), KeyEvent.KEYCODE_T, 0))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.fav) + " / " + getString(R.string.unfav), KeyEvent.KEYCODE_M, 0))
-            keys.add(android.view.KeyboardShortcutInfo(getString(R.string.next_fav), KeyEvent.KEYCODE_M, KeyEvent.META_SHIFT_ON))
+            for (row in keyRows()) {
+                keys.add(android.view.KeyboardShortcutInfo(row.first, row.second, row.third))
+            }
             data.add(android.view.KeyboardShortcutGroup(getString(R.string.key_group), keys))
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    // Foaia scurtăturilor din aplicație: un rând pe scurtătură, cu tastele îngroșate. Textul se
+    // derulează în dialog pe ecranele mici și cu fonturi mari, iar TalkBack îl citește rând cu rând.
+    private fun showKeys() {
+        try {
+            var text: android.text.SpannableStringBuilder = android.text.SpannableStringBuilder()
+            var space: String = getString(R.string.key_space)
+            for (row in keyRows()) {
+                var keys: String = KeyShort.label(row.second, row.third, space)
+                if (keys.isEmpty()) {
+                    continue
+                }
+                if (text.length > 0) {
+                    text.append("\n")
+                }
+                var from: Int = text.length
+                text.append(keys)
+                text.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), from, text.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                text.append("  \u2014  ").append(row.first)
+            }
+            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.keys_help).setMessage(text).setPositiveButton(R.string.close, null))
         } catch (ignored: RuntimeException) {
         }
     }
@@ -1831,6 +1872,7 @@ open class MainActivity : Activity() {
         tap(R.id.mode_rings, { v -> setMode(2) })
         tap(R.id.about, { v -> showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.about).setMessage(R.string.about_body).setPositiveButton(R.string.close, null)) })
         tap(R.id.language, { v -> chooseLanguage() })
+        tap(R.id.keys_help, { v -> showKeys() })
         tap(R.id.back10, { v -> 
     if (player != null) {
         player!!.nudge(-jumpMs())

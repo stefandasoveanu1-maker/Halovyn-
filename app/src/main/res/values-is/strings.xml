@@ -759,4 +759,6 @@
     <string name="speed_hold">Haltu inni til að fara aftur í 1×</string>
     <string name="undo_order">Afturkalla röðun</string>
     <string name="order_undone">Fyrri röð listans er komin aftur</string>
+    <string name="keys_help">Flýtilyklar</string>
+    <string name="key_space">Bilslá</string>
 </resources>

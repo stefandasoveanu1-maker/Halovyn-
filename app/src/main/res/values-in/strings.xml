@@ -759,4 +759,6 @@
     <string name="speed_hold">Tekan lama untuk kembali ke 1×</string>
     <string name="undo_order">Urungkan pengurutan</string>
     <string name="order_undone">Urutan daftar sebelumnya telah kembali</string>
+    <string name="keys_help">Pintasan keyboard</string>
+    <string name="key_space">Spasi</string>
 </resources>

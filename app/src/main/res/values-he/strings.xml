@@ -759,4 +759,6 @@
     <string name="speed_hold">לחיצה ארוכה לחזרה ל־1×</string>
     <string name="undo_order">ביטול הסידור</string>
     <string name="order_undone">הסדר הקודם של הרשימה חזר</string>
+    <string name="keys_help">קיצורי מקלדת</string>
+    <string name="key_space">רווח</string>
 </resources>

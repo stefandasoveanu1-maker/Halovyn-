@@ -759,4 +759,6 @@
     <string name="speed_hold">Pridržite za vrnitev na 1×</string>
     <string name="undo_order">Razveljavi razvrščanje</string>
     <string name="order_undone">Prejšnji vrstni red seznama je obnovljen</string>
+    <string name="keys_help">Bližnjice na tipkovnici</string>
+    <string name="key_space">Preslednica</string>
 </resources>

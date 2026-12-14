@@ -759,4 +759,6 @@
     <string name="speed_hold">Przytrzymaj, aby wrócić do 1×</string>
     <string name="undo_order">Cofnij sortowanie</string>
     <string name="order_undone">Przywrócono poprzednią kolejność listy</string>
+    <string name="keys_help">Skróty klawiszowe</string>
+    <string name="key_space">Spacja</string>
 </resources>

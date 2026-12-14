@@ -759,4 +759,6 @@
     <string name="speed_hold">Mantén premido para volver a 1×</string>
     <string name="undo_order">Desfacer a ordenación</string>
     <string name="order_undone">Recuperouse a orde anterior da lista</string>
+    <string name="keys_help">Atallos de teclado</string>
+    <string name="key_space">Espazo</string>
 </resources>

@@ -759,4 +759,6 @@
     <string name="speed_hold">Утрымлівайце, каб вярнуць 1×</string>
     <string name="undo_order">Адрабіць упарадкаванне</string>
     <string name="order_undone">Папярэдні парадак спіса вернуты</string>
+    <string name="keys_help">Спалучэнні клавіш</string>
+    <string name="key_space">Прабел</string>
 </resources>

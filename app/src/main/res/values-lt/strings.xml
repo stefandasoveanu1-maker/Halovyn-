@@ -759,4 +759,6 @@
     <string name="speed_hold">Palaikykite, kad grįžtumėte į 1×</string>
     <string name="undo_order">Atšaukti rikiavimą</string>
     <string name="order_undone">Ankstesnė sąrašo tvarka grąžinta</string>
+    <string name="keys_help">Spartieji klavišai</string>
+    <string name="key_space">Tarpas</string>
 </resources>

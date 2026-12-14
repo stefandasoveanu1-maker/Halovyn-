@@ -759,4 +759,6 @@
     <string name="speed_hold">1× वर परत जाण्यासाठी दाबून ठेवा</string>
     <string name="undo_order">क्रम पूर्ववत करा</string>
     <string name="order_undone">यादीचा आधीचा क्रम परत आला</string>
+    <string name="keys_help">कीबोर्ड शॉर्टकट</string>
+    <string name="key_space">स्पेस</string>
 </resources>

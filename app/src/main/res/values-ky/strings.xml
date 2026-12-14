@@ -759,4 +759,6 @@
     <string name="speed_hold">1× маанисине кайтуу үчүн басып туруңуз</string>
     <string name="undo_order">Иреттөөнү жокко чыгаруу</string>
     <string name="order_undone">Тизменин мурунку тартиби кайтарылды</string>
+    <string name="keys_help">Баскычтоптун ыкчам баскычтары</string>
+    <string name="key_space">Боштук</string>
 </resources>

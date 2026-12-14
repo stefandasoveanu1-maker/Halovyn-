@@ -759,4 +759,6 @@
     <string name="speed_hold">1×-এ ফিরতে চেপে ধরে রাখুন</string>
     <string name="undo_order">সাজানো পূর্বাবস্থায় ফেরান</string>
     <string name="order_undone">তালিকার আগের ক্রম ফিরে এসেছে</string>
+    <string name="keys_help">কীবোর্ড শর্টকাট</string>
+    <string name="key_space">স্পেস</string>
 </resources>

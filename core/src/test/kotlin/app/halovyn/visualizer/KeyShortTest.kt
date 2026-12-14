@@ -72,6 +72,27 @@ object KeyShortTest {
         check(KeyShort.mirror(KeyShort.FORWARD, true) == KeyShort.BACK, "rtl inverseaza saltul")
         check(KeyShort.mirror(KeyShort.TOGGLE, true) == KeyShort.TOGGLE, "rtl nu schimba spatiul")
         check(KeyShort.mirror(KeyShort.NEXT, false) == KeyShort.NEXT, "ltr neschimbat")
+
+        check(KeyShort.action(KeyShort.SLASH, ctrl, 0) == KeyShort.HELP, "ctrl+/ = foaia scurtaturilor")
+        check(KeyShort.action(KeyShort.SLASH, shift, 0) == KeyShort.HELP, "? = foaia scurtaturilor")
+        check(KeyShort.action(KeyShort.SLASH, 0, 0) == KeyShort.NONE, "/ simplu ramane liber")
+        check(KeyShort.action(KeyShort.SLASH, ctrl, 1) == KeyShort.NONE, "ctrl+/ tinut nu redeschide foaia")
+        check(KeyShort.action(KeyShort.SLASH, KeyShort.META_META_ON, 0) == KeyShort.NONE, "meta+/ ramane sistemului")
+        check(KeyShort.action(KeyShort.SLASH, ctrl or shift, 0) == KeyShort.NONE, "ctrl+shift+/ ramane liber")
+        check(KeyShort.mirror(KeyShort.HELP, true) == KeyShort.HELP, "rtl nu schimba ajutorul")
+
+        check(KeyShort.arrow(true, false) == KeyShort.RIGHT, "inainte = dreapta")
+        check(KeyShort.arrow(false, false) == KeyShort.LEFT, "inapoi = stanga")
+        check(KeyShort.arrow(true, true) == KeyShort.LEFT, "rtl: inainte = stanga")
+        check(KeyShort.arrow(false, true) == KeyShort.RIGHT, "rtl: inapoi = dreapta")
+
+        check(KeyShort.label(KeyShort.RIGHT, KeyShort.META_CTRL_ON, "Spatiu") == "\u2066Ctrl+\u2192\u2069", "eticheta ctrl+dreapta")
+        check(KeyShort.label(KeyShort.SPACE, 0, "Spatiu") == "\u2066Spatiu\u2069", "eticheta spatiu")
+        check(KeyShort.label(KeyShort.M, KeyShort.META_SHIFT_ON, "x") == "\u2066Shift+M\u2069", "eticheta shift+m")
+        check(KeyShort.label(KeyShort.BACKSLASH, 0, "x") == "\u2066\\\u2069", "eticheta backslash")
+        check(KeyShort.label(KeyShort.SLASH, KeyShort.META_CTRL_ON, "x") == "\u2066Ctrl+/\u2069", "eticheta ctrl+/")
+        check(KeyShort.label(66, 0, "x") == "", "tasta necunoscuta")
+        check(KeyShort.label(KeyShort.Z, KeyShort.META_CTRL_ON, "x") == "\u2066Ctrl+Z\u2069", "eticheta ctrl+z")
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {
         if (!ok) {

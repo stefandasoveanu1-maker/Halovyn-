@@ -759,4 +759,6 @@
     <string name="speed_hold">Bonyeza na ushikilie ili kurudi kwa 1×</string>
     <string name="undo_order">Tendua mpangilio</string>
     <string name="order_undone">Mpangilio wa awali wa orodha umerudi</string>
+    <string name="keys_help">Njia za mkato za kibodi</string>
+    <string name="key_space">Nafasi</string>
 </resources>

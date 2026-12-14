@@ -759,4 +759,6 @@
     <string name="speed_hold">Удерживайте, чтобы вернуть 1×</string>
     <string name="undo_order">Отменить упорядочивание</string>
     <string name="order_undone">Прежний порядок списка восстановлен</string>
+    <string name="keys_help">Быстрые клавиши</string>
+    <string name="key_space">Пробел</string>
 </resources>

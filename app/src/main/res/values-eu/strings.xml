@@ -759,4 +759,6 @@
     <string name="speed_hold">Eduki sakatuta 1× berreskuratzeko</string>
     <string name="undo_order">Desegin ordenatzea</string>
     <string name="order_undone">Zerrendaren aurreko ordena itzuli da</string>
+    <string name="keys_help">Teklatuko lasterbideak</string>
+    <string name="key_space">Zuriunea</string>
 </resources>

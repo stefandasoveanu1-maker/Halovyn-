@@ -759,4 +759,6 @@
     <string name="speed_hold">長押しで1×に戻ります</string>
     <string name="undo_order">並べ替えを元に戻す</string>
     <string name="order_undone">リストの以前の順序に戻しました</string>
+    <string name="keys_help">キーボード ショートカット</string>
+    <string name="key_space">スペース</string>
 </resources>

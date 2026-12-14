@@ -759,4 +759,6 @@
     <string name="speed_hold">Podržaním vrátite 1×</string>
     <string name="undo_order">Zrušiť zoradenie</string>
     <string name="order_undone">Predchádzajúce poradie zoznamu je späť</string>
+    <string name="keys_help">Klávesové skratky</string>
+    <string name="key_space">Medzerník</string>
 </resources>

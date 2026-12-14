@@ -18,6 +18,7 @@ package app.halovyn.visualizer
  * - M: pune sau scoate steluța (favorita) piesei curente (o singură dată la o apăsare; ținută
  *   apăsată nu o pune și o scoate de zeci de ori pe secundă).
  * - Shift+M: sare la următoarea piesă cu steluță din Listă (o singură dată la o apăsare).
+ * - Ctrl+/ sau „?” (Shift+/): deschide foaia cu toate scurtăturile (o singură dată la o apăsare).
  *
  * Săgețile simple rămân pentru mutarea între butoane. Valorile sunt cele din android.view.KeyEvent.
  */
@@ -35,6 +36,7 @@ object KeyShort {
     const val SLEEP: Int = 10
     const val FAVORITE: Int = 11
     const val NEXT_FAVORITE: Int = 12
+    const val HELP: Int = 13
 
     const val SPACE: Int = 62
     const val LEFT: Int = 21
@@ -45,6 +47,7 @@ object KeyShort {
     const val BACKSLASH: Int = 73
     const val T: Int = 48
     const val M: Int = 41
+    const val SLASH: Int = 76
 
     /** Treptele temporizatorului prin care trece tasta T, în minute. */
     private val SLEEP_STEPS: IntArray = intArrayOf(15, 30, 60)
@@ -93,6 +96,10 @@ object KeyShort {
                 else -> NONE
             }
         }
+        if (code == SLASH) {
+            // Ctrl+/ sau „?” (Shift+/); „/” simplu, Alt+/ și Meta+/ (lista de sistem) rămân libere.
+            return if (repeat == 0 && (held == META_CTRL_ON || held == META_SHIFT_ON)) HELP else NONE
+        }
         if (code != LEFT && code != RIGHT) {
             return NONE
         }
@@ -134,5 +141,43 @@ object KeyShort {
             BACK -> FORWARD
             else -> action
         }
+    }
+
+    /**
+     * Săgeata care face acțiunea „înainte” (forward = true) sau „înapoi”, după direcția ecranului:
+     * pe ecranele de la dreapta la stânga săgețile se inversează (vezi [mirror]).
+     */
+    @JvmStatic fun arrow(forward: Boolean, rtl: Boolean): Int {
+        return if (forward != rtl) RIGHT else LEFT
+    }
+
+    /**
+     * Numele combinației de taste pentru foaia de ajutor, de exemplu „Ctrl+→” sau „Shift+M”.
+     * [space] e numele tastei Spațiu în limba aleasă. Textul se izolează ca text de la stânga la
+     * dreapta (U+2066 … U+2069), ca „Ctrl+→” să nu se întoarcă pe ecranele în arabă sau ebraică.
+     * Un cod necunoscut dă textul gol.
+     */
+    @JvmStatic fun label(code: Int, meta: Int, space: String): String {
+        val key: String = when (code) {
+            SPACE -> space
+            LEFT -> "\u2190"
+            RIGHT -> "\u2192"
+            Z -> "Z"
+            LEFT_BRACKET -> "["
+            RIGHT_BRACKET -> "]"
+            BACKSLASH -> "\\"
+            T -> "T"
+            M -> "M"
+            SLASH -> "/"
+            else -> return ""
+        }
+        val out = StringBuilder("\u2066")
+        if ((meta and META_CTRL_ON) != 0) {
+            out.append("Ctrl+")
+        }
+        if ((meta and META_SHIFT_ON) != 0) {
+            out.append("Shift+")
+        }
+        return out.append(key).append("\u2069").toString()
     }
 }

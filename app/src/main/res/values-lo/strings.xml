@@ -759,4 +759,6 @@
     <string name="speed_hold">ກົດຄ້າງໄວ້ເພື່ອກັບໄປ 1×</string>
     <string name="undo_order">ຍົກເລີກການຈັດລຽງ</string>
     <string name="order_undone">ລຳດັບກ່ອນໜ້າຂອງລາຍການກັບຄືນມາແລ້ວ</string>
+    <string name="keys_help">ປຸ່ມລັດແປ້ນພິມ</string>
+    <string name="key_space">ຍະຫວ່າງ</string>
 </resources>

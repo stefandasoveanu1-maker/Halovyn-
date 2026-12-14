@@ -759,4 +759,6 @@
     <string name="speed_hold">Задржите за повратак на 1×</string>
     <string name="undo_order">Опозови редослед</string>
     <string name="order_undone">Претходни редослед листе је враћен</string>
+    <string name="keys_help">Тастерске пречице</string>
+    <string name="key_space">Размак</string>
 </resources>

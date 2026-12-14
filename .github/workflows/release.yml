@@ -9,6 +9,7 @@ on:
         options:
           - intern
           - inchis
+          - deschis
           - public
         default: intern
       cod:
@@ -105,14 +106,16 @@ jobs:
           case "$CANAL" in
             intern) CANAL_TEXT="testare internă"; PRE="--prerelease" ;;
             inchis) CANAL_TEXT="testare închisă"; PRE="--prerelease" ;;
+            deschis) CANAL_TEXT="testare deschisă"; PRE="--prerelease" ;;
             public) CANAL_TEXT="producție, public"; PRE="--prerelease=false" ;;
             *) echo "::error::Canal necunoscut: $CANAL"; exit 1 ;;
           esac
           BODY=$(gh release view "$TAG" --json body --jq .body)
           case "$BODY" in
             *"cheie nouă, nu cu cheia Aura"*)
-              if [ "$CANAL" = "public" ]; then
-                echo "::error::Lansarea $TAG e semnată cu o cheie temporară și nu poate merge pe canalul public."
+              # Testarea deschisă e vizibilă oricui în Google Play, ca producția: cere și ea cheia Aura.
+              if [ "$CANAL" = "public" ] || [ "$CANAL" = "deschis" ]; then
+                echo "::error::Lansarea $TAG e semnată cu o cheie temporară și nu poate merge pe canalul $CANAL."
                 exit 1
               fi
               ;;
@@ -128,6 +131,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           PLAY_PISTA_INCHIS: ${{ vars.PLAY_PISTA_INCHIS }}
+          PLAY_PISTA_DESCHIS: ${{ vars.PLAY_PISTA_DESCHIS }}
           CANAL: ${{ inputs.canal || 'intern' }}
           CODE: ${{ needs.verifica.outputs.cod }}
         run: |
@@ -254,15 +258,16 @@ jobs:
         run: |
           set -euo pipefail
           TAG="cod-$CODE"
-          # Testarea internă și cea închisă apar pe GitHub ca „pre-release”; doar canalul public e lansare finală.
+          # Testarea internă, cea închisă și cea deschisă apar pe GitHub ca „pre-release”; doar canalul public e lansare finală.
           case "$CANAL" in
             intern) CANAL_TEXT="testare internă"; PRE="--prerelease" ;;
             inchis) CANAL_TEXT="testare închisă"; PRE="--prerelease" ;;
+            deschis) CANAL_TEXT="testare deschisă"; PRE="--prerelease" ;;
             public) CANAL_TEXT="producție, public"; PRE="--prerelease=false" ;;
             *) echo "::error::Canal necunoscut: $CANAL"; exit 1 ;;
           esac
-          if [ "$CANAL" = "public" ] && [ "$CHEIE" != "aura" ]; then
-            echo "::error::Canalul public cere semnarea cu cheia Aura."
+          if { [ "$CANAL" = "public" ] || [ "$CANAL" = "deschis" ]; } && [ "$CHEIE" != "aura" ]; then
+            echo "::error::Canalul $CANAL cere semnarea cu cheia Aura."
             exit 1
           fi
           {
@@ -285,6 +290,7 @@ jobs:
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           PLAY_PISTA_INCHIS: ${{ vars.PLAY_PISTA_INCHIS }}
+          PLAY_PISTA_DESCHIS: ${{ vars.PLAY_PISTA_DESCHIS }}
           CANAL: ${{ inputs.canal || 'intern' }}
         run: |
           set -euo pipefail

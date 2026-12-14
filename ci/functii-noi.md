@@ -7,7 +7,6 @@ Ce s-a unit în main se scoate; ideile noi se adaugă la sfârșit. Fără recla
 servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
-- Foaia „Scurtături de tastatură” în Setări, cu Ctrl+/ și „?” — codul 96.
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).

@@ -2,14 +2,15 @@
 """Încărcarea și promovarea lansărilor Halovyn în Google Play Console (Google Play Developer API v3).
 
 Folosire (din fluxul „Lansare”):
-  python3 ci/play.py publica --canal intern --cod 92 [--aab X.aab --mapping mapping.txt --simboluri native.zip]
+  python3 ci/play.py publica --canal intern|inchis|deschis|public --cod 92 [--aab X.aab --mapping mapping.txt --simboluri native.zip]
   python3 ci/play.py nota     (doar verifică ci/nota-play.md)
   python3 ci/play.py magazin --mod verifica|aplica   (pagina din magazin, vezi ci/magazin/pagina.json)
   python3 ci/play.py extinde --procent 50            (lansarea treptată de pe pista publică)
 
 Cheia contului de serviciu vine doar din variabila de mediu PLAY_SERVICE_ACCOUNT_JSON (secret GitHub) și nu se
 afișează niciodată. Canalul „inchis” folosește pista de testare închisă „alpha”, dacă variabila PLAY_PISTA_INCHIS
-nu numește alta (de exemplu o pistă închisă creată de proprietar).
+nu numește alta (de exemplu o pistă închisă creată de proprietar). Canalul „deschis” folosește pista de testare
+deschisă „beta”, dacă variabila PLAY_PISTA_DESCHIS nu numește alta.
 """
 import argparse
 import datetime
@@ -46,6 +47,8 @@ def pista(canal):
         return "internal"
     if canal == "inchis":
         return os.environ.get("PLAY_PISTA_INCHIS", "").strip() or "alpha"
+    if canal == "deschis":
+        return os.environ.get("PLAY_PISTA_DESCHIS", "").strip() or "beta"
     if canal == "public":
         if datetime.datetime.now(datetime.timezone.utc).date() < PUBLIC_DE_LA:
             eroare("Canalul public e permis abia de la " + PUBLIC_DE_LA.isoformat() + ".")
@@ -248,13 +251,27 @@ def magazin(args):
         raport("")
         raport("## Piste")
         for p in piste(s, edit):
-            if ":" in (p.get("track") or ""):
+            tip = (p.get("track") or "").split(":")[0] if ":" in (p.get("track") or "") else ""
+            # Un tip de dispozitiv are trei piste (internal, beta, production): îl numim o singură dată.
+            if tip and not any(("„%s”" % tip) in l for l in lipsuri):
                 lipsuri.append("scoaterea tipului de dispozitiv „%s” din Setări avansate > Tipuri de dispozitive"
                                " (Halovyn e doar pentru telefoane și tablete)" % p["track"].split(":")[0])
             lansari = ["cod %s: %s%s" % (",".join(r.get("versionCodes", []) or ["—"]), r.get("status", "?"),
                        (" %d%%" % round(r["userFraction"] * 100)) if r.get("userFraction") else "")
                        for r in p.get("releases", [])]
             raport("- %s: %s" % (p.get("track"), "; ".join(lansari) or "goală"))
+        # Testarea deschisă e vizibilă în Google Play doar în țările alese pentru ea (Testare > Testare deschisă >
+        # Țări/regiuni); fără țări, nimeni nu o poate instala. Pista se citește doar când are o lansare.
+        deschisa = pista("deschis")
+        if any(p.get("track") == deschisa and p.get("releases") for p in piste(s, edit)):
+            try:
+                tari = cere(s, "GET", API + "/edits/%s/countryAvailability/%s" % (edit, deschisa))
+                numar = len(tari.get("countries", []))
+                raport("- Țări pe testarea deschisă: %s" % ("toate (și cele noi)" if tari.get("restOfWorld") else str(numar)))
+                if numar == 0 and not tari.get("restOfWorld"):
+                    lipsuri.append("țările testării deschise (Testare > Testare deschisă > Țări/regiuni)")
+            except SystemExit:
+                raport("- Țări pe testarea deschisă: nu se pot citi")
         try:
             tari = cere(s, "GET", API + "/edits/%s/countryAvailability/production" % edit)
             numar = len(tari.get("countries", []))
@@ -271,7 +288,8 @@ def magazin(args):
                      "Serviciu în prim-plan „Redare media”: declarația și videoclipul cu notificarea",
                      "Clasificarea conținutului, publicul țintă (13+), reclame: nu",
                      "Rapoartele dinainte de lansare și alertele Android Vitals",
-                     "Tipuri de dispozitive: doar telefon și tabletă"):
+                     "Tipuri de dispozitive: doar telefon și tabletă",
+                     "Testarea deschisă: țările/regiunile și, opțional, numărul maxim de testeri"):
             raport("- " + rand)
         raport("")
         raport("**Lipsesc:** " + (", ".join(lipsuri) if lipsuri else "nimic din ce se poate verifica prin API"))

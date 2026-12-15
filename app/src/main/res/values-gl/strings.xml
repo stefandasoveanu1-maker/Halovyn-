@@ -761,4 +761,8 @@
     <string name="order_undone">Recuperouse a orde anterior da lista</string>
     <string name="keys_help">Atallos de teclado</string>
     <string name="key_space">Espazo</string>
+    <string name="pl_order">Orde das listas: %1$s</string>
+    <string name="pl_order_name">por nome</string>
+    <string name="pl_order_new">as máis novas primeiro</string>
+    <string name="d_pl_order">Toca para cambiar a orde das listas gardadas.</string>
 </resources>

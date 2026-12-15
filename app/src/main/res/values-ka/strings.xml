@@ -761,4 +761,8 @@
     <string name="order_undone">სიის წინა თანმიმდევრობა დაბრუნდა</string>
     <string name="keys_help">კლავიატურის მალსახმობები</string>
     <string name="key_space">ჰარი</string>
+    <string name="pl_order">დასაკრავი სიების რიგი: %1$s</string>
+    <string name="pl_order_name">სახელის მიხედვით</string>
+    <string name="pl_order_new">ჯერ ახლები</string>
+    <string name="d_pl_order">შეეხეთ შენახული სიების რიგის შესაცვლელად.</string>
 </resources>

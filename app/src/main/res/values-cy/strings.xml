@@ -761,4 +761,8 @@
     <string name="order_undone">Mae trefn flaenorol y rhestr yn ôl</string>
     <string name="keys_help">Llwybrau byr bysellfwrdd</string>
     <string name="key_space">Bylchwr</string>
+    <string name="pl_order">Trefn y rhestrau chwarae: %1$s</string>
+    <string name="pl_order_name">yn ôl enw</string>
+    <string name="pl_order_new">y mwyaf newydd yn gyntaf</string>
+    <string name="d_pl_order">Tapiwch i newid trefn y rhestrau chwarae sydd wedi\'u cadw.</string>
 </resources>

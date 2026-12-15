@@ -761,4 +761,8 @@
     <string name="order_undone">பட்டியலின் முந்தைய வரிசை திரும்பியது</string>
     <string name="keys_help">விசைப்பலகை குறுக்குவழிகள்</string>
     <string name="key_space">ஸ்பேஸ்</string>
+    <string name="pl_order">பிளேலிஸ்ட் வரிசை: %1$s</string>
+    <string name="pl_order_name">பெயர்படி</string>
+    <string name="pl_order_new">புதியவை முதலில்</string>
+    <string name="d_pl_order">சேமித்த பிளேலிஸ்ட்களின் வரிசையை மாற்ற தட்டவும்.</string>
 </resources>

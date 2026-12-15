@@ -761,4 +761,8 @@
     <string name="order_undone">Претходниот редослед на листата е вратен</string>
     <string name="keys_help">Кратенки на тастатурата</string>
     <string name="key_space">Празно место</string>
+    <string name="pl_order">Редослед на плејлистите: %1$s</string>
+    <string name="pl_order_name">по име</string>
+    <string name="pl_order_new">прво најновите</string>
+    <string name="d_pl_order">Допрете за да го промените редоследот на зачуваните плејлисти.</string>
 </resources>

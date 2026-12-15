@@ -761,4 +761,8 @@
     <string name="order_undone">Tá an t-ord roimhe seo ar ais sa liosta</string>
     <string name="keys_help">Aicearraí méarchláir</string>
     <string name="key_space">Spás</string>
+    <string name="pl_order">Ord na seinmliostaí: %1$s</string>
+    <string name="pl_order_name">de réir ainm</string>
+    <string name="pl_order_new">an ceann is nuaí ar dtús</string>
+    <string name="d_pl_order">Tapáil chun ord na seinmliostaí sábháilte a athrú.</string>
 </resources>

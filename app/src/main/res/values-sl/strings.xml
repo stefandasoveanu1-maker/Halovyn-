@@ -761,4 +761,8 @@
     <string name="order_undone">Prejšnji vrstni red seznama je obnovljen</string>
     <string name="keys_help">Bližnjice na tipkovnici</string>
     <string name="key_space">Preslednica</string>
+    <string name="pl_order">Vrstni red seznamov predvajanja: %1$s</string>
+    <string name="pl_order_name">po imenu</string>
+    <string name="pl_order_new">najnovejši najprej</string>
+    <string name="d_pl_order">Tapnite, da spremenite vrstni red shranjenih seznamov.</string>
 </resources>

@@ -761,4 +761,8 @@
     <string name="order_undone">Жагсаалтын өмнөх дараалал сэргэлээ</string>
     <string name="keys_help">Гарын товчлол</string>
     <string name="key_space">Зай</string>
+    <string name="pl_order">Тоглуулах жагсаалтын дараалал: %1$s</string>
+    <string name="pl_order_name">нэрээр</string>
+    <string name="pl_order_new">шинэ нь эхэндээ</string>
+    <string name="d_pl_order">Хадгалсан жагсаалтын дарааллыг өөрчлөхийн тулд товшино уу.</string>
 </resources>

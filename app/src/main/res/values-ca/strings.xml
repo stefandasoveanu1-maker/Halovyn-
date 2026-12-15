@@ -761,4 +761,8 @@
     <string name="order_undone">S\'ha recuperat l\'ordre anterior de la llista</string>
     <string name="keys_help">Dreceres de teclat</string>
     <string name="key_space">Espai</string>
+    <string name="pl_order">Ordre de les llistes: %1$s</string>
+    <string name="pl_order_name">per nom</string>
+    <string name="pl_order_new">les més noves primer</string>
+    <string name="d_pl_order">Toca per canviar l\'ordre de les llistes desades.</string>
 </resources>

@@ -761,4 +761,8 @@
     <string name="order_undone">Predchádzajúce poradie zoznamu je späť</string>
     <string name="keys_help">Klávesové skratky</string>
     <string name="key_space">Medzerník</string>
+    <string name="pl_order">Poradie playlistov: %1$s</string>
+    <string name="pl_order_name">podľa názvu</string>
+    <string name="pl_order_new">najnovšie prvé</string>
+    <string name="d_pl_order">Ťuknutím zmeníte poradie uložených playlistov.</string>
 </resources>

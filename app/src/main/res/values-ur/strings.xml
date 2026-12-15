@@ -761,4 +761,8 @@
     <string name="order_undone">فہرست کی پچھلی ترتیب واپس آ گئی</string>
     <string name="keys_help">کی بورڈ شارٹ کٹس</string>
     <string name="key_space">اسپیس</string>
+    <string name="pl_order">پلے لسٹ کی ترتیب: %1$s</string>
+    <string name="pl_order_name">نام کے مطابق</string>
+    <string name="pl_order_new">نئی پہلے</string>
+    <string name="d_pl_order">محفوظ پلے لسٹس کی ترتیب بدلنے کے لیے تھپتھپائیں۔</string>
 </resources>

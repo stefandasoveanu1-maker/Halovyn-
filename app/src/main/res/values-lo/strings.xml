@@ -761,4 +761,8 @@
     <string name="order_undone">ລຳດັບກ່ອນໜ້າຂອງລາຍການກັບຄືນມາແລ້ວ</string>
     <string name="keys_help">ປຸ່ມລັດແປ້ນພິມ</string>
     <string name="key_space">ຍະຫວ່າງ</string>
+    <string name="pl_order">ລຳດັບລາຍການຫຼິ້ນ: %1$s</string>
+    <string name="pl_order_name">ຕາມຊື່</string>
+    <string name="pl_order_new">ໃໝ່ສຸດກ່ອນ</string>
+    <string name="d_pl_order">ແຕະເພື່ອປ່ຽນລຳດັບລາຍການຫຼິ້ນທີ່ບັນທຶກໄວ້.</string>
 </resources>

@@ -761,4 +761,8 @@
     <string name="order_undone">စာရင်း၏ ယခင်အစီအစဉ် ပြန်ရောက်လာပါပြီ</string>
     <string name="keys_help">ကီးဘုတ် ဖြတ်လမ်းများ</string>
     <string name="key_space">space</string>
+    <string name="pl_order">ဖွင့်စာရင်း အစီအစဉ်- %1$s</string>
+    <string name="pl_order_name">အမည်အလိုက်</string>
+    <string name="pl_order_new">အသစ်ဆုံး အရင်</string>
+    <string name="d_pl_order">သိမ်းထားသော ဖွင့်စာရင်းများ၏ အစီအစဉ်ကို ပြောင်းရန် တို့ပါ။</string>
 </resources>

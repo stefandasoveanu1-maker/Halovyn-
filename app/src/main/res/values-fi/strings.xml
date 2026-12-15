@@ -761,4 +761,8 @@
     <string name="order_undone">Luettelon aiempi järjestys palautettiin</string>
     <string name="keys_help">Pikanäppäimet</string>
     <string name="key_space">Välilyönti</string>
+    <string name="pl_order">Soittolistojen järjestys: %1$s</string>
+    <string name="pl_order_name">nimen mukaan</string>
+    <string name="pl_order_new">uusimmat ensin</string>
+    <string name="d_pl_order">Napauta muuttaaksesi tallennettujen soittolistojen järjestystä.</string>
 </resources>

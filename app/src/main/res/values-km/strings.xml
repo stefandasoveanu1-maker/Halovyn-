@@ -761,4 +761,8 @@
     <string name="order_undone">លំដាប់មុនរបស់បញ្ជីបានត្រឡប់មកវិញ</string>
     <string name="keys_help">ផ្លូវកាត់ក្ដារចុច</string>
     <string name="key_space">ដកឃ្លា</string>
+    <string name="pl_order">លំដាប់បញ្ជីចាក់៖ %1$s</string>
+    <string name="pl_order_name">តាមឈ្មោះ</string>
+    <string name="pl_order_new">ថ្មីបំផុតមុន</string>
+    <string name="d_pl_order">ចុចដើម្បីប្ដូរលំដាប់បញ្ជីចាក់ដែលបានរក្សាទុក។</string>
 </resources>

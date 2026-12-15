@@ -761,4 +761,8 @@
     <string name="order_undone">Renditja e mëparshme e listës u kthye</string>
     <string name="keys_help">Shkurtoret e tastierës</string>
     <string name="key_space">Hapësira</string>
+    <string name="pl_order">Renditja e listave: %1$s</string>
+    <string name="pl_order_name">sipas emrit</string>
+    <string name="pl_order_new">më të rejat në fillim</string>
+    <string name="d_pl_order">Prek për të ndryshuar renditjen e listave të ruajtura.</string>
 </resources>

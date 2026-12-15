@@ -761,4 +761,8 @@
     <string name="order_undone">Listens tidligere rækkefølge er tilbage</string>
     <string name="keys_help">Tastaturgenveje</string>
     <string name="key_space">Mellemrum</string>
+    <string name="pl_order">Rækkefølge for playlister: %1$s</string>
+    <string name="pl_order_name">efter navn</string>
+    <string name="pl_order_new">nyeste først</string>
+    <string name="d_pl_order">Tryk for at ændre rækkefølgen af gemte playlister.</string>
 </resources>

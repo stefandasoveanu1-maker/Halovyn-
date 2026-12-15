@@ -2555,12 +2555,13 @@ open class MainActivity : Activity() {
     private fun showChoices(title: String, items: Array<String>?, action: java.util.function.IntConsumer) {
         showChoices(title!!, items, null, action)
     }
-    private fun showNamed(title: String, names: IntArray, action: java.util.function.IntConsumer) {
+    // label poate da un text propriu pentru un rând (de exemplu o setare cu valoarea ei de acum); null = textul obișnuit.
+    private fun showNamed(title: String, names: IntArray, action: java.util.function.IntConsumer, label: java.util.function.IntFunction<String?>? = null) {
         var items: Array<String?> = arrayOfNulls<String>(names.size)
         var detail: Array<String?> = arrayOfNulls<String>(names.size)
         for (i in 0 until names.size) {
             try {
-                items[i] = getString(names[i])
+                items[i] = label?.apply(names[i]) ?: getString(names[i])
             } catch (ignored: Throwable) {
                 items[i] = ""
             }
@@ -3262,7 +3263,7 @@ open class MainActivity : Activity() {
             openPage("menu:playlist")
             return
         }
-        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_add_current, R.string.pl_open, R.string.pl_rename, R.string.pl_copy, R.string.pl_trim, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import), { which -> 
+        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_add_current, R.string.pl_open, R.string.pl_rename, R.string.pl_copy, R.string.pl_trim, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import, R.string.pl_order), { which -> 
     if (which == 0) {
         askPlaylistName(null, null, false)
     } else if (which == 1) {
@@ -3281,10 +3282,37 @@ open class MainActivity : Activity() {
     askExport(null)
 } else if (which == 8) {
     pickPlaylist(PL_EXPORT)
-} else {
+} else if (which == 9) {
     askImport()
+} else {
+    switchPlaylistOrder(which)
 }
-})
+}, { id -> if (id == R.string.pl_order) playlistOrderLabel() else null })
+    }
+    // Ordinea în care apar playlisturile salvate în toate listele de alegere (deschide, redenumește, copiază,
+    // scoate piese, șterge, exportă, adaugă piesa): după nume sau cele mai noi întâi (PlaylistOrder).
+    private fun playlistOrder(): Int {
+        try {
+            return PlaylistOrder.valid(prefs?.getInt(PlaylistOrder.KEY, PlaylistOrder.BY_NAME) ?: PlaylistOrder.BY_NAME)
+        } catch (ignored: ClassCastException) {
+            // O valoare de alt tip (fișier de setări vechi sau stricat) nu oprește meniul: rămâne ordinea după nume.
+            return PlaylistOrder.BY_NAME
+        }
+    }
+    private fun playlistOrderLabel(): String {
+        return getString(R.string.pl_order, getString(if (playlistOrder() == PlaylistOrder.NEWEST) R.string.pl_order_new else R.string.pl_order_name))
+    }
+    // O atingere (sau Enter pe tastatură) trece la cealaltă ordine; rândul se rescrie pe loc, iar mesajul scurt
+    // spune noua ordine (citit și de TalkBack). Focusul rămâne pe același rând, ca la folosirea cu tastatura.
+    private fun switchPlaylistOrder(row: Int) {
+        var store: SharedPreferences = prefs ?: return
+        store.edit().putInt(PlaylistOrder.KEY, PlaylistOrder.next(playlistOrder())).apply()
+        Toast.makeText(this, playlistOrderLabel(), Toast.LENGTH_SHORT).show()
+        playlistMenu()
+        var list: ListView? = findViewById(R.id.menu_list)
+        if (list != null && row >= 0 && row < list.getCount()) {
+            list.setSelection(row)
+        }
     }
     // Exportul ca .m3u (scris în UTF-8): utilizatorul alege locul și numele în selectorul de sistem (Android 4.4+,
     // fără permisiuni noi; merge și spre card SD, stick USB sau Google Drive). Fără selector (unele
@@ -3557,7 +3585,7 @@ open class MainActivity : Activity() {
         // doar dacă activitatea mai e deschisă și pe aceeași pagină când vine rezultatul. Serviciul ține
         // fereastra doar slab (vezi weakSelf), ca o fereastră închisă să nu rămână în memorie.
         val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
-        player!!.playlistNames({ names -> self.get()?.showPlaylists(mode, page, names) })
+        player!!.playlistNames(playlistOrder(), { names -> self.get()?.showPlaylists(mode, page, names) })
     }
     private fun refreshPlaylists(mode: Int) {
         var page: String = if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else "menu:pldel"

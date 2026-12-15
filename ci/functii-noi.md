@@ -7,6 +7,7 @@ Ce s-a unit în main se scoate; ideile noi se adaugă la sfârșit. Fără recla
 servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
+- Ordonarea playlisturilor salvate după nume sau după data salvării (PR pe codul 97).
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
@@ -22,9 +23,9 @@ servicii de internet sau permisiuni sensibile noi.
 - Scurtătura „Shift+Ctrl+M” sau un buton în Coadă pentru „Favorita anterioară”.
 - Căutarea din Coadă: istoricul ultimelor 5 căutări, sub câmp (doar pe telefon).
 - Exportul tuturor playlisturilor salvate odată, într-un dosar ales (câte un .m3u pentru fiecare).
-- Ordonarea playlisturilor salvate după nume sau după data salvării, în lista de alegere.
 - Adăugarea mai multor piese bifate din Coadă într-un playlist salvat, dintr-o singură alegere.
 - Mutarea unei piese în sus sau în jos într-un playlist salvat, din același ecran cu scoaterea.
 - Anularea în mai mulți pași a scoaterilor dintr-un playlist (ultimele 3–5 piese scoase, doar în memorie).
 - Butonul „Scurtături de tastatură” să apară doar când e conectată o tastatură fizică (urmărind schimbarea configurației keyboard).
 - Scurtături de tastatură pentru Coadă („/” sau Ctrl+F deschide căutarea, Ctrl+L deschide Lista).
+- Data salvării sub numele fiecărui playlist în lista de alegere („salvat pe 15 decembrie”), cu formatul datei din limba aleasă.

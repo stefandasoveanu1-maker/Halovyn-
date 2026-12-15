@@ -761,4 +761,8 @@
     <string name="order_undone">ලැයිස්තුවේ පෙර පිළිවෙළ නැවත පැමිණියේය</string>
     <string name="keys_help">යතුරුපුවරු කෙටිමං</string>
     <string name="key_space">හිස්තැන</string>
+    <string name="pl_order">ධාවන ලැයිස්තු අනුපිළිවෙල: %1$s</string>
+    <string name="pl_order_name">නම අනුව</string>
+    <string name="pl_order_new">අලුත්ම ඒවා මුලින්</string>
+    <string name="d_pl_order">සුරැකි ධාවන ලැයිස්තුවල අනුපිළිවෙල වෙනස් කිරීමට තට්ටු කරන්න.</string>
 </resources>

@@ -761,4 +761,8 @@
     <string name="order_undone">Visszaállt a lista korábbi sorrendje</string>
     <string name="keys_help">Billentyűparancsok</string>
     <string name="key_space">Szóköz</string>
+    <string name="pl_order">Lejátszási listák sorrendje: %1$s</string>
+    <string name="pl_order_name">név szerint</string>
+    <string name="pl_order_new">legújabbak elöl</string>
+    <string name="d_pl_order">Koppintson a mentett listák sorrendjének módosításához.</string>
 </resources>

@@ -761,4 +761,8 @@
     <string name="order_undone">Die vorherige Reihenfolge der Liste ist zurück</string>
     <string name="keys_help">Tastenkombinationen</string>
     <string name="key_space">Leertaste</string>
+    <string name="pl_order">Reihenfolge der Playlists: %1$s</string>
+    <string name="pl_order_name">nach Name</string>
+    <string name="pl_order_new">neueste zuerst</string>
+    <string name="d_pl_order">Tippen, um die Reihenfolge der gespeicherten Playlists zu ändern.</string>
 </resources>

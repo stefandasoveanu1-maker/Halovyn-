@@ -761,4 +761,8 @@
     <string name="order_undone">Roʻyxatning oldingi tartibi qaytdi</string>
     <string name="keys_help">Klaviatura yorliqlari</string>
     <string name="key_space">Boʻshliq</string>
+    <string name="pl_order">Pleylistlar tartibi: %1$s</string>
+    <string name="pl_order_name">nomi bo\'yicha</string>
+    <string name="pl_order_new">avval yangilari</string>
+    <string name="d_pl_order">Saqlangan pleylistlar tartibini o\'zgartirish uchun bosing.</string>
 </resources>

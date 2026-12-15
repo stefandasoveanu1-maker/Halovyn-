@@ -761,4 +761,8 @@
     <string name="order_undone">Listenin önceki sırası geri geldi</string>
     <string name="keys_help">Klavye kısayolları</string>
     <string name="key_space">Boşluk</string>
+    <string name="pl_order">Çalma listesi sırası: %1$s</string>
+    <string name="pl_order_name">ada göre</string>
+    <string name="pl_order_new">en yeniler önce</string>
+    <string name="d_pl_order">Kayıtlı çalma listelerinin sırasını değiştirmek için dokunun.</string>
 </resources>

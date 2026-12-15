@@ -761,4 +761,8 @@
     <string name="order_undone">L\'ordre précédent de la liste est rétabli</string>
     <string name="keys_help">Raccourcis clavier</string>
     <string name="key_space">Espace</string>
+    <string name="pl_order">Ordre des playlists : %1$s</string>
+    <string name="pl_order_name">par nom</string>
+    <string name="pl_order_new">plus récentes d\'abord</string>
+    <string name="d_pl_order">Touchez pour changer l\'ordre des playlists enregistrées.</string>
 </resources>

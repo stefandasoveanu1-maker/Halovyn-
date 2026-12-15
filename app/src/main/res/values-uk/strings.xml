@@ -761,4 +761,8 @@
     <string name="order_undone">Попередній порядок списку відновлено</string>
     <string name="keys_help">Комбінації клавіш</string>
     <string name="key_space">Пробіл</string>
+    <string name="pl_order">Порядок плейлистів: %1$s</string>
+    <string name="pl_order_name">за назвою</string>
+    <string name="pl_order_new">спочатку нові</string>
+    <string name="d_pl_order">Торкніться, щоб змінити порядок збережених плейлистів.</string>
 </resources>

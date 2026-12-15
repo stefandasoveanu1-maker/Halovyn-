@@ -761,4 +761,8 @@
     <string name="order_undone">Mpangilio wa awali wa orodha umerudi</string>
     <string name="keys_help">Njia za mkato za kibodi</string>
     <string name="key_space">Nafasi</string>
+    <string name="pl_order">Mpangilio wa orodha za kucheza: %1$s</string>
+    <string name="pl_order_name">kwa jina</string>
+    <string name="pl_order_new">mpya kwanza</string>
+    <string name="d_pl_order">Gusa ili kubadilisha mpangilio wa orodha zilizohifadhiwa.</string>
 </resources>

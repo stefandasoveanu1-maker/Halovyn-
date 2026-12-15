@@ -761,4 +761,8 @@
     <string name="order_undone">ترتیب قبلی فهرست برگشت</string>
     <string name="keys_help">میانبرهای صفحه‌کلید</string>
     <string name="key_space">فاصله</string>
+    <string name="pl_order">ترتیب فهرست‌های پخش: %1$s</string>
+    <string name="pl_order_name">بر اساس نام</string>
+    <string name="pl_order_new">جدیدترین‌ها اول</string>
+    <string name="d_pl_order">برای تغییر ترتیب فهرست‌های پخش ذخیره‌شده ضربه بزنید.</string>
 </resources>

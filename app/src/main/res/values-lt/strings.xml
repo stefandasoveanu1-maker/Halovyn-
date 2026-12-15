@@ -761,4 +761,8 @@
     <string name="order_undone">Ankstesnė sąrašo tvarka grąžinta</string>
     <string name="keys_help">Spartieji klavišai</string>
     <string name="key_space">Tarpas</string>
+    <string name="pl_order">Grojaraščių tvarka: %1$s</string>
+    <string name="pl_order_name">pagal pavadinimą</string>
+    <string name="pl_order_new">naujausi pirmiau</string>
+    <string name="d_pl_order">Palieskite, kad pakeistumėte išsaugotų grojaraščių tvarką.</string>
 </resources>

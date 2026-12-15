@@ -761,4 +761,8 @@
     <string name="order_undone">已恢復清單先前的順序</string>
     <string name="keys_help">鍵盤快速鍵</string>
     <string name="key_space">空白鍵</string>
+    <string name="pl_order">播放清單順序：%1$s</string>
+    <string name="pl_order_name">依名稱</string>
+    <string name="pl_order_new">最新的在前</string>
+    <string name="d_pl_order">輕觸可變更已儲存播放清單的順序。</string>
 </resources>

@@ -761,4 +761,8 @@
     <string name="order_undone">Naibalik ang dating ayos ng listahan</string>
     <string name="keys_help">Mga keyboard shortcut</string>
     <string name="key_space">Space</string>
+    <string name="pl_order">Ayos ng mga playlist: %1$s</string>
+    <string name="pl_order_name">ayon sa pangalan</string>
+    <string name="pl_order_new">pinakabago muna</string>
+    <string name="d_pl_order">I-tap para baguhin ang ayos ng mga naka-save na playlist.</string>
 </resources>

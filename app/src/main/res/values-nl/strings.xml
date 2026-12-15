@@ -761,4 +761,8 @@
     <string name="order_undone">De vorige volgorde van de lijst is terug</string>
     <string name="keys_help">Sneltoetsen</string>
     <string name="key_space">Spatie</string>
+    <string name="pl_order">Volgorde van afspeellijsten: %1$s</string>
+    <string name="pl_order_name">op naam</string>
+    <string name="pl_order_new">nieuwste eerst</string>
+    <string name="d_pl_order">Tik om de volgorde van opgeslagen afspeellijsten te wijzigen.</string>
 </resources>

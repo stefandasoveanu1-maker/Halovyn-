@@ -761,4 +761,8 @@
     <string name="order_undone">Przywrócono poprzednią kolejność listy</string>
     <string name="keys_help">Skróty klawiszowe</string>
     <string name="key_space">Spacja</string>
+    <string name="pl_order">Kolejność playlist: %1$s</string>
+    <string name="pl_order_name">według nazwy</string>
+    <string name="pl_order_new">najnowsze najpierw</string>
+    <string name="d_pl_order">Dotknij, aby zmienić kolejność zapisanych playlist.</string>
 </resources>

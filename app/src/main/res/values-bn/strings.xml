@@ -761,4 +761,8 @@
     <string name="order_undone">তালিকার আগের ক্রম ফিরে এসেছে</string>
     <string name="keys_help">কীবোর্ড শর্টকাট</string>
     <string name="key_space">স্পেস</string>
+    <string name="pl_order">প্লেলিস্টের ক্রম: %1$s</string>
+    <string name="pl_order_name">নাম অনুযায়ী</string>
+    <string name="pl_order_new">নতুনগুলো আগে</string>
+    <string name="d_pl_order">সংরক্ষিত প্লেলিস্টের ক্রম বদলাতে ট্যাপ করুন।</string>
 </resources>

@@ -761,4 +761,8 @@
     <string name="order_undone">Прежний порядок списка восстановлен</string>
     <string name="keys_help">Быстрые клавиши</string>
     <string name="key_space">Пробел</string>
+    <string name="pl_order">Порядок плейлистов: %1$s</string>
+    <string name="pl_order_name">по названию</string>
+    <string name="pl_order_new">сначала новые</string>
+    <string name="d_pl_order">Нажмите, чтобы изменить порядок сохранённых плейлистов.</string>
 </resources>

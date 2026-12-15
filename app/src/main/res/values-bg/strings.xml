@@ -761,4 +761,8 @@
     <string name="order_undone">Предишният ред на списъка е възстановен</string>
     <string name="keys_help">Клавишни комбинации</string>
     <string name="key_space">Интервал</string>
+    <string name="pl_order">Ред на плейлистите: %1$s</string>
+    <string name="pl_order_name">по име</string>
+    <string name="pl_order_new">първо най-новите</string>
+    <string name="d_pl_order">Докоснете, за да промените реда на запазените плейлисти.</string>
 </resources>

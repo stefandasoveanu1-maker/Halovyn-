@@ -761,4 +761,8 @@
     <string name="order_undone">జాబితా మునుపటి క్రమం తిరిగి వచ్చింది</string>
     <string name="keys_help">కీబోర్డ్ షార్ట్‌కట్‌లు</string>
     <string name="key_space">స్పేస్</string>
+    <string name="pl_order">ప్లేలిస్ట్ క్రమం: %1$s</string>
+    <string name="pl_order_name">పేరు ప్రకారం</string>
+    <string name="pl_order_new">కొత్తవి ముందు</string>
+    <string name="d_pl_order">సేవ్ చేసిన ప్లేలిస్ట్‌ల క్రమాన్ని మార్చడానికి నొక్కండి.</string>
 </resources>

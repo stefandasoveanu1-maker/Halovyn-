@@ -761,4 +761,8 @@
     <string name="order_undone">यादीचा आधीचा क्रम परत आला</string>
     <string name="keys_help">कीबोर्ड शॉर्टकट</string>
     <string name="key_space">स्पेस</string>
+    <string name="pl_order">प्लेलिस्टचा क्रम: %1$s</string>
+    <string name="pl_order_name">नावानुसार</string>
+    <string name="pl_order_new">नवीन आधी</string>
+    <string name="d_pl_order">जतन केलेल्या प्लेलिस्टचा क्रम बदलण्यासाठी टॅप करा.</string>
 </resources>

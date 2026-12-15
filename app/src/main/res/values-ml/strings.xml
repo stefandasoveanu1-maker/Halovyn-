@@ -761,4 +761,8 @@
     <string name="order_undone">ലിസ്റ്റിന്റെ മുൻ ക്രമം തിരികെ വന്നു</string>
     <string name="keys_help">കീബോർഡ് കുറുക്കുവഴികൾ</string>
     <string name="key_space">സ്‌പെയ്‌സ്</string>
+    <string name="pl_order">പ്ലേലിസ്റ്റ് ക്രമം: %1$s</string>
+    <string name="pl_order_name">പേര് അനുസരിച്ച്</string>
+    <string name="pl_order_new">പുതിയവ ആദ്യം</string>
+    <string name="d_pl_order">സംരക്ഷിച്ച പ്ലേലിസ്റ്റുകളുടെ ക്രമം മാറ്റാൻ ടാപ്പ് ചെയ്യുക.</string>
 </resources>

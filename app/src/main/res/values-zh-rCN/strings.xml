@@ -761,4 +761,8 @@
     <string name="order_undone">已恢复列表之前的顺序</string>
     <string name="keys_help">键盘快捷键</string>
     <string name="key_space">空格键</string>
+    <string name="pl_order">播放列表顺序：%1$s</string>
+    <string name="pl_order_name">按名称</string>
+    <string name="pl_order_new">最新的在前</string>
+    <string name="d_pl_order">点按可更改已保存播放列表的顺序。</string>
 </resources>

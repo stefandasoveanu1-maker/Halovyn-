@@ -3834,16 +3834,20 @@ class PlaybackService : Service() {
             this.handler.post({ done(failed) })
         }
     }
-    fun playlistNames(done: (Array<String>) -> Unit) {
+    // Numele playlisturilor salvate, în ordinea aleasă (PlaylistOrder): după nume sau cele mai noi întâi,
+    // după ora salvării ținută în fiecare playlist. Totul pe firul saveWork, ca citirea fișierului.
+    fun playlistNames(order: Int, done: (Array<String>) -> Unit) {
         this.listWork(arrayOf<String>(), done, {
             var all: JSONObject = this.readLists()
             var found: ArrayList<String> = ArrayList<String>()
+            var saved: ArrayList<Long> = ArrayList<Long>()
             val keys = all.keys()
-            while (keys.hasNext() && found.size < 12) {
-                found.add(keys.next())
+            while (keys.hasNext() && found.size < PlaylistCopy.MAX) {
+                var key: String = keys.next()
+                found.add(key)
+                saved.add(all.optJSONObject(key)?.optLong(PlaylistOrder.SAVED, 0L) ?: 0L)
             }
-            Collections.sort(found, { a, b -> a.compareTo(b, ignoreCase = true) })
-            found.toTypedArray()
+            PlaylistOrder.sort(found, saved, order).toTypedArray()
         })
     }
     // Câte piese încap într-un playlist: destul pentru o bibliotecă mare, dar cu 12 playlisturi pline
@@ -3873,6 +3877,7 @@ class PlaybackService : Service() {
                 var one: JSONObject = JSONObject()
                 one.put("u", JSONArray(uris) as Any)
                 one.put("n", JSONArray(labels) as Any)
+                one.put(PlaylistOrder.SAVED, System.currentTimeMillis())
                 all.put(key, one as Any)
                 if (this.writeBig(BigLists.PLAYLISTS, all.toString())) limit else SAVE_FAILED
             }
@@ -3982,7 +3987,10 @@ class PlaybackService : Service() {
             } else if (one == null) {
                 PlaylistCopy.MISSING
             } else {
-                all.put(FormCheck.list(raw) ?: from, JSONObject(one.toString()) as Any)
+                // Copia e un playlist nou: primește ora de acum, ca să apară sus la „cele mai noi întâi”.
+                var copy: JSONObject = JSONObject(one.toString())
+                copy.put(PlaylistOrder.SAVED, System.currentTimeMillis())
+                all.put(FormCheck.list(raw) ?: from, copy as Any)
                 if (this.writeBig(BigLists.PLAYLISTS, all.toString())) PlaylistCopy.OK else SAVE_FAILED
             }
         })

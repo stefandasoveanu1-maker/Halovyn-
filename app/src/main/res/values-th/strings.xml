@@ -761,4 +761,8 @@
     <string name="order_undone">ลำดับเดิมของรายการกลับมาแล้ว</string>
     <string name="keys_help">แป้นพิมพ์ลัด</string>
     <string name="key_space">เว้นวรรค</string>
+    <string name="pl_order">ลำดับเพลย์ลิสต์: %1$s</string>
+    <string name="pl_order_name">ตามชื่อ</string>
+    <string name="pl_order_new">ใหม่สุดก่อน</string>
+    <string name="d_pl_order">แตะเพื่อเปลี่ยนลำดับเพลย์ลิสต์ที่บันทึกไว้</string>
 </resources>

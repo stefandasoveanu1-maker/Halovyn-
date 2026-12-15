@@ -761,4 +761,8 @@
     <string name="order_undone">ਸੂਚੀ ਦਾ ਪਿਛਲਾ ਕ੍ਰਮ ਵਾਪਸ ਆ ਗਿਆ</string>
     <string name="keys_help">ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ</string>
     <string name="key_space">ਸਪੇਸ</string>
+    <string name="pl_order">ਪਲੇਲਿਸਟ ਦਾ ਕ੍ਰਮ: %1$s</string>
+    <string name="pl_order_name">ਨਾਮ ਅਨੁਸਾਰ</string>
+    <string name="pl_order_new">ਨਵੀਆਂ ਪਹਿਲਾਂ</string>
+    <string name="d_pl_order">ਰੱਖਿਅਤ ਪਲੇਲਿਸਟਾਂ ਦਾ ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
 </resources>

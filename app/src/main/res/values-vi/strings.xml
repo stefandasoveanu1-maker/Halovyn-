@@ -761,4 +761,8 @@
     <string name="order_undone">Đã khôi phục thứ tự trước đó của danh sách</string>
     <string name="keys_help">Phím tắt</string>
     <string name="key_space">Phím cách</string>
+    <string name="pl_order">Thứ tự danh sách phát: %1$s</string>
+    <string name="pl_order_name">theo tên</string>
+    <string name="pl_order_new">mới nhất trước</string>
+    <string name="d_pl_order">Chạm để đổi thứ tự các danh sách phát đã lưu.</string>
 </resources>

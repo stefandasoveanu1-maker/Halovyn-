@@ -761,4 +761,8 @@
     <string name="order_undone">Saraksta iepriekšējā secība ir atjaunota</string>
     <string name="keys_help">Īsinājumtaustiņi</string>
     <string name="key_space">Atstarpe</string>
+    <string name="pl_order">Atskaņošanas sarakstu secība: %1$s</string>
+    <string name="pl_order_name">pēc nosaukuma</string>
+    <string name="pl_order_new">jaunākie vispirms</string>
+    <string name="d_pl_order">Pieskarieties, lai mainītu saglabāto sarakstu secību.</string>
 </resources>

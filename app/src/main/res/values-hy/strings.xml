@@ -761,4 +761,8 @@
     <string name="order_undone">Ցանկի նախորդ հերթականությունը վերադարձվեց</string>
     <string name="keys_help">Ստեղնաշարի դյուրանցումներ</string>
     <string name="key_space">Բացատ</string>
+    <string name="pl_order">Երգացանկերի հերթականություն՝ %1$s</string>
+    <string name="pl_order_name">ըստ անվան</string>
+    <string name="pl_order_new">նորերը սկզբում</string>
+    <string name="d_pl_order">Հպեք՝ պահված երգացանկերի հերթականությունը փոխելու համար։</string>
 </resources>

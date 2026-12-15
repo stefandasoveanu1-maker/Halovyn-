@@ -761,4 +761,8 @@
     <string name="order_undone">목록의 이전 순서로 돌아왔습니다</string>
     <string name="keys_help">단축키</string>
     <string name="key_space">스페이스</string>
+    <string name="pl_order">재생목록 순서: %1$s</string>
+    <string name="pl_order_name">이름순</string>
+    <string name="pl_order_new">최신순</string>
+    <string name="d_pl_order">저장된 재생목록의 순서를 바꾸려면 탭하세요.</string>
 </resources>

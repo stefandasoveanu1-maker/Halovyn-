@@ -761,4 +761,8 @@
     <string name="order_undone">Listens forrige rekkefølge er tilbake</string>
     <string name="keys_help">Hurtigtaster</string>
     <string name="key_space">Mellomrom</string>
+    <string name="pl_order">Rekkefølge for spillelister: %1$s</string>
+    <string name="pl_order_name">etter navn</string>
+    <string name="pl_order_new">nyeste først</string>
+    <string name="d_pl_order">Trykk for å endre rekkefølgen på lagrede spillelister.</string>
 </resources>

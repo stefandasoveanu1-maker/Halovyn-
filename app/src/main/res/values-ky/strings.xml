@@ -761,4 +761,8 @@
     <string name="order_undone">Тизменин мурунку тартиби кайтарылды</string>
     <string name="keys_help">Баскычтоптун ыкчам баскычтары</string>
     <string name="key_space">Боштук</string>
+    <string name="pl_order">Ойнотмо тизмелеринин тартиби: %1$s</string>
+    <string name="pl_order_name">аты боюнча</string>
+    <string name="pl_order_new">адегенде жаңылары</string>
+    <string name="d_pl_order">Сакталган тизмелердин тартибин өзгөртүү үчүн таптаңыз.</string>
 </resources>

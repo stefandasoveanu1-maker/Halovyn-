@@ -761,4 +761,8 @@
     <string name="order_undone">Папярэдні парадак спіса вернуты</string>
     <string name="keys_help">Спалучэнні клавіш</string>
     <string name="key_space">Прабел</string>
+    <string name="pl_order">Парадак плэйлістоў: %1$s</string>
+    <string name="pl_order_name">па назве</string>
+    <string name="pl_order_new">спачатку новыя</string>
+    <string name="d_pl_order">Націсніце, каб змяніць парадак захаваных плэйлістоў.</string>
 </resources>

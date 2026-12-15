@@ -761,4 +761,8 @@
     <string name="order_undone">عاد الترتيب السابق للقائمة</string>
     <string name="keys_help">اختصارات لوحة المفاتيح</string>
     <string name="key_space">مسافة</string>
+    <string name="pl_order">ترتيب قوائم التشغيل: %1$s</string>
+    <string name="pl_order_name">حسب الاسم</string>
+    <string name="pl_order_new">الأحدث أولاً</string>
+    <string name="d_pl_order">انقر لتغيير ترتيب ظهور قوائم التشغيل المحفوظة.</string>
 </resources>

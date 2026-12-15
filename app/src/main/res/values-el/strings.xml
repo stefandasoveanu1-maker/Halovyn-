@@ -761,4 +761,8 @@
     <string name="order_undone">Η προηγούμενη σειρά της λίστας επανήλθε</string>
     <string name="keys_help">Συντομεύσεις πληκτρολογίου</string>
     <string name="key_space">Διάστημα</string>
+    <string name="pl_order">Σειρά λιστών: %1$s</string>
+    <string name="pl_order_name">κατά όνομα</string>
+    <string name="pl_order_new">πρώτα οι νεότερες</string>
+    <string name="d_pl_order">Πατήστε για να αλλάξετε τη σειρά των αποθηκευμένων λιστών.</string>
 </resources>

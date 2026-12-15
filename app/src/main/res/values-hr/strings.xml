@@ -761,4 +761,8 @@
     <string name="order_undone">Prethodni redoslijed popisa je vraćen</string>
     <string name="keys_help">Tipkovni prečaci</string>
     <string name="key_space">Razmaknica</string>
+    <string name="pl_order">Redoslijed popisa za reprodukciju: %1$s</string>
+    <string name="pl_order_name">po nazivu</string>
+    <string name="pl_order_new">najnoviji prvi</string>
+    <string name="d_pl_order">Dodirnite za promjenu redoslijeda spremljenih popisa.</string>
 </resources>

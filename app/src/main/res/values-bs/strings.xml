@@ -761,4 +761,8 @@
     <string name="order_undone">Prethodni redoslijed liste je vraćen</string>
     <string name="keys_help">Prečice na tastaturi</string>
     <string name="key_space">Razmak</string>
+    <string name="pl_order">Redoslijed plejlista: %1$s</string>
+    <string name="pl_order_name">po nazivu</string>
+    <string name="pl_order_new">prvo najnovije</string>
+    <string name="d_pl_order">Dodirnite da promijenite redoslijed sačuvanih plejlista.</string>
 </resources>

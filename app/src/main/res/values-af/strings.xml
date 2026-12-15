@@ -761,4 +761,8 @@
     <string name="order_undone">Die vorige volgorde van die lys is terug</string>
     <string name="keys_help">Sleutelbordkortpaaie</string>
     <string name="key_space">Spasie</string>
+    <string name="pl_order">Snitlysvolgorde: %1$s</string>
+    <string name="pl_order_name">volgens naam</string>
+    <string name="pl_order_new">nuutste eerste</string>
+    <string name="d_pl_order">Tik om die volgorde van gestoorde snitlyste te verander.</string>
 </resources>

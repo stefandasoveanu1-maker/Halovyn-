@@ -761,4 +761,8 @@
     <string name="order_undone">સૂચિનો અગાઉનો ક્રમ પાછો આવ્યો</string>
     <string name="keys_help">કીબોર્ડ શૉર્ટકટ</string>
     <string name="key_space">સ્પેસ</string>
+    <string name="pl_order">પ્લેલિસ્ટનો ક્રમ: %1$s</string>
+    <string name="pl_order_name">નામ પ્રમાણે</string>
+    <string name="pl_order_new">નવી પહેલા</string>
+    <string name="d_pl_order">સાચવેલી પ્લેલિસ્ટનો ક્રમ બદલવા ટૅપ કરો.</string>
 </resources>

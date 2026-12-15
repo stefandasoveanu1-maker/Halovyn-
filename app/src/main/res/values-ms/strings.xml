@@ -761,4 +761,8 @@
     <string name="order_undone">Susunan senarai sebelumnya telah kembali</string>
     <string name="keys_help">Pintasan papan kekunci</string>
     <string name="key_space">Ruang</string>
+    <string name="pl_order">Susunan senarai main: %1$s</string>
+    <string name="pl_order_name">mengikut nama</string>
+    <string name="pl_order_new">terbaharu dahulu</string>
+    <string name="d_pl_order">Ketik untuk menukar susunan senarai main yang disimpan.</string>
 </resources>

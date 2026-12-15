@@ -761,4 +761,8 @@
     <string name="order_undone">リストの以前の順序に戻しました</string>
     <string name="keys_help">キーボード ショートカット</string>
     <string name="key_space">スペース</string>
+    <string name="pl_order">プレイリストの並び順: %1$s</string>
+    <string name="pl_order_name">名前順</string>
+    <string name="pl_order_new">新しい順</string>
+    <string name="d_pl_order">保存したプレイリストの並び順を変更するにはタップします。</string>
 </resources>

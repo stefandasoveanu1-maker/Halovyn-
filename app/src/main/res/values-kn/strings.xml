@@ -761,4 +761,8 @@
     <string name="order_undone">ಪಟ್ಟಿಯ ಹಿಂದಿನ ಕ್ರಮ ಮರಳಿದೆ</string>
     <string name="keys_help">ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು</string>
     <string name="key_space">ಸ್ಪೇಸ್</string>
+    <string name="pl_order">ಪ್ಲೇಲಿಸ್ಟ್ ಕ್ರಮ: %1$s</string>
+    <string name="pl_order_name">ಹೆಸರಿನ ಪ್ರಕಾರ</string>
+    <string name="pl_order_new">ಹೊಸದು ಮೊದಲು</string>
+    <string name="d_pl_order">ಉಳಿಸಿದ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳ ಕ್ರಮ ಬದಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
 </resources>

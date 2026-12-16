@@ -765,4 +765,5 @@
     <string name="pl_order_name">ayon sa pangalan</string>
     <string name="pl_order_new">pinakabago muna</string>
     <string name="d_pl_order">I-tap para baguhin ang ayos ng mga naka-save na playlist.</string>
+    <string name="pl_saved_on">Na-save noong %1$s</string>
 </resources>

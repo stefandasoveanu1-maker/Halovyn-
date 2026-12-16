@@ -765,4 +765,5 @@
     <string name="pl_order_name">სახელის მიხედვით</string>
     <string name="pl_order_new">ჯერ ახლები</string>
     <string name="d_pl_order">შეეხეთ შენახული სიების რიგის შესაცვლელად.</string>
+    <string name="pl_saved_on">შენახულია: %1$s</string>
 </resources>

@@ -765,4 +765,5 @@
     <string name="pl_order_name">według nazwy</string>
     <string name="pl_order_new">najnowsze najpierw</string>
     <string name="d_pl_order">Dotknij, aby zmienić kolejność zapisanych playlist.</string>
+    <string name="pl_saved_on">Zapisano %1$s</string>
 </resources>

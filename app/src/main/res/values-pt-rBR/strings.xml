@@ -765,4 +765,5 @@
     <string name="pl_order_name">por nome</string>
     <string name="pl_order_new">mais recentes primeiro</string>
     <string name="d_pl_order">Toque para mudar a ordem das playlists salvas.</string>
+    <string name="pl_saved_on">Salva em %1$s</string>
 </resources>

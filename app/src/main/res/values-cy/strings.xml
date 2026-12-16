@@ -765,4 +765,5 @@
     <string name="pl_order_name">yn ôl enw</string>
     <string name="pl_order_new">y mwyaf newydd yn gyntaf</string>
     <string name="d_pl_order">Tapiwch i newid trefn y rhestrau chwarae sydd wedi\'u cadw.</string>
+    <string name="pl_saved_on">Cadwyd ar %1$s</string>
 </resources>

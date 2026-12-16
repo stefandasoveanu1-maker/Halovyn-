@@ -765,4 +765,5 @@
     <string name="pl_order_name">නම අනුව</string>
     <string name="pl_order_new">අලුත්ම ඒවා මුලින්</string>
     <string name="d_pl_order">සුරැකි ධාවන ලැයිස්තුවල අනුපිළිවෙල වෙනස් කිරීමට තට්ටු කරන්න.</string>
+    <string name="pl_saved_on">සුරැකි දිනය: %1$s</string>
 </resources>

@@ -765,4 +765,5 @@
     <string name="pl_order_name">sipas emrit</string>
     <string name="pl_order_new">më të rejat në fillim</string>
     <string name="d_pl_order">Prek për të ndryshuar renditjen e listave të ruajtura.</string>
+    <string name="pl_saved_on">Ruajtur më %1$s</string>
 </resources>

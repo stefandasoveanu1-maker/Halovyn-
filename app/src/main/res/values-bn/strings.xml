@@ -765,4 +765,5 @@
     <string name="pl_order_name">নাম অনুযায়ী</string>
     <string name="pl_order_new">নতুনগুলো আগে</string>
     <string name="d_pl_order">সংরক্ষিত প্লেলিস্টের ক্রম বদলাতে ট্যাপ করুন।</string>
+    <string name="pl_saved_on">সংরক্ষিত: %1$s</string>
 </resources>

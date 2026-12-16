@@ -765,4 +765,5 @@
     <string name="pl_order_name">이름순</string>
     <string name="pl_order_new">최신순</string>
     <string name="d_pl_order">저장된 재생목록의 순서를 바꾸려면 탭하세요.</string>
+    <string name="pl_saved_on">저장한 날짜: %1$s</string>
 </resources>

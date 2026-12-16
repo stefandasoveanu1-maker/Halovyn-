@@ -765,4 +765,5 @@
     <string name="pl_order_name">በስም</string>
     <string name="pl_order_new">አዲሶቹ መጀመሪያ</string>
     <string name="d_pl_order">የተቀመጡ የአጫዋች ዝርዝሮች ቅደም ተከተል ለመቀየር መታ ያድርጉ።</string>
+    <string name="pl_saved_on">የተቀመጠው %1$s</string>
 </resources>

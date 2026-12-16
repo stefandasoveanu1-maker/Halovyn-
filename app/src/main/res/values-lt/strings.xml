@@ -765,4 +765,5 @@
     <string name="pl_order_name">pagal pavadinimą</string>
     <string name="pl_order_new">naujausi pirmiau</string>
     <string name="d_pl_order">Palieskite, kad pakeistumėte išsaugotų grojaraščių tvarką.</string>
+    <string name="pl_saved_on">Išsaugota %1$s</string>
 </resources>

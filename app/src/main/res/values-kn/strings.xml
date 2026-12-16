@@ -765,4 +765,5 @@
     <string name="pl_order_name">ಹೆಸರಿನ ಪ್ರಕಾರ</string>
     <string name="pl_order_new">ಹೊಸದು ಮೊದಲು</string>
     <string name="d_pl_order">ಉಳಿಸಿದ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳ ಕ್ರಮ ಬದಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="pl_saved_on">ಉಳಿಸಲಾಗಿದೆ: %1$s</string>
 </resources>

@@ -22,6 +22,9 @@ object PlaylistOrderTest {
         check(PlaylistOrder.valid(7) == PlaylistOrder.BY_NAME && PlaylistOrder.valid(-1) == PlaylistOrder.BY_NAME, "valori invalide")
         check(PlaylistOrder.next(PlaylistOrder.BY_NAME) == PlaylistOrder.NEWEST && PlaylistOrder.next(PlaylistOrder.NEWEST) == PlaylistOrder.BY_NAME, "comutare")
         check(PlaylistOrder.next(42) == PlaylistOrder.NEWEST, "din valoare stricată, comutarea pornește de la după nume")
+        check(PlaylistOrder.sortedTimes(names, saved, PlaylistOrder.BY_NAME).toList() == listOf(9L, 3L, 5L, 1L), "orele urmează ordinea după nume")
+        check(PlaylistOrder.sortedTimes(names, saved, PlaylistOrder.NEWEST).toList() == listOf(9L, 5L, 3L, 1L), "orele urmează cele mai noi întâi")
+        check(PlaylistOrder.sortedTimes(listOf("a", "b"), listOf(-3L), PlaylistOrder.BY_NAME).toList() == listOf(0L, 0L), "ore lipsă sau negative = necunoscute")
         if (failures.isNotEmpty()) {
             throw AssertionError(failures.joinToString("\n"))
         }

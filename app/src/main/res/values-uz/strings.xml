@@ -765,4 +765,5 @@
     <string name="pl_order_name">nomi bo\'yicha</string>
     <string name="pl_order_new">avval yangilari</string>
     <string name="d_pl_order">Saqlangan pleylistlar tartibini o\'zgartirish uchun bosing.</string>
+    <string name="pl_saved_on">Saqlangan: %1$s</string>
 </resources>

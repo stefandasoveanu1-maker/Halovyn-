@@ -765,4 +765,5 @@
     <string name="pl_order_name">nime järgi</string>
     <string name="pl_order_new">uuemad eespool</string>
     <string name="d_pl_order">Puuduta, et muuta salvestatud esitusloendite järjekorda.</string>
+    <string name="pl_saved_on">Salvestatud %1$s</string>
 </resources>

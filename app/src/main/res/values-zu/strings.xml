@@ -765,4 +765,5 @@
     <string name="pl_order_name">ngegama</string>
     <string name="pl_order_new">okusha kuqala</string>
     <string name="d_pl_order">Thepha ukuze ushintshe ukulandelana kohlu olulondoloziwe.</string>
+    <string name="pl_saved_on">Kulondolozwe ngo-%1$s</string>
 </resources>

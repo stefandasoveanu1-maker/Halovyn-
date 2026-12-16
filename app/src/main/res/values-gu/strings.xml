@@ -765,4 +765,5 @@
     <string name="pl_order_name">નામ પ્રમાણે</string>
     <string name="pl_order_new">નવી પહેલા</string>
     <string name="d_pl_order">સાચવેલી પ્લેલિસ્ટનો ક્રમ બદલવા ટૅપ કરો.</string>
+    <string name="pl_saved_on">સાચવ્યું: %1$s</string>
 </resources>

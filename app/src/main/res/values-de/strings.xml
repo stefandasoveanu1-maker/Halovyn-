@@ -765,4 +765,5 @@
     <string name="pl_order_name">nach Name</string>
     <string name="pl_order_new">neueste zuerst</string>
     <string name="d_pl_order">Tippen, um die Reihenfolge der gespeicherten Playlists zu ändern.</string>
+    <string name="pl_saved_on">Gespeichert am %1$s</string>
 </resources>

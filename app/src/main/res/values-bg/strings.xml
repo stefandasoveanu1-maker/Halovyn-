@@ -765,4 +765,5 @@
     <string name="pl_order_name">по име</string>
     <string name="pl_order_new">първо най-новите</string>
     <string name="d_pl_order">Докоснете, за да промените реда на запазените плейлисти.</string>
+    <string name="pl_saved_on">Запазен на %1$s</string>
 </resources>

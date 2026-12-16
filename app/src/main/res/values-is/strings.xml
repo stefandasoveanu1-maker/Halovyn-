@@ -765,4 +765,5 @@
     <string name="pl_order_name">eftir nafni</string>
     <string name="pl_order_new">nýjustu fyrst</string>
     <string name="d_pl_order">Ýttu til að breyta röð vistaðra spilunarlista.</string>
+    <string name="pl_saved_on">Vistað %1$s</string>
 </resources>

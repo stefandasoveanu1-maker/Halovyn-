@@ -765,4 +765,5 @@
     <string name="pl_order_name">podľa názvu</string>
     <string name="pl_order_new">najnovšie prvé</string>
     <string name="d_pl_order">Ťuknutím zmeníte poradie uložených playlistov.</string>
+    <string name="pl_saved_on">Uložené %1$s</string>
 </resources>

@@ -3836,8 +3836,10 @@ class PlaybackService : Service() {
     }
     // Numele playlisturilor salvate, în ordinea aleasă (PlaylistOrder): după nume sau cele mai noi întâi,
     // după ora salvării ținută în fiecare playlist. Totul pe firul saveWork, ca citirea fișierului.
-    fun playlistNames(order: Int, done: (Array<String>) -> Unit) {
-        this.listWork(arrayOf<String>(), done, {
+    // Odată cu numele vine și ora salvării fiecăruia (0 = necunoscută, playlisturi din versiunile vechi),
+    // în aceeași ordine, pentru rândul „Salvat pe …” din lista de alegere.
+    fun playlistNames(order: Int, done: (Array<String>, LongArray) -> Unit) {
+        this.listWork(Pair(arrayOf<String>(), LongArray(0)), { read -> done(read.first, read.second) }, {
             var all: JSONObject = this.readLists()
             var found: ArrayList<String> = ArrayList<String>()
             var saved: ArrayList<Long> = ArrayList<Long>()
@@ -3847,7 +3849,7 @@ class PlaybackService : Service() {
                 found.add(key)
                 saved.add(all.optJSONObject(key)?.optLong(PlaylistOrder.SAVED, 0L) ?: 0L)
             }
-            PlaylistOrder.sort(found, saved, order).toTypedArray()
+            Pair(PlaylistOrder.sort(found, saved, order).toTypedArray(), PlaylistOrder.sortedTimes(found, saved, order))
         })
     }
     // Câte piese încap într-un playlist: destul pentru o bibliotecă mare, dar cu 12 playlisturi pline

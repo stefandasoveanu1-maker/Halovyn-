@@ -765,4 +765,5 @@
     <string name="pl_order_name">పేరు ప్రకారం</string>
     <string name="pl_order_new">కొత్తవి ముందు</string>
     <string name="d_pl_order">సేవ్ చేసిన ప్లేలిస్ట్‌ల క్రమాన్ని మార్చడానికి నొక్కండి.</string>
+    <string name="pl_saved_on">సేవ్ చేసినది: %1$s</string>
 </resources>

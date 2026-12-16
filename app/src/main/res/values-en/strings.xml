@@ -765,5 +765,6 @@
     <string name="pl_order_name">by name</string>
     <string name="pl_order_new">newest first</string>
     <string name="d_pl_order">Tap to change the order in which saved playlists appear.</string>
+    <string name="pl_saved_on">Saved on %1$s</string>
 </resources>
 

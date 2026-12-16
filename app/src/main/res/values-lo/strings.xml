@@ -765,4 +765,5 @@
     <string name="pl_order_name">ຕາມຊື່</string>
     <string name="pl_order_new">ໃໝ່ສຸດກ່ອນ</string>
     <string name="d_pl_order">ແຕະເພື່ອປ່ຽນລຳດັບລາຍການຫຼິ້ນທີ່ບັນທຶກໄວ້.</string>
+    <string name="pl_saved_on">ບັນທຶກເມື່ອ %1$s</string>
 </resources>

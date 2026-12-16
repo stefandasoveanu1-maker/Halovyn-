@@ -765,4 +765,5 @@
     <string name="pl_order_name">volgens naam</string>
     <string name="pl_order_new">nuutste eerste</string>
     <string name="d_pl_order">Tik om die volgorde van gestoorde snitlyste te verander.</string>
+    <string name="pl_saved_on">Gestoor op %1$s</string>
 </resources>

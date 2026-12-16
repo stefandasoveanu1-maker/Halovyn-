@@ -24,6 +24,28 @@ object PlaylistOrder {
      * fiecare (0 sau negativ = necunoscută). Listele de lungimi diferite se tratează ca ore necunoscute.
      */
     @JvmStatic fun sort(names: List<String>, saved: List<Long>, mode: Int): List<String> {
+        var out: ArrayList<String> = ArrayList<String>(names.size)
+        for (i in rows(names, saved, mode)) {
+            out.add(names[i])
+        }
+        return out
+    }
+
+    /**
+     * Ora salvării pentru fiecare nume, în aceeași ordine ca [sort] (0 = necunoscută), ca lista de alegere
+     * să poată scrie „Salvat pe …” sub fiecare playlist fără o a doua citire a fișierului.
+     */
+    @JvmStatic fun sortedTimes(names: List<String>, saved: List<Long>, mode: Int): LongArray {
+        var order: List<Int> = rows(names, saved, mode)
+        var out: LongArray = LongArray(order.size)
+        for (i in order.indices) {
+            out[i] = Math.max(0L, saved.getOrElse(order[i]) { 0L })
+        }
+        return out
+    }
+
+    /** Pozițiile din [names] în ordinea cerută. */
+    @JvmStatic fun rows(names: List<String>, saved: List<Long>, mode: Int): List<Int> {
         var rows: ArrayList<Int> = ArrayList<Int>(names.size)
         for (i in names.indices) {
             rows.add(i)
@@ -40,10 +62,6 @@ object PlaylistOrder {
                 if (byName != 0) byName else a.compareTo(b)
             })
         }
-        var out: ArrayList<String> = ArrayList<String>(names.size)
-        for (i in rows) {
-            out.add(names[i])
-        }
-        return out
+        return rows
     }
 }

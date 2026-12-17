@@ -226,7 +226,7 @@
     <string name="list_save_failed">Lista nuk mund të ruhej. Liro hapësirë në telefon dhe provo përsëri.</string>
     <string name="brought">%1$d u shtua</string>
     <string name="remain">Trego kohën e mbetur</string>
-    <string name="plays">Luan: %1$d</string>
+    <string name="plays">Luajtje: %1$d</string>
     <string name="undo_clear">Zhblloje</string>
     <string name="intro">Kalo hyrjen</string>
     <string name="detail">Detajet e vizualizuesit</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">më të rejat në fillim</string>
     <string name="d_pl_order">Prek për të ndryshuar renditjen e listave të ruajtura.</string>
     <string name="pl_saved_on">Ruajtur më %1$s</string>
+    <string name="pl_tracks">Këngë: %1$d</string>
 </resources>

@@ -766,4 +766,5 @@
     <string name="pl_order_new">nyaste först</string>
     <string name="d_pl_order">Tryck för att ändra ordningen på sparade spellistor.</string>
     <string name="pl_saved_on">Sparad %1$s</string>
+    <string name="pl_tracks">Spår: %1$d</string>
 </resources>

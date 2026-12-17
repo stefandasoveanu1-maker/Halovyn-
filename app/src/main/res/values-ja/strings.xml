@@ -226,7 +226,7 @@
     <string name="list_save_failed">リストを保存できませんでした。スマートフォンの空き容量を増やして、もう一度お試しください。</string>
     <string name="brought">%1$dを追加</string>
     <string name="remain">残り上映時間</string>
-    <string name="plays">プレイ: %1$d</string>
+    <string name="plays">再生回数: %1$d</string>
     <string name="undo_clear">元に戻すクリア</string>
     <string name="intro">イントロをスキップ</string>
     <string name="detail">ビジュアライザーの詳細</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">新しい順</string>
     <string name="d_pl_order">保存したプレイリストの並び順を変更するにはタップします。</string>
     <string name="pl_saved_on">保存日: %1$s</string>
+    <string name="pl_tracks">曲数: %1$d</string>
 </resources>

@@ -226,7 +226,7 @@
     <string name="list_save_failed">Δεν ήταν δυνατή η αποθήκευση της λίστας. Ελευθερώστε χώρο στο τηλέφωνο και δοκιμάστε ξανά.</string>
     <string name="brought">Προστέθηκε %1$d</string>
     <string name="remain">Εμφάνιση χρόνου που απομένει</string>
-    <string name="plays">Παίζει: %1$d</string>
+    <string name="plays">Αναπαραγωγές: %1$d</string>
     <string name="undo_clear">Αναίρεση διαγραφής</string>
     <string name="intro">Παράλειψη εισαγωγής</string>
     <string name="detail">Λεπτομέρεια οπτικοποίησης</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">πρώτα οι νεότερες</string>
     <string name="d_pl_order">Πατήστε για να αλλάξετε τη σειρά των αποθηκευμένων λιστών.</string>
     <string name="pl_saved_on">Αποθηκεύτηκε στις %1$s</string>
+    <string name="pl_tracks">Κομμάτια: %1$d</string>
 </resources>

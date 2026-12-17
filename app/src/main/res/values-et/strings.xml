@@ -226,7 +226,7 @@
     <string name="list_save_failed">Loendit ei saanud salvestada. Vabastage telefonis ruumi ja proovige uuesti.</string>
     <string name="brought">Lisatud %1$d</string>
     <string name="remain">Näita jäänud aega</string>
-    <string name="plays">Mängud: %1$d</string>
+    <string name="plays">Esitusi: %1$d</string>
     <string name="undo_clear">Tühjenda</string>
     <string name="intro">Jäta sissejuhatus vahele</string>
     <string name="detail">Visualiseerija detail</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">uuemad eespool</string>
     <string name="d_pl_order">Puuduta, et muuta salvestatud esitusloendite järjekorda.</string>
     <string name="pl_saved_on">Salvestatud %1$s</string>
+    <string name="pl_tracks">Lugusid: %1$d</string>
 </resources>

@@ -226,7 +226,7 @@
     <string name="list_save_failed">Չհաջողվեց պահել ցանկը։ Ազատեք տեղ հեռախոսում և նորից փորձեք։</string>
     <string name="brought">Ավելացվեց %1$d</string>
     <string name="remain">Ցույց տալ մնացած ժամանակը</string>
-    <string name="plays">Խաղեր՝ %1$d</string>
+    <string name="plays">Նվագարկումներ՝ %1$d</string>
     <string name="undo_clear">Չեղարկել մաքրումը</string>
     <string name="intro">Բաց թողնել ներածությունը</string>
     <string name="detail">Վիզուալիզատորի մանրամասները</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">նորերը սկզբում</string>
     <string name="d_pl_order">Հպեք՝ պահված երգացանկերի հերթականությունը փոխելու համար։</string>
     <string name="pl_saved_on">Պահվել է՝ %1$s</string>
+    <string name="pl_tracks">Երգեր՝ %1$d</string>
 </resources>

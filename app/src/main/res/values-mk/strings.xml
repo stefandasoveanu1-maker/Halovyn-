@@ -226,7 +226,7 @@
     <string name="list_save_failed">Списокот не можеше да се зачува. Ослободете простор на телефонот и обидете се повторно.</string>
     <string name="brought">Додадено е %1$d</string>
     <string name="remain">Прикажи преостанатото време</string>
-    <string name="plays">Игра: %1$d</string>
+    <string name="plays">Репродукции: %1$d</string>
     <string name="undo_clear">Врати чисти</string>
     <string name="intro">Прескокнете го воведот</string>
     <string name="detail">Детали за визуелизатор</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">прво најновите</string>
     <string name="d_pl_order">Допрете за да го промените редоследот на зачуваните плејлисти.</string>
     <string name="pl_saved_on">Зачувано на %1$s</string>
+    <string name="pl_tracks">Песни: %1$d</string>
 </resources>

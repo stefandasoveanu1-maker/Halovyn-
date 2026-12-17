@@ -226,7 +226,7 @@
     <string name="list_save_failed">De lijst kan niet worden opgeslagen. Maak ruimte vrij op de telefoon en probeer het opnieuw.</string>
     <string name="brought">%1$d toegevoegd</string>
     <string name="remain">Laat de resterende tijd zien</string>
-    <string name="plays">Speelt: %1$d</string>
+    <string name="plays">Afgespeeld: %1$d</string>
     <string name="undo_clear">Maak het wissen ongedaan</string>
     <string name="intro">Intro overslaan</string>
     <string name="detail">Visualisatiedetail</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">nieuwste eerst</string>
     <string name="d_pl_order">Tik om de volgorde van opgeslagen afspeellijsten te wijzigen.</string>
     <string name="pl_saved_on">Opgeslagen op %1$s</string>
+    <string name="pl_tracks">Nummers: %1$d</string>
 </resources>

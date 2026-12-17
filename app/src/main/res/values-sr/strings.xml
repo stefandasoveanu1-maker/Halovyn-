@@ -226,7 +226,7 @@
     <string name="list_save_failed">Листа није могла да се сачува. Ослободите простор на телефону и покушајте поново.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Прикажи преостало време</string>
-    <string name="plays">Plays: %1$d</string>
+    <string name="plays">Репродукције: %1$d</string>
     <string name="undo_clear">Ундо цлеар</string>
     <string name="intro">Прескочи увод</string>
     <string name="detail">Детаљ визуелизатора</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">прво најновије</string>
     <string name="d_pl_order">Додирните да промените редослед сачуваних плејлиста.</string>
     <string name="pl_saved_on">Сачувано %1$s</string>
+    <string name="pl_tracks">Песме: %1$d</string>
 </resources>

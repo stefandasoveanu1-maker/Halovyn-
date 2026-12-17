@@ -226,7 +226,7 @@
     <string name="list_save_failed">Zoznam sa nepodarilo uložiť. Uvoľnite miesto v telefóne a skúste to znova.</string>
     <string name="brought">Pridané %1$d</string>
     <string name="remain">Zobraziť zostávajúci čas</string>
-    <string name="plays">Prehráva sa: %1$d</string>
+    <string name="plays">Prehrania: %1$d</string>
     <string name="undo_clear">Vrátiť späť vymazanie</string>
     <string name="intro">Preskočiť úvod</string>
     <string name="detail">Detail vizualizéra</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">najnovšie prvé</string>
     <string name="d_pl_order">Ťuknutím zmeníte poradie uložených playlistov.</string>
     <string name="pl_saved_on">Uložené %1$s</string>
+    <string name="pl_tracks">Skladby: %1$d</string>
 </resources>

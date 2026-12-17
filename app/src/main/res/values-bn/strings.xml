@@ -226,7 +226,7 @@
     <string name="list_save_failed">তালিকাটি সংরক্ষণ করা যায়নি। ফোনে জায়গা খালি করে আবার চেষ্টা করুন।</string>
     <string name="brought">%1$d যোগ করা হয়েছে</string>
     <string name="remain">বাকি সময় দেখান</string>
-    <string name="plays">নাটক: %1$d</string>
+    <string name="plays">চালানো হয়েছে: %1$d বার</string>
     <string name="undo_clear">সাফ পূর্বাবস্থায় ফেরান</string>
     <string name="intro">ভূমিকা এড়িয়ে যান</string>
     <string name="detail">ভিজ্যুয়ালাইজারের বিস্তারিত</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">নতুনগুলো আগে</string>
     <string name="d_pl_order">সংরক্ষিত প্লেলিস্টের ক্রম বদলাতে ট্যাপ করুন।</string>
     <string name="pl_saved_on">সংরক্ষিত: %1$s</string>
+    <string name="pl_tracks">গান: %1$d</string>
 </resources>

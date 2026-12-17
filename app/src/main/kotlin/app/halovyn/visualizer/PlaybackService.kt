@@ -3836,20 +3836,23 @@ class PlaybackService : Service() {
     }
     // Numele playlisturilor salvate, în ordinea aleasă (PlaylistOrder): după nume sau cele mai noi întâi,
     // după ora salvării ținută în fiecare playlist. Totul pe firul saveWork, ca citirea fișierului.
-    // Odată cu numele vine și ora salvării fiecăruia (0 = necunoscută, playlisturi din versiunile vechi),
-    // în aceeași ordine, pentru rândul „Salvat pe …” din lista de alegere.
-    fun playlistNames(order: Int, done: (Array<String>, LongArray) -> Unit) {
-        this.listWork(Pair(arrayOf<String>(), LongArray(0)), { read -> done(read.first, read.second) }, {
+    // Odată cu numele vin și ora salvării fiecăruia (0 = necunoscută, playlisturi din versiunile vechi) și
+    // numărul de piese, în aceeași ordine, pentru rândul „Salvat pe … · Piese: …” din lista de alegere.
+    fun playlistNames(order: Int, done: (Array<String>, LongArray, IntArray) -> Unit) {
+        this.listWork(Triple(arrayOf<String>(), LongArray(0), IntArray(0)), { read -> done(read.first, read.second, read.third) }, {
             var all: JSONObject = this.readLists()
             var found: ArrayList<String> = ArrayList<String>()
             var saved: ArrayList<Long> = ArrayList<Long>()
+            var counts: ArrayList<Int> = ArrayList<Int>()
             val keys = all.keys()
             while (keys.hasNext() && found.size < PlaylistCopy.MAX) {
                 var key: String = keys.next()
+                var one: JSONObject? = all.optJSONObject(key)
                 found.add(key)
-                saved.add(all.optJSONObject(key)?.optLong(PlaylistOrder.SAVED, 0L) ?: 0L)
+                saved.add(one?.optLong(PlaylistOrder.SAVED, 0L) ?: 0L)
+                counts.add(one?.optJSONArray("u")?.length() ?: 0)
             }
-            Pair(PlaylistOrder.sort(found, saved, order).toTypedArray(), PlaylistOrder.sortedTimes(found, saved, order))
+            Triple(PlaylistOrder.sort(found, saved, order).toTypedArray(), PlaylistOrder.sortedTimes(found, saved, order), PlaylistOrder.sortedCounts(found, saved, counts, order))
         })
     }
     // Câte piese încap într-un playlist: destul pentru o bibliotecă mare, dar cu 12 playlisturi pline

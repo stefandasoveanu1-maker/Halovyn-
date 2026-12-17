@@ -226,7 +226,7 @@
     <string name="list_save_failed">无法保存列表。请释放手机存储空间后重试。</string>
     <string name="brought">添加了%1$d</string>
     <string name="remain">显示剩余时间</string>
-    <string name="plays">扮演：%1$d</string>
+    <string name="plays">播放次数：%1$d</string>
     <string name="undo_clear">撤消清除</string>
     <string name="intro">跳过介绍</string>
     <string name="detail">展示台细节</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">最新的在前</string>
     <string name="d_pl_order">点按可更改已保存播放列表的顺序。</string>
     <string name="pl_saved_on">保存于 %1$s</string>
+    <string name="pl_tracks">曲目：%1$d</string>
 </resources>

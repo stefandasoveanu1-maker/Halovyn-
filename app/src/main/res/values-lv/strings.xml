@@ -226,7 +226,7 @@
     <string name="list_save_failed">Sarakstu neizdevās saglabāt. Atbrīvojiet vietu tālrunī un mēģiniet vēlreiz.</string>
     <string name="brought">Pievienots %1$d</string>
     <string name="remain">Rādīt atlikušo laiku</string>
-    <string name="plays">Spēlē: %1$d</string>
+    <string name="plays">Atskaņojumi: %1$d</string>
     <string name="undo_clear">Atsaukt notīrīt</string>
     <string name="intro">Izlaist ievadu</string>
     <string name="detail">Vizualizatora detaļa</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">jaunākie vispirms</string>
     <string name="d_pl_order">Pieskarieties, lai mainītu saglabāto sarakstu secību.</string>
     <string name="pl_saved_on">Saglabāts %1$s</string>
+    <string name="pl_tracks">Dziesmas: %1$d</string>
 </resources>

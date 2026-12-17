@@ -3585,7 +3585,7 @@ open class MainActivity : Activity() {
         // doar dacă activitatea mai e deschisă și pe aceeași pagină când vine rezultatul. Serviciul ține
         // fereastra doar slab (vezi weakSelf), ca o fereastră închisă să nu rămână în memorie.
         val self: java.lang.ref.WeakReference<MainActivity> = weakSelf()
-        player!!.playlistNames(playlistOrder(), { names, saved -> self.get()?.showPlaylists(mode, page, names, saved) })
+        player!!.playlistNames(playlistOrder(), { names, saved, counts -> self.get()?.showPlaylists(mode, page, names, saved, counts) })
     }
     private fun refreshPlaylists(mode: Int) {
         var page: String = if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else "menu:pldel"
@@ -3594,7 +3594,7 @@ open class MainActivity : Activity() {
         }
         pickPlaylist(mode)
     }
-    private fun showPlaylists(mode: Int, page: String, names: Array<String>, saved: LongArray) {
+    private fun showPlaylists(mode: Int, page: String, names: Array<String>, saved: LongArray, counts: IntArray) {
         if (isFinishing() || isDestroyed() || player == null || !page.equals(pageName())) {
             return
         }
@@ -3604,8 +3604,9 @@ open class MainActivity : Activity() {
         }
         var detail: Array<String?> = arrayOfNulls<String>(names.size)
         var hint: String = getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else if (mode == PL_ADD) R.string.d_pl_add_row else if (mode == PL_TRACK) R.string.d_pl_add_track else if (mode == PL_TRIM) R.string.d_pl_trim_row else R.string.d_pl_delete_row)
-        // Sub nume: data salvării (în limba aleasă în aplicație, de exemplu „Salvat pe 15 decembrie 2026”),
-        // apoi explicația rândului. Playlisturile din versiunile vechi nu au oră și arată doar explicația.
+        // Sub nume: data salvării (în limba aleasă în aplicație, de exemplu „Salvat pe 15 decembrie 2026”) și
+        // numărul de piese („Piese: 12”), apoi explicația rândului. Playlisturile din versiunile vechi nu au
+        // oră și arată doar numărul de piese.
         var day: java.text.DateFormat? = null
         try {
             day = java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG, getResources().getConfiguration().getLocales().get(0) ?: Locale.getDefault())
@@ -3620,7 +3621,15 @@ open class MainActivity : Activity() {
                 } catch (ignored: RuntimeException) {
                 }
             }
-            detail[i] = if (stamp == null) hint else stamp + "\n" + hint
+            var tracks: String? = null
+            if (i < counts.size) {
+                try {
+                    tracks = getString(R.string.pl_tracks, counts[i])
+                } catch (ignored: RuntimeException) {
+                }
+            }
+            var info: String? = if (stamp != null && tracks != null) stamp + " · " + tracks else stamp ?: tracks
+            detail[i] = if (info == null) hint else info + "\n" + hint
         }
         showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else if (mode == PL_ADD) R.string.pl_add_current else if (mode == PL_TRACK) R.string.pl_add_track else if (mode == PL_TRIM) R.string.pl_trim else R.string.pl_delete), names, detail, { which -> 
     var name = names[which]

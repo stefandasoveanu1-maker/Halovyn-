@@ -226,7 +226,7 @@
     <string name="list_save_failed">Sąrašo išsaugoti nepavyko. Atlaisvinkite vietos telefone ir bandykite dar kartą.</string>
     <string name="brought">Pridėta %1$d</string>
     <string name="remain">Rodyti likusį laiką</string>
-    <string name="plays">Groja: %1$d</string>
+    <string name="plays">Perklausos: %1$d</string>
     <string name="undo_clear">Anuliuoti išvalyti</string>
     <string name="intro">Praleisti įvadą</string>
     <string name="detail">Vizualizatoriaus detalė</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">naujausi pirmiau</string>
     <string name="d_pl_order">Palieskite, kad pakeistumėte išsaugotų grojaraščių tvarką.</string>
     <string name="pl_saved_on">Išsaugota %1$s</string>
+    <string name="pl_tracks">Kūriniai: %1$d</string>
 </resources>

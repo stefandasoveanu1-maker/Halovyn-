@@ -44,6 +44,19 @@ object PlaylistOrder {
         return out
     }
 
+    /**
+     * Numărul de piese al fiecărui playlist, în aceeași ordine ca [sort] (lipsă sau negativ = 0), pentru
+     * „Piese: …” lângă data salvării, din aceeași citire a fișierului.
+     */
+    @JvmStatic fun sortedCounts(names: List<String>, saved: List<Long>, counts: List<Int>, mode: Int): IntArray {
+        var order: List<Int> = rows(names, saved, mode)
+        var out: IntArray = IntArray(order.size)
+        for (i in order.indices) {
+            out[i] = Math.max(0, counts.getOrElse(order[i]) { 0 })
+        }
+        return out
+    }
+
     /** Pozițiile din [names] în ordinea cerută. */
     @JvmStatic fun rows(names: List<String>, saved: List<Long>, mode: Int): List<Int> {
         var rows: ArrayList<Int> = ArrayList<Int>(names.size)

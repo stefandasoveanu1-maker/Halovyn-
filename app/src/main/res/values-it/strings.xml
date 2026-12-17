@@ -226,7 +226,7 @@
     <string name="list_save_failed">Impossibile salvare l\'elenco. Libera spazio sul telefono e riprova.</string>
     <string name="brought">Aggiunto %1$d</string>
     <string name="remain">Mostra il tempo rimasto</string>
-    <string name="plays">Riproduce: %1$d</string>
+    <string name="plays">Riproduzioni: %1$d</string>
     <string name="undo_clear">Annulla Cancella</string>
     <string name="intro">Salta l\'introduzione</string>
     <string name="detail">Dettagli del visualizzatore</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">prima le più recenti</string>
     <string name="d_pl_order">Tocca per cambiare l\'ordine delle playlist salvate.</string>
     <string name="pl_saved_on">Salvata il %1$s</string>
+    <string name="pl_tracks">Brani: %1$d</string>
 </resources>

@@ -226,7 +226,7 @@
     <string name="list_save_failed">સૂચિ સાચવી શકાઈ નથી. ફોનમાં જગ્યા ખાલી કરો અને ફરી પ્રયાસ કરો.</string>
     <string name="brought">%1$d ઉમેર્યું</string>
     <string name="remain">બાકી સમય બતાવો</string>
-    <string name="plays">નાટકો: %1$d</string>
+    <string name="plays">વગાડ્યું: %1$d વાર</string>
     <string name="undo_clear">પૂર્વવત્ કરો સાફ કરો</string>
     <string name="intro">પ્રસ્તાવના છોડો</string>
     <string name="detail">વિઝ્યુલાઇઝર વિગતો</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">નવી પહેલા</string>
     <string name="d_pl_order">સાચવેલી પ્લેલિસ્ટનો ક્રમ બદલવા ટૅપ કરો.</string>
     <string name="pl_saved_on">સાચવ્યું: %1$s</string>
+    <string name="pl_tracks">ગીતો: %1$d</string>
 </resources>

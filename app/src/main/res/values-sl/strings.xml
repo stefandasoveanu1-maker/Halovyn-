@@ -226,7 +226,7 @@
     <string name="list_save_failed">Seznama ni bilo mogoče shraniti. Sprostite prostor v telefonu in poskusite znova.</string>
     <string name="brought">Dodan %1$d</string>
     <string name="remain">Pokaži preostali čas</string>
-    <string name="plays">Igra: %1$d</string>
+    <string name="plays">Predvajanja: %1$d</string>
     <string name="undo_clear">Razveljavi počisti</string>
     <string name="intro">Preskoči uvod</string>
     <string name="detail">Podrobnosti vizualizatorja</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">najnovejši najprej</string>
     <string name="d_pl_order">Tapnite, da spremenite vrstni red shranjenih seznamov.</string>
     <string name="pl_saved_on">Shranjeno %1$s</string>
+    <string name="pl_tracks">Skladbe: %1$d</string>
 </resources>

@@ -226,7 +226,7 @@
     <string name="list_save_failed">ಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಫೋನ್‌ನಲ್ಲಿ ಸ್ಥಳಾವಕಾಶ ಮುಕ್ತಗೊಳಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="brought">%1$d ಸೇರಿಸಲಾಗಿದೆ</string>
     <string name="remain">ಉಳಿದಿರುವ ಸಮಯವನ್ನು ತೋರಿಸು</string>
-    <string name="plays">ನಾಟಕಗಳು: %1$d</string>
+    <string name="plays">ಪ್ಲೇ ಆಗಿದ್ದು: %1$d ಬಾರಿ</string>
     <string name="undo_clear">ತೆರವುಗೊಳಿಸಿ ರದ್ದುಗೊಳಿಸಿ</string>
     <string name="intro">ಪರಿಚಯವನ್ನು ಬಿಟ್ಟುಬಿಡಿ</string>
     <string name="detail">ದೃಶ್ಯೀಕರಣದ ವಿವರ</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">ಹೊಸದು ಮೊದಲು</string>
     <string name="d_pl_order">ಉಳಿಸಿದ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳ ಕ್ರಮ ಬದಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="pl_saved_on">ಉಳಿಸಲಾಗಿದೆ: %1$s</string>
+    <string name="pl_tracks">ಹಾಡುಗಳು: %1$d</string>
 </resources>

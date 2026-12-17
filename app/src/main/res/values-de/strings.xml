@@ -226,7 +226,7 @@
     <string name="list_save_failed">Die Liste konnte nicht gespeichert werden. Gib Speicherplatz auf dem Telefon frei und versuche es erneut.</string>
     <string name="brought">%1$d hinzugefügt</string>
     <string name="remain">Verbleibende Zeit anzeigen</string>
-    <string name="plays">Spielt: %1$d</string>
+    <string name="plays">Wiedergaben: %1$d</string>
     <string name="undo_clear">Rückgängig machen</string>
     <string name="intro">Einführung überspringen</string>
     <string name="detail">Visualizer-Details</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">neueste zuerst</string>
     <string name="d_pl_order">Tippen, um die Reihenfolge der gespeicherten Playlists zu ändern.</string>
     <string name="pl_saved_on">Gespeichert am %1$s</string>
+    <string name="pl_tracks">Titel: %1$d</string>
 </resources>

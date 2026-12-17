@@ -226,7 +226,7 @@
     <string name="list_save_failed">Siyahı yadda saxlanılmadı. Telefonda yer boşaldın və yenidən cəhd edin.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Qalan vaxtı göstərin</string>
-    <string name="plays">Plays: %1$d</string>
+    <string name="plays">Dinlənmə: %1$d</string>
     <string name="undo_clear">Təmizləməni ləğv edin</string>
     <string name="intro">Girişi keçin</string>
     <string name="detail">Vizualizator detalı</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">ən yenilər əvvəl</string>
     <string name="d_pl_order">Saxlanmış pleylistlərin sırasını dəyişmək üçün toxunun.</string>
     <string name="pl_saved_on">Saxlanılıb: %1$s</string>
+    <string name="pl_tracks">Treklər: %1$d</string>
 </resources>

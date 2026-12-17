@@ -226,7 +226,7 @@
     <string name="list_save_failed">Daftar tidak dapat disimpan. Kosongkan ruang di ponsel dan coba lagi.</string>
     <string name="brought">Menambahkan %1$d</string>
     <string name="remain">Tunjukkan waktu yang tersisa</string>
-    <string name="plays">Dimainkan: %1$d</string>
+    <string name="plays">Diputar: %1$d kali</string>
     <string name="undo_clear">Batalkan dengan jelas</string>
     <string name="intro">Lewati intro</string>
     <string name="detail">Detail visualisasi</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">terbaru dulu</string>
     <string name="d_pl_order">Ketuk untuk mengubah urutan playlist yang disimpan.</string>
     <string name="pl_saved_on">Disimpan pada %1$s</string>
+    <string name="pl_tracks">Lagu: %1$d</string>
 </resources>

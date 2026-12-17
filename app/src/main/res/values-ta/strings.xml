@@ -226,7 +226,7 @@
     <string name="list_save_failed">பட்டியலைச் சேமிக்க முடியவில்லை. மொபைலில் இடத்தைக் காலியாக்கி மீண்டும் முயலவும்.</string>
     <string name="brought">%1$d சேர்க்கப்பட்டது</string>
     <string name="remain">மீதமுள்ள நேரத்தைக் காட்டு</string>
-    <string name="plays">நாடகங்கள்: %1$d</string>
+    <string name="plays">இயக்கியது: %1$d முறை</string>
     <string name="undo_clear">தெளிவாக செயல்தவிர்</string>
     <string name="intro">அறிமுகத்தைத் தவிர்க்கவும்</string>
     <string name="detail">விஷுவலைசர் விவரம்</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">புதியவை முதலில்</string>
     <string name="d_pl_order">சேமித்த பிளேலிஸ்ட்களின் வரிசையை மாற்ற தட்டவும்.</string>
     <string name="pl_saved_on">சேமித்தது: %1$s</string>
+    <string name="pl_tracks">பாடல்கள்: %1$d</string>
 </resources>

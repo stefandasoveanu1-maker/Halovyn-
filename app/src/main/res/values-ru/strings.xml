@@ -226,7 +226,7 @@
     <string name="list_save_failed">Не удалось сохранить список. Освободите место на телефоне и попробуйте снова.</string>
     <string name="brought">Добавлен %1$d</string>
     <string name="remain">Показать оставшееся время</string>
-    <string name="plays">Играет: %1$d</string>
+    <string name="plays">Прослушивания: %1$d</string>
     <string name="undo_clear">Отменить очистку</string>
     <string name="intro">Пропустить вступление</string>
     <string name="detail">Деталь визуализатора</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">сначала новые</string>
     <string name="d_pl_order">Нажмите, чтобы изменить порядок сохранённых плейлистов.</string>
     <string name="pl_saved_on">Сохранён %1$s</string>
+    <string name="pl_tracks">Треки: %1$d</string>
 </resources>

@@ -226,7 +226,7 @@
     <string name="list_save_failed">Roʻyxatni saqlab boʻlmadi. Telefonda joy boʻshating va qaytadan urinib koʻring.</string>
     <string name="brought">%1$d qo\'shildi</string>
     <string name="remain">Qolgan vaqtni ko\'rsatish</string>
-    <string name="plays">Plays: %1$d</string>
+    <string name="plays">Tinglangan: %1$d</string>
     <string name="undo_clear">Tozalashni bekor qilish</string>
     <string name="intro">Kirishni oʻtkazib yuborish</string>
     <string name="detail">Vizualizator tafsilotlari</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">avval yangilari</string>
     <string name="d_pl_order">Saqlangan pleylistlar tartibini o\'zgartirish uchun bosing.</string>
     <string name="pl_saved_on">Saqlangan: %1$s</string>
+    <string name="pl_tracks">Treklar: %1$d</string>
 </resources>

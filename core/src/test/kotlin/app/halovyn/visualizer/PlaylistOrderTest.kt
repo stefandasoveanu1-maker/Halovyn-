@@ -25,6 +25,9 @@ object PlaylistOrderTest {
         check(PlaylistOrder.sortedTimes(names, saved, PlaylistOrder.BY_NAME).toList() == listOf(9L, 3L, 5L, 1L), "orele urmează ordinea după nume")
         check(PlaylistOrder.sortedTimes(names, saved, PlaylistOrder.NEWEST).toList() == listOf(9L, 5L, 3L, 1L), "orele urmează cele mai noi întâi")
         check(PlaylistOrder.sortedTimes(listOf("a", "b"), listOf(-3L), PlaylistOrder.BY_NAME).toList() == listOf(0L, 0L), "ore lipsă sau negative = necunoscute")
+        check(PlaylistOrder.sortedCounts(names, saved, listOf(4, 0, 7, 2), PlaylistOrder.BY_NAME).toList() == listOf(7, 2, 4, 0), "numărul de piese urmează ordinea după nume")
+        check(PlaylistOrder.sortedCounts(names, saved, listOf(4, 0, 7, 2), PlaylistOrder.NEWEST).toList() == listOf(7, 4, 2, 0), "numărul de piese urmează cele mai noi întâi")
+        check(PlaylistOrder.sortedCounts(listOf("a", "b"), listOf(1L, 2L), listOf(-5), PlaylistOrder.BY_NAME).toList() == listOf(0, 0), "numere lipsă sau negative = 0")
         if (failures.isNotEmpty()) {
             throw AssertionError(failures.joinToString("\n"))
         }

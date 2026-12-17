@@ -226,7 +226,7 @@
     <string name="list_save_failed">Ekki tókst að vista listann. Losaðu pláss í símanum og reyndu aftur.</string>
     <string name="brought">Bætt við %1$d</string>
     <string name="remain">Sýna tími eftir</string>
-    <string name="plays">Leikrit: %1$d</string>
+    <string name="plays">Spilanir: %1$d</string>
     <string name="undo_clear">Afturkalla hreinsa</string>
     <string name="intro">Slepptu inngangi</string>
     <string name="detail">Smáatriði sjónrænnar</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">nýjustu fyrst</string>
     <string name="d_pl_order">Ýttu til að breyta röð vistaðra spilunarlista.</string>
     <string name="pl_saved_on">Vistað %1$s</string>
+    <string name="pl_tracks">Lög: %1$d</string>
 </resources>

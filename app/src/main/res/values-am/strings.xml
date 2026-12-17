@@ -226,7 +226,7 @@
     <string name="list_save_failed">ዝርዝሩ ሊቀመጥ አልቻለም። በስልኩ ላይ ቦታ ያስለቅቁና እንደገና ይሞክሩ።</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">የቀረውን ጊዜ አሳይ</string>
-    <string name="plays">ተውኔቶች: %1$d</string>
+    <string name="plays">የተጫወተ ብዛት: %1$d</string>
     <string name="undo_clear">ግልጽ ቀልብስ</string>
     <string name="intro">መግቢያን ዝለል</string>
     <string name="detail">የእይታ ማሳያ ዝርዝር</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">አዲሶቹ መጀመሪያ</string>
     <string name="d_pl_order">የተቀመጡ የአጫዋች ዝርዝሮች ቅደም ተከተል ለመቀየር መታ ያድርጉ።</string>
     <string name="pl_saved_on">የተቀመጠው %1$s</string>
+    <string name="pl_tracks">ትራኮች: %1$d</string>
 </resources>

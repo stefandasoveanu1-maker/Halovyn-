@@ -226,7 +226,7 @@
     <string name="list_save_failed">ບໍ່ສາມາດບັນທຶກລາຍການໄດ້. ກະລຸນາເພີ່ມພື້ນທີ່ຫວ່າງໃນໂທລະສັບ ແລ້ວລອງໃໝ່.</string>
     <string name="brought">ເພີ່ມ %1$d</string>
     <string name="remain">ເຫຼືອເວລາສະແດງ</string>
-    <string name="plays">ຫຼິ້ນ: %1$d</string>
+    <string name="plays">ຈຳນວນເທື່ອທີ່ຫຼິ້ນ: %1$d</string>
     <string name="undo_clear">ຍົກເລີກຈະແຈ້ງ</string>
     <string name="intro">ຂ້າມການແນະນຳ</string>
     <string name="detail">ລາຍລະອຽດ Visualizer</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">ໃໝ່ສຸດກ່ອນ</string>
     <string name="d_pl_order">ແຕະເພື່ອປ່ຽນລຳດັບລາຍການຫຼິ້ນທີ່ບັນທຶກໄວ້.</string>
     <string name="pl_saved_on">ບັນທຶກເມື່ອ %1$s</string>
+    <string name="pl_tracks">ເພງ: %1$d</string>
 </resources>

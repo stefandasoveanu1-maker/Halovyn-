@@ -226,7 +226,7 @@
     <string name="list_save_failed">ਸੂਚੀ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਫ਼ੋਨ ਵਿੱਚ ਥਾਂ ਖਾਲੀ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="brought">%1$d ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ</string>
     <string name="remain">ਬਾਕੀ ਸਮਾਂ ਦਿਖਾਓ</string>
-    <string name="plays">ਪਲੇਸ: %1$d</string>
+    <string name="plays">ਚਲਾਇਆ: %1$d ਵਾਰ</string>
     <string name="undo_clear">ਅਣਕੀਤਾ ਕਰੋ</string>
     <string name="intro">ਜਾਣ-ਪਛਾਣ ਛੱਡੋ</string>
     <string name="detail">ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ ਵੇਰਵੇ</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">ਨਵੀਆਂ ਪਹਿਲਾਂ</string>
     <string name="d_pl_order">ਰੱਖਿਅਤ ਪਲੇਲਿਸਟਾਂ ਦਾ ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
     <string name="pl_saved_on">ਸੁਰੱਖਿਅਤ ਕੀਤੀ: %1$s</string>
+    <string name="pl_tracks">ਗੀਤ: %1$d</string>
 </resources>

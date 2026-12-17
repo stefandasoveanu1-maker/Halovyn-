@@ -226,7 +226,7 @@
     <string name="list_save_failed">לא ניתן היה לשמור את הרשימה. פנו מקום בטלפון ונסו שוב.</string>
     <string name="brought">נוסף %1$d</string>
     <string name="remain">הצג את הזמן שנותר</string>
-    <string name="plays">משחק: %1$d</string>
+    <string name="plays">השמעות: %1$d</string>
     <string name="undo_clear">בטל נקה</string>
     <string name="intro">דלג על הקדמה</string>
     <string name="detail">פירוט של Visualizer</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">החדשות קודם</string>
     <string name="d_pl_order">הקש כדי לשנות את סדר רשימות ההשמעה השמורות.</string>
     <string name="pl_saved_on">נשמר ב-%1$s</string>
+    <string name="pl_tracks">שירים: %1$d</string>
 </resources>

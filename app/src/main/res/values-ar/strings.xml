@@ -226,7 +226,7 @@
     <string name="list_save_failed">تعذّر حفظ القائمة. حرّر مساحة على الهاتف وحاول مرة أخرى.</string>
     <string name="brought">تمت إضافة %1$d</string>
     <string name="remain">عرض الوقت المتبقي</string>
-    <string name="plays">المسرحيات: %1$d</string>
+    <string name="plays">مرات التشغيل: %1$d</string>
     <string name="undo_clear">تراجع عن الوضوح</string>
     <string name="intro">تخطي المقدمة</string>
     <string name="detail">تفاصيل متخيل</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">الأحدث أولاً</string>
     <string name="d_pl_order">انقر لتغيير ترتيب ظهور قوائم التشغيل المحفوظة.</string>
     <string name="pl_saved_on">حُفظت في %1$s</string>
+    <string name="pl_tracks">المقاطع: %1$d</string>
 </resources>

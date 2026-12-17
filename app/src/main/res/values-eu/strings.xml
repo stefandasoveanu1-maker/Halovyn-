@@ -226,7 +226,7 @@
     <string name="list_save_failed">Ezin izan da zerrenda gorde. Egin lekua telefonoan eta saiatu berriro.</string>
     <string name="brought">%1$d gehitu da</string>
     <string name="remain">Erakutsi geratzen den denbora</string>
-    <string name="plays">Antzezlanak: %1$d</string>
+    <string name="plays">Erreprodukzioak: %1$d</string>
     <string name="undo_clear">Desegin garbitu</string>
     <string name="intro">Saltatu sarrera</string>
     <string name="detail">Bistaratzailearen xehetasuna</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">berrienak lehenengo</string>
     <string name="d_pl_order">Sakatu gordetako zerrenden ordena aldatzeko.</string>
     <string name="pl_saved_on">Gordeta: %1$s</string>
+    <string name="pl_tracks">Abestiak: %1$d</string>
 </resources>

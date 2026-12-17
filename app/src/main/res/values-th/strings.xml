@@ -226,7 +226,7 @@
     <string name="list_save_failed">ไม่สามารถบันทึกรายการได้ โปรดเพิ่มพื้นที่ว่างในโทรศัพท์แล้วลองอีกครั้ง</string>
     <string name="brought">เพิ่ม %1$d แล้ว</string>
     <string name="remain">เหลือเวลาแสดง.</string>
-    <string name="plays">เล่น: %1$d</string>
+    <string name="plays">จำนวนครั้งที่เล่น: %1$d</string>
     <string name="undo_clear">ยกเลิกการล้าง</string>
     <string name="intro">ข้ามบทนำ</string>
     <string name="detail">รายละเอียดวิชวลไลเซอร์</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">ใหม่สุดก่อน</string>
     <string name="d_pl_order">แตะเพื่อเปลี่ยนลำดับเพลย์ลิสต์ที่บันทึกไว้</string>
     <string name="pl_saved_on">บันทึกเมื่อ %1$s</string>
+    <string name="pl_tracks">เพลง: %1$d</string>
 </resources>

@@ -766,4 +766,5 @@
     <string name="pl_order_new">prvo najnovije</string>
     <string name="d_pl_order">Dodirnite da promijenite redoslijed sačuvanih plejlista.</string>
     <string name="pl_saved_on">Sačuvano %1$s</string>
+    <string name="pl_tracks">Pjesme: %1$d</string>
 </resources>

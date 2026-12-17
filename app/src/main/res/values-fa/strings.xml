@@ -226,7 +226,7 @@
     <string name="list_save_failed">فهرست ذخیره نشد. در تلفن فضا آزاد کنید و دوباره امتحان کنید.</string>
     <string name="brought">%1$d اضافه شد</string>
     <string name="remain">نمایش زمان باقی مانده</string>
-    <string name="plays">پخش: %1$d</string>
+    <string name="plays">دفعات پخش: %1$d</string>
     <string name="undo_clear">لغو پاک کردن</string>
     <string name="intro">رد شدن از مقدمه</string>
     <string name="detail">جزئیات ویژوالایزر</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">جدیدترین‌ها اول</string>
     <string name="d_pl_order">برای تغییر ترتیب فهرست‌های پخش ذخیره‌شده ضربه بزنید.</string>
     <string name="pl_saved_on">ذخیره‌شده در %1$s</string>
+    <string name="pl_tracks">آهنگ‌ها: %1$d</string>
 </resources>

@@ -7,7 +7,7 @@ Ce s-a unit în main se scoate; ideile noi se adaugă la sfârșit. Fără recla
 servicii de internet sau permisiuni sensibile noi.
 
 ## În lucru
-- Data salvării sub numele fiecărui playlist în listele de alegere (PR pe codul 97).
+- Numărul de piese lângă data salvării în listele de alegere a playlisturilor (PR pe codul 97).
 
 ## De făcut
 - Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
@@ -28,5 +28,5 @@ servicii de internet sau permisiuni sensibile noi.
 - Anularea în mai mulți pași a scoaterilor dintr-un playlist (ultimele 3–5 piese scoase, doar în memorie).
 - Butonul „Scurtături de tastatură” să apară doar când e conectată o tastatură fizică (urmărind schimbarea configurației keyboard).
 - Scurtături de tastatură pentru Coadă („/” sau Ctrl+F deschide căutarea, Ctrl+L deschide Lista).
-- Numărul de piese lângă data salvării în lista de playlisturi („12 piese”, cu forme de plural în toate limbile).
 - Căutare după nume în lista de playlisturi când sunt multe (filtru deasupra listei).
+- Durata totală a fiecărui playlist salvat lângă numărul de piese (din duratele ținute deja în cache, fără citiri noi).

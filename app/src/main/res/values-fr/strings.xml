@@ -226,7 +226,7 @@
     <string name="list_save_failed">Impossible d\'enregistrer la liste. Libérez de l\'espace sur le téléphone et réessayez.</string>
     <string name="brought">%1$d ajouté</string>
     <string name="remain">Afficher le temps restant</string>
-    <string name="plays">Lectures : %1$d</string>
+    <string name="plays">Lectures : %1$d</string>
     <string name="undo_clear">Annuler l\'effacement</string>
     <string name="intro">Passer l\'introduction</string>
     <string name="detail">Détail du visualiseur</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">plus récentes d\'abord</string>
     <string name="d_pl_order">Touchez pour changer l\'ordre des playlists enregistrées.</string>
     <string name="pl_saved_on">Enregistrée le %1$s</string>
+    <string name="pl_tracks">Titres : %1$d</string>
 </resources>

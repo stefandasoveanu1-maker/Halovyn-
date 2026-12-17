@@ -226,7 +226,7 @@
     <string name="list_save_failed">Không thể lưu danh sách. Hãy giải phóng dung lượng trên điện thoại và thử lại.</string>
     <string name="brought">Đã thêm %1$d</string>
     <string name="remain">Hiển thị thời gian còn lại</string>
-    <string name="plays">Lượt chơi: %1$d</string>
+    <string name="plays">Lượt phát: %1$d</string>
     <string name="undo_clear">Hoàn tác xóa</string>
     <string name="intro">Bỏ qua phần giới thiệu</string>
     <string name="detail">Chi tiết trực quan</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">mới nhất trước</string>
     <string name="d_pl_order">Chạm để đổi thứ tự các danh sách phát đã lưu.</string>
     <string name="pl_saved_on">Đã lưu ngày %1$s</string>
+    <string name="pl_tracks">Bài hát: %1$d</string>
 </resources>

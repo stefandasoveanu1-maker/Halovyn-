@@ -226,7 +226,7 @@
     <string name="list_save_failed">सूची सहेजी नहीं जा सकी। फ़ोन में जगह खाली करें और फिर से कोशिश करें।</string>
     <string name="brought">%1$d जोड़ा गया</string>
     <string name="remain">दिखाएँ समय शेष है</string>
-    <string name="plays">नाटक: %1$d</string>
+    <string name="plays">बजाया गया: %1$d बार</string>
     <string name="undo_clear">साफ़ पूर्ववत करें</string>
     <string name="intro">परिचय छोड़ें</string>
     <string name="detail">विज़ुअलाइज़र विवरण</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">नई पहले</string>
     <string name="d_pl_order">सहेजी गई प्लेलिस्ट का क्रम बदलने के लिए टैप करें।</string>
     <string name="pl_saved_on">सहेजा गया: %1$s</string>
+    <string name="pl_tracks">गाने: %1$d</string>
 </resources>

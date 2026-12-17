@@ -226,7 +226,7 @@
     <string name="list_save_failed">Non se puido gardar a lista. Libera espazo no teléfono e téntao de novo.</string>
     <string name="brought">Engadiuse %1$d</string>
     <string name="remain">Mostra o tempo restante</string>
-    <string name="plays">Xoga: %1$d</string>
+    <string name="plays">Reproducións: %1$d</string>
     <string name="undo_clear">Desfacer borrar</string>
     <string name="intro">Saltar a introdución</string>
     <string name="detail">Detalle do visualizador</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">as máis novas primeiro</string>
     <string name="d_pl_order">Toca para cambiar a orde das listas gardadas.</string>
     <string name="pl_saved_on">Gardada o %1$s</string>
+    <string name="pl_tracks">Cancións: %1$d</string>
 </resources>

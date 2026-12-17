@@ -226,7 +226,7 @@
     <string name="list_save_failed">No se pudo guardar la lista. Libera espacio en el teléfono e inténtalo de nuevo.</string>
     <string name="brought">Añadido %1$d</string>
     <string name="remain">Mostrar tiempo restante</string>
-    <string name="plays">Reproduce: %1$d</string>
+    <string name="plays">Reproducciones: %1$d</string>
     <string name="undo_clear">Deshacer borrar</string>
     <string name="intro">Saltar introducción</string>
     <string name="detail">Detalle del visualizador</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">más recientes primero</string>
     <string name="d_pl_order">Toca para cambiar el orden de las listas guardadas.</string>
     <string name="pl_saved_on">Guardada el %1$s</string>
+    <string name="pl_tracks">Canciones: %1$d</string>
 </resources>

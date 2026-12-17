@@ -226,7 +226,7 @@
     <string name="list_save_failed">Не ўдалося захаваць спіс. Вызваліце месца на тэлефоне і паспрабуйце зноў.</string>
     <string name="brought">Дададзены %1$d</string>
     <string name="remain">Паказаць час, які застаўся</string>
-    <string name="plays">П\'есы: %1$d</string>
+    <string name="plays">Прайграванні: %1$d</string>
     <string name="undo_clear">Адмяніць ачыстку</string>
     <string name="intro">Прапусціць уступ</string>
     <string name="detail">Дэталь візуалізатар</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">спачатку новыя</string>
     <string name="d_pl_order">Націсніце, каб змяніць парадак захаваных плэйлістоў.</string>
     <string name="pl_saved_on">Захавана %1$s</string>
+    <string name="pl_tracks">Трэкі: %1$d</string>
 </resources>

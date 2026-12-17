@@ -226,7 +226,7 @@
     <string name="list_save_failed">Nie udało się zapisać listy. Zwolnij miejsce w telefonie i spróbuj ponownie.</string>
     <string name="brought">Dodano %1$d</string>
     <string name="remain">Pokaż pozostały czas</string>
-    <string name="plays">Odtwarza: %1$d</string>
+    <string name="plays">Odtworzenia: %1$d</string>
     <string name="undo_clear">Cofnij wyczyść</string>
     <string name="intro">Pomiń wprowadzenie</string>
     <string name="detail">Szczegóły wizualizatora</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">najnowsze najpierw</string>
     <string name="d_pl_order">Dotknij, aby zmienić kolejność zapisanych playlist.</string>
     <string name="pl_saved_on">Zapisano %1$s</string>
+    <string name="pl_tracks">Utwory: %1$d</string>
 </resources>

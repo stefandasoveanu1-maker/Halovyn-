@@ -226,7 +226,7 @@
     <string name="list_save_failed">Listen kunne ikke lagres. Frigjør plass på telefonen og prøv igjen.</string>
     <string name="brought">Lagt til %1$d</string>
     <string name="remain">Vis tid igjen</string>
-    <string name="plays">Spiller: %1$d</string>
+    <string name="plays">Avspillinger: %1$d</string>
     <string name="undo_clear">Angre slett</string>
     <string name="intro">Hopp over introen</string>
     <string name="detail">Visualizer detalj</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">nyeste først</string>
     <string name="d_pl_order">Trykk for å endre rekkefølgen på lagrede spillelister.</string>
     <string name="pl_saved_on">Lagret %1$s</string>
+    <string name="pl_tracks">Spor: %1$d</string>
 </resources>

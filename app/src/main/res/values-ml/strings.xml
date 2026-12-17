@@ -226,7 +226,7 @@
     <string name="list_save_failed">ലിസ്റ്റ് സംരക്ഷിക്കാനായില്ല. ഫോണിൽ ഇടം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="brought">%1$d ചേർത്തു</string>
     <string name="remain">ശേഷിക്കുന്ന സമയം കാണിക്കുക</string>
-    <string name="plays">നാടകങ്ങൾ: %1$d</string>
+    <string name="plays">പ്ലേ ചെയ്തത്: %1$d തവണ</string>
     <string name="undo_clear">മായ്ക്കുക പഴയപടിയാക്കുക</string>
     <string name="intro">ആമുഖം ഒഴിവാക്കുക</string>
     <string name="detail">വിഷ്വലൈസർ വിശദാംശങ്ങൾ</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">പുതിയവ ആദ്യം</string>
     <string name="d_pl_order">സംരക്ഷിച്ച പ്ലേലിസ്റ്റുകളുടെ ക്രമം മാറ്റാൻ ടാപ്പ് ചെയ്യുക.</string>
     <string name="pl_saved_on">സംരക്ഷിച്ചത്: %1$s</string>
+    <string name="pl_tracks">പാട്ടുകൾ: %1$d</string>
 </resources>

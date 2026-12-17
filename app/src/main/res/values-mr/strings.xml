@@ -226,7 +226,7 @@
     <string name="list_save_failed">सूची जतन करता आली नाही. फोनवरील जागा मोकळी करा आणि पुन्हा प्रयत्न करा.</string>
     <string name="brought">%1$d जोडले</string>
     <string name="remain">बाकी वेळ दाखवा</string>
-    <string name="plays">नाटके: %1$d</string>
+    <string name="plays">वाजवले: %1$d वेळा</string>
     <string name="undo_clear">पूर्ववत करा साफ करा</string>
     <string name="intro">परिचय वगळा</string>
     <string name="detail">व्हिज्युअलायझर तपशील</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">नवीन आधी</string>
     <string name="d_pl_order">जतन केलेल्या प्लेलिस्टचा क्रम बदलण्यासाठी टॅप करा.</string>
     <string name="pl_saved_on">जतन केले: %1$s</string>
+    <string name="pl_tracks">गाणी: %1$d</string>
 </resources>

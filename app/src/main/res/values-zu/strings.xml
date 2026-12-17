@@ -226,7 +226,7 @@
     <string name="list_save_failed">Uhlu alukwazanga ukulondolozwa. Khulula isikhala efonini bese uzama futhi.</string>
     <string name="brought">Kwengezwe i-%1$d</string>
     <string name="remain">Bonisa isikhathi esisele</string>
-    <string name="plays">Plays: %1$d</string>
+    <string name="plays">Kudlalwe: %1$d</string>
     <string name="undo_clear">Hlehlisa kucace</string>
     <string name="intro">Yeqa isingeniso</string>
     <string name="detail">Imininingwane ye-Visualizer</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">okusha kuqala</string>
     <string name="d_pl_order">Thepha ukuze ushintshe ukulandelana kohlu olulondoloziwe.</string>
     <string name="pl_saved_on">Kulondolozwe ngo-%1$s</string>
+    <string name="pl_tracks">Amathrekhi: %1$d</string>
 </resources>

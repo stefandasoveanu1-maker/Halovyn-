@@ -226,7 +226,7 @@
     <string name="list_save_failed">Тізімді сақтау мүмкін болмады. Телефонда орын босатып, қайталап көріңіз.</string>
     <string name="brought">Added %1$d</string>
     <string name="remain">Қалған уақытты көрсетіңіз</string>
-    <string name="plays">Plays: %1$d</string>
+    <string name="plays">Ойнатулар: %1$d</string>
     <string name="undo_clear">Жоюды болдырмау</string>
     <string name="intro">Кіріспеді өткізіп жіберу</string>
     <string name="detail">Визуализатор мәліметтері</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">алдымен жаңалары</string>
     <string name="d_pl_order">Сақталған тізімдердің ретін өзгерту үшін түртіңіз.</string>
     <string name="pl_saved_on">Сақталған күні: %1$s</string>
+    <string name="pl_tracks">Тректер: %1$d</string>
 </resources>

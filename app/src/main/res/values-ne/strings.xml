@@ -226,7 +226,7 @@
     <string name="list_save_failed">सूची सुरक्षित गर्न सकिएन। फोनमा ठाउँ खाली गर्नुहोस् र फेरि प्रयास गर्नुहोस्।</string>
     <string name="brought">%1$d थप्नुभयो</string>
     <string name="remain">बाँकी समय देखाउनुहोस्</string>
-    <string name="plays">प्लेहरू: %1$d</string>
+    <string name="plays">बजाइएको: %1$d पटक</string>
     <string name="undo_clear">अन्डू खाली गर्नुहोस्</string>
     <string name="intro">परिचय छोड्नुहोस्</string>
     <string name="detail">भिजुअलाइजर विवरण</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">नयाँ पहिले</string>
     <string name="d_pl_order">सुरक्षित प्लेलिस्टको क्रम बदल्न ट्याप गर्नुहोस्।</string>
     <string name="pl_saved_on">सुरक्षित गरिएको: %1$s</string>
+    <string name="pl_tracks">गीतहरू: %1$d</string>
 </resources>

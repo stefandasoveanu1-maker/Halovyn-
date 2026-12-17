@@ -226,7 +226,7 @@
     <string name="list_save_failed">Hindi ma-save ang listahan. Magbakante ng espasyo sa telepono at subukang muli.</string>
     <string name="brought">Idinagdag ang %1$d</string>
     <string name="remain">Ipakita ang natitirang oras</string>
-    <string name="plays">Mga laro: %1$d</string>
+    <string name="plays">Mga pagpapatugtog: %1$d</string>
     <string name="undo_clear">I-undo ang malinaw</string>
     <string name="intro">Laktawan ang intro</string>
     <string name="detail">Detalye ng visualizer</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">pinakabago muna</string>
     <string name="d_pl_order">I-tap para baguhin ang ayos ng mga naka-save na playlist.</string>
     <string name="pl_saved_on">Na-save noong %1$s</string>
+    <string name="pl_tracks">Mga kanta: %1$d</string>
 </resources>

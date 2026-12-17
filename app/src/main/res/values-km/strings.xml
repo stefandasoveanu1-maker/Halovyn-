@@ -226,7 +226,7 @@
     <string name="list_save_failed">មិនអាចរក្សាទុកបញ្ជីបានទេ។ សូមបង្កើតទំហំទំនេរនៅលើទូរសព្ទ ហើយព្យាយាមម្ដងទៀត។</string>
     <string name="brought">បានបន្ថែម %1$d</string>
     <string name="remain">បង្ហាញពេលវេលាដែលនៅសល់</string>
-    <string name="plays">ចាក់៖ %1$d</string>
+    <string name="plays">ចំនួនដងចាក់៖ %1$d</string>
     <string name="undo_clear">មិនធ្វើវិញច្បាស់</string>
     <string name="intro">រំលងការណែនាំ</string>
     <string name="detail">ព័ត៌មានលម្អិតនៃអ្នកមើលឃើញ</string>
@@ -766,4 +766,5 @@
     <string name="pl_order_new">ថ្មីបំផុតមុន</string>
     <string name="d_pl_order">ចុចដើម្បីប្ដូរលំដាប់បញ្ជីចាក់ដែលបានរក្សាទុក។</string>
     <string name="pl_saved_on">បានរក្សាទុក៖ %1$s</string>
+    <string name="pl_tracks">បទ៖ %1$d</string>
 </resources>

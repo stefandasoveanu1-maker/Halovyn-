@@ -15,7 +15,6 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-PROBLEME = "https://github.com/stefandasoveanu1-maker/Halovyn-/issues"
 ACTUALIZAT = "2026-12-18"
 
 # Paginile: cheie -> (cale ro, cale en)
@@ -38,7 +37,7 @@ T = {
         "subsol_pagini": "Pagini",
         "subsol_contact": "Contact",
         "descarca": "Descarcă din Google Play",
-        "problema": "Raportează o problemă",
+        "problema": "Scrie-ne prin Google Play",
         "cuprins": "Cuprins",
         "icona": "Iconița Halovyn",
     },
@@ -53,7 +52,7 @@ T = {
         "subsol_pagini": "Pages",
         "subsol_contact": "Contact",
         "descarca": "Get it on Google Play",
-        "problema": "Report a problem",
+        "problema": "Contact us via Google Play",
         "cuprins": "Contents",
         "icona": "Halovyn icon",
     },
@@ -347,7 +346,7 @@ def subsol(limba, pagina):
     return (f'<footer class="bottom">\n  <div class="wrap">\n'
             f'    <div><strong>{t["subsol_titlu"]}</strong><br>{t["subsol_text"]}</div>\n'
             f'    <nav aria-label="{t["subsol_pagini"]}"><ul class="foot-list">{pag}</ul></nav>\n'
-            f'    <nav aria-label="{t["subsol_contact"]}"><ul class="foot-list"><li><a href="{PLAY}">Google Play</a></li><li><a href="{PROBLEME}">{t["problema"]}</a></li></ul></nav>\n'
+            f'    <nav aria-label="{t["subsol_contact"]}"><ul class="foot-list"><li><a href="{PLAY}">Google Play</a></li><li><a href="{rel(pagina, cale("ajutor", limba))}#contact">{t["subsol_contact"]}</a></li></ul></nav>\n'
             f'  </div>\n</footer>\n')
 
 
@@ -485,9 +484,9 @@ def corp_ajutor(limba):
              "Short answers to the most common questions. If you can't find what you need, write to us.")
     h_faq = "Întrebări frecvente" if limba == "ro" else "Frequently asked questions"
     h_contact = "Nu ai găsit răspunsul?" if limba == "ro" else "Didn't find the answer?"
-    t_contact = ("Deschide un subiect nou pe pagina de probleme a proiectului. Spune modelul telefonului, versiunea de Android și ce s-a întâmplat."
+    t_contact = ("Deschide Halovyn în Google Play, derulează la „Asistență pentru aplicație” și scrie-ne pe e-mailul dezvoltatorului. Spune modelul telefonului, versiunea de Android și ce s-a întâmplat."
                  if limba == "ro" else
-                 "Open a new issue on the project's issue page. Include your phone model, Android version and what happened.")
+                 "Open Halovyn on Google Play, scroll to “App support” and email the developer. Include your phone model, Android version and what happened.")
     cuprins = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t, _ in AJUTOR[limba])
     cuprins += f'<li><a href="#intrebari">{h_faq}</a></li><li><a href="#contact">{h_contact}</a></li>'
     sectiuni = []
@@ -496,7 +495,7 @@ def corp_ajutor(limba):
         sectiuni.append(f'  <section class="block" id="{ancora}" aria-labelledby="t-{ancora}">\n    <h2 id="t-{ancora}">{titlu}</h2>\n    <ol class="help-list">{elemente}</ol>\n  </section>')
     faq = "".join(f'      <details class="faq"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>\n' for q, a in FAQ[limba])
     sectiuni.append(f'  <section class="block" id="intrebari" aria-labelledby="t-intrebari">\n    <h2 id="t-intrebari">{h_faq}</h2>\n{faq}  </section>')
-    sectiuni.append(f'  <section class="block" id="contact" aria-labelledby="t-contact">\n    <h2 id="t-contact">{h_contact}</h2>\n    <p>{t_contact}</p>\n    <p><a class="btn ghost" href="{PROBLEME}">{T[limba]["problema"]}</a></p>\n  </section>')
+    sectiuni.append(f'  <section class="block" id="contact" aria-labelledby="t-contact">\n    <h2 id="t-contact">{h_contact}</h2>\n    <p>{t_contact}</p>\n    <p><a class="btn ghost" href="{PLAY}">{T[limba]["problema"]}</a></p>\n  </section>')
     return (f'<div class="wrap">\n  <header class="page-head"><h1>{h1}</h1><p class="lead">{intro}</p>\n'
             f'  <nav class="toc" aria-label="{T[limba]["cuprins"]}"><ul>{cuprins}</ul></nav></header>\n' + "\n".join(sectiuni) + "\n</div>")
 
@@ -516,7 +515,7 @@ def corp_confidentialitate(limba, md):
             continue
         t = escape(l, quote=False)
         t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
-        t = re.sub(r"(https://[^\s<]+?)(\.?)(?=\s|$)", r'<a href="\1">\1</a>\2', t)
+        t = re.sub(r"https://[^\s<),]*[^\s<),.]", lambda m: f'<a href="{m.group(0)}">{m.group(0)}</a>', t)
         if l.startswith("*") and l.endswith("*") and not l.startswith("**"):
             iesire.append(f'<p class="meta">{t.strip("*")}</p>')
         elif l.startswith("- "):

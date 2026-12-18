@@ -1,0 +1,62 @@
+name: Site
+
+# Publică site-ul Halovyn (dosarul site/) pe GitHub Pages, la fiecare urcare în main care îl schimbă.
+# O singură dată, proprietarul alege în Settings > Pages: Source = „GitHub Actions” și, după ce
+# cumpără domeniul, Custom domain = domeniul lui (cu „Enforce HTTPS” bifat).
+# Fișierul Google Play pentru asocierea cu site-ul stă în site/.well-known/assetlinks.json.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/site.yml"
+  pull_request:
+    paths:
+      - "site/**"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-pages
+  cancel-in-progress: false
+
+jobs:
+  verifica:
+    name: Verifică site-ul
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Legături interne și JSON valid
+        run: python3 ci/site-verifica.py site
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: site
+          include-hidden-files: true
+
+  publica:
+    name: Publică pe GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: verifica
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pagini.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pagini
+        uses: actions/deploy-pages@v4
+      - name: Verifică fișierul de asociere publicat
+        if: hashFiles('site/.well-known/assetlinks.json') != ''
+        run: |
+          adresa="${{ steps.pagini.outputs.page_url }}"
+          curl -fsS --retry 5 --retry-delay 10 "${adresa%/}/.well-known/assetlinks.json" | python3 -m json.tool > /dev/null
+          echo "assetlinks.json e publicat la ${adresa%/}/.well-known/assetlinks.json"

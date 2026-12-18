@@ -9,10 +9,16 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "ci/site-genereaza.py"
+      - "ci/site-verifica.py"
+      - "CONFIDENTIALITATE.md"
       - ".github/workflows/site.yml"
   pull_request:
     paths:
       - "site/**"
+      - "ci/site-genereaza.py"
+      - "ci/site-verifica.py"
+      - "CONFIDENTIALITATE.md"
       - ".github/workflows/site.yml"
   workflow_dispatch:
 
@@ -30,6 +36,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+      - name: Paginile sunt generate din ci/site-genereaza.py
+        run: |
+          python3 ci/site-genereaza.py site
+          test -z "$(git status --porcelain -- site)" || { git status --short -- site; echo "Rulează python3 ci/site-genereaza.py site și urcă paginile generate."; exit 1; }
       - name: Legături interne și JSON valid
         run: python3 ci/site-verifica.py site
       # Arhiva pentru Pages o facem noi: actions/upload-pages-artifact sare fișierele și dosarele care

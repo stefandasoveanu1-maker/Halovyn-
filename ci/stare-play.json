@@ -1,0 +1,34 @@
+{
+ "de_la": {
+  "deschis": null,
+  "inchis": "2026-12-10T16:53Z",
+  "intern": "2026-12-14T16:41Z",
+  "public": null
+ },
+ "piste": {
+  "deschis": [],
+  "inchis": [
+   {
+    "cod": 92,
+    "nota_en": "",
+    "nota_ro": "",
+    "nume": "92 (1.9.0)",
+    "procent": null,
+    "stare": "completed"
+   }
+  ],
+  "intern": [
+   {
+    "cod": 96,
+    "nota_en": "",
+    "nota_ro": "",
+    "nume": "96 (1.10.0)",
+    "procent": null,
+    "stare": "completed"
+   }
+  ],
+  "public": []
+ },
+ "schimbat": "2026-12-18T19:00Z",
+ "sursa": "github"
+}

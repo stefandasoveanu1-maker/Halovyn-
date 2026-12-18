@@ -1300,6 +1300,13 @@ open class MainActivity : Activity() {
                     nextFavorite()
                 } else if (act == KeyShort.LIST || act == KeyShort.FIND) {
                     openQueueKeys(act == KeyShort.FIND)
+                } else if (act == KeyShort.PLAYLISTS) {
+                    // Ca rândul „Playlisturi” din meniul principal: deschide pagina meniului, fără să aleagă
+                    // nimic din ea; dacă meniul e deja deschis, openPage nu face nimic.
+                    openPage("menu:playlist")
+                } else if (act == KeyShort.SETTINGS) {
+                    // Ca butonul „Setări”; dacă Setările sunt deja deschise, openPage nu face nimic.
+                    openPage("settings")
                 }
                 return true
             }
@@ -1357,6 +1364,8 @@ open class MainActivity : Activity() {
         rows.add(Triple(getString(R.string.next_fav), KeyEvent.KEYCODE_M, KeyEvent.META_SHIFT_ON))
         rows.add(Triple(getString(R.string.queue), KeyEvent.KEYCODE_L, KeyEvent.META_CTRL_ON))
         rows.add(Triple(getString(R.string.search), KeyEvent.KEYCODE_F, KeyEvent.META_CTRL_ON))
+        rows.add(Triple(getString(R.string.playlists), KeyEvent.KEYCODE_P, KeyEvent.META_CTRL_ON))
+        rows.add(Triple(getString(R.string.settings), KeyEvent.KEYCODE_COMMA, KeyEvent.META_CTRL_ON))
         rows.add(Triple(getString(R.string.keys_help), KeyEvent.KEYCODE_SLASH, KeyEvent.META_CTRL_ON))
         return rows
     }

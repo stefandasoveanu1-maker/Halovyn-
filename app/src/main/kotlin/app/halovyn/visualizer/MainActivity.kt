@@ -1307,6 +1307,12 @@ open class MainActivity : Activity() {
                 } else if (act == KeyShort.SETTINGS) {
                     // Ca butonul „Setări”; dacă Setările sunt deja deschise, openPage nu face nimic.
                     openPage("settings")
+                } else if (act == KeyShort.REPEAT || act == KeyShort.SHUFFLE) {
+                    // Ca butoanele „Repetă” și „Amestecă”: cu butonul blocat din Setări, tasta nu schimbă
+                    // nimic, ca o apăsare întâmplătoare să nu strice alegerea blocată.
+                    if (!repeatOrShuffleKey(act == KeyShort.REPEAT)) {
+                        return super.onKeyDown(keyCode, event)
+                    }
                 }
                 return true
             }
@@ -1331,6 +1337,29 @@ open class MainActivity : Activity() {
         if (search.requestFocus()) {
             search.selectAll()
         }
+    }
+    // Ctrl+R trece prin modurile de repetare (oprit → lista → piesa), Ctrl+S pornește sau oprește
+    // amestecarea. Mesajul scurt e citit și de TalkBack, ca omul să audă modul ales fără să vadă butonul.
+    // Întoarce false dacă butonul e blocat din Setări (tasta rămâne atunci liberă).
+    private fun repeatOrShuffleKey(repeat: Boolean): Boolean {
+        val play: PlaybackService = player ?: return false
+        val store: android.content.SharedPreferences = prefs ?: return false
+        if (store.getBoolean(if (repeat) PrefKeys.LOCK_REPEAT else PrefKeys.LOCK_SHUFFLE, false)) {
+            return false
+        }
+        var text: String
+        if (repeat) {
+            val mode: Int = (play.repeatMode() + 1) % 3
+            play.setRepeat(mode)
+            // Etichetele butonului au rândul rupt („Repetă\nlista”); în mesaj stau pe un rând.
+            text = getString(if (mode == 1) R.string.repeat_all else if (mode == 2) R.string.repeat_one else R.string.repeat_off).replace('\n', ' ')
+        } else {
+            val on: Boolean = !play.shuffle()
+            play.setShuffle(on)
+            text = getString(if (on) R.string.toggle_on else R.string.toggle_off, getString(R.string.shuffle))
+        }
+        Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
+        return true
     }
     // „Următoarea favorită” (meniul favoritelor, meniul redării, Shift+M). Fără nicio piesă cu steluță în
     // Listă, înainte nu se întâmpla nimic și apăsarea părea pierdută; acum un mesaj scurt, citit și de
@@ -1366,6 +1395,8 @@ open class MainActivity : Activity() {
         rows.add(Triple(getString(R.string.search), KeyEvent.KEYCODE_F, KeyEvent.META_CTRL_ON))
         rows.add(Triple(getString(R.string.playlists), KeyEvent.KEYCODE_P, KeyEvent.META_CTRL_ON))
         rows.add(Triple(getString(R.string.settings), KeyEvent.KEYCODE_COMMA, KeyEvent.META_CTRL_ON))
+        rows.add(Triple(getString(R.string.repeat), KeyEvent.KEYCODE_R, KeyEvent.META_CTRL_ON))
+        rows.add(Triple(getString(R.string.shuffle), KeyEvent.KEYCODE_S, KeyEvent.META_CTRL_ON))
         rows.add(Triple(getString(R.string.keys_help), KeyEvent.KEYCODE_SLASH, KeyEvent.META_CTRL_ON))
         return rows
     }

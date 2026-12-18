@@ -21,13 +21,22 @@ ACTUALIZAT = "2026-12-18"
 CAI = {
     "acasa": ("", "en/"),
     "functii": ("functii.html", "en/features.html"),
+    "noutati": ("noutati.html", "en/whats-new.html"),
     "ajutor": ("ajutor.html", "en/help.html"),
     "confidentialitate": ("confidentialitate.html", "en/privacy.html"),
 }
 
+# Subcategoriile: pagina -> categoria din meniul principal căreia îi aparține.
+PARINTE = {"noutati": "functii"}
+# Paginile fiecărei categorii, în ordinea din sub-meniu (prima e pagina categoriei).
+SUBCATEGORII = {"functii": ["functii", "noutati"]}
+
 T = {
     "ro": {
         "meniu": [("acasa", "Acasă"), ("functii", "Funcții"), ("ajutor", "Ajutor"), ("confidentialitate", "Confidențialitate")],
+        "nume": {"noutati": "Noutăți"},
+        "sub": {"functii": "Toate funcțiile", "noutati": "Noutăți"},
+        "sub_eticheta": "Pagini din categorie",
         "alta": ("en", "English"),
         "sari": "Sari la conținut",
         "meniu_eticheta": "Meniu principal",
@@ -43,6 +52,9 @@ T = {
     },
     "en": {
         "meniu": [("acasa", "Home"), ("functii", "Features"), ("ajutor", "Help"), ("confidentialitate", "Privacy")],
+        "nume": {"noutati": "What's new"},
+        "sub": {"functii": "All features", "noutati": "What's new"},
+        "sub_eticheta": "Pages in this section",
         "alta": ("ro", "Română"),
         "sari": "Skip to content",
         "meniu_eticheta": "Main menu",
@@ -180,7 +192,6 @@ AJUTOR = {
         ]),
         ("redare", "Redarea", [
             ("Butoanele de bază", "Redare/Pauză, Înainte, Înapoi, Amestecă și Repetă sunt pe ecranul principal, în notificare și pe ecranul de blocare."),
-            ("Widgetul de pe ecranul de pornire", "Ține apăsat pe un loc gol al ecranului de pornire, alege Widgeturi și trage Halovyn pe ecran. Widgetul arată piesa curentă și are butoanele Înapoi, Redare/Pauză și Înainte; atingerea numelui piesei deschide aplicația."),
             ("Lista de redare", "Deschide Listă ca să vezi piesele. Folosește „Caută în listă”, pune steluță pe favorite sau bifează mai multe piese ca să le muți ori să le ștergi."),
             ("Oprire programată", "Alege „Oprire programată” și peste cât timp să se oprească muzica. Volumul scade lin la final."),
             ("Viteză și balans", "Din Viteză schimbi viteza de redare, iar din Balans echilibrul dintre stânga și dreapta."),
@@ -216,7 +227,6 @@ AJUTOR = {
         ]),
         ("redare", "Playback", [
             ("Basic controls", "Play/Pause, Next, Previous, Shuffle and Repeat are on the main screen, in the notification and on the lock screen."),
-            ("Home screen widget", "Touch and hold an empty spot on the home screen, choose Widgets and drag Halovyn onto the screen. The widget shows the current track with Back, Play/Pause and Next; tapping the track name opens the app."),
             ("The queue", "Open Queue to see your tracks. Search the list, star favorites or select several tracks to move or delete them."),
             ("Sleep timer", "Choose Sleep timer and when the music should stop. The volume fades gently at the end."),
             ("Speed and balance", "Use Speed to change playback speed and Balance for left–right balance."),
@@ -264,6 +274,55 @@ FAQ = {
     ],
 }
 
+# Noutățile versiunii, pe aceleași categorii ca pagina Funcții (ancorele sunt aceleași).
+# Funcțiile noi se scriu aici și în FUNCTII, nu în AJUTOR. Numele butoanelor sunt cele din
+# res/values/strings.xml și res/values-en/strings.xml.
+VERSIUNE = "1.10.0"
+NOUTATI = {
+    "ro": [
+        ("redare", "Redare", [
+            "Widget pe ecranul de pornire: piesa curentă, Înapoi, Redare/Pauză și Înainte, care merg și cu aplicația închisă.",
+            "Viteză de redare cu pași de 0,05×, între 0,5× și 2×, cu tonul vocii păstrat; butoanele „−” și „+” în Setări > Viteză.",
+            "Butonul de viteză pe ecranul principal, lângă „Amestecă” și „Repetă”; ținut apăsat, readuce 1×.",
+            "Scurtături pe iconiță: ține apăsat pe Halovyn și alege „Redare”, „Amestecă” sau „Listă”.",
+        ]),
+        ("liste", "Liste și playlisturi", [
+            "„Ordinea playlisturilor”: după nume sau cele mai noi întâi.",
+            "Data salvării și numărul de piese lângă fiecare playlist.",
+            "„Redenumește un playlist”, „Duplică un playlist” și „Exportă un playlist (.m3u)”.",
+            "„Exportă lista (.m3u)” și „Importă playlist (.m3u)”, și pentru fișierele făcute pe Windows.",
+            "„Anulează ordonarea” în Listă, după o sortare, o inversare sau o amestecare.",
+        ]),
+        ("accesibilitate", "Pentru toți", [
+            "Ctrl + L deschide „Listă”, Ctrl + F „Caută în listă”, Ctrl + P „Playlisturi”, Ctrl + , „Setări”.",
+            "Ctrl + R trece prin modurile „Repetă”, Ctrl + S pornește sau oprește „Amestecă”, Ctrl + Z anulează ordonarea.",
+            "„M” pune steluța pe piesa care cântă, „Shift + M” sare la următoarea favorită, „T” pornește temporizatorul.",
+            "„[” și „]” schimbă viteza cu 0,05×, iar „\\” readuce viteza normală.",
+        ]),
+    ],
+    "en": [
+        ("redare", "Playback", [
+            "Home screen widget: the current track, Back, Play/Pause and Next, which work even with the app closed.",
+            "Playback speed in 0.05× steps, from 0.5× to 2×, keeping the voice pitch; “−” and “+” buttons in Settings > Speed.",
+            "Speed button on the main screen, next to “Shuffle” and “Repeat”; touch and hold to go back to 1×.",
+            "Icon shortcuts: touch and hold Halovyn and choose “Play”, “Shuffle” or “Queue”.",
+        ]),
+        ("liste", "Lists and playlists", [
+            "“Playlist order”: by name or newest first.",
+            "The save date and track count next to every playlist.",
+            "Rename, duplicate and export a single saved playlist as .m3u.",
+            "Export the queue and import .m3u playlists, including files made on Windows.",
+            "“Undo ordering” in the queue, after sorting, reversing or shuffling.",
+        ]),
+        ("accesibilitate", "For everyone", [
+            "Ctrl + L opens the “Queue”, Ctrl + F “Search the queue”, Ctrl + P “Playlists”, Ctrl + , “Settings”.",
+            "Ctrl + R cycles “Repeat”, Ctrl + S turns “Shuffle” on or off, Ctrl + Z undoes ordering.",
+            "“M” stars the playing track, “Shift + M” jumps to the next favorite, “T” starts the sleep timer.",
+            "“[” and “]” change the speed by 0.05×, and “\\” goes back to normal speed.",
+        ]),
+    ],
+}
+
 PAGINI = {
     "acasa": {
         "ro": ("Halovyn – player muzical cu vizualizator pentru Android",
@@ -276,6 +335,12 @@ PAGINI = {
                "Tot ce face Halovyn: redare Hi-Res și DSD, trecere lină, oprire programată, vizualizator, egalizator, playlisturi .m3u, peste 80 de limbi."),
         "en": ("Features – Halovyn, music player for Android",
                "Everything Halovyn does: Hi-Res and DSD playback, crossfade, sleep timer, visualizer, equalizer, .m3u playlists, more than 80 languages."),
+    },
+    "noutati": {
+        "ro": ("Noutăți – ce e nou în Halovyn",
+               "Ce e nou în Halovyn 1.10.0, pe categorii: widget pe ecranul de pornire, viteză cu pași mici, playlisturi ordonate și scurtături de tastatură."),
+        "en": ("What's new – Halovyn music player",
+               "What's new in Halovyn 1.10.0, by category: home screen widget, fine playback speed, sorted playlists and keyboard shortcuts."),
     },
     "ajutor": {
         "ro": ("Ajutor și întrebări frecvente – Halovyn",
@@ -294,16 +359,27 @@ PAGINI = {
 # ---------------------------------------------------------------- bucăți de pagină
 
 
+def nume_pagina(cheie, limba):
+    return dict(T[limba]["meniu"]).get(cheie) or T[limba]["nume"][cheie]
+
+
+def lant(cheie):
+    """Drumul de la Acasă la pagină: ["acasa", categoria, (subcategoria)]."""
+    if cheie == "acasa":
+        return ["acasa"]
+    if cheie in PARINTE:
+        return ["acasa", PARINTE[cheie], cheie]
+    return ["acasa", cheie]
+
+
 def ld(obiect):
     text = json.dumps(obiect, ensure_ascii=False, indent=1).replace("</", "<\\/")
     return '<script type="application/ld+json">\n' + text + "\n</script>\n"
 
 
 def fir_ld(cheie, limba):
-    meniu = dict(T[limba]["meniu"])
-    elemente = [{"@type": "ListItem", "position": 1, "name": meniu["acasa"], "item": BAZA + cale("acasa", limba)}]
-    if cheie != "acasa":
-        elemente.append({"@type": "ListItem", "position": 2, "name": meniu[cheie], "item": BAZA + cale(cheie, limba)})
+    elemente = [{"@type": "ListItem", "position": i + 1, "name": nume_pagina(k, limba), "item": BAZA + cale(k, limba)}
+                for i, k in enumerate(lant(cheie))]
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": elemente}
 
 
@@ -326,7 +402,7 @@ def antet(cheie, limba, pagina):
     t = T[limba]
     linkuri = []
     for k, nume in t["meniu"]:
-        curent = ' aria-current="page"' if k == cheie else ""
+        curent = ' aria-current="page"' if k == cheie else (' aria-current="true"' if k == PARINTE.get(cheie) else "")
         linkuri.append(f'      <a href="{rel(pagina, cale(k, limba))}"{curent}>{nume}</a>')
     alta, eticheta = t["alta"]
     linkuri.append(f'      <a href="{rel(pagina, cale(cheie, alta))}" hreflang="{alta}" lang="{alta}">{eticheta}</a>')
@@ -338,15 +414,28 @@ def antet(cheie, limba, pagina):
 def fir(cheie, limba, pagina):
     if cheie == "acasa":
         return ""
-    meniu = dict(T[limba]["meniu"])
-    return (f'<nav class="crumbs wrap" aria-label="{T[limba]["fir_eticheta"]}"><ol>'
-            f'<li><a href="{rel(pagina, cale("acasa", limba))}">{meniu["acasa"]}</a></li>'
-            f'<li aria-current="page">{meniu[cheie]}</li></ol></nav>\n')
+    drum = lant(cheie)
+    pasi = "".join(f'<li><a href="{rel(pagina, cale(k, limba))}">{nume_pagina(k, limba)}</a></li>' for k in drum[:-1])
+    iesire = (f'<nav class="crumbs wrap" aria-label="{T[limba]["fir_eticheta"]}"><ol>{pasi}'
+              f'<li aria-current="page">{nume_pagina(cheie, limba)}</li></ol></nav>\n')
+    # Sub-meniul categoriei: toate paginile ei, cu pagina de acum marcată.
+    categorie = PARINTE.get(cheie, cheie)
+    if categorie in SUBCATEGORII:
+        legaturi = "".join(
+            f'<li><a href="{rel(pagina, cale(k, limba))}"' + (' aria-current="page"' if k == cheie else "") + f'>{T[limba]["sub"][k]}</a></li>'
+            for k in SUBCATEGORII[categorie])
+        iesire += f'<nav class="subnav wrap" aria-label="{T[limba]["sub_eticheta"]}"><ul>{legaturi}</ul></nav>\n'
+    return iesire
 
 
 def subsol(limba, pagina):
     t = T[limba]
-    pag = "".join(f'<li><a href="{rel(pagina, cale(k, limba))}">{n}</a></li>' for k, n in t["meniu"])
+    pag = ""
+    for k, n in t["meniu"]:
+        sub = ""
+        if k in SUBCATEGORII:
+            sub = '<ul class="foot-sub">' + "".join(f'<li><a href="{rel(pagina, cale(s, limba))}">{t["sub"][s]}</a></li>' for s in SUBCATEGORII[k][1:]) + "</ul>"
+        pag += f'<li><a href="{rel(pagina, cale(k, limba))}">{n}</a>{sub}</li>'
     return (f'<footer class="bottom">\n  <div class="wrap">\n'
             f'    <div><strong>{t["subsol_titlu"]}</strong><br>{t["subsol_text"]}</div>\n'
             f'    <nav aria-label="{t["subsol_pagini"]}"><ul class="foot-list">{pag}</ul></nav>\n'
@@ -416,6 +505,7 @@ def corp_acasa(limba):
         h_fun, h_pasi, h_cat = "Ce face Halovyn", "Începe în trei pași", "Găsește ce cauți"
         pasi = [("Instalează", "Descarcă Halovyn gratuit din Google Play."), ("Adaugă muzică", "Apasă „Încarcă o piesă” sau alege „Din biblioteca telefonului”."), ("Ascultă", "Redă, fă playlisturi și alege cum arată vizualizatorul.")]
         cat = [("functii", "Funcții", "Redare Hi-Res, vizualizator, egalizator, playlisturi și accesibilitate, pe larg."),
+               ("noutati", "Noutăți", "Ce e nou în ultima versiune, pe aceleași categorii ca funcțiile."),
                ("ajutor", "Ajutor", "Primii pași, playlisturi, egalizator, probleme frecvente și întrebări."),
                ("confidentialitate", "Confidențialitate", "Ce face și ce nu face Halovyn cu datele tale: pe scurt, nimic.")]
     else:
@@ -426,6 +516,7 @@ def corp_acasa(limba):
         h_fun, h_pasi, h_cat = "What Halovyn does", "Start in three steps", "Find what you need"
         pasi = [("Install", "Get Halovyn free on Google Play."), ("Add music", "Tap “Load a track” or choose “From the phone library”."), ("Listen", "Play, build playlists and choose how the visualizer looks.")]
         cat = [("functii", "Features", "Hi-Res playback, visualizer, equalizer, playlists and accessibility in detail."),
+               ("noutati", "What's new", "What's new in the latest version, by the same categories as the features."),
                ("ajutor", "Help", "Getting started, playlists, equalizer, troubleshooting and questions."),
                ("confidentialitate", "Privacy", "What Halovyn does and doesn't do with your data: in short, nothing.")]
     insigne_html = "".join(f"<li>{i}</li>" for i in insigne)
@@ -473,10 +564,34 @@ def corp_functii(limba):
     sectiuni = []
     for ancora, titlu, randuri in FUNCTII[limba]:
         lista = "".join(f"<li>{escape(r)}</li>" for r in randuri)
-        sectiuni.append(f'  <section class="block" id="{ancora}" aria-labelledby="t-{ancora}">\n    <h2 id="t-{ancora}">{titlu}</h2>\n    <ul class="feature-list">{lista}</ul>\n  </section>')
+        nou = ""
+        if any(a == ancora for a, _, _ in NOUTATI[limba]):
+            nou = f'\n    <p class="more"><a href="{rel(p, cale("noutati", limba))}#{ancora}">{"Ce e nou aici" if limba == "ro" else "What is new here"}</a></p>'
+        sectiuni.append(f'  <section class="block" id="{ancora}" aria-labelledby="t-{ancora}">\n    <h2 id="t-{ancora}">{titlu}</h2>\n    <ul class="feature-list">{lista}</ul>{nou}\n  </section>')
     final = (f'  <section class="block cta"><p>{"Gata să încerci?" if limba == "ro" else "Ready to try it?"}</p>'
              f'<a class="btn primary" href="{PLAY}">{T[limba]["descarca"]}</a> '
              f'<a class="btn ghost" href="{rel(p, cale("ajutor", limba))}">{"Cum începi" if limba == "ro" else "How to start"}</a></section>')
+    return (f'<div class="wrap">\n  <header class="page-head"><h1>{h1}</h1><p class="lead">{intro}</p>\n'
+            f'  <nav class="toc" aria-label="{T[limba]["cuprins"]}"><ul>{cuprins}</ul></nav></header>\n' + "\n".join(sectiuni) + "\n" + final + "\n</div>")
+
+
+def corp_noutati(limba):
+    p = fisier("noutati", limba)
+    ro = limba == "ro"
+    h1 = f"Noutăți în Halovyn {VERSIUNE}" if ro else f"What's new in Halovyn {VERSIUNE}"
+    intro = ("Ce s-a adăugat în ultima versiune, pe categorii. Unele funcții ajung în Google Play odată cu următoarea actualizare."
+             if ro else
+             "What was added in the latest version, by category. Some features reach Google Play with the next update.")
+    cuprins = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t, _ in NOUTATI[limba])
+    sectiuni = []
+    for ancora, titlu, randuri in NOUTATI[limba]:
+        lista = "".join(f"<li>{escape(r)}</li>" for r in randuri)
+        toate = f'<a href="{rel(p, cale("functii", limba))}#{ancora}">{"Toate funcțiile din categorie" if ro else "All features in this category"}</a>'
+        sectiuni.append(f'  <section class="block" id="{ancora}" aria-labelledby="t-{ancora}">\n    <h2 id="t-{ancora}">{titlu}</h2>\n'
+                        f'    <ul class="feature-list">{lista}</ul>\n    <p class="more">{toate}</p>\n  </section>')
+    final = (f'  <section class="block cta"><p>{"Ai deja Halovyn? Actualizează-l din Google Play." if ro else "Already have Halovyn? Update it on Google Play."}</p>'
+             f'<a class="btn primary" href="{PLAY}">{T[limba]["descarca"]}</a> '
+             f'<a class="btn ghost" href="{rel(p, cale("functii", limba))}">{T[limba]["sub"]["functii"]}</a></section>')
     return (f'<div class="wrap">\n  <header class="page-head"><h1>{h1}</h1><p class="lead">{intro}</p>\n'
             f'  <nav class="toc" aria-label="{T[limba]["cuprins"]}"><ul>{cuprins}</ul></nav></header>\n' + "\n".join(sectiuni) + "\n" + final + "\n</div>")
 
@@ -557,7 +672,7 @@ def pagina_404():
 <main id="continut">
 <div class="wrap"><article class="prose">
 <h1>Pagina nu există</h1>
-<p>Adresa nu duce nicăieri. Încearcă <a href="/index.html">prima pagină</a>, <a href="/functii.html">funcțiile</a> sau <a href="/ajutor.html">ajutorul</a>.</p>
+<p>Adresa nu duce nicăieri. Încearcă <a href="/index.html">prima pagină</a>, <a href="/functii.html">funcțiile</a>, <a href="/noutati.html">noutățile</a> sau <a href="/ajutor.html">ajutorul</a>.</p>
 <p lang="en">This page does not exist. Go to the <a href="/en/index.html">home page</a> or <a href="/en/help.html">help</a>.</p>
 </article></div>
 </main>
@@ -592,6 +707,7 @@ def main():
         toate = [r for _, _, randuri in FUNCTII[limba] for r in randuri]
         fisiere[fisier("functii", limba)] = pagina_html("functii", limba, corp_functii(limba), [
             {"@context": "https://schema.org", "@graph": [aplicatie_ld(limba, PAGINI["functii"][limba][1], toate)]}, fir_ld("functii", limba)])
+        fisiere[fisier("noutati", limba)] = pagina_html("noutati", limba, corp_noutati(limba), [fir_ld("noutati", limba)])
         fisiere[fisier("ajutor", limba)] = pagina_html("ajutor", limba, corp_ajutor(limba), [
             {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": limba,
              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ[limba]]},

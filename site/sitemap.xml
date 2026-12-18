@@ -43,6 +43,76 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/noutati.html"/>
   </url>
   <url>
+    <loc>https://halovyn.ro/versiuni.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/en/versions.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/versiuni-testare-interna.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni-testare-interna.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions-internal-testing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni-testare-interna.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/en/versions-internal-testing.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni-testare-interna.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions-internal-testing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni-testare-interna.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/versiuni-testare-inchisa.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni-testare-inchisa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions-closed-testing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni-testare-inchisa.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/en/versions-closed-testing.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni-testare-inchisa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions-closed-testing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni-testare-inchisa.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/versiuni-testare-deschisa.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni-testare-deschisa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions-open-testing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni-testare-deschisa.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/en/versions-open-testing.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni-testare-deschisa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions-open-testing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni-testare-deschisa.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/versiuni-public.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni-public.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions-public.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni-public.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/en/versions-public.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/versiuni-public.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/versions-public.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/versiuni-public.html"/>
+  </url>
+  <url>
     <loc>https://halovyn.ro/ajutor.html</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/ajutor.html"/>

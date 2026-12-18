@@ -22,20 +22,26 @@ CAI = {
     "acasa": ("", "en/"),
     "functii": ("functii.html", "en/features.html"),
     "noutati": ("noutati.html", "en/whats-new.html"),
+    "versiuni": ("versiuni.html", "en/versions.html"),
+    "v_intern": ("versiuni-testare-interna.html", "en/versions-internal-testing.html"),
+    "v_inchis": ("versiuni-testare-inchisa.html", "en/versions-closed-testing.html"),
+    "v_deschis": ("versiuni-testare-deschisa.html", "en/versions-open-testing.html"),
+    "v_public": ("versiuni-public.html", "en/versions-public.html"),
     "ajutor": ("ajutor.html", "en/help.html"),
     "confidentialitate": ("confidentialitate.html", "en/privacy.html"),
 }
 
 # Subcategoriile: pagina -> categoria din meniul principal căreia îi aparține.
-PARINTE = {"noutati": "functii"}
+PARINTE = {"noutati": "functii", "v_intern": "versiuni", "v_inchis": "versiuni", "v_deschis": "versiuni", "v_public": "versiuni"}
 # Paginile fiecărei categorii, în ordinea din sub-meniu (prima e pagina categoriei).
-SUBCATEGORII = {"functii": ["functii", "noutati"]}
+SUBCATEGORII = {"functii": ["functii", "noutati"], "versiuni": ["versiuni", "v_intern", "v_inchis", "v_deschis", "v_public"]}
 
 T = {
     "ro": {
-        "meniu": [("acasa", "Acasă"), ("functii", "Funcții"), ("ajutor", "Ajutor"), ("confidentialitate", "Confidențialitate")],
-        "nume": {"noutati": "Noutăți"},
-        "sub": {"functii": "Toate funcțiile", "noutati": "Noutăți"},
+        "meniu": [("acasa", "Acasă"), ("functii", "Funcții"), ("versiuni", "Versiuni"), ("ajutor", "Ajutor"), ("confidentialitate", "Confidențialitate")],
+        "nume": {"noutati": "Noutăți", "v_intern": "Testare internă", "v_inchis": "Testare închisă", "v_deschis": "Testare deschisă", "v_public": "Public"},
+        "sub": {"functii": "Toate funcțiile", "noutati": "Noutăți", "versiuni": "Pe scurt", "v_intern": "Testare internă",
+                "v_inchis": "Testare închisă", "v_deschis": "Testare deschisă", "v_public": "Public"},
         "sub_eticheta": "Pagini din categorie",
         "alta": ("en", "English"),
         "sari": "Sari la conținut",
@@ -51,9 +57,10 @@ T = {
         "icona": "Iconița Halovyn",
     },
     "en": {
-        "meniu": [("acasa", "Home"), ("functii", "Features"), ("ajutor", "Help"), ("confidentialitate", "Privacy")],
-        "nume": {"noutati": "What's new"},
-        "sub": {"functii": "All features", "noutati": "What's new"},
+        "meniu": [("acasa", "Home"), ("functii", "Features"), ("versiuni", "Versions"), ("ajutor", "Help"), ("confidentialitate", "Privacy")],
+        "nume": {"noutati": "What's new", "v_intern": "Internal testing", "v_inchis": "Closed testing", "v_deschis": "Open testing", "v_public": "Public"},
+        "sub": {"functii": "All features", "noutati": "What's new", "versiuni": "Overview", "v_intern": "Internal testing",
+                "v_inchis": "Closed testing", "v_deschis": "Open testing", "v_public": "Public"},
         "sub_eticheta": "Pages in this section",
         "alta": ("ro", "Română"),
         "sari": "Skip to content",
@@ -342,6 +349,36 @@ PAGINI = {
         "en": ("What's new – Halovyn music player",
                "What's new in Halovyn 1.10.0, by category: home screen widget, fine playback speed, sorted playlists and keyboard shortcuts."),
     },
+    "versiuni": {
+        "ro": ("Versiuni în Google Play – Halovyn",
+               "Unde e fiecare versiune Halovyn în Google Play: testare internă, închisă, deschisă și lansarea publică. Se actualizează singură."),
+        "en": ("Versions on Google Play – Halovyn",
+               "Where each Halovyn version is on Google Play: internal, closed and open testing and the public release. Updated automatically."),
+    },
+    "v_intern": {
+        "ro": ("Testare internă – versiunile Halovyn",
+               "Ce versiune Halovyn e acum pe testarea internă din Google Play, prima treaptă prin care trece fiecare versiune nouă."),
+        "en": ("Internal testing – Halovyn versions",
+               "Which Halovyn version is on internal testing on Google Play now, the first step every new version goes through."),
+    },
+    "v_inchis": {
+        "ro": ("Testare închisă – versiunile Halovyn",
+               "Ce versiune Halovyn e acum pe testarea închisă din Google Play, pentru testerii invitați, înainte de testarea deschisă."),
+        "en": ("Closed testing – Halovyn versions",
+               "Which Halovyn version is on closed testing on Google Play now, for invited testers, before open testing."),
+    },
+    "v_deschis": {
+        "ro": ("Testare deschisă – versiunile Halovyn",
+               "Ce versiune Halovyn e acum pe testarea deschisă din Google Play și cum te înscrii ca tester."),
+        "en": ("Open testing – Halovyn versions",
+               "Which Halovyn version is on open testing on Google Play now and how to join as a tester."),
+    },
+    "v_public": {
+        "ro": ("Lansarea publică – versiunile Halovyn",
+               "Ce versiune Halovyn e acum în Google Play pentru toată lumea și cât de departe a ajuns lansarea treptată."),
+        "en": ("Public release – Halovyn versions",
+               "Which Halovyn version is on Google Play for everyone right now and how far the gradual rollout has gone."),
+    },
     "ajutor": {
         "ro": ("Ajutor și întrebări frecvente – Halovyn",
                "Cum adaugi muzică în Halovyn, cum faci playlisturi, cum folosești egalizatorul și ce faci dacă muzica se oprește când se stinge ecranul."),
@@ -506,6 +543,7 @@ def corp_acasa(limba):
         pasi = [("Instalează", "Descarcă Halovyn gratuit din Google Play."), ("Adaugă muzică", "Apasă „Încarcă o piesă” sau alege „Din biblioteca telefonului”."), ("Ascultă", "Redă, fă playlisturi și alege cum arată vizualizatorul.")]
         cat = [("functii", "Funcții", "Redare Hi-Res, vizualizator, egalizator, playlisturi și accesibilitate, pe larg."),
                ("noutati", "Noutăți", "Ce e nou în ultima versiune, pe aceleași categorii ca funcțiile."),
+               ("versiuni", "Versiuni", "Unde e fiecare versiune în Google Play: testare internă, închisă, deschisă și public."),
                ("ajutor", "Ajutor", "Primii pași, playlisturi, egalizator, probleme frecvente și întrebări."),
                ("confidentialitate", "Confidențialitate", "Ce face și ce nu face Halovyn cu datele tale: pe scurt, nimic.")]
     else:
@@ -517,6 +555,7 @@ def corp_acasa(limba):
         pasi = [("Install", "Get Halovyn free on Google Play."), ("Add music", "Tap “Load a track” or choose “From the phone library”."), ("Listen", "Play, build playlists and choose how the visualizer looks.")]
         cat = [("functii", "Features", "Hi-Res playback, visualizer, equalizer, playlists and accessibility in detail."),
                ("noutati", "What's new", "What's new in the latest version, by the same categories as the features."),
+               ("versiuni", "Versions", "Where each version is on Google Play: internal, closed, open testing and public."),
                ("ajutor", "Help", "Getting started, playlists, equalizer, troubleshooting and questions."),
                ("confidentialitate", "Privacy", "What Halovyn does and doesn't do with your data: in short, nothing.")]
     insigne_html = "".join(f"<li>{i}</li>" for i in insigne)
@@ -594,6 +633,197 @@ def corp_noutati(limba):
              f'<a class="btn ghost" href="{rel(p, cale("functii", limba))}">{T[limba]["sub"]["functii"]}</a></section>')
     return (f'<div class="wrap">\n  <header class="page-head"><h1>{h1}</h1><p class="lead">{intro}</p>\n'
             f'  <nav class="toc" aria-label="{T[limba]["cuprins"]}"><ul>{cuprins}</ul></nav></header>\n' + "\n".join(sectiuni) + "\n" + final + "\n</div>")
+
+
+# ---------------------------------------------------------------- categoria „Versiuni” (Google Play)
+
+# Ordinea treptelor prin care trece un cod: intern -> închis -> deschis -> public (un singur AAB).
+TREPTE = ["intern", "inchis", "deschis", "public"]
+PAGINA_TREAPTA = {"intern": "v_intern", "inchis": "v_inchis", "deschis": "v_deschis", "public": "v_public"}
+TESTARE = "https://play.google.com/apps/testing/app.halovyn.visualizer"
+
+V = {
+    "ro": {
+        "trepte": {"intern": "Testare internă", "inchis": "Testare închisă", "deschis": "Testare deschisă", "public": "Public"},
+        "cine": {
+            "intern": "Prima treaptă: fiecare versiune nouă ajunge întâi aici, la un grup mic de testeri invitați de dezvoltator, de obicei în câteva minute.",
+            "inchis": "A doua treaptă: aceeași versiune, după ce a trecut testarea internă, ajunge la testerii invitați prin listă. Google Play cere un număr minim de testeri și de zile aici înainte de lansarea publică.",
+            "deschis": "A treia treaptă: oricine se poate înscrie ca tester din Google Play, în țările alese pentru testare. Versiunea trimisă aici e pregătită ca pentru toți.",
+            "public": "Ultima treaptă: versiunea apare în Google Play pentru toată lumea. Poate ajunge treptat (întâi la o parte dintre telefoane), ca o problemă să fie oprită din timp.",
+        },
+        "cum": {
+            "intern": "Doar prin invitația dezvoltatorului.",
+            "inchis": "Doar prin invitația dezvoltatorului.",
+            "deschis": "Înscrie-te ca tester din pagina de testare Halovyn din Google Play, apoi actualizează aplicația.",
+            "public": "Instalează sau actualizează Halovyn din Google Play.",
+        },
+        "stari": {"completed": "Disponibilă", "inProgress": "Lansare treptată", "halted": "Oprită", "draft": "Pregătită, încă netrimisă"},
+        "acum": "Acum pe acest canal", "nimic": "Nicio versiune pe acest canal acum.",
+        "cod": "cod", "de_la": "din", "procent": "{p}% dintre utilizatori", "nota": "Ce e nou în această versiune",
+        "ultima": "Ultima schimbare văzută în Google Play", "auto": "Pagina se actualizează singură din Google Play, la fiecare 15 minute și după fiecare lansare.",
+        "sursa_gh": "Starea vine deocamdată din lansările de pe GitHub; se înlocuiește singură cu cea din Google Play.",
+        "drum": "Drumul versiunilor", "cum_titlu": "Cum o primești", "inscriere": "Pagina de testare Halovyn",
+        "verificare": "După trimitere, Google mai verifică versiunea, de obicei câteva ore, până apare în magazin.",
+        "h1": "Versiunile Halovyn în Google Play",
+        "intro": "Unde se află fiecare versiune Halovyn în Google Play: testare internă, testare închisă, testare deschisă și lansarea publică, pentru toți.",
+        "nicaieri": "încă nu a ajuns aici",
+        "luni": ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"],
+    },
+    "en": {
+        "trepte": {"intern": "Internal testing", "inchis": "Closed testing", "deschis": "Open testing", "public": "Public"},
+        "cine": {
+            "intern": "First step: every new version lands here first, for a small group of testers invited by the developer, usually within minutes.",
+            "inchis": "Second step: the same version, once internal testing is done, reaches the testers on the invite list. Google Play requires a minimum number of testers and days here before a public release.",
+            "deschis": "Third step: anyone can join as a tester from Google Play, in the countries chosen for testing. A version sent here is as ready as a public one.",
+            "public": "Last step: the version is on Google Play for everyone. It may roll out gradually (to part of the phones first), so a problem can be stopped early.",
+        },
+        "cum": {
+            "intern": "By the developer's invitation only.",
+            "inchis": "By the developer's invitation only.",
+            "deschis": "Join as a tester from the Halovyn testing page on Google Play, then update the app.",
+            "public": "Install or update Halovyn from Google Play.",
+        },
+        "stari": {"completed": "Available", "inProgress": "Gradual rollout", "halted": "Halted", "draft": "Prepared, not sent yet"},
+        "acum": "Now on this channel", "nimic": "No version on this channel right now.",
+        "cod": "code", "de_la": "since", "procent": "{p}% of users", "nota": "What's new in this version",
+        "ultima": "Last change seen on Google Play", "auto": "This page updates itself from Google Play every 15 minutes and after every release.",
+        "sursa_gh": "For now the status comes from the GitHub releases; it is replaced automatically by the Google Play status.",
+        "drum": "The path of a version", "cum_titlu": "How to get it", "inscriere": "Halovyn testing page",
+        "verificare": "After a version is sent, Google still reviews it, usually for a few hours, before it shows up in the store.",
+        "h1": "Halovyn versions on Google Play",
+        "intro": "Where each Halovyn version is on Google Play: internal testing, closed testing, open testing and the public release for everyone.",
+        "nicaieri": "not here yet",
+        "luni": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    },
+}
+
+
+def stare_play():
+    cale = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stare-play.json")
+    try:
+        with open(cale, encoding="utf-8") as f:
+            date = json.load(f)
+    except (OSError, ValueError):
+        date = {}
+    if not isinstance(date, dict):
+        date = {}
+    date.setdefault("piste", {})
+    date.setdefault("de_la", {})
+    return date
+
+
+def versiune_din(lansare):
+    import re
+    m = re.search(r"\d+\.\d+(?:\.\d+)?", lansare.get("nume") or "")
+    return m.group(0) if m else ""
+
+
+def data_citita(iso, limba):
+    """2026-12-18T19:05Z -> „18 decembrie 2026, 19:05 UTC” (în limba paginii)."""
+    if not iso:
+        return ""
+    try:
+        zi, ora = iso.rstrip("Z").split("T")
+        an, luna, z = (int(x) for x in zi.split("-"))
+        nume = V[limba]["luni"][luna - 1]
+        return (f"{z} {nume} {an}, {ora} UTC" if limba == "ro" else f"{nume} {z}, {an}, {ora} UTC")
+    except (ValueError, IndexError):
+        return iso
+
+
+def eticheta_lansare(l, limba):
+    v = V[limba]
+    versiune = versiune_din(l)
+    titlu = f"Halovyn {versiune} ({v['cod']} {l['cod']})" if versiune else f"Halovyn ({v['cod']} {l['cod']})"
+    stare = v["stari"].get(l.get("stare", ""), l.get("stare", ""))
+    if l.get("procent"):
+        stare += " · " + v["procent"].format(p=l["procent"])
+    return titlu, stare
+
+
+def corp_versiuni(limba):
+    p = fisier("versiuni", limba)
+    v = V[limba]
+    date = stare_play()
+    pasi = []
+    for treapta in TREPTE:
+        lansari = date["piste"].get(treapta) or []
+        if lansari:
+            titlu, stare = eticheta_lansare(lansari[0], limba)
+            de_la = data_citita(date["de_la"].get(treapta), limba)
+            detaliu = f"<strong>{escape(titlu)}</strong> · {escape(stare)}" + (f" · {v['de_la']} {escape(de_la)}" if de_la else "")
+        else:
+            detaliu = escape(v["nicaieri"])
+        pagina = PAGINA_TREAPTA[treapta]
+        pasi.append(f'<li><a href="{rel(p, cale(pagina, limba))}"><strong>{v["trepte"][treapta]}</strong></a><br>{detaliu}</li>')
+    sursa = v["sursa_gh"] if date.get("sursa") != "play" else v["auto"]
+    ultima = data_citita(date.get("schimbat"), limba)
+    carduri_v = "\n".join(
+        f'      <a class="card link-card" href="{rel(p, cale(PAGINA_TREAPTA[t], limba))}"><h3>{v["trepte"][t]}</h3><p>{escape(v["cine"][t])}</p></a>'
+        for t in TREPTE)
+    return f'''<div class="wrap">
+  <header class="page-head"><h1>{v["h1"]}</h1><p class="lead">{v["intro"]}</p></header>
+  <section class="block" aria-labelledby="t-drum">
+    <h2 id="t-drum">{v["drum"]}</h2>
+    <ol class="steps">{"".join(pasi)}</ol>
+    <p class="meta">{v["ultima"]}: {escape(ultima)}. {sursa}</p>
+    <p class="meta">{v["verificare"]}</p>
+  </section>
+  <section class="block" aria-labelledby="t-canale">
+    <h2 id="t-canale">{T[limba]["sub_eticheta"]}</h2>
+    <div class="grid">
+{carduri_v}
+    </div>
+  </section>
+</div>'''
+
+
+def corp_treapta(treapta, limba):
+    cheie = PAGINA_TREAPTA[treapta]
+    p = fisier(cheie, limba)
+    v = V[limba]
+    date = stare_play()
+    lansari = date["piste"].get(treapta) or []
+    if lansari:
+        titlu, stare = eticheta_lansare(lansari[0], limba)
+        de_la = data_citita(date["de_la"].get(treapta), limba)
+        nota = lansari[0].get("nota_ro" if limba == "ro" else "nota_en") or ""
+        acum = (f'<p class="summary"><strong>{escape(titlu)}</strong><br>{escape(stare)}'
+                + (f" · {v['de_la']} {escape(de_la)}" if de_la else "") + "</p>")
+        if nota:
+            randuri = "".join(f"<li>{escape(r.lstrip('•- ').strip())}</li>" for r in nota.splitlines() if r.strip())
+            acum += f'\n    <h3>{v["nota"]}</h3>\n    <ul class="feature-list">{randuri}</ul>'
+        mai_vechi = lansari[1:]
+        if mai_vechi:
+            acum += "\n    <ul>" + "".join("<li>" + escape(" · ".join(eticheta_lansare(l, limba))) + "</li>" for l in mai_vechi) + "</ul>"
+    else:
+        acum = f"<p>{escape(v['nimic'])}</p>"
+    legatura = ""
+    if treapta == "deschis":
+        legatura = f'<p><a class="btn ghost" href="{TESTARE}">{v["inscriere"]}</a></p>'
+    elif treapta == "public":
+        legatura = f'<p><a class="btn primary" href="{PLAY}">{T[limba]["descarca"]}</a></p>'
+    i = TREPTE.index(treapta)
+    vecini = []
+    if i > 0:
+        vecini.append(f'<a href="{rel(p, cale(PAGINA_TREAPTA[TREPTE[i - 1]], limba))}">← {v["trepte"][TREPTE[i - 1]]}</a>')
+    if i < len(TREPTE) - 1:
+        vecini.append(f'<a href="{rel(p, cale(PAGINA_TREAPTA[TREPTE[i + 1]], limba))}">{v["trepte"][TREPTE[i + 1]]} →</a>')
+    ultima = data_citita(date.get("schimbat"), limba)
+    return f'''<div class="wrap">
+  <header class="page-head"><h1>{v["trepte"][treapta]}</h1><p class="lead">{escape(v["cine"][treapta])}</p></header>
+  <section class="block" aria-labelledby="t-acum">
+    <h2 id="t-acum">{v["acum"]}</h2>
+    {acum}
+    <p class="meta">{v["ultima"]}: {escape(ultima)}. {v["verificare"]}</p>
+  </section>
+  <section class="block" aria-labelledby="t-cum">
+    <h2 id="t-cum">{v["cum_titlu"]}</h2>
+    <p>{escape(v["cum"][treapta])}</p>
+    {legatura}
+    <p class="more">{" · ".join(vecini)}</p>
+  </section>
+</div>'''
 
 
 def corp_ajutor(limba):
@@ -708,6 +938,10 @@ def main():
         fisiere[fisier("functii", limba)] = pagina_html("functii", limba, corp_functii(limba), [
             {"@context": "https://schema.org", "@graph": [aplicatie_ld(limba, PAGINI["functii"][limba][1], toate)]}, fir_ld("functii", limba)])
         fisiere[fisier("noutati", limba)] = pagina_html("noutati", limba, corp_noutati(limba), [fir_ld("noutati", limba)])
+        fisiere[fisier("versiuni", limba)] = pagina_html("versiuni", limba, corp_versiuni(limba), [fir_ld("versiuni", limba)])
+        for treapta in TREPTE:
+            cheie = PAGINA_TREAPTA[treapta]
+            fisiere[fisier(cheie, limba)] = pagina_html(cheie, limba, corp_treapta(treapta, limba), [fir_ld(cheie, limba)])
         fisiere[fisier("ajutor", limba)] = pagina_html("ajutor", limba, corp_ajutor(limba), [
             {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": limba,
              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ[limba]]},
@@ -715,6 +949,7 @@ def main():
         fisiere[fisier("confidentialitate", limba)] = pagina_html("confidentialitate", limba, corp_confidentialitate(limba, md), [fir_ld("confidentialitate", limba)])
     fisiere["404.html"] = pagina_404()
     fisiere["sitemap.xml"] = harta()
+    fisiere["stare-play.json"] = json.dumps(stare_play(), ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     fisiere["robots.txt"] = "User-agent: *\nAllow: /\n\nSitemap: " + BAZA + "sitemap.xml\n"
     for nume, continut in fisiere.items():
         tinta = os.path.join(radacina, nume)

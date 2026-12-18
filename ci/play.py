@@ -6,6 +6,8 @@ Folosire (din fluxul „Lansare”):
   python3 ci/play.py nota     (doar verifică ci/nota-play.md)
   python3 ci/play.py magazin --mod verifica|aplica   (pagina din magazin, vezi ci/magazin/pagina.json)
   python3 ci/play.py extinde --procent 50            (lansarea treptată de pe pista publică)
+  python3 ci/play.py stare --iesire ci/stare-play.json [--anterior stare-veche.json]
+                                                     (doar citește: ce cod e pe fiecare pistă, pentru site)
 
 Cheia contului de serviciu vine doar din variabila de mediu PLAY_SERVICE_ACCOUNT_JSON (secret GitHub) și nu se
 afișează niciodată. Canalul „inchis” folosește pista de testare închisă „alpha”, dacă variabila PLAY_PISTA_INCHIS
@@ -325,6 +327,77 @@ def extinde(args):
     print("Lansarea publică a codului %s ajunge acum la %d%% dintre utilizatori." % (",".join(r.get("versionCodes", [])), args.procent))
 
 
+CANALE_STARE = ("intern", "inchis", "deschis", "public")
+
+
+def stare(args):
+    """Citește (fără nicio schimbare: editarea deschisă se șterge) ce cod e acum pe fiecare pistă din Play și
+    scrie un JSON pentru site (categoria „Versiuni”). Cu --anterior (starea publicată pe site), păstrează data
+    ultimei schimbări dacă nimic nu s-a mișcat, iar pentru fiecare canal data de când are codul de acum."""
+    s = sesiune()
+    edit = deschide(s)
+    try:
+        toate = {p.get("track"): p for p in piste(s, edit)}
+    finally:
+        try:
+            cere(s, "DELETE", API + "/edits/%s" % edit)
+        except SystemExit:
+            pass
+    nume_piste = {"intern": "internal", "inchis": pista("inchis"), "deschis": pista("deschis"), "public": "production"}
+    rezultat = {}
+    for canal in CANALE_STARE:
+        lansari = []
+        for r in toate.get(nume_piste[canal], {}).get("releases", []) or []:
+            coduri = [int(c) for c in (r.get("versionCodes") or []) if str(c).isdigit()]
+            if not coduri:
+                continue
+            note = {n.get("language"): n.get("text", "") for n in (r.get("releaseNotes") or [])}
+            lansari.append({
+                "cod": max(coduri),
+                "nume": r.get("name", ""),
+                "stare": r.get("status", ""),
+                "procent": round(r["userFraction"] * 100) if r.get("userFraction") else None,
+                "nota_ro": note.get("ro", ""),
+                "nota_en": note.get("en-US", ""),
+            })
+        lansari.sort(key=lambda x: -x["cod"])
+        rezultat[canal] = lansari
+    acum = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    vechi = {}
+    if args.anterior:
+        try:
+            with open(args.anterior, encoding="utf-8") as f:
+                vechi = json.load(f)
+        except (OSError, ValueError):
+            vechi = {}
+    piste_vechi = vechi.get("piste", {}) if isinstance(vechi, dict) else {}
+    de_la_vechi = vechi.get("de_la", {}) if isinstance(vechi, dict) else {}
+    schimbat = piste_vechi != rezultat
+    de_la = {}
+    for canal in CANALE_STARE:
+        cod_acum = rezultat[canal][0]["cod"] if rezultat[canal] else None
+        lista_veche = piste_vechi.get(canal) or []
+        cod_vechi = lista_veche[0].get("cod") if lista_veche and isinstance(lista_veche[0], dict) else None
+        de_la[canal] = de_la_vechi.get(canal) if (cod_acum == cod_vechi and de_la_vechi.get(canal)) else (acum if cod_acum else None)
+    iesire = {
+        "sursa": "play",
+        "schimbat": acum if (schimbat or not vechi.get("schimbat")) else vechi["schimbat"],
+        "de_la": de_la,
+        "piste": rezultat,
+    }
+    with open(args.iesire, "w", encoding="utf-8") as f:
+        json.dump(iesire, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    for canal in CANALE_STARE:
+        print("%s: %s" % (canal, ", ".join("cod %d (%s%s)" % (l["cod"], l["stare"], (" %d%%" % l["procent"]) if l["procent"] else "")
+                                           for l in rezultat[canal]) or "nimic"))
+    print("Schimbat față de site: " + ("da" if schimbat else "nu"))
+    iesire_gh = os.environ.get("GITHUB_OUTPUT")
+    if iesire_gh:
+        with open(iesire_gh, "a", encoding="utf-8") as f:
+            f.write("schimbat=%s\n" % ("true" if schimbat else "false"))
+
+
 def main():
     p = argparse.ArgumentParser(description="Lansări Halovyn în Google Play")
     sub = p.add_subparsers(dest="actiune", required=True)
@@ -339,6 +412,9 @@ def main():
     m.add_argument("--mod", choices=("verifica", "aplica"), default="verifica")
     e = sub.add_parser("extinde")
     e.add_argument("--procent", type=int, required=True)
+    st = sub.add_parser("stare")
+    st.add_argument("--iesire", required=True)
+    st.add_argument("--anterior")
     args = p.parse_args()
     if args.actiune == "publica":
         publica(args)
@@ -346,6 +422,8 @@ def main():
         magazin(args)
     elif args.actiune == "extinde":
         extinde(args)
+    elif args.actiune == "stare":
+        stare(args)
     else:
         note = citeste_nota()
         print("Nota pentru Google Play: " + (", ".join("%s (%d caractere)" % (n["language"], len(n["text"])) for n in note) or "goală"))

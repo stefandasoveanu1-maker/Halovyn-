@@ -4,6 +4,9 @@ name: Site
 # O singură dată, proprietarul alege în Settings > Pages: Source = „GitHub Actions” și, după ce
 # cumpără domeniul, Custom domain = domeniul lui (cu „Enforce HTTPS” bifat).
 # Fișierul Google Play pentru asocierea cu site-ul stă în site/.well-known/assetlinks.json.
+# Categoria „Versiuni” arată unde e fiecare cod în Google Play (internă, închisă, deschisă, public): la fiecare
+# 15 minute, după fiecare „Lansare” și la fiecare urcare în main, fluxul citește pistele din Play (ci/play.py stare,
+# doar citire) și republică site-ul numai dacă s-a schimbat ceva față de starea publicată (halovyn.ro/stare-play.json).
 on:
   push:
     branches: [main]
@@ -12,6 +15,8 @@ on:
       - "ci/site-genereaza.py"
       - "ci/site-verifica.py"
       - "CONFIDENTIALITATE.md"
+      - "ci/stare-play.json"
+      - "ci/play.py"
       - ".github/workflows/site.yml"
   pull_request:
     paths:
@@ -19,7 +24,14 @@ on:
       - "ci/site-genereaza.py"
       - "ci/site-verifica.py"
       - "CONFIDENTIALITATE.md"
+      - "ci/stare-play.json"
+      - "ci/play.py"
       - ".github/workflows/site.yml"
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_run:
+    workflows: ["Lansare"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -34,6 +46,8 @@ jobs:
     name: Verifică site-ul
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      publica: ${{ steps.decizie.outputs.publica }}
     steps:
       - uses: actions/checkout@v7
       - name: Paginile sunt generate din ci/site-genereaza.py
@@ -42,14 +56,61 @@ jobs:
           test -z "$(git status --porcelain -- site)" || { git status --short -- site; echo "Rulează python3 ci/site-genereaza.py site și urcă paginile generate."; exit 1; }
       - name: Legături interne și JSON valid
         run: python3 ci/site-verifica.py site
+      # Doar pe main: starea pistelor din Google Play (cheia contului de serviciu nu se afișează). Dacă Play nu
+      # răspunde, site-ul rămâne cu starea din depozit, iar o rulare programată nu publică nimic.
+      - name: Starea din Google Play
+        id: stare
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_PISTA_INCHIS: ${{ vars.PLAY_PISTA_INCHIS }}
+          PLAY_PISTA_DESCHIS: ${{ vars.PLAY_PISTA_DESCHIS }}
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::notice::Fără secretul PLAY_SERVICE_ACCOUNT_JSON: categoria Versiuni rămâne cu starea din depozit."
+            echo "schimbat=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
+          curl -fsS --max-time 30 https://halovyn.ro/stare-play.json -o "$RUNNER_TEMP/anterior.json" || rm -f "$RUNNER_TEMP/anterior.json"
+          if [ -f "$RUNNER_TEMP/anterior.json" ]; then
+            python3 ci/play.py stare --iesire ci/stare-play.json --anterior "$RUNNER_TEMP/anterior.json"
+          else
+            python3 ci/play.py stare --iesire ci/stare-play.json
+          fi
+          python3 ci/site-genereaza.py site
+          python3 ci/site-verifica.py site
+      - name: Publicăm acum?
+        id: decizie
+        run: |
+          case "${{ github.event_name }}" in
+            pull_request) echo "publica=false" >> "$GITHUB_OUTPUT" ;;
+            schedule|workflow_run)
+              if [ "${{ steps.stare.outcome }}" = "success" ] && [ "${{ steps.stare.outputs.schimbat }}" = "true" ]; then
+                echo "publica=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "publica=false" >> "$GITHUB_OUTPUT"
+              fi ;;
+            *)
+              # Urcare în main sau pornire de mână: publicăm, dar dacă citirea din Play a picat la jumătate,
+              # refacem paginile din depozit, ca site-ul să rămână întreg.
+              if [ "${{ steps.stare.outcome }}" != "success" ]; then
+                git checkout -- ci/stare-play.json
+                python3 ci/site-genereaza.py site
+                python3 ci/site-verifica.py site
+              fi
+              echo "publica=true" >> "$GITHUB_OUTPUT" ;;
+          esac
       # Arhiva pentru Pages o facem noi: actions/upload-pages-artifact sare fișierele și dosarele care
       # încep cu punct, iar Google Play are nevoie de site/.well-known/assetlinks.json.
       - name: Arhiva site-ului, cu .well-known
+        if: steps.decizie.outputs.publica == 'true' || github.event_name == 'pull_request'
         run: |
           tar --dereference --hard-dereference --directory site -cvf "$RUNNER_TEMP/artifact.tar" .
           tar -tf "$RUNNER_TEMP/artifact.tar" | grep -q '^\./\.well-known/assetlinks\.json$'
       - uses: actions/upload-artifact@v7
-        if: github.event_name != 'pull_request'
+        if: steps.decizie.outputs.publica == 'true'
         with:
           name: github-pages
           path: ${{ runner.temp }}/artifact.tar
@@ -58,7 +119,7 @@ jobs:
 
   publica:
     name: Publică pe GitHub Pages
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && needs.verifica.outputs.publica == 'true'
     needs: verifica
     runs-on: ubuntu-latest
     timeout-minutes: 10

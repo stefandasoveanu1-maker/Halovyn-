@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.halovyn.visualizer",
+      "sha256_cert_fingerprints": [
+        "DC:AC:7B:7D:79:81:DC:3D:E0:FC:45:30:47:AE:67:81:22:2C:B3:B5:06:B8:ED:15:E6:24:79:78:3A:3E:F9:1D",
+        "BD:E7:94:A0:2F:45:9D:F4:0A:1D:F6:C4:3C:0E:96:5D:19:2F:EC:6D:1D:77:CB:A2:FE:36:B4:72:31:49:0D:71",
+        "5B:1D:6C:4D:28:11:8E:2A:74:B2:2C:46:B2:27:94:FB:90:06:CC:01:9A:4F:70:EE:B0:51:A1:83:43:40:39:B2"
+      ]
+    }
+  }
+]

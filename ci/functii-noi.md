@@ -17,7 +17,6 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
   permisiuni sensibile noi.
 
 ## În lucru
-- [ecran de pornire] Widget pe ecranul de pornire, pasul 1: piesa curentă, Înapoi, Redare/Pauză, Înainte (PR pe codul 97).
 
 ## De făcut
 - [statistici] Statistici de ascultare locale: piesele cele mai ascultate, timpul total (doar pe telefon, fără trimitere nicăieri).

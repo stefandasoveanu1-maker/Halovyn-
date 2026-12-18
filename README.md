@@ -10,7 +10,7 @@ Player pentru muzica salvată pe telefon. Pachetul este `app.halovyn.visualizer`
 - `app/src/main/AndroidManifest.xml` — manifestul
 - `core/src/main/kotlin/app/halovyn/visualizer` — regulile de redare, ceasul de ascultare și formatele
 - `app/src/test/kotlin` și `core/src/test/kotlin` — testele
-- `site/` — site-ul Halovyn (prima pagină și politica de confidențialitate, în română și engleză), publicat pe GitHub Pages de `.github/workflows/site.yml` și verificat de `ci/site-verifica.py`
+- `site/` — site-ul https://halovyn.ro (Acasă, Funcții, Ajutor, Confidențialitate, în română și engleză). Paginile se generează cu `python3 ci/site-genereaza.py site`, se verifică cu `ci/site-verifica.py` și se publică pe GitHub Pages de `.github/workflows/site.yml`
 - `ci/weekly.sh` — testele, fără Android SDK
 - `ci/static.sh` — SpotBugs pe nucleu; urcarea pică doar la probleme grave
 - `.github/workflows/kotlin.yml` — compilarea Kotlin la fiecare urcare pe `main`

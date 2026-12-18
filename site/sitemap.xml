@@ -2,22 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://halovyn.ro/</loc>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/"/>
   </url>
   <url>
     <loc>https://halovyn.ro/en/</loc>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/functii.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/functii.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/functii.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/en/features.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/functii.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/functii.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/ajutor.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/ajutor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/help.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/ajutor.html"/>
+  </url>
+  <url>
+    <loc>https://halovyn.ro/en/help.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/ajutor.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/help.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/ajutor.html"/>
   </url>
   <url>
     <loc>https://halovyn.ro/confidentialitate.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/confidentialitate.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/confidentialitate.html"/>
   </url>
   <url>
     <loc>https://halovyn.ro/en/privacy.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://halovyn.ro/confidentialitate.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://halovyn.ro/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://halovyn.ro/confidentialitate.html"/>
   </url>
 </urlset>

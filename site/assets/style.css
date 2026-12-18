@@ -92,3 +92,49 @@ footer.bottom a { color: var(--muted); }
   .hero .art img { width: 9rem; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* Întrebări frecvente */
+.faq { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 0 1.25rem; margin: 0 0 0.75rem; }
+.faq summary { cursor: pointer; font-weight: 600; padding: 1rem 0; min-height: 3rem; list-style-position: inside; }
+.faq summary:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; border-radius: 0.5rem; }
+.faq p { margin: 0 0 1rem; color: var(--muted); }
+
+/* Firul de navigare (breadcrumb) */
+.crumbs { padding-top: 1rem; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; color: var(--muted); }
+.crumbs li + li::before { content: "›"; margin: 0 0.4rem; color: var(--muted); }
+.crumbs a { color: var(--muted); }
+
+/* Capul paginilor interioare și cuprinsul */
+.page-head { padding: 2rem 0 1rem; }
+.page-head h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.15; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+.toc ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border-radius: 999px; background: var(--chip); color: var(--text); text-decoration: none; }
+.toc a:hover { outline: 1px solid var(--line); }
+section.block[id], .block h2[id] { scroll-margin-top: 1rem; }
+
+/* Liste de funcții și de ajutor */
+.feature-list { margin: 0; padding-left: 1.2rem; max-width: 46rem; }
+.feature-list li + li { margin-top: 0.5rem; }
+.help-list { margin: 0; padding: 0; list-style: none; counter-reset: pas; display: grid; gap: 1rem; max-width: 46rem; }
+.help-list li { counter-increment: pas; background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem 1.25rem 1.1rem 3.4rem; position: relative; }
+.help-list li::before { content: counter(pas); position: absolute; left: 1.1rem; top: 1.05rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--chip); color: var(--text); font-weight: 700; font-size: 0.9rem; display: grid; place-items: center; }
+.help-list h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.help-list p { margin: 0; color: var(--muted); }
+
+/* Pașii de pe prima pagină */
+.steps { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.6rem; max-width: 46rem; }
+.steps strong { color: var(--text); }
+
+/* Carduri care duc spre o categorie */
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.link-card { display: block; color: var(--text); text-decoration: none; }
+.link-card p { margin: 0; color: var(--muted); }
+.link-card:hover { border-color: var(--accent); }
+.link-card:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.cta p { margin: 0 1rem 0 0; font-size: 1.2rem; font-weight: 600; }
+
+/* Subsol cu liste */
+.foot-list { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }

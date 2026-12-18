@@ -1,6 +1,6 @@
 # Politica de confidențialitate – Halovyn
 
-*Ultima actualizare: 11 decembrie 2026 · Aplicația: Halovyn (app.halovyn.visualizer)*
+*Ultima actualizare: 18 decembrie 2026 · Aplicația: Halovyn (app.halovyn.visualizer)*
 
 **Pe scurt: Halovyn nu colectează, nu trimite și nu vinde nicio informație despre tine.**
 
@@ -15,13 +15,13 @@
 
 Poți șterge oricând tot ce a păstrat aplicația din Setări telefon > Aplicații > Halovyn > Stocare > Șterge datele.
 
-Întrebări: deschide un subiect (issue) la https://github.com/stefandasoveanu1-maker/Halovyn-/issues.
+Întrebări: scrie-ne din pagina Halovyn din Google Play (https://play.google.com/store/apps/details?id=app.halovyn.visualizer), la „Asistență pentru aplicație”, sau vezi pagina de ajutor https://halovyn.ro/ajutor.html.
 
 ---
 
 # Privacy policy – Halovyn
 
-*Last updated: December 11, 2026 · App: Halovyn (app.halovyn.visualizer)*
+*Last updated: December 18, 2026 · App: Halovyn (app.halovyn.visualizer)*
 
 **In short: Halovyn does not collect, send or sell any information about you.**
 
@@ -36,4 +36,4 @@ Poți șterge oricând tot ce a păstrat aplicația din Setări telefon > Aplica
 
 You can delete everything the app stored at any time in Settings > Apps > Halovyn > Storage > Clear data.
 
-Questions: open an issue at https://github.com/stefandasoveanu1-maker/Halovyn-/issues.
+Questions: write to us from the Halovyn page on Google Play (https://play.google.com/store/apps/details?id=app.halovyn.visualizer), under “App support”, or see the help page https://halovyn.ro/en/help.html.

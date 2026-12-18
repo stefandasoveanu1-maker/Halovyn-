@@ -1,5 +1,5 @@
 """Verifică site-ul din dosarul dat (site/): fiecare legătură internă duce la un fișier existent,
-fișierele .json sunt valide, fiecare pagină are titlu, limbă și meta viewport, și nu se încarcă
+fișierele .json și datele structurate JSON-LD sunt valide, fiecare pagină are titlu, limbă și meta viewport, și nu se încarcă
 nimic de pe alte servere (fără scripturi, fonturi sau imagini externe: politica spune că nu se
 colectează date). Folosire: python3 ci/site-verifica.py site"""
 import json
@@ -26,8 +26,17 @@ for dosar, _, fisiere in os.walk(radacina):
         for cerut, motiv in (("<title>", "fără <title>"), ('<html lang="', "fără limbă"), ('name="viewport"', "fără meta viewport")):
             if cerut not in text:
                 greseli.append(f"{cale}: {motiv}")
-        if "<script" in text:
-            greseli.append(f"{cale}: conține script")
+        # Doar date structurate pentru Google (JSON-LD), valide; niciun script care rulează.
+        for tip, continut in re.findall(r'<script([^>]*)>(.*?)</script>', text, re.S):
+            if 'type="application/ld+json"' not in tip:
+                greseli.append(f"{cale}: conține script")
+                continue
+            try:
+                json.loads(continut)
+            except ValueError as e:
+                greseli.append(f"{cale}: JSON-LD invalid ({e})")
+        if text.count("<script") != len(re.findall(r'<script[^>]*>.*?</script>', text, re.S)):
+            greseli.append(f"{cale}: script neînchis")
         for atribut, tinta in re.findall(r'\b(href|src)="([^"]+)"', text):
             adresa = urlparse(tinta)
             if adresa.scheme in ("http", "https", "mailto"):

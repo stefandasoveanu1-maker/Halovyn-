@@ -92,3 +92,9 @@ footer.bottom a { color: var(--muted); }
   .hero .art img { width: 9rem; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* Întrebări frecvente */
+.faq { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 0 1.25rem; margin: 0 0 0.75rem; }
+.faq summary { cursor: pointer; font-weight: 600; padding: 1rem 0; min-height: 3rem; list-style-position: inside; }
+.faq summary:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; border-radius: 0.5rem; }
+.faq p { margin: 0 0 1rem; color: var(--muted); }

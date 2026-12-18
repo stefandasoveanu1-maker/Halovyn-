@@ -1298,12 +1298,32 @@ open class MainActivity : Activity() {
                         return super.onKeyDown(keyCode, event)
                     }
                     nextFavorite()
+                } else if (act == KeyShort.LIST || act == KeyShort.FIND) {
+                    openQueueKeys(act == KeyShort.FIND)
                 }
                 return true
             }
         } catch (ignored: RuntimeException) {
         }
         return super.onKeyDown(keyCode, event)
+    }
+    // Ctrl+L deschide Lista, Ctrl+F o deschide cu cursorul în căutare (ca butoanele „Listă” și câmpul
+    // „Caută în listă”). Dacă Lista e deja deschisă, doar mută cursorul în căutare și selectează textul,
+    // ca o căutare nouă să înlocuiască vechea dintr-o tastare. Pagina se arată sincron (applyPage),
+    // deci câmpul există imediat; dacă pagina n-a putut fi deschisă (ghidul de început e pe ecran),
+    // câmpul ascuns nu primește focusul și nu se întâmplă nimic.
+    private fun openQueueKeys(find: Boolean) {
+        openPage("queue")
+        if (!find) {
+            return
+        }
+        val search: EditText = findViewById<EditText>(R.id.search) ?: return
+        if (!search.isShown() || !search.isEnabled()) {
+            return
+        }
+        if (search.requestFocus()) {
+            search.selectAll()
+        }
     }
     // „Următoarea favorită” (meniul favoritelor, meniul redării, Shift+M). Fără nicio piesă cu steluță în
     // Listă, înainte nu se întâmpla nimic și apăsarea părea pierdută; acum un mesaj scurt, citit și de
@@ -1335,6 +1355,8 @@ open class MainActivity : Activity() {
         rows.add(Triple(getString(R.string.time_menu), KeyEvent.KEYCODE_T, 0))
         rows.add(Triple(getString(R.string.fav) + " / " + getString(R.string.unfav), KeyEvent.KEYCODE_M, 0))
         rows.add(Triple(getString(R.string.next_fav), KeyEvent.KEYCODE_M, KeyEvent.META_SHIFT_ON))
+        rows.add(Triple(getString(R.string.queue), KeyEvent.KEYCODE_L, KeyEvent.META_CTRL_ON))
+        rows.add(Triple(getString(R.string.search), KeyEvent.KEYCODE_F, KeyEvent.META_CTRL_ON))
         rows.add(Triple(getString(R.string.keys_help), KeyEvent.KEYCODE_SLASH, KeyEvent.META_CTRL_ON))
         return rows
     }

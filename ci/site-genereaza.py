@@ -200,7 +200,7 @@ AJUTOR = {
             ("Am schimbat telefonul", "Dacă e pornită copia de rezervă Android în setările telefonului, setările și playlisturile vin pe telefonul nou. Fișierele audio trebuie copiate separat."),
         ]),
         ("tastatura", "Tastatură și accesibilitate", [
-            ("Scurtături de tastatură", "Cu o tastatură conectată, apasă Ctrl + / ca să vezi toate scurtăturile."),
+            ("Scurtături de tastatură", "Cu o tastatură conectată, apasă Ctrl + / ca să vezi toate scurtăturile. Ctrl + L deschide „Listă”, iar Ctrl + F o deschide direct în „Caută în listă”."),
             ("TalkBack și fonturi mari", "Toate butoanele au nume citite de TalkBack, iar textul crește odată cu mărimea fontului din telefon."),
         ]),
     ],
@@ -235,7 +235,7 @@ AJUTOR = {
             ("I changed phones", "If Android backup is on in your phone settings, settings and playlists come to the new phone. Audio files must be copied separately."),
         ]),
         ("tastatura", "Keyboard and accessibility", [
-            ("Keyboard shortcuts", "With a keyboard connected, press Ctrl + / to see all shortcuts."),
+            ("Keyboard shortcuts", "With a keyboard connected, press Ctrl + / to see all shortcuts. Ctrl + L opens the “Queue”, and Ctrl + F opens it straight in “Search the queue”."),
             ("TalkBack and large fonts", "Every button has a name read by TalkBack, and text grows with your phone's font size."),
         ]),
     ],

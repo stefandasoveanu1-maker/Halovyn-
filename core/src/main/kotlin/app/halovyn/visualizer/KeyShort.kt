@@ -19,6 +19,8 @@ package app.halovyn.visualizer
  *   apăsată nu o pune și o scoate de zeci de ori pe secundă).
  * - Shift+M: sare la următoarea piesă cu steluță din Listă (o singură dată la o apăsare).
  * - Ctrl+/ sau „?” (Shift+/): deschide foaia cu toate scurtăturile (o singură dată la o apăsare).
+ * - Ctrl+L: deschide Lista; Ctrl+F: deschide Lista cu cursorul în căutare (o singură dată la o apăsare;
+ *   Ctrl+Shift, Alt și Meta cu aceleași taste rămân ale sistemului).
  *
  * Săgețile simple rămân pentru mutarea între butoane. Valorile sunt cele din android.view.KeyEvent.
  */
@@ -37,6 +39,8 @@ object KeyShort {
     const val FAVORITE: Int = 11
     const val NEXT_FAVORITE: Int = 12
     const val HELP: Int = 13
+    const val LIST: Int = 14
+    const val FIND: Int = 15
 
     const val SPACE: Int = 62
     const val LEFT: Int = 21
@@ -48,6 +52,8 @@ object KeyShort {
     const val T: Int = 48
     const val M: Int = 41
     const val SLASH: Int = 76
+    const val L: Int = 40
+    const val F: Int = 34
 
     /** Treptele temporizatorului prin care trece tasta T, în minute. */
     private val SLEEP_STEPS: IntArray = intArrayOf(15, 30, 60)
@@ -79,6 +85,13 @@ object KeyShort {
         }
         if (code == BACKSLASH) {
             return if (held == 0 && repeat == 0) NORMAL else NONE
+        }
+        if (code == L || code == F) {
+            // Doar Ctrl simplu, o singură dată la o apăsare (ținută apăsată nu redeschide pagina în buclă).
+            if (held != META_CTRL_ON || repeat != 0) {
+                return NONE
+            }
+            return if (code == L) LIST else FIND
         }
         if (code == T) {
             // Doar fără modificatori: Shift+T, Ctrl+T sau Alt+T rămân ale sistemului și ale altor aplicații.
@@ -169,6 +182,8 @@ object KeyShort {
             T -> "T"
             M -> "M"
             SLASH -> "/"
+            L -> "L"
+            F -> "F"
             else -> return ""
         }
         val out = StringBuilder("\u2066")

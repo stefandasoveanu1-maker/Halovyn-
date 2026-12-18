@@ -23,6 +23,8 @@ package app.halovyn.visualizer
  *   Ctrl+Shift, Alt și Meta cu aceleași taste rămân ale sistemului).
  * - Ctrl+P: deschide meniul „Playlisturi”; Ctrl+, (virgulă): deschide Setările (o singură dată la o
  *   apăsare; Ctrl+Shift, Alt și Meta cu aceleași taste rămân ale sistemului).
+ * - Ctrl+R: trece prin modurile de repetare (oprit → lista → piesa); Ctrl+S: pornește sau oprește
+ *   amestecarea (o singură dată la o apăsare; ținute apăsate nu comută în buclă).
  *
  * Săgețile simple rămân pentru mutarea între butoane. Valorile sunt cele din android.view.KeyEvent.
  */
@@ -45,6 +47,8 @@ object KeyShort {
     const val FIND: Int = 15
     const val PLAYLISTS: Int = 16
     const val SETTINGS: Int = 17
+    const val REPEAT: Int = 18
+    const val SHUFFLE: Int = 19
 
     const val SPACE: Int = 62
     const val LEFT: Int = 21
@@ -60,6 +64,8 @@ object KeyShort {
     const val F: Int = 34
     const val P: Int = 44
     const val COMMA: Int = 55
+    const val R: Int = 46
+    const val S: Int = 47
 
     /** Treptele temporizatorului prin care trece tasta T, în minute. */
     private val SLEEP_STEPS: IntArray = intArrayOf(15, 30, 60)
@@ -105,6 +111,12 @@ object KeyShort {
                 return NONE
             }
             return if (code == P) PLAYLISTS else SETTINGS
+        }
+        if (code == R || code == S) {
+            if (held != META_CTRL_ON || repeat != 0) {
+                return NONE
+            }
+            return if (code == R) REPEAT else SHUFFLE
         }
         if (code == T) {
             // Doar fără modificatori: Shift+T, Ctrl+T sau Alt+T rămân ale sistemului și ale altor aplicații.
@@ -199,6 +211,8 @@ object KeyShort {
             F -> "F"
             P -> "P"
             COMMA -> ","
+            R -> "R"
+            S -> "S"
             else -> return ""
         }
         val out = StringBuilder("\u2066")

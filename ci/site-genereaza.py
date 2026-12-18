@@ -89,6 +89,7 @@ FUNCTII = {
             "Oprire programată, cu scăderea lină a volumului la final.",
             "Viteză de redare reglabilă și balans stânga–dreapta.",
             "Notificare și controale pe ecranul de blocare, căști cu fir și Bluetooth; pauză când scoți căștile.",
+            "Widget pe ecranul de pornire: piesa curentă, Înapoi, Redare/Pauză și Înainte.",
         ]),
         ("vizualizator", "Vizualizator", [
             "Bare și spectru care urmăresc muzica în timp real.",
@@ -132,6 +133,7 @@ FUNCTII = {
             "Sleep timer that gently fades the volume at the end.",
             "Adjustable playback speed and left–right balance.",
             "Notification and lock screen controls, wired and Bluetooth headphones; pause when headphones are unplugged.",
+            "Home screen widget: the current track, Back, Play/Pause and Next.",
         ]),
         ("vizualizator", "Visualizer", [
             "Bars and spectrum that follow the music in real time.",
@@ -178,6 +180,7 @@ AJUTOR = {
         ]),
         ("redare", "Redarea", [
             ("Butoanele de bază", "Redare/Pauză, Înainte, Înapoi, Amestecă și Repetă sunt pe ecranul principal, în notificare și pe ecranul de blocare."),
+            ("Widgetul de pe ecranul de pornire", "Ține apăsat pe un loc gol al ecranului de pornire, alege Widgeturi și trage Halovyn pe ecran. Widgetul arată piesa curentă și are butoanele Înapoi, Redare/Pauză și Înainte; atingerea numelui piesei deschide aplicația."),
             ("Lista de redare", "Deschide Listă ca să vezi piesele. Folosește „Caută în listă”, pune steluță pe favorite sau bifează mai multe piese ca să le muți ori să le ștergi."),
             ("Oprire programată", "Alege „Oprire programată” și peste cât timp să se oprească muzica. Volumul scade lin la final."),
             ("Viteză și balans", "Din Viteză schimbi viteza de redare, iar din Balans echilibrul dintre stânga și dreapta."),
@@ -213,6 +216,7 @@ AJUTOR = {
         ]),
         ("redare", "Playback", [
             ("Basic controls", "Play/Pause, Next, Previous, Shuffle and Repeat are on the main screen, in the notification and on the lock screen."),
+            ("Home screen widget", "Touch and hold an empty spot on the home screen, choose Widgets and drag Halovyn onto the screen. The widget shows the current track with Back, Play/Pause and Next; tapping the track name opens the app."),
             ("The queue", "Open Queue to see your tracks. Search the list, star favorites or select several tracks to move or delete them."),
             ("Sleep timer", "Choose Sleep timer and when the music should stop. The volume fades gently at the end."),
             ("Speed and balance", "Use Speed to change playback speed and Balance for left–right balance."),

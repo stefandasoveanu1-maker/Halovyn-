@@ -17,10 +17,9 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
   permisiuni sensibile noi.
 
 ## În lucru
-- [tastatură] Ctrl+R trece prin modurile de repetare, Ctrl+S comută amestecarea (PR #167 pe codul 97).
+- [ecran de pornire] Widget pe ecranul de pornire, pasul 1: piesa curentă, Înapoi, Redare/Pauză, Înainte (PR pe codul 97).
 
 ## De făcut
-- [ecran de pornire] Widget pe ecranul de pornire: piesa curentă, Redare/Pauză, Înainte/Înapoi (fără actualizări în buclă; RemoteViews ușor pentru telefoanele cu 1-2 GB RAM).
 - [statistici] Statistici de ascultare locale: piesele cele mai ascultate, timpul total (doar pe telefon, fără trimitere nicăieri).
 - [Listă] Sortarea Listei după album, durată sau data adăugării („Anulează ordonarea” există deja; metadatele se citesc în fundal, cu cache, ca să nu țină firul principal pe listele mari).
 - [sistem] Placă rapidă (Quick Settings tile, Android 7.0+) pentru Redare/Pauză. De verificat întâi dacă Android 12+ permite pornirea redării în prim-plan din placă; altfel placa doar deschide aplicația.
@@ -39,3 +38,4 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [tastatură] Butonul „Scurtături de tastatură” să apară doar când e conectată o tastatură fizică (urmărind schimbarea configurației keyboard).
 - [tastatură] Scurtăturile de tastatură să poată fi văzute și din meniul de pe ecranul principal (rândul „Scurtături de tastatură”), nu doar din Setări.
 - [tastatură] Scurtătura „Shift+Ctrl+M” sau un buton în Coadă pentru „Favorita anterioară”.
+- [ecran de pornire] Widgetul, pasul 2: varianta mai mare (4×2) cu bara de poziție și butoanele Amestecă/Repetă, actualizată doar la schimbări.

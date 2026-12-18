@@ -776,6 +776,14 @@ class PlaybackService : Service() {
         // Fără notificare în prim-plan aici: MainActivity pornește serviciul la fiecare deschidere,
         // iar show() îl pornește la fiecare piesă; prim-planul îl cere doar redarea, din show().
         this.retryRestore()
+        // Butoanele widgetului pornesc serviciul cu startForegroundService (Android 8+): prim-planul se cere
+        // imediat, înaintea oricărei comenzi, ca să nu existe căderea „startForeground nu a fost apelat la timp”.
+        try {
+            if (intent != null && intent.getBooleanExtra(HalovynWidget.EXTRA_WIDGET, false)) {
+                this.widgetPin()
+            }
+        } catch (ignored: Throwable) {
+        }
         try {
             val action = if (intent == null) null else intent.action
             if (ACTION_PAUSE.equals(action)) {
@@ -6311,6 +6319,56 @@ class PlaybackService : Service() {
     private fun noteSaysPlaying(): Boolean {
         return this.isPlaying() || this.starting() || this.pinAhead
     }
+    // Widgetul: trimis doar când se schimbă titlul, starea sau limba (vezi HalovynWidget.push).
+    private fun pushWidget() {
+        try {
+            HalovynWidget.push(this as Context, this.getResources(), this.tongue, this.title(), this.noteSaysPlaying())
+        } catch (ignored: Throwable) {
+        }
+    }
+    private var settleTries: Int = 0
+    // După o comandă din widget care nu pornește muzica (Pauză, Înainte pe pauză, listă goală), serviciul iese
+    // din prim-plan, ca la pauza obișnuită: notificarea rămâne, dar se poate închide, iar procesul poate fi oprit
+    // de sistem (baterie și memorie pe telefoanele cu 1-2 GB RAM). Cât lista salvată încă se citește, mai așteptăm.
+    private val widgetSettle: Runnable = object : Runnable {
+        override fun run() {
+            try {
+                if (this@PlaybackService.gone || this@PlaybackService.isPlaying() || this@PlaybackService.starting()) {
+                    return
+                }
+                if (!this@PlaybackService.queueReady && this@PlaybackService.settleTries < 4) {
+                    this@PlaybackService.settleTries++
+                    this@PlaybackService.handler.postDelayed(this, 4000L)
+                    return
+                }
+                this@PlaybackService.stopForeground(2)
+                this@PlaybackService.shownTitle = ""
+                this@PlaybackService.show(this@PlaybackService.title())
+            } catch (ignored: Throwable) {
+            }
+        }
+    }
+    private fun widgetPin() {
+        var note: Notification? = null
+        this.pinAhead = true
+        try {
+            note = this.build(this.title())
+        } catch (failed: RuntimeException) {
+        } finally {
+            this.pinAhead = false
+        }
+        if (note == null) {
+            note = this.plainNote()
+        }
+        if (note != null) {
+            this.pinNote(note)
+            // Următorul show() trebuie să refacă notificarea cu starea adevărată a redării.
+            this.shownTitle = ""
+        }
+        this.handler.removeCallbacks(this.widgetSettle)
+        this.settleTries = 0
+        this.handler.postDelayed(this.widgetSettle, 4000L)
+    }
     // Android 17 (API 37): sunetul, focusul audio și volumul cerute din fundal sunt refuzate fără nicio eroare
     // (focusul dă AUDIOFOCUS_REQUEST_FAILED, piesa pornește fără sunet) dacă serviciul nu e deja în prim-plan.
     // După pauză serviciul iese din prim-plan, deci „Redă” din căști, ceas, mașină, ecranul de blocare sau
@@ -6484,6 +6542,7 @@ class PlaybackService : Service() {
     }
     private fun emit() {
         this.pulseSession()
+        this.pushWidget()
         var copy: java.util.ArrayList<Runnable> = java.util.ArrayList<Runnable>(this.listeners)
         this.handler.post({ 
     for (i in 0 until copy.size) {
@@ -6811,6 +6870,10 @@ class PlaybackService : Service() {
         } catch (ignored: RuntimeException) {
         }
         this.handler.removeCallbacksAndMessages(null)
+        try {
+            HalovynWidget.stopped(this as Context, this.getResources(), this.tongue, this.title())
+        } catch (ignored: Throwable) {
+        }
         try {
             this.unregisterReceiver(this.unplug)
         } catch (illegalArgumentException: IllegalArgumentException) {

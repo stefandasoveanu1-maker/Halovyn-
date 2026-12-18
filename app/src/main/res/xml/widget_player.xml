@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widgetul de pe ecranul de pornire (HalovynWidget). updatePeriodMillis = 0: nu trezește telefonul,
+     se actualizează doar când se schimbă piesa sau starea redării. 4×1 pe telefoane, lățime reglabilă pe tablete. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:initialLayout="@layout/widget_player"
+    android:previewLayout="@layout/widget_player"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="40dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

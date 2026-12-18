@@ -32,11 +32,19 @@ jobs:
       - uses: actions/checkout@v7
       - name: Legături interne și JSON valid
         run: python3 ci/site-verifica.py site
-      - uses: actions/upload-pages-artifact@v4
+      # Arhiva pentru Pages o facem noi: actions/upload-pages-artifact sare fișierele și dosarele care
+      # încep cu punct, iar Google Play are nevoie de site/.well-known/assetlinks.json.
+      - name: Arhiva site-ului, cu .well-known
+        run: |
+          tar --dereference --hard-dereference --directory site -cvf "$RUNNER_TEMP/artifact.tar" .
+          tar -tf "$RUNNER_TEMP/artifact.tar" | grep -q '^\./\.well-known/assetlinks\.json$'
+      - uses: actions/upload-artifact@v7
         if: github.event_name != 'pull_request'
         with:
-          path: site
-          include-hidden-files: true
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   publica:
     name: Publică pe GitHub Pages

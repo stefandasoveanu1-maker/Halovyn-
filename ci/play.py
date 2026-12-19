@@ -42,6 +42,23 @@ IMAGINI = (("icon", "iconiță 512×512", 1), ("featureGraphic", "imagine grafic
            ("tenInchScreenshots", "capturi tabletă 10\"", 1))
 
 
+class EditareStearsa(Exception):
+    """Play a șters editarea deschisă: altă editare a fost deschisă între timp (alt flux, de exemplu „Site”,
+    care citește starea pistelor, sau Play Console). Comanda se reia de la capăt cu o editare nouă."""
+
+
+def repeta(actiune, args, incercari=4):
+    import time
+    for i in range(incercari):
+        try:
+            return actiune(args)
+        except EditareStearsa as e:
+            if i == incercari - 1:
+                eroare("Google Play a șters de %d ori editarea deschisă (altă editare a început între timp): %s" % (incercari, e))
+            print("::notice::Editarea a fost ștearsă de Google Play (altă editare a început între timp); reiau peste %d s." % (20 * (i + 1)))
+            time.sleep(20 * (i + 1))
+
+
 def eroare(text):
     print("::error::" + text)
     sys.exit(1)
@@ -105,6 +122,8 @@ def cere(s, metoda, url, **kw):
             mesaj = r.json().get("error", {}).get("message", "")
         except ValueError:
             mesaj = r.text[:500]
+        if r.status_code == 400 and "Edit has been deleted" in mesaj:
+            raise EditareStearsa(mesaj)
         if r.status_code in (401, 403):
             mesaj += (" — verifică în Play Console (Utilizatori și permisiuni) că adresa contului de serviciu are acces"
                       " la Halovyn și dreptul de a lansa pe acest canal, iar în Google Cloud că e activat"
@@ -448,13 +467,13 @@ def main():
     st.add_argument("--anterior")
     args = p.parse_args()
     if args.actiune == "publica":
-        publica(args)
+        repeta(publica, args)
     elif args.actiune == "magazin":
-        magazin(args)
+        repeta(magazin, args)
     elif args.actiune == "extinde":
-        extinde(args)
+        repeta(extinde, args)
     elif args.actiune == "stare":
-        stare(args)
+        repeta(stare, args)
     else:
         note = citeste_nota()
         print("Nota pentru Google Play: " + (", ".join("%s (%d caractere)" % (n["language"], len(n["text"])) for n in note) or "goală"))

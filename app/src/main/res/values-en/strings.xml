@@ -782,5 +782,10 @@
     <string name="d_menu_sort_duration">From the shortest track to the longest.</string>
     <string name="facts_reading">Reading track albums and durations…</string>
     <string name="facts_none">The tracks have no album or duration in the file.</string>
+    <string name="sort_date">Date</string>
+    <string name="menu_sort_date">Sort by date</string>
+    <string name="d_menu_sort_date">Newest tracks on the phone first.</string>
+    <string name="facts_reading_date">Reading track dates…</string>
+    <string name="facts_none_date">The tracks have no known date on the phone.</string>
 </resources>
 

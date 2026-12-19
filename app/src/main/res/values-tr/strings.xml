@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">En kısa parçadan en uzununa.</string>
     <string name="facts_reading">Parçaların albüm ve süreleri okunuyor…</string>
     <string name="facts_none">Parçaların dosyasında albüm veya süre yok.</string>
+    <string name="sort_date">Tarih</string>
+    <string name="menu_sort_date">Tarihe göre sırala</string>
+    <string name="d_menu_sort_date">Önce telefondaki en yeni parçalar.</string>
+    <string name="facts_reading_date">Parçaların tarihleri okunuyor…</string>
+    <string name="facts_none_date">Parçaların telefonda bilinen bir tarihi yok.</string>
 </resources>

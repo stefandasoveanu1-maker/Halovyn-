@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Van die kortste snit tot die langste.</string>
     <string name="facts_reading">Lees album en duur van snitte…</string>
     <string name="facts_none">Die snitte het geen album of duur in die lêer nie.</string>
+    <string name="sort_date">Datum</string>
+    <string name="menu_sort_date">Sorteer volgens datum</string>
+    <string name="d_menu_sort_date">Nuutste snitte op die foon eerste.</string>
+    <string name="facts_reading_date">Lees tans die snitte se datums…</string>
+    <string name="facts_none_date">Die snitte het geen bekende datum op die foon nie.</string>
 </resources>

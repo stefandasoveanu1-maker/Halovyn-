@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Da faixa mais curta à mais longa.</string>
     <string name="facts_reading">A ler álbuns e durações das faixas…</string>
     <string name="facts_none">As faixas não têm álbum nem duração no ficheiro.</string>
+    <string name="sort_date">Data</string>
+    <string name="menu_sort_date">Ordenar por data</string>
+    <string name="d_menu_sort_date">Primeiro as faixas mais recentes do telemóvel.</string>
+    <string name="facts_reading_date">A ler as datas das faixas…</string>
+    <string name="facts_none_date">As faixas não têm data conhecida no telemóvel.</string>
 </resources>

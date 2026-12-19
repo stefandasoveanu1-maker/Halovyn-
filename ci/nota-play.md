@@ -3,7 +3,9 @@ ci/play.py o trimite la prima încărcare a codului; la promovare se păstrează
 Se completează când versiunea e gata de lansare și se golește la trecerea la codul următor.
 
 <ro>
+Nou: în Setări > „Cele mai ascultate”, butonul „Redă-le” pornește dintr-o atingere primele 10 piese din clasament, una după alta, după piesa care cântă. Lista se ordonează acum și după dată, cele mai noi piese de pe telefon întâi, din „Meniu ordine” și din Setări > Listă; „Anulează ordonarea” merge și aici. Pe toate telefoanele și tabletele, de la Android 7.0 la Android 17.
 </ro>
 
 <en-US>
+New: in Settings > “Most played”, the “Play them” button starts the top 10 tracks with one tap, one after another, after the playing track. The queue can now also be sorted by date, newest tracks on the phone first, from the “Order menu” and from Settings > Queue; “Undo ordering” works here too. On every phone and tablet, from Android 7.0 to Android 17.
 </en-US>

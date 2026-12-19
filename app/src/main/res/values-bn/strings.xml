@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">সবচেয়ে ছোট গান থেকে সবচেয়ে বড় পর্যন্ত।</string>
     <string name="facts_reading">গানের অ্যালবাম ও দৈর্ঘ্য পড়া হচ্ছে…</string>
     <string name="facts_none">ফাইলে গানগুলোর অ্যালবাম বা দৈর্ঘ্য নেই।</string>
+    <string name="sort_date">তারিখ</string>
+    <string name="menu_sort_date">তারিখ অনুযায়ী সাজান</string>
+    <string name="d_menu_sort_date">ফোনের নতুনতম ট্র্যাক আগে।</string>
+    <string name="facts_reading_date">ট্র্যাকের তারিখ পড়া হচ্ছে…</string>
+    <string name="facts_none_date">ট্র্যাকগুলোর ফোনে কোনো জানা তারিখ নেই।</string>
 </resources>

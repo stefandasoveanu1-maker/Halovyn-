@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">ಅತಿ ಚಿಕ್ಕ ಹಾಡಿನಿಂದ ಅತಿ ಉದ್ದದವರೆಗೆ.</string>
     <string name="facts_reading">ಹಾಡುಗಳ ಆಲ್ಬಮ್ ಮತ್ತು ಅವಧಿ ಓದಲಾಗುತ್ತಿದೆ…</string>
     <string name="facts_none">ಫೈಲ್‌ನಲ್ಲಿ ಹಾಡುಗಳಿಗೆ ಆಲ್ಬಮ್ ಅಥವಾ ಅವಧಿ ಇಲ್ಲ.</string>
+    <string name="sort_date">ದಿನಾಂಕ</string>
+    <string name="menu_sort_date">ದಿನಾಂಕದ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ</string>
+    <string name="d_menu_sort_date">ಫೋನ್‌ನ ಹೊಸ ಟ್ರ್ಯಾಕ್‌ಗಳು ಮೊದಲು.</string>
+    <string name="facts_reading_date">ಟ್ರ್ಯಾಕ್‌ಗಳ ದಿನಾಂಕಗಳನ್ನು ಓದಲಾಗುತ್ತಿದೆ…</string>
+    <string name="facts_none_date">ಟ್ರ್ಯಾಕ್‌ಗಳಿಗೆ ಫೋನ್‌ನಲ್ಲಿ ತಿಳಿದ ದಿನಾಂಕವಿಲ್ಲ.</string>
 </resources>

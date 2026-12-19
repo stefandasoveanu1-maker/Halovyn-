@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">از کوتاه‌ترین آهنگ تا بلندترین.</string>
     <string name="facts_reading">در حال خواندن آلبوم و مدت آهنگ‌ها…</string>
     <string name="facts_none">آهنگ‌ها در فایل آلبوم یا مدت ندارند.</string>
+    <string name="sort_date">تاریخ</string>
+    <string name="menu_sort_date">مرتب‌سازی بر اساس تاریخ</string>
+    <string name="d_menu_sort_date">ابتدا جدیدترین قطعه‌های گوشی.</string>
+    <string name="facts_reading_date">در حال خواندن تاریخ قطعه‌ها…</string>
+    <string name="facts_none_date">قطعه‌ها تاریخ مشخصی در گوشی ندارند.</string>
 </resources>

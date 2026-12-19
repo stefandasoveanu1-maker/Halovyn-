@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">सबैभन्दा छोटो गीतदेखि सबैभन्दा लामोसम्म।</string>
     <string name="facts_reading">गीतहरूको एल्बम र अवधि पढिँदै…</string>
     <string name="facts_none">फाइलमा गीतहरूको एल्बम वा अवधि छैन।</string>
+    <string name="sort_date">मिति</string>
+    <string name="menu_sort_date">मितिअनुसार मिलाउनुहोस्</string>
+    <string name="d_menu_sort_date">फोनका सबैभन्दा नयाँ ट्र्याक पहिले।</string>
+    <string name="facts_reading_date">ट्र्याकका मितिहरू पढ्दै…</string>
+    <string name="facts_none_date">ट्र्याकहरूको फोनमा कुनै ज्ञात मिति छैन।</string>
 </resources>

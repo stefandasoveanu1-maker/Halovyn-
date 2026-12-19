@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">No īsākās dziesmas līdz garākajai.</string>
     <string name="facts_reading">Tiek nolasīti dziesmu albumi un ilgumi…</string>
     <string name="facts_none">Dziesmu failā nav albuma vai ilguma.</string>
+    <string name="sort_date">Datums</string>
+    <string name="menu_sort_date">Kārtot pēc datuma</string>
+    <string name="d_menu_sort_date">Vispirms jaunākie tālruņa ieraksti.</string>
+    <string name="facts_reading_date">Tiek lasīti ierakstu datumi…</string>
+    <string name="facts_none_date">Ierakstiem tālrunī nav zināma datuma.</string>
 </resources>

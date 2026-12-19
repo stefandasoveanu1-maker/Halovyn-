@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Từ bài ngắn nhất đến bài dài nhất.</string>
     <string name="facts_reading">Đang đọc album và thời lượng bài hát…</string>
     <string name="facts_none">Các bài không có album hoặc thời lượng trong tệp.</string>
+    <string name="sort_date">Ngày</string>
+    <string name="menu_sort_date">Sắp xếp theo ngày</string>
+    <string name="d_menu_sort_date">Bài mới nhất trên điện thoại trước.</string>
+    <string name="facts_reading_date">Đang đọc ngày của các bài…</string>
+    <string name="facts_none_date">Các bài không có ngày đã biết trên điện thoại.</string>
 </resources>

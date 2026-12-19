@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Od najkrajše skladbe do najdaljše.</string>
     <string name="facts_reading">Branje albumov in trajanj skladb…</string>
     <string name="facts_none">Skladbe v datoteki nimajo albuma ali trajanja.</string>
+    <string name="sort_date">Datum</string>
+    <string name="menu_sort_date">Razvrsti po datumu</string>
+    <string name="d_menu_sort_date">Najprej najnovejše skladbe v telefonu.</string>
+    <string name="facts_reading_date">Branje datumov skladb…</string>
+    <string name="facts_none_date">Skladbe nimajo znanega datuma v telefonu.</string>
 </resources>

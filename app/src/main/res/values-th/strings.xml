@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">จากเพลงที่สั้นที่สุดไปยาวที่สุด</string>
     <string name="facts_reading">กำลังอ่านอัลบั้มและความยาวของเพลง…</string>
     <string name="facts_none">เพลงไม่มีอัลบั้มหรือความยาวในไฟล์</string>
+    <string name="sort_date">วันที่</string>
+    <string name="menu_sort_date">เรียงตามวันที่</string>
+    <string name="d_menu_sort_date">เพลงใหม่ล่าสุดในโทรศัพท์ก่อน</string>
+    <string name="facts_reading_date">กำลังอ่านวันที่ของเพลง…</string>
+    <string name="facts_none_date">เพลงไม่มีวันที่ที่ทราบในโทรศัพท์</string>
 </resources>

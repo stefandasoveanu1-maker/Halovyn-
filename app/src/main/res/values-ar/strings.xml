@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">من أقصر مقطع إلى أطوله.</string>
     <string name="facts_reading">جارٍ قراءة ألبومات المقاطع ومددها…</string>
     <string name="facts_none">لا تحتوي المقاطع على ألبوم أو مدة في الملف.</string>
+    <string name="sort_date">التاريخ</string>
+    <string name="menu_sort_date">ترتيب حسب التاريخ</string>
+    <string name="d_menu_sort_date">أحدث المقاطع على الهاتف أولاً.</string>
+    <string name="facts_reading_date">جارٍ قراءة تواريخ المقاطع…</string>
+    <string name="facts_none_date">لا تملك المقاطع تاريخًا معروفًا على الهاتف.</string>
 </resources>

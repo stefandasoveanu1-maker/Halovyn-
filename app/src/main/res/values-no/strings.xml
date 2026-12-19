@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Fra det korteste sporet til det lengste.</string>
     <string name="facts_reading">Leser album og varighet for sporene…</string>
     <string name="facts_none">Sporene har ikke album eller varighet i filen.</string>
+    <string name="sort_date">Dato</string>
+    <string name="menu_sort_date">Sorter etter dato</string>
+    <string name="d_menu_sort_date">Nyeste spor på telefonen først.</string>
+    <string name="facts_reading_date">Leser datoene til sporene…</string>
+    <string name="facts_none_date">Sporene har ingen kjent dato på telefonen.</string>
 </resources>

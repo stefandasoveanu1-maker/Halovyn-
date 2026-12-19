@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Nga kënga më e shkurtër te më e gjata.</string>
     <string name="facts_reading">Po lexohen albumet dhe kohëzgjatjet e këngëve…</string>
     <string name="facts_none">Këngët nuk kanë album ose kohëzgjatje në skedar.</string>
+    <string name="sort_date">Data</string>
+    <string name="menu_sort_date">Rendit sipas datës</string>
+    <string name="d_menu_sort_date">Së pari këngët më të reja në telefon.</string>
+    <string name="facts_reading_date">Po lexohen datat e këngëve…</string>
+    <string name="facts_none_date">Këngët nuk kanë datë të njohur në telefon.</string>
 </resources>

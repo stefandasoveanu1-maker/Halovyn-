@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Från det kortaste spåret till det längsta.</string>
     <string name="facts_reading">Läser spårens album och längd…</string>
     <string name="facts_none">Spåren har inget album eller längd i filen.</string>
+    <string name="sort_date">Datum</string>
+    <string name="menu_sort_date">Sortera efter datum</string>
+    <string name="d_menu_sort_date">Nyaste spåren i telefonen först.</string>
+    <string name="facts_reading_date">Läser spårens datum…</string>
+    <string name="facts_none_date">Spåren har inget känt datum i telefonen.</string>
 </resources>

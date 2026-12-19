@@ -479,6 +479,12 @@
                         style="@style/ModeButton"
                         android:contentDescription="@string/menu_sort_duration"
                         android:text="@string/sort_duration" />
+
+                    <Button
+                        android:id="@+id/sort_date"
+                        style="@style/ModeButton"
+                        android:contentDescription="@string/menu_sort_date"
+                        android:text="@string/sort_date" />
                 </LinearLayout>
 
                 <Button

@@ -130,7 +130,7 @@ FUNCTII = {
             "Până la 12 playlisturi salvate, cu data salvării și numărul de piese.",
             "Import și export de playlisturi .m3u.",
             "„Cele mai ascultate” în Setări: primele 10 piese după redări, cu totalul redărilor și minutele ascultate, doar pe telefon; „Redă-le” le pornește una după alta.",
-            "Ordonarea Listei după album (în ordinea pieselor din album) sau după durată.",
+            "Ordonarea Listei după album (în ordinea pieselor din album), după durată sau după dată (cele mai noi piese de pe telefon întâi).",
         ]),
         ("accesibilitate", "Pentru toți", [
             "Telefoane și tablete, rotire, ferestre multiple și imagine în imagine.",
@@ -176,7 +176,7 @@ FUNCTII = {
             "Up to 12 saved playlists, with the save date and track count.",
             "Import and export .m3u playlists.",
             "“Most played” in Settings: your top 10 tracks by plays, with total plays and minutes listened, kept on the phone only; “Play them” plays them one after another.",
-            "Sort the queue by album (in album track order) or by duration.",
+            "Sort the queue by album (in album track order), by duration or by date (newest tracks on the phone first).",
         ]),
         ("accesibilitate", "For everyone", [
             "Phones and tablets, rotation, multi-window and picture-in-picture.",
@@ -294,12 +294,14 @@ NOUTATI = {
         ("liste", "Liste și playlisturi", [
             "„Redă-le” în Setări > „Cele mai ascultate”: primele 10 piese din clasament se pun una după alta după piesa care cântă, iar prima pornește imediat.",
             "Piesele din clasament care nu mai erau în Listă intră din nou, cu numele lor; dacă piesa care cântă e chiar prima, ea continuă fără întrerupere.",
+            "„Ordonează după dată” în „Meniu ordine” și butonul „Dată” în Setări > Listă: cele mai noi piese de pe telefon vin primele, iar „Anulează ordonarea” aduce înapoi ordinea de dinainte.",
         ]),
     ],
     "en": [
         ("liste", "Lists and playlists", [
             "“Play them” in Settings > “Most played”: the top 10 tracks are lined up one after another after the playing track, and the first one starts right away.",
             "Ranked tracks that were no longer in the queue come back with their names; if the playing track is the first one, it keeps playing without a break.",
+            "“Sort by date” in the “Order menu” and the “Date” button in Settings > Queue: the newest tracks on the phone come first, and “Undo ordering” brings back the order from before.",
         ]),
     ],
 }
@@ -319,9 +321,9 @@ PAGINI = {
     },
     "noutati": {
         "ro": ("Noutăți – ce e nou în Halovyn",
-               "Ce e nou în Halovyn 1.12.0: „Redă-le” pornește dintr-o atingere cele mai ascultate 10 piese, una după alta."),
+               "Ce e nou în Halovyn 1.12.0: „Redă-le” pornește cele mai ascultate 10 piese, iar Lista se ordonează și după dată, cele mai noi întâi."),
         "en": ("What's new – Halovyn music player",
-               "What's new in Halovyn 1.12.0: “Play them” starts your 10 most played tracks with one tap, one after another."),
+               "What's new in Halovyn 1.12.0: “Play them” starts your 10 most played tracks, and the queue can be sorted by date, newest first."),
     },
     "versiuni": {
         "ro": ("Versiuni în Google Play – Halovyn",

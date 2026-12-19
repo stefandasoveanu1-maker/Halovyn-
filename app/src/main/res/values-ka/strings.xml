@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">უმოკლესი ტრეკიდან უგრძესამდე.</string>
     <string name="facts_reading">იკითხება ტრეკების ალბომები და ხანგრძლივობა…</string>
     <string name="facts_none">ტრეკების ფაილში ალბომი ან ხანგრძლივობა არ არის.</string>
+    <string name="sort_date">თარიღი</string>
+    <string name="menu_sort_date">დალაგება თარიღით</string>
+    <string name="d_menu_sort_date">ჯერ ტელეფონის უახლესი ტრეკები.</string>
+    <string name="facts_reading_date">იკითხება ტრეკების თარიღები…</string>
+    <string name="facts_none_date">ტრეკებს ტელეფონზე ცნობილი თარიღი არ აქვთ.</string>
 </resources>

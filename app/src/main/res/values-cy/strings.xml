@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">O\'r trac byrraf i\'r hiraf.</string>
     <string name="facts_reading">Yn darllen albymau a hyd y traciau…</string>
     <string name="facts_none">Does gan y traciau ddim albwm na hyd yn y ffeil.</string>
+    <string name="sort_date">Dyddiad</string>
+    <string name="menu_sort_date">Trefnu yn ôl dyddiad</string>
+    <string name="d_menu_sort_date">Y traciau mwyaf newydd ar y ffôn yn gyntaf.</string>
+    <string name="facts_reading_date">Yn darllen dyddiadau’r traciau…</string>
+    <string name="facts_none_date">Does gan y traciau ddim dyddiad hysbys ar y ffôn.</string>
 </resources>

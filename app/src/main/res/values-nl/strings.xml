@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Van het kortste nummer tot het langste.</string>
     <string name="facts_reading">Albums en duur van nummers worden gelezen…</string>
     <string name="facts_none">De nummers hebben geen album of duur in het bestand.</string>
+    <string name="sort_date">Datum</string>
+    <string name="menu_sort_date">Sorteren op datum</string>
+    <string name="d_menu_sort_date">Nieuwste nummers op de telefoon eerst.</string>
+    <string name="facts_reading_date">De datums van de nummers worden gelezen…</string>
+    <string name="facts_none_date">De nummers hebben geen bekende datum op de telefoon.</string>
 </resources>

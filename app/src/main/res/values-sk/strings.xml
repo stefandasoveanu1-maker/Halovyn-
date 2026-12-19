@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Od najkratšej skladby po najdlhšiu.</string>
     <string name="facts_reading">Načítavajú sa albumy a dĺžky skladieb…</string>
     <string name="facts_none">Skladby nemajú v súbore album ani dĺžku.</string>
+    <string name="sort_date">Dátum</string>
+    <string name="menu_sort_date">Zoradiť podľa dátumu</string>
+    <string name="d_menu_sort_date">Najnovšie skladby v telefóne ako prvé.</string>
+    <string name="facts_reading_date">Načítavajú sa dátumy skladieb…</string>
+    <string name="facts_none_date">Skladby nemajú v telefóne známy dátum.</string>
 </resources>

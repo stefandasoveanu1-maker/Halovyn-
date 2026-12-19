@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Da pista máis curta á máis longa.</string>
     <string name="facts_reading">Lendo os álbums e as duracións das pistas…</string>
     <string name="facts_none">As pistas non teñen álbum nin duración no ficheiro.</string>
+    <string name="sort_date">Data</string>
+    <string name="menu_sort_date">Ordenar por data</string>
+    <string name="d_menu_sort_date">Primeiro as pistas máis novas do teléfono.</string>
+    <string name="facts_reading_date">Lendo as datas das pistas…</string>
+    <string name="facts_none_date">As pistas non teñen ningunha data coñecida no teléfono.</string>
 </resources>

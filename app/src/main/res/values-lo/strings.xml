@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">ຈາກເພງສັ້ນສຸດຫາຍາວສຸດ.</string>
     <string name="facts_reading">ກຳລັງອ່ານອະລະບໍ້າ ແລະ ໄລຍະເວລາຂອງເພງ…</string>
     <string name="facts_none">ເພງບໍ່ມີອະລະບໍ້າ ຫຼື ໄລຍະເວລາໃນໄຟລ໌.</string>
+    <string name="sort_date">ວັນທີ</string>
+    <string name="menu_sort_date">ຈັດລຽງຕາມວັນທີ</string>
+    <string name="d_menu_sort_date">ເພງໃໝ່ສຸດໃນໂທລະສັບກ່ອນ.</string>
+    <string name="facts_reading_date">ກຳລັງອ່ານວັນທີຂອງເພງ…</string>
+    <string name="facts_none_date">ເພງບໍ່ມີວັນທີທີ່ຮູ້ຈັກໃນໂທລະສັບ.</string>
 </resources>

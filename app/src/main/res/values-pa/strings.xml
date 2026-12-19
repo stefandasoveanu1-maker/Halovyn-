@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">ਸਭ ਤੋਂ ਛੋਟੇ ਗੀਤ ਤੋਂ ਸਭ ਤੋਂ ਲੰਮੇ ਤੱਕ।</string>
     <string name="facts_reading">ਗੀਤਾਂ ਦੀ ਐਲਬਮ ਅਤੇ ਮਿਆਦ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ…</string>
     <string name="facts_none">ਫ਼ਾਈਲ ਵਿੱਚ ਗੀਤਾਂ ਦੀ ਐਲਬਮ ਜਾਂ ਮਿਆਦ ਨਹੀਂ ਹੈ।</string>
+    <string name="sort_date">ਤਾਰੀਖ</string>
+    <string name="menu_sort_date">ਤਾਰੀਖ ਅਨੁਸਾਰ ਛਾਂਟੋ</string>
+    <string name="d_menu_sort_date">ਫ਼ੋਨ ਦੇ ਸਭ ਤੋਂ ਨਵੇਂ ਟਰੈਕ ਪਹਿਲਾਂ।</string>
+    <string name="facts_reading_date">ਟਰੈਕਾਂ ਦੀਆਂ ਤਾਰੀਖਾਂ ਪੜ੍ਹੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ…</string>
+    <string name="facts_none_date">ਟਰੈਕਾਂ ਦੀ ਫ਼ੋਨ ਉੱਤੇ ਕੋਈ ਜਾਣੀ ਤਾਰੀਖ ਨਹੀਂ।</string>
 </resources>

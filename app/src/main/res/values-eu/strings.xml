@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Pistarik laburrenetik luzeenera.</string>
     <string name="facts_reading">Pisten albumak eta iraupenak irakurtzen…</string>
     <string name="facts_none">Pistek ez dute albumik edo iraupenik fitxategian.</string>
+    <string name="sort_date">Data</string>
+    <string name="menu_sort_date">Ordenatu dataren arabera</string>
+    <string name="d_menu_sort_date">Telefonoko pista berrienak lehenengo.</string>
+    <string name="facts_reading_date">Pisten datak irakurtzen…</string>
+    <string name="facts_none_date">Pistek ez dute data ezagunik telefonoan.</string>
 </resources>

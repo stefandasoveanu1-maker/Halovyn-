@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">ពីបទខ្លីបំផុតទៅវែងបំផុត។</string>
     <string name="facts_reading">កំពុងអានអាល់ប៊ុម និងរយៈពេលបទ…</string>
     <string name="facts_none">បទមិនមានអាល់ប៊ុម ឬរយៈពេលក្នុងឯកសារទេ។</string>
+    <string name="sort_date">កាលបរិច្ឆេទ</string>
+    <string name="menu_sort_date">តម្រៀបតាមកាលបរិច្ឆេទ</string>
+    <string name="d_menu_sort_date">បទថ្មីបំផុតនៅលើទូរសព្ទមុនគេ។</string>
+    <string name="facts_reading_date">កំពុងអានកាលបរិច្ឆេទនៃបទ…</string>
+    <string name="facts_none_date">បទទាំងនេះគ្មានកាលបរិច្ឆេទដែលស្គាល់នៅលើទូរសព្ទទេ។</string>
 </resources>

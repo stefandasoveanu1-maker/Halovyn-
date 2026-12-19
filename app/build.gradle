@@ -16,7 +16,7 @@ android {
         applicationId = "app.halovyn.visualizer"
         minSdk = 24
         targetSdk = 37
-        versionCode = 98
+        versionCode = 99
         versionName = "1.10.0"
         externalNativeBuild {
             cmake {
@@ -54,7 +54,10 @@ android {
                 signingConfig = signingConfigs.release
             }
             minifyEnabled = true
-            shrinkResources = false
+            // Resursele nefolosite (imagini, texte, aspecte) se scot din versiunea de lansare, în modul sigur;
+            // cele căutate după nume sunt păstrate în res/raw/halovyn_keep.xml. Cerut de Google Play
+            // („Îmbunătățește memoria și performanța aplicației cu optimizarea R8”).
+            shrinkResources = true
             crunchPngs = true
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             ndk {

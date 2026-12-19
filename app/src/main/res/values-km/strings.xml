@@ -767,4 +767,8 @@
     <string name="d_pl_order">ចុចដើម្បីប្ដូរលំដាប់បញ្ជីចាក់ដែលបានរក្សាទុក។</string>
     <string name="pl_saved_on">បានរក្សាទុក៖ %1$s</string>
     <string name="pl_tracks">បទ៖ %1$d</string>
+    <string name="top_plays">ចាក់ច្រើនជាងគេ</string>
+    <string name="top_plays_empty">មិនទាន់មានបទដែលបានចាក់នៅឡើយទេ។</string>
+    <string name="top_plays_note">តែនៅលើទូរសព្ទនេះប៉ុណ្ណោះ មិនផ្ញើទៅកន្លែងណាទេ។</string>
+    <string name="top_plays_clear">សម្អាតបញ្ជី</string>
 </resources>

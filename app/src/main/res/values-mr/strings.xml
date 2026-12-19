@@ -767,4 +767,8 @@
     <string name="d_pl_order">जतन केलेल्या प्लेलिस्टचा क्रम बदलण्यासाठी टॅप करा.</string>
     <string name="pl_saved_on">जतन केले: %1$s</string>
     <string name="pl_tracks">गाणी: %1$d</string>
+    <string name="top_plays">सर्वाधिक ऐकलेले</string>
+    <string name="top_plays_empty">अद्याप कोणताही ट्रॅक ऐकलेला नाही.</string>
+    <string name="top_plays_note">फक्त या फोनवर, कुठेही पाठवले जात नाही.</string>
+    <string name="top_plays_clear">सूची साफ करा</string>
 </resources>

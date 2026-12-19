@@ -767,4 +767,8 @@
     <string name="d_pl_order">Tapnite, da spremenite vrstni red shranjenih seznamov.</string>
     <string name="pl_saved_on">Shranjeno %1$s</string>
     <string name="pl_tracks">Skladbe: %1$d</string>
+    <string name="top_plays">Največkrat poslušane</string>
+    <string name="top_plays_empty">Predvajana še ni bila nobena skladba.</string>
+    <string name="top_plays_note">Samo v tem telefonu, nikamor se ne pošilja.</string>
+    <string name="top_plays_clear">Počisti seznam</string>
 </resources>

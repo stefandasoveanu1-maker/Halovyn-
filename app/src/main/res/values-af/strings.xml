@@ -767,4 +767,8 @@
     <string name="d_pl_order">Tik om die volgorde van gestoorde snitlyste te verander.</string>
     <string name="pl_saved_on">Gestoor op %1$s</string>
     <string name="pl_tracks">Snitte: %1$d</string>
+    <string name="top_plays">Meeste gespeel</string>
+    <string name="top_plays_empty">Nog geen snitte gespeel nie.</string>
+    <string name="top_plays_note">Slegs op hierdie foon, word nêrens gestuur nie.</string>
+    <string name="top_plays_clear">Maak lys skoon</string>
 </resources>

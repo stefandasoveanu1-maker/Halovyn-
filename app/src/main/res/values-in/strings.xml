@@ -767,4 +767,8 @@
     <string name="d_pl_order">Ketuk untuk mengubah urutan playlist yang disimpan.</string>
     <string name="pl_saved_on">Disimpan pada %1$s</string>
     <string name="pl_tracks">Lagu: %1$d</string>
+    <string name="top_plays">Paling sering diputar</string>
+    <string name="top_plays_empty">Belum ada lagu yang diputar.</string>
+    <string name="top_plays_note">Hanya di ponsel ini, tidak dikirim ke mana pun.</string>
+    <string name="top_plays_clear">Kosongkan daftar</string>
 </resources>

@@ -767,4 +767,8 @@
     <string name="d_pl_order">Сакталган тизмелердин тартибин өзгөртүү үчүн таптаңыз.</string>
     <string name="pl_saved_on">Сакталган: %1$s</string>
     <string name="pl_tracks">Тректер: %1$d</string>
+    <string name="top_plays">Эң көп угулгандар</string>
+    <string name="top_plays_empty">Азырынча бир да трек угула элек.</string>
+    <string name="top_plays_note">Ушул телефондо гана, эч жакка жөнөтүлбөйт.</string>
+    <string name="top_plays_clear">Тизмени тазалоо</string>
 </resources>

@@ -767,4 +767,8 @@
     <string name="d_pl_order">Trykk for å endre rekkefølgen på lagrede spillelister.</string>
     <string name="pl_saved_on">Lagret %1$s</string>
     <string name="pl_tracks">Spor: %1$d</string>
+    <string name="top_plays">Mest spilt</string>
+    <string name="top_plays_empty">Ingen spor spilt ennå.</string>
+    <string name="top_plays_note">Bare på denne telefonen, sendes ingen steder.</string>
+    <string name="top_plays_clear">Tøm listen</string>
 </resources>

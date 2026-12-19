@@ -767,4 +767,8 @@
     <string name="d_pl_order">برای تغییر ترتیب فهرست‌های پخش ذخیره‌شده ضربه بزنید.</string>
     <string name="pl_saved_on">ذخیره‌شده در %1$s</string>
     <string name="pl_tracks">آهنگ‌ها: %1$d</string>
+    <string name="top_plays">بیشترین پخش‌شده‌ها</string>
+    <string name="top_plays_empty">هنوز هیچ قطعه‌ای پخش نشده است.</string>
+    <string name="top_plays_note">فقط روی همین تلفن، به هیچ جا ارسال نمی‌شود.</string>
+    <string name="top_plays_clear">پاک کردن فهرست</string>
 </resources>

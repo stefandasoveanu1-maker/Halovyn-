@@ -767,4 +767,8 @@
     <string name="d_pl_order">Thepha ukuze ushintshe ukulandelana kohlu olulondoloziwe.</string>
     <string name="pl_saved_on">Kulondolozwe ngo-%1$s</string>
     <string name="pl_tracks">Amathrekhi: %1$d</string>
+    <string name="top_plays">Okudlalwe kakhulu</string>
+    <string name="top_plays_empty">Alikho ithrekhi esidlaliwe okwamanje.</string>
+    <string name="top_plays_note">Kule foni kuphela, akuthunyelwa ndawo.</string>
+    <string name="top_plays_clear">Sula uhlu</string>
 </resources>

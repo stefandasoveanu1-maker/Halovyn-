@@ -767,4 +767,8 @@
     <string name="d_pl_order">Touchez pour changer l\'ordre des playlists enregistrées.</string>
     <string name="pl_saved_on">Enregistrée le %1$s</string>
     <string name="pl_tracks">Titres : %1$d</string>
+    <string name="top_plays">Les plus écoutés</string>
+    <string name="top_plays_empty">Aucun morceau écouté pour l\'instant.</string>
+    <string name="top_plays_note">Uniquement sur ce téléphone, jamais envoyé ailleurs.</string>
+    <string name="top_plays_clear">Vider la liste</string>
 </resources>

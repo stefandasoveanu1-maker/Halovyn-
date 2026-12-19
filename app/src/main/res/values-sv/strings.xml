@@ -767,4 +767,8 @@
     <string name="d_pl_order">Tryck för att ändra ordningen på sparade spellistor.</string>
     <string name="pl_saved_on">Sparad %1$s</string>
     <string name="pl_tracks">Spår: %1$d</string>
+    <string name="top_plays">Mest spelade</string>
+    <string name="top_plays_empty">Inga spår spelade ännu.</string>
+    <string name="top_plays_note">Bara på den här telefonen, skickas ingenstans.</string>
+    <string name="top_plays_clear">Rensa listan</string>
 </resources>

@@ -767,4 +767,8 @@
     <string name="d_pl_order">Додирните да промените редослед сачуваних плејлиста.</string>
     <string name="pl_saved_on">Сачувано %1$s</string>
     <string name="pl_tracks">Песме: %1$d</string>
+    <string name="top_plays">Најслушаније</string>
+    <string name="top_plays_empty">Још ниједна песма није слушана.</string>
+    <string name="top_plays_note">Само на овом телефону, нигде се не шаље.</string>
+    <string name="top_plays_clear">Обриши листу</string>
 </resources>

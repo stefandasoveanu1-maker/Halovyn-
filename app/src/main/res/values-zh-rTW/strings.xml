@@ -767,4 +767,8 @@
     <string name="d_pl_order">輕觸可變更已儲存播放清單的順序。</string>
     <string name="pl_saved_on">儲存於 %1$s</string>
     <string name="pl_tracks">曲目：%1$d</string>
+    <string name="top_plays">最常播放</string>
+    <string name="top_plays_empty">尚未播放任何曲目。</string>
+    <string name="top_plays_note">只儲存在這支手機上，不會傳送到任何地方。</string>
+    <string name="top_plays_clear">清除清單</string>
 </resources>

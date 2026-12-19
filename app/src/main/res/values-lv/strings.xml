@@ -767,4 +767,8 @@
     <string name="d_pl_order">Pieskarieties, lai mainītu saglabāto sarakstu secību.</string>
     <string name="pl_saved_on">Saglabāts %1$s</string>
     <string name="pl_tracks">Dziesmas: %1$d</string>
+    <string name="top_plays">Visvairāk klausītie</string>
+    <string name="top_plays_empty">Vēl nav atskaņots neviens ieraksts.</string>
+    <string name="top_plays_note">Tikai šajā tālrunī, nekur netiek sūtīts.</string>
+    <string name="top_plays_clear">Notīrīt sarakstu</string>
 </resources>

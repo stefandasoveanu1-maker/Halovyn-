@@ -767,4 +767,8 @@
     <string name="d_pl_order">Kayıtlı çalma listelerinin sırasını değiştirmek için dokunun.</string>
     <string name="pl_saved_on">Kaydedilme: %1$s</string>
     <string name="pl_tracks">Parça: %1$d</string>
+    <string name="top_plays">En çok dinlenenler</string>
+    <string name="top_plays_empty">Henüz hiç parça dinlenmedi.</string>
+    <string name="top_plays_note">Yalnızca bu telefonda, hiçbir yere gönderilmez.</string>
+    <string name="top_plays_clear">Listeyi temizle</string>
 </resources>

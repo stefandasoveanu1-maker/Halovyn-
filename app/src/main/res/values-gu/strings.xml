@@ -767,4 +767,8 @@
     <string name="d_pl_order">સાચવેલી પ્લેલિસ્ટનો ક્રમ બદલવા ટૅપ કરો.</string>
     <string name="pl_saved_on">સાચવ્યું: %1$s</string>
     <string name="pl_tracks">ગીતો: %1$d</string>
+    <string name="top_plays">સૌથી વધુ સાંભળેલા</string>
+    <string name="top_plays_empty">હજી સુધી કોઈ ટ્રેક સાંભળ્યો નથી.</string>
+    <string name="top_plays_note">ફક્ત આ ફોન પર, ક્યાંય મોકલવામાં આવતું નથી.</string>
+    <string name="top_plays_clear">સૂચિ સાફ કરો</string>
 </resources>

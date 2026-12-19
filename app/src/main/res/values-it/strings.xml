@@ -767,4 +767,8 @@
     <string name="d_pl_order">Tocca per cambiare l\'ordine delle playlist salvate.</string>
     <string name="pl_saved_on">Salvata il %1$s</string>
     <string name="pl_tracks">Brani: %1$d</string>
+    <string name="top_plays">Più ascoltati</string>
+    <string name="top_plays_empty">Nessun brano ascoltato finora.</string>
+    <string name="top_plays_note">Solo su questo telefono, non viene inviato da nessuna parte.</string>
+    <string name="top_plays_clear">Svuota elenco</string>
 </resources>

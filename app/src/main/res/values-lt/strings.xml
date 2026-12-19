@@ -767,4 +767,8 @@
     <string name="d_pl_order">Palieskite, kad pakeistumėte išsaugotų grojaraščių tvarką.</string>
     <string name="pl_saved_on">Išsaugota %1$s</string>
     <string name="pl_tracks">Kūriniai: %1$d</string>
+    <string name="top_plays">Dažniausiai klausomi</string>
+    <string name="top_plays_empty">Dar nepaklausyta nė vieno kūrinio.</string>
+    <string name="top_plays_note">Tik šiame telefone, niekur nesiunčiama.</string>
+    <string name="top_plays_clear">Išvalyti sąrašą</string>
 </resources>

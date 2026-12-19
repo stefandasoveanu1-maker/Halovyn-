@@ -767,4 +767,8 @@
     <string name="d_pl_order">Πατήστε για να αλλάξετε τη σειρά των αποθηκευμένων λιστών.</string>
     <string name="pl_saved_on">Αποθηκεύτηκε στις %1$s</string>
     <string name="pl_tracks">Κομμάτια: %1$d</string>
+    <string name="top_plays">Πιο πολυακουσμένα</string>
+    <string name="top_plays_empty">Δεν έχει αναπαραχθεί ακόμη κανένα κομμάτι.</string>
+    <string name="top_plays_note">Μόνο σε αυτό το τηλέφωνο, δεν αποστέλλεται πουθενά.</string>
+    <string name="top_plays_clear">Εκκαθάριση λίστας</string>
 </resources>

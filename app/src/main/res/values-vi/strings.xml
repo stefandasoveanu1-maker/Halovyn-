@@ -767,4 +767,8 @@
     <string name="d_pl_order">Chạm để đổi thứ tự các danh sách phát đã lưu.</string>
     <string name="pl_saved_on">Đã lưu ngày %1$s</string>
     <string name="pl_tracks">Bài hát: %1$d</string>
+    <string name="top_plays">Nghe nhiều nhất</string>
+    <string name="top_plays_empty">Chưa phát bài nào.</string>
+    <string name="top_plays_note">Chỉ trên điện thoại này, không gửi đi đâu cả.</string>
+    <string name="top_plays_clear">Xóa danh sách</string>
 </resources>

@@ -767,4 +767,8 @@
     <string name="d_pl_order">Toca para cambiar el orden de las listas guardadas.</string>
     <string name="pl_saved_on">Guardada el %1$s</string>
     <string name="pl_tracks">Canciones: %1$d</string>
+    <string name="top_plays">Más escuchadas</string>
+    <string name="top_plays_empty">Aún no has escuchado ninguna pista.</string>
+    <string name="top_plays_note">Solo en este teléfono, no se envía a ningún sitio.</string>
+    <string name="top_plays_clear">Vaciar lista</string>
 </resources>

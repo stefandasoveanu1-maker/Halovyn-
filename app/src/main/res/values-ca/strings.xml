@@ -767,4 +767,8 @@
     <string name="d_pl_order">Toca per canviar l\'ordre de les llistes desades.</string>
     <string name="pl_saved_on">Desat el %1$s</string>
     <string name="pl_tracks">Cançons: %1$d</string>
+    <string name="top_plays">Més escoltades</string>
+    <string name="top_plays_empty">Encara no s\'ha escoltat cap pista.</string>
+    <string name="top_plays_note">Només en aquest telèfon, no s\'envia enlloc.</string>
+    <string name="top_plays_clear">Buida la llista</string>
 </resources>

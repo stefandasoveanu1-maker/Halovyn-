@@ -767,4 +767,8 @@
     <string name="d_pl_order">Sakatu gordetako zerrenden ordena aldatzeko.</string>
     <string name="pl_saved_on">Gordeta: %1$s</string>
     <string name="pl_tracks">Abestiak: %1$d</string>
+    <string name="top_plays">Gehien entzundakoak</string>
+    <string name="top_plays_empty">Oraindik ez da piezarik entzun.</string>
+    <string name="top_plays_note">Telefono honetan bakarrik, ez da inora bidaltzen.</string>
+    <string name="top_plays_clear">Hustu zerrenda</string>
 </resources>

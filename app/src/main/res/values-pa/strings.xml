@@ -767,4 +767,8 @@
     <string name="d_pl_order">ਰੱਖਿਅਤ ਪਲੇਲਿਸਟਾਂ ਦਾ ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
     <string name="pl_saved_on">ਸੁਰੱਖਿਅਤ ਕੀਤੀ: %1$s</string>
     <string name="pl_tracks">ਗੀਤ: %1$d</string>
+    <string name="top_plays">ਸਭ ਤੋਂ ਵੱਧ ਸੁਣੇ ਗਏ</string>
+    <string name="top_plays_empty">ਹਾਲੇ ਤੱਕ ਕੋਈ ਟਰੈਕ ਨਹੀਂ ਸੁਣਿਆ।</string>
+    <string name="top_plays_note">ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ \'ਤੇ, ਕਿਤੇ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</string>
+    <string name="top_plays_clear">ਸੂਚੀ ਸਾਫ਼ ਕਰੋ</string>
 </resources>

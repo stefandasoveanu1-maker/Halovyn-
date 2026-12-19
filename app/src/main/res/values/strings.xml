@@ -768,5 +768,9 @@
     <string name="d_pl_order">Atinge ca să schimbi ordinea în care apar playlisturile salvate.</string>
     <string name="pl_saved_on">Salvat pe %1$s</string>
     <string name="pl_tracks">Piese: %1$d</string>
+    <string name="top_plays">Cele mai ascultate</string>
+    <string name="top_plays_empty">Nicio piesă ascultată încă.</string>
+    <string name="top_plays_note">Doar pe acest telefon, nu se trimite nicăieri.</string>
+    <string name="top_plays_clear">Golește lista</string>
 </resources>
 

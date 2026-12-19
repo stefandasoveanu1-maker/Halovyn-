@@ -767,4 +767,8 @@
     <string name="d_pl_order">Хадгалсан жагсаалтын дарааллыг өөрчлөхийн тулд товшино уу.</string>
     <string name="pl_saved_on">Хадгалсан: %1$s</string>
     <string name="pl_tracks">Дуу: %1$d</string>
+    <string name="top_plays">Хамгийн их сонсогдсон</string>
+    <string name="top_plays_empty">Одоогоор нэг ч дуу сонсоогүй байна.</string>
+    <string name="top_plays_note">Зөвхөн энэ утсанд, хаашаа ч илгээгдэхгүй.</string>
+    <string name="top_plays_clear">Жагсаалтыг цэвэрлэх</string>
 </resources>

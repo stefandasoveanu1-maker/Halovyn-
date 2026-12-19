@@ -767,4 +767,8 @@
     <string name="d_pl_order">Klepnutím změníte pořadí uložených playlistů.</string>
     <string name="pl_saved_on">Uloženo %1$s</string>
     <string name="pl_tracks">Skladby: %1$d</string>
+    <string name="top_plays">Nejposlouchanější</string>
+    <string name="top_plays_empty">Zatím nebyla přehrána žádná skladba.</string>
+    <string name="top_plays_note">Jen v tomto telefonu, nikam se neodesílá.</string>
+    <string name="top_plays_clear">Vymazat seznam</string>
 </resources>

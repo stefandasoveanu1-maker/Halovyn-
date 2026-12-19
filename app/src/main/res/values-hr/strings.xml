@@ -767,4 +767,8 @@
     <string name="d_pl_order">Dodirnite za promjenu redoslijeda spremljenih popisa.</string>
     <string name="pl_saved_on">Spremljeno %1$s</string>
     <string name="pl_tracks">Pjesme: %1$d</string>
+    <string name="top_plays">Najslušanije</string>
+    <string name="top_plays_empty">Još nijedna pjesma nije slušana.</string>
+    <string name="top_plays_note">Samo na ovom telefonu, nigdje se ne šalje.</string>
+    <string name="top_plays_clear">Očisti popis</string>
 </resources>

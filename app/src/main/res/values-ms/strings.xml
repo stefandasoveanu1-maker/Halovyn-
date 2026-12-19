@@ -767,4 +767,8 @@
     <string name="d_pl_order">Ketik untuk menukar susunan senarai main yang disimpan.</string>
     <string name="pl_saved_on">Disimpan pada %1$s</string>
     <string name="pl_tracks">Lagu: %1$d</string>
+    <string name="top_plays">Paling banyak dimainkan</string>
+    <string name="top_plays_empty">Belum ada lagu dimainkan.</string>
+    <string name="top_plays_note">Hanya pada telefon ini, tidak dihantar ke mana-mana.</string>
+    <string name="top_plays_clear">Kosongkan senarai</string>
 </resources>

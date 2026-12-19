@@ -767,4 +767,8 @@
     <string name="d_pl_order">Dotknij, aby zmienić kolejność zapisanych playlist.</string>
     <string name="pl_saved_on">Zapisano %1$s</string>
     <string name="pl_tracks">Utwory: %1$d</string>
+    <string name="top_plays">Najczęściej słuchane</string>
+    <string name="top_plays_empty">Nie odtworzono jeszcze żadnego utworu.</string>
+    <string name="top_plays_note">Tylko na tym telefonie, nigdzie nie jest wysyłane.</string>
+    <string name="top_plays_clear">Wyczyść listę</string>
 </resources>

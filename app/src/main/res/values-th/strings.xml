@@ -767,4 +767,8 @@
     <string name="d_pl_order">แตะเพื่อเปลี่ยนลำดับเพลย์ลิสต์ที่บันทึกไว้</string>
     <string name="pl_saved_on">บันทึกเมื่อ %1$s</string>
     <string name="pl_tracks">เพลง: %1$d</string>
+    <string name="top_plays">เล่นบ่อยที่สุด</string>
+    <string name="top_plays_empty">ยังไม่มีเพลงที่เล่น</string>
+    <string name="top_plays_note">อยู่ในโทรศัพท์เครื่องนี้เท่านั้น ไม่ส่งไปที่ใด</string>
+    <string name="top_plays_clear">ล้างรายการ</string>
 </resources>

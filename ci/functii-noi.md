@@ -17,9 +17,10 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
   permisiuni sensibile noi.
 
 ## În lucru
+- [statistici] Pasul 1 (codul 98): „Cele mai ascultate” în Setări — primele 10 piese după redări, totalul redărilor și minutele ascultate, „Golește lista”; fișierul files/plays-top.txt, exclus din backup.
 
 ## De făcut
-- [statistici] Statistici de ascultare locale: piesele cele mai ascultate, timpul total (doar pe telefon, fără trimitere nicăieri).
+- [statistici] Statistici de ascultare, pasul 2: minutele ascultate pe fiecare piesă (nu doar numărul de redări) și butonul „Redă cele mai ascultate”, care pune primele piese în Coadă.
 - [Listă] Sortarea Listei după album, durată sau data adăugării („Anulează ordonarea” există deja; metadatele se citesc în fundal, cu cache, ca să nu țină firul principal pe listele mari).
 - [sistem] Placă rapidă (Quick Settings tile, Android 7.0+) pentru Redare/Pauză. De verificat întâi dacă Android 12+ permite pornirea redării în prim-plan din placă; altfel placa doar deschide aplicația.
 - [vizualizator] Mai multe teme de culori pentru vizualizator, cu previzualizare.

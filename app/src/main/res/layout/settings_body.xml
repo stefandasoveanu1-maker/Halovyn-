@@ -1062,6 +1062,12 @@
                     android:paddingBottom="8dp"
                     android:textColor="#9A9AA3" />
 
+                <Button
+                    android:id="@+id/top_plays"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/top_plays" />
+
                 <TextView
                     android:id="@+id/memory"
                     android:layout_width="match_parent"

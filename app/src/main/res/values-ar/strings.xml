@@ -767,4 +767,8 @@
     <string name="d_pl_order">انقر لتغيير ترتيب ظهور قوائم التشغيل المحفوظة.</string>
     <string name="pl_saved_on">حُفظت في %1$s</string>
     <string name="pl_tracks">المقاطع: %1$d</string>
+    <string name="top_plays">الأكثر تشغيلًا</string>
+    <string name="top_plays_empty">لم يتم تشغيل أي مقطع بعد.</string>
+    <string name="top_plays_note">على هذا الهاتف فقط، ولا يُرسل إلى أي مكان.</string>
+    <string name="top_plays_clear">مسح القائمة</string>
 </resources>

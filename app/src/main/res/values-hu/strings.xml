@@ -767,4 +767,8 @@
     <string name="d_pl_order">Koppintson a mentett listák sorrendjének módosításához.</string>
     <string name="pl_saved_on">Mentve: %1$s</string>
     <string name="pl_tracks">Számok: %1$d</string>
+    <string name="top_plays">Legtöbbet hallgatott</string>
+    <string name="top_plays_empty">Még egy számot sem hallgattál meg.</string>
+    <string name="top_plays_note">Csak ezen a telefonon, sehova nem küldjük.</string>
+    <string name="top_plays_clear">Lista törlése</string>
 </resources>

@@ -767,4 +767,8 @@
     <string name="d_pl_order">Tryk for at ændre rækkefølgen af gemte playlister.</string>
     <string name="pl_saved_on">Gemt %1$s</string>
     <string name="pl_tracks">Numre: %1$d</string>
+    <string name="top_plays">Mest afspillet</string>
+    <string name="top_plays_empty">Ingen numre afspillet endnu.</string>
+    <string name="top_plays_note">Kun på denne telefon, sendes ingen steder.</string>
+    <string name="top_plays_clear">Ryd listen</string>
 </resources>

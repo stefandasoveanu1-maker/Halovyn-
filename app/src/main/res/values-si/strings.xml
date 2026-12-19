@@ -767,4 +767,8 @@
     <string name="d_pl_order">සුරැකි ධාවන ලැයිස්තුවල අනුපිළිවෙල වෙනස් කිරීමට තට්ටු කරන්න.</string>
     <string name="pl_saved_on">සුරැකි දිනය: %1$s</string>
     <string name="pl_tracks">ගීත: %1$d</string>
+    <string name="top_plays">වැඩියෙන්ම ඇසූ</string>
+    <string name="top_plays_empty">තවම කිසිදු ගීතයක් වාදනය කර නැත.</string>
+    <string name="top_plays_note">මෙම දුරකථනයේ පමණි, කොතැනකටවත් යවන්නේ නැත.</string>
+    <string name="top_plays_clear">ලැයිස්තුව හිස් කරන්න</string>
 </resources>

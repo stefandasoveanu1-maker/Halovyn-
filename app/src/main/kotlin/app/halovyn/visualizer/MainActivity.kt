@@ -1438,6 +1438,61 @@ open class MainActivity : Activity() {
         } catch (ignored: RuntimeException) {
         }
     }
+    // „Cele mai ascultate” (Setări): primele 10 piese după numărul de redări, plus totalul redărilor și
+    // minutele ascultate. Fișierul se citește pe un fir de fundal (fără disc pe firul principal, nici pe
+    // telefoanele lente cu 1-2 GB RAM); dialogul se arată doar dacă ecranul încă trăiește. Datele stau
+    // doar pe telefon (files/plays-top.txt, exclus din backup) și nu se trimit nicăieri.
+    private fun showTopPlays() {
+        try {
+            val app: Context = getApplicationContext()
+            FireStart.spawn("halovyn-statistici", Runnable {
+                val top: List<PlayTally.Entry> = PlayTop.top(app, 10)
+                ui.post({
+                    if (!isFinishing() && !isDestroyed()) {
+                        topPlaysDialog(top)
+                    }
+                })
+            })
+        } catch (ignored: Throwable) {
+        }
+    }
+    private fun topPlaysDialog(top: List<PlayTally.Entry>) {
+        try {
+            var text: android.text.SpannableStringBuilder = android.text.SpannableStringBuilder()
+            var plays: Int = if (prefs == null) 0 else prefs!!.getInt("plays", 0)
+            var seconds: Int = if (player != null) player!!.heard() else if (prefs == null) 0 else prefs!!.getInt("heard", 0)
+            text.append(getString(R.string.plays, plays)).append("\n").append(getString(R.string.heard, seconds / 60)).append("\n\n")
+            if (top.isEmpty()) {
+                text.append(getString(R.string.top_plays_empty))
+            }
+            var place: Int = 1
+            for (entry in top) {
+                var name: String = if (entry.name.isEmpty()) getString(R.string.track_untitled) else entry.name
+                var from: Int = text.length
+                text.append(place.toString()).append(". ").append(name)
+                text.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), from, text.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                text.append("  \u2014  ").append(getString(R.string.plays, entry.count)).append("\n")
+                place++
+            }
+            text.append("\n").append(getString(R.string.top_plays_note))
+            var builder: AlertDialog.Builder = AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.top_plays).setMessage(text).setPositiveButton(R.string.close, null)
+            if (!top.isEmpty()) {
+                builder.setNeutralButton(R.string.top_plays_clear, { d, w -> askClearTopPlays() })
+            }
+            showDialog(builder)
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    // Golirea cere o confirmare (o atingere greșită nu șterge lista); totalul redărilor și minutele rămân.
+    private fun askClearTopPlays() {
+        try {
+            val app: Context = getApplicationContext()
+            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.top_plays_clear).setMessage(R.string.top_plays).setNegativeButton(R.string.sleep_cancel, null).setPositiveButton(R.string.top_plays_clear, { d, w ->
+                FireStart.spawn("halovyn-statistici", Runnable { PlayTop.clear(app) })
+            }))
+        } catch (ignored: RuntimeException) {
+        }
+    }
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (keyNav && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
             keyNav = false
@@ -1935,6 +1990,7 @@ open class MainActivity : Activity() {
         tap(R.id.about, { v -> showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.about).setMessage(R.string.about_body).setPositiveButton(R.string.close, null)) })
         tap(R.id.language, { v -> chooseLanguage() })
         tap(R.id.keys_help, { v -> showKeys() })
+        tap(R.id.top_plays, { v -> showTopPlays() })
         tap(R.id.back10, { v -> 
     if (player != null) {
         player!!.nudge(-jumpMs())

@@ -767,4 +767,8 @@
     <string name="d_pl_order">သိမ်းထားသော ဖွင့်စာရင်းများ၏ အစီအစဉ်ကို ပြောင်းရန် တို့ပါ။</string>
     <string name="pl_saved_on">သိမ်းခဲ့သည် - %1$s</string>
     <string name="pl_tracks">သီချင်း- %1$d</string>
+    <string name="top_plays">အများဆုံး နားထောင်ထားသည်များ</string>
+    <string name="top_plays_empty">မည်သည့်သီချင်းမျှ မဖွင့်ရသေးပါ။</string>
+    <string name="top_plays_note">ဤဖုန်းပေါ်တွင်သာ၊ မည်သည့်နေရာသို့မျှ မပို့ပါ။</string>
+    <string name="top_plays_clear">စာရင်းကို ရှင်းရန်</string>
 </resources>

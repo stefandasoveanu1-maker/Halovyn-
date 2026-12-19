@@ -767,4 +767,8 @@
     <string name="d_pl_order">Napauta muuttaaksesi tallennettujen soittolistojen järjestystä.</string>
     <string name="pl_saved_on">Tallennettu %1$s</string>
     <string name="pl_tracks">Kappaleet: %1$d</string>
+    <string name="top_plays">Kuunnelluimmat</string>
+    <string name="top_plays_empty">Yhtään kappaletta ei ole vielä toistettu.</string>
+    <string name="top_plays_note">Vain tässä puhelimessa, ei lähetetä minnekään.</string>
+    <string name="top_plays_clear">Tyhjennä luettelo</string>
 </resources>

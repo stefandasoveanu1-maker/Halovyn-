@@ -767,4 +767,8 @@
     <string name="d_pl_order">Tik om de volgorde van opgeslagen afspeellijsten te wijzigen.</string>
     <string name="pl_saved_on">Opgeslagen op %1$s</string>
     <string name="pl_tracks">Nummers: %1$d</string>
+    <string name="top_plays">Meest afgespeeld</string>
+    <string name="top_plays_empty">Nog geen nummers afgespeeld.</string>
+    <string name="top_plays_note">Alleen op deze telefoon, wordt nergens heen gestuurd.</string>
+    <string name="top_plays_clear">Lijst wissen</string>
 </resources>

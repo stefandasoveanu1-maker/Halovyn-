@@ -767,4 +767,8 @@
     <string name="d_pl_order">சேமித்த பிளேலிஸ்ட்களின் வரிசையை மாற்ற தட்டவும்.</string>
     <string name="pl_saved_on">சேமித்தது: %1$s</string>
     <string name="pl_tracks">பாடல்கள்: %1$d</string>
+    <string name="top_plays">அதிகம் கேட்டவை</string>
+    <string name="top_plays_empty">இன்னும் எந்தப் பாடலும் கேட்கப்படவில்லை.</string>
+    <string name="top_plays_note">இந்த ஃபோனில் மட்டும், எங்கும் அனுப்பப்படாது.</string>
+    <string name="top_plays_clear">பட்டியலை அழி</string>
 </resources>

@@ -767,4 +767,8 @@
     <string name="d_pl_order">Puuduta, et muuta salvestatud esitusloendite järjekorda.</string>
     <string name="pl_saved_on">Salvestatud %1$s</string>
     <string name="pl_tracks">Lugusid: %1$d</string>
+    <string name="top_plays">Enim kuulatud</string>
+    <string name="top_plays_empty">Ühtegi lugu pole veel esitatud.</string>
+    <string name="top_plays_note">Ainult selles telefonis, kuhugi ei saadeta.</string>
+    <string name="top_plays_clear">Tühjenda loend</string>
 </resources>

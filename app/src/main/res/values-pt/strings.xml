@@ -767,4 +767,8 @@
     <string name="d_pl_order">Toque para mudar a ordem das playlists guardadas.</string>
     <string name="pl_saved_on">Guardada em %1$s</string>
     <string name="pl_tracks">Faixas: %1$d</string>
+    <string name="top_plays">Mais ouvidas</string>
+    <string name="top_plays_empty">Ainda não ouviu nenhuma faixa.</string>
+    <string name="top_plays_note">Apenas neste telemóvel, não é enviado para lado nenhum.</string>
+    <string name="top_plays_clear">Limpar lista</string>
 </resources>

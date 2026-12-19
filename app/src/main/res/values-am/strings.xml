@@ -767,4 +767,8 @@
     <string name="d_pl_order">የተቀመጡ የአጫዋች ዝርዝሮች ቅደም ተከተል ለመቀየር መታ ያድርጉ።</string>
     <string name="pl_saved_on">የተቀመጠው %1$s</string>
     <string name="pl_tracks">ትራኮች: %1$d</string>
+    <string name="top_plays">በብዛት የተጫወቱ</string>
+    <string name="top_plays_empty">እስካሁን ምንም ትራክ አልተጫወተም።</string>
+    <string name="top_plays_note">በዚህ ስልክ ላይ ብቻ፣ ወደ የትም አይላክም።</string>
+    <string name="top_plays_clear">ዝርዝሩን አጽዳ</string>
 </resources>

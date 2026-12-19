@@ -767,4 +767,8 @@
     <string name="d_pl_order">സംരക്ഷിച്ച പ്ലേലിസ്റ്റുകളുടെ ക്രമം മാറ്റാൻ ടാപ്പ് ചെയ്യുക.</string>
     <string name="pl_saved_on">സംരക്ഷിച്ചത്: %1$s</string>
     <string name="pl_tracks">പാട്ടുകൾ: %1$d</string>
+    <string name="top_plays">ഏറ്റവും കൂടുതൽ കേട്ടവ</string>
+    <string name="top_plays_empty">ഇതുവരെ ട്രാക്കുകളൊന്നും കേട്ടിട്ടില്ല.</string>
+    <string name="top_plays_note">ഈ ഫോണിൽ മാത്രം, എവിടേക്കും അയയ്ക്കുന്നില്ല.</string>
+    <string name="top_plays_clear">ലിസ്റ്റ് മായ്ക്കുക</string>
 </resources>

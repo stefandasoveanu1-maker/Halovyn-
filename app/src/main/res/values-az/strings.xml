@@ -767,4 +767,8 @@
     <string name="d_pl_order">Saxlanmış pleylistlərin sırasını dəyişmək üçün toxunun.</string>
     <string name="pl_saved_on">Saxlanılıb: %1$s</string>
     <string name="pl_tracks">Treklər: %1$d</string>
+    <string name="top_plays">Ən çox dinlənilənlər</string>
+    <string name="top_plays_empty">Hələ heç bir trek dinlənilməyib.</string>
+    <string name="top_plays_note">Yalnız bu telefonda, heç yerə göndərilmir.</string>
+    <string name="top_plays_clear">Siyahını təmizlə</string>
 </resources>

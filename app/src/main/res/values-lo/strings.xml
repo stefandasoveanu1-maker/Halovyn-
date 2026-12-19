@@ -767,4 +767,8 @@
     <string name="d_pl_order">ແຕະເພື່ອປ່ຽນລຳດັບລາຍການຫຼິ້ນທີ່ບັນທຶກໄວ້.</string>
     <string name="pl_saved_on">ບັນທຶກເມື່ອ %1$s</string>
     <string name="pl_tracks">ເພງ: %1$d</string>
+    <string name="top_plays">ຫຼິ້ນຫຼາຍທີ່ສຸດ</string>
+    <string name="top_plays_empty">ຍັງບໍ່ມີເພງທີ່ຫຼິ້ນເທື່ອ.</string>
+    <string name="top_plays_note">ຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ, ບໍ່ໄດ້ສົ່ງໄປໃສ.</string>
+    <string name="top_plays_clear">ລ້າງລາຍການ</string>
 </resources>

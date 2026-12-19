@@ -767,4 +767,8 @@
     <string name="d_pl_order">সংরক্ষিত প্লেলিস্টের ক্রম বদলাতে ট্যাপ করুন।</string>
     <string name="pl_saved_on">সংরক্ষিত: %1$s</string>
     <string name="pl_tracks">গান: %1$d</string>
+    <string name="top_plays">সবচেয়ে বেশি শোনা</string>
+    <string name="top_plays_empty">এখনও কোনো ট্র্যাক শোনা হয়নি।</string>
+    <string name="top_plays_note">শুধু এই ফোনে, কোথাও পাঠানো হয় না।</string>
+    <string name="top_plays_clear">তালিকা মুছুন</string>
 </resources>

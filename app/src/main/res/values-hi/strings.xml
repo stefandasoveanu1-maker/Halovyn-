@@ -767,4 +767,8 @@
     <string name="d_pl_order">सहेजी गई प्लेलिस्ट का क्रम बदलने के लिए टैप करें।</string>
     <string name="pl_saved_on">सहेजा गया: %1$s</string>
     <string name="pl_tracks">गाने: %1$d</string>
+    <string name="top_plays">सबसे ज़्यादा सुने गए</string>
+    <string name="top_plays_empty">अभी तक कोई ट्रैक नहीं सुना गया।</string>
+    <string name="top_plays_note">सिर्फ़ इसी फ़ोन पर, कहीं नहीं भेजा जाता।</string>
+    <string name="top_plays_clear">सूची साफ़ करें</string>
 </resources>

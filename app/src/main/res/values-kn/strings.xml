@@ -767,4 +767,8 @@
     <string name="d_pl_order">ಉಳಿಸಿದ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳ ಕ್ರಮ ಬದಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="pl_saved_on">ಉಳಿಸಲಾಗಿದೆ: %1$s</string>
     <string name="pl_tracks">ಹಾಡುಗಳು: %1$d</string>
+    <string name="top_plays">ಹೆಚ್ಚು ಕೇಳಿದವು</string>
+    <string name="top_plays_empty">ಇನ್ನೂ ಯಾವುದೇ ಟ್ರ್ಯಾಕ್ ಕೇಳಿಲ್ಲ.</string>
+    <string name="top_plays_note">ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ, ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
+    <string name="top_plays_clear">ಪಟ್ಟಿ ತೆರವುಗೊಳಿಸಿ</string>
 </resources>

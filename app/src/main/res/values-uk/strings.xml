@@ -767,4 +767,8 @@
     <string name="d_pl_order">Торкніться, щоб змінити порядок збережених плейлистів.</string>
     <string name="pl_saved_on">Збережено %1$s</string>
     <string name="pl_tracks">Треки: %1$d</string>
+    <string name="top_plays">Найчастіше слухаєте</string>
+    <string name="top_plays_empty">Ще не прослухано жодного треку.</string>
+    <string name="top_plays_note">Лише на цьому телефоні, нікуди не надсилається.</string>
+    <string name="top_plays_clear">Очистити список</string>
 </resources>

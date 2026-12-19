@@ -1157,12 +1157,28 @@ class PlaybackService : Service() {
     private fun countStart() {
         if (!this.prefs!!.getBoolean("countDone", false)) {
             this.prefs!!.edit().putInt("plays", this.prefs!!.getInt("plays", 0) + 1).apply()
+            this.tallyCurrent()
+        }
+    }
+    // „Cele mai ascultate” (Setări): piesa curentă se numără în files/plays-top.txt pe firul saveWork,
+    // fără disc pe firul principal. Adresa și numele se iau acum, pe firul principal, unde se schimbă lista.
+    private fun tallyCurrent() {
+        try {
+            if (this.index < 0 || this.index >= this.tracks.size) {
+                return
+            }
+            val key: String = this.tracks.get(this.index).toString()
+            val name: String = if (this.index < this.names.size) this.names.get(this.index) else ""
+            val app: Context = this.getApplicationContext()
+            this.saveWork.execute({ PlayTop.count(app, key, name) })
+        } catch (ignored: RuntimeException) {
         }
     }
     // Piesa curentă s-a terminat singură (nu a fost sărită).
     private fun trackDone() {
         if (this.prefs!!.getBoolean("countDone", false)) {
             this.prefs!!.edit().putInt("plays", this.prefs!!.getInt("plays", 0) + 1).apply()
+            this.tallyCurrent()
         }
         if (this.prefs!!.getBoolean("favDone", false)) {
             this.rememberFavorite()

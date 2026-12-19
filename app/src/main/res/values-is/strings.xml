@@ -767,4 +767,8 @@
     <string name="d_pl_order">Ýttu til að breyta röð vistaðra spilunarlista.</string>
     <string name="pl_saved_on">Vistað %1$s</string>
     <string name="pl_tracks">Lög: %1$d</string>
+    <string name="top_plays">Mest spilað</string>
+    <string name="top_plays_empty">Engin lög spiluð enn.</string>
+    <string name="top_plays_note">Aðeins í þessum síma, aldrei sent neitt.</string>
+    <string name="top_plays_clear">Hreinsa lista</string>
 </resources>

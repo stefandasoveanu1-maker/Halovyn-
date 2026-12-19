@@ -767,4 +767,8 @@
     <string name="d_pl_order">Tapiwch i newid trefn y rhestrau chwarae sydd wedi\'u cadw.</string>
     <string name="pl_saved_on">Cadwyd ar %1$s</string>
     <string name="pl_tracks">Traciau: %1$d</string>
+    <string name="top_plays">Wedi\'u chwarae fwyaf</string>
+    <string name="top_plays_empty">Dim traciau wedi\'u chwarae eto.</string>
+    <string name="top_plays_note">Ar y ffôn hwn yn unig, heb ei anfon i unman.</string>
+    <string name="top_plays_clear">Clirio\'r rhestr</string>
 </resources>

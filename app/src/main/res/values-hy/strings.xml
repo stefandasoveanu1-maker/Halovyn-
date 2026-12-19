@@ -767,4 +767,8 @@
     <string name="d_pl_order">Հպեք՝ պահված երգացանկերի հերթականությունը փոխելու համար։</string>
     <string name="pl_saved_on">Պահվել է՝ %1$s</string>
     <string name="pl_tracks">Երգեր՝ %1$d</string>
+    <string name="top_plays">Ամենաշատ լսվածները</string>
+    <string name="top_plays_empty">Դեռ ոչ մի երգ չի լսվել։</string>
+    <string name="top_plays_note">Միայն այս հեռախոսում, ոչ մի տեղ չի ուղարկվում։</string>
+    <string name="top_plays_clear">Մաքրել ցանկը</string>
 </resources>

@@ -15,7 +15,7 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-ACTUALIZAT = "2026-12-18"
+ACTUALIZAT = "2026-12-19"
 
 # Paginile: cheie -> (cale ro, cale en)
 CAI = {
@@ -129,6 +129,7 @@ FUNCTII = {
             "Bifează mai multe piese odată: mută, șterge, pune steluță.",
             "Până la 12 playlisturi salvate, cu data salvării și numărul de piese.",
             "Import și export de playlisturi .m3u.",
+            "„Cele mai ascultate” în Setări: primele 10 piese după redări, cu totalul redărilor și minutele ascultate, doar pe telefon.",
         ]),
         ("accesibilitate", "Pentru toți", [
             "Telefoane și tablete, rotire, ferestre multiple și imagine în imagine.",
@@ -173,6 +174,7 @@ FUNCTII = {
             "Select many tracks at once: move, delete, star.",
             "Up to 12 saved playlists, with the save date and track count.",
             "Import and export .m3u playlists.",
+            "“Most played” in Settings: your top 10 tracks by plays, with total plays and minutes listened, kept on the phone only.",
         ]),
         ("accesibilitate", "For everyone", [
             "Phones and tablets, rotation, multi-window and picture-in-picture.",
@@ -299,6 +301,7 @@ NOUTATI = {
             "„Redenumește un playlist”, „Duplică un playlist” și „Exportă un playlist (.m3u)”.",
             "„Exportă lista (.m3u)” și „Importă playlist (.m3u)”, și pentru fișierele făcute pe Windows.",
             "„Anulează ordonarea” în Listă, după o sortare, o inversare sau o amestecare.",
+            "„Cele mai ascultate” în Setări: primele 10 piese după redări, totalul redărilor și minutele ascultate; „Golește lista” le șterge.",
         ]),
         ("accesibilitate", "Pentru toți", [
             "Ctrl + L deschide „Listă”, Ctrl + F „Caută în listă”, Ctrl + P „Playlisturi”, Ctrl + , „Setări”.",
@@ -320,6 +323,7 @@ NOUTATI = {
             "Rename, duplicate and export a single saved playlist as .m3u.",
             "Export the queue and import .m3u playlists, including files made on Windows.",
             "“Undo ordering” in the queue, after sorting, reversing or shuffling.",
+            "“Most played” in Settings: your top 10 tracks by plays, total plays and minutes listened; “Clear list” wipes it.",
         ]),
         ("accesibilitate", "For everyone", [
             "Ctrl + L opens the “Queue”, Ctrl + F “Search the queue”, Ctrl + P “Playlists”, Ctrl + , “Settings”.",

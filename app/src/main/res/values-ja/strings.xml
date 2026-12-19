@@ -767,4 +767,8 @@
     <string name="d_pl_order">保存したプレイリストの並び順を変更するにはタップします。</string>
     <string name="pl_saved_on">保存日: %1$s</string>
     <string name="pl_tracks">曲数: %1$d</string>
+    <string name="top_plays">よく聴く曲</string>
+    <string name="top_plays_empty">まだ再生した曲はありません。</string>
+    <string name="top_plays_note">この端末内だけで保存され、どこにも送信されません。</string>
+    <string name="top_plays_clear">リストを消去</string>
 </resources>

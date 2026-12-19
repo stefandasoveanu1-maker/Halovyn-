@@ -767,4 +767,8 @@
     <string name="d_pl_order">Tapáil chun ord na seinmliostaí sábháilte a athrú.</string>
     <string name="pl_saved_on">Sábháilte ar %1$s</string>
     <string name="pl_tracks">Rianta: %1$d</string>
+    <string name="top_plays">Is mó a seinneadh</string>
+    <string name="top_plays_empty">Níor seinneadh aon rian fós.</string>
+    <string name="top_plays_note">Ar an bhfón seo amháin, ní sheoltar áit ar bith é.</string>
+    <string name="top_plays_clear">Glan an liosta</string>
 </resources>

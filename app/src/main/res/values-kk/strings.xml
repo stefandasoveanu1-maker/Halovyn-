@@ -767,4 +767,8 @@
     <string name="d_pl_order">Сақталған тізімдердің ретін өзгерту үшін түртіңіз.</string>
     <string name="pl_saved_on">Сақталған күні: %1$s</string>
     <string name="pl_tracks">Тректер: %1$d</string>
+    <string name="top_plays">Ең көп тыңдалғандар</string>
+    <string name="top_plays_empty">Әзірге бірде-бір трек тыңдалмады.</string>
+    <string name="top_plays_note">Тек осы телефонда, ешқайда жіберілмейді.</string>
+    <string name="top_plays_clear">Тізімді тазалау</string>
 </resources>

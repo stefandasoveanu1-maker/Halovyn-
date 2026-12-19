@@ -767,4 +767,8 @@
     <string name="d_pl_order">محفوظ پلے لسٹس کی ترتیب بدلنے کے لیے تھپتھپائیں۔</string>
     <string name="pl_saved_on">محفوظ کیا گیا: %1$s</string>
     <string name="pl_tracks">گانے: %1$d</string>
+    <string name="top_plays">سب سے زیادہ سنے گئے</string>
+    <string name="top_plays_empty">ابھی تک کوئی ٹریک نہیں سنا گیا۔</string>
+    <string name="top_plays_note">صرف اسی فون پر، کہیں نہیں بھیجا جاتا۔</string>
+    <string name="top_plays_clear">فہرست صاف کریں</string>
 </resources>

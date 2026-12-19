@@ -767,4 +767,8 @@
     <string name="d_pl_order">Gusa ili kubadilisha mpangilio wa orodha zilizohifadhiwa.</string>
     <string name="pl_saved_on">Imehifadhiwa %1$s</string>
     <string name="pl_tracks">Nyimbo: %1$d</string>
+    <string name="top_plays">Zilizosikilizwa zaidi</string>
+    <string name="top_plays_empty">Bado hakuna wimbo uliochezwa.</string>
+    <string name="top_plays_note">Kwenye simu hii pekee, hakitumwi popote.</string>
+    <string name="top_plays_clear">Futa orodha</string>
 </resources>

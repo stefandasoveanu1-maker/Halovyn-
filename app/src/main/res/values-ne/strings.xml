@@ -767,4 +767,8 @@
     <string name="d_pl_order">सुरक्षित प्लेलिस्टको क्रम बदल्न ट्याप गर्नुहोस्।</string>
     <string name="pl_saved_on">सुरक्षित गरिएको: %1$s</string>
     <string name="pl_tracks">गीतहरू: %1$d</string>
+    <string name="top_plays">सबैभन्दा धेरै सुनिएका</string>
+    <string name="top_plays_empty">अहिलेसम्म कुनै ट्र्याक सुनिएको छैन।</string>
+    <string name="top_plays_note">यही फोनमा मात्र, कतै पठाइँदैन।</string>
+    <string name="top_plays_clear">सूची खाली गर्नुहोस्</string>
 </resources>

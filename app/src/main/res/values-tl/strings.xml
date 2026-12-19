@@ -767,4 +767,8 @@
     <string name="d_pl_order">I-tap para baguhin ang ayos ng mga naka-save na playlist.</string>
     <string name="pl_saved_on">Na-save noong %1$s</string>
     <string name="pl_tracks">Mga kanta: %1$d</string>
+    <string name="top_plays">Pinakamadalas patugtugin</string>
+    <string name="top_plays_empty">Wala pang track na napatugtog.</string>
+    <string name="top_plays_note">Sa teleponong ito lang, hindi ipinapadala kahit saan.</string>
+    <string name="top_plays_clear">I-clear ang listahan</string>
 </resources>

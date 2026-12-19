@@ -767,4 +767,8 @@
     <string name="d_pl_order">Saqlangan pleylistlar tartibini o\'zgartirish uchun bosing.</string>
     <string name="pl_saved_on">Saqlangan: %1$s</string>
     <string name="pl_tracks">Treklar: %1$d</string>
+    <string name="top_plays">Eng koʻp tinglanganlar</string>
+    <string name="top_plays_empty">Hali birorta trek tinglanmagan.</string>
+    <string name="top_plays_note">Faqat shu telefonda, hech qayerga yuborilmaydi.</string>
+    <string name="top_plays_clear">Roʻyxatni tozalash</string>
 </resources>

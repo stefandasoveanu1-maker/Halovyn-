@@ -410,6 +410,10 @@ class PlaybackService : Service() {
     private var heard: Int = 0
     private var heardAnchor: Long = 0L
     private var heardCarry: Long = 0L
+    // Secundele ascultate din piesa curentă, încă nescrise în files/plays-top.txt („Cele mai ascultate”).
+    private var listenKey: String? = null
+    private var listenName: String = ""
+    private var listenSec: Int = 0
     private var showVisuals: Boolean = false
     private var lowCapture: Boolean = false
     private var probeDb = -100
@@ -474,6 +478,7 @@ class PlaybackService : Service() {
         if (beforeHeard / 30 != this@PlaybackService.heard / 30 && this@PlaybackService.prefs != null) {
             this@PlaybackService.prefs!!.edit().putInt("heard", this@PlaybackService.heard).apply()
         }
+        this@PlaybackService.noteListen(this@PlaybackService.heard - beforeHeard)
         var fading: Boolean = pulse.fading
         var visible: Boolean = this@PlaybackService.showVisuals || this@PlaybackService.hearProbe()
         var lean: Boolean = BackPace.lean(visible, this@PlaybackService.prefs!!.getBoolean("leanTick", false))
@@ -1314,6 +1319,51 @@ class PlaybackService : Service() {
         this.heardAnchor = mark.anchor
         if (before / 30 != this.heard / 30 && this.prefs != null) {
             this.prefs!!.edit().putInt("heard", this.heard).apply()
+        }
+        this.noteListen(this.heard - before)
+        if (!playing) {
+            // Pauză: secundele strânse se scriu acum, ca o oprire a procesului de către producător
+            // (HyperOS/MIUI, One UI, ColorOS, telefoanele cu 1-2 GB RAM) să nu le piardă.
+            this.flushListen()
+        }
+    }
+    // Secundele ascultate în plus se adună în memorie pentru piesa care cântă; la schimbarea piesei,
+    // la pauză, la oprirea serviciului sau la fiecare 2 minute se scriu pe firul saveWork (fără disc pe
+    // firul principal, câțiva KB pe scriere, deci fără uzura memoriei pe telefoanele ieftine).
+    private fun noteListen(delta: Int) {
+        if (delta <= 0) {
+            return
+        }
+        try {
+            if (this.index < 0 || this.index >= this.tracks.size) {
+                return
+            }
+            val key: String = this.tracks.get(this.index).toString()
+            if (key != this.listenKey) {
+                this.flushListen()
+                this.listenKey = key
+            }
+            this.listenName = if (this.index < this.names.size) this.names.get(this.index) else ""
+            this.listenSec += delta
+            if (this.listenSec >= 120) {
+                this.flushListen()
+            }
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    private fun flushListen() {
+        val key: String? = this.listenKey
+        val name: String = this.listenName
+        val seconds: Int = this.listenSec
+        this.listenSec = 0
+        if (key == null || seconds <= 0) {
+            return
+        }
+        try {
+            val app: Context = this.getApplicationContext()
+            this.saveWork.execute({ PlayTop.listen(app, key, name, seconds) })
+        } catch (ignored: RuntimeException) {
+            // Firul de scriere e deja oprit (serviciul se închide): secundele se pierd, fără cădere.
         }
     }
     fun heard(): Int {
@@ -7096,6 +7146,8 @@ class PlaybackService : Service() {
         ++this.mixToken
         this.addWork.shutdownNow()
         this.metaWork.shutdownNow()
+        // Secundele încă nescrise din „Cele mai ascultate” intră în coadă înainte de oprirea firului.
+        this.flushListen()
         this.saveWork.shutdown()
         // Scriem acum ultima versiune a listei, dacă firul de scriere n-a apucat-o.
         this.flushQueue()

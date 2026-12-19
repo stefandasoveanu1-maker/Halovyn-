@@ -1438,8 +1438,8 @@ open class MainActivity : Activity() {
         } catch (ignored: RuntimeException) {
         }
     }
-    // „Cele mai ascultate” (Setări): primele 10 piese după numărul de redări, plus totalul redărilor și
-    // minutele ascultate. Fișierul se citește pe un fir de fundal (fără disc pe firul principal, nici pe
+    // „Cele mai ascultate” (Setări): primele 10 piese după numărul de redări, cu minutele ascultate din
+    // fiecare, plus totalul redărilor și minutele ascultate. Fișierul se citește pe un fir de fundal (fără disc pe firul principal, nici pe
     // telefoanele lente cu 1-2 GB RAM); dialogul se arată doar dacă ecranul încă trăiește. Datele stau
     // doar pe telefon (files/plays-top.txt, exclus din backup) și nu se trimit nicăieri.
     private fun showTopPlays() {
@@ -1471,7 +1471,12 @@ open class MainActivity : Activity() {
                 var from: Int = text.length
                 text.append(place.toString()).append(". ").append(name)
                 text.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), from, text.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                text.append("  \u2014  ").append(getString(R.string.plays, entry.count)).append("\n")
+                text.append("  \u2014  ").append(getString(R.string.plays, entry.count))
+                // Minutele ascultate de fapt din piesă (din codul 102); piesele numărate înainte au doar redările.
+                if (entry.seconds >= 60) {
+                    text.append("  \u00B7  ").append(getString(R.string.sleep_min, entry.seconds / 60))
+                }
+                text.append("\n")
                 place++
             }
             text.append("\n").append(getString(R.string.top_plays_note))

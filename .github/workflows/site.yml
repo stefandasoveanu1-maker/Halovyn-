@@ -36,6 +36,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: site-pages
@@ -66,12 +67,22 @@ jobs:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           PLAY_PISTA_INCHIS: ${{ vars.PLAY_PISTA_INCHIS }}
           PLAY_PISTA_DESCHIS: ${{ vars.PLAY_PISTA_DESCHIS }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
             echo "::notice::Fără secretul PLAY_SERVICE_ACCOUNT_JSON: categoria Versiuni rămâne cu starea din depozit."
             echo "schimbat=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # Google Play ține o singură editare deschisă: dacă acum lucrează „Lansare” sau „Magazin”, nu deschidem
+          # alta (le-ar șterge-o pe a lor); starea se citește la rularea următoare.
+          for flux in release.yml magazin.yml; do
+            if [ "$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/$flux/runs?status=in_progress&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)" != "0" ]; then
+              echo "::notice::Rulează acum $flux: citirea stării din Google Play se amână."
+              echo "schimbat=false" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+          done
           python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
           curl -fsS --max-time 30 https://halovyn.ro/stare-play.json -o "$RUNNER_TEMP/anterior.json" || rm -f "$RUNNER_TEMP/anterior.json"
           if [ -f "$RUNNER_TEMP/anterior.json" ]; then
@@ -96,7 +107,13 @@ jobs:
               # Urcare în main sau pornire de mână: publicăm, dar dacă citirea din Play a picat la jumătate,
               # refacem paginile din depozit, ca site-ul să rămână întreg.
               if [ "${{ steps.stare.outcome }}" != "success" ]; then
-                git checkout -- ci/stare-play.json
+                # Păstrăm starea deja publicată pe site (mai nouă decât cea din depozit), dacă se poate citi.
+                if curl -fsS --max-time 30 https://halovyn.ro/stare-play.json -o "$RUNNER_TEMP/publicata.json" \
+                   && python3 -m json.tool "$RUNNER_TEMP/publicata.json" > /dev/null; then
+                  cp "$RUNNER_TEMP/publicata.json" ci/stare-play.json
+                else
+                  git checkout -- ci/stare-play.json
+                fi
                 python3 ci/site-genereaza.py site
                 python3 ci/site-verifica.py site
               fi

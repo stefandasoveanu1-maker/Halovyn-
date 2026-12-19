@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">سب سے چھوٹے گانے سے سب سے لمبے تک۔</string>
     <string name="facts_reading">گانوں کے البم اور دورانیہ پڑھے جا رہے ہیں…</string>
     <string name="facts_none">فائل میں گانوں کا البم یا دورانیہ نہیں ہے۔</string>
+    <string name="sort_date">تاریخ</string>
+    <string name="menu_sort_date">تاریخ کے مطابق ترتیب دیں</string>
+    <string name="d_menu_sort_date">فون کے نئے ترین ٹریک پہلے۔</string>
+    <string name="facts_reading_date">ٹریکس کی تاریخیں پڑھی جا رہی ہیں…</string>
+    <string name="facts_none_date">ٹریکس کی فون پر کوئی معلوم تاریخ نہیں۔</string>
 </resources>

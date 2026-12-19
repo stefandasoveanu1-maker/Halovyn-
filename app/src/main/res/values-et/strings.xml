@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Lühimast loost pikimani.</string>
     <string name="facts_reading">Loetakse lugude albumeid ja kestusi…</string>
     <string name="facts_none">Lugude failis pole albumit ega kestust.</string>
+    <string name="sort_date">Kuupäev</string>
+    <string name="menu_sort_date">Sordi kuupäeva järgi</string>
+    <string name="d_menu_sort_date">Telefoni uusimad lood esimesena.</string>
+    <string name="facts_reading_date">Lugude kuupäevi loetakse…</string>
+    <string name="facts_none_date">Lugudel pole telefonis teadaolevat kuupäeva.</string>
 </resources>

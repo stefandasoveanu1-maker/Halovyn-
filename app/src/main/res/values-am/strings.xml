@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">ከአጭሩ ዘፈን እስከ ረጅሙ።</string>
     <string name="facts_reading">የዘፈኖች አልበምና ርዝመት በመነበብ ላይ…</string>
     <string name="facts_none">ዘፈኖቹ በፋይሉ ውስጥ አልበም ወይም ርዝመት የላቸውም።</string>
+    <string name="sort_date">ቀን</string>
+    <string name="menu_sort_date">በቀን ደርድር</string>
+    <string name="d_menu_sort_date">በስልኩ ላይ ያሉ አዳዲስ ትራኮች መጀመሪያ።</string>
+    <string name="facts_reading_date">የትራኮች ቀኖች እየተነበቡ ነው…</string>
+    <string name="facts_none_date">ትራኮቹ በስልኩ ላይ የታወቀ ቀን የላቸውም።</string>
 </resources>

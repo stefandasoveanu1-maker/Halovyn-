@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">A legrövidebb számtól a leghosszabbig.</string>
     <string name="facts_reading">A számok albumának és hosszának beolvasása…</string>
     <string name="facts_none">A számok fájljában nincs album vagy hossz.</string>
+    <string name="sort_date">Dátum</string>
+    <string name="menu_sort_date">Rendezés dátum szerint</string>
+    <string name="d_menu_sort_date">A telefon legújabb számai elöl.</string>
+    <string name="facts_reading_date">A számok dátumának olvasása…</string>
+    <string name="facts_none_date">A számoknak nincs ismert dátuma a telefonon.</string>
 </resources>

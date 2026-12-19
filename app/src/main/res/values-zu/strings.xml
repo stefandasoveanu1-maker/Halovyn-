@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Kusuka kuthrekhi emfushane kakhulu kuya kwende kakhulu.</string>
     <string name="facts_reading">Kufundwa ama-albhamu nobude bamathrekhi…</string>
     <string name="facts_none">Amathrekhi awanayo i-albhamu noma ubude efayeleni.</string>
+    <string name="sort_date">Usuku</string>
+    <string name="menu_sort_date">Hlela ngosuku</string>
+    <string name="d_menu_sort_date">Amathrekhi amasha kakhulu efonini kuqala.</string>
+    <string name="facts_reading_date">Kufundwa izinsuku zamathrekhi…</string>
+    <string name="facts_none_date">Amathrekhi awanalo usuku olwaziwayo efonini.</string>
 </resources>

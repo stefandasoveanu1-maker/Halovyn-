@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Хамгийн богино дуунаас хамгийн уртад.</string>
     <string name="facts_reading">Дуунуудын цомог, хугацааг уншиж байна…</string>
     <string name="facts_none">Дуунуудын файлд цомог эсвэл хугацаа алга.</string>
+    <string name="sort_date">Огноо</string>
+    <string name="menu_sort_date">Огноогоор эрэмбэлэх</string>
+    <string name="d_menu_sort_date">Утсан дээрх хамгийн шинэ дуунууд эхэндээ.</string>
+    <string name="facts_reading_date">Дуунуудын огноог уншиж байна…</string>
+    <string name="facts_none_date">Дуунуудад утсан дээр мэдэгдэх огноо алга.</string>
 </resources>

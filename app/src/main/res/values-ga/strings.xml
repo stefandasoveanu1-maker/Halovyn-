@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Ón rian is giorra go dtí an ceann is faide.</string>
     <string name="facts_reading">Albaim agus fad na rianta á léamh…</string>
     <string name="facts_none">Níl albam ná fad ag na rianta sa chomhad.</string>
+    <string name="sort_date">Dáta</string>
+    <string name="menu_sort_date">Sórtáil de réir dáta</string>
+    <string name="d_menu_sort_date">Na rianta is nuaí ar an bhfón ar dtús.</string>
+    <string name="facts_reading_date">Dátaí na rianta á léamh…</string>
+    <string name="facts_none_date">Níl dáta ar eolas ag na rianta ar an bhfón.</string>
 </resources>

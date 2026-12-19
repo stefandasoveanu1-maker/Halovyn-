@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Ең қысқа әннен ең ұзынына дейін.</string>
     <string name="facts_reading">Әндердің альбомы мен ұзақтығы оқылуда…</string>
     <string name="facts_none">Әндердің файлында альбом не ұзақтық жоқ.</string>
+    <string name="sort_date">Күні</string>
+    <string name="menu_sort_date">Күні бойынша сұрыптау</string>
+    <string name="d_menu_sort_date">Алдымен телефондағы ең жаңа тректер.</string>
+    <string name="facts_reading_date">Тректердің күндері оқылуда…</string>
+    <string name="facts_none_date">Тректердің телефонда белгілі күні жоқ.</string>
 </resources>

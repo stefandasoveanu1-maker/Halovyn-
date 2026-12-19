@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">အတိုဆုံးသီချင်းမှ အရှည်ဆုံးအထိ။</string>
     <string name="facts_reading">သီချင်းများ၏ အယ်လ်ဘမ်နှင့် ကြာချိန်ကို ဖတ်နေသည်…</string>
     <string name="facts_none">ဖိုင်တွင် သီချင်းများ၏ အယ်လ်ဘမ် သို့မဟုတ် ကြာချိန် မရှိပါ။</string>
+    <string name="sort_date">ရက်စွဲ</string>
+    <string name="menu_sort_date">ရက်စွဲအလိုက် စီရန်</string>
+    <string name="d_menu_sort_date">ဖုန်းပေါ်ရှိ အသစ်ဆုံးသီချင်းများ အရင်။</string>
+    <string name="facts_reading_date">သီချင်းရက်စွဲများကို ဖတ်နေသည်…</string>
+    <string name="facts_none_date">သီချင်းများတွင် ဖုန်းပေါ်၌ သိရှိသော ရက်စွဲမရှိပါ။</string>
 </resources>

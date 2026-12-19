@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Eng qisqa qo‘shiqdan eng uzunigacha.</string>
     <string name="facts_reading">Qo‘shiqlarning albomi va davomiyligi o‘qilmoqda…</string>
     <string name="facts_none">Qo‘shiqlar faylida albom yoki davomiylik yo‘q.</string>
+    <string name="sort_date">Sana</string>
+    <string name="menu_sort_date">Sana bo‘yicha saralash</string>
+    <string name="d_menu_sort_date">Avval telefondagi eng yangi treklar.</string>
+    <string name="facts_reading_date">Treklar sanalari o‘qilmoqda…</string>
+    <string name="facts_none_date">Treklarning telefonda maʼlum sanasi yo‘q.</string>
 </resources>

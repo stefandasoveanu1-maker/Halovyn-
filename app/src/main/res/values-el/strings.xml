@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Από το συντομότερο κομμάτι στο μεγαλύτερο.</string>
     <string name="facts_reading">Ανάγνωση άλμπουμ και διάρκειας κομματιών…</string>
     <string name="facts_none">Τα κομμάτια δεν έχουν άλμπουμ ή διάρκεια στο αρχείο.</string>
+    <string name="sort_date">Ημερομηνία</string>
+    <string name="menu_sort_date">Ταξινόμηση κατά ημερομηνία</string>
+    <string name="d_menu_sort_date">Πρώτα τα νεότερα κομμάτια του τηλεφώνου.</string>
+    <string name="facts_reading_date">Διαβάζονται οι ημερομηνίες των κομματιών…</string>
+    <string name="facts_none_date">Τα κομμάτια δεν έχουν γνωστή ημερομηνία στο τηλέφωνο.</string>
 </resources>

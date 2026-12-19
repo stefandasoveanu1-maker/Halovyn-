@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">가장 짧은 곡부터 가장 긴 곡까지.</string>
     <string name="facts_reading">곡의 앨범과 길이를 읽는 중…</string>
     <string name="facts_none">곡 파일에 앨범이나 길이가 없습니다.</string>
+    <string name="sort_date">날짜</string>
+    <string name="menu_sort_date">날짜순 정렬</string>
+    <string name="d_menu_sort_date">휴대폰의 최신 곡부터.</string>
+    <string name="facts_reading_date">곡의 날짜를 읽는 중…</string>
+    <string name="facts_none_date">곡에 휴대폰에서 알려진 날짜가 없습니다.</string>
 </resources>

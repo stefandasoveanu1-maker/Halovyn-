@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Frá stysta laginu til þess lengsta.</string>
     <string name="facts_reading">Les plötur og lengd laga…</string>
     <string name="facts_none">Lögin hafa enga plötu eða lengd í skránni.</string>
+    <string name="sort_date">Dagsetning</string>
+    <string name="menu_sort_date">Raða eftir dagsetningu</string>
+    <string name="d_menu_sort_date">Nýjustu lögin í símanum fyrst.</string>
+    <string name="facts_reading_date">Les dagsetningar laganna…</string>
+    <string name="facts_none_date">Lögin hafa enga þekkta dagsetningu í símanum.</string>
 </resources>

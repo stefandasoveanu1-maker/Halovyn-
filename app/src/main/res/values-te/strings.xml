@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">అతి చిన్న పాట నుండి అతి పొడవైన దాని వరకు.</string>
     <string name="facts_reading">పాటల ఆల్బమ్ మరియు నిడివి చదువుతోంది…</string>
     <string name="facts_none">ఫైల్‌లో పాటలకు ఆల్బమ్ లేదా నిడివి లేదు.</string>
+    <string name="sort_date">తేదీ</string>
+    <string name="menu_sort_date">తేదీ ప్రకారం క్రమపరచు</string>
+    <string name="d_menu_sort_date">ఫోన్‌లోని కొత్త ట్రాక్‌లు ముందు.</string>
+    <string name="facts_reading_date">ట్రాక్‌ల తేదీలు చదువుతోంది…</string>
+    <string name="facts_none_date">ట్రాక్‌లకు ఫోన్‌లో తెలిసిన తేదీ లేదు.</string>
 </resources>

@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">מהרצועה הקצרה ביותר לארוכה ביותר.</string>
     <string name="facts_reading">קורא אלבומים ומשכי רצועות…</string>
     <string name="facts_none">לרצועות אין אלבום או משך בקובץ.</string>
+    <string name="sort_date">תאריך</string>
+    <string name="menu_sort_date">מיון לפי תאריך</string>
+    <string name="d_menu_sort_date">הרצועות החדשות ביותר בטלפון קודם.</string>
+    <string name="facts_reading_date">קורא את תאריכי הרצועות…</string>
+    <string name="facts_none_date">לרצועות אין תאריך ידוע בטלפון.</string>
 </resources>

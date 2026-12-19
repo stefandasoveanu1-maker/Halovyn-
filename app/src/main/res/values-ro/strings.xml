@@ -20,4 +20,9 @@
     <string name="d_menu_sort_duration">De la cea mai scurtă piesă la cea mai lungă.</string>
     <string name="facts_reading">Se citesc albumele și duratele pieselor…</string>
     <string name="facts_none">Piesele nu au album sau durată în fișier.</string>
+    <string name="sort_date">Dată</string>
+    <string name="menu_sort_date">Ordonează după dată</string>
+    <string name="d_menu_sort_date">Cele mai noi piese de pe telefon întâi.</string>
+    <string name="facts_reading_date">Se citesc datele pieselor…</string>
+    <string name="facts_none_date">Piesele nu au o dată cunoscută pe telefon.</string>
 </resources>

@@ -3592,7 +3592,8 @@ class PlaybackService : Service() {
         this.emit()
     }
     /**
-     * Ordonează Lista după album (TrackFacts.BY_ALBUM) sau după durată (TrackFacts.BY_DURATION). Adresele
+     * Ordonează Lista după album (TrackFacts.BY_ALBUM), după durată (TrackFacts.BY_DURATION) sau după data
+     * fișierului, cele mai noi întâi (TrackFacts.BY_DATE). Adresele
      * se copiază pe firul principal, informațiile lipsă din cache se citesc pe firul metaWork, iar noua
      * ordine se aplică înapoi pe firul principal, pe lista de atunci (piesele adăugate între timp rămân la
      * sfârșit). [done] primește pe firul principal: -1 dacă o citire e deja în lucru sau Lista are sub 2 piese, 0 dacă nicio piesă nu
@@ -3632,7 +3633,11 @@ class PlaybackService : Service() {
                         val known: TrackFacts.Facts? = cache.remove(key)
                         // Piesele din Lista de acum trec la capăt (cele folosite cel mai recent), ca limita
                         // fișierului să scoată întâi piesele vechi, nu pe cele care tocmai se ordonează.
-                        if (known != null) {
+                        if (known != null && by == TrackFacts.BY_DATE && known.dateMs == TrackFacts.DATE_UNREAD) {
+                            // Rând din codul 99, fără dată: se citește doar data, fără să se deschidă fișierul.
+                            cache[key] = TrackFacts.Facts(known.durationMs, known.number, known.album, TrackMeta.date(context, uri))
+                            changed = true
+                        } else if (known != null) {
                             cache[key] = known
                         } else {
                             cache[key] = TrackMeta.read(context, uri)
@@ -3667,7 +3672,7 @@ class PlaybackService : Service() {
             val key = uri.toString()
             keys.add(key)
             val f = facts[key]
-            if (f != null && (if (by == TrackFacts.BY_ALBUM) f.album.isNotEmpty() else f.durationMs > 0L)) {
+            if (TrackFacts.has(f, by)) {
                 ++known
             }
         }

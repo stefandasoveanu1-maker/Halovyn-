@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">От най-късата песен до най-дългата.</string>
     <string name="facts_reading">Четат се албумите и продължителността на песните…</string>
     <string name="facts_none">Песните нямат албум или продължителност във файла.</string>
+    <string name="sort_date">Дата</string>
+    <string name="menu_sort_date">Подреди по дата</string>
+    <string name="d_menu_sort_date">Първо най-новите песни на телефона.</string>
+    <string name="facts_reading_date">Четат се датите на песните…</string>
+    <string name="facts_none_date">Песните нямат известна дата на телефона.</string>
 </resources>

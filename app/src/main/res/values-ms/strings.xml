@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Daripada lagu terpendek hingga terpanjang.</string>
     <string name="facts_reading">Membaca album dan tempoh lagu…</string>
     <string name="facts_none">Lagu tiada album atau tempoh dalam fail.</string>
+    <string name="sort_date">Tarikh</string>
+    <string name="menu_sort_date">Isih mengikut tarikh</string>
+    <string name="d_menu_sort_date">Lagu terbaharu di telefon dahulu.</string>
+    <string name="facts_reading_date">Membaca tarikh lagu…</string>
+    <string name="facts_none_date">Lagu tiada tarikh yang diketahui di telefon.</string>
 </resources>

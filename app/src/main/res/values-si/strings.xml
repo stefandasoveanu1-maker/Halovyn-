@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">කෙටිම ගීතයේ සිට දිගම ගීතය දක්වා.</string>
     <string name="facts_reading">ගීතවල ඇල්බම සහ කාලය කියවමින්…</string>
     <string name="facts_none">ගොනුවේ ගීතවලට ඇල්බමයක් හෝ කාලයක් නැත.</string>
+    <string name="sort_date">දිනය</string>
+    <string name="menu_sort_date">දිනය අනුව පෙළගස්වන්න</string>
+    <string name="d_menu_sort_date">දුරකථනයේ නවතම ගීත මුලින්.</string>
+    <string name="facts_reading_date">ගීතවල දින කියවමින්…</string>
+    <string name="facts_none_date">ගීතවලට දුරකථනයේ දන්නා දිනයක් නැත.</string>
 </resources>

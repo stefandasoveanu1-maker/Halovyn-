@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Від найкоротшого треку до найдовшого.</string>
     <string name="facts_reading">Читаються альбоми й тривалість треків…</string>
     <string name="facts_none">У файлах треків немає альбому чи тривалості.</string>
+    <string name="sort_date">Дата</string>
+    <string name="menu_sort_date">Упорядкувати за датою</string>
+    <string name="d_menu_sort_date">Спочатку найновіші треки на телефоні.</string>
+    <string name="facts_reading_date">Читаються дати треків…</string>
+    <string name="facts_none_date">Треки не мають відомої дати на телефоні.</string>
 </resources>

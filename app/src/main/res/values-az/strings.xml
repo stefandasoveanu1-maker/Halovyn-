@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Ən qısa mahnıdan ən uzununa.</string>
     <string name="facts_reading">Mahnıların albomu və müddəti oxunur…</string>
     <string name="facts_none">Mahnıların faylında albom və ya müddət yoxdur.</string>
+    <string name="sort_date">Tarix</string>
+    <string name="menu_sort_date">Tarixə görə sırala</string>
+    <string name="d_menu_sort_date">Telefondakı ən yeni treklər əvvəl.</string>
+    <string name="facts_reading_date">Treklərin tarixləri oxunur…</string>
+    <string name="facts_none_date">Treklərin telefonda məlum tarixi yoxdur.</string>
 </resources>

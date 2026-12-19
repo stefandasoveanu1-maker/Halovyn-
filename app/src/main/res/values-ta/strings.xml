@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">மிகக் குறுகிய பாடலிலிருந்து மிக நீளமானது வரை.</string>
     <string name="facts_reading">பாடல்களின் ஆல்பமும் நீளமும் படிக்கப்படுகின்றன…</string>
     <string name="facts_none">கோப்பில் பாடல்களுக்கு ஆல்பம் அல்லது நீளம் இல்லை.</string>
+    <string name="sort_date">தேதி</string>
+    <string name="menu_sort_date">தேதிப்படி வரிசைப்படுத்து</string>
+    <string name="d_menu_sort_date">ஃபோனின் புதிய பாடல்கள் முதலில்.</string>
+    <string name="facts_reading_date">பாடல்களின் தேதிகள் படிக்கப்படுகின்றன…</string>
+    <string name="facts_none_date">பாடல்களுக்கு ஃபோனில் அறியப்பட்ட தேதி இல்லை.</string>
 </resources>

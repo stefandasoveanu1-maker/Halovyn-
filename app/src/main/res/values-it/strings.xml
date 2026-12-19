@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Dal brano più corto al più lungo.</string>
     <string name="facts_reading">Lettura di album e durata dei brani…</string>
     <string name="facts_none">I brani non hanno album né durata nel file.</string>
+    <string name="sort_date">Data</string>
+    <string name="menu_sort_date">Ordina per data</string>
+    <string name="d_menu_sort_date">Prima i brani più recenti del telefono.</string>
+    <string name="facts_reading_date">Lettura delle date dei brani…</string>
+    <string name="facts_none_date">I brani non hanno una data nota sul telefono.</string>
 </resources>

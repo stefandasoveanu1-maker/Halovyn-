@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">સૌથી નાના ગીતથી સૌથી લાંબા સુધી.</string>
     <string name="facts_reading">ગીતોના આલ્બમ અને સમયગાળો વંચાઈ રહ્યા છે…</string>
     <string name="facts_none">ફાઇલમાં ગીતોનો આલ્બમ કે સમયગાળો નથી.</string>
+    <string name="sort_date">તારીખ</string>
+    <string name="menu_sort_date">તારીખ પ્રમાણે ગોઠવો</string>
+    <string name="d_menu_sort_date">ફોન પરના સૌથી નવા ટ્રેક પહેલા.</string>
+    <string name="facts_reading_date">ટ્રેકની તારીખો વાંચી રહ્યા છીએ…</string>
+    <string name="facts_none_date">ટ્રેકની ફોન પર કોઈ જાણીતી તારીખ નથી.</string>
 </resources>

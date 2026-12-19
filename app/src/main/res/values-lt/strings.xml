@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Nuo trumpiausio kūrinio iki ilgiausio.</string>
     <string name="facts_reading">Skaitomi kūrinių albumai ir trukmės…</string>
     <string name="facts_none">Kūrinių faile nėra albumo ar trukmės.</string>
+    <string name="sort_date">Data</string>
+    <string name="menu_sort_date">Rikiuoti pagal datą</string>
+    <string name="d_menu_sort_date">Pirmiausia naujausi telefono takeliai.</string>
+    <string name="facts_reading_date">Skaitomos takelių datos…</string>
+    <string name="facts_none_date">Takeliai neturi žinomos datos telefone.</string>
 </resources>

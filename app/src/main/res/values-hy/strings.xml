@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Ամենակարճ երգից մինչև ամենաերկարը։</string>
     <string name="facts_reading">Կարդացվում են երգերի ալբոմներն ու տևողությունները…</string>
     <string name="facts_none">Երգերի ֆայլում ալբոմ կամ տևողություն չկա։</string>
+    <string name="sort_date">Ամսաթիվ</string>
+    <string name="menu_sort_date">Դասավորել ըստ ամսաթվի</string>
+    <string name="d_menu_sort_date">Սկզբում հեռախոսի ամենանոր երգերը։</string>
+    <string name="facts_reading_date">Կարդացվում են երգերի ամսաթվերը…</string>
+    <string name="facts_none_date">Երգերը հեռախոսում հայտնի ամսաթիվ չունեն։</string>
 </resources>

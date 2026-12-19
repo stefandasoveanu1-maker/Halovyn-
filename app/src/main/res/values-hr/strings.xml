@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Od najkraće pjesme do najdulje.</string>
     <string name="facts_reading">Čitaju se albumi i trajanja pjesama…</string>
     <string name="facts_none">Pjesme nemaju album ni trajanje u datoteci.</string>
+    <string name="sort_date">Datum</string>
+    <string name="menu_sort_date">Poredaj po datumu</string>
+    <string name="d_menu_sort_date">Najnovije pjesme na telefonu prve.</string>
+    <string name="facts_reading_date">Čitaju se datumi pjesama…</string>
+    <string name="facts_none_date">Pjesme nemaju poznat datum na telefonu.</string>
 </resources>

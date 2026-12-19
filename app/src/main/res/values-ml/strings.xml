@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">ഏറ്റവും ചെറിയ പാട്ടിൽ നിന്ന് ഏറ്റവും നീളമുള്ളതിലേക്ക്.</string>
     <string name="facts_reading">പാട്ടുകളുടെ ആൽബവും ദൈർഘ്യവും വായിക്കുന്നു…</string>
     <string name="facts_none">ഫയലിൽ പാട്ടുകൾക്ക് ആൽബമോ ദൈർഘ്യമോ ഇല്ല.</string>
+    <string name="sort_date">തീയതി</string>
+    <string name="menu_sort_date">തീയതി പ്രകാരം അടുക്കുക</string>
+    <string name="d_menu_sort_date">ഫോണിലെ ഏറ്റവും പുതിയ ട്രാക്കുകൾ ആദ്യം.</string>
+    <string name="facts_reading_date">ട്രാക്കുകളുടെ തീയതികൾ വായിക്കുന്നു…</string>
+    <string name="facts_none_date">ട്രാക്കുകൾക്ക് ഫോണിൽ അറിയപ്പെടുന്ന തീയതിയില്ല.</string>
 </resources>

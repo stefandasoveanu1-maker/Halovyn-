@@ -40,5 +40,26 @@ object TrackFactsTest {
         // Aceeași piesă de două ori în Listă: ambele locuri rămân, una după alta.
         val twice = TrackFacts.order(listOf("a", "b", "a"), listOf("Zeta", "Alfa", "Zeta"), facts, TrackFacts.BY_DURATION)
         check(twice.toList() == listOf(1, 0, 2), "piesele repetate: " + twice.toList())
+
+        // Data: rândurile vechi (codul 99, fără dată) se citesc cu data necitită; cele noi o păstrează.
+        val old = TrackFacts.parse("185000\t2\tVara\tcontent://m/1\n")
+        check(old["content://m/1"]!!.dateMs == TrackFacts.DATE_UNREAD && old["content://m/1"]!!.album == "Vara", "rândul vechi fără dată")
+        val dated = LinkedHashMap<String, TrackFacts.Facts>()
+        dated["x"] = TrackFacts.Facts(1L, 0, "", 1700000000000L)
+        dated["y"] = TrackFacts.Facts(1L, 0, "", 0L)
+        dated["z"] = TrackFacts.Facts(1L, 0, "")
+        val again = TrackFacts.parse(TrackFacts.write(dated))
+        check(again["x"]!!.dateMs == 1700000000000L && again["y"]!!.dateMs == 0L && again["z"]!!.dateMs == TrackFacts.DATE_UNREAD, "data se scrie și se citește")
+        check(TrackFacts.parse("1\t0\tA\tk\tstricat\n")["k"]!!.dateMs == TrackFacts.DATE_UNREAD, "data stricată rămâne de citit")
+        check(TrackFacts.parse("1\t0\tA\tk\t-7\n")["k"]!!.dateMs == TrackFacts.DATE_UNREAD, "data negativă rămâne de citit")
+        val when_ = HashMap<String, TrackFacts.Facts>()
+        when_["a"] = TrackFacts.Facts(0L, 0, "", 100L)
+        when_["b"] = TrackFacts.Facts(0L, 0, "", 300L)
+        when_["c"] = TrackFacts.Facts(0L, 0, "", 300L)
+        when_["d"] = TrackFacts.Facts(0L, 0, "", 0L)
+        // "e" lipsește.
+        val byDate = TrackFacts.order(keys, names, when_, TrackFacts.BY_DATE)
+        check(byDate.toList() == listOf(1, 2, 0, 3, 4), "după dată, cele mai noi întâi, egalitatea după nume, necunoscutele la sfârșit: " + byDate.toList())
+        check(!TrackFacts.has(null, TrackFacts.BY_DATE) && !TrackFacts.has(TrackFacts.Facts(5L, 1, "A"), TrackFacts.BY_DATE) && TrackFacts.has(TrackFacts.Facts(0L, 0, "", 1L), TrackFacts.BY_DATE), "has după dată")
     }
 }

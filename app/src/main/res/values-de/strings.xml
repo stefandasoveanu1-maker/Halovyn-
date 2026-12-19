@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Vom kürzesten zum längsten Titel.</string>
     <string name="facts_reading">Alben und Dauer der Titel werden gelesen…</string>
     <string name="facts_none">Die Titel haben kein Album und keine Dauer in der Datei.</string>
+    <string name="sort_date">Datum</string>
+    <string name="menu_sort_date">Nach Datum sortieren</string>
+    <string name="d_menu_sort_date">Neueste Titel auf dem Telefon zuerst.</string>
+    <string name="facts_reading_date">Die Daten der Titel werden gelesen…</string>
+    <string name="facts_none_date">Die Titel haben kein bekanntes Datum auf dem Telefon.</string>
 </resources>

@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Od najkrótszego utworu do najdłuższego.</string>
     <string name="facts_reading">Odczytywanie albumów i czasu utworów…</string>
     <string name="facts_none">Utwory nie mają albumu ani czasu w pliku.</string>
+    <string name="sort_date">Data</string>
+    <string name="menu_sort_date">Sortuj według daty</string>
+    <string name="d_menu_sort_date">Najpierw najnowsze utwory w telefonie.</string>
+    <string name="facts_reading_date">Odczytywanie dat utworów…</string>
+    <string name="facts_none_date">Utwory nie mają znanej daty w telefonie.</string>
 </resources>

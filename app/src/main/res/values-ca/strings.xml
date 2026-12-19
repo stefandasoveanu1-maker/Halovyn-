@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">De la pista més curta a la més llarga.</string>
     <string name="facts_reading">S\'estan llegint els àlbums i durades de les pistes…</string>
     <string name="facts_none">Les pistes no tenen àlbum ni durada al fitxer.</string>
+    <string name="sort_date">Data</string>
+    <string name="menu_sort_date">Ordena per data</string>
+    <string name="d_menu_sort_date">Primer les pistes més noves del telèfon.</string>
+    <string name="facts_reading_date">S\'estan llegint les dates de les pistes…</string>
+    <string name="facts_none_date">Les pistes no tenen cap data coneguda al telèfon.</string>
 </resources>

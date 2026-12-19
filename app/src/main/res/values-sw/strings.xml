@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Kutoka wimbo mfupi zaidi hadi mrefu zaidi.</string>
     <string name="facts_reading">Inasoma albamu na muda wa nyimbo…</string>
     <string name="facts_none">Nyimbo hazina albamu wala muda kwenye faili.</string>
+    <string name="sort_date">Tarehe</string>
+    <string name="menu_sort_date">Panga kwa tarehe</string>
+    <string name="d_menu_sort_date">Nyimbo mpya zaidi kwenye simu kwanza.</string>
+    <string name="facts_reading_date">Inasoma tarehe za nyimbo…</string>
+    <string name="facts_none_date">Nyimbo hazina tarehe inayojulikana kwenye simu.</string>
 </resources>

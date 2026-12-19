@@ -782,4 +782,9 @@
     <string name="d_menu_sort_duration">Lyhimmästä kappaleesta pisimpään.</string>
     <string name="facts_reading">Luetaan kappaleiden albumeja ja kestoja…</string>
     <string name="facts_none">Kappaleiden tiedostoissa ei ole albumia tai kestoa.</string>
+    <string name="sort_date">Päivämäärä</string>
+    <string name="menu_sort_date">Lajittele päivämäärän mukaan</string>
+    <string name="d_menu_sort_date">Puhelimen uusimmat kappaleet ensin.</string>
+    <string name="facts_reading_date">Luetaan kappaleiden päivämääriä…</string>
+    <string name="facts_none_date">Kappaleilla ei ole tunnettua päivämäärää puhelimessa.</string>
 </resources>

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Ще не прослухано жодного треку.</string>
     <string name="top_plays_note">Лише на цьому телефоні, нікуди не надсилається.</string>
     <string name="top_plays_clear">Очистити список</string>
+    <string name="sort_album">Альбом</string>
+    <string name="sort_duration">Тривалість</string>
+    <string name="menu_sort_album">За альбомом</string>
+    <string name="d_menu_sort_album">Групує треки за альбомами, у порядку альбому.</string>
+    <string name="menu_sort_duration">За тривалістю</string>
+    <string name="d_menu_sort_duration">Від найкоротшого треку до найдовшого.</string>
+    <string name="facts_reading">Читаються альбоми й тривалість треків…</string>
+    <string name="facts_none">У файлах треків немає альбому чи тривалості.</string>
 </resources>

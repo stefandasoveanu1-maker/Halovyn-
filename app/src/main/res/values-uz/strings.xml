@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Hali birorta trek tinglanmagan.</string>
     <string name="top_plays_note">Faqat shu telefonda, hech qayerga yuborilmaydi.</string>
     <string name="top_plays_clear">Roʻyxatni tozalash</string>
+    <string name="sort_album">Albom</string>
+    <string name="sort_duration">Davomiylik</string>
+    <string name="menu_sort_album">Albom bo‘yicha saralash</string>
+    <string name="d_menu_sort_album">Qo‘shiqlarni albom bo‘yicha, albom tartibida guruhlaydi.</string>
+    <string name="menu_sort_duration">Davomiylik bo‘yicha saralash</string>
+    <string name="d_menu_sort_duration">Eng qisqa qo‘shiqdan eng uzunigacha.</string>
+    <string name="facts_reading">Qo‘shiqlarning albomi va davomiyligi o‘qilmoqda…</string>
+    <string name="facts_none">Qo‘shiqlar faylida albom yoki davomiylik yo‘q.</string>
 </resources>

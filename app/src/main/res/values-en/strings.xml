@@ -771,5 +771,13 @@
     <string name="top_plays_empty">No tracks played yet.</string>
     <string name="top_plays_note">Only on this phone, never sent anywhere.</string>
     <string name="top_plays_clear">Clear list</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Duration</string>
+    <string name="menu_sort_album">Sort by album</string>
+    <string name="d_menu_sort_album">Groups tracks by album, in album order.</string>
+    <string name="menu_sort_duration">Sort by duration</string>
+    <string name="d_menu_sort_duration">From the shortest track to the longest.</string>
+    <string name="facts_reading">Reading track albums and durations…</string>
+    <string name="facts_none">The tracks have no album or duration in the file.</string>
 </resources>
 

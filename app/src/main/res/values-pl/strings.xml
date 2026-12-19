@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Nie odtworzono jeszcze żadnego utworu.</string>
     <string name="top_plays_note">Tylko na tym telefonie, nigdzie nie jest wysyłane.</string>
     <string name="top_plays_clear">Wyczyść listę</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Czas</string>
+    <string name="menu_sort_album">Sortuj według albumu</string>
+    <string name="d_menu_sort_album">Grupuje utwory według albumów, w kolejności albumu.</string>
+    <string name="menu_sort_duration">Sortuj według czasu</string>
+    <string name="d_menu_sort_duration">Od najkrótszego utworu do najdłuższego.</string>
+    <string name="facts_reading">Odczytywanie albumów i czasu utworów…</string>
+    <string name="facts_none">Utwory nie mają albumu ani czasu w pliku.</string>
 </resources>

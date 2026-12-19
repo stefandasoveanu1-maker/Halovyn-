@@ -130,6 +130,7 @@ FUNCTII = {
             "Până la 12 playlisturi salvate, cu data salvării și numărul de piese.",
             "Import și export de playlisturi .m3u.",
             "„Cele mai ascultate” în Setări: primele 10 piese după redări, cu totalul redărilor și minutele ascultate, doar pe telefon.",
+            "Ordonarea Listei după album (în ordinea pieselor din album) sau după durată.",
         ]),
         ("accesibilitate", "Pentru toți", [
             "Telefoane și tablete, rotire, ferestre multiple și imagine în imagine.",
@@ -175,6 +176,7 @@ FUNCTII = {
             "Up to 12 saved playlists, with the save date and track count.",
             "Import and export .m3u playlists.",
             "“Most played” in Settings: your top 10 tracks by plays, with total plays and minutes listened, kept on the phone only.",
+            "Sort the queue by album (in album track order) or by duration.",
         ]),
         ("accesibilitate", "For everyone", [
             "Phones and tablets, rotation, multi-window and picture-in-picture.",
@@ -302,6 +304,7 @@ NOUTATI = {
             "„Exportă lista (.m3u)” și „Importă playlist (.m3u)”, și pentru fișierele făcute pe Windows.",
             "„Anulează ordonarea” în Listă, după o sortare, o inversare sau o amestecare.",
             "„Cele mai ascultate” în Setări: primele 10 piese după redări, totalul redărilor și minutele ascultate; „Golește lista” le șterge.",
+            "„Ordonează după album” și „Ordonează după durată” în „Meniu ordine” și în Setări > Listă (butoanele „Album” și „Durată”).",
         ]),
         ("accesibilitate", "Pentru toți", [
             "Ctrl + L deschide „Listă”, Ctrl + F „Caută în listă”, Ctrl + P „Playlisturi”, Ctrl + , „Setări”.",
@@ -324,6 +327,7 @@ NOUTATI = {
             "Export the queue and import .m3u playlists, including files made on Windows.",
             "“Undo ordering” in the queue, after sorting, reversing or shuffling.",
             "“Most played” in Settings: your top 10 tracks by plays, total plays and minutes listened; “Clear list” wipes it.",
+            "“Sort by album” and “Sort by duration” in the “Order menu” and in Settings > Queue (the “Album” and “Duration” buttons).",
         ]),
         ("accesibilitate", "For everyone", [
             "Ctrl + L opens the “Queue”, Ctrl + F “Search the queue”, Ctrl + P “Playlists”, Ctrl + , “Settings”.",

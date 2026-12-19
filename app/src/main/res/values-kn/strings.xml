@@ -771,4 +771,12 @@
     <string name="top_plays_empty">ಇನ್ನೂ ಯಾವುದೇ ಟ್ರ್ಯಾಕ್ ಕೇಳಿಲ್ಲ.</string>
     <string name="top_plays_note">ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ, ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
     <string name="top_plays_clear">ಪಟ್ಟಿ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="sort_album">ಆಲ್ಬಮ್</string>
+    <string name="sort_duration">ಅವಧಿ</string>
+    <string name="menu_sort_album">ಆಲ್ಬಮ್ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ</string>
+    <string name="d_menu_sort_album">ಹಾಡುಗಳನ್ನು ಆಲ್ಬಮ್ ಪ್ರಕಾರ, ಆಲ್ಬಮ್ ಕ್ರಮದಲ್ಲಿ ಗುಂಪು ಮಾಡುತ್ತದೆ.</string>
+    <string name="menu_sort_duration">ಅವಧಿ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ</string>
+    <string name="d_menu_sort_duration">ಅತಿ ಚಿಕ್ಕ ಹಾಡಿನಿಂದ ಅತಿ ಉದ್ದದವರೆಗೆ.</string>
+    <string name="facts_reading">ಹಾಡುಗಳ ಆಲ್ಬಮ್ ಮತ್ತು ಅವಧಿ ಓದಲಾಗುತ್ತಿದೆ…</string>
+    <string name="facts_none">ಫೈಲ್‌ನಲ್ಲಿ ಹಾಡುಗಳಿಗೆ ಆಲ್ಬಮ್ ಅಥವಾ ಅವಧಿ ಇಲ್ಲ.</string>
 </resources>

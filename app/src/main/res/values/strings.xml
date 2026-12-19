@@ -772,5 +772,13 @@
     <string name="top_plays_empty">Nicio piesă ascultată încă.</string>
     <string name="top_plays_note">Doar pe acest telefon, nu se trimite nicăieri.</string>
     <string name="top_plays_clear">Golește lista</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Durată</string>
+    <string name="menu_sort_album">Ordonează după album</string>
+    <string name="d_menu_sort_album">Grupează piesele pe albume, în ordinea din album.</string>
+    <string name="menu_sort_duration">Ordonează după durată</string>
+    <string name="d_menu_sort_duration">De la cea mai scurtă piesă la cea mai lungă.</string>
+    <string name="facts_reading">Se citesc albumele și duratele pieselor…</string>
+    <string name="facts_none">Piesele nu au album sau durată în fișier.</string>
 </resources>
 

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">ჯერ არცერთი ტრეკი არ მოგისმენიათ.</string>
     <string name="top_plays_note">მხოლოდ ამ ტელეფონზე, არსად იგზავნება.</string>
     <string name="top_plays_clear">სიის გასუფთავება</string>
+    <string name="sort_album">ალბომი</string>
+    <string name="sort_duration">ხანგრძლივობა</string>
+    <string name="menu_sort_album">ალბომით დალაგება</string>
+    <string name="d_menu_sort_album">აჯგუფებს ტრეკებს ალბომების მიხედვით, ალბომის რიგით.</string>
+    <string name="menu_sort_duration">ხანგრძლივობით დალაგება</string>
+    <string name="d_menu_sort_duration">უმოკლესი ტრეკიდან უგრძესამდე.</string>
+    <string name="facts_reading">იკითხება ტრეკების ალბომები და ხანგრძლივობა…</string>
+    <string name="facts_none">ტრეკების ფაილში ალბომი ან ხანგრძლივობა არ არის.</string>
 </resources>

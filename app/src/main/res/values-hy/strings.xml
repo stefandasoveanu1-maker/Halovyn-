@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Դեռ ոչ մի երգ չի լսվել։</string>
     <string name="top_plays_note">Միայն այս հեռախոսում, ոչ մի տեղ չի ուղարկվում։</string>
     <string name="top_plays_clear">Մաքրել ցանկը</string>
+    <string name="sort_album">Ալբոմ</string>
+    <string name="sort_duration">Տևողություն</string>
+    <string name="menu_sort_album">Դասավորել ըստ ալբոմի</string>
+    <string name="d_menu_sort_album">Խմբավորում է երգերն ըստ ալբոմի՝ ալբոմի հերթականությամբ։</string>
+    <string name="menu_sort_duration">Դասավորել ըստ տևողության</string>
+    <string name="d_menu_sort_duration">Ամենակարճ երգից մինչև ամենաերկարը։</string>
+    <string name="facts_reading">Կարդացվում են երգերի ալբոմներն ու տևողությունները…</string>
+    <string name="facts_none">Երգերի ֆայլում ալբոմ կամ տևողություն չկա։</string>
 </resources>

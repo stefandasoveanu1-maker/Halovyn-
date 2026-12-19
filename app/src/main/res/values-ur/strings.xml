@@ -771,4 +771,12 @@
     <string name="top_plays_empty">ابھی تک کوئی ٹریک نہیں سنا گیا۔</string>
     <string name="top_plays_note">صرف اسی فون پر، کہیں نہیں بھیجا جاتا۔</string>
     <string name="top_plays_clear">فہرست صاف کریں</string>
+    <string name="sort_album">البم</string>
+    <string name="sort_duration">دورانیہ</string>
+    <string name="menu_sort_album">البم کے لحاظ سے ترتیب دیں</string>
+    <string name="d_menu_sort_album">گانوں کو البم کے لحاظ سے، البم کی ترتیب میں گروپ کرتا ہے۔</string>
+    <string name="menu_sort_duration">دورانیے کے لحاظ سے ترتیب دیں</string>
+    <string name="d_menu_sort_duration">سب سے چھوٹے گانے سے سب سے لمبے تک۔</string>
+    <string name="facts_reading">گانوں کے البم اور دورانیہ پڑھے جا رہے ہیں…</string>
+    <string name="facts_none">فائل میں گانوں کا البم یا دورانیہ نہیں ہے۔</string>
 </resources>

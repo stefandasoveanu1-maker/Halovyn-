@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Vēl nav atskaņots neviens ieraksts.</string>
     <string name="top_plays_note">Tikai šajā tālrunī, nekur netiek sūtīts.</string>
     <string name="top_plays_clear">Notīrīt sarakstu</string>
+    <string name="sort_album">Albums</string>
+    <string name="sort_duration">Ilgums</string>
+    <string name="menu_sort_album">Kārtot pēc albuma</string>
+    <string name="d_menu_sort_album">Grupē dziesmas pēc albumiem, albuma secībā.</string>
+    <string name="menu_sort_duration">Kārtot pēc ilguma</string>
+    <string name="d_menu_sort_duration">No īsākās dziesmas līdz garākajai.</string>
+    <string name="facts_reading">Tiek nolasīti dziesmu albumi un ilgumi…</string>
+    <string name="facts_none">Dziesmu failā nav albuma vai ilguma.</string>
 </resources>

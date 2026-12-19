@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Dim traciau wedi\'u chwarae eto.</string>
     <string name="top_plays_note">Ar y ffôn hwn yn unig, heb ei anfon i unman.</string>
     <string name="top_plays_clear">Clirio\'r rhestr</string>
+    <string name="sort_album">Albwm</string>
+    <string name="sort_duration">Hyd</string>
+    <string name="menu_sort_album">Trefnu yn ôl albwm</string>
+    <string name="d_menu_sort_album">Grwpio traciau yn ôl albwm, yn nhrefn yr albwm.</string>
+    <string name="menu_sort_duration">Trefnu yn ôl hyd</string>
+    <string name="d_menu_sort_duration">O\'r trac byrraf i\'r hiraf.</string>
+    <string name="facts_reading">Yn darllen albymau a hyd y traciau…</string>
+    <string name="facts_none">Does gan y traciau ddim albwm na hyd yn y ffeil.</string>
 </resources>

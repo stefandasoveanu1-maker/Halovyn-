@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Još nijedna pjesma nije slušana.</string>
     <string name="top_plays_note">Samo na ovom telefonu, nigdje se ne šalje.</string>
     <string name="top_plays_clear">Očisti listu</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Trajanje</string>
+    <string name="menu_sort_album">Poredaj po albumu</string>
+    <string name="d_menu_sort_album">Grupiše pjesme po albumima, redom iz albuma.</string>
+    <string name="menu_sort_duration">Poredaj po trajanju</string>
+    <string name="d_menu_sort_duration">Od najkraće pjesme do najduže.</string>
+    <string name="facts_reading">Čitaju se albumi i trajanja pjesama…</string>
+    <string name="facts_none">Pjesme nemaju album ili trajanje u datoteci.</string>
 </resources>

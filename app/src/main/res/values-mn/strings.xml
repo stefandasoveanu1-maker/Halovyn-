@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Одоогоор нэг ч дуу сонсоогүй байна.</string>
     <string name="top_plays_note">Зөвхөн энэ утсанд, хаашаа ч илгээгдэхгүй.</string>
     <string name="top_plays_clear">Жагсаалтыг цэвэрлэх</string>
+    <string name="sort_album">Цомог</string>
+    <string name="sort_duration">Үргэлжлэх хугацаа</string>
+    <string name="menu_sort_album">Цомгоор эрэмбэлэх</string>
+    <string name="d_menu_sort_album">Дууг цомгоор, цомгийн дарааллаар бүлэглэнэ.</string>
+    <string name="menu_sort_duration">Хугацаагаар эрэмбэлэх</string>
+    <string name="d_menu_sort_duration">Хамгийн богино дуунаас хамгийн уртад.</string>
+    <string name="facts_reading">Дуунуудын цомог, хугацааг уншиж байна…</string>
+    <string name="facts_none">Дуунуудын файлд цомог эсвэл хугацаа алга.</string>
 </resources>

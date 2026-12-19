@@ -463,6 +463,24 @@
                         android:text="@string/mix" />
                 </LinearLayout>
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/sort_album"
+                        style="@style/ModeButton"
+                        android:contentDescription="@string/menu_sort_album"
+                        android:text="@string/sort_album" />
+
+                    <Button
+                        android:id="@+id/sort_duration"
+                        style="@style/ModeButton"
+                        android:contentDescription="@string/menu_sort_duration"
+                        android:text="@string/sort_duration" />
+                </LinearLayout>
+
                 <Button
                     android:id="@+id/list_menu"
                     style="@style/ModeButton"

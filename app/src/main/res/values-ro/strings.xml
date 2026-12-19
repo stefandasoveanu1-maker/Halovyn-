@@ -12,4 +12,12 @@
     <string name="d_pl_order">Atinge ca să schimbi ordinea în care apar playlisturile salvate.</string>
     <string name="pl_saved_on">Salvat pe %1$s</string>
     <string name="pl_tracks">Piese: %1$d</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Durată</string>
+    <string name="menu_sort_album">Ordonează după album</string>
+    <string name="d_menu_sort_album">Grupează piesele pe albume, în ordinea din album.</string>
+    <string name="menu_sort_duration">Ordonează după durată</string>
+    <string name="d_menu_sort_duration">De la cea mai scurtă piesă la cea mai lungă.</string>
+    <string name="facts_reading">Se citesc albumele și duratele pieselor…</string>
+    <string name="facts_none">Piesele nu au album sau durată în fișier.</string>
 </resources>

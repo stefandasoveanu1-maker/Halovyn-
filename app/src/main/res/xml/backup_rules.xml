@@ -21,6 +21,8 @@
     <!-- „Cele mai ascultate”: adresele pieselor sunt valabile doar pe acest telefon. -->
     <exclude domain="file" path="plays-top.txt" />
     <exclude domain="file" path="plays-top.txt.tmp" />
+    <exclude domain="file" path="track-meta.txt" />
+    <exclude domain="file" path="track-meta.txt.tmp" />
     <exclude domain="file" path="songs/" />
     <!-- Playlisturile și lista păstrată (adrese valabile doar pe acest telefon). -->
     <exclude domain="file" path="lists/" />

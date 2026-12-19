@@ -771,4 +771,12 @@
     <string name="top_plays_empty">अद्याप कोणताही ट्रॅक ऐकलेला नाही.</string>
     <string name="top_plays_note">फक्त या फोनवर, कुठेही पाठवले जात नाही.</string>
     <string name="top_plays_clear">सूची साफ करा</string>
+    <string name="sort_album">अल्बम</string>
+    <string name="sort_duration">कालावधी</string>
+    <string name="menu_sort_album">अल्बमनुसार लावा</string>
+    <string name="d_menu_sort_album">गाणी अल्बमनुसार, अल्बमच्या क्रमाने गटबद्ध करते.</string>
+    <string name="menu_sort_duration">कालावधीनुसार लावा</string>
+    <string name="d_menu_sort_duration">सर्वात लहान गाण्यापासून सर्वात लांबपर्यंत.</string>
+    <string name="facts_reading">गाण्यांचे अल्बम आणि कालावधी वाचले जात आहेत…</string>
+    <string name="facts_none">फाइलमध्ये गाण्यांचा अल्बम किंवा कालावधी नाही.</string>
 </resources>

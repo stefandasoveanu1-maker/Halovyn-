@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Aínda non se escoitou ningunha pista.</string>
     <string name="top_plays_note">Só neste teléfono, non se envía a ningures.</string>
     <string name="top_plays_clear">Baleirar a lista</string>
+    <string name="sort_album">Álbum</string>
+    <string name="sort_duration">Duración</string>
+    <string name="menu_sort_album">Ordenar por álbum</string>
+    <string name="d_menu_sort_album">Agrupa as pistas por álbum, na orde do álbum.</string>
+    <string name="menu_sort_duration">Ordenar por duración</string>
+    <string name="d_menu_sort_duration">Da pista máis curta á máis longa.</string>
+    <string name="facts_reading">Lendo os álbums e as duracións das pistas…</string>
+    <string name="facts_none">As pistas non teñen álbum nin duración no ficheiro.</string>
 </resources>

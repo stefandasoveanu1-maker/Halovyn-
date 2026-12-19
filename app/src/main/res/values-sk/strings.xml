@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Zatiaľ ste nepočúvali žiadnu skladbu.</string>
     <string name="top_plays_note">Len v tomto telefóne, nikam sa neodosiela.</string>
     <string name="top_plays_clear">Vymazať zoznam</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Dĺžka</string>
+    <string name="menu_sort_album">Zoradiť podľa albumu</string>
+    <string name="d_menu_sort_album">Zoskupí skladby podľa albumov, v poradí albumu.</string>
+    <string name="menu_sort_duration">Zoradiť podľa dĺžky</string>
+    <string name="d_menu_sort_duration">Od najkratšej skladby po najdlhšiu.</string>
+    <string name="facts_reading">Načítavajú sa albumy a dĺžky skladieb…</string>
+    <string name="facts_none">Skladby nemajú v súbore album ani dĺžku.</string>
 </resources>

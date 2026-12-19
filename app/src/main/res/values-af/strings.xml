@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Nog geen snitte gespeel nie.</string>
     <string name="top_plays_note">Slegs op hierdie foon, word nêrens gestuur nie.</string>
     <string name="top_plays_clear">Maak lys skoon</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Duur</string>
+    <string name="menu_sort_album">Sorteer volgens album</string>
+    <string name="d_menu_sort_album">Groepeer snitte volgens album, in albumvolgorde.</string>
+    <string name="menu_sort_duration">Sorteer volgens duur</string>
+    <string name="d_menu_sort_duration">Van die kortste snit tot die langste.</string>
+    <string name="facts_reading">Lees album en duur van snitte…</string>
+    <string name="facts_none">Die snitte het geen album of duur in die lêer nie.</string>
 </resources>

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Wala pang track na napatugtog.</string>
     <string name="top_plays_note">Sa teleponong ito lang, hindi ipinapadala kahit saan.</string>
     <string name="top_plays_clear">I-clear ang listahan</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Haba</string>
+    <string name="menu_sort_album">Ayusin ayon sa album</string>
+    <string name="d_menu_sort_album">Pinapangkat ang mga track ayon sa album, sa ayos ng album.</string>
+    <string name="menu_sort_duration">Ayusin ayon sa haba</string>
+    <string name="d_menu_sort_duration">Mula sa pinakamaikling track hanggang sa pinakamahaba.</string>
+    <string name="facts_reading">Binabasa ang album at haba ng mga track…</string>
+    <string name="facts_none">Walang album o haba ang mga track sa file.</string>
 </resources>

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Alikho ithrekhi esidlaliwe okwamanje.</string>
     <string name="top_plays_note">Kule foni kuphela, akuthunyelwa ndawo.</string>
     <string name="top_plays_clear">Sula uhlu</string>
+    <string name="sort_album">I-albhamu</string>
+    <string name="sort_duration">Ubude</string>
+    <string name="menu_sort_album">Hlunga nge-albhamu</string>
+    <string name="d_menu_sort_album">Ihlanganisa amathrekhi nge-albhamu, ngokulandelana kwe-albhamu.</string>
+    <string name="menu_sort_duration">Hlunga ngobude</string>
+    <string name="d_menu_sort_duration">Kusuka kuthrekhi emfushane kakhulu kuya kwende kakhulu.</string>
+    <string name="facts_reading">Kufundwa ama-albhamu nobude bamathrekhi…</string>
+    <string name="facts_none">Amathrekhi awanayo i-albhamu noma ubude efayeleni.</string>
 </resources>

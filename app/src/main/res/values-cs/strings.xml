@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Zatím nebyla přehrána žádná skladba.</string>
     <string name="top_plays_note">Jen v tomto telefonu, nikam se neodesílá.</string>
     <string name="top_plays_clear">Vymazat seznam</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Délka</string>
+    <string name="menu_sort_album">Seřadit podle alba</string>
+    <string name="d_menu_sort_album">Seskupí skladby podle alb, v pořadí alba.</string>
+    <string name="menu_sort_duration">Seřadit podle délky</string>
+    <string name="d_menu_sort_duration">Od nejkratší skladby po nejdelší.</string>
+    <string name="facts_reading">Načítají se alba a délky skladeb…</string>
+    <string name="facts_none">Skladby nemají v souboru album ani délku.</string>
 </resources>

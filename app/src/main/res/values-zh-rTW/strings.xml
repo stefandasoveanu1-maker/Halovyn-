@@ -771,4 +771,12 @@
     <string name="top_plays_empty">尚未播放任何曲目。</string>
     <string name="top_plays_note">只儲存在這支手機上，不會傳送到任何地方。</string>
     <string name="top_plays_clear">清除清單</string>
+    <string name="sort_album">專輯</string>
+    <string name="sort_duration">長度</string>
+    <string name="menu_sort_album">依專輯排序</string>
+    <string name="d_menu_sort_album">依專輯分組曲目，並依專輯內順序排列。</string>
+    <string name="menu_sort_duration">依長度排序</string>
+    <string name="d_menu_sort_duration">從最短的曲目到最長的曲目。</string>
+    <string name="facts_reading">正在讀取曲目的專輯和長度…</string>
+    <string name="facts_none">曲目檔案中沒有專輯或長度。</string>
 </resources>

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Dar nepaklausyta nė vieno kūrinio.</string>
     <string name="top_plays_note">Tik šiame telefone, niekur nesiunčiama.</string>
     <string name="top_plays_clear">Išvalyti sąrašą</string>
+    <string name="sort_album">Albumas</string>
+    <string name="sort_duration">Trukmė</string>
+    <string name="menu_sort_album">Rikiuoti pagal albumą</string>
+    <string name="d_menu_sort_album">Grupuoja kūrinius pagal albumus, albumo tvarka.</string>
+    <string name="menu_sort_duration">Rikiuoti pagal trukmę</string>
+    <string name="d_menu_sort_duration">Nuo trumpiausio kūrinio iki ilgiausio.</string>
+    <string name="facts_reading">Skaitomi kūrinių albumai ir trukmės…</string>
+    <string name="facts_none">Kūrinių faile nėra albumo ar trukmės.</string>
 </resources>

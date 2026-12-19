@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Még egy számot sem hallgattál meg.</string>
     <string name="top_plays_note">Csak ezen a telefonon, sehova nem küldjük.</string>
     <string name="top_plays_clear">Lista törlése</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Hossz</string>
+    <string name="menu_sort_album">Rendezés album szerint</string>
+    <string name="d_menu_sort_album">Albumonként csoportosítja a számokat, az album sorrendjében.</string>
+    <string name="menu_sort_duration">Rendezés hossz szerint</string>
+    <string name="d_menu_sort_duration">A legrövidebb számtól a leghosszabbig.</string>
+    <string name="facts_reading">A számok albumának és hosszának beolvasása…</string>
+    <string name="facts_none">A számok fájljában nincs album vagy hossz.</string>
 </resources>

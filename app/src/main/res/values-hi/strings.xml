@@ -771,4 +771,12 @@
     <string name="top_plays_empty">अभी तक कोई ट्रैक नहीं सुना गया।</string>
     <string name="top_plays_note">सिर्फ़ इसी फ़ोन पर, कहीं नहीं भेजा जाता।</string>
     <string name="top_plays_clear">सूची साफ़ करें</string>
+    <string name="sort_album">एल्बम</string>
+    <string name="sort_duration">अवधि</string>
+    <string name="menu_sort_album">एल्बम के अनुसार क्रमबद्ध करें</string>
+    <string name="d_menu_sort_album">गानों को एल्बम के अनुसार, एल्बम के क्रम में समूहित करता है।</string>
+    <string name="menu_sort_duration">अवधि के अनुसार क्रमबद्ध करें</string>
+    <string name="d_menu_sort_duration">सबसे छोटे गाने से सबसे लंबे तक।</string>
+    <string name="facts_reading">गानों के एल्बम और अवधि पढ़े जा रहे हैं…</string>
+    <string name="facts_none">फ़ाइल में गानों का एल्बम या अवधि नहीं है।</string>
 </resources>

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">ຍັງບໍ່ມີເພງທີ່ຫຼິ້ນເທື່ອ.</string>
     <string name="top_plays_note">ຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ, ບໍ່ໄດ້ສົ່ງໄປໃສ.</string>
     <string name="top_plays_clear">ລ້າງລາຍການ</string>
+    <string name="sort_album">ອະລະບໍ້າ</string>
+    <string name="sort_duration">ໄລຍະເວລາ</string>
+    <string name="menu_sort_album">ຈັດຮຽງຕາມອະລະບໍ້າ</string>
+    <string name="d_menu_sort_album">ຈັດກຸ່ມເພງຕາມອະລະບໍ້າ ຕາມລຳດັບອະລະບໍ້າ.</string>
+    <string name="menu_sort_duration">ຈັດຮຽງຕາມໄລຍະເວລາ</string>
+    <string name="d_menu_sort_duration">ຈາກເພງສັ້ນສຸດຫາຍາວສຸດ.</string>
+    <string name="facts_reading">ກຳລັງອ່ານອະລະບໍ້າ ແລະ ໄລຍະເວລາຂອງເພງ…</string>
+    <string name="facts_none">ເພງບໍ່ມີອະລະບໍ້າ ຫຼື ໄລຍະເວລາໃນໄຟລ໌.</string>
 </resources>

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Noch keine Titel abgespielt.</string>
     <string name="top_plays_note">Nur auf diesem Telefon, wird nirgendwohin gesendet.</string>
     <string name="top_plays_clear">Liste leeren</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Dauer</string>
+    <string name="menu_sort_album">Nach Album sortieren</string>
+    <string name="d_menu_sort_album">Gruppiert Titel nach Album, in Albumreihenfolge.</string>
+    <string name="menu_sort_duration">Nach Dauer sortieren</string>
+    <string name="d_menu_sort_duration">Vom kürzesten zum längsten Titel.</string>
+    <string name="facts_reading">Alben und Dauer der Titel werden gelesen…</string>
+    <string name="facts_none">Die Titel haben kein Album und keine Dauer in der Datei.</string>
 </resources>

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Belum ada lagu yang diputar.</string>
     <string name="top_plays_note">Hanya di ponsel ini, tidak dikirim ke mana pun.</string>
     <string name="top_plays_clear">Kosongkan daftar</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Durasi</string>
+    <string name="menu_sort_album">Urutkan menurut album</string>
+    <string name="d_menu_sort_album">Mengelompokkan lagu menurut album, sesuai urutan album.</string>
+    <string name="menu_sort_duration">Urutkan menurut durasi</string>
+    <string name="d_menu_sort_duration">Dari lagu terpendek hingga terpanjang.</string>
+    <string name="facts_reading">Membaca album dan durasi lagu…</string>
+    <string name="facts_none">Lagu tidak memiliki album atau durasi di file.</string>
 </resources>

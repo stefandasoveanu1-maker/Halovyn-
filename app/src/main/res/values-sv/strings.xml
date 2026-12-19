@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Inga spår spelade ännu.</string>
     <string name="top_plays_note">Bara på den här telefonen, skickas ingenstans.</string>
     <string name="top_plays_clear">Rensa listan</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Längd</string>
+    <string name="menu_sort_album">Sortera efter album</string>
+    <string name="d_menu_sort_album">Grupperar spår efter album, i albumets ordning.</string>
+    <string name="menu_sort_duration">Sortera efter längd</string>
+    <string name="d_menu_sort_duration">Från det kortaste spåret till det längsta.</string>
+    <string name="facts_reading">Läser spårens album och längd…</string>
+    <string name="facts_none">Spåren har inget album eller längd i filen.</string>
 </resources>

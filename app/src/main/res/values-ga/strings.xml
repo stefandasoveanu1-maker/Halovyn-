@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Níor seinneadh aon rian fós.</string>
     <string name="top_plays_note">Ar an bhfón seo amháin, ní sheoltar áit ar bith é.</string>
     <string name="top_plays_clear">Glan an liosta</string>
+    <string name="sort_album">Albam</string>
+    <string name="sort_duration">Fad</string>
+    <string name="menu_sort_album">Sórtáil de réir albaim</string>
+    <string name="d_menu_sort_album">Grúpálann sé rianta de réir albaim, in ord an albaim.</string>
+    <string name="menu_sort_duration">Sórtáil de réir faid</string>
+    <string name="d_menu_sort_duration">Ón rian is giorra go dtí an ceann is faide.</string>
+    <string name="facts_reading">Albaim agus fad na rianta á léamh…</string>
+    <string name="facts_none">Níl albam ná fad ag na rianta sa chomhad.</string>
 </resources>

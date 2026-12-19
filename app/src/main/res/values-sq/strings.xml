@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Ende nuk është luajtur asnjë këngë.</string>
     <string name="top_plays_note">Vetëm në këtë telefon, nuk dërgohet askund.</string>
     <string name="top_plays_clear">Pastro listën</string>
+    <string name="sort_album">Albumi</string>
+    <string name="sort_duration">Kohëzgjatja</string>
+    <string name="menu_sort_album">Rendit sipas albumit</string>
+    <string name="d_menu_sort_album">Grupon këngët sipas albumit, sipas renditjes së albumit.</string>
+    <string name="menu_sort_duration">Rendit sipas kohëzgjatjes</string>
+    <string name="d_menu_sort_duration">Nga kënga më e shkurtër te më e gjata.</string>
+    <string name="facts_reading">Po lexohen albumet dhe kohëzgjatjet e këngëve…</string>
+    <string name="facts_none">Këngët nuk kanë album ose kohëzgjatje në skedar.</string>
 </resources>

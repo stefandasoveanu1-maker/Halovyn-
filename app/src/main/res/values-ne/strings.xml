@@ -771,4 +771,12 @@
     <string name="top_plays_empty">अहिलेसम्म कुनै ट्र्याक सुनिएको छैन।</string>
     <string name="top_plays_note">यही फोनमा मात्र, कतै पठाइँदैन।</string>
     <string name="top_plays_clear">सूची खाली गर्नुहोस्</string>
+    <string name="sort_album">एल्बम</string>
+    <string name="sort_duration">अवधि</string>
+    <string name="menu_sort_album">एल्बमअनुसार मिलाउनुहोस्</string>
+    <string name="d_menu_sort_album">गीतहरूलाई एल्बमअनुसार, एल्बमको क्रममा समूह बनाउँछ।</string>
+    <string name="menu_sort_duration">अवधिअनुसार मिलाउनुहोस्</string>
+    <string name="d_menu_sort_duration">सबैभन्दा छोटो गीतदेखि सबैभन्दा लामोसम्म।</string>
+    <string name="facts_reading">गीतहरूको एल्बम र अवधि पढिँदै…</string>
+    <string name="facts_none">फाइलमा गीतहरूको एल्बम वा अवधि छैन।</string>
 </resources>

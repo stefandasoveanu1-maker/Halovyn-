@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Encara no s\'ha escoltat cap pista.</string>
     <string name="top_plays_note">Només en aquest telèfon, no s\'envia enlloc.</string>
     <string name="top_plays_clear">Buida la llista</string>
+    <string name="sort_album">Àlbum</string>
+    <string name="sort_duration">Durada</string>
+    <string name="menu_sort_album">Ordena per àlbum</string>
+    <string name="d_menu_sort_album">Agrupa les pistes per àlbum, en l\'ordre de l\'àlbum.</string>
+    <string name="menu_sort_duration">Ordena per durada</string>
+    <string name="d_menu_sort_duration">De la pista més curta a la més llarga.</string>
+    <string name="facts_reading">S\'estan llegint els àlbums i durades de les pistes…</string>
+    <string name="facts_none">Les pistes no tenen àlbum ni durada al fitxer.</string>
 </resources>

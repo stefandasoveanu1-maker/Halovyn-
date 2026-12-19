@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Henüz hiç parça dinlenmedi.</string>
     <string name="top_plays_note">Yalnızca bu telefonda, hiçbir yere gönderilmez.</string>
     <string name="top_plays_clear">Listeyi temizle</string>
+    <string name="sort_album">Albüm</string>
+    <string name="sort_duration">Süre</string>
+    <string name="menu_sort_album">Albüme göre sırala</string>
+    <string name="d_menu_sort_album">Parçaları albüme göre, albüm sırasıyla gruplar.</string>
+    <string name="menu_sort_duration">Süreye göre sırala</string>
+    <string name="d_menu_sort_duration">En kısa parçadan en uzununa.</string>
+    <string name="facts_reading">Parçaların albüm ve süreleri okunuyor…</string>
+    <string name="facts_none">Parçaların dosyasında albüm veya süre yok.</string>
 </resources>

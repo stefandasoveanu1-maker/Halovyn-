@@ -771,4 +771,12 @@
     <string name="top_plays_empty">ਹਾਲੇ ਤੱਕ ਕੋਈ ਟਰੈਕ ਨਹੀਂ ਸੁਣਿਆ।</string>
     <string name="top_plays_note">ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ \'ਤੇ, ਕਿਤੇ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</string>
     <string name="top_plays_clear">ਸੂਚੀ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="sort_album">ਐਲਬਮ</string>
+    <string name="sort_duration">ਮਿਆਦ</string>
+    <string name="menu_sort_album">ਐਲਬਮ ਅਨੁਸਾਰ ਤਰਤੀਬ</string>
+    <string name="d_menu_sort_album">ਗੀਤਾਂ ਨੂੰ ਐਲਬਮ ਅਨੁਸਾਰ, ਐਲਬਮ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਸਮੂਹ ਕਰਦਾ ਹੈ।</string>
+    <string name="menu_sort_duration">ਮਿਆਦ ਅਨੁਸਾਰ ਤਰਤੀਬ</string>
+    <string name="d_menu_sort_duration">ਸਭ ਤੋਂ ਛੋਟੇ ਗੀਤ ਤੋਂ ਸਭ ਤੋਂ ਲੰਮੇ ਤੱਕ।</string>
+    <string name="facts_reading">ਗੀਤਾਂ ਦੀ ਐਲਬਮ ਅਤੇ ਮਿਆਦ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ…</string>
+    <string name="facts_none">ਫ਼ਾਈਲ ਵਿੱਚ ਗੀਤਾਂ ਦੀ ਐਲਬਮ ਜਾਂ ਮਿਆਦ ਨਹੀਂ ਹੈ।</string>
 </resources>

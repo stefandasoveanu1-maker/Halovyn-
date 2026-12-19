@@ -27,6 +27,10 @@ sleep 3
 adb wait-for-device
 SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 echo "Android API $SDK"
+# Asistentul de configurare din imaginea Google a emulatorului (com.google.android.sdksetup) poate da singur
+# „nu răspunde” pe Android 12 și își pune fereastra peste aplicația testată. Telefonul e deja configurat,
+# deci îl oprim; dacă pachetul nu există pe imagine, comanda nu face nimic. Aplicația nu e atinsă.
+adb shell pm disable-user --user 0 com.google.android.sdksetup >/dev/null 2>&1 || true
 
 # AAB-ul de depanare nu e semnat; bundletool semnează APK-urile cu cheia de depanare (ca Play cu cheia lui).
 KS="${HOME}/.android/debug.keystore"
@@ -146,8 +150,14 @@ deschide() {
   esac
   focus=$(adb shell dumpsys window | tr -d '\r' | grep -E "mCurrentFocus|mFocusedApp" | head -2)
   echo "[$eticheta] $(( $(date +%s) - t0 )) s; $focus"
-  if grep -qE "ANR in $PKG|Application is not responding|isn't responding" "$OUT/logcat-$eticheta.txt" \
-    || echo "$focus" | grep -qiE "Application Not Responding|not responding"; then
+  # Fereastra „nu răspunde” contează când e a aplicației (titlul ei poartă numele pachetului). O fereastră
+  # ANR a altei aplicații din imaginea emulatorului (de ex. com.google.android.sdksetup pe Android 12) se
+  # notează, dar nu e o blocare Halovyn: stiva firului principal, HangWatch și căderile tot se verifică.
+  if echo "$focus" | grep -qiE "Application Not Responding|not responding" && ! echo "$focus" | grep -qF "$PKG"; then
+    echo "[$eticheta] Notă: fereastra ANR e a altei aplicații, nu a $PKG"
+  fi
+  if grep -qE "ANR in $PKG|(Application is not responding|isn't responding).*$PKG" "$OUT/logcat-$eticheta.txt" \
+    || echo "$focus" | grep -iE "Application Not Responding|not responding" | grep -qF "$PKG"; then
     echo "[$eticheta] ANR: aplicația nu răspunde"
     grep -A25 -E "ANR in $PKG" "$OUT/logcat-$eticheta.txt" | head -40
     stiva "$eticheta"

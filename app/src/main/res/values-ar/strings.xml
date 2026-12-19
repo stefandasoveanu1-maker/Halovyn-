@@ -771,4 +771,12 @@
     <string name="top_plays_empty">لم يتم تشغيل أي مقطع بعد.</string>
     <string name="top_plays_note">على هذا الهاتف فقط، ولا يُرسل إلى أي مكان.</string>
     <string name="top_plays_clear">مسح القائمة</string>
+    <string name="sort_album">الألبوم</string>
+    <string name="sort_duration">المدة</string>
+    <string name="menu_sort_album">الترتيب حسب الألبوم</string>
+    <string name="d_menu_sort_album">يجمع المقاطع حسب الألبوم، بترتيب الألبوم.</string>
+    <string name="menu_sort_duration">الترتيب حسب المدة</string>
+    <string name="d_menu_sort_duration">من أقصر مقطع إلى أطوله.</string>
+    <string name="facts_reading">جارٍ قراءة ألبومات المقاطع ومددها…</string>
+    <string name="facts_none">لا تحتوي المقاطع على ألبوم أو مدة في الملف.</string>
 </resources>

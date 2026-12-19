@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Nog geen nummers afgespeeld.</string>
     <string name="top_plays_note">Alleen op deze telefoon, wordt nergens heen gestuurd.</string>
     <string name="top_plays_clear">Lijst wissen</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Duur</string>
+    <string name="menu_sort_album">Sorteren op album</string>
+    <string name="d_menu_sort_album">Groepeert nummers per album, in albumvolgorde.</string>
+    <string name="menu_sort_duration">Sorteren op duur</string>
+    <string name="d_menu_sort_duration">Van het kortste nummer tot het langste.</string>
+    <string name="facts_reading">Albums en duur van nummers worden gelezen…</string>
+    <string name="facts_none">De nummers hebben geen album of duur in het bestand.</string>
 </resources>

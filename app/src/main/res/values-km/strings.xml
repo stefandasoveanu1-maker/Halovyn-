@@ -771,4 +771,12 @@
     <string name="top_plays_empty">មិនទាន់មានបទដែលបានចាក់នៅឡើយទេ។</string>
     <string name="top_plays_note">តែនៅលើទូរសព្ទនេះប៉ុណ្ណោះ មិនផ្ញើទៅកន្លែងណាទេ។</string>
     <string name="top_plays_clear">សម្អាតបញ្ជី</string>
+    <string name="sort_album">អាល់ប៊ុម</string>
+    <string name="sort_duration">រយៈពេល</string>
+    <string name="menu_sort_album">តម្រៀបតាមអាល់ប៊ុម</string>
+    <string name="d_menu_sort_album">ដាក់បទជាក្រុមតាមអាល់ប៊ុម តាមលំដាប់អាល់ប៊ុម។</string>
+    <string name="menu_sort_duration">តម្រៀបតាមរយៈពេល</string>
+    <string name="d_menu_sort_duration">ពីបទខ្លីបំផុតទៅវែងបំផុត។</string>
+    <string name="facts_reading">កំពុងអានអាល់ប៊ុម និងរយៈពេលបទ…</string>
+    <string name="facts_none">បទមិនមានអាល់ប៊ុម ឬរយៈពេលក្នុងឯកសារទេ។</string>
 </resources>

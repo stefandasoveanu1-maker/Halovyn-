@@ -771,4 +771,12 @@
     <string name="top_plays_empty">এখনও কোনো ট্র্যাক শোনা হয়নি।</string>
     <string name="top_plays_note">শুধু এই ফোনে, কোথাও পাঠানো হয় না।</string>
     <string name="top_plays_clear">তালিকা মুছুন</string>
+    <string name="sort_album">অ্যালবাম</string>
+    <string name="sort_duration">দৈর্ঘ্য</string>
+    <string name="menu_sort_album">অ্যালবাম অনুযায়ী সাজান</string>
+    <string name="d_menu_sort_album">গানগুলো অ্যালবাম অনুযায়ী, অ্যালবামের ক্রমে সাজায়।</string>
+    <string name="menu_sort_duration">দৈর্ঘ্য অনুযায়ী সাজান</string>
+    <string name="d_menu_sort_duration">সবচেয়ে ছোট গান থেকে সবচেয়ে বড় পর্যন্ত।</string>
+    <string name="facts_reading">গানের অ্যালবাম ও দৈর্ঘ্য পড়া হচ্ছে…</string>
+    <string name="facts_none">ফাইলে গানগুলোর অ্যালবাম বা দৈর্ঘ্য নেই।</string>
 </resources>

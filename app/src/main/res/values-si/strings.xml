@@ -771,4 +771,12 @@
     <string name="top_plays_empty">තවම කිසිදු ගීතයක් වාදනය කර නැත.</string>
     <string name="top_plays_note">මෙම දුරකථනයේ පමණි, කොතැනකටවත් යවන්නේ නැත.</string>
     <string name="top_plays_clear">ලැයිස්තුව හිස් කරන්න</string>
+    <string name="sort_album">ඇල්බමය</string>
+    <string name="sort_duration">කාලය</string>
+    <string name="menu_sort_album">ඇල්බමය අනුව පෙළගස්වන්න</string>
+    <string name="d_menu_sort_album">ගීත ඇල්බමය අනුව, ඇල්බමයේ පිළිවෙළට කාණ්ඩ කරයි.</string>
+    <string name="menu_sort_duration">කාලය අනුව පෙළගස්වන්න</string>
+    <string name="d_menu_sort_duration">කෙටිම ගීතයේ සිට දිගම ගීතය දක්වා.</string>
+    <string name="facts_reading">ගීතවල ඇල්බම සහ කාලය කියවමින්…</string>
+    <string name="facts_none">ගොනුවේ ගීතවලට ඇල්බමයක් හෝ කාලයක් නැත.</string>
 </resources>

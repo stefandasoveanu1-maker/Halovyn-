@@ -86,6 +86,17 @@ class PlaybackService : Service() {
         t.setDaemon(true)
         t
     })
+    // Durata, albumul și numărul pieselor (ordonarea Listei după album sau durată) se citesc pe un fir
+    // propriu: MediaMetadataRetriever poate sta zeci de ms pe piesă pe telefoanele lente, iar o listă mare
+    // nu trebuie să țină nici ecranul, nici salvarea listei (saveWork), nici adăugarea pieselor (addWork).
+    private val metaWork: java.util.concurrent.ExecutorService = java.util.concurrent.Executors.newSingleThreadExecutor({ r ->
+        val t = Thread(r, "halovyn-meta")
+        t.setDaemon(true)
+        t.setPriority(Thread.MIN_PRIORITY)
+        t
+    })
+    // Doar pe firul principal: o singură citire odată; o a doua cerere primește „încă se citește”.
+    private var metaBusy: Boolean = false
     private val queueSave = SaveLatest<QueueDraft>()
     // Numărul ultimei copii a listei; cea scrisă pe disc nu e niciodată înlocuită de una mai veche.
     private var queueSeq: Long = 0L
@@ -3580,6 +3591,115 @@ class PlaybackService : Service() {
         this.saveQueue()
         this.emit()
     }
+    /**
+     * Ordonează Lista după album (TrackFacts.BY_ALBUM) sau după durată (TrackFacts.BY_DURATION). Adresele
+     * se copiază pe firul principal, informațiile lipsă din cache se citesc pe firul metaWork, iar noua
+     * ordine se aplică înapoi pe firul principal, pe lista de atunci (piesele adăugate între timp rămân la
+     * sfârșit). [done] primește pe firul principal: -1 dacă o citire e deja în lucru sau Lista are sub 2 piese, 0 dacă nicio piesă nu
+     * are informația cerută (lista rămâne neschimbată) și altfel numărul pieselor ordonate. Nu ține
+     * activitatea: cine cheamă trimite doar contextul aplicației.
+     */
+    fun sortByFacts(by: Int, done: (Int) -> Unit) {
+        if (this.tracks.size < 2) {
+            // Nimic de ordonat: fără mesaj.
+            done(-1)
+            return
+        }
+        if (this.metaBusy) {
+            done(-1)
+            return
+        }
+        this.metaBusy = true
+        val wanted: ArrayList<Uri> = ArrayList<Uri>(this.tracks)
+        val context: Context = this.getApplicationContext()
+        val finish: (Map<String, TrackFacts.Facts>?) -> Unit = { facts ->
+            this.metaBusy = false
+            if (!this.gone) {
+                done(if (facts == null) 0 else this.applyFacts(facts, by))
+            }
+        }
+        try {
+            this.metaWork.execute({
+                var facts: LinkedHashMap<String, TrackFacts.Facts>? = null
+                try {
+                    val cache = TrackMeta.load(context)
+                    var changed = false
+                    for (uri in wanted) {
+                        if (Thread.currentThread().isInterrupted()) {
+                            break
+                        }
+                        val key = uri.toString()
+                        val known: TrackFacts.Facts? = cache.remove(key)
+                        // Piesele din Lista de acum trec la capăt (cele folosite cel mai recent), ca limita
+                        // fișierului să scoată întâi piesele vechi, nu pe cele care tocmai se ordonează.
+                        if (known != null) {
+                            cache[key] = known
+                        } else {
+                            cache[key] = TrackMeta.read(context, uri)
+                            changed = true
+                        }
+                    }
+                    // Se scrie doar dacă s-a citit ceva nou (o ordonare din cache nu mai atinge discul).
+                    if (changed) {
+                        // Se salvează o copie tăiată la limită; ordonarea de acum folosește toate piesele citite.
+                        TrackMeta.save(context, LinkedHashMap<String, TrackFacts.Facts>(cache))
+                    }
+                    facts = cache
+                } catch (ignored: Throwable) {
+                    // Memorie puțină sau disc ilizibil: lista rămâne cum era, fără cădere.
+                }
+                val out = facts
+                this.handler.post({ finish(out) })
+            })
+        } catch (ignored: Throwable) {
+            this.handler.post({ finish(null) })
+        }
+    }
+    // Pe firul principal: aplică ordinea calculată de TrackFacts pe Lista de acum, ca sortByArtist.
+    private fun applyFacts(facts: Map<String, TrackFacts.Facts>, by: Int): Int {
+        val total: Int = this.tracks.size
+        if (total < 2 || this.names.size != total) {
+            return total
+        }
+        val keys = ArrayList<String>(total)
+        var known = 0
+        for (uri in this.tracks) {
+            val key = uri.toString()
+            keys.add(key)
+            val f = facts[key]
+            if (f != null && (if (by == TrackFacts.BY_ALBUM) f.album.isNotEmpty() else f.durationMs > 0L)) {
+                ++known
+            }
+        }
+        if (known == 0) {
+            return 0
+        }
+        val order: IntArray = TrackFacts.order(keys, this.names, facts, by)
+        val current: Uri? = if (this.index >= 0 && this.index < total) this.tracks.get(this.index) else null
+        this.keepOrder()
+        val nextTracks: ArrayList<Uri> = ArrayList<Uri>(total)
+        val nextNames: ArrayList<String> = ArrayList<String>(total)
+        var nextIndex: Int = this.index
+        var found = false
+        for (i in 0 until total) {
+            nextTracks.add(this.tracks.get(order[i]))
+            nextNames.add(this.names.get(order[i]))
+            // Piesa curentă se urmărește după locul ei, ca o piesă repetată în Listă să nu sară pe altă copie.
+            if (!found && current != null && order[i] == this.index) {
+                nextIndex = i
+                found = true
+            }
+        }
+        this.tracks.clear()
+        this.tracks.addAll(nextTracks)
+        this.names.clear()
+        this.names.addAll(nextNames)
+        this.index = nextIndex
+        this.markOrder()
+        this.saveQueue()
+        this.emit()
+        return known
+    }
     private fun artistKey(name: String): String {
         var at: Int = name.lastIndexOf(" \u2014 ")
         if (at >= 0 && at + 3 < name.length) {
@@ -6876,6 +6996,7 @@ class PlaybackService : Service() {
         ++this.playGeneration
         ++this.mixToken
         this.addWork.shutdownNow()
+        this.metaWork.shutdownNow()
         this.saveWork.shutdown()
         // Scriem acum ultima versiune a listei, dacă firul de scriere n-a apucat-o.
         this.flushQueue()

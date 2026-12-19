@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Nessun brano ascoltato finora.</string>
     <string name="top_plays_note">Solo su questo telefono, non viene inviato da nessuna parte.</string>
     <string name="top_plays_clear">Svuota elenco</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Durata</string>
+    <string name="menu_sort_album">Ordina per album</string>
+    <string name="d_menu_sort_album">Raggruppa i brani per album, nell\'ordine dell\'album.</string>
+    <string name="menu_sort_duration">Ordina per durata</string>
+    <string name="d_menu_sort_duration">Dal brano più corto al più lungo.</string>
+    <string name="facts_reading">Lettura di album e durata dei brani…</string>
+    <string name="facts_none">I brani non hanno album né durata nel file.</string>
 </resources>

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Ingen spor spilt ennå.</string>
     <string name="top_plays_note">Bare på denne telefonen, sendes ingen steder.</string>
     <string name="top_plays_clear">Tøm listen</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Varighet</string>
+    <string name="menu_sort_album">Sorter etter album</string>
+    <string name="d_menu_sort_album">Grupperer spor etter album, i albumrekkefølge.</string>
+    <string name="menu_sort_duration">Sorter etter varighet</string>
+    <string name="d_menu_sort_duration">Fra det korteste sporet til det lengste.</string>
+    <string name="facts_reading">Leser album og varighet for sporene…</string>
+    <string name="facts_none">Sporene har ikke album eller varighet i filen.</string>
 </resources>

@@ -459,6 +459,7 @@ object SessionStateTest {
         PlaylistTrimTest.main(args)
         OrderUndoTest.main(args)
         PlayTallyTest.main(args)
+        TrackFactsTest.main(args)
         System.out.println("sesiune ok")
     }
     @JvmStatic private fun focus() {

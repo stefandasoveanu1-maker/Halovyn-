@@ -771,4 +771,12 @@
     <string name="top_plays_empty">עדיין לא הושמעו רצועות.</string>
     <string name="top_plays_note">רק בטלפון הזה, לא נשלח לשום מקום.</string>
     <string name="top_plays_clear">ניקוי הרשימה</string>
+    <string name="sort_album">אלבום</string>
+    <string name="sort_duration">משך</string>
+    <string name="menu_sort_album">מיון לפי אלבום</string>
+    <string name="d_menu_sort_album">מקבץ רצועות לפי אלבום, בסדר האלבום.</string>
+    <string name="menu_sort_duration">מיון לפי משך</string>
+    <string name="d_menu_sort_duration">מהרצועה הקצרה ביותר לארוכה ביותר.</string>
+    <string name="facts_reading">קורא אלבומים ומשכי רצועות…</string>
+    <string name="facts_none">לרצועות אין אלבום או משך בקובץ.</string>
 </resources>

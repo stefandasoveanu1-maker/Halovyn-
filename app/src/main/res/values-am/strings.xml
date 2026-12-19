@@ -771,4 +771,12 @@
     <string name="top_plays_empty">እስካሁን ምንም ትራክ አልተጫወተም።</string>
     <string name="top_plays_note">በዚህ ስልክ ላይ ብቻ፣ ወደ የትም አይላክም።</string>
     <string name="top_plays_clear">ዝርዝሩን አጽዳ</string>
+    <string name="sort_album">አልበም</string>
+    <string name="sort_duration">ርዝመት</string>
+    <string name="menu_sort_album">በአልበም ደርድር</string>
+    <string name="d_menu_sort_album">ዘፈኖችን በአልበም ያቧድናል፣ በአልበሙ ቅደም ተከተል።</string>
+    <string name="menu_sort_duration">በርዝመት ደርድር</string>
+    <string name="d_menu_sort_duration">ከአጭሩ ዘፈን እስከ ረጅሙ።</string>
+    <string name="facts_reading">የዘፈኖች አልበምና ርዝመት በመነበብ ላይ…</string>
+    <string name="facts_none">ዘፈኖቹ በፋይሉ ውስጥ አልበም ወይም ርዝመት የላቸውም።</string>
 </resources>

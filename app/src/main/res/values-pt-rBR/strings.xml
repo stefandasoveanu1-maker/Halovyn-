@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Nenhuma faixa ouvida ainda.</string>
     <string name="top_plays_note">Só neste celular, não é enviado para lugar nenhum.</string>
     <string name="top_plays_clear">Limpar lista</string>
+    <string name="sort_album">Álbum</string>
+    <string name="sort_duration">Duração</string>
+    <string name="menu_sort_album">Ordenar por álbum</string>
+    <string name="d_menu_sort_album">Agrupa as faixas por álbum, na ordem do álbum.</string>
+    <string name="menu_sort_duration">Ordenar por duração</string>
+    <string name="d_menu_sort_duration">Da faixa mais curta à mais longa.</string>
+    <string name="facts_reading">Lendo álbuns e durações das faixas…</string>
+    <string name="facts_none">As faixas não têm álbum nem duração no arquivo.</string>
 </resources>

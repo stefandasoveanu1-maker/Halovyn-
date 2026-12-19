@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Все още няма слушани песни.</string>
     <string name="top_plays_note">Само на този телефон, не се изпраща никъде.</string>
     <string name="top_plays_clear">Изчисти списъка</string>
+    <string name="sort_album">Албум</string>
+    <string name="sort_duration">Продължителност</string>
+    <string name="menu_sort_album">Подреди по албум</string>
+    <string name="d_menu_sort_album">Групира песните по албуми, в реда на албума.</string>
+    <string name="menu_sort_duration">Подреди по продължителност</string>
+    <string name="d_menu_sort_duration">От най-късата песен до най-дългата.</string>
+    <string name="facts_reading">Четат се албумите и продължителността на песните…</string>
+    <string name="facts_none">Песните нямат албум или продължителност във файла.</string>
 </resources>

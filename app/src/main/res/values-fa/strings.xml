@@ -771,4 +771,12 @@
     <string name="top_plays_empty">هنوز هیچ قطعه‌ای پخش نشده است.</string>
     <string name="top_plays_note">فقط روی همین تلفن، به هیچ جا ارسال نمی‌شود.</string>
     <string name="top_plays_clear">پاک کردن فهرست</string>
+    <string name="sort_album">آلبوم</string>
+    <string name="sort_duration">مدت</string>
+    <string name="menu_sort_album">مرتب‌سازی بر اساس آلبوم</string>
+    <string name="d_menu_sort_album">آهنگ‌ها را بر اساس آلبوم و به ترتیب آلبوم گروه‌بندی می‌کند.</string>
+    <string name="menu_sort_duration">مرتب‌سازی بر اساس مدت</string>
+    <string name="d_menu_sort_duration">از کوتاه‌ترین آهنگ تا بلندترین.</string>
+    <string name="facts_reading">در حال خواندن آلبوم و مدت آهنگ‌ها…</string>
+    <string name="facts_none">آهنگ‌ها در فایل آلبوم یا مدت ندارند.</string>
 </resources>

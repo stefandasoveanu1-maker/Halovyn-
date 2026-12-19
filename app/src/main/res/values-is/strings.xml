@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Engin lög spiluð enn.</string>
     <string name="top_plays_note">Aðeins í þessum síma, aldrei sent neitt.</string>
     <string name="top_plays_clear">Hreinsa lista</string>
+    <string name="sort_album">Plata</string>
+    <string name="sort_duration">Lengd</string>
+    <string name="menu_sort_album">Raða eftir plötu</string>
+    <string name="d_menu_sort_album">Flokkar lög eftir plötum, í röð plötunnar.</string>
+    <string name="menu_sort_duration">Raða eftir lengd</string>
+    <string name="d_menu_sort_duration">Frá stysta laginu til þess lengsta.</string>
+    <string name="facts_reading">Les plötur og lengd laga…</string>
+    <string name="facts_none">Lögin hafa enga plötu eða lengd í skránni.</string>
 </resources>

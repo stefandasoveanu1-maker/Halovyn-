@@ -771,4 +771,12 @@
     <string name="top_plays_empty">မည်သည့်သီချင်းမျှ မဖွင့်ရသေးပါ။</string>
     <string name="top_plays_note">ဤဖုန်းပေါ်တွင်သာ၊ မည်သည့်နေရာသို့မျှ မပို့ပါ။</string>
     <string name="top_plays_clear">စာရင်းကို ရှင်းရန်</string>
+    <string name="sort_album">အယ်လ်ဘမ်</string>
+    <string name="sort_duration">ကြာချိန်</string>
+    <string name="menu_sort_album">အယ်လ်ဘမ်အလိုက် စီရန်</string>
+    <string name="d_menu_sort_album">သီချင်းများကို အယ်လ်ဘမ်အလိုက်၊ အယ်လ်ဘမ်အစီအစဉ်ဖြင့် အုပ်စုဖွဲ့သည်။</string>
+    <string name="menu_sort_duration">ကြာချိန်အလိုက် စီရန်</string>
+    <string name="d_menu_sort_duration">အတိုဆုံးသီချင်းမှ အရှည်ဆုံးအထိ။</string>
+    <string name="facts_reading">သီချင်းများ၏ အယ်လ်ဘမ်နှင့် ကြာချိန်ကို ဖတ်နေသည်…</string>
+    <string name="facts_none">ဖိုင်တွင် သီချင်းများ၏ အယ်လ်ဘမ် သို့မဟုတ် ကြာချိန် မရှိပါ။</string>
 </resources>

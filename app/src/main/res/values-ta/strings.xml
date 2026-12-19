@@ -771,4 +771,12 @@
     <string name="top_plays_empty">இன்னும் எந்தப் பாடலும் கேட்கப்படவில்லை.</string>
     <string name="top_plays_note">இந்த ஃபோனில் மட்டும், எங்கும் அனுப்பப்படாது.</string>
     <string name="top_plays_clear">பட்டியலை அழி</string>
+    <string name="sort_album">ஆல்பம்</string>
+    <string name="sort_duration">நீளம்</string>
+    <string name="menu_sort_album">ஆல்பம்படி வரிசைப்படுத்து</string>
+    <string name="d_menu_sort_album">பாடல்களை ஆல்பம்படி, ஆல்பத்தின் வரிசையில் குழுவாக்கும்.</string>
+    <string name="menu_sort_duration">நீளம்படி வரிசைப்படுத்து</string>
+    <string name="d_menu_sort_duration">மிகக் குறுகிய பாடலிலிருந்து மிக நீளமானது வரை.</string>
+    <string name="facts_reading">பாடல்களின் ஆல்பமும் நீளமும் படிக்கப்படுகின்றன…</string>
+    <string name="facts_none">கோப்பில் பாடல்களுக்கு ஆல்பம் அல்லது நீளம் இல்லை.</string>
 </resources>

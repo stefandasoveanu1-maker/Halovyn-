@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Сè уште нема слушани песни.</string>
     <string name="top_plays_note">Само на овој телефон, не се испраќа никаде.</string>
     <string name="top_plays_clear">Исчисти ја листата</string>
+    <string name="sort_album">Албум</string>
+    <string name="sort_duration">Времетраење</string>
+    <string name="menu_sort_album">Подреди по албум</string>
+    <string name="d_menu_sort_album">Ги групира песните по албуми, по редоследот во албумот.</string>
+    <string name="menu_sort_duration">Подреди по времетраење</string>
+    <string name="d_menu_sort_duration">Од најкратката песна до најдолгата.</string>
+    <string name="facts_reading">Се читаат албумите и времетраењата на песните…</string>
+    <string name="facts_none">Песните немаат албум или времетраење во датотеката.</string>
 </resources>

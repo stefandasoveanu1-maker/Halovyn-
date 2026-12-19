@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Bado hakuna wimbo uliochezwa.</string>
     <string name="top_plays_note">Kwenye simu hii pekee, hakitumwi popote.</string>
     <string name="top_plays_clear">Futa orodha</string>
+    <string name="sort_album">Albamu</string>
+    <string name="sort_duration">Muda</string>
+    <string name="menu_sort_album">Panga kwa albamu</string>
+    <string name="d_menu_sort_album">Hupanga nyimbo kwa albamu, kwa mpangilio wa albamu.</string>
+    <string name="menu_sort_duration">Panga kwa muda</string>
+    <string name="d_menu_sort_duration">Kutoka wimbo mfupi zaidi hadi mrefu zaidi.</string>
+    <string name="facts_reading">Inasoma albamu na muda wa nyimbo…</string>
+    <string name="facts_none">Nyimbo hazina albamu wala muda kwenye faili.</string>
 </resources>

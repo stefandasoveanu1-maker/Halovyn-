@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Ingen numre afspillet endnu.</string>
     <string name="top_plays_note">Kun på denne telefon, sendes ingen steder.</string>
     <string name="top_plays_clear">Ryd listen</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Varighed</string>
+    <string name="menu_sort_album">Sortér efter album</string>
+    <string name="d_menu_sort_album">Grupperer numre efter album, i albummets rækkefølge.</string>
+    <string name="menu_sort_duration">Sortér efter varighed</string>
+    <string name="d_menu_sort_duration">Fra det korteste nummer til det længste.</string>
+    <string name="facts_reading">Læser numrenes album og varighed…</string>
+    <string name="facts_none">Numrene har intet album eller varighed i filen.</string>
 </resources>

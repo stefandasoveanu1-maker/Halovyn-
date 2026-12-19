@@ -771,4 +771,12 @@
     <string name="top_plays_empty">ఇంకా ఏ ట్రాక్ వినలేదు.</string>
     <string name="top_plays_note">ఈ ఫోన్‌లో మాత్రమే, ఎక్కడికీ పంపబడదు.</string>
     <string name="top_plays_clear">జాబితాను క్లియర్ చేయి</string>
+    <string name="sort_album">ఆల్బమ్</string>
+    <string name="sort_duration">నిడివి</string>
+    <string name="menu_sort_album">ఆల్బమ్ ప్రకారం క్రమపరచు</string>
+    <string name="d_menu_sort_album">పాటలను ఆల్బమ్ ప్రకారం, ఆల్బమ్ క్రమంలో సమూహపరుస్తుంది.</string>
+    <string name="menu_sort_duration">నిడివి ప్రకారం క్రమపరచు</string>
+    <string name="d_menu_sort_duration">అతి చిన్న పాట నుండి అతి పొడవైన దాని వరకు.</string>
+    <string name="facts_reading">పాటల ఆల్బమ్ మరియు నిడివి చదువుతోంది…</string>
+    <string name="facts_none">ఫైల్‌లో పాటలకు ఆల్బమ్ లేదా నిడివి లేదు.</string>
 </resources>

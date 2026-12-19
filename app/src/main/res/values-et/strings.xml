@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Ühtegi lugu pole veel esitatud.</string>
     <string name="top_plays_note">Ainult selles telefonis, kuhugi ei saadeta.</string>
     <string name="top_plays_clear">Tühjenda loend</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Kestus</string>
+    <string name="menu_sort_album">Sorteeri albumi järgi</string>
+    <string name="d_menu_sort_album">Rühmitab lood albumite kaupa, albumi järjekorras.</string>
+    <string name="menu_sort_duration">Sorteeri kestuse järgi</string>
+    <string name="d_menu_sort_duration">Lühimast loost pikimani.</string>
+    <string name="facts_reading">Loetakse lugude albumeid ja kestusi…</string>
+    <string name="facts_none">Lugude failis pole albumit ega kestust.</string>
 </resources>

@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Азырынча бир да трек угула элек.</string>
     <string name="top_plays_note">Ушул телефондо гана, эч жакка жөнөтүлбөйт.</string>
     <string name="top_plays_clear">Тизмени тазалоо</string>
+    <string name="sort_album">Альбом</string>
+    <string name="sort_duration">Узактыгы</string>
+    <string name="menu_sort_album">Альбом боюнча иреттөө</string>
+    <string name="d_menu_sort_album">Ырларды альбом боюнча, альбомдун тартибинде топтойт.</string>
+    <string name="menu_sort_duration">Узактыгы боюнча иреттөө</string>
+    <string name="d_menu_sort_duration">Эң кыска ырдан эң узунуна чейин.</string>
+    <string name="facts_reading">Ырлардын альбому жана узактыгы окулууда…</string>
+    <string name="facts_none">Ырлардын файлында альбом же узактык жок.</string>
 </resources>

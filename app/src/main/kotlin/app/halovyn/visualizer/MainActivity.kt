@@ -2019,6 +2019,8 @@ open class MainActivity : Activity() {
         player!!.sortByArtist()
     }
 })
+        tap(R.id.sort_album, { v -> sortByFacts(TrackFacts.BY_ALBUM) })
+        tap(R.id.sort_duration, { v -> sortByFacts(TrackFacts.BY_DURATION) })
         tap(R.id.sort_za, { v -> 
     if (player != null) {
         player!!.sortByName(false)
@@ -3271,21 +3273,41 @@ open class MainActivity : Activity() {
         }
         // „Anulează ordonarea” apare în meniu doar cât se poate folosi, înaintea ultimului rând.
         var undo: Boolean = player!!.canUndoOrder()
-        var items: IntArray = if (undo) intArrayOf(R.string.menu_sort, R.string.menu_reverse, R.string.menu_dedupe, R.string.undo_order, R.string.menu_halt) else intArrayOf(R.string.menu_sort, R.string.menu_reverse, R.string.menu_dedupe, R.string.menu_halt)
+        var items: IntArray = if (undo) intArrayOf(R.string.menu_sort, R.string.menu_sort_album, R.string.menu_sort_duration, R.string.menu_reverse, R.string.menu_dedupe, R.string.undo_order, R.string.menu_halt) else intArrayOf(R.string.menu_sort, R.string.menu_sort_album, R.string.menu_sort_duration, R.string.menu_reverse, R.string.menu_dedupe, R.string.menu_halt)
         showNamed(getString(R.string.order_menu), items, { which -> 
     if (which == 0) {
         player!!.sortByName()
     } else if (which == 1) {
-    player!!.reverse()
+    sortByFacts(TrackFacts.BY_ALBUM)
 } else if (which == 2) {
+    sortByFacts(TrackFacts.BY_DURATION)
+} else if (which == 3) {
+    player!!.reverse()
+} else if (which == 4) {
     player!!.dedupe()
-} else if (undo && which == 3) {
+} else if (undo && which == 5) {
     undoOrder()
 } else {
     armHalt()
 }
     fillQueue()
 })
+    }
+    // Ordonarea după album sau durată citește fișierele pieselor pe firul de fundal al serviciului; la
+    // listele mari (sau prima dată) poate dura câteva secunde pe telefoanele lente, deci se anunță. Răspunsul
+    // vine prin contextul aplicației, ca serviciul să nu țină activitatea dacă ecranul se închide între timp;
+    // Lista se reîmprospătează singură prin emit() al serviciului.
+    private fun sortByFacts(by: Int) {
+        val service: PlaybackService = player ?: return
+        val app: android.content.Context = getApplicationContext()
+        if (service.count() > 1) {
+            Toast.makeText(app, R.string.facts_reading, Toast.LENGTH_SHORT).show()
+        }
+        service.sortByFacts(by, { known ->
+            if (known == 0) {
+                Toast.makeText(app, R.string.facts_none, Toast.LENGTH_LONG).show()
+            }
+        })
     }
     private fun armHalt() {
         prefs!!.edit().putBoolean("haltOnce", true).apply()

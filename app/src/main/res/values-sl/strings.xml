@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Predvajana še ni bila nobena skladba.</string>
     <string name="top_plays_note">Samo v tem telefonu, nikamor se ne pošilja.</string>
     <string name="top_plays_clear">Počisti seznam</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Trajanje</string>
+    <string name="menu_sort_album">Razvrsti po albumu</string>
+    <string name="d_menu_sort_album">Združi skladbe po albumih, v vrstnem redu albuma.</string>
+    <string name="menu_sort_duration">Razvrsti po trajanju</string>
+    <string name="d_menu_sort_duration">Od najkrajše skladbe do najdaljše.</string>
+    <string name="facts_reading">Branje albumov in trajanj skladb…</string>
+    <string name="facts_none">Skladbe v datoteki nimajo albuma ali trajanja.</string>
 </resources>

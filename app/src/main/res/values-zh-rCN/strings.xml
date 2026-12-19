@@ -771,4 +771,12 @@
     <string name="top_plays_empty">还没有播放过任何曲目。</string>
     <string name="top_plays_note">只保存在这部手机上，不会发送到任何地方。</string>
     <string name="top_plays_clear">清空列表</string>
+    <string name="sort_album">专辑</string>
+    <string name="sort_duration">时长</string>
+    <string name="menu_sort_album">按专辑排序</string>
+    <string name="d_menu_sort_album">按专辑分组曲目，并按专辑内顺序排列。</string>
+    <string name="menu_sort_duration">按时长排序</string>
+    <string name="d_menu_sort_duration">从最短的曲目到最长的曲目。</string>
+    <string name="facts_reading">正在读取曲目的专辑和时长…</string>
+    <string name="facts_none">曲目文件中没有专辑或时长。</string>
 </resources>

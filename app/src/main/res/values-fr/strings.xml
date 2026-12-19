@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Aucun morceau écouté pour l\'instant.</string>
     <string name="top_plays_note">Uniquement sur ce téléphone, jamais envoyé ailleurs.</string>
     <string name="top_plays_clear">Vider la liste</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_duration">Durée</string>
+    <string name="menu_sort_album">Trier par album</string>
+    <string name="d_menu_sort_album">Regroupe les titres par album, dans l\'ordre de l\'album.</string>
+    <string name="menu_sort_duration">Trier par durée</string>
+    <string name="d_menu_sort_duration">Du titre le plus court au plus long.</string>
+    <string name="facts_reading">Lecture des albums et durées des titres…</string>
+    <string name="facts_none">Les titres n\'ont ni album ni durée dans le fichier.</string>
 </resources>

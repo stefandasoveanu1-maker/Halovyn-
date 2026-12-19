@@ -771,4 +771,12 @@
     <string name="top_plays_empty">Yhtään kappaletta ei ole vielä toistettu.</string>
     <string name="top_plays_note">Vain tässä puhelimessa, ei lähetetä minnekään.</string>
     <string name="top_plays_clear">Tyhjennä luettelo</string>
+    <string name="sort_album">Albumi</string>
+    <string name="sort_duration">Kesto</string>
+    <string name="menu_sort_album">Lajittele albumin mukaan</string>
+    <string name="d_menu_sort_album">Ryhmittelee kappaleet albumeittain, albumin järjestyksessä.</string>
+    <string name="menu_sort_duration">Lajittele keston mukaan</string>
+    <string name="d_menu_sort_duration">Lyhimmästä kappaleesta pisimpään.</string>
+    <string name="facts_reading">Luetaan kappaleiden albumeja ja kestoja…</string>
+    <string name="facts_none">Kappaleiden tiedostoissa ei ole albumia tai kestoa.</string>
 </resources>

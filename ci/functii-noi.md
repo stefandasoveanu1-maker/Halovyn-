@@ -18,10 +18,11 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 
 ## În lucru
 - [statistici] Pasul 1 (codul 98): „Cele mai ascultate” în Setări — primele 10 piese după redări, totalul redărilor și minutele ascultate, „Golește lista”; fișierul files/plays-top.txt, exclus din backup.
+- [Listă] Pasul 1 (codul 99): „Ordonează după album” și „Ordonează după durată” în „Meniu ordine” și în Setări > Listă; cache-ul files/track-meta.txt (TrackFacts în :core), citit pe firul metaWork, exclus din backup.
 
 ## De făcut
 - [statistici] Statistici de ascultare, pasul 2: minutele ascultate pe fiecare piesă (nu doar numărul de redări) și butonul „Redă cele mai ascultate”, care pune primele piese în Coadă.
-- [Listă] Sortarea Listei după album, durată sau data adăugării („Anulează ordonarea” există deja; metadatele se citesc în fundal, cu cache, ca să nu țină firul principal pe listele mari).
+- [Listă] Sortarea Listei după data adăugării (pasul 2; albumul și durata sunt făcute în codul 99). Ar cere ora adăugării ținută pentru fiecare piesă din Listă, migrată pentru listele vechi.
 - [sistem] Placă rapidă (Quick Settings tile, Android 7.0+) pentru Redare/Pauză. De verificat întâi dacă Android 12+ permite pornirea redării în prim-plan din placă; altfel placa doar deschide aplicația.
 - [vizualizator] Mai multe teme de culori pentru vizualizator, cu previzualizare.
 - [redare] Trecere lină configurabilă la pauză și la reluare (stingere/aprindere în 0–2 s).
@@ -39,3 +40,5 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [tastatură] Scurtăturile de tastatură să poată fi văzute și din meniul de pe ecranul principal (rândul „Scurtături de tastatură”), nu doar din Setări.
 - [tastatură] Scurtătura „Shift+Ctrl+M” sau un buton în Coadă pentru „Favorita anterioară”.
 - [ecran de pornire] Widgetul, pasul 2: varianta mai mare (4×2) cu bara de poziție și butoanele Amestecă/Repetă, actualizată doar la schimbări.
+- [playlisturi] Durata totală a playlisturilor folosind cache-ul files/track-meta.txt din codul 99 (ordonarea după durată), completat în fundal.
+- [Coadă] Durata fiecărei piese lângă nume în Listă, din cache-ul files/track-meta.txt, doar pentru piesele deja citite.

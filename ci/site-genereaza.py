@@ -288,52 +288,26 @@ FAQ = {
 # Noutățile versiunii, pe aceleași categorii ca pagina Funcții (ancorele sunt aceleași).
 # Funcțiile noi se scriu aici și în FUNCTII, nu în AJUTOR. Numele butoanelor sunt cele din
 # res/values/strings.xml și res/values-en/strings.xml.
-VERSIUNE = "1.10.0"
+VERSIUNE = "1.11.0"
 NOUTATI = {
     "ro": [
-        ("redare", "Redare", [
-            "Widget pe ecranul de pornire: piesa curentă, Înapoi, Redare/Pauză și Înainte, care merg și cu aplicația închisă.",
-            "Viteză de redare cu pași de 0,05×, între 0,5× și 2×, cu tonul vocii păstrat; butoanele „−” și „+” în Setări > Viteză.",
-            "Butonul de viteză pe ecranul principal, lângă „Amestecă” și „Repetă”; ținut apăsat, readuce 1×.",
-            "Scurtături pe iconiță: ține apăsat pe Halovyn și alege „Redare”, „Amestecă” sau „Listă”.",
-        ]),
         ("liste", "Liste și playlisturi", [
-            "„Ordinea playlisturilor”: după nume sau cele mai noi întâi.",
-            "Data salvării și numărul de piese lângă fiecare playlist.",
-            "„Redenumește un playlist”, „Duplică un playlist” și „Exportă un playlist (.m3u)”.",
-            "„Exportă lista (.m3u)” și „Importă playlist (.m3u)”, și pentru fișierele făcute pe Windows.",
-            "„Anulează ordonarea” în Listă, după o sortare, o inversare sau o amestecare.",
-            "„Cele mai ascultate” în Setări: primele 10 piese după redări, totalul redărilor și minutele ascultate; „Golește lista” le șterge.",
             "„Ordonează după album” și „Ordonează după durată” în „Meniu ordine” și în Setări > Listă (butoanele „Album” și „Durată”).",
+            "După album: albumele în ordine alfabetică, iar în fiecare album piesele după numărul lor. După durată: de la cea mai scurtă la cea mai lungă.",
+            "„Anulează ordonarea” merge și după aceste ordonări, iar piesa care cântă nu se oprește.",
         ]),
         ("accesibilitate", "Pentru toți", [
-            "Ctrl + L deschide „Listă”, Ctrl + F „Caută în listă”, Ctrl + P „Playlisturi”, Ctrl + , „Setări”.",
-            "Ctrl + R trece prin modurile „Repetă”, Ctrl + S pornește sau oprește „Amestecă”, Ctrl + Z anulează ordonarea.",
-            "„M” pune steluța pe piesa care cântă, „Shift + M” sare la următoarea favorită, „T” pornește temporizatorul.",
-            "„[” și „]” schimbă viteza cu 0,05×, iar „\\” readuce viteza normală.",
+            "Descărcare mai mică din Google Play și mai puțină memorie folosită, pe toate telefoanele și tabletele.",
         ]),
     ],
     "en": [
-        ("redare", "Playback", [
-            "Home screen widget: the current track, Back, Play/Pause and Next, which work even with the app closed.",
-            "Playback speed in 0.05× steps, from 0.5× to 2×, keeping the voice pitch; “−” and “+” buttons in Settings > Speed.",
-            "Speed button on the main screen, next to “Shuffle” and “Repeat”; touch and hold to go back to 1×.",
-            "Icon shortcuts: touch and hold Halovyn and choose “Play”, “Shuffle” or “Queue”.",
-        ]),
         ("liste", "Lists and playlists", [
-            "“Playlist order”: by name or newest first.",
-            "The save date and track count next to every playlist.",
-            "Rename, duplicate and export a single saved playlist as .m3u.",
-            "Export the queue and import .m3u playlists, including files made on Windows.",
-            "“Undo ordering” in the queue, after sorting, reversing or shuffling.",
-            "“Most played” in Settings: your top 10 tracks by plays, total plays and minutes listened; “Clear list” wipes it.",
             "“Sort by album” and “Sort by duration” in the “Order menu” and in Settings > Queue (the “Album” and “Duration” buttons).",
+            "By album: albums in alphabetical order, and tracks inside each album by their number. By duration: from the shortest to the longest.",
+            "“Undo ordering” also works after these sorts, and the playing track keeps playing.",
         ]),
         ("accesibilitate", "For everyone", [
-            "Ctrl + L opens the “Queue”, Ctrl + F “Search the queue”, Ctrl + P “Playlists”, Ctrl + , “Settings”.",
-            "Ctrl + R cycles “Repeat”, Ctrl + S turns “Shuffle” on or off, Ctrl + Z undoes ordering.",
-            "“M” stars the playing track, “Shift + M” jumps to the next favorite, “T” starts the sleep timer.",
-            "“[” and “]” change the speed by 0.05×, and “\\” goes back to normal speed.",
+            "A smaller download from Google Play and less memory used, on every phone and tablet.",
         ]),
     ],
 }
@@ -353,9 +327,9 @@ PAGINI = {
     },
     "noutati": {
         "ro": ("Noutăți – ce e nou în Halovyn",
-               "Ce e nou în Halovyn 1.10.0, pe categorii: widget pe ecranul de pornire, viteză cu pași mici, playlisturi ordonate și scurtături de tastatură."),
+               "Ce e nou în Halovyn 1.11.0: Lista se ordonează după album sau după durată, iar descărcarea din Google Play e mai mică."),
         "en": ("What's new – Halovyn music player",
-               "What's new in Halovyn 1.10.0, by category: home screen widget, fine playback speed, sorted playlists and keyboard shortcuts."),
+               "What's new in Halovyn 1.11.0: sort the queue by album or by duration, and a smaller download from Google Play."),
     },
     "versiuni": {
         "ro": ("Versiuni în Google Play – Halovyn",

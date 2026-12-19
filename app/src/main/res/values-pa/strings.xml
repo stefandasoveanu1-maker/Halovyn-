@@ -771,6 +771,9 @@
     <string name="top_plays_empty">ਹਾਲੇ ਤੱਕ ਕੋਈ ਟਰੈਕ ਨਹੀਂ ਸੁਣਿਆ।</string>
     <string name="top_plays_note">ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ \'ਤੇ, ਕਿਤੇ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</string>
     <string name="top_plays_clear">ਸੂਚੀ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="top_plays_play">ਇਹਨਾਂ ਨੂੰ ਚਲਾਓ</string>
+    <string name="top_plays_added">ਸੂਚੀ ਵਿੱਚ ਨਵੇਂ ਟਰੈਕ: %1$d</string>
+    <string name="top_plays_none">ਪਲੇਬੈਕ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="sort_album">ਐਲਬਮ</string>
     <string name="sort_duration">ਮਿਆਦ</string>
     <string name="menu_sort_album">ਐਲਬਮ ਅਨੁਸਾਰ ਤਰਤੀਬ</string>

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Noch keine Titel abgespielt.</string>
     <string name="top_plays_note">Nur auf diesem Telefon, wird nirgendwohin gesendet.</string>
     <string name="top_plays_clear">Liste leeren</string>
+    <string name="top_plays_play">Abspielen</string>
+    <string name="top_plays_added">Neue Titel in der Liste: %1$d</string>
+    <string name="top_plays_none">Die Wiedergabe konnte nicht starten. Versuche es erneut.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Dauer</string>
     <string name="menu_sort_album">Nach Album sortieren</string>

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Encara no s\'ha escoltat cap pista.</string>
     <string name="top_plays_note">Només en aquest telèfon, no s\'envia enlloc.</string>
     <string name="top_plays_clear">Buida la llista</string>
+    <string name="top_plays_play">Reprodueix-les</string>
+    <string name="top_plays_added">Pistes noves a la llista: %1$d</string>
+    <string name="top_plays_none">No s\'ha pogut iniciar la reproducció. Torna-ho a provar.</string>
     <string name="sort_album">Àlbum</string>
     <string name="sort_duration">Durada</string>
     <string name="menu_sort_album">Ordena per àlbum</string>

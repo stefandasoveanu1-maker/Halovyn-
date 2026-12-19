@@ -771,6 +771,9 @@
     <string name="top_plays_empty">अद्याप कोणताही ट्रॅक ऐकलेला नाही.</string>
     <string name="top_plays_note">फक्त या फोनवर, कुठेही पाठवले जात नाही.</string>
     <string name="top_plays_clear">सूची साफ करा</string>
+    <string name="top_plays_play">ते वाजवा</string>
+    <string name="top_plays_added">यादीतील नवीन ट्रॅक: %1$d</string>
+    <string name="top_plays_none">प्लेबॅक सुरू होऊ शकले नाही. पुन्हा प्रयत्न करा.</string>
     <string name="sort_album">अल्बम</string>
     <string name="sort_duration">कालावधी</string>
     <string name="menu_sort_album">अल्बमनुसार लावा</string>

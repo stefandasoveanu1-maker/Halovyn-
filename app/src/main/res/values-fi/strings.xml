@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Yhtään kappaletta ei ole vielä toistettu.</string>
     <string name="top_plays_note">Vain tässä puhelimessa, ei lähetetä minnekään.</string>
     <string name="top_plays_clear">Tyhjennä luettelo</string>
+    <string name="top_plays_play">Toista ne</string>
+    <string name="top_plays_added">Uusia kappaleita listassa: %1$d</string>
+    <string name="top_plays_none">Toistoa ei voitu aloittaa. Yritä uudelleen.</string>
     <string name="sort_album">Albumi</string>
     <string name="sort_duration">Kesto</string>
     <string name="menu_sort_album">Lajittele albumin mukaan</string>

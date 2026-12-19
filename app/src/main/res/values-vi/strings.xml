@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Chưa phát bài nào.</string>
     <string name="top_plays_note">Chỉ trên điện thoại này, không gửi đi đâu cả.</string>
     <string name="top_plays_clear">Xóa danh sách</string>
+    <string name="top_plays_play">Phát các bài này</string>
+    <string name="top_plays_added">Bài mới trong danh sách: %1$d</string>
+    <string name="top_plays_none">Không thể bắt đầu phát. Hãy thử lại.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Thời lượng</string>
     <string name="menu_sort_album">Sắp xếp theo album</string>

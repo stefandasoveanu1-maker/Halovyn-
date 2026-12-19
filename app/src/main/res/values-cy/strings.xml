@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Dim traciau wedi\'u chwarae eto.</string>
     <string name="top_plays_note">Ar y ffôn hwn yn unig, heb ei anfon i unman.</string>
     <string name="top_plays_clear">Clirio\'r rhestr</string>
+    <string name="top_plays_play">Chwarae nhw</string>
+    <string name="top_plays_added">Traciau newydd yn y rhestr: %1$d</string>
+    <string name="top_plays_none">Methu dechrau chwarae. Rhowch gynnig arall arni.</string>
     <string name="sort_album">Albwm</string>
     <string name="sort_duration">Hyd</string>
     <string name="menu_sort_album">Trefnu yn ôl albwm</string>

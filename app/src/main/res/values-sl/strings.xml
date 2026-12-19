@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Predvajana še ni bila nobena skladba.</string>
     <string name="top_plays_note">Samo v tem telefonu, nikamor se ne pošilja.</string>
     <string name="top_plays_clear">Počisti seznam</string>
+    <string name="top_plays_play">Predvajaj jih</string>
+    <string name="top_plays_added">Novi posnetki na seznamu: %1$d</string>
+    <string name="top_plays_none">Predvajanja ni bilo mogoče začeti. Poskusite znova.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Trajanje</string>
     <string name="menu_sort_album">Razvrsti po albumu</string>

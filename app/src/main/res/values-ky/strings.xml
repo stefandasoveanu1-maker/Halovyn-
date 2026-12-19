@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Азырынча бир да трек угула элек.</string>
     <string name="top_plays_note">Ушул телефондо гана, эч жакка жөнөтүлбөйт.</string>
     <string name="top_plays_clear">Тизмени тазалоо</string>
+    <string name="top_plays_play">Ойнотуу</string>
+    <string name="top_plays_added">Тизмедеги жаңы тректер: %1$d</string>
+    <string name="top_plays_none">Ойнотуу башталган жок. Кайра аракет кылыңыз.</string>
     <string name="sort_album">Альбом</string>
     <string name="sort_duration">Узактыгы</string>
     <string name="menu_sort_album">Альбом боюнча иреттөө</string>

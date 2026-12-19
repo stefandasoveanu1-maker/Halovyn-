@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Engin lög spiluð enn.</string>
     <string name="top_plays_note">Aðeins í þessum síma, aldrei sent neitt.</string>
     <string name="top_plays_clear">Hreinsa lista</string>
+    <string name="top_plays_play">Spila þau</string>
+    <string name="top_plays_added">Ný lög á listanum: %1$d</string>
+    <string name="top_plays_none">Ekki tókst að hefja spilun. Reyndu aftur.</string>
     <string name="sort_album">Plata</string>
     <string name="sort_duration">Lengd</string>
     <string name="menu_sort_album">Raða eftir plötu</string>

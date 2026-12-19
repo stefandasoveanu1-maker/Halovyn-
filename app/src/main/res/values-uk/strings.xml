@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Ще не прослухано жодного треку.</string>
     <string name="top_plays_note">Лише на цьому телефоні, нікуди не надсилається.</string>
     <string name="top_plays_clear">Очистити список</string>
+    <string name="top_plays_play">Відтворити їх</string>
+    <string name="top_plays_added">Нові треки у списку: %1$d</string>
+    <string name="top_plays_none">Не вдалося почати відтворення. Спробуйте ще раз.</string>
     <string name="sort_album">Альбом</string>
     <string name="sort_duration">Тривалість</string>
     <string name="menu_sort_album">За альбомом</string>

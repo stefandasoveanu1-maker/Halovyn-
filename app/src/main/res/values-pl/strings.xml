@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Nie odtworzono jeszcze żadnego utworu.</string>
     <string name="top_plays_note">Tylko na tym telefonie, nigdzie nie jest wysyłane.</string>
     <string name="top_plays_clear">Wyczyść listę</string>
+    <string name="top_plays_play">Odtwórz je</string>
+    <string name="top_plays_added">Nowe utwory na liście: %1$d</string>
+    <string name="top_plays_none">Nie udało się rozpocząć odtwarzania. Spróbuj ponownie.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Czas</string>
     <string name="menu_sort_album">Sortuj według albumu</string>

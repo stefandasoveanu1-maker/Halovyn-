@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Nog geen nummers afgespeeld.</string>
     <string name="top_plays_note">Alleen op deze telefoon, wordt nergens heen gestuurd.</string>
     <string name="top_plays_clear">Lijst wissen</string>
+    <string name="top_plays_play">Afspelen</string>
+    <string name="top_plays_added">Nieuwe nummers in de lijst: %1$d</string>
+    <string name="top_plays_none">Het afspelen kon niet starten. Probeer het opnieuw.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Duur</string>
     <string name="menu_sort_album">Sorteren op album</string>

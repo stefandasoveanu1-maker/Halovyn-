@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Још ниједна песма није слушана.</string>
     <string name="top_plays_note">Само на овом телефону, нигде се не шаље.</string>
     <string name="top_plays_clear">Обриши листу</string>
+    <string name="top_plays_play">Пусти их</string>
+    <string name="top_plays_added">Нове песме на листи: %1$d</string>
+    <string name="top_plays_none">Репродукција није могла да почне. Покушајте поново.</string>
     <string name="sort_album">Албум</string>
     <string name="sort_duration">Трајање</string>
     <string name="menu_sort_album">Поређај по албуму</string>

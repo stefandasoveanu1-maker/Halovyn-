@@ -771,6 +771,9 @@
     <string name="top_plays_empty">មិនទាន់មានបទដែលបានចាក់នៅឡើយទេ។</string>
     <string name="top_plays_note">តែនៅលើទូរសព្ទនេះប៉ុណ្ណោះ មិនផ្ញើទៅកន្លែងណាទេ។</string>
     <string name="top_plays_clear">សម្អាតបញ្ជី</string>
+    <string name="top_plays_play">ចាក់ពួកវា</string>
+    <string name="top_plays_added">បទថ្មីក្នុងបញ្ជី៖ %1$d</string>
+    <string name="top_plays_none">មិនអាចចាប់ផ្ដើមចាក់បានទេ។ សូមព្យាយាមម្ដងទៀត។</string>
     <string name="sort_album">អាល់ប៊ុម</string>
     <string name="sort_duration">រយៈពេល</string>
     <string name="menu_sort_album">តម្រៀបតាមអាល់ប៊ុម</string>

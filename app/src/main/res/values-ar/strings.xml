@@ -771,6 +771,9 @@
     <string name="top_plays_empty">لم يتم تشغيل أي مقطع بعد.</string>
     <string name="top_plays_note">على هذا الهاتف فقط، ولا يُرسل إلى أي مكان.</string>
     <string name="top_plays_clear">مسح القائمة</string>
+    <string name="top_plays_play">شغّلها</string>
+    <string name="top_plays_added">مقاطع جديدة في القائمة: %1$d</string>
+    <string name="top_plays_none">تعذّر بدء التشغيل. حاول مرة أخرى.</string>
     <string name="sort_album">الألبوم</string>
     <string name="sort_duration">المدة</string>
     <string name="menu_sort_album">الترتيب حسب الألبوم</string>

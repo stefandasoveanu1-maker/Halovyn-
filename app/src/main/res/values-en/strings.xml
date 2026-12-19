@@ -771,6 +771,9 @@
     <string name="top_plays_empty">No tracks played yet.</string>
     <string name="top_plays_note">Only on this phone, never sent anywhere.</string>
     <string name="top_plays_clear">Clear list</string>
+    <string name="top_plays_play">Play them</string>
+    <string name="top_plays_added">New tracks in the queue: %1$d</string>
+    <string name="top_plays_none">Playback could not start. Try again.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Duration</string>
     <string name="menu_sort_album">Sort by album</string>

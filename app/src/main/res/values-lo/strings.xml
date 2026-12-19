@@ -771,6 +771,9 @@
     <string name="top_plays_empty">ຍັງບໍ່ມີເພງທີ່ຫຼິ້ນເທື່ອ.</string>
     <string name="top_plays_note">ຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ, ບໍ່ໄດ້ສົ່ງໄປໃສ.</string>
     <string name="top_plays_clear">ລ້າງລາຍການ</string>
+    <string name="top_plays_play">ຫຼິ້ນພວກມັນ</string>
+    <string name="top_plays_added">ເພງໃໝ່ໃນລາຍການ: %1$d</string>
+    <string name="top_plays_none">ບໍ່ສາມາດເລີ່ມຫຼິ້ນໄດ້. ລອງໃໝ່ອີກຄັ້ງ.</string>
     <string name="sort_album">ອະລະບໍ້າ</string>
     <string name="sort_duration">ໄລຍະເວລາ</string>
     <string name="menu_sort_album">ຈັດຮຽງຕາມອະລະບໍ້າ</string>

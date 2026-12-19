@@ -771,6 +771,9 @@
     <string name="top_plays_empty">ჯერ არცერთი ტრეკი არ მოგისმენიათ.</string>
     <string name="top_plays_note">მხოლოდ ამ ტელეფონზე, არსად იგზავნება.</string>
     <string name="top_plays_clear">სიის გასუფთავება</string>
+    <string name="top_plays_play">დაკვრა</string>
+    <string name="top_plays_added">ახალი ტრეკები სიაში: %1$d</string>
+    <string name="top_plays_none">დაკვრა ვერ დაიწყო. სცადეთ ხელახლა.</string>
     <string name="sort_album">ალბომი</string>
     <string name="sort_duration">ხანგრძლივობა</string>
     <string name="menu_sort_album">ალბომით დალაგება</string>

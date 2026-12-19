@@ -3902,6 +3902,100 @@ class PlaybackService : Service() {
         }
         this.move(at, dest)
     }
+    // „Redă-le” din „Cele mai ascultate”: piesele clasamentului (în ordinea lui) intră în listă dacă lipsesc,
+    // se așază una după alta imediat după piesa curentă, iar prima pornește. Doar pe firul principal, singurul
+    // care schimbă lista; mutările se fac fără salvare la fiecare pas, iar lista se salvează o singură dată.
+    // Întoarce câte piese noi au intrat în listă, sau -1 dacă nu s-a putut porni nimic.
+    fun playTop(uris: ArrayList<String>, labels: ArrayList<String>): Int {
+        if (this.gone || this.tracks.size != this.names.size) {
+            return -1
+        }
+        var added: Int = 0
+        try {
+            var have: HashSet<String> = HashSet<String>()
+            for (uri in this.tracks) {
+                have.add(uri.toString())
+            }
+            for (i in 0 until uris.size) {
+                var raw: String = uris.get(i)
+                if (raw.isEmpty() || !have.add(raw)) {
+                    continue
+                }
+                var uri: Uri = Uri.parse(raw)
+                var label: String = if (i < labels.size) labels.get(i) else ""
+                this.tracks.add(uri)
+                this.names.add(if (label.isEmpty()) this.shortName(uri) else label)
+                ++added
+            }
+            var first: String? = null
+            var dest: Int = -1
+            for (raw in uris) {
+                var at: Int = this.findKey(raw)
+                if (at < 0) {
+                    continue
+                }
+                if (first == null) {
+                    first = raw
+                    if (at == this.index) {
+                        // Piesa care cântă e chiar prima din clasament: rămâne pe loc, celelalte vin după ea.
+                        dest = at + 1
+                        continue
+                    }
+                    dest = if (this.index < 0) 0 else this.index + 1
+                }
+                var to: Int = if (at < dest) dest - 1 else dest
+                if (to >= this.tracks.size) {
+                    to = this.tracks.size - 1
+                }
+                this.moveQuiet(at, to)
+                dest = to + 1
+            }
+            if (first == null) {
+                return -1
+            }
+            this.saveQueue()
+            this.emit()
+            var at: Int = this.findKey(first)
+            if (at >= 0 && at == this.index) {
+                if (!this.isPlaying()) {
+                    this.toggle()
+                }
+            } else if (at >= 0) {
+                this.playIndex(at, true)
+            }
+        } catch (ignored: RuntimeException) {
+            return -1
+        }
+        return added
+    }
+    private fun findKey(key: String): Int {
+        if (key.isEmpty()) {
+            return -1
+        }
+        for (i in 0 until this.tracks.size) {
+            if (key.equals(this.tracks.get(i).toString())) {
+                return i
+            }
+        }
+        return -1
+    }
+    // Ca move(), dar fără salvare și fără anunțarea ecranului (le face cine cheamă, o singură dată).
+    private fun moveQuiet(from: Int, to: Int) {
+        if (from < 0 || to < 0 || from >= this.tracks.size || to >= this.tracks.size || from == to) {
+            return
+        }
+        var track: Uri = this.tracks.removeAt(from)
+        var name: String = this.names.removeAt(from)
+        this.tracks.add(to, track)
+        this.names.add(to, name)
+        if (this.index == from) {
+            this.index = to
+        } else if (from < this.index && to >= this.index) {
+            --this.index
+        } else if (from > this.index && to <= this.index) {
+            ++this.index
+        }
+    }
     fun moveToEnd(at: Int) {
         if (at < 0 || at >= this.tracks.size - 1) {
             return

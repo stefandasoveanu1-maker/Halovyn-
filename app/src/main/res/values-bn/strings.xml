@@ -771,6 +771,9 @@
     <string name="top_plays_empty">এখনও কোনো ট্র্যাক শোনা হয়নি।</string>
     <string name="top_plays_note">শুধু এই ফোনে, কোথাও পাঠানো হয় না।</string>
     <string name="top_plays_clear">তালিকা মুছুন</string>
+    <string name="top_plays_play">এগুলো চালান</string>
+    <string name="top_plays_added">তালিকায় নতুন ট্র্যাক: %1$d</string>
+    <string name="top_plays_none">প্লেব্যাক শুরু করা যায়নি। আবার চেষ্টা করুন।</string>
     <string name="sort_album">অ্যালবাম</string>
     <string name="sort_duration">দৈর্ঘ্য</string>
     <string name="menu_sort_album">অ্যালবাম অনুযায়ী সাজান</string>

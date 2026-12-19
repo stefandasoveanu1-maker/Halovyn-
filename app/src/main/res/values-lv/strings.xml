@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Vēl nav atskaņots neviens ieraksts.</string>
     <string name="top_plays_note">Tikai šajā tālrunī, nekur netiek sūtīts.</string>
     <string name="top_plays_clear">Notīrīt sarakstu</string>
+    <string name="top_plays_play">Atskaņot tās</string>
+    <string name="top_plays_added">Jauni ieraksti sarakstā: %1$d</string>
+    <string name="top_plays_none">Atskaņošanu neizdevās sākt. Mēģiniet vēlreiz.</string>
     <string name="sort_album">Albums</string>
     <string name="sort_duration">Ilgums</string>
     <string name="menu_sort_album">Kārtot pēc albuma</string>

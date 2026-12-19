@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Bado hakuna wimbo uliochezwa.</string>
     <string name="top_plays_note">Kwenye simu hii pekee, hakitumwi popote.</string>
     <string name="top_plays_clear">Futa orodha</string>
+    <string name="top_plays_play">Zicheze</string>
+    <string name="top_plays_added">Nyimbo mpya kwenye orodha: %1$d</string>
+    <string name="top_plays_none">Imeshindwa kuanza kucheza. Jaribu tena.</string>
     <string name="sort_album">Albamu</string>
     <string name="sort_duration">Muda</string>
     <string name="menu_sort_album">Panga kwa albamu</string>

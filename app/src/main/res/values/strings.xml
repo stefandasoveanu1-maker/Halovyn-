@@ -772,6 +772,9 @@
     <string name="top_plays_empty">Nicio piesă ascultată încă.</string>
     <string name="top_plays_note">Doar pe acest telefon, nu se trimite nicăieri.</string>
     <string name="top_plays_clear">Golește lista</string>
+    <string name="top_plays_play">Redă-le</string>
+    <string name="top_plays_added">Piese noi în Listă: %1$d</string>
+    <string name="top_plays_none">Redarea nu a putut porni. Încearcă din nou.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Durată</string>
     <string name="menu_sort_album">Ordonează după album</string>

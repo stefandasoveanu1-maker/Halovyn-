@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Inga spår spelade ännu.</string>
     <string name="top_plays_note">Bara på den här telefonen, skickas ingenstans.</string>
     <string name="top_plays_clear">Rensa listan</string>
+    <string name="top_plays_play">Spela dem</string>
+    <string name="top_plays_added">Nya spår i listan: %1$d</string>
+    <string name="top_plays_none">Uppspelningen kunde inte starta. Försök igen.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Längd</string>
     <string name="menu_sort_album">Sortera efter album</string>

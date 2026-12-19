@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Belum ada lagu yang diputar.</string>
     <string name="top_plays_note">Hanya di ponsel ini, tidak dikirim ke mana pun.</string>
     <string name="top_plays_clear">Kosongkan daftar</string>
+    <string name="top_plays_play">Putar semuanya</string>
+    <string name="top_plays_added">Lagu baru di daftar: %1$d</string>
+    <string name="top_plays_none">Pemutaran tidak dapat dimulai. Coba lagi.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Durasi</string>
     <string name="menu_sort_album">Urutkan menurut album</string>

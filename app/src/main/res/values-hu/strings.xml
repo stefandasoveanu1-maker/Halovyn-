@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Még egy számot sem hallgattál meg.</string>
     <string name="top_plays_note">Csak ezen a telefonon, sehova nem küldjük.</string>
     <string name="top_plays_clear">Lista törlése</string>
+    <string name="top_plays_play">Lejátszás</string>
+    <string name="top_plays_added">Új számok a listán: %1$d</string>
+    <string name="top_plays_none">A lejátszás nem indult el. Próbáld újra.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Hossz</string>
     <string name="menu_sort_album">Rendezés album szerint</string>

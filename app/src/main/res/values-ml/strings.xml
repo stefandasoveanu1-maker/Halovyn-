@@ -771,6 +771,9 @@
     <string name="top_plays_empty">ഇതുവരെ ട്രാക്കുകളൊന്നും കേട്ടിട്ടില്ല.</string>
     <string name="top_plays_note">ഈ ഫോണിൽ മാത്രം, എവിടേക്കും അയയ്ക്കുന്നില്ല.</string>
     <string name="top_plays_clear">ലിസ്റ്റ് മായ്ക്കുക</string>
+    <string name="top_plays_play">അവ പ്ലേ ചെയ്യുക</string>
+    <string name="top_plays_added">ലിസ്റ്റിലെ പുതിയ ട്രാക്കുകൾ: %1$d</string>
+    <string name="top_plays_none">പ്ലേബാക്ക് ആരംഭിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="sort_album">ആൽബം</string>
     <string name="sort_duration">ദൈർഘ്യം</string>
     <string name="menu_sort_album">ആൽബം അനുസരിച്ച് അടുക്കുക</string>

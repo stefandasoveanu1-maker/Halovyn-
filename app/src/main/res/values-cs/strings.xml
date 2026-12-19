@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Zatím nebyla přehrána žádná skladba.</string>
     <string name="top_plays_note">Jen v tomto telefonu, nikam se neodesílá.</string>
     <string name="top_plays_clear">Vymazat seznam</string>
+    <string name="top_plays_play">Přehrát je</string>
+    <string name="top_plays_added">Nové skladby v seznamu: %1$d</string>
+    <string name="top_plays_none">Přehrávání se nepodařilo spustit. Zkuste to znovu.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Délka</string>
     <string name="menu_sort_album">Seřadit podle alba</string>

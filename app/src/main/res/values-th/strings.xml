@@ -771,6 +771,9 @@
     <string name="top_plays_empty">ยังไม่มีเพลงที่เล่น</string>
     <string name="top_plays_note">อยู่ในโทรศัพท์เครื่องนี้เท่านั้น ไม่ส่งไปที่ใด</string>
     <string name="top_plays_clear">ล้างรายการ</string>
+    <string name="top_plays_play">เล่นเพลงเหล่านี้</string>
+    <string name="top_plays_added">เพลงใหม่ในรายการ: %1$d</string>
+    <string name="top_plays_none">เริ่มเล่นไม่ได้ ลองอีกครั้ง</string>
     <string name="sort_album">อัลบั้ม</string>
     <string name="sort_duration">ความยาว</string>
     <string name="menu_sort_album">เรียงตามอัลบั้ม</string>

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">තවම කිසිදු ගීතයක් වාදනය කර නැත.</string>
     <string name="top_plays_note">මෙම දුරකථනයේ පමණි, කොතැනකටවත් යවන්නේ නැත.</string>
     <string name="top_plays_clear">ලැයිස්තුව හිස් කරන්න</string>
+    <string name="top_plays_play">ඒවා වාදනය කරන්න</string>
+    <string name="top_plays_added">ලැයිස්තුවේ නව ගීත: %1$d</string>
+    <string name="top_plays_none">වාදනය ආරම්භ කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
     <string name="sort_album">ඇල්බමය</string>
     <string name="sort_duration">කාලය</string>
     <string name="menu_sort_album">ඇල්බමය අනුව පෙළගස්වන්න</string>

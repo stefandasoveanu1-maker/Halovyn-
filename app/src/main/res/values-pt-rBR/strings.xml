@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Nenhuma faixa ouvida ainda.</string>
     <string name="top_plays_note">Só neste celular, não é enviado para lugar nenhum.</string>
     <string name="top_plays_clear">Limpar lista</string>
+    <string name="top_plays_play">Tocar</string>
+    <string name="top_plays_added">Faixas novas na lista: %1$d</string>
+    <string name="top_plays_none">Não foi possível iniciar a reprodução. Tente novamente.</string>
     <string name="sort_album">Álbum</string>
     <string name="sort_duration">Duração</string>
     <string name="menu_sort_album">Ordenar por álbum</string>

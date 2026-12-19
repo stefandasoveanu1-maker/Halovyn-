@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Яшчэ не праслухана ніводнага трэка.</string>
     <string name="top_plays_note">Толькі на гэтым тэлефоне, нікуды не адпраўляецца.</string>
     <string name="top_plays_clear">Ачысціць спіс</string>
+    <string name="top_plays_play">Прайграць іх</string>
+    <string name="top_plays_added">Новыя трэкі ў спісе: %1$d</string>
+    <string name="top_plays_none">Не ўдалося пачаць прайграванне. Паспрабуйце яшчэ раз.</string>
     <string name="sort_album">Альбом</string>
     <string name="sort_duration">Працягласць</string>
     <string name="menu_sort_album">Па альбоме</string>

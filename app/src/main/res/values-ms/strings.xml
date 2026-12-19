@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Belum ada lagu dimainkan.</string>
     <string name="top_plays_note">Hanya pada telefon ini, tidak dihantar ke mana-mana.</string>
     <string name="top_plays_clear">Kosongkan senarai</string>
+    <string name="top_plays_play">Mainkan semuanya</string>
+    <string name="top_plays_added">Lagu baharu dalam senarai: %1$d</string>
+    <string name="top_plays_none">Main balik tidak dapat dimulakan. Cuba lagi.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Tempoh</string>
     <string name="menu_sort_album">Isih mengikut album</string>

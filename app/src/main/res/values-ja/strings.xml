@@ -771,6 +771,9 @@
     <string name="top_plays_empty">まだ再生した曲はありません。</string>
     <string name="top_plays_note">この端末内だけで保存され、どこにも送信されません。</string>
     <string name="top_plays_clear">リストを消去</string>
+    <string name="top_plays_play">再生する</string>
+    <string name="top_plays_added">リストに追加された曲: %1$d</string>
+    <string name="top_plays_none">再生を開始できませんでした。もう一度お試しください。</string>
     <string name="sort_album">アルバム</string>
     <string name="sort_duration">長さ</string>
     <string name="menu_sort_album">アルバム順に並べ替え</string>

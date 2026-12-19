@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Zatiaľ ste nepočúvali žiadnu skladbu.</string>
     <string name="top_plays_note">Len v tomto telefóne, nikam sa neodosiela.</string>
     <string name="top_plays_clear">Vymazať zoznam</string>
+    <string name="top_plays_play">Prehrať ich</string>
+    <string name="top_plays_added">Nové skladby v zozname: %1$d</string>
+    <string name="top_plays_none">Prehrávanie sa nepodarilo spustiť. Skúste to znova.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Dĺžka</string>
     <string name="menu_sort_album">Zoradiť podľa albumu</string>

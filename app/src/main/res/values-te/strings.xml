@@ -771,6 +771,9 @@
     <string name="top_plays_empty">ఇంకా ఏ ట్రాక్ వినలేదు.</string>
     <string name="top_plays_note">ఈ ఫోన్‌లో మాత్రమే, ఎక్కడికీ పంపబడదు.</string>
     <string name="top_plays_clear">జాబితాను క్లియర్ చేయి</string>
+    <string name="top_plays_play">వాటిని ప్లే చేయి</string>
+    <string name="top_plays_added">జాబితాలో కొత్త ట్రాక్‌లు: %1$d</string>
+    <string name="top_plays_none">ప్లేబ్యాక్ ప్రారంభం కాలేదు. మళ్లీ ప్రయత్నించండి.</string>
     <string name="sort_album">ఆల్బమ్</string>
     <string name="sort_duration">నిడివి</string>
     <string name="menu_sort_album">ఆల్బమ్ ప్రకారం క్రమపరచు</string>

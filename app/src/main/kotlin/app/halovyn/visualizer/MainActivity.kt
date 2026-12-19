@@ -1478,8 +1478,30 @@ open class MainActivity : Activity() {
             var builder: AlertDialog.Builder = AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.top_plays).setMessage(text).setPositiveButton(R.string.close, null)
             if (!top.isEmpty()) {
                 builder.setNeutralButton(R.string.top_plays_clear, { d, w -> askClearTopPlays() })
+                builder.setNegativeButton(R.string.top_plays_play, { d, w -> playTopPlays(top) })
             }
             showDialog(builder)
+        } catch (ignored: RuntimeException) {
+        }
+    }
+    // „Redă-le”: piesele clasamentului se pun una după alta după piesa curentă (cele care lipsesc intră
+    // în listă) și pornește prima. Serviciul schimbă lista pe firul principal, ca la „Urmează”; fără
+    // serviciu legat (pornire încă în curs) se arată doar mesajul, fără cădere.
+    private fun playTopPlays(top: List<PlayTally.Entry>) {
+        try {
+            var service: PlaybackService? = player
+            var uris: ArrayList<String> = ArrayList<String>(top.size)
+            var labels: ArrayList<String> = ArrayList<String>(top.size)
+            for (entry in top) {
+                uris.add(entry.key)
+                labels.add(entry.name)
+            }
+            var added: Int = if (service == null) -1 else service.playTop(uris, labels)
+            if (added < 0) {
+                Toast.makeText(this, R.string.top_plays_none, Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(this, getString(R.string.top_plays_added, added), Toast.LENGTH_SHORT).show()
+            }
         } catch (ignored: RuntimeException) {
         }
     }

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Henüz hiç parça dinlenmedi.</string>
     <string name="top_plays_note">Yalnızca bu telefonda, hiçbir yere gönderilmez.</string>
     <string name="top_plays_clear">Listeyi temizle</string>
+    <string name="top_plays_play">Çal</string>
+    <string name="top_plays_added">Listedeki yeni parçalar: %1$d</string>
+    <string name="top_plays_none">Oynatma başlatılamadı. Tekrar deneyin.</string>
     <string name="sort_album">Albüm</string>
     <string name="sort_duration">Süre</string>
     <string name="menu_sort_album">Albüme göre sırala</string>

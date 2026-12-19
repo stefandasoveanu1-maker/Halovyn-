@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Ühtegi lugu pole veel esitatud.</string>
     <string name="top_plays_note">Ainult selles telefonis, kuhugi ei saadeta.</string>
     <string name="top_plays_clear">Tühjenda loend</string>
+    <string name="top_plays_play">Esita need</string>
+    <string name="top_plays_added">Uued lood loendis: %1$d</string>
+    <string name="top_plays_none">Esitamist ei saanud alustada. Proovi uuesti.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Kestus</string>
     <string name="menu_sort_album">Sorteeri albumi järgi</string>

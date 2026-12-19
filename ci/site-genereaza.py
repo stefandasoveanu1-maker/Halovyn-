@@ -129,7 +129,7 @@ FUNCTII = {
             "Bifează mai multe piese odată: mută, șterge, pune steluță.",
             "Până la 12 playlisturi salvate, cu data salvării și numărul de piese.",
             "Import și export de playlisturi .m3u.",
-            "„Cele mai ascultate” în Setări: primele 10 piese după redări, cu totalul redărilor și minutele ascultate, doar pe telefon.",
+            "„Cele mai ascultate” în Setări: primele 10 piese după redări, cu totalul redărilor și minutele ascultate, doar pe telefon; „Redă-le” le pornește una după alta.",
             "Ordonarea Listei după album (în ordinea pieselor din album) sau după durată.",
         ]),
         ("accesibilitate", "Pentru toți", [
@@ -175,7 +175,7 @@ FUNCTII = {
             "Select many tracks at once: move, delete, star.",
             "Up to 12 saved playlists, with the save date and track count.",
             "Import and export .m3u playlists.",
-            "“Most played” in Settings: your top 10 tracks by plays, with total plays and minutes listened, kept on the phone only.",
+            "“Most played” in Settings: your top 10 tracks by plays, with total plays and minutes listened, kept on the phone only; “Play them” plays them one after another.",
             "Sort the queue by album (in album track order) or by duration.",
         ]),
         ("accesibilitate", "For everyone", [
@@ -288,26 +288,18 @@ FAQ = {
 # Noutățile versiunii, pe aceleași categorii ca pagina Funcții (ancorele sunt aceleași).
 # Funcțiile noi se scriu aici și în FUNCTII, nu în AJUTOR. Numele butoanelor sunt cele din
 # res/values/strings.xml și res/values-en/strings.xml.
-VERSIUNE = "1.11.0"
+VERSIUNE = "1.12.0"
 NOUTATI = {
     "ro": [
         ("liste", "Liste și playlisturi", [
-            "„Ordonează după album” și „Ordonează după durată” în „Meniu ordine” și în Setări > Listă (butoanele „Album” și „Durată”).",
-            "După album: albumele în ordine alfabetică, iar în fiecare album piesele după numărul lor. După durată: de la cea mai scurtă la cea mai lungă.",
-            "„Anulează ordonarea” merge și după aceste ordonări, iar piesa care cântă nu se oprește.",
-        ]),
-        ("accesibilitate", "Pentru toți", [
-            "Descărcare mai mică din Google Play și mai puțină memorie folosită, pe toate telefoanele și tabletele.",
+            "„Redă-le” în Setări > „Cele mai ascultate”: primele 10 piese din clasament se pun una după alta după piesa care cântă, iar prima pornește imediat.",
+            "Piesele din clasament care nu mai erau în Listă intră din nou, cu numele lor; dacă piesa care cântă e chiar prima, ea continuă fără întrerupere.",
         ]),
     ],
     "en": [
         ("liste", "Lists and playlists", [
-            "“Sort by album” and “Sort by duration” in the “Order menu” and in Settings > Queue (the “Album” and “Duration” buttons).",
-            "By album: albums in alphabetical order, and tracks inside each album by their number. By duration: from the shortest to the longest.",
-            "“Undo ordering” also works after these sorts, and the playing track keeps playing.",
-        ]),
-        ("accesibilitate", "For everyone", [
-            "A smaller download from Google Play and less memory used, on every phone and tablet.",
+            "“Play them” in Settings > “Most played”: the top 10 tracks are lined up one after another after the playing track, and the first one starts right away.",
+            "Ranked tracks that were no longer in the queue come back with their names; if the playing track is the first one, it keeps playing without a break.",
         ]),
     ],
 }
@@ -327,9 +319,9 @@ PAGINI = {
     },
     "noutati": {
         "ro": ("Noutăți – ce e nou în Halovyn",
-               "Ce e nou în Halovyn 1.11.0: Lista se ordonează după album sau după durată, iar descărcarea din Google Play e mai mică."),
+               "Ce e nou în Halovyn 1.12.0: „Redă-le” pornește dintr-o atingere cele mai ascultate 10 piese, una după alta."),
         "en": ("What's new – Halovyn music player",
-               "What's new in Halovyn 1.11.0: sort the queue by album or by duration, and a smaller download from Google Play."),
+               "What's new in Halovyn 1.12.0: “Play them” starts your 10 most played tracks with one tap, one after another."),
     },
     "versiuni": {
         "ro": ("Versiuni în Google Play – Halovyn",

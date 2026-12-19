@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Ingen numre afspillet endnu.</string>
     <string name="top_plays_note">Kun på denne telefon, sendes ingen steder.</string>
     <string name="top_plays_clear">Ryd listen</string>
+    <string name="top_plays_play">Afspil dem</string>
+    <string name="top_plays_added">Nye numre på listen: %1$d</string>
+    <string name="top_plays_none">Afspilningen kunne ikke starte. Prøv igen.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Varighed</string>
     <string name="menu_sort_album">Sortér efter album</string>

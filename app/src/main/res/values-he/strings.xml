@@ -771,6 +771,9 @@
     <string name="top_plays_empty">עדיין לא הושמעו רצועות.</string>
     <string name="top_plays_note">רק בטלפון הזה, לא נשלח לשום מקום.</string>
     <string name="top_plays_clear">ניקוי הרשימה</string>
+    <string name="top_plays_play">נגן אותם</string>
+    <string name="top_plays_added">רצועות חדשות ברשימה: %1$d</string>
+    <string name="top_plays_none">לא ניתן היה להתחיל את הניגון. נסה שוב.</string>
     <string name="sort_album">אלבום</string>
     <string name="sort_duration">משך</string>
     <string name="menu_sort_album">מיון לפי אלבום</string>

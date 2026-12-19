@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Nessun brano ascoltato finora.</string>
     <string name="top_plays_note">Solo su questo telefono, non viene inviato da nessuna parte.</string>
     <string name="top_plays_clear">Svuota elenco</string>
+    <string name="top_plays_play">Riproducile</string>
+    <string name="top_plays_added">Nuovi brani nella lista: %1$d</string>
+    <string name="top_plays_none">Impossibile avviare la riproduzione. Riprova.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Durata</string>
     <string name="menu_sort_album">Ordina per album</string>

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Níor seinneadh aon rian fós.</string>
     <string name="top_plays_note">Ar an bhfón seo amháin, ní sheoltar áit ar bith é.</string>
     <string name="top_plays_clear">Glan an liosta</string>
+    <string name="top_plays_play">Seinn iad</string>
+    <string name="top_plays_added">Rianta nua sa liosta: %1$d</string>
+    <string name="top_plays_none">Níorbh fhéidir an seinm a thosú. Bain triail eile as.</string>
     <string name="sort_album">Albam</string>
     <string name="sort_duration">Fad</string>
     <string name="menu_sort_album">Sórtáil de réir albaim</string>

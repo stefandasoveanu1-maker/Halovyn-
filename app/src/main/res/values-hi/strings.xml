@@ -771,6 +771,9 @@
     <string name="top_plays_empty">अभी तक कोई ट्रैक नहीं सुना गया।</string>
     <string name="top_plays_note">सिर्फ़ इसी फ़ोन पर, कहीं नहीं भेजा जाता।</string>
     <string name="top_plays_clear">सूची साफ़ करें</string>
+    <string name="top_plays_play">इन्हें चलाएँ</string>
+    <string name="top_plays_added">सूची में नए ट्रैक: %1$d</string>
+    <string name="top_plays_none">प्लेबैक शुरू नहीं हो सका। फिर से कोशिश करें।</string>
     <string name="sort_album">एल्बम</string>
     <string name="sort_duration">अवधि</string>
     <string name="menu_sort_album">एल्बम के अनुसार क्रमबद्ध करें</string>

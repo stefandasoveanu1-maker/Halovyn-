@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Wala pang track na napatugtog.</string>
     <string name="top_plays_note">Sa teleponong ito lang, hindi ipinapadala kahit saan.</string>
     <string name="top_plays_clear">I-clear ang listahan</string>
+    <string name="top_plays_play">I-play ang mga ito</string>
+    <string name="top_plays_added">Mga bagong track sa listahan: %1$d</string>
+    <string name="top_plays_none">Hindi masimulan ang pag-play. Subukang muli.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Haba</string>
     <string name="menu_sort_album">Ayusin ayon sa album</string>

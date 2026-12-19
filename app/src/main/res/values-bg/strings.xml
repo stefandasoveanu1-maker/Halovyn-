@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Все още няма слушани песни.</string>
     <string name="top_plays_note">Само на този телефон, не се изпраща никъде.</string>
     <string name="top_plays_clear">Изчисти списъка</string>
+    <string name="top_plays_play">Пусни ги</string>
+    <string name="top_plays_added">Нови песни в списъка: %1$d</string>
+    <string name="top_plays_none">Възпроизвеждането не можа да започне. Опитайте отново.</string>
     <string name="sort_album">Албум</string>
     <string name="sort_duration">Продължителност</string>
     <string name="menu_sort_album">Подреди по албум</string>

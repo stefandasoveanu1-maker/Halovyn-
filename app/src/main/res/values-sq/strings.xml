@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Ende nuk është luajtur asnjë këngë.</string>
     <string name="top_plays_note">Vetëm në këtë telefon, nuk dërgohet askund.</string>
     <string name="top_plays_clear">Pastro listën</string>
+    <string name="top_plays_play">Luaji</string>
+    <string name="top_plays_added">Këngë të reja në listë: %1$d</string>
+    <string name="top_plays_none">Luajtja nuk mundi të nisë. Provo përsëri.</string>
     <string name="sort_album">Albumi</string>
     <string name="sort_duration">Kohëzgjatja</string>
     <string name="menu_sort_album">Rendit sipas albumit</string>

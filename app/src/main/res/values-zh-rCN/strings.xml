@@ -771,6 +771,9 @@
     <string name="top_plays_empty">还没有播放过任何曲目。</string>
     <string name="top_plays_note">只保存在这部手机上，不会发送到任何地方。</string>
     <string name="top_plays_clear">清空列表</string>
+    <string name="top_plays_play">播放这些</string>
+    <string name="top_plays_added">列表中新增的曲目：%1$d</string>
+    <string name="top_plays_none">无法开始播放，请重试。</string>
     <string name="sort_album">专辑</string>
     <string name="sort_duration">时长</string>
     <string name="menu_sort_album">按专辑排序</string>

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">ابھی تک کوئی ٹریک نہیں سنا گیا۔</string>
     <string name="top_plays_note">صرف اسی فون پر، کہیں نہیں بھیجا جاتا۔</string>
     <string name="top_plays_clear">فہرست صاف کریں</string>
+    <string name="top_plays_play">انہیں چلائیں</string>
+    <string name="top_plays_added">فہرست میں نئے ٹریک: %1$d</string>
+    <string name="top_plays_none">پلے بیک شروع نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
     <string name="sort_album">البم</string>
     <string name="sort_duration">دورانیہ</string>
     <string name="menu_sort_album">البم کے لحاظ سے ترتیب دیں</string>

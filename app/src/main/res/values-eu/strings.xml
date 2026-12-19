@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Oraindik ez da piezarik entzun.</string>
     <string name="top_plays_note">Telefono honetan bakarrik, ez da inora bidaltzen.</string>
     <string name="top_plays_clear">Hustu zerrenda</string>
+    <string name="top_plays_play">Erreproduzitu</string>
+    <string name="top_plays_added">Pista berriak zerrendan: %1$d</string>
+    <string name="top_plays_none">Ezin izan da erreprodukzioa hasi. Saiatu berriro.</string>
     <string name="sort_album">Albuma</string>
     <string name="sort_duration">Iraupena</string>
     <string name="menu_sort_album">Ordenatu albumaren arabera</string>

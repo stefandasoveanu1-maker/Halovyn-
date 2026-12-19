@@ -771,6 +771,9 @@
     <string name="top_plays_empty">अहिलेसम्म कुनै ट्र्याक सुनिएको छैन।</string>
     <string name="top_plays_note">यही फोनमा मात्र, कतै पठाइँदैन।</string>
     <string name="top_plays_clear">सूची खाली गर्नुहोस्</string>
+    <string name="top_plays_play">ती बजाउनुहोस्</string>
+    <string name="top_plays_added">सूचीमा नयाँ ट्र्याक: %1$d</string>
+    <string name="top_plays_none">प्लेब्याक सुरु हुन सकेन। फेरि प्रयास गर्नुहोस्।</string>
     <string name="sort_album">एल्बम</string>
     <string name="sort_duration">अवधि</string>
     <string name="menu_sort_album">एल्बमअनुसार मिलाउनुहोस्</string>

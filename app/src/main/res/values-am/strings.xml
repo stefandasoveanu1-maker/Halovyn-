@@ -771,6 +771,9 @@
     <string name="top_plays_empty">እስካሁን ምንም ትራክ አልተጫወተም።</string>
     <string name="top_plays_note">በዚህ ስልክ ላይ ብቻ፣ ወደ የትም አይላክም።</string>
     <string name="top_plays_clear">ዝርዝሩን አጽዳ</string>
+    <string name="top_plays_play">አጫውታቸው</string>
+    <string name="top_plays_added">በዝርዝሩ ውስጥ አዲስ ትራኮች፦ %1$d</string>
+    <string name="top_plays_none">መጫወት መጀመር አልተቻለም። እንደገና ይሞክሩ።</string>
     <string name="sort_album">አልበም</string>
     <string name="sort_duration">ርዝመት</string>
     <string name="menu_sort_album">በአልበም ደርድር</string>

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Još nijedna pjesma nije slušana.</string>
     <string name="top_plays_note">Samo na ovom telefonu, nigdje se ne šalje.</string>
     <string name="top_plays_clear">Očisti listu</string>
+    <string name="top_plays_play">Pusti ih</string>
+    <string name="top_plays_added">Nove pjesme na listi: %1$d</string>
+    <string name="top_plays_none">Reprodukcija nije mogla početi. Pokušajte ponovo.</string>
     <string name="sort_album">Album</string>
     <string name="sort_duration">Trajanje</string>
     <string name="menu_sort_album">Poredaj po albumu</string>

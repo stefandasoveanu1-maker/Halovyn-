@@ -771,6 +771,9 @@
     <string name="top_plays_empty">இன்னும் எந்தப் பாடலும் கேட்கப்படவில்லை.</string>
     <string name="top_plays_note">இந்த ஃபோனில் மட்டும், எங்கும் அனுப்பப்படாது.</string>
     <string name="top_plays_clear">பட்டியலை அழி</string>
+    <string name="top_plays_play">அவற்றை இயக்கு</string>
+    <string name="top_plays_added">பட்டியலில் புதிய பாடல்கள்: %1$d</string>
+    <string name="top_plays_none">இயக்கத்தைத் தொடங்க முடியவில்லை. மீண்டும் முயலவும்.</string>
     <string name="sort_album">ஆல்பம்</string>
     <string name="sort_duration">நீளம்</string>
     <string name="menu_sort_album">ஆல்பம்படி வரிசைப்படுத்து</string>

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Әзірге бірде-бір трек тыңдалмады.</string>
     <string name="top_plays_note">Тек осы телефонда, ешқайда жіберілмейді.</string>
     <string name="top_plays_clear">Тізімді тазалау</string>
+    <string name="top_plays_play">Ойнату</string>
+    <string name="top_plays_added">Тізімдегі жаңа тректер: %1$d</string>
+    <string name="top_plays_none">Ойнату басталмады. Қайталап көріңіз.</string>
     <string name="sort_album">Альбом</string>
     <string name="sort_duration">Ұзақтығы</string>
     <string name="menu_sort_album">Альбом бойынша сұрыптау</string>

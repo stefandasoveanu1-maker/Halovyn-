@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Dar nepaklausyta nė vieno kūrinio.</string>
     <string name="top_plays_note">Tik šiame telefone, niekur nesiunčiama.</string>
     <string name="top_plays_clear">Išvalyti sąrašą</string>
+    <string name="top_plays_play">Groti jas</string>
+    <string name="top_plays_added">Nauji kūriniai sąraše: %1$d</string>
+    <string name="top_plays_none">Nepavyko pradėti grojimo. Bandykite dar kartą.</string>
     <string name="sort_album">Albumas</string>
     <string name="sort_duration">Trukmė</string>
     <string name="menu_sort_album">Rikiuoti pagal albumą</string>

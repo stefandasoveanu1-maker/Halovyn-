@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Alikho ithrekhi esidlaliwe okwamanje.</string>
     <string name="top_plays_note">Kule foni kuphela, akuthunyelwa ndawo.</string>
     <string name="top_plays_clear">Sula uhlu</string>
+    <string name="top_plays_play">Zidlale</string>
+    <string name="top_plays_added">Amathrekhi amasha ohlwini: %1$d</string>
+    <string name="top_plays_none">Ukudlala akukwazanga ukuqala. Zama futhi.</string>
     <string name="sort_album">I-albhamu</string>
     <string name="sort_duration">Ubude</string>
     <string name="menu_sort_album">Hlunga nge-albhamu</string>

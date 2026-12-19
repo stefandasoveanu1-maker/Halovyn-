@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Aínda non se escoitou ningunha pista.</string>
     <string name="top_plays_note">Só neste teléfono, non se envía a ningures.</string>
     <string name="top_plays_clear">Baleirar a lista</string>
+    <string name="top_plays_play">Reproducilas</string>
+    <string name="top_plays_added">Pistas novas na lista: %1$d</string>
+    <string name="top_plays_none">Non se puido iniciar a reprodución. Téntao de novo.</string>
     <string name="sort_album">Álbum</string>
     <string name="sort_duration">Duración</string>
     <string name="menu_sort_album">Ordenar por álbum</string>

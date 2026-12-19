@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Hələ heç bir trek dinlənilməyib.</string>
     <string name="top_plays_note">Yalnız bu telefonda, heç yerə göndərilmir.</string>
     <string name="top_plays_clear">Siyahını təmizlə</string>
+    <string name="top_plays_play">Onları çal</string>
+    <string name="top_plays_added">Siyahıda yeni treklər: %1$d</string>
+    <string name="top_plays_none">Oxutma başlaya bilmədi. Yenidən cəhd edin.</string>
     <string name="sort_album">Albom</string>
     <string name="sort_duration">Müddət</string>
     <string name="menu_sort_album">Alboma görə sırala</string>

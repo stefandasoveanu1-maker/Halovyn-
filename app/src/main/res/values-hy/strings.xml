@@ -771,6 +771,9 @@
     <string name="top_plays_empty">Դեռ ոչ մի երգ չի լսվել։</string>
     <string name="top_plays_note">Միայն այս հեռախոսում, ոչ մի տեղ չի ուղարկվում։</string>
     <string name="top_plays_clear">Մաքրել ցանկը</string>
+    <string name="top_plays_play">Նվագել դրանք</string>
+    <string name="top_plays_added">Նոր երգեր ցանկում՝ %1$d</string>
+    <string name="top_plays_none">Նվագարկումը չհաջողվեց սկսել։ Կրկին փորձեք։</string>
     <string name="sort_album">Ալբոմ</string>
     <string name="sort_duration">Տևողություն</string>
     <string name="menu_sort_album">Դասավորել ըստ ալբոմի</string>

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">မည်သည့်သီချင်းမျှ မဖွင့်ရသေးပါ။</string>
     <string name="top_plays_note">ဤဖုန်းပေါ်တွင်သာ၊ မည်သည့်နေရာသို့မျှ မပို့ပါ။</string>
     <string name="top_plays_clear">စာရင်းကို ရှင်းရန်</string>
+    <string name="top_plays_play">ဖွင့်ရန်</string>
+    <string name="top_plays_added">စာရင်းထဲရှိ သီချင်းအသစ်များ- %1$d</string>
+    <string name="top_plays_none">ဖွင့်ခြင်း မစတင်နိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။</string>
     <string name="sort_album">အယ်လ်ဘမ်</string>
     <string name="sort_duration">ကြာချိန်</string>
     <string name="menu_sort_album">အယ်လ်ဘမ်အလိုက် စီရန်</string>

@@ -771,6 +771,9 @@
     <string name="top_plays_empty">ಇನ್ನೂ ಯಾವುದೇ ಟ್ರ್ಯಾಕ್ ಕೇಳಿಲ್ಲ.</string>
     <string name="top_plays_note">ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ, ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
     <string name="top_plays_clear">ಪಟ್ಟಿ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="top_plays_play">ಅವುಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="top_plays_added">ಪಟ್ಟಿಯಲ್ಲಿ ಹೊಸ ಟ್ರ್ಯಾಕ್‌ಗಳು: %1$d</string>
+    <string name="top_plays_none">ಪ್ಲೇಬ್ಯಾಕ್ ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="sort_album">ಆಲ್ಬಮ್</string>
     <string name="sort_duration">ಅವಧಿ</string>
     <string name="menu_sort_album">ಆಲ್ಬಮ್ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ</string>

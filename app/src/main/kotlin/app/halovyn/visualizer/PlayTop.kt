@@ -35,10 +35,26 @@ object PlayTop {
     /** O piesă a pornit (sau s-a terminat, după setarea „numără la capăt”): numărul ei crește. */
     fun count(context: Context, key: String?, name: String?) {
         synchronized(lock) {
-            val next = PlayTally.bump(load(context), key, name)
-            if (next.isEmpty()) {
-                return
-            }
+            save(context, PlayTally.bump(load(context), key, name))
+        }
+    }
+
+    /** Secundele ascultate de fapt din piesa [key] (strânse de serviciu în memorie) se adaugă în fișier. */
+    fun listen(context: Context, key: String?, name: String?, seconds: Int) {
+        if (seconds <= 0) {
+            return
+        }
+        synchronized(lock) {
+            save(context, PlayTally.addSeconds(load(context), key, name, seconds))
+        }
+    }
+
+    // Se cheamă doar sub încuietoare.
+    private fun save(context: Context, next: List<PlayTally.Entry>) {
+        if (next.isEmpty()) {
+            return
+        }
+        run {
             val f = file(context)
             val tmp = File(f.getPath() + ".tmp")
             try {

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Păstrate la micșorarea resurselor (shrinkResources) din versiunea de lansare: textele „d_*”
+     (explicațiile rândurilor din Setări și din meniuri) sunt căutate după nume, cu getIdentifier,
+     în MainActivity, deci R8 nu le vede folosite. Fără această listă, explicațiile ar dispărea.
+     „density_keep” (câte unul în fiecare dosar de densitate) ține porțiunile pe densități ale AAB-ului ca până acum. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:shrinkMode="safe"
+    tools:keep="@string/d_*,@drawable/density_keep" />

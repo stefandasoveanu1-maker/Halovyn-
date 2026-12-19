@@ -30,6 +30,9 @@ PUBLIC_DE_LA = datetime.date(2026, 12, 15)
 LIMBI = {"ro": "ro", "en-US": "en-US"}
 LIMITA_NOTA = 500
 PAGINA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "magazin", "pagina.json")
+# Capturile de tabletă făcute de ci/capturi-tableta.sh: capturi/<limba>/tableta7|tableta10/<n>.png.
+CAPTURI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "magazin", "capturi")
+TIPURI_CAPTURI = {"tableta7": "sevenInchScreenshots", "tableta10": "tenInchScreenshots"}
 # Prima lansare publică a unui cod ajunge treptat la utilizatori (20%), ca o problemă văzută în Android Vitals
 # să poată fi oprită înainte să ajungă la toți; se extinde cu „extinde --procent”.
 PROCENT_PUBLIC = 20
@@ -199,6 +202,32 @@ def citeste_pagina(cale=PAGINA):
     return date
 
 
+def urca_capturi(s, edit, pagini):
+    """Urcă din ci/magazin/capturi capturile de tabletă doar pentru limbile cu pagină în Play care nu au încă
+    nicio captură de acel tip: ce a pus proprietarul de mână nu se înlocuiește."""
+    urcate = []
+    if not os.path.isdir(CAPTURI):
+        return urcate
+    for limba in sorted(os.listdir(CAPTURI)):
+        if limba not in pagini:
+            continue
+        for dosar, tip in TIPURI_CAPTURI.items():
+            cale = os.path.join(CAPTURI, limba, dosar)
+            if not os.path.isdir(cale):
+                continue
+            existente = cere(s, "GET", API + "/edits/%s/listings/%s/%s" % (edit, limba, tip)).get("images", [])
+            if existente:
+                continue
+            fisiere = sorted(f for f in os.listdir(cale) if f.endswith(".png"))[:8]
+            for nume in fisiere:
+                with open(os.path.join(cale, nume), "rb") as f:
+                    cere(s, "POST", UPLOAD + "/edits/%s/listings/%s/%s?uploadType=media" % (edit, limba, tip),
+                         data=f, headers={"Content-Type": "image/png"})
+            if fisiere:
+                urcate.append("%s %s (%d)" % (limba, dosar, len(fisiere)))
+    return urcate
+
+
 def magazin(args):
     """verifica: doar citește din Play Console și scrie ce e făcut și ce lipsește (nu schimbă nimic).
     aplica: adaugă textele din ci/magazin/pagina.json (titlu, descrieri) doar pentru limbile care nu au încă
@@ -227,7 +256,9 @@ def magazin(args):
             if detalii.get("contactPhone"):
                 corp["contactPhone"] = detalii["contactPhone"]
             detalii = cere(s, "PUT", API + "/edits/%s/details" % edit, json=corp)
+            urcate = urca_capturi(s, edit, pagini)
             cere(s, "POST", API + "/edits/%s:commit" % edit)
+            raport("Capturi de tabletă urcate: " + (", ".join(urcate) or "niciuna (Play le avea deja)"))
             edit = None
             raport("Pagini noi puse în Play Console: " + (", ".join(puse) or "niciuna (toate existau deja)"))
             edit = deschide(s)

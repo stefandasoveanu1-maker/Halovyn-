@@ -2,7 +2,8 @@ name: Magazin Google Play
 
 # Pagina Halovyn din Google Play (texte, imagini, piste, țări) prin ci/play.py și contul de serviciu.
 # - La un PR care schimbă pagina sau scriptul: doar verifică (citește din Play Console, nu schimbă nimic).
-# - După unirea în main a ci/magazin/pagina.json: pune textele în Play Console.
+# - După unirea în main a ci/magazin/pagina.json sau a capturilor din ci/magazin/capturi: pune textele
+#   și capturile de tabletă lipsă în Play Console (ce e deja în Play rămâne).
 # - De mână: verifica / aplica / extinde (lansarea treptată de pe pista publică, ex. 50 sau 100).
 on:
   pull_request:
@@ -14,6 +15,7 @@ on:
     branches: [main]
     paths:
       - "ci/magazin/pagina.json"
+      - "ci/magazin/capturi/**"
   workflow_dispatch:
     inputs:
       mod:

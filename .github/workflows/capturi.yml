@@ -1,0 +1,69 @@
+name: Capturi pentru Google Play
+
+# Capturi de ecran pentru pagina din Google Play pe tablete de 7" și 10", în română și în engleză
+# (ci/capturi-tableta.sh), cu APK-ul semnat al ultimei lansări GitHub (aplicația exact ca în Play).
+# Capturile rămân ca artefact; cele alese se pun în ci/magazin/capturi/ și ajung în Play prin fluxul „Magazin”.
+on:
+  pull_request:
+    paths:
+      - "ci/capturi-tableta.sh"
+      - "ci/capturi-muzica.py"
+      - ".github/workflows/capturi.yml"
+  workflow_dispatch:
+    inputs:
+      cod:
+        description: "Codul lansării GitHub (gol = cel mai nou cod-N)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capturi-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capturi:
+    name: Capturi pe tablete
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pillow pentru tăierea capturilor
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow==11.3.0
+      - name: APK-ul ultimei lansări
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COD: ${{ inputs.cod }}
+        run: |
+          set -euo pipefail
+          if [ -z "${COD:-}" ]; then
+            COD=$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=30" --jq '[.[].tag_name|select(startswith("cod-"))|ltrimstr("cod-")|tonumber]|max')
+          fi
+          echo "Codul $COD"
+          gh release download "cod-$COD" --repo "$GITHUB_REPOSITORY" --pattern "Halovyn-cod-$COD.apk" --dir "$RUNNER_TEMP"
+          echo "APK=$RUNNER_TEMP/Halovyn-cod-$COD.apk" >> "$GITHUB_ENV"
+      - name: KVM pentru emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Capturile
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot
+          script: sh ci/capturi-tableta.sh "$APK"
+      - name: Artefactul cu capturi
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: halovyn-capturi
+          path: |
+            ci/capturi-out
+            !ci/capturi-out/muzica
+          retention-days: 14
+          if-no-files-found: ignore

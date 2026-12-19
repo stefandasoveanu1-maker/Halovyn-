@@ -46,9 +46,22 @@ pas() {
 }
 
 captura() {
+  # Fără bara de aplicații a tabletei de jos (60dp = 108 px la densitatea 288), tăiată la final în Python.
   mkdir -p "$OUT/$1"
   adb exec-out screencap -p > "$OUT/$1/$2.png"
   echo "  captură $1/$2"
+}
+
+ecran_principal() {
+  # Închide paginile deschise (Listă, Setări, meniuri) până se vede butonul Play al ecranului principal.
+  adb shell am start -n "$PKG/.MainActivity" -f 0x24000000 >/dev/null
+  sleep 3
+  j=0
+  while [ "$j" -lt 4 ] && ! ecran | grep -q "resource-id=\"$PKG:id/play\""; do
+    adb shell input keyevent KEYCODE_BACK
+    sleep 2
+    j=$((j + 1))
+  done
 }
 
 demo() {
@@ -100,7 +113,8 @@ for limba in ro en-US; do
   demo
   adb uninstall "$PKG" >/dev/null 2>&1 || true
   adb install -r "$APK" || { echo "Instalarea a eșuat"; exit 1; }
-  for perm in android.permission.READ_MEDIA_AUDIO android.permission.READ_EXTERNAL_STORAGE android.permission.POST_NOTIFICATIONS; do
+    # Ca un om care a apăsat „Permite”: muzica, notificările și microfonul (vizualizatorul desenează sunetul).
+  for perm in android.permission.READ_MEDIA_AUDIO android.permission.READ_EXTERNAL_STORAGE android.permission.POST_NOTIFICATIONS android.permission.RECORD_AUDIO; do
     adb shell pm grant "$PKG" "$perm" >/dev/null 2>&1 || true
   done
   # Ecranul de tabletă de 7" pentru primii pași (ghidul și biblioteca).
@@ -133,14 +147,14 @@ for limba in ro en-US; do
   # Pornim muzica din butonul Play (lista are acum piesele de probă).
   atinge_id "$PKG:id/play" || adb shell input keyevent KEYCODE_MEDIA_PLAY
   sleep 8
-  for marime in 7:1920x1080 10:2560x1440; do
+  for marime in 7:1920x1080 7p:1080x1920 10:2560x1440 10p:1440x2560; do
     inch=${marime%%:*}
     rez=${marime#*:}
     adb shell wm size "$rez"
     adb shell wm density 288
     sleep 6
-    adb shell am start -n "$PKG/.MainActivity" >/dev/null
-    sleep 6
+    ecran_principal
+    sleep 4
     demo
     captura "$limba/tableta$inch" 1-redare
     adb shell input keyevent KEYCODE_MEDIA_NEXT
@@ -149,18 +163,33 @@ for limba in ro en-US; do
     adb shell am start -n "$PKG/.MainActivity" -a app.halovyn.visualizer.scurtatura.LISTA >/dev/null
     sleep 5
     captura "$limba/tableta$inch" 3-lista
-    adb shell input keyevent KEYCODE_BACK
-    sleep 3
+    ecran_principal
+    adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_P >/dev/null 2>&1 || true
+    sleep 5
+    captura "$limba/tableta$inch" 4-playlisturi
+    ecran_principal
     adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_COMMA >/dev/null 2>&1 || true
     sleep 5
-    captura "$limba/tableta$inch" 4-setari
-    adb shell input keyevent KEYCODE_BACK
-    sleep 3
+    captura "$limba/tableta$inch" 5-setari
+    ecran_principal
   done
   adb shell input keyevent KEYCODE_MEDIA_PAUSE
 done
 adb shell wm size reset
 adb shell wm density reset
 adb logcat -d -v threadtime > "$OUT/logcat.txt" 2>/dev/null || true
+# Taie bara de aplicații de jos (108 px) din fiecare captură finală.
+python3 - "$OUT" <<'PY'
+import os, sys
+from PIL import Image
+for dosar, _, fisiere in os.walk(sys.argv[1]):
+    if "pasi" in dosar or "muzica" in dosar:
+        continue
+    for nume in fisiere:
+        if nume.endswith(".png"):
+            cale = os.path.join(dosar, nume)
+            img = Image.open(cale).convert("RGB")
+            img.crop((0, 0, img.width, img.height - 108)).save(cale, optimize=True)
+PY
 ls -R "$OUT" | grep -v '\.wav$'
 exit "$RAU"

@@ -29,6 +29,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+      - name: Pillow pentru tăierea capturilor
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow==11.3.0
       - name: APK-ul ultimei lansări
         env:
           GH_TOKEN: ${{ github.token }}

@@ -87,7 +87,7 @@ jobs:
       - name: Creează tokenul
         run: python3 ci/sonar-boot.py
       - name: SonarQube
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ env.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ env.SONAR_HOST_URL }}
@@ -129,7 +129,7 @@ jobs:
       - name: Compilare
         run: sh ci/gradle-retry.sh :core:classes :app:compileReleaseKotlin --no-daemon
       - name: SonarCloud
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io

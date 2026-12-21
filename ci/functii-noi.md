@@ -24,7 +24,6 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [statistici] Pasul 3 (codul 102): minutele ascultate pe fiecare piesă în „Cele mai ascultate” — coloana a patra din files/plays-top.txt (PlayTally.addSeconds), strânse în memorie de serviciu și scrise pe saveWork la schimbarea piesei, la pauză, la oprire sau la 2 minute.
 
 ## De făcut
-- [sistem] Placă rapidă (Quick Settings tile, Android 7.0+) pentru Redare/Pauză. De verificat întâi dacă Android 12+ permite pornirea redării în prim-plan din placă; altfel placa doar deschide aplicația.
 - [vizualizator] Mai multe teme de culori pentru vizualizator, cu previzualizare.
 - [redare] Trecere lină configurabilă la pauză și la reluare (stingere/aprindere în 0–2 s).
 - [piesă] Ecran „Despre piesă”: format, frecvență, biți, mărime, locul fișierului.
@@ -47,3 +46,5 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [Listă] Ordonarea după ora la care fiecare piesă a intrat în Listă (diferită de data fișierului): ar cere ora ținută pentru fiecare loc din Listă, migrată pentru listele vechi; de făcut doar dacă se cere.
 - [Listă] Alegerea sensului la ordonarea după dată sau durată (crescător/descrescător) direct din „Meniu ordine”, fără „Inversează” după.
 - [statistici] Ordonarea clasamentului „Cele mai ascultate” după minutele ascultate, nu doar după redări (un buton în dialog).
+- [sistem] Placa rapidă, pasul 2: o a doua placă pentru „Înainte” (piesa următoare), pe același drum ca butonul din widget.
+- [sistem] Ținerea apăsată pe placa rapidă să deschidă direct Setările Halovyn (activitatea cu QS_TILE_PREFERENCES), nu doar aplicația.

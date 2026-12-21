@@ -15,7 +15,7 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-ACTUALIZAT = "2026-12-19"
+ACTUALIZAT = "2026-12-20"
 
 # Paginile: cheie -> (cale ro, cale en)
 CAI = {
@@ -109,6 +109,7 @@ FUNCTII = {
             "Viteză de redare reglabilă și balans stânga–dreapta.",
             "Notificare și controale pe ecranul de blocare, căști cu fir și Bluetooth; pauză când scoți căștile.",
             "Widget pe ecranul de pornire: piesa curentă, Înapoi, Redare/Pauză și Înainte.",
+            "Placă rapidă în panoul de notificări (Android 7.0+): Redare/Pauză fără să deschizi aplicația, cu piesa curentă sub nume.",
         ]),
         ("vizualizator", "Vizualizator", [
             "Bare și spectru care urmăresc muzica în timp real.",
@@ -155,6 +156,7 @@ FUNCTII = {
             "Adjustable playback speed and left–right balance.",
             "Notification and lock screen controls, wired and Bluetooth headphones; pause when headphones are unplugged.",
             "Home screen widget: the current track, Back, Play/Pause and Next.",
+            "Quick Settings tile (Android 7.0+): Play/Pause without opening the app, with the current track under its name.",
         ]),
         ("vizualizator", "Visualizer", [
             "Bars and spectrum that follow the music in real time.",
@@ -291,6 +293,10 @@ FAQ = {
 VERSIUNE = "1.12.0"
 NOUTATI = {
     "ro": [
+        ("redare", "Redare", [
+            "Placă rapidă Halovyn în panoul de notificări: trage panoul în jos, apasă pe creion și adaug-o; o atingere pornește sau pune pe pauză muzica, iar sub nume apare piesa curentă.",
+            "Dacă telefonul nu lasă muzica să pornească din panou (unele telefoane cu Android 12 sau mai nou), placa deschide aplicația și pornește redarea de acolo.",
+        ]),
         ("liste", "Liste și playlisturi", [
             "„Redă-le” în Setări > „Cele mai ascultate”: primele 10 piese din clasament se pun una după alta după piesa care cântă, iar prima pornește imediat.",
             "Piesele din clasament care nu mai erau în Listă intră din nou, cu numele lor; dacă piesa care cântă e chiar prima, ea continuă fără întrerupere.",
@@ -299,6 +305,10 @@ NOUTATI = {
         ]),
     ],
     "en": [
+        ("redare", "Playback", [
+            "Halovyn Quick Settings tile: pull down the panel, tap the pencil and add it; one tap plays or pauses the music, and the current track shows under its name.",
+            "If the phone does not let music start from the panel (some phones with Android 12 or newer), the tile opens the app and starts playback from there.",
+        ]),
         ("liste", "Lists and playlists", [
             "“Play them” in Settings > “Most played”: the top 10 tracks are lined up one after another after the playing track, and the first one starts right away.",
             "Ranked tracks that were no longer in the queue come back with their names; if the playing track is the first one, it keeps playing without a break.",
@@ -323,9 +333,9 @@ PAGINI = {
     },
     "noutati": {
         "ro": ("Noutăți – ce e nou în Halovyn",
-               "Ce e nou în Halovyn 1.12.0: „Redă-le” pornește cele mai ascultate 10 piese, iar Lista se ordonează și după dată, cele mai noi întâi."),
+               "Ce e nou în Halovyn 1.12.0: placă rapidă Redare/Pauză, „Redă-le” pentru cele mai ascultate piese și Lista ordonată după dată."),
         "en": ("What's new – Halovyn music player",
-               "What's new in Halovyn 1.12.0: “Play them” starts your 10 most played tracks, and the queue can be sorted by date, newest first."),
+               "What's new in Halovyn 1.12.0: a Play/Pause Quick Settings tile, “Play them” for your most played tracks and the queue sorted by date."),
     },
     "versiuni": {
         "ro": ("Versiuni în Google Play – Halovyn",

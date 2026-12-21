@@ -63,7 +63,13 @@ class HalovynWidget : AppWidgetProvider() {
 
         @Volatile private var lastTitle: String? = null
         @Volatile private var lastPlaying: Boolean = false
+        @Volatile private var lastTongue: String = ""
         private var lastKey: String = ""
+
+        /** Ultima stare trimisă de serviciu, pentru placa rapidă (HalovynTile); fără disc, doar din memorie. */
+        @JvmStatic fun playingNow(): Boolean = lastPlaying
+        @JvmStatic fun titleNow(): String? = lastTitle
+        @JvmStatic fun tongueNow(): String = lastTongue
 
         /**
          * Apelat de serviciu la fiecare emit(): trimite lansatorului noua stare doar dacă s-a schimbat ceva.
@@ -79,7 +85,10 @@ class HalovynWidget : AppWidgetProvider() {
                 lastKey = key
                 lastTitle = title
                 lastPlaying = playing
+                lastTongue = tongue
             }
+            // Placa rapidă se redesenează doar la schimbări, chiar dacă nu e niciun widget pe ecran.
+            HalovynTile.refresh(service)
             try {
                 val manager: AppWidgetManager = AppWidgetManager.getInstance(service) ?: return
                 val ids: IntArray = manager.getAppWidgetIds(ComponentName(service, HalovynWidget::class.java)) ?: return

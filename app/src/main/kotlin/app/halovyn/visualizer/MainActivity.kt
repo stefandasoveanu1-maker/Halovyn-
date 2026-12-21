@@ -7610,6 +7610,8 @@ open class MainActivity : Activity() {
         private const val SHORTCUT_PREFIX = "app.halovyn.visualizer.scurtatura."
         private const val SHORTCUT_SHUFFLE = SHORTCUT_PREFIX + "AMESTECA"
         private const val SHORTCUT_QUEUE = SHORTCUT_PREFIX + "LISTA"
+        // Placa rapidă deschide aplicația cu scurtătura „Redare” când sistemul nu permite pornirea serviciului din fundal.
+        const val TILE_PLAY = SHORTCUT_PREFIX + "REDARE"
         private const val SAVED_PAGES = "halovyn.pages"
         private const val SAVED_IMPORT = "halovyn.retryImport"
         private const val SAVED_EXPORT_NAME = "halovyn.exportName"

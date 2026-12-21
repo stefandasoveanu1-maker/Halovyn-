@@ -39,6 +39,10 @@ for dosar, _, fisiere in os.walk(radacina):
             greseli.append(f"{cale}: script neînchis")
         for atribut, tinta in re.findall(r'\b(href|src)="([^"]+)"', text):
             adresa = urlparse(tinta)
+            # Search Console: /index.html și /en/index.html sunt copii ale adreselor canonice / și /en/
+            # („Pagină alternativă cu etichetă canonică corespunzătoare”); legăturile interne merg la dosar.
+            if atribut == "href" and adresa.netloc in ("", "halovyn.ro") and adresa.path.endswith("index.html"):
+                greseli.append(f"{cale}: legătură spre index.html în loc de adresa canonică {tinta}")
             if adresa.scheme in ("http", "https", "mailto"):
                 if atribut == "src" or (atribut == "href" and 'rel="stylesheet"' in text and tinta.endswith(".css")):
                     greseli.append(f"{cale}: resursă externă {tinta}")

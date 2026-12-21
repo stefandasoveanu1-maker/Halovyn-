@@ -15,7 +15,7 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-ACTUALIZAT = "2026-12-20"
+ACTUALIZAT = "2026-12-21"
 
 # Paginile: cheie -> (cale ro, cale en)
 CAI = {
@@ -83,12 +83,17 @@ def cale(cheie, limba):
 
 
 def rel(dela, la):
-    """Legătură relativă între două pagini (merge și pe github.io, și pe halovyn.ro)."""
+    """Legătură relativă între două pagini.
+
+    Prima pagină și cea în engleză se leagă ca dosare („./”, „../”, „en/”), exact ca adresele canonice
+    https://halovyn.ro/ și https://halovyn.ro/en/, nu ca „index.html”: altfel Google găsește în legăturile
+    interne copiile /index.html și /en/index.html și le raportează în Search Console ca „Pagină alternativă
+    cu etichetă canonică corespunzătoare”.
+    """
     sus = "../" * dela.count("/")
-    tinta = la if la else "index.html"
-    if la.endswith("/"):
-        tinta = la + "index.html"
-    return sus + tinta
+    if not la:
+        return sus or "./"
+    return sus + la
 
 
 def fisier(cheie, limba):
@@ -884,14 +889,14 @@ def pagina_404():
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/index.html"><img src="/assets/icon.svg" alt="" width="36" height="36">Halovyn</a>
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="36" height="36">Halovyn</a>
   </div>
 </header>
 <main id="continut">
 <div class="wrap"><article class="prose">
 <h1>Pagina nu există</h1>
-<p>Adresa nu duce nicăieri. Încearcă <a href="/index.html">prima pagină</a>, <a href="/functii.html">funcțiile</a>, <a href="/noutati.html">noutățile</a> sau <a href="/ajutor.html">ajutorul</a>.</p>
-<p lang="en">This page does not exist. Go to the <a href="/en/index.html">home page</a> or <a href="/en/help.html">help</a>.</p>
+<p>Adresa nu duce nicăieri. Încearcă <a href="/">prima pagină</a>, <a href="/functii.html">funcțiile</a>, <a href="/noutati.html">noutățile</a> sau <a href="/ajutor.html">ajutorul</a>.</p>
+<p lang="en">This page does not exist. Go to the <a href="/en/">home page</a> or <a href="/en/help.html">help</a>.</p>
 </article></div>
 </main>
 </body>

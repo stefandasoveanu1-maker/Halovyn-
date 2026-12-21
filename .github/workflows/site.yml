@@ -149,7 +149,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: pagini
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Verifică fișierul de asociere publicat
         if: hashFiles('site/.well-known/assetlinks.json') != ''
         run: |

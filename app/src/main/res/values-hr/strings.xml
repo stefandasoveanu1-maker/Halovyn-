@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Najnovije pjesme na telefonu prve.</string>
     <string name="facts_reading_date">Čitaju se datumi pjesama…</string>
     <string name="facts_none_date">Pjesme nemaju poznat datum na telefonu.</string>
+    <string name="theme_sunset">Zalazak</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Žar</string>
+    <string name="d_theme">Odaberite temu boja s prijelazom za crtež. Označeni gumb je tema koja se sada koristi.</string>
 </resources>

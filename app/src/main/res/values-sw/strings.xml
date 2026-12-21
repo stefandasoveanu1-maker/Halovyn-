@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Nyimbo mpya zaidi kwenye simu kwanza.</string>
     <string name="facts_reading_date">Inasoma tarehe za nyimbo…</string>
     <string name="facts_none_date">Nyimbo hazina tarehe inayojulikana kwenye simu.</string>
+    <string name="theme_sunset">Machweo</string>
+    <string name="theme_ocean">Bahari</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Kaa la moto</string>
+    <string name="d_theme">Chagua mandhari ya rangi zinazofifia kwa mchoro. Kitufe kilichowekwa alama ndiyo mandhari inayotumika sasa.</string>
 </resources>

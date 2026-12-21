@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Najpierw najnowsze utwory w telefonie.</string>
     <string name="facts_reading_date">Odczytywanie dat utworów…</string>
     <string name="facts_none_date">Utwory nie mają znanej daty w telefonie.</string>
+    <string name="theme_sunset">Zachód słońca</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_aurora">Zorza</string>
+    <string name="theme_ember">Żar</string>
+    <string name="d_theme">Wybierz motyw kolorów z gradientem dla rysunku. Zaznaczony przycisk to motyw używany teraz.</string>
 </resources>

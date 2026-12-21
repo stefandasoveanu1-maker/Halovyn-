@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Së pari këngët më të reja në telefon.</string>
     <string name="facts_reading_date">Po lexohen datat e këngëve…</string>
     <string name="facts_none_date">Këngët nuk kanë datë të njohur në telefon.</string>
+    <string name="theme_sunset">Perëndim</string>
+    <string name="theme_ocean">Oqean</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Prush</string>
+    <string name="d_theme">Zgjidhni një temë ngjyrash me kalim për vizatimin. Butoni i shënuar është tema që përdoret tani.</string>
 </resources>

@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Neueste Titel auf dem Telefon zuerst.</string>
     <string name="facts_reading_date">Die Daten der Titel werden gelesen…</string>
     <string name="facts_none_date">Die Titel haben kein bekanntes Datum auf dem Telefon.</string>
+    <string name="theme_sunset">Sonnenuntergang</string>
+    <string name="theme_ocean">Ozean</string>
+    <string name="theme_aurora">Polarlicht</string>
+    <string name="theme_ember">Glut</string>
+    <string name="d_theme">Wähle ein Farbthema mit Verlauf für die Darstellung. Die markierte Schaltfläche ist das aktuelle Thema.</string>
 </resources>

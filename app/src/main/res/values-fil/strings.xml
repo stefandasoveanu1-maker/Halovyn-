@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Pinakabagong track sa telepono muna.</string>
     <string name="facts_reading_date">Binabasa ang mga petsa ng track…</string>
     <string name="facts_none_date">Walang kilalang petsa ang mga track sa telepono.</string>
+    <string name="theme_sunset">Paglubog ng araw</string>
+    <string name="theme_ocean">Karagatan</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Baga</string>
+    <string name="d_theme">Pumili ng gradient na tema ng kulay para sa guhit. Ang may markang button ang temang ginagamit ngayon.</string>
 </resources>

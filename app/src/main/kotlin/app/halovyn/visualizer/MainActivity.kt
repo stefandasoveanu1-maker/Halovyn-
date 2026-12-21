@@ -234,6 +234,7 @@ open class MainActivity : Activity() {
     private var micThread: Thread? = null
     private var mode: Int = 0
     private var color: Int = 0
+    private var waveTheme: Int = WaveTheme.NONE
     private val ui: android.os.Handler = SafeHandler("ecran")
     private val clock = object : Runnable {
     override fun run() {
@@ -598,6 +599,7 @@ open class MainActivity : Activity() {
 }
             mode = prefs!!.getInt("mode", 0)
             color = prefs!!.getInt("color", COLORS[0])
+            waveTheme = WaveTheme.valid(prefs!!.getInt(WaveTheme.KEY, WaveTheme.NONE))
             wave = findViewById(R.id.wave)
             title = findViewById(R.id.title)
             sub = findViewById(R.id.sub)
@@ -610,6 +612,7 @@ open class MainActivity : Activity() {
                 wave!!.mode = mode
                 wave!!.detail = RamPace.detail(prefs!!.getInt("detail", 1), heapMb, miui)
                 wave!!.color = color
+                wave!!.theme = waveTheme
                 wave!!.battery = prefs!!.getBoolean("battery", false)
             }
             bindClicks()
@@ -4202,20 +4205,64 @@ open class MainActivity : Activity() {
             dot.setText(COLOR_NAMES[i])
             dot.setTextSize(12f)
             dot.setAllCaps(false)
-            speak(dot, getString(COLOR_NAMES[i]), if (swatch == color) getString(R.string.color_state) else "", getString(R.string.d_color))
+            var picked: Boolean = swatch == color && !WaveTheme.on(waveTheme)
+            speak(dot, getString(COLOR_NAMES[i]), if (picked) getString(R.string.color_state) else "", getString(R.string.d_color))
             var ink: Int = Contrast.ink(swatch)
             dot.setTextColor(ink)
             var shape: android.graphics.drawable.GradientDrawable = android.graphics.drawable.GradientDrawable()
             shape.setCornerRadius(dp(14).toFloat())
             shape.setColor(swatch)
-            if (swatch == color) {
+            if (picked) {
                 shape.setStroke(dp(2), ink)
             }
             dot.setBackground(shape)
             click(dot, { v -> 
     color = swatch
-    prefs!!.edit().putInt("color", color).apply()
-    wave!!.color = color
+    waveTheme = WaveTheme.NONE
+    prefs!!.edit().putInt("color", color).putInt(WaveTheme.KEY, waveTheme).apply()
+    wave?.color = color
+    wave?.theme = waveTheme
+    buildColors()
+})
+            row.addView(dot)
+        }
+        // Temele în degrade, după culorile simple: butonul arată chiar degradeul (previzualizarea),
+        // iar desenul de deasupra se schimbă pe loc la alegere.
+        for (t in 1..WaveTheme.COUNT) {
+            var theme: Int = t
+            var name: String = getString(THEME_NAMES[theme - 1])
+            var dot: Button = Button(this)
+            var params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            params.setMarginEnd(dp(6))
+            dot.setLayoutParams(params)
+            dot.setMinWidth(0)
+            dot.setMinimumWidth(0)
+            dot.setMinHeight(dp(48))
+            var pad: Int = dp(12)
+            dot.setPadding(pad, 0, pad, 0)
+            dot.setId(View.generateViewId())
+            dot.setText(name)
+            dot.setTextSize(12f)
+            dot.setAllCaps(false)
+            var picked: Boolean = waveTheme == theme
+            speak(dot, name, if (picked) getString(R.string.color_state) else "", getString(R.string.d_theme))
+            var ink: Int = Contrast.ink(WaveTheme.mid(theme, color))
+            dot.setTextColor(ink)
+            var first: Int = WaveTheme.start(theme, color)
+            var last: Int = WaveTheme.end(theme, color)
+            // În dreapta-stânga (arabă, ebraică) degradeul butonului urmează sensul rândului.
+            var shape: android.graphics.drawable.GradientDrawable = android.graphics.drawable.GradientDrawable(
+                if (rtlLayout()) android.graphics.drawable.GradientDrawable.Orientation.RIGHT_LEFT else android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+                intArrayOf(first, last))
+            shape.setCornerRadius(dp(14).toFloat())
+            if (picked) {
+                shape.setStroke(dp(2), ink)
+            }
+            dot.setBackground(shape)
+            click(dot, { v -> 
+    waveTheme = theme
+    prefs!!.edit().putInt(WaveTheme.KEY, waveTheme).apply()
+    wave?.theme = waveTheme
     buildColors()
 })
             row.addView(dot)
@@ -7636,6 +7683,7 @@ open class MainActivity : Activity() {
         private const val PL_TRIM_PAGE = "pltrim:"
         private const val LIBRARY_M3U = 16
         private val COLORS = intArrayOf(0xFFD6D8E0.toInt(), 0xFFC4C6CE.toInt(), 0xFFD6844E.toInt(), 0xFF38BAAE.toInt(), 0xFFCE607A.toInt(), 0xFF608AD6.toInt())
+        private val THEME_NAMES = intArrayOf(R.string.theme_sunset, R.string.theme_ocean, R.string.theme_aurora, R.string.theme_ember)
         private val COLOR_NAMES = intArrayOf(R.string.color_silver, R.string.color_mist, R.string.color_amber, R.string.color_teal, R.string.color_rose, R.string.color_blue)
         private val PRESETS = arrayOf("flat", "pop", "rock", "jazz", "dance", "vocal", "classic", "bass", "treble")
         private val PRESET_NAMES = intArrayOf(R.string.preset_flat, R.string.preset_pop, R.string.preset_rock, R.string.preset_jazz, R.string.preset_dance, R.string.preset_vocal, R.string.preset_classic, R.string.preset_bass, R.string.preset_treble)

@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ჯერ ტელეფონის უახლესი ტრეკები.</string>
     <string name="facts_reading_date">იკითხება ტრეკების თარიღები…</string>
     <string name="facts_none_date">ტრეკებს ტელეფონზე ცნობილი თარიღი არ აქვთ.</string>
+    <string name="theme_sunset">მზის ჩასვლა</string>
+    <string name="theme_ocean">ოკეანე</string>
+    <string name="theme_aurora">ავრორა</string>
+    <string name="theme_ember">ნაკვერჩხალი</string>
+    <string name="d_theme">აირჩიეთ ფერთა გრადიენტული თემა ნახატისთვის. მონიშნული ღილაკი ამჟამინდელი თემაა.</string>
 </resources>

@@ -119,6 +119,7 @@ FUNCTII = {
         ("vizualizator", "Vizualizator", [
             "Bare și spectru care urmăresc muzica în timp real.",
             "Culori: Argint, Ceață, Chihlimbar, Turcoaz, Trandafir și Albastru.",
+            "Teme de culori în degrade: Apus, Ocean, Aurora și Jar, cu previzualizare chiar pe buton.",
             "Detaliu reglabil și desen mai liniștit, pentru ochi și pentru baterie.",
             "Merge și pe telefoane vechi, cu plăci video simple (OpenGL ES 2.0).",
             "Opțional, poate urmări sunetul din jur prin microfon.",
@@ -166,6 +167,7 @@ FUNCTII = {
         ("vizualizator", "Visualizer", [
             "Bars and spectrum that follow the music in real time.",
             "Colors: Silver, Mist, Amber, Teal, Rose and Blue.",
+            "Gradient color themes: Sunset, Ocean, Aurora and Ember, previewed right on the button.",
             "Adjustable detail and calmer drawing, easier on your eyes and battery.",
             "Works on older phones with simple graphics chips (OpenGL ES 2.0).",
             "Optionally follows the sound around you through the microphone.",
@@ -298,6 +300,10 @@ FAQ = {
 VERSIUNE = "1.12.0"
 NOUTATI = {
     "ro": [
+        ("vizualizator", "Vizualizator", [
+            "Teme de culori în degrade pentru desen: Apus, Ocean, Aurora și Jar, în rândul „Culoare” de sub vizualizator, după culorile simple.",
+            "Fiecare buton arată chiar degradeul temei, iar desenul de deasupra se schimbă pe loc; o culoare simplă aleasă după aceea întoarce desenul la o singură culoare.",
+        ]),
         ("redare", "Redare", [
             "Placă rapidă Halovyn în panoul de notificări: trage panoul în jos, apasă pe creion și adaug-o; o atingere pornește sau pune pe pauză muzica, iar sub nume apare piesa curentă.",
             "Dacă telefonul nu lasă muzica să pornească din panou (unele telefoane cu Android 12 sau mai nou), placa deschide aplicația și pornește redarea de acolo.",
@@ -310,6 +316,10 @@ NOUTATI = {
         ]),
     ],
     "en": [
+        ("vizualizator", "Visualizer", [
+            "Gradient color themes for the visualizer: Sunset, Ocean, Aurora and Ember, in the “Color” row under the visualizer, after the plain colors.",
+            "Each button shows the theme's gradient, and the drawing above changes right away; choosing a plain color afterwards brings back a single color.",
+        ]),
         ("redare", "Playback", [
             "Halovyn Quick Settings tile: pull down the panel, tap the pencil and add it; one tap plays or pauses the music, and the current track shows under its name.",
             "If the phone does not let music start from the panel (some phones with Android 12 or newer), the tile opens the app and starts playback from there.",
@@ -338,9 +348,9 @@ PAGINI = {
     },
     "noutati": {
         "ro": ("Noutăți – ce e nou în Halovyn",
-               "Ce e nou în Halovyn 1.12.0: placă rapidă Redare/Pauză, „Redă-le” pentru cele mai ascultate piese și Lista ordonată după dată."),
+               "Ce e nou în Halovyn 1.12.0: teme de culori în degrade, placă rapidă Redare/Pauză și „Redă-le” pentru cele mai ascultate piese."),
         "en": ("What's new – Halovyn music player",
-               "What's new in Halovyn 1.12.0: a Play/Pause Quick Settings tile, “Play them” for your most played tracks and the queue sorted by date."),
+               "What's new in Halovyn 1.12.0: gradient color themes, a Play/Pause Quick Settings tile and “Play them” for your most played tracks."),
     },
     "versiuni": {
         "ro": ("Versiuni în Google Play – Halovyn",

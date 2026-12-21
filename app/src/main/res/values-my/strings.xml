@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ဖုန်းပေါ်ရှိ အသစ်ဆုံးသီချင်းများ အရင်။</string>
     <string name="facts_reading_date">သီချင်းရက်စွဲများကို ဖတ်နေသည်…</string>
     <string name="facts_none_date">သီချင်းများတွင် ဖုန်းပေါ်၌ သိရှိသော ရက်စွဲမရှိပါ။</string>
+    <string name="theme_sunset">နေဝင်</string>
+    <string name="theme_ocean">သမုဒ္ဒရာ</string>
+    <string name="theme_aurora">အော်ရိုရာ</string>
+    <string name="theme_ember">မီးကျီး</string>
+    <string name="d_theme">ပုံအတွက် အရောင်ပြောင်းလဲမှု အပြင်အဆင်ကို ရွေးပါ။ အမှတ်အသားပြထားသော ခလုတ်သည် ယခုသုံးနေသော အပြင်အဆင်ဖြစ်သည်။</string>
 </resources>

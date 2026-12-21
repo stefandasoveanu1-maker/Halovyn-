@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Πρώτα τα νεότερα κομμάτια του τηλεφώνου.</string>
     <string name="facts_reading_date">Διαβάζονται οι ημερομηνίες των κομματιών…</string>
     <string name="facts_none_date">Τα κομμάτια δεν έχουν γνωστή ημερομηνία στο τηλέφωνο.</string>
+    <string name="theme_sunset">Ηλιοβασίλεμα</string>
+    <string name="theme_ocean">Ωκεανός</string>
+    <string name="theme_aurora">Σέλας</string>
+    <string name="theme_ember">Θράκα</string>
+    <string name="d_theme">Επιλέξτε ένα θέμα χρωμάτων με διαβάθμιση για το σχέδιο. Το επισημασμένο κουμπί είναι το θέμα που χρησιμοποιείται τώρα.</string>
 </resources>

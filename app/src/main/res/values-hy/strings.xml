@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Սկզբում հեռախոսի ամենանոր երգերը։</string>
     <string name="facts_reading_date">Կարդացվում են երգերի ամսաթվերը…</string>
     <string name="facts_none_date">Երգերը հեռախոսում հայտնի ամսաթիվ չունեն։</string>
+    <string name="theme_sunset">Մայրամուտ</string>
+    <string name="theme_ocean">Օվկիանոս</string>
+    <string name="theme_aurora">Բևեռափայլ</string>
+    <string name="theme_ember">Կայծ</string>
+    <string name="d_theme">Ընտրեք գունային անցումով թեմա պատկերի համար։ Նշված կոճակը այժմ օգտագործվող թեման է։</string>
 </resources>

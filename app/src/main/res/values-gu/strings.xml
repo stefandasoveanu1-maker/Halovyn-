@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ફોન પરના સૌથી નવા ટ્રેક પહેલા.</string>
     <string name="facts_reading_date">ટ્રેકની તારીખો વાંચી રહ્યા છીએ…</string>
     <string name="facts_none_date">ટ્રેકની ફોન પર કોઈ જાણીતી તારીખ નથી.</string>
+    <string name="theme_sunset">સૂર્યાસ્ત</string>
+    <string name="theme_ocean">સમુદ્ર</string>
+    <string name="theme_aurora">અરોરા</string>
+    <string name="theme_ember">અંગારો</string>
+    <string name="d_theme">ચિત્ર માટે ગ્રેડિયન્ટ રંગ થીમ પસંદ કરો. ચિહ્નિત બટન હાલની થીમ છે.</string>
 </resources>

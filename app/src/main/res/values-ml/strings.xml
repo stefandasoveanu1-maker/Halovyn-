@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ഫോണിലെ ഏറ്റവും പുതിയ ട്രാക്കുകൾ ആദ്യം.</string>
     <string name="facts_reading_date">ട്രാക്കുകളുടെ തീയതികൾ വായിക്കുന്നു…</string>
     <string name="facts_none_date">ട്രാക്കുകൾക്ക് ഫോണിൽ അറിയപ്പെടുന്ന തീയതിയില്ല.</string>
+    <string name="theme_sunset">അസ്തമയം</string>
+    <string name="theme_ocean">സമുദ്രം</string>
+    <string name="theme_aurora">അറോറ</string>
+    <string name="theme_ember">കനൽ</string>
+    <string name="d_theme">ചിത്രത്തിന് ഗ്രേഡിയന്റ് നിറ തീം തിരഞ്ഞെടുക്കുക. അടയാളപ്പെടുത്തിയ ബട്ടൺ ഇപ്പോൾ ഉപയോഗിക്കുന്ന തീം ആണ്.</string>
 </resources>

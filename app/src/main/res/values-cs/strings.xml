@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Nejnovější skladby v telefonu jako první.</string>
     <string name="facts_reading_date">Načítají se data skladeb…</string>
     <string name="facts_none_date">Skladby nemají v telefonu známé datum.</string>
+    <string name="theme_sunset">Západ slunce</string>
+    <string name="theme_ocean">Oceán</string>
+    <string name="theme_aurora">Polární záře</string>
+    <string name="theme_ember">Žhavé uhlíky</string>
+    <string name="d_theme">Vyberte barevný motiv s přechodem pro kresbu. Označené tlačítko je motiv, který se právě používá.</string>
 </resources>

@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Адегенде телефондогу эң жаңы тректер.</string>
     <string name="facts_reading_date">Тректердин күндөрү окулууда…</string>
     <string name="facts_none_date">Тректердин телефондо белгилүү күнү жок.</string>
+    <string name="theme_sunset">Күн батышы</string>
+    <string name="theme_ocean">Океан</string>
+    <string name="theme_aurora">Аврора</string>
+    <string name="theme_ember">Чок</string>
+    <string name="d_theme">Сүрөт үчүн градиент түс темасын тандаңыз. Белгиленген баскыч — азыр колдонулган тема.</string>
 </resources>

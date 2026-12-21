@@ -787,5 +787,10 @@
     <string name="d_menu_sort_date">Newest tracks on the phone first.</string>
     <string name="facts_reading_date">Reading track dates…</string>
     <string name="facts_none_date">The tracks have no known date on the phone.</string>
+    <string name="theme_sunset">Sunset</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Ember</string>
+    <string name="d_theme">Choose a gradient color theme for the visualizer. The marked button is the theme in use.</string>
 </resources>
 

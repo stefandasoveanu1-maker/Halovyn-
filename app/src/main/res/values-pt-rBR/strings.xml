@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Primeiro as faixas mais recentes do celular.</string>
     <string name="facts_reading_date">Lendo as datas das faixas…</string>
     <string name="facts_none_date">As faixas não têm data conhecida no celular.</string>
+    <string name="theme_sunset">Pôr do sol</string>
+    <string name="theme_ocean">Oceano</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Brasa</string>
+    <string name="d_theme">Escolha um tema de cores em degradê para o desenho. O botão marcado é o tema em uso.</string>
 </resources>

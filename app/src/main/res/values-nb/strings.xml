@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Nyeste spor på telefonen først.</string>
     <string name="facts_reading_date">Leser datoene til sporene…</string>
     <string name="facts_none_date">Sporene har ingen kjent dato på telefonen.</string>
+    <string name="theme_sunset">Solnedgang</string>
+    <string name="theme_ocean">Hav</string>
+    <string name="theme_aurora">Nordlys</string>
+    <string name="theme_ember">Glør</string>
+    <string name="d_theme">Velg et fargetema med overgang for tegningen. Den merkede knappen er temaet som brukes nå.</string>
 </resources>

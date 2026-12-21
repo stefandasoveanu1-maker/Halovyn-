@@ -788,5 +788,10 @@
     <string name="d_menu_sort_date">Cele mai noi piese de pe telefon întâi.</string>
     <string name="facts_reading_date">Se citesc datele pieselor…</string>
     <string name="facts_none_date">Piesele nu au o dată cunoscută pe telefon.</string>
+    <string name="theme_sunset">Apus</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Jar</string>
+    <string name="d_theme">Alege o temă de culori în degrade pentru desen. Butonul marcat este tema folosită acum.</string>
 </resources>
 

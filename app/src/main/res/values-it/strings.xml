@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Prima i brani più recenti del telefono.</string>
     <string name="facts_reading_date">Lettura delle date dei brani…</string>
     <string name="facts_none_date">I brani non hanno una data nota sul telefono.</string>
+    <string name="theme_sunset">Tramonto</string>
+    <string name="theme_ocean">Oceano</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Brace</string>
+    <string name="d_theme">Scegli un tema di colori sfumati per il disegno. Il pulsante segnato è il tema in uso.</string>
 </resources>

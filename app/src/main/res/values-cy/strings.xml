@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Y traciau mwyaf newydd ar y ffôn yn gyntaf.</string>
     <string name="facts_reading_date">Yn darllen dyddiadau’r traciau…</string>
     <string name="facts_none_date">Does gan y traciau ddim dyddiad hysbys ar y ffôn.</string>
+    <string name="theme_sunset">Machlud</string>
+    <string name="theme_ocean">Cefnfor</string>
+    <string name="theme_aurora">Gwawl</string>
+    <string name="theme_ember">Marwor</string>
+    <string name="d_theme">Dewiswch thema lliw graddiant ar gyfer y llun. Y botwm wedi\'i farcio yw\'r thema sy\'n cael ei defnyddio nawr.</string>
 </resources>

@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Nieuwste nummers op de telefoon eerst.</string>
     <string name="facts_reading_date">De datums van de nummers worden gelezen…</string>
     <string name="facts_none_date">De nummers hebben geen bekende datum op de telefoon.</string>
+    <string name="theme_sunset">Zonsondergang</string>
+    <string name="theme_ocean">Oceaan</string>
+    <string name="theme_aurora">Poollicht</string>
+    <string name="theme_ember">Gloed</string>
+    <string name="d_theme">Kies een kleurthema met verloop voor de tekening. De gemarkeerde knop is het thema dat nu wordt gebruikt.</string>
 </resources>

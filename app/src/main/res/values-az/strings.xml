@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Telefondakı ən yeni treklər əvvəl.</string>
     <string name="facts_reading_date">Treklərin tarixləri oxunur…</string>
     <string name="facts_none_date">Treklərin telefonda məlum tarixi yoxdur.</string>
+    <string name="theme_sunset">Gün batımı</string>
+    <string name="theme_ocean">Okean</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Köz</string>
+    <string name="d_theme">Rəsm üçün keçidli rəng mövzusu seçin. İşarələnmiş düymə indi istifadə olunan mövzudur.</string>
 </resources>

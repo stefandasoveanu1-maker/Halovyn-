@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Puhelimen uusimmat kappaleet ensin.</string>
     <string name="facts_reading_date">Luetaan kappaleiden päivämääriä…</string>
     <string name="facts_none_date">Kappaleilla ei ole tunnettua päivämäärää puhelimessa.</string>
+    <string name="theme_sunset">Auringonlasku</string>
+    <string name="theme_ocean">Valtameri</string>
+    <string name="theme_aurora">Revontulet</string>
+    <string name="theme_ember">Hehku</string>
+    <string name="d_theme">Valitse liukuväriteema piirrokselle. Merkitty painike on käytössä oleva teema.</string>
 </resources>

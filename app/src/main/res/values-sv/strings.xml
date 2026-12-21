@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Nyaste spåren i telefonen först.</string>
     <string name="facts_reading_date">Läser spårens datum…</string>
     <string name="facts_none_date">Spåren har inget känt datum i telefonen.</string>
+    <string name="theme_sunset">Solnedgång</string>
+    <string name="theme_ocean">Hav</string>
+    <string name="theme_aurora">Norrsken</string>
+    <string name="theme_ember">Glöd</string>
+    <string name="d_theme">Välj ett färgtema med övergång för teckningen. Den markerade knappen är temat som används nu.</string>
 </resources>

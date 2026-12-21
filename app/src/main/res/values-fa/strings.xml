@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ابتدا جدیدترین قطعه‌های گوشی.</string>
     <string name="facts_reading_date">در حال خواندن تاریخ قطعه‌ها…</string>
     <string name="facts_none_date">قطعه‌ها تاریخ مشخصی در گوشی ندارند.</string>
+    <string name="theme_sunset">غروب</string>
+    <string name="theme_ocean">اقیانوس</string>
+    <string name="theme_aurora">شفق</string>
+    <string name="theme_ember">اخگر</string>
+    <string name="d_theme">یک پوستهٔ رنگی گرادیانی برای طرح انتخاب کنید. دکمهٔ علامت‌خورده پوستهٔ فعلی است.</string>
 </resources>

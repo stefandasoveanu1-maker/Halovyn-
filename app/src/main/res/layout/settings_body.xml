@@ -1301,6 +1301,49 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/fade_pause_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/fade_pause"
+                    android:textColor="#9A9AA3"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:id="@+id/fade_pause_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/fade_0"
+                        style="@style/TextControl"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/fade_1"
+                        style="@style/TextControl"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/fade_2"
+                        style="@style/TextControl"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <TextView
                     android:id="@+id/sec_pace"
                     style="@style/Section"
                     android:text="@string/cat_pace" />

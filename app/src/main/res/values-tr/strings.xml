@@ -792,4 +792,8 @@
     <string name="theme_aurora">Kutup ışığı</string>
     <string name="theme_ember">Kor</string>
     <string name="d_theme">Çizim için geçişli bir renk teması seçin. İşaretli düğme şu anda kullanılan temadır.</string>
+    <string name="fade_pause">Duraklatma ve devam ettirmede yumuşak geçiş</string>
+    <string name="d_fade_pause">Duraklattığınızda müzik yavaşça kısılır, devam ettirdiğinizde yavaşça yükselir. Kulaklığı çıkarmak ve aramalar onu yine anında durdurur.</string>
+    <string name="fade_off">Kapalı</string>
+    <string name="fade_one">1 saniye</string>
 </resources>

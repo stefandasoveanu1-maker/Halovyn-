@@ -792,4 +792,8 @@
     <string name="theme_aurora">Polarni sij</string>
     <string name="theme_ember">Žerjavica</string>
     <string name="d_theme">Izberite barvno temo s prelivom za risbo. Označeni gumb je tema, ki je zdaj v uporabi.</string>
+    <string name="fade_pause">Postopno utišanje ob premoru in nadaljevanju</string>
+    <string name="d_fade_pause">Glasba se ob premoru postopno utiša in ob nadaljevanju postopno okrepi. Odklop slušalk in klici jo še vedno takoj ustavijo.</string>
+    <string name="fade_off">Izklopljeno</string>
+    <string name="fade_one">1 sekunda</string>
 </resources>

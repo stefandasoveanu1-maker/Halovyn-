@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Baga</string>
     <string name="d_theme">Pumili ng gradient na tema ng kulay para sa guhit. Ang may markang button ang temang ginagamit ngayon.</string>
+    <string name="fade_pause">Unti-unting paghina sa pag-pause at pagpapatuloy</string>
+    <string name="d_fade_pause">Unti-unting humihina ang musika kapag nag-pause ka at unti-unting lumalakas kapag itinuloy mo. Ang pagtanggal ng headphones at mga tawag ay agad pa ring tumitigil dito.</string>
+    <string name="fade_off">Naka-off</string>
+    <string name="fade_one">1 segundo</string>
 </resources>

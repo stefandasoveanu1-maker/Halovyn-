@@ -792,4 +792,8 @@
     <string name="theme_aurora">极光</string>
     <string name="theme_ember">余烬</string>
     <string name="d_theme">为可视化选择渐变配色主题。带标记的按钮是当前使用的主题。</string>
+    <string name="fade_pause">暂停和继续时淡入淡出</string>
+    <string name="d_fade_pause">暂停时音乐逐渐变弱，继续时逐渐变强。拔出耳机和来电仍会立即停止播放。</string>
+    <string name="fade_off">关闭</string>
+    <string name="fade_one">1 秒</string>
 </resources>

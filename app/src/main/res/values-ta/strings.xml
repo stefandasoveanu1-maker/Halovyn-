@@ -792,4 +792,8 @@
     <string name="theme_aurora">அரோரா</string>
     <string name="theme_ember">கனல்</string>
     <string name="d_theme">வரைபடத்திற்கு சாய்வு வண்ண தீமைத் தேர்ந்தெடுக்கவும். குறிக்கப்பட்ட பொத்தான் இப்போது பயன்படும் தீம்.</string>
+    <string name="fade_pause">இடைநிறுத்தம் மற்றும் தொடர்வில் மெதுவான மங்கல்</string>
+    <string name="d_fade_pause">இடைநிறுத்தும்போது இசை மெதுவாகக் குறைந்து, தொடரும்போது மெதுவாக அதிகரிக்கும். ஹெட்ஃபோனை அகற்றுவதும் அழைப்புகளும் அதை உடனே நிறுத்தும்.</string>
+    <string name="fade_off">முடக்கம்</string>
+    <string name="fade_one">1 வினாடி</string>
 </resources>

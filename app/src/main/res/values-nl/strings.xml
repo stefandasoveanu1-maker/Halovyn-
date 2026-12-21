@@ -792,4 +792,8 @@
     <string name="theme_aurora">Poollicht</string>
     <string name="theme_ember">Gloed</string>
     <string name="d_theme">Kies een kleurthema met verloop voor de tekening. De gemarkeerde knop is het thema dat nu wordt gebruikt.</string>
+    <string name="fade_pause">Uitfaden bij pauzeren en hervatten</string>
+    <string name="d_fade_pause">De muziek faadt uit bij pauzeren en geleidelijk in bij hervatten. Koptelefoon loskoppelen en oproepen stoppen haar nog steeds meteen.</string>
+    <string name="fade_off">Uit</string>
+    <string name="fade_one">1 seconde</string>
 </resources>

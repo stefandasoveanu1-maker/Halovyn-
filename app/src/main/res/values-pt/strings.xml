@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Brasa</string>
     <string name="d_theme">Escolha um tema de cores em gradiente para o desenho. O botão marcado é o tema em uso.</string>
+    <string name="fade_pause">Desvanecer ao pausar e retomar</string>
+    <string name="d_fade_pause">A música desvanece ao pausar e volta gradualmente ao retomar. Desligar os auscultadores e as chamadas param-na de imediato.</string>
+    <string name="fade_off">Desligado</string>
+    <string name="fade_one">1 segundo</string>
 </resources>

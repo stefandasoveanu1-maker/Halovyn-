@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurore</string>
     <string name="theme_ember">Braise</string>
     <string name="d_theme">Choisissez un thème de couleurs en dégradé pour le dessin. Le bouton marqué est le thème utilisé.</string>
+    <string name="fade_pause">Fondu à la pause et à la reprise</string>
+    <string name="d_fade_pause">La musique s\'estompe à la pause et revient progressivement à la reprise. Débrancher le casque ou recevoir un appel l\'arrête toujours aussitôt.</string>
+    <string name="fade_off">Désactivé</string>
+    <string name="fade_one">1 seconde</string>
 </resources>

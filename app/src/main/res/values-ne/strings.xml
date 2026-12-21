@@ -792,4 +792,8 @@
     <string name="theme_aurora">अरोरा</string>
     <string name="theme_ember">अंगार</string>
     <string name="d_theme">चित्रका लागि ग्रेडियन्ट रङ थिम छान्नुहोस्। चिन्ह लगाइएको बटन अहिले प्रयोगमा रहेको थिम हो।</string>
+    <string name="fade_pause">रोक्दा र फेरि चलाउँदा बिस्तारै मधुरो</string>
+    <string name="d_fade_pause">रोक्दा सङ्गीत बिस्तारै घट्छ र फेरि चलाउँदा बिस्तारै बढ्छ। हेडफोन निकाल्दा र कलमा यो तुरुन्तै रोकिन्छ।</string>
+    <string name="fade_off">बन्द</string>
+    <string name="fade_one">१ सेकेन्ड</string>
 </resources>

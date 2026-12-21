@@ -418,6 +418,7 @@ object SessionStateTest {
         HintWrapTest.main(args)
         BreathTest.main(args)
         WaveThemeTest.main(args)
+        PauseFadeTest.main(args)
         M3uTest.main(args)
         FireStartTest.main(args)
         QueueRestoreTest.main(args)

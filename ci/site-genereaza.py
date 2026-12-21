@@ -111,6 +111,7 @@ FUNCTII = {
             "Trecere lină între piese, cu timpul de amestec ales de tine, și pauză între piese.",
             "Ține minte locul din piesă și reia de unde ai rămas.",
             "Oprire programată, cu scăderea lină a volumului la final.",
+            "Stingere lină la pauză și la reluare (1 sau 2 secunde), aleasă în Setări > Ritm.",
             "Viteză de redare reglabilă și balans stânga–dreapta.",
             "Notificare și controale pe ecranul de blocare, căști cu fir și Bluetooth; pauză când scoți căștile.",
             "Widget pe ecranul de pornire: piesa curentă, Înapoi, Redare/Pauză și Înainte.",
@@ -159,6 +160,7 @@ FUNCTII = {
             "Smooth crossfade with a mix time you choose, and a gap between tracks.",
             "Remembers your place in a track and resumes where you left off.",
             "Sleep timer that gently fades the volume at the end.",
+            "Fade on pause and resume (1 or 2 seconds), chosen in Settings > Pace.",
             "Adjustable playback speed and left–right balance.",
             "Notification and lock screen controls, wired and Bluetooth headphones; pause when headphones are unplugged.",
             "Home screen widget: the current track, Back, Play/Pause and Next.",
@@ -305,6 +307,8 @@ NOUTATI = {
             "Fiecare buton arată chiar degradeul temei, iar desenul de deasupra se schimbă pe loc; o culoare simplă aleasă după aceea întoarce desenul la o singură culoare.",
         ]),
         ("redare", "Redare", [
+            "„Stingere lină la pauză și la reluare” în Setări > Ritm: alege „1 secundă” sau „2 secunde”, iar muzica scade treptat când pui pauză și crește treptat când o reiei; „Fără” păstrează pauza pe loc.",
+            "Scoaterea căștilor, apelurile și temporizatorul opresc muzica imediat, ca înainte; o a doua apăsare cât muzica se stinge o readuce lin.",
             "Placă rapidă Halovyn în panoul de notificări: trage panoul în jos, apasă pe creion și adaug-o; o atingere pornește sau pune pe pauză muzica, iar sub nume apare piesa curentă.",
             "Dacă telefonul nu lasă muzica să pornească din panou (unele telefoane cu Android 12 sau mai nou), placa deschide aplicația și pornește redarea de acolo.",
         ]),
@@ -321,6 +325,8 @@ NOUTATI = {
             "Each button shows the theme's gradient, and the drawing above changes right away; choosing a plain color afterwards brings back a single color.",
         ]),
         ("redare", "Playback", [
+            "“Fade on pause and resume” in Settings > Pace: choose “1 second” or “2 seconds”, and the music fades out when you pause and fades back in when you resume; “Off” keeps the instant pause.",
+            "Unplugging headphones, calls and the sleep timer still stop the music at once; a second tap while it fades brings it back smoothly.",
             "Halovyn Quick Settings tile: pull down the panel, tap the pencil and add it; one tap plays or pauses the music, and the current track shows under its name.",
             "If the phone does not let music start from the panel (some phones with Android 12 or newer), the tile opens the app and starts playback from there.",
         ]),

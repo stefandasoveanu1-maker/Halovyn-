@@ -792,4 +792,8 @@
     <string name="theme_aurora">Norrsken</string>
     <string name="theme_ember">Glöd</string>
     <string name="d_theme">Välj ett färgtema med övergång för teckningen. Den markerade knappen är temat som används nu.</string>
+    <string name="fade_pause">Tona ut vid paus och återupptagning</string>
+    <string name="d_fade_pause">Musiken tonas ut när du pausar och tonas in igen när du fortsätter. Urkoppling av hörlurar och samtal stoppar den fortfarande direkt.</string>
+    <string name="fade_off">Av</string>
+    <string name="fade_one">1 sekund</string>
 </resources>

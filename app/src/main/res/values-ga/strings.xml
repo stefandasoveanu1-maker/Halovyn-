@@ -792,4 +792,8 @@
     <string name="theme_aurora">Fáinne geal</string>
     <string name="theme_ember">Aibhleog</string>
     <string name="d_theme">Roghnaigh téama datha grádáin don líníocht. Is é an cnaipe marcáilte an téama atá in úsáid anois.</string>
+    <string name="fade_pause">Céimniú ag sos agus ag atosú</string>
+    <string name="d_fade_pause">Céimníonn an ceol síos nuair a chuireann tú ar sos é agus suas arís nuair a atosaíonn tú é. Stopann bain na gcluasán agus glaonna é láithreach fós.</string>
+    <string name="fade_off">As</string>
+    <string name="fade_one">1 soicind</string>
 </resources>

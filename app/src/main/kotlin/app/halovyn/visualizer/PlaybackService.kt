@@ -455,6 +455,22 @@ class PlaybackService : Service() {
             sleepFired()
         }
     }
+    // Stingerea lină la pauză și aprinderea la reluare (Setări > Ritm, PauseFade în :core). fadeGain
+    // înmulțește volumul pe drumul comun al tuturor motoarelor (ears), deci merge la fel pe LinePlay,
+    // AAC, DSD și MediaPlayer. Totul se face pe firul principal al serviciului, fără disc și fără alocări:
+    // un singur Runnable reprogramat la 30 ms, cel mult 2 s. Oprirea pe loc (căști scoase, apel, altă
+    // aplicație, temporizator, piesa următoare) trece prin halt(), care oprește stingerea și pune câștigul la 1.
+    private var fadeGain = 1.0f
+    private var fadeRunning = false
+    private var fadeRise = false
+    private var fadeBase = 1.0f
+    private var fadeFrom = 0L
+    private var fadeMs = 0
+    // Pauza a fost cerută de om: reluarea următoare a aceleiași piese se aprinde lin.
+    private var fadeInNext = false
+    private val fadeTask = Runnable {
+        fadeStep()
+    }
     private val tick = object : Runnable {
     override fun run() {
         var began: Long = android.os.SystemClock.elapsedRealtime()
@@ -667,6 +683,10 @@ class PlaybackService : Service() {
             this.session = MediaSession(this as Context, "Halovyn")
             this.session!!.setCallback(object : MediaSession.Callback() {
     override fun onPlay() {
+        // „Play” cât muzica se stinge spre pauză: se întoarce lin, nu se oprește.
+        if (this@PlaybackService.keepPlaying()) {
+            return
+        }
         // Și piesa DSD/AAC care încă se deschide (pe pauză): se reia, nu se redeschide de la zero.
         val dsdNow: DsdPlayback? = this@PlaybackService.dsd
         if (dsdNow != null && (dsdNow.active() || dsdNow.pending())) {
@@ -711,7 +731,7 @@ class PlaybackService : Service() {
     }
     override fun onPause() {
         this@PlaybackService.askEarly(RestoreAsk.PAUSE)
-        this@PlaybackService.pause()
+        this@PlaybackService.softPause()
     }
     override fun onSkipToNext() {
         if (!this@PlaybackService.askEarly(RestoreAsk.NEXT)) {
@@ -804,13 +824,16 @@ class PlaybackService : Service() {
             val action = if (intent == null) null else intent.action
             if (ACTION_PAUSE.equals(action)) {
                 this.askEarly(RestoreAsk.PAUSE)
-                this.pause()
+                this.softPause()
                 return 2
             }
             // Butoanele din notificarea rămasă după ce sistemul a oprit procesul (sau din fereastra PiP)
             // repornesc serviciul înainte de citirea listei: comanda se păstrează și se face după citire.
             if (ACTION_PLAY.equals(action)) {
                 if (this.askEarly(RestoreAsk.PLAY)) {
+                    return 2
+                }
+                if (this.keepPlaying()) {
                     return 2
                 }
                 this.show(this.title())
@@ -2209,6 +2232,9 @@ class PlaybackService : Service() {
         if (next < 0 || next >= this.tracks.size) {
             return
         }
+        // Altă piesă (sau aceeași de la început): fără stingere în curs și fără aprindere la pornire.
+        this.fadeInNext = false
+        this.stopFade()
         this.holdOpen = OpenHold.keep(this.holdOpen, this.fromSkip, this.retryOpen)
         this.retryOpen = false
         this.preparing = null
@@ -2723,6 +2749,7 @@ class PlaybackService : Service() {
             this.startedAt = android.os.SystemClock.elapsedRealtime()
             this.pinBeforeSound()
             this.askFocus()
+            this.armFadeIn()
             this.line!!.play()
             this.loading = false
             this.armTick()
@@ -2746,6 +2773,7 @@ class PlaybackService : Service() {
         this.startedAt = android.os.SystemClock.elapsedRealtime()
         this.pinBeforeSound()
         this.askFocus()
+        this.armFadeIn()
         try {
             this.player!!.setLooping(false)
             this.player!!.start()
@@ -3008,6 +3036,7 @@ class PlaybackService : Service() {
         }
         this.holdOpen = false
         this.pinBeforeSound()
+        this.armFadeIn()
         this.dsd!!.resume()
         this.askFocus()
         this.show(this.title())
@@ -3073,6 +3102,7 @@ class PlaybackService : Service() {
         }
         this.holdOpen = false
         this.pinBeforeSound()
+        this.armFadeIn()
         this.aac!!.resume()
         this.askFocus()
         this.show(this.title())
@@ -3132,9 +3162,13 @@ class PlaybackService : Service() {
     }
     fun toggle() {
         this.resumeAfterFocus = false
+        // A doua apăsare cât muzica se stinge spre pauză: se întoarce lin la volumul de dinainte.
+        if (this.keepPlaying()) {
+            return
+        }
         // O piesă care încă se deschide contează ca pornită: „Pauză” o oprește, nu o redeschide de la zero.
         if (this.isPlaying() || this.starting()) {
-            this.pause()
+            this.softPause()
         } else if (this.aac != null && (this.aac!!.active() || this.aac!!.pending())) {
     this.resumeAac()
 } else if (this.dsd != null && (this.dsd!!.active() || this.dsd!!.pending())) {
@@ -3192,6 +3226,84 @@ class PlaybackService : Service() {
         var step: Int = PlayPace.stepMs(lean, !visible, outro, mix, fading)
         this.handler.removeCallbacks(this.tick)
         this.handler.postDelayed(this.tick, (step).toLong())
+    }
+    // „Pauză” cerută de om (butonul din aplicație, notificare, widget, placa rapidă, căști, ecranul de
+    // blocare): cu stingerea aleasă, muzica scade lin și abia apoi se pune pe pauză; altfel pe loc, ca înainte.
+    // Piesa care încă se deschide sau o trecere lină între piese se opresc pe loc (nu e nimic de stins).
+    fun softPause() {
+        if (this.fadeRunning && !this.fadeRise) {
+            return
+        }
+        var ms: Int = this.fadeChoice()
+        var blending: Boolean = this.line != null && this.line!!.active() && this.line!!.blending()
+        if (ms <= 0 || this.mixing || blending || !this.isPlaying() || this.starting() || !PauseFade.fits(this.duration(), this.position(), ms, this.speed)) {
+            this.pause()
+            this.fadeInNext = ms > 0
+            return
+        }
+        this.beginFade(false, ms, PauseFade.levelOf(this.fadeGain))
+    }
+    // „Redă” cât muzica se stinge spre pauză: stingerea se întoarce în aprindere. true = comanda s-a folosit.
+    private fun keepPlaying(): Boolean {
+        if (!this.fadeRunning || this.fadeRise) {
+            return false
+        }
+        this.beginFade(true, Math.max(this.fadeMs, 1), PauseFade.levelOf(this.fadeGain))
+        return true
+    }
+    private fun fadeChoice(): Int {
+        return if (this.prefs == null) PauseFade.OFF else PauseFade.valid(this.prefs!!.getInt(PauseFade.KEY, PauseFade.OFF))
+    }
+    private fun beginFade(rise: Boolean, ms: Int, from: Float) {
+        this.handler.removeCallbacks(this.fadeTask)
+        this.fadeRunning = true
+        this.fadeRise = rise
+        this.fadeBase = from
+        this.fadeMs = ms
+        this.fadeFrom = android.os.SystemClock.elapsedRealtime()
+        this.fadeStep()
+    }
+    private fun fadeStep() {
+        if (!this.fadeRunning) {
+            return
+        }
+        var level: Float = PauseFade.level(this.fadeBase, android.os.SystemClock.elapsedRealtime() - this.fadeFrom, this.fadeMs, this.fadeRise)
+        this.fadeGain = PauseFade.gain(level)
+        this.pushVolume()
+        if (!PauseFade.done(level, this.fadeRise)) {
+            this.handler.postDelayed(this.fadeTask, PauseFade.STEP_MS)
+            return
+        }
+        if (this.fadeRise) {
+            this.stopFade()
+        } else {
+            // Liniște: abia acum pauza adevărată (halt oprește stingerea și readuce câștigul la 1).
+            this.pause()
+            this.fadeInNext = true
+        }
+    }
+    // Oprește stingerea/aprinderea și readuce volumul întreg. Pe pauză motorul e deja oprit, deci volumul
+    // întors nu se aude; reluarea fără aprindere (după un apel, setarea „Fără”) pornește la volumul obișnuit.
+    private fun stopFade() {
+        this.handler.removeCallbacks(this.fadeTask)
+        this.fadeRunning = false
+        this.fadeRise = false
+        if (this.fadeGain != 1.0f) {
+            this.fadeGain = 1.0f
+            this.pushVolume()
+        }
+    }
+    // Reluarea aceleiași piese după o pauză cerută de om: volumul pornește de la 0 înainte de sunet și crește lin.
+    private fun armFadeIn() {
+        if (!this.fadeInNext) {
+            return
+        }
+        this.fadeInNext = false
+        var ms: Int = this.fadeChoice()
+        if (ms <= 0) {
+            return
+        }
+        this.beginFade(true, ms, 0f)
     }
     fun pause() {
         this.resumeAfterFocus = false
@@ -3253,6 +3365,8 @@ class PlaybackService : Service() {
 } else if (this.player != null && this.player!!.isPlaying()) {
     this.player!!.pause()
 }
+        // După oprirea motorului: volumul întors la întreg nu se mai aude până la reluare.
+        this.stopFade()
         this.releaseVisualizer()
         this.addHeard(false)
         this.handler.removeCallbacks(this.tick)
@@ -5294,7 +5408,7 @@ class PlaybackService : Service() {
     }
     private fun ears(sleep: Float) {
         var mono: Boolean = this.prefs != null && this.prefs!!.getBoolean(PrefKeys.MONO, false)
-        NativePcm.write(this.volume, this.duck, sleep, this.balance, mono, this.mixEars)
+        NativePcm.write(this.volume, this.duck, sleep * this.fadeGain, this.balance, mono, this.mixEars)
     }
     private fun pushVolumeScaled(target: MediaPlayer?, gain: Float) {
         if (target == null) {
@@ -5304,7 +5418,7 @@ class PlaybackService : Service() {
         target.setVolume(this.mixEars[0], this.mixEars[1])
     }
     private fun maybeMix() {
-        if (!this.isPlaying()) {
+        if (!this.isPlaying() || this.fadeRunning) {
             return
         }
         if (this.sleepAfterTrack || this.prefs!!.getBoolean("haltOnce", false) || this.prefs!!.getBoolean("gap", false)) {

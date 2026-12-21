@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Kole</string>
     <string name="d_theme">Kies \'n kleurtema met \'n gradiënt vir die tekening. Die gemerkte knoppie is die tema wat nou gebruik word.</string>
+    <string name="fade_pause">Vervaag by pouse en hervat</string>
+    <string name="d_fade_pause">Musiek vervaag wanneer jy pouseer en kom geleidelik terug wanneer jy hervat. Oorfone uittrek en oproepe stop dit steeds dadelik.</string>
+    <string name="fade_off">Af</string>
+    <string name="fade_one">1 sekonde</string>
 </resources>

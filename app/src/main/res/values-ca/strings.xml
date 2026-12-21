@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Brasa</string>
     <string name="d_theme">Tria un tema de colors en degradat per al dibuix. El botó marcat és el tema que s\'utilitza ara.</string>
+    <string name="fade_pause">Esvaïment en pausar i reprendre</string>
+    <string name="d_fade_pause">La música s\'esvaeix en pausar i torna gradualment en reprendre. Desconnectar els auriculars i les trucades l\'aturen igualment a l\'instant.</string>
+    <string name="fade_off">Desactivat</string>
+    <string name="fade_one">1 segon</string>
 </resources>

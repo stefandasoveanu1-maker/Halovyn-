@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Txingarra</string>
     <string name="d_theme">Aukeratu marrazkirako kolore-gai gradiente bat. Markatutako botoia orain erabiltzen den gaia da.</string>
+    <string name="fade_pause">Desagertze leuna pausatzean eta jarraitzean</string>
+    <string name="d_fade_pause">Musika pixkanaka itzaltzen da pausatzean eta pixkanaka itzultzen da jarraitzean. Entzungailuak deskonektatzeak eta deiek berehala gelditzen dute.</string>
+    <string name="fade_off">Desaktibatuta</string>
+    <string name="fade_one">Segundo 1</string>
 </resources>

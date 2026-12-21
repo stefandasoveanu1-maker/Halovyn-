@@ -792,4 +792,8 @@
     <string name="theme_aurora">ऑरोरा</string>
     <string name="theme_ember">अंगारा</string>
     <string name="d_theme">चित्र के लिए ग्रेडिएंट रंग थीम चुनें। चिह्नित बटन अभी इस्तेमाल हो रही थीम है।</string>
+    <string name="fade_pause">रोकने और फिर चलाने पर धीरे-धीरे फ़ेड</string>
+    <string name="d_fade_pause">रोकने पर संगीत धीरे-धीरे धीमा होता है और फिर चलाने पर धीरे-धीरे तेज़ होता है। हेडफ़ोन निकालने और कॉल पर यह तुरंत रुक जाता है।</string>
+    <string name="fade_off">बंद</string>
+    <string name="fade_one">1 सेकंड</string>
 </resources>

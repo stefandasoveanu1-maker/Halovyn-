@@ -792,4 +792,8 @@
     <string name="theme_aurora">Аврора</string>
     <string name="theme_ember">Жар</string>
     <string name="d_theme">Изберете цветова тема с преливане за рисунката. Отбелязаният бутон е използваната тема.</string>
+    <string name="fade_pause">Плавно заглъхване при пауза и продължаване</string>
+    <string name="d_fade_pause">Музиката постепенно заглъхва при пауза и постепенно се усилва при продължаване. Изваждането на слушалките и обажданията я спират веднага.</string>
+    <string name="fade_off">Изкл.</string>
+    <string name="fade_one">1 секунда</string>
 </resources>

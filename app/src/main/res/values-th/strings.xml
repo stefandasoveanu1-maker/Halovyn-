@@ -792,4 +792,8 @@
     <string name="theme_aurora">ออโรรา</string>
     <string name="theme_ember">ถ่านไฟ</string>
     <string name="d_theme">เลือกธีมสีไล่ระดับสำหรับภาพวาด ปุ่มที่ทำเครื่องหมายไว้คือธีมที่ใช้อยู่</string>
+    <string name="fade_pause">ค่อยๆ เบาลงเมื่อหยุดชั่วคราวและเล่นต่อ</string>
+    <string name="d_fade_pause">เพลงจะค่อยๆ เบาลงเมื่อหยุดชั่วคราว และค่อยๆ ดังขึ้นเมื่อเล่นต่อ การถอดหูฟังและสายเรียกเข้ายังหยุดเพลงทันที</string>
+    <string name="fade_off">ปิด</string>
+    <string name="fade_one">1 วินาที</string>
 </resources>

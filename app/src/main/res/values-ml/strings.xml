@@ -792,4 +792,8 @@
     <string name="theme_aurora">അറോറ</string>
     <string name="theme_ember">കനൽ</string>
     <string name="d_theme">ചിത്രത്തിന് ഗ്രേഡിയന്റ് നിറ തീം തിരഞ്ഞെടുക്കുക. അടയാളപ്പെടുത്തിയ ബട്ടൺ ഇപ്പോൾ ഉപയോഗിക്കുന്ന തീം ആണ്.</string>
+    <string name="fade_pause">താൽക്കാലികമായി നിർത്തുമ്പോഴും തുടരുമ്പോഴും മങ്ങൽ</string>
+    <string name="d_fade_pause">താൽക്കാലികമായി നിർത്തുമ്പോൾ സംഗീതം പതിയെ കുറയുകയും തുടരുമ്പോൾ പതിയെ കൂടുകയും ചെയ്യുന്നു. ഹെഡ്‌ഫോൺ ഊരുന്നതും കോളുകളും ഉടൻ നിർത്തും.</string>
+    <string name="fade_off">ഓഫ്</string>
+    <string name="fade_one">1 സെക്കൻഡ്</string>
 </resources>

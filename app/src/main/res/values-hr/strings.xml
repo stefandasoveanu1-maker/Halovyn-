@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Žar</string>
     <string name="d_theme">Odaberite temu boja s prijelazom za crtež. Označeni gumb je tema koja se sada koristi.</string>
+    <string name="fade_pause">Postupno utišavanje pri pauzi i nastavku</string>
+    <string name="d_fade_pause">Glazba se postupno utišava kad pauzirate i postupno pojačava kad nastavite. Izvlačenje slušalica i pozivi i dalje je odmah zaustavljaju.</string>
+    <string name="fade_off">Isključeno</string>
+    <string name="fade_one">1 sekunda</string>
 </resources>

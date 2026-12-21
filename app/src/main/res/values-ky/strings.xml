@@ -792,4 +792,8 @@
     <string name="theme_aurora">Аврора</string>
     <string name="theme_ember">Чок</string>
     <string name="d_theme">Сүрөт үчүн градиент түс темасын тандаңыз. Белгиленген баскыч — азыр колдонулган тема.</string>
+    <string name="fade_pause">Тыныгууда жана улантууда акырын өчүү</string>
+    <string name="d_fade_pause">Тыныгуу бергенде музыка акырындап басаңдайт, улантканда акырындап күчөйт. Кулакчынды ажыратуу жана чалуулар аны дароо токтотот.</string>
+    <string name="fade_off">Өчүк</string>
+    <string name="fade_one">1 секунд</string>
 </resources>

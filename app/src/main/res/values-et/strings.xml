@@ -792,4 +792,8 @@
     <string name="theme_aurora">Virmalised</string>
     <string name="theme_ember">Hõõg</string>
     <string name="d_theme">Valige joonise jaoks üleminekuga värviteema. Märgitud nupp on praegu kasutatav teema.</string>
+    <string name="fade_pause">Sujuv hääbumine pausil ja jätkamisel</string>
+    <string name="d_fade_pause">Muusika vaibub pausi korral järk-järgult ja tõuseb jätkamisel järk-järgult. Kõrvaklappide eemaldamine ja kõned peatavad selle kohe.</string>
+    <string name="fade_off">Väljas</string>
+    <string name="fade_one">1 sekund</string>
 </resources>

@@ -792,4 +792,8 @@
     <string name="theme_aurora">Аурора</string>
     <string name="theme_ember">Жар</string>
     <string name="d_theme">Изберете тема на бои со преливање за цртежот. Означеното копче е темата што се користи сега.</string>
+    <string name="fade_pause">Постепено стишување при пауза и продолжување</string>
+    <string name="d_fade_pause">Музиката постепено стивнува при пауза и постепено се засилува при продолжување. Вадењето на слушалките и повиците ја запираат веднаш.</string>
+    <string name="fade_off">Исклучено</string>
+    <string name="fade_one">1 секунда</string>
 </resources>

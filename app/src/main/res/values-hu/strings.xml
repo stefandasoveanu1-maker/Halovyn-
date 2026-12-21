@@ -792,4 +792,8 @@
     <string name="theme_aurora">Sarki fény</string>
     <string name="theme_ember">Parázs</string>
     <string name="d_theme">Válasszon színátmenetes színtémát a rajzhoz. A megjelölt gomb a most használt téma.</string>
+    <string name="fade_pause">Halkítás szünetnél és folytatásnál</string>
+    <string name="d_fade_pause">Szünetnél a zene fokozatosan elhalkul, folytatáskor fokozatosan felerősödik. A fejhallgató kihúzása és a hívások továbbra is azonnal leállítják.</string>
+    <string name="fade_off">Ki</string>
+    <string name="fade_one">1 másodperc</string>
 </resources>

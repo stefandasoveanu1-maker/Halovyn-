@@ -22,10 +22,10 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [statistici] Pasul 2 (codul 100): butonul „Redă-le” în „Cele mai ascultate” — primele 10 piese se așază după piesa curentă (cele lipsă intră în Listă) și pornește prima (PlaybackService.playTop).
 - [Listă] Pasul 2 (codul 101): „Ordonează după dată” în „Meniu ordine” și butonul „Dată” în Setări > Listă — cele mai noi fișiere de pe telefon întâi (MediaStore DATE_ADDED, data documentului, data fișierului), o coloană nouă în files/track-meta.txt, citită și din rândurile vechi (TrackFacts.BY_DATE, TrackMeta.date).
 - [statistici] Pasul 3 (codul 102): minutele ascultate pe fiecare piesă în „Cele mai ascultate” — coloana a patra din files/plays-top.txt (PlayTally.addSeconds), strânse în memorie de serviciu și scrise pe saveWork la schimbarea piesei, la pauză, la oprire sau la 2 minute.
+- [redare] Codul 105: „Stingere lină la pauză și la reluare” în Setări > Ritm (PauseFade în :core, setarea pauseFade: 0, 1000 sau 2000 ms), aplicată prin fadeGain în ears() pentru toate motoarele.
 - [vizualizator] Codul 104: temele în degrade Apus, Ocean, Aurora și Jar în rândul „Culoare” (WaveTheme în :core, setarea waveTheme), cu previzualizarea pe buton și desenul schimbat pe loc.
 
 ## De făcut
-- [redare] Trecere lină configurabilă la pauză și la reluare (stingere/aprindere în 0–2 s).
 - [piesă] Ecran „Despre piesă”: format, frecvență, biți, mărime, locul fișierului.
 - [playlisturi] Import .m3u și ca playlist salvat (cu numele fișierului), nu doar în coadă.
 - [Listă] Anulare în mai mulți pași pentru Listă (ultimele 3–5 schimbări: ștergeri, mutări, ordonări), ținute doar în memorie.
@@ -50,3 +50,5 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [sistem] Ținerea apăsată pe placa rapidă să deschidă direct Setările Halovyn (activitatea cu QS_TILE_PREFERENCES), nu doar aplicația.
 - [vizualizator] Teme de culori alese de om: două culori proprii pentru degrade (început și sfârșit), dintr-o paletă simplă.
 - [vizualizator] Tema „După copertă”: degradeul luat din culorile copertei piesei, calculat în fundal, din bitmap-ul deja micșorat.
+- [redare] Stingerea lină și la „Înainte”/„Înapoi” apăsate de om (o scurtă stingere a piesei vechi înainte de saltul la cea nouă), cu aceeași setare.
+- [redare] Aprinderea lină și după un apel sau după ce altă aplicație a luat sunetul pentru scurt timp (reluarea automată), opțional.

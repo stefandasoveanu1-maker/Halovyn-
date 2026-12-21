@@ -792,4 +792,8 @@
     <string name="theme_aurora">Аврора</string>
     <string name="theme_ember">Шоқ</string>
     <string name="d_theme">Сурет үшін градиентті түс тақырыбын таңдаңыз. Белгіленген түйме — қазір қолданылып тұрған тақырып.</string>
+    <string name="fade_pause">Үзіліс пен жалғастыруда біркелкі сөну</string>
+    <string name="d_fade_pause">Үзіліс жасағанда музыка біртіндеп сөнеді, жалғастырғанда біртіндеп күшейеді. Құлаққапты ажырату мен қоңыраулар оны бірден тоқтатады.</string>
+    <string name="fade_off">Өшірулі</string>
+    <string name="fade_one">1 секунд</string>
 </resources>

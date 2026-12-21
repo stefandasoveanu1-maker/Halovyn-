@@ -792,4 +792,8 @@
     <string name="theme_aurora">오로라</string>
     <string name="theme_ember">불씨</string>
     <string name="d_theme">시각화에 쓸 그라데이션 색상 테마를 선택하세요. 표시된 버튼이 지금 사용 중인 테마입니다.</string>
+    <string name="fade_pause">일시정지 및 재개 시 페이드</string>
+    <string name="d_fade_pause">일시정지하면 음악이 서서히 작아지고 재개하면 서서히 커집니다. 헤드폰을 뽑거나 전화가 오면 바로 멈춥니다.</string>
+    <string name="fade_off">끄기</string>
+    <string name="fade_one">1초</string>
 </resources>

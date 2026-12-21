@@ -792,4 +792,8 @@
     <string name="theme_aurora">شفق</string>
     <string name="theme_ember">انگارہ</string>
     <string name="d_theme">تصویر کے لیے تدریجی رنگوں کی تھیم منتخب کریں۔ نشان زدہ بٹن ابھی استعمال ہونے والی تھیم ہے۔</string>
+    <string name="fade_pause">وقفے اور دوبارہ چلانے پر آہستہ مدھم</string>
+    <string name="d_fade_pause">وقفہ دینے پر موسیقی آہستہ آہستہ کم ہوتی ہے اور دوبارہ چلانے پر آہستہ آہستہ بڑھتی ہے۔ ہیڈ فون نکالنے اور کالز پر یہ فوراً رک جاتی ہے۔</string>
+    <string name="fade_off">بند</string>
+    <string name="fade_one">1 سیکنڈ</string>
 </resources>

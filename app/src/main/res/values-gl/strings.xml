@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Brasa</string>
     <string name="d_theme">Escolle un tema de cores en degradado para o debuxo. O botón marcado é o tema en uso.</string>
+    <string name="fade_pause">Esvaecemento ao pausar e retomar</string>
+    <string name="d_fade_pause">A música esvaécese ao pausar e volve aos poucos ao retomar. Desconectar os auriculares e as chamadas detéñena ao momento.</string>
+    <string name="fade_off">Desactivado</string>
+    <string name="fade_one">1 segundo</string>
 </resources>

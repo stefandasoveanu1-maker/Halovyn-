@@ -792,4 +792,8 @@
     <string name="theme_aurora">Ziemeļblāzma</string>
     <string name="theme_ember">Kvēle</string>
     <string name="d_theme">Izvēlieties zīmējumam krāsu motīvu ar pāreju. Atzīmētā poga ir pašlaik izmantotais motīvs.</string>
+    <string name="fade_pause">Pakāpeniska izdzišana pauzējot un turpinot</string>
+    <string name="d_fade_pause">Pauzējot mūzika pakāpeniski apklust, bet turpinot pakāpeniski pastiprinās. Austiņu atvienošana un zvani to joprojām aptur uzreiz.</string>
+    <string name="fade_off">Izslēgts</string>
+    <string name="fade_one">1 sekunde</string>
 </resources>

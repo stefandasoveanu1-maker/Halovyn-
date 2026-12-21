@@ -792,4 +792,8 @@
     <string name="theme_aurora">ავრორა</string>
     <string name="theme_ember">ნაკვერჩხალი</string>
     <string name="d_theme">აირჩიეთ ფერთა გრადიენტული თემა ნახატისთვის. მონიშნული ღილაკი ამჟამინდელი თემაა.</string>
+    <string name="fade_pause">თანდათანობითი ჩაქრობა პაუზისა და გაგრძელებისას</string>
+    <string name="d_fade_pause">პაუზისას მუსიკა თანდათან ქრება, გაგრძელებისას კი თანდათან ძლიერდება. ყურსასმენის გამორთვა და ზარები მას მაშინვე აჩერებს.</string>
+    <string name="fade_off">გამორთული</string>
+    <string name="fade_one">1 წამი</string>
 </resources>

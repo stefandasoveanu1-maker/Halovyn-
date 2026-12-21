@@ -792,4 +792,8 @@
     <string name="theme_aurora">ऑरोरा</string>
     <string name="theme_ember">निखारा</string>
     <string name="d_theme">चित्रासाठी ग्रेडियंट रंग थीम निवडा. खूण केलेले बटण सध्या वापरात असलेली थीम आहे.</string>
+    <string name="fade_pause">थांबवताना आणि पुन्हा सुरू करताना हळूहळू मंद</string>
+    <string name="d_fade_pause">थांबवल्यावर संगीत हळूहळू कमी होते आणि पुन्हा सुरू केल्यावर हळूहळू वाढते. हेडफोन काढल्यावर आणि कॉलवर ते लगेच थांबते.</string>
+    <string name="fade_off">बंद</string>
+    <string name="fade_one">1 सेकंद</string>
 </resources>

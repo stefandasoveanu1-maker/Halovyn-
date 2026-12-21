@@ -792,4 +792,8 @@
     <string name="theme_aurora">Polární záře</string>
     <string name="theme_ember">Žhavé uhlíky</string>
     <string name="d_theme">Vyberte barevný motiv s přechodem pro kresbu. Označené tlačítko je motiv, který se právě používá.</string>
+    <string name="fade_pause">Plynulé ztlumení při pozastavení a obnovení</string>
+    <string name="d_fade_pause">Hudba se při pozastavení postupně ztiší a při obnovení postupně zesílí. Odpojení sluchátek a hovory ji zastaví okamžitě.</string>
+    <string name="fade_off">Vypnuto</string>
+    <string name="fade_one">1 sekunda</string>
 </resources>

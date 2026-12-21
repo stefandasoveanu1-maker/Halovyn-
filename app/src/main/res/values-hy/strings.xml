@@ -792,4 +792,8 @@
     <string name="theme_aurora">Բևեռափայլ</string>
     <string name="theme_ember">Կայծ</string>
     <string name="d_theme">Ընտրեք գունային անցումով թեմա պատկերի համար։ Նշված կոճակը այժմ օգտագործվող թեման է։</string>
+    <string name="fade_pause">Սահուն մարում դադարի և շարունակելու ժամանակ</string>
+    <string name="d_fade_pause">Դադարի ժամանակ երաժշտությունը աստիճանաբար մարում է, իսկ շարունակելիս՝ աստիճանաբար ուժեղանում։ Ականջակալներն անջատելը և զանգերը այն անմիջապես կանգնեցնում են։</string>
+    <string name="fade_off">Անջատված</string>
+    <string name="fade_one">1 վայրկյան</string>
 </resources>

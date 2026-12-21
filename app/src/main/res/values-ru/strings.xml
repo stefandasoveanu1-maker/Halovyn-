@@ -792,4 +792,8 @@
     <string name="theme_aurora">Сияние</string>
     <string name="theme_ember">Жар</string>
     <string name="d_theme">Выберите градиентную тему цветов для рисунка. Отмеченная кнопка — тема, которая используется сейчас.</string>
+    <string name="fade_pause">Плавное затухание при паузе и возобновлении</string>
+    <string name="d_fade_pause">Музыка плавно затихает при паузе и плавно нарастает при возобновлении. Отключение наушников и звонки по-прежнему останавливают её сразу.</string>
+    <string name="fade_off">Выкл.</string>
+    <string name="fade_one">1 секунда</string>
 </resources>

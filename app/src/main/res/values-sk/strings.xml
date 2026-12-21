@@ -792,4 +792,8 @@
     <string name="theme_aurora">Polárna žiara</string>
     <string name="theme_ember">Žeravé uhlíky</string>
     <string name="d_theme">Vyberte farebnú tému s prechodom pre kresbu. Označené tlačidlo je téma, ktorá sa práve používa.</string>
+    <string name="fade_pause">Plynulé stíšenie pri pozastavení a obnovení</string>
+    <string name="d_fade_pause">Hudba sa pri pozastavení postupne stíši a pri obnovení postupne zosilnie. Odpojenie slúchadiel a hovory ju stále zastavia okamžite.</string>
+    <string name="fade_off">Vypnuté</string>
+    <string name="fade_one">1 sekunda</string>
 </resources>

@@ -792,4 +792,8 @@
     <string name="theme_aurora">Ззянне</string>
     <string name="theme_ember">Жар</string>
     <string name="d_theme">Выберыце градыентную тэму колераў для малюнка. Пазначаная кнопка — тэма, якая выкарыстоўваецца зараз.</string>
+    <string name="fade_pause">Плаўнае згасанне пры паўзе і аднаўленні</string>
+    <string name="d_fade_pause">Музыка паступова сціхае пры паўзе і паступова гучнее пры аднаўленні. Адключэнне навушнікаў і званкі спыняюць яе адразу.</string>
+    <string name="fade_off">Выкл.</string>
+    <string name="fade_one">1 секунда</string>
 </resources>

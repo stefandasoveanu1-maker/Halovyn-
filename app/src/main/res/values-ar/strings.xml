@@ -792,4 +792,8 @@
     <string name="theme_aurora">شفق</string>
     <string name="theme_ember">جمر</string>
     <string name="d_theme">اختر سمة ألوان متدرجة للرسم. الزر المميز هو السمة المستخدمة الآن.</string>
+    <string name="fade_pause">تلاشٍ عند الإيقاف المؤقت والاستئناف</string>
+    <string name="d_fade_pause">يخفت الصوت تدريجيًا عند الإيقاف المؤقت ويعود تدريجيًا عند الاستئناف. فصل السماعات والمكالمات يوقفانه فورًا.</string>
+    <string name="fade_off">إيقاف</string>
+    <string name="fade_one">ثانية واحدة</string>
 </resources>

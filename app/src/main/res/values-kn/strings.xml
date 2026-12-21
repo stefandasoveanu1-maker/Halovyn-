@@ -792,4 +792,8 @@
     <string name="theme_aurora">ಅರೋರಾ</string>
     <string name="theme_ember">ಕೆಂಡ</string>
     <string name="d_theme">ಚಿತ್ರಕ್ಕೆ ಗ್ರೇಡಿಯಂಟ್ ಬಣ್ಣದ ಥೀಮ್ ಆಯ್ಕೆಮಾಡಿ. ಗುರುತಿಸಿದ ಬಟನ್ ಈಗ ಬಳಸುತ್ತಿರುವ ಥೀಮ್.</string>
+    <string name="fade_pause">ವಿರಾಮ ಮತ್ತು ಮುಂದುವರಿಕೆಯಲ್ಲಿ ಮೆಲ್ಲನೆ ಮಸುಕು</string>
+    <string name="d_fade_pause">ವಿರಾಮಗೊಳಿಸಿದಾಗ ಸಂಗೀತ ಮೆಲ್ಲನೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ ಮತ್ತು ಮುಂದುವರಿಸಿದಾಗ ಮೆಲ್ಲನೆ ಹೆಚ್ಚುತ್ತದೆ. ಹೆಡ್‌ಫೋನ್ ತೆಗೆಯುವುದು ಮತ್ತು ಕರೆಗಳು ಅದನ್ನು ತಕ್ಷಣ ನಿಲ್ಲಿಸುತ್ತವೆ.</string>
+    <string name="fade_off">ಆಫ್</string>
+    <string name="fade_one">1 ಸೆಕೆಂಡ್</string>
 </resources>

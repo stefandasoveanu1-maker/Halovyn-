@@ -792,4 +792,8 @@
     <string name="theme_aurora">Revontulet</string>
     <string name="theme_ember">Hehku</string>
     <string name="d_theme">Valitse liukuväriteema piirrokselle. Merkitty painike on käytössä oleva teema.</string>
+    <string name="fade_pause">Häivytys tauolla ja jatkettaessa</string>
+    <string name="d_fade_pause">Musiikki hiljenee vähitellen tauolla ja voimistuu vähitellen jatkettaessa. Kuulokkeiden irrotus ja puhelut pysäyttävät sen yhä heti.</string>
+    <string name="fade_off">Pois</string>
+    <string name="fade_one">1 sekunti</string>
 </resources>

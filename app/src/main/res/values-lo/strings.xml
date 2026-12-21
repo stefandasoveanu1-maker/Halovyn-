@@ -792,4 +792,8 @@
     <string name="theme_aurora">ອໍໂຣຣາ</string>
     <string name="theme_ember">ຖ່ານໄຟ</string>
     <string name="d_theme">ເລືອກຮູບແບບສີໄລ່ລະດັບສຳລັບຮູບແຕ້ມ. ປຸ່ມທີ່ໝາຍໄວ້ແມ່ນຮູບແບບທີ່ໃຊ້ຢູ່.</string>
+    <string name="fade_pause">ຄ່ອຍໆຈາງເມື່ອຢຸດຊົ່ວຄາວ ແລະ ຫຼິ້ນຕໍ່</string>
+    <string name="d_fade_pause">ເພງຈະຄ່ອຍໆເບົາລົງເມື່ອຢຸດຊົ່ວຄາວ ແລະ ຄ່ອຍໆດັງຂຶ້ນເມື່ອຫຼິ້ນຕໍ່. ການຖອດຫູຟັງ ແລະ ການໂທຍັງຢຸດມັນທັນທີ.</string>
+    <string name="fade_off">ປິດ</string>
+    <string name="fade_one">1 ວິນາທີ</string>
 </resources>

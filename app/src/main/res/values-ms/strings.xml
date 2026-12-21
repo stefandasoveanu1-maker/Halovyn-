@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Bara</string>
     <string name="d_theme">Pilih tema warna kecerunan untuk lukisan. Butang bertanda ialah tema yang digunakan sekarang.</string>
+    <string name="fade_pause">Pudar semasa jeda dan sambung</string>
+    <string name="d_fade_pause">Muzik pudar perlahan apabila dijeda dan naik perlahan apabila disambung. Mencabut fon kepala dan panggilan masih menghentikannya serta-merta.</string>
+    <string name="fade_off">Mati</string>
+    <string name="fade_one">1 saat</string>
 </resources>

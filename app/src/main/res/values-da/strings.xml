@@ -792,4 +792,8 @@
     <string name="theme_aurora">Nordlys</string>
     <string name="theme_ember">Glød</string>
     <string name="d_theme">Vælg et farvetema med overgang til tegningen. Den markerede knap er det tema, der bruges nu.</string>
+    <string name="fade_pause">Fade ved pause og genoptagelse</string>
+    <string name="d_fade_pause">Musikken toner ud, når du sætter på pause, og toner ind igen, når du genoptager. Frakobling af hovedtelefoner og opkald stopper den stadig med det samme.</string>
+    <string name="fade_off">Fra</string>
+    <string name="fade_one">1 sekund</string>
 </resources>

@@ -30,4 +30,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Jar</string>
     <string name="d_theme">Alege o temă de culori în degrade pentru desen. Butonul marcat este tema folosită acum.</string>
+    <string name="fade_pause">Stingere lină la pauză și la reluare</string>
+    <string name="d_fade_pause">Muzica scade treptat când pui pauză și crește treptat când o reiei. Scoaterea căștilor și apelurile o opresc imediat.</string>
+    <string name="fade_off">Fără</string>
+    <string name="fade_one">1 secundă</string>
 </resources>

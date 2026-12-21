@@ -792,4 +792,8 @@
     <string name="theme_aurora">Gwawl</string>
     <string name="theme_ember">Marwor</string>
     <string name="d_theme">Dewiswch thema lliw graddiant ar gyfer y llun. Y botwm wedi\'i farcio yw\'r thema sy\'n cael ei defnyddio nawr.</string>
+    <string name="fade_pause">Pylu wrth oedi ac ailddechrau</string>
+    <string name="d_fade_pause">Mae\'r gerddoriaeth yn pylu pan fyddwch yn oedi ac yn codi\'n raddol pan fyddwch yn ailddechrau. Mae tynnu clustffonau a galwadau yn dal i\'w stopio ar unwaith.</string>
+    <string name="fade_off">I ffwrdd</string>
+    <string name="fade_one">1 eiliad</string>
 </resources>

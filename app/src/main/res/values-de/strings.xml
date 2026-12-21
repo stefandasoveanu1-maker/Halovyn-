@@ -792,4 +792,8 @@
     <string name="theme_aurora">Polarlicht</string>
     <string name="theme_ember">Glut</string>
     <string name="d_theme">Wähle ein Farbthema mit Verlauf für die Darstellung. Die markierte Schaltfläche ist das aktuelle Thema.</string>
+    <string name="fade_pause">Ausblenden bei Pause und Fortsetzen</string>
+    <string name="d_fade_pause">Die Musik wird bei Pause sanft ausgeblendet und beim Fortsetzen sanft eingeblendet. Abziehen der Kopfhörer und Anrufe stoppen sie weiterhin sofort.</string>
+    <string name="fade_off">Aus</string>
+    <string name="fade_one">1 Sekunde</string>
 </resources>

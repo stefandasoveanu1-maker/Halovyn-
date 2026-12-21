@@ -792,4 +792,8 @@
     <string name="theme_aurora">Avrora</string>
     <string name="theme_ember">Choʻgʻ</string>
     <string name="d_theme">Rasm uchun gradiyentli rang mavzusini tanlang. Belgilangan tugma hozir ishlatilayotgan mavzu.</string>
+    <string name="fade_pause">Pauza va davom ettirishda silliq so\'nish</string>
+    <string name="d_fade_pause">Pauza qilganda musiqa asta-sekin pasayadi, davom ettirganda asta-sekin kuchayadi. Quloqchinni uzish va qo\'ng\'iroqlar uni darhol to\'xtatadi.</string>
+    <string name="fade_off">O\'chiq</string>
+    <string name="fade_one">1 soniya</string>
 </resources>

@@ -792,4 +792,8 @@
     <string name="theme_aurora">Cực quang</string>
     <string name="theme_ember">Than hồng</string>
     <string name="d_theme">Chọn chủ đề màu chuyển sắc cho hình vẽ. Nút được đánh dấu là chủ đề đang dùng.</string>
+    <string name="fade_pause">Giảm dần khi tạm dừng và tiếp tục</string>
+    <string name="d_fade_pause">Nhạc nhỏ dần khi bạn tạm dừng và to dần khi bạn tiếp tục. Rút tai nghe và cuộc gọi vẫn dừng nhạc ngay lập tức.</string>
+    <string name="fade_off">Tắt</string>
+    <string name="fade_one">1 giây</string>
 </resources>

@@ -792,4 +792,8 @@
     <string name="theme_aurora">Pašvaistė</string>
     <string name="theme_ember">Žarijos</string>
     <string name="d_theme">Pasirinkite piešiniui spalvų temą su perėjimu. Pažymėtas mygtukas yra dabar naudojama tema.</string>
+    <string name="fade_pause">Švelnus nutildymas pristabdant ir tęsiant</string>
+    <string name="d_fade_pause">Pristabdžius muzika palaipsniui nutyla, o tęsiant palaipsniui garsėja. Ištraukus ausines ar skambučio metu ji vis tiek sustoja iškart.</string>
+    <string name="fade_off">Išjungta</string>
+    <string name="fade_one">1 sekundė</string>
 </resources>

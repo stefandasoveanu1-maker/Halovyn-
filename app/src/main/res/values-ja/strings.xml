@@ -792,4 +792,8 @@
     <string name="theme_aurora">オーロラ</string>
     <string name="theme_ember">残り火</string>
     <string name="d_theme">描画のグラデーション配色を選びます。印の付いたボタンが現在のテーマです。</string>
+    <string name="fade_pause">一時停止と再開でフェード</string>
+    <string name="d_fade_pause">一時停止すると音楽が徐々に小さくなり、再開すると徐々に大きくなります。ヘッドホンを抜いたときや通話時はすぐに止まります。</string>
+    <string name="fade_off">オフ</string>
+    <string name="fade_one">1 秒</string>
 </resources>

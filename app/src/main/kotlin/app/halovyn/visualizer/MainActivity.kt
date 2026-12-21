@@ -1785,6 +1785,10 @@ open class MainActivity : Activity() {
         tap(R.id.mix_6, { v -> chooseMix(6) })
         tap(R.id.mix_9, { v -> chooseMix(9) })
         tap(R.id.mix_12, { v -> chooseMix(12) })
+        paintPauseFade()
+        tap(R.id.fade_0, { v -> choosePauseFade(PauseFade.CHOICES[0]) })
+        tap(R.id.fade_1, { v -> choosePauseFade(PauseFade.CHOICES[1]) })
+        tap(R.id.fade_2, { v -> choosePauseFade(PauseFade.CHOICES[2]) })
         bindCheck(R.id.cb_hide_played, "hidePlayed", { checked -> fillQueue() })
         var pin: CompoundButton? = findViewById(R.id.cb_pin)
         if (pin != null) {
@@ -5437,6 +5441,29 @@ open class MainActivity : Activity() {
             box.setChecked(true)
         }
         paintMixTime()
+    }
+    // Stingerea lină la pauză și la reluare (PauseFade): serviciul citește setarea la fiecare pauză și
+    // reluare, deci alegerea se aplică de la următoarea apăsare, fără repornire și fără ascultător nou.
+    private fun choosePauseFade(ms: Int) {
+        prefs!!.edit().putInt(PauseFade.KEY, PauseFade.valid(ms)).apply()
+        paintPauseFade()
+    }
+    private fun paintPauseFade() {
+        var ids: IntArray = intArrayOf(R.id.fade_0, R.id.fade_1, R.id.fade_2)
+        var chosen: Int = PauseFade.valid(prefs!!.getInt(PauseFade.KEY, PauseFade.OFF))
+        var hint: String = getString(R.string.d_fade_pause)
+        for (i in 0 until ids.size) {
+            var button: Button? = findViewById(ids[i])
+            if (button == null) {
+                continue
+            }
+            var ms: Int = PauseFade.CHOICES[i]
+            var label: String = if (ms <= 0) getString(R.string.fade_off) else if (ms == 1000) getString(R.string.fade_one) else getString(R.string.mix_sec, ms / 1000)
+            button.setText(label)
+            var picked: Boolean = ms == chosen
+            button.setContentDescription(getString(R.string.fade_pause) + ". " + label + (if (picked) ", " + getString(R.string.color_state) else "") + ". " + hint)
+            paintChoice(ids[i], picked, true)
+        }
     }
     private fun paintMixTime() {
         var ids: IntArray = intArrayOf(R.id.mix_3, R.id.mix_6, R.id.mix_9, R.id.mix_12)

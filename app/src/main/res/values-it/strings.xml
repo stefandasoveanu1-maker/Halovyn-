@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Brace</string>
     <string name="d_theme">Scegli un tema di colori sfumati per il disegno. Il pulsante segnato è il tema in uso.</string>
+    <string name="fade_pause">Dissolvenza a pausa e ripresa</string>
+    <string name="d_fade_pause">La musica sfuma quando metti in pausa e torna gradualmente quando riprendi. Scollegare le cuffie e le chiamate la fermano comunque subito.</string>
+    <string name="fade_off">Disattivata</string>
+    <string name="fade_one">1 secondo</string>
 </resources>

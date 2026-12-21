@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Bara</string>
     <string name="d_theme">Pilih tema warna gradasi untuk gambar. Tombol yang ditandai adalah tema yang digunakan sekarang.</string>
+    <string name="fade_pause">Memudar saat jeda dan lanjut</string>
+    <string name="d_fade_pause">Musik memudar perlahan saat dijeda dan naik perlahan saat dilanjutkan. Mencabut headphone dan panggilan tetap menghentikannya seketika.</string>
+    <string name="fade_off">Mati</string>
+    <string name="fade_one">1 detik</string>
 </resources>

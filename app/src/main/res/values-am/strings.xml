@@ -792,4 +792,8 @@
     <string name="theme_aurora">አውሮራ</string>
     <string name="theme_ember">ፍም</string>
     <string name="d_theme">ለሥዕሉ የቀለም ቅልመት ገጽታ ይምረጡ። ምልክት የተደረገበት አዝራር አሁን ያለው ገጽታ ነው።</string>
+    <string name="fade_pause">በማቆም እና በመቀጠል ቀስ ብሎ መደብዘዝ</string>
+    <string name="d_fade_pause">ሲያቆሙ ሙዚቃው ቀስ ብሎ ይደበዝዛል፣ ሲቀጥሉ ቀስ ብሎ ይመለሳል። የጆሮ ማዳመጫ መንቀል እና ጥሪዎች ወዲያውኑ ያቆሙታል።</string>
+    <string name="fade_off">ጠፍቷል</string>
+    <string name="fade_one">1 ሰከንድ</string>
 </resources>

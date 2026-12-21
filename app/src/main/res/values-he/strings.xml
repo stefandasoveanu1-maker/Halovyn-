@@ -792,4 +792,8 @@
     <string name="theme_aurora">זוהר</string>
     <string name="theme_ember">גחלים</string>
     <string name="d_theme">בחרו ערכת צבעים מדורגת לציור. הכפתור המסומן הוא הערכה שבשימוש כעת.</string>
+    <string name="fade_pause">עמעום בהשהיה ובהמשך</string>
+    <string name="d_fade_pause">המוזיקה נחלשת בהדרגה בהשהיה ומתחזקת בהדרגה בהמשך. ניתוק אוזניות ושיחות עדיין עוצרים אותה מיד.</string>
+    <string name="fade_off">כבוי</string>
+    <string name="fade_one">שנייה אחת</string>
 </resources>

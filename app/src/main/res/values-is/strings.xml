@@ -792,4 +792,8 @@
     <string name="theme_aurora">Norðurljós</string>
     <string name="theme_ember">Glóð</string>
     <string name="d_theme">Veldu litaþema með litabreytingu fyrir teikninguna. Merkti hnappurinn er þemað sem er í notkun.</string>
+    <string name="fade_pause">Dofnun við hlé og áframhald</string>
+    <string name="d_fade_pause">Tónlistin dofnar smám saman við hlé og hækkar smám saman þegar haldið er áfram. Að taka heyrnartól úr sambandi og símtöl stöðva hana samt strax.</string>
+    <string name="fade_off">Slökkt</string>
+    <string name="fade_one">1 sekúnda</string>
 </resources>

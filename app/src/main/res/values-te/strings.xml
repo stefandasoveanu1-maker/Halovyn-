@@ -792,4 +792,8 @@
     <string name="theme_aurora">అరోరా</string>
     <string name="theme_ember">నిప్పు కణిక</string>
     <string name="d_theme">చిత్రం కోసం గ్రేడియంట్ రంగు థీమ్‌ను ఎంచుకోండి. గుర్తించిన బటన్ ఇప్పుడు వాడుతున్న థీమ్.</string>
+    <string name="fade_pause">పాజ్ మరియు కొనసాగింపులో నెమ్మదిగా మసకబారడం</string>
+    <string name="d_fade_pause">పాజ్ చేసినప్పుడు సంగీతం నెమ్మదిగా తగ్గుతుంది, కొనసాగించినప్పుడు నెమ్మదిగా పెరుగుతుంది. హెడ్‌ఫోన్‌లు తీసివేయడం మరియు కాల్‌లు దాన్ని వెంటనే ఆపుతాయి.</string>
+    <string name="fade_off">ఆఫ్</string>
+    <string name="fade_one">1 సెకను</string>
 </resources>

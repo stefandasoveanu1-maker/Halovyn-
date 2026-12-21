@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Prush</string>
     <string name="d_theme">Zgjidhni një temë ngjyrash me kalim për vizatimin. Butoni i shënuar është tema që përdoret tani.</string>
+    <string name="fade_pause">Zbehje gjatë pauzës dhe rifillimit</string>
+    <string name="d_fade_pause">Muzika zbehet gradualisht kur e ndalon dhe rritet gradualisht kur e rifillon. Heqja e kufjeve dhe thirrjet e ndalojnë ende menjëherë.</string>
+    <string name="fade_off">Joaktiv</string>
+    <string name="fade_one">1 sekondë</string>
 </resources>

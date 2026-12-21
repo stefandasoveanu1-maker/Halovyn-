@@ -792,4 +792,8 @@
     <string name="theme_aurora">අරෝරා</string>
     <string name="theme_ember">ගිනි අඟුරු</string>
     <string name="d_theme">චිත්‍රය සඳහා ශ්‍රේණිගත වර්ණ තේමාවක් තෝරන්න. සලකුණු කළ බොත්තම දැන් භාවිත වන තේමාවයි.</string>
+    <string name="fade_pause">විරාමයේදී සහ නැවත ඇරඹීමේදී සෙමින් මැකීම</string>
+    <string name="d_fade_pause">විරාම කළ විට සංගීතය සෙමින් අඩු වන අතර නැවත ඇරඹූ විට සෙමින් වැඩි වේ. හෙඩ්ෆෝන් ඉවත් කිරීම සහ ඇමතුම් එය වහාම නවත්වයි.</string>
+    <string name="fade_off">අක්‍රිය</string>
+    <string name="fade_one">තත්පර 1</string>
 </resources>

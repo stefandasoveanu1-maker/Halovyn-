@@ -792,5 +792,9 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Ember</string>
     <string name="d_theme">Choose a gradient color theme for the visualizer. The marked button is the theme in use.</string>
+    <string name="fade_pause">Fade on pause and resume</string>
+    <string name="d_fade_pause">Music fades out when you pause and fades back in when you resume. Unplugging headphones and calls still stop it at once.</string>
+    <string name="fade_off">Off</string>
+    <string name="fade_one">1 second</string>
 </resources>
 

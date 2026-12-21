@@ -792,4 +792,8 @@
     <string name="theme_aurora">I-Aurora</string>
     <string name="theme_ember">Amalahle</string>
     <string name="d_theme">Khetha itimu yemibala eguqukayo yomdwebo. Inkinobho ephawuliwe yitimu esetshenziswayo manje.</string>
+    <string name="fade_pause">Ukufiphala lapho umisa futhi uqhubeka</string>
+    <string name="d_fade_pause">Umculo uyafiphala kancane lapho umisa futhi ukhule kancane lapho uqhubeka. Ukukhipha ama-headphone namakholi kusawumisa ngokushesha.</string>
+    <string name="fade_off">Valiwe</string>
+    <string name="fade_one">Isekhondi elingu-1</string>
 </resources>

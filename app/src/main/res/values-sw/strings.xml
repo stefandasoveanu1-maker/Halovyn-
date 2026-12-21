@@ -792,4 +792,8 @@
     <string name="theme_aurora">Aurora</string>
     <string name="theme_ember">Kaa la moto</string>
     <string name="d_theme">Chagua mandhari ya rangi zinazofifia kwa mchoro. Kitufe kilichowekwa alama ndiyo mandhari inayotumika sasa.</string>
+    <string name="fade_pause">Kufifia unaposimamisha na kuendelea</string>
+    <string name="d_fade_pause">Muziki hufifia polepole unaposimamisha na huongezeka polepole unapoendelea. Kuchomoa vipokea sauti na simu bado huusimamisha mara moja.</string>
+    <string name="fade_off">Imezimwa</string>
+    <string name="fade_one">Sekunde 1</string>
 </resources>

@@ -792,4 +792,8 @@
     <string name="theme_aurora">شفق</string>
     <string name="theme_ember">اخگر</string>
     <string name="d_theme">یک پوستهٔ رنگی گرادیانی برای طرح انتخاب کنید. دکمهٔ علامت‌خورده پوستهٔ فعلی است.</string>
+    <string name="fade_pause">محو تدریجی هنگام توقف و ادامه</string>
+    <string name="d_fade_pause">موسیقی هنگام توقف به‌تدریج کم و هنگام ادامه به‌تدریج زیاد می‌شود. جدا کردن هدفون و تماس‌ها همچنان فوراً آن را متوقف می‌کنند.</string>
+    <string name="fade_off">خاموش</string>
+    <string name="fade_one">۱ ثانیه</string>
 </resources>

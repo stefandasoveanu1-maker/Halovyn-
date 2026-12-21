@@ -792,4 +792,8 @@
     <string name="theme_aurora">ਅਰੋਰਾ</string>
     <string name="theme_ember">ਅੰਗਿਆਰ</string>
     <string name="d_theme">ਚਿੱਤਰ ਲਈ ਗ੍ਰੇਡੀਐਂਟ ਰੰਗ ਥੀਮ ਚੁਣੋ। ਨਿਸ਼ਾਨ ਲੱਗਿਆ ਬਟਨ ਹੁਣ ਵਰਤੀ ਜਾ ਰਹੀ ਥੀਮ ਹੈ।</string>
+    <string name="fade_pause">ਰੋਕਣ ਅਤੇ ਮੁੜ ਚਲਾਉਣ \'ਤੇ ਹੌਲੀ-ਹੌਲੀ ਮੱਧਮ</string>
+    <string name="d_fade_pause">ਰੋਕਣ \'ਤੇ ਸੰਗੀਤ ਹੌਲੀ-ਹੌਲੀ ਘੱਟਦਾ ਹੈ ਅਤੇ ਮੁੜ ਚਲਾਉਣ \'ਤੇ ਹੌਲੀ-ਹੌਲੀ ਵਧਦਾ ਹੈ। ਹੈੱਡਫ਼ੋਨ ਕੱਢਣ ਅਤੇ ਕਾਲਾਂ \'ਤੇ ਇਹ ਤੁਰੰਤ ਰੁਕ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="fade_off">ਬੰਦ</string>
+    <string name="fade_one">1 ਸਕਿੰਟ</string>
 </resources>

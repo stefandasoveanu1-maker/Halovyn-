@@ -792,4 +792,8 @@
     <string name="theme_aurora">Zorza</string>
     <string name="theme_ember">Żar</string>
     <string name="d_theme">Wybierz motyw kolorów z gradientem dla rysunku. Zaznaczony przycisk to motyw używany teraz.</string>
+    <string name="fade_pause">Wyciszanie przy pauzie i wznowieniu</string>
+    <string name="d_fade_pause">Muzyka stopniowo cichnie przy pauzie i stopniowo narasta przy wznowieniu. Odłączenie słuchawek i połączenia nadal zatrzymują ją od razu.</string>
+    <string name="fade_off">Wył.</string>
+    <string name="fade_one">1 sekunda</string>
 </resources>

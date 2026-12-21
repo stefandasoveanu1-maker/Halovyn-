@@ -792,4 +792,8 @@
     <string name="theme_aurora">অরোরা</string>
     <string name="theme_ember">অঙ্গার</string>
     <string name="d_theme">আঁকার জন্য একটি গ্রেডিয়েন্ট রঙের থিম বেছে নিন। চিহ্নিত বোতামটি এখন ব্যবহৃত থিম।</string>
+    <string name="fade_pause">বিরতি ও আবার চালুতে ধীরে মিলিয়ে যাওয়া</string>
+    <string name="d_fade_pause">বিরতি দিলে গান ধীরে কমে যায় এবং আবার চালু করলে ধীরে বাড়ে। হেডফোন খুলে ফেললে বা কল এলে সঙ্গে সঙ্গে থেমে যায়।</string>
+    <string name="fade_off">বন্ধ</string>
+    <string name="fade_one">১ সেকেন্ড</string>
 </resources>

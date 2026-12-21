@@ -792,4 +792,8 @@
     <string name="theme_aurora">અરોરા</string>
     <string name="theme_ember">અંગારો</string>
     <string name="d_theme">ચિત્ર માટે ગ્રેડિયન્ટ રંગ થીમ પસંદ કરો. ચિહ્નિત બટન હાલની થીમ છે.</string>
+    <string name="fade_pause">થોભાવવા અને ફરી શરૂ કરવા પર ધીમે ઝાંખું</string>
+    <string name="d_fade_pause">થોભાવો ત્યારે સંગીત ધીમે ધીમે ઓછું થાય છે અને ફરી શરૂ કરો ત્યારે ધીમે ધીમે વધે છે. હેડફોન કાઢવા અને કૉલ તેને તરત રોકે છે.</string>
+    <string name="fade_off">બંધ</string>
+    <string name="fade_one">1 સેકન્ડ</string>
 </resources>

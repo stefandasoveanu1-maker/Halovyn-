@@ -792,4 +792,8 @@
     <string name="theme_aurora">Σέλας</string>
     <string name="theme_ember">Θράκα</string>
     <string name="d_theme">Επιλέξτε ένα θέμα χρωμάτων με διαβάθμιση για το σχέδιο. Το επισημασμένο κουμπί είναι το θέμα που χρησιμοποιείται τώρα.</string>
+    <string name="fade_pause">Σταδιακή εξασθένηση σε παύση και συνέχιση</string>
+    <string name="d_fade_pause">Η μουσική χαμηλώνει σταδιακά στην παύση και δυναμώνει σταδιακά στη συνέχιση. Η αποσύνδεση ακουστικών και οι κλήσεις τη σταματούν αμέσως.</string>
+    <string name="fade_off">Ανενεργό</string>
+    <string name="fade_one">1 δευτερόλεπτο</string>
 </resources>

@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Vispirms jaunākie tālruņa ieraksti.</string>
     <string name="facts_reading_date">Tiek lasīti ierakstu datumi…</string>
     <string name="facts_none_date">Ierakstiem tālrunī nav zināma datuma.</string>
+    <string name="theme_sunset">Saulriets</string>
+    <string name="theme_ocean">Okeāns</string>
+    <string name="theme_aurora">Ziemeļblāzma</string>
+    <string name="theme_ember">Kvēle</string>
+    <string name="d_theme">Izvēlieties zīmējumam krāsu motīvu ar pāreju. Atzīmētā poga ir pašlaik izmantotais motīvs.</string>
 </resources>

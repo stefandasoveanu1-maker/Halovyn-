@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">הרצועות החדשות ביותר בטלפון קודם.</string>
     <string name="facts_reading_date">קורא את תאריכי הרצועות…</string>
     <string name="facts_none_date">לרצועות אין תאריך ידוע בטלפון.</string>
+    <string name="theme_sunset">שקיעה</string>
+    <string name="theme_ocean">אוקיינוס</string>
+    <string name="theme_aurora">זוהר</string>
+    <string name="theme_ember">גחלים</string>
+    <string name="d_theme">בחרו ערכת צבעים מדורגת לציור. הכפתור המסומן הוא הערכה שבשימוש כעת.</string>
 </resources>

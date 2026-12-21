@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ਫ਼ੋਨ ਦੇ ਸਭ ਤੋਂ ਨਵੇਂ ਟਰੈਕ ਪਹਿਲਾਂ।</string>
     <string name="facts_reading_date">ਟਰੈਕਾਂ ਦੀਆਂ ਤਾਰੀਖਾਂ ਪੜ੍ਹੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ…</string>
     <string name="facts_none_date">ਟਰੈਕਾਂ ਦੀ ਫ਼ੋਨ ਉੱਤੇ ਕੋਈ ਜਾਣੀ ਤਾਰੀਖ ਨਹੀਂ।</string>
+    <string name="theme_sunset">ਸੂਰਜ ਡੁੱਬਣਾ</string>
+    <string name="theme_ocean">ਸਮੁੰਦਰ</string>
+    <string name="theme_aurora">ਅਰੋਰਾ</string>
+    <string name="theme_ember">ਅੰਗਿਆਰ</string>
+    <string name="d_theme">ਚਿੱਤਰ ਲਈ ਗ੍ਰੇਡੀਐਂਟ ਰੰਗ ਥੀਮ ਚੁਣੋ। ਨਿਸ਼ਾਨ ਲੱਗਿਆ ਬਟਨ ਹੁਣ ਵਰਤੀ ਜਾ ਰਹੀ ਥੀਮ ਹੈ।</string>
 </resources>

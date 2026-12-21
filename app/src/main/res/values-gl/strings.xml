@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Primeiro as pistas máis novas do teléfono.</string>
     <string name="facts_reading_date">Lendo as datas das pistas…</string>
     <string name="facts_none_date">As pistas non teñen ningunha data coñecida no teléfono.</string>
+    <string name="theme_sunset">Solpor</string>
+    <string name="theme_ocean">Océano</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Brasa</string>
+    <string name="d_theme">Escolle un tema de cores en degradado para o debuxo. O botón marcado é o tema en uso.</string>
 </resources>

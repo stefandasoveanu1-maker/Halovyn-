@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Na rianta is nuaí ar an bhfón ar dtús.</string>
     <string name="facts_reading_date">Dátaí na rianta á léamh…</string>
     <string name="facts_none_date">Níl dáta ar eolas ag na rianta ar an bhfón.</string>
+    <string name="theme_sunset">Luí na gréine</string>
+    <string name="theme_ocean">Aigéan</string>
+    <string name="theme_aurora">Fáinne geal</string>
+    <string name="theme_ember">Aibhleog</string>
+    <string name="d_theme">Roghnaigh téama datha grádáin don líníocht. Is é an cnaipe marcáilte an téama atá in úsáid anois.</string>
 </resources>

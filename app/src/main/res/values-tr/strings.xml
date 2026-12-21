@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Önce telefondaki en yeni parçalar.</string>
     <string name="facts_reading_date">Parçaların tarihleri okunuyor…</string>
     <string name="facts_none_date">Parçaların telefonda bilinen bir tarihi yok.</string>
+    <string name="theme_sunset">Gün batımı</string>
+    <string name="theme_ocean">Okyanus</string>
+    <string name="theme_aurora">Kutup ışığı</string>
+    <string name="theme_ember">Kor</string>
+    <string name="d_theme">Çizim için geçişli bir renk teması seçin. İşaretli düğme şu anda kullanılan temadır.</string>
 </resources>

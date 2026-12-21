@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">手機上最新的曲目在前。</string>
     <string name="facts_reading_date">正在讀取曲目日期…</string>
     <string name="facts_none_date">曲目在手機上沒有已知日期。</string>
+    <string name="theme_sunset">日落</string>
+    <string name="theme_ocean">海洋</string>
+    <string name="theme_aurora">極光</string>
+    <string name="theme_ember">餘燼</string>
+    <string name="d_theme">為視覺化選擇漸層配色主題。帶標記的按鈕是目前使用的主題。</string>
 </resources>

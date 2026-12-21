@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Avval telefondagi eng yangi treklar.</string>
     <string name="facts_reading_date">Treklar sanalari o‘qilmoqda…</string>
     <string name="facts_none_date">Treklarning telefonda maʼlum sanasi yo‘q.</string>
+    <string name="theme_sunset">Quyosh botishi</string>
+    <string name="theme_ocean">Okean</string>
+    <string name="theme_aurora">Avrora</string>
+    <string name="theme_ember">Choʻgʻ</string>
+    <string name="d_theme">Rasm uchun gradiyentli rang mavzusini tanlang. Belgilangan tugma hozir ishlatilayotgan mavzu.</string>
 </resources>

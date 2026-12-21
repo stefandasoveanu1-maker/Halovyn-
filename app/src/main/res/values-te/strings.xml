@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ఫోన్‌లోని కొత్త ట్రాక్‌లు ముందు.</string>
     <string name="facts_reading_date">ట్రాక్‌ల తేదీలు చదువుతోంది…</string>
     <string name="facts_none_date">ట్రాక్‌లకు ఫోన్‌లో తెలిసిన తేదీ లేదు.</string>
+    <string name="theme_sunset">సూర్యాస్తమయం</string>
+    <string name="theme_ocean">సముద్రం</string>
+    <string name="theme_aurora">అరోరా</string>
+    <string name="theme_ember">నిప్పు కణిక</string>
+    <string name="d_theme">చిత్రం కోసం గ్రేడియంట్ రంగు థీమ్‌ను ఎంచుకోండి. గుర్తించిన బటన్ ఇప్పుడు వాడుతున్న థీమ్.</string>
 </resources>

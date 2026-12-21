@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Les titres les plus récents du téléphone d\'abord.</string>
     <string name="facts_reading_date">Lecture des dates des titres…</string>
     <string name="facts_none_date">Les titres n\'ont aucune date connue sur le téléphone.</string>
+    <string name="theme_sunset">Coucher de soleil</string>
+    <string name="theme_ocean">Océan</string>
+    <string name="theme_aurora">Aurore</string>
+    <string name="theme_ember">Braise</string>
+    <string name="d_theme">Choisissez un thème de couleurs en dégradé pour le dessin. Le bouton marqué est le thème utilisé.</string>
 </resources>

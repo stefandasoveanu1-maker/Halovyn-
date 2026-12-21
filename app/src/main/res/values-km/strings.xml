@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">បទថ្មីបំផុតនៅលើទូរសព្ទមុនគេ។</string>
     <string name="facts_reading_date">កំពុងអានកាលបរិច្ឆេទនៃបទ…</string>
     <string name="facts_none_date">បទទាំងនេះគ្មានកាលបរិច្ឆេទដែលស្គាល់នៅលើទូរសព្ទទេ។</string>
+    <string name="theme_sunset">ថ្ងៃលិច</string>
+    <string name="theme_ocean">មហាសមុទ្រ</string>
+    <string name="theme_aurora">អូរ៉ូរ៉ា</string>
+    <string name="theme_ember">រងើក</string>
+    <string name="d_theme">ជ្រើសរើសរចនាប័ទ្មពណ៌ជម្រាលសម្រាប់គំនូរ។ ប៊ូតុងដែលបានសម្គាល់គឺជារចនាប័ទ្មដែលកំពុងប្រើ។</string>
 </resources>

@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Спочатку найновіші треки на телефоні.</string>
     <string name="facts_reading_date">Читаються дати треків…</string>
     <string name="facts_none_date">Треки не мають відомої дати на телефоні.</string>
+    <string name="theme_sunset">Захід сонця</string>
+    <string name="theme_ocean">Океан</string>
+    <string name="theme_aurora">Сяйво</string>
+    <string name="theme_ember">Жар</string>
+    <string name="d_theme">Виберіть градієнтну тему кольорів для малюнка. Позначена кнопка — тема, що використовується зараз.</string>
 </resources>

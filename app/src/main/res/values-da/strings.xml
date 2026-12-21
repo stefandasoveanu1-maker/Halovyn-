@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Nyeste numre på telefonen først.</string>
     <string name="facts_reading_date">Læser numrenes datoer…</string>
     <string name="facts_none_date">Numrene har ingen kendt dato på telefonen.</string>
+    <string name="theme_sunset">Solnedgang</string>
+    <string name="theme_ocean">Hav</string>
+    <string name="theme_aurora">Nordlys</string>
+    <string name="theme_ember">Glød</string>
+    <string name="d_theme">Vælg et farvetema med overgang til tegningen. Den markerede knap er det tema, der bruges nu.</string>
 </resources>

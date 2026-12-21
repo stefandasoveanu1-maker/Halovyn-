@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">أحدث المقاطع على الهاتف أولاً.</string>
     <string name="facts_reading_date">جارٍ قراءة تواريخ المقاطع…</string>
     <string name="facts_none_date">لا تملك المقاطع تاريخًا معروفًا على الهاتف.</string>
+    <string name="theme_sunset">غروب</string>
+    <string name="theme_ocean">محيط</string>
+    <string name="theme_aurora">شفق</string>
+    <string name="theme_ember">جمر</string>
+    <string name="d_theme">اختر سمة ألوان متدرجة للرسم. الزر المميز هو السمة المستخدمة الآن.</string>
 </resources>

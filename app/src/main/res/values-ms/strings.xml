@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Lagu terbaharu di telefon dahulu.</string>
     <string name="facts_reading_date">Membaca tarikh lagu…</string>
     <string name="facts_none_date">Lagu tiada tarikh yang diketahui di telefon.</string>
+    <string name="theme_sunset">Senja</string>
+    <string name="theme_ocean">Lautan</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Bara</string>
+    <string name="d_theme">Pilih tema warna kecerunan untuk lukisan. Butang bertanda ialah tema yang digunakan sekarang.</string>
 </resources>

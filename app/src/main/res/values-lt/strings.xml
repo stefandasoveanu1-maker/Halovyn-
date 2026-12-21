@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Pirmiausia naujausi telefono takeliai.</string>
     <string name="facts_reading_date">Skaitomos takelių datos…</string>
     <string name="facts_none_date">Takeliai neturi žinomos datos telefone.</string>
+    <string name="theme_sunset">Saulėlydis</string>
+    <string name="theme_ocean">Vandenynas</string>
+    <string name="theme_aurora">Pašvaistė</string>
+    <string name="theme_ember">Žarijos</string>
+    <string name="d_theme">Pasirinkite piešiniui spalvų temą su perėjimu. Pažymėtas mygtukas yra dabar naudojama tema.</string>
 </resources>

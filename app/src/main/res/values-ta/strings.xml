@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ஃபோனின் புதிய பாடல்கள் முதலில்.</string>
     <string name="facts_reading_date">பாடல்களின் தேதிகள் படிக்கப்படுகின்றன…</string>
     <string name="facts_none_date">பாடல்களுக்கு ஃபோனில் அறியப்பட்ட தேதி இல்லை.</string>
+    <string name="theme_sunset">சூரிய அஸ்தமனம்</string>
+    <string name="theme_ocean">கடல்</string>
+    <string name="theme_aurora">அரோரா</string>
+    <string name="theme_ember">கனல்</string>
+    <string name="d_theme">வரைபடத்திற்கு சாய்வு வண்ண தீமைத் தேர்ந்தெடுக்கவும். குறிக்கப்பட்ட பொத்தான் இப்போது பயன்படும் தீம்.</string>
 </resources>

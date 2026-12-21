@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ເພງໃໝ່ສຸດໃນໂທລະສັບກ່ອນ.</string>
     <string name="facts_reading_date">ກຳລັງອ່ານວັນທີຂອງເພງ…</string>
     <string name="facts_none_date">ເພງບໍ່ມີວັນທີທີ່ຮູ້ຈັກໃນໂທລະສັບ.</string>
+    <string name="theme_sunset">ຕາເວັນຕົກ</string>
+    <string name="theme_ocean">ມະຫາສະໝຸດ</string>
+    <string name="theme_aurora">ອໍໂຣຣາ</string>
+    <string name="theme_ember">ຖ່ານໄຟ</string>
+    <string name="d_theme">ເລືອກຮູບແບບສີໄລ່ລະດັບສຳລັບຮູບແຕ້ມ. ປຸ່ມທີ່ໝາຍໄວ້ແມ່ນຮູບແບບທີ່ໃຊ້ຢູ່.</string>
 </resources>

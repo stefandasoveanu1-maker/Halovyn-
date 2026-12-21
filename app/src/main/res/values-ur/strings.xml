@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">فون کے نئے ترین ٹریک پہلے۔</string>
     <string name="facts_reading_date">ٹریکس کی تاریخیں پڑھی جا رہی ہیں…</string>
     <string name="facts_none_date">ٹریکس کی فون پر کوئی معلوم تاریخ نہیں۔</string>
+    <string name="theme_sunset">غروبِ آفتاب</string>
+    <string name="theme_ocean">سمندر</string>
+    <string name="theme_aurora">شفق</string>
+    <string name="theme_ember">انگارہ</string>
+    <string name="d_theme">تصویر کے لیے تدریجی رنگوں کی تھیم منتخب کریں۔ نشان زدہ بٹن ابھی استعمال ہونے والی تھیم ہے۔</string>
 </resources>

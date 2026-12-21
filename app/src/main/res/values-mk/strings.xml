@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Прво најновите песни на телефонот.</string>
     <string name="facts_reading_date">Се читаат датумите на песните…</string>
     <string name="facts_none_date">Песните немаат познат датум на телефонот.</string>
+    <string name="theme_sunset">Зајдисонце</string>
+    <string name="theme_ocean">Океан</string>
+    <string name="theme_aurora">Аурора</string>
+    <string name="theme_ember">Жар</string>
+    <string name="d_theme">Изберете тема на бои со преливање за цртежот. Означеното копче е темата што се користи сега.</string>
 </resources>

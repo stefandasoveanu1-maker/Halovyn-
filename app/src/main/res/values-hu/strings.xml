@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">A telefon legújabb számai elöl.</string>
     <string name="facts_reading_date">A számok dátumának olvasása…</string>
     <string name="facts_none_date">A számoknak nincs ismert dátuma a telefonon.</string>
+    <string name="theme_sunset">Naplemente</string>
+    <string name="theme_ocean">Óceán</string>
+    <string name="theme_aurora">Sarki fény</string>
+    <string name="theme_ember">Parázs</string>
+    <string name="d_theme">Válasszon színátmenetes színtémát a rajzhoz. A megjelölt gomb a most használt téma.</string>
 </resources>

@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">ফোনের নতুনতম ট্র্যাক আগে।</string>
     <string name="facts_reading_date">ট্র্যাকের তারিখ পড়া হচ্ছে…</string>
     <string name="facts_none_date">ট্র্যাকগুলোর ফোনে কোনো জানা তারিখ নেই।</string>
+    <string name="theme_sunset">সূর্যাস্ত</string>
+    <string name="theme_ocean">সমুদ্র</string>
+    <string name="theme_aurora">অরোরা</string>
+    <string name="theme_ember">অঙ্গার</string>
+    <string name="d_theme">আঁকার জন্য একটি গ্রেডিয়েন্ট রঙের থিম বেছে নিন। চিহ্নিত বোতামটি এখন ব্যবহৃত থিম।</string>
 </resources>

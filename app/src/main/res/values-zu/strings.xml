@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Amathrekhi amasha kakhulu efonini kuqala.</string>
     <string name="facts_reading_date">Kufundwa izinsuku zamathrekhi…</string>
     <string name="facts_none_date">Amathrekhi awanalo usuku olwaziwayo efonini.</string>
+    <string name="theme_sunset">Ukushona kwelanga</string>
+    <string name="theme_ocean">Ulwandle</string>
+    <string name="theme_aurora">I-Aurora</string>
+    <string name="theme_ember">Amalahle</string>
+    <string name="d_theme">Khetha itimu yemibala eguqukayo yomdwebo. Inkinobho ephawuliwe yitimu esetshenziswayo manje.</string>
 </resources>

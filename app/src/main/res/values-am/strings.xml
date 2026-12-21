@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">በስልኩ ላይ ያሉ አዳዲስ ትራኮች መጀመሪያ።</string>
     <string name="facts_reading_date">የትራኮች ቀኖች እየተነበቡ ነው…</string>
     <string name="facts_none_date">ትራኮቹ በስልኩ ላይ የታወቀ ቀን የላቸውም።</string>
+    <string name="theme_sunset">ጀንበር ስትጠልቅ</string>
+    <string name="theme_ocean">ውቅያኖስ</string>
+    <string name="theme_aurora">አውሮራ</string>
+    <string name="theme_ember">ፍም</string>
+    <string name="d_theme">ለሥዕሉ የቀለም ቅልመት ገጽታ ይምረጡ። ምልክት የተደረገበት አዝራር አሁን ያለው ገጽታ ነው።</string>
 </resources>

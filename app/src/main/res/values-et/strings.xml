@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Telefoni uusimad lood esimesena.</string>
     <string name="facts_reading_date">Lugude kuupäevi loetakse…</string>
     <string name="facts_none_date">Lugudel pole telefonis teadaolevat kuupäeva.</string>
+    <string name="theme_sunset">Päikeseloojang</string>
+    <string name="theme_ocean">Ookean</string>
+    <string name="theme_aurora">Virmalised</string>
+    <string name="theme_ember">Hõõg</string>
+    <string name="d_theme">Valige joonise jaoks üleminekuga värviteema. Märgitud nupp on praegu kasutatav teema.</string>
 </resources>

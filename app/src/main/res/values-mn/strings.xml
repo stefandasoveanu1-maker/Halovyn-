@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Утсан дээрх хамгийн шинэ дуунууд эхэндээ.</string>
     <string name="facts_reading_date">Дуунуудын огноог уншиж байна…</string>
     <string name="facts_none_date">Дуунуудад утсан дээр мэдэгдэх огноо алга.</string>
+    <string name="theme_sunset">Нар жаргах</string>
+    <string name="theme_ocean">Далай</string>
+    <string name="theme_aurora">Туйлын туяа</string>
+    <string name="theme_ember">Цог</string>
+    <string name="d_theme">Зурагт зориулж шилжилттэй өнгөний загвар сонгоно уу. Тэмдэглэсэн товч нь одоо ашиглаж буй загвар.</string>
 </resources>

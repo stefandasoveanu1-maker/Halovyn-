@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">දුරකථනයේ නවතම ගීත මුලින්.</string>
     <string name="facts_reading_date">ගීතවල දින කියවමින්…</string>
     <string name="facts_none_date">ගීතවලට දුරකථනයේ දන්නා දිනයක් නැත.</string>
+    <string name="theme_sunset">හිරු බැසීම</string>
+    <string name="theme_ocean">සාගරය</string>
+    <string name="theme_aurora">අරෝරා</string>
+    <string name="theme_ember">ගිනි අඟුරු</string>
+    <string name="d_theme">චිත්‍රය සඳහා ශ්‍රේණිගත වර්ණ තේමාවක් තෝරන්න. සලකුණු කළ බොත්තම දැන් භාවිත වන තේමාවයි.</string>
 </resources>

@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Nuutste snitte op die foon eerste.</string>
     <string name="facts_reading_date">Lees tans die snitte se datums…</string>
     <string name="facts_none_date">Die snitte het geen bekende datum op die foon nie.</string>
+    <string name="theme_sunset">Sonsondergang</string>
+    <string name="theme_ocean">Oseaan</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Kole</string>
+    <string name="d_theme">Kies \'n kleurtema met \'n gradiënt vir die tekening. Die gemerkte knoppie is die tema wat nou gebruik word.</string>
 </resources>

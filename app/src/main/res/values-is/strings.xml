@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Nýjustu lögin í símanum fyrst.</string>
     <string name="facts_reading_date">Les dagsetningar laganna…</string>
     <string name="facts_none_date">Lögin hafa enga þekkta dagsetningu í símanum.</string>
+    <string name="theme_sunset">Sólsetur</string>
+    <string name="theme_ocean">Haf</string>
+    <string name="theme_aurora">Norðurljós</string>
+    <string name="theme_ember">Glóð</string>
+    <string name="d_theme">Veldu litaþema með litabreytingu fyrir teikninguna. Merkti hnappurinn er þemað sem er í notkun.</string>
 </resources>

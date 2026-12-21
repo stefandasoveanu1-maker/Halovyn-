@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">スマホで最も新しい曲から。</string>
     <string name="facts_reading_date">曲の日付を読み込んでいます…</string>
     <string name="facts_none_date">曲にスマホ上の日付がありません。</string>
+    <string name="theme_sunset">夕焼け</string>
+    <string name="theme_ocean">オーシャン</string>
+    <string name="theme_aurora">オーロラ</string>
+    <string name="theme_ember">残り火</string>
+    <string name="d_theme">描画のグラデーション配色を選びます。印の付いたボタンが現在のテーマです。</string>
 </resources>

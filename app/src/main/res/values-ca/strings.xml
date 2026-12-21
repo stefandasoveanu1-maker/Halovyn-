@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Primer les pistes més noves del telèfon.</string>
     <string name="facts_reading_date">S\'estan llegint les dates de les pistes…</string>
     <string name="facts_none_date">Les pistes no tenen cap data coneguda al telèfon.</string>
+    <string name="theme_sunset">Posta de sol</string>
+    <string name="theme_ocean">Oceà</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Brasa</string>
+    <string name="d_theme">Tria un tema de colors en degradat per al dibuix. El botó marcat és el tema que s\'utilitza ara.</string>
 </resources>

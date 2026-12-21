@@ -787,4 +787,9 @@
     <string name="d_menu_sort_date">Telefonoko pista berrienak lehenengo.</string>
     <string name="facts_reading_date">Pisten datak irakurtzen…</string>
     <string name="facts_none_date">Pistek ez dute data ezagunik telefonoan.</string>
+    <string name="theme_sunset">Ilunabarra</string>
+    <string name="theme_ocean">Ozeanoa</string>
+    <string name="theme_aurora">Aurora</string>
+    <string name="theme_ember">Txingarra</string>
+    <string name="d_theme">Aukeratu marrazkirako kolore-gai gradiente bat. Markatutako botoia orain erabiltzen den gaia da.</string>
 </resources>

@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
+import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
 
@@ -34,6 +35,22 @@ class WaveView : View {
     var mode: Int = 0
     var detail = 1
     var color = 0xFFD6D8E0.toInt()
+    // Tema în degrade (WaveTheme); 0 = culoarea simplă de mai sus.
+    var theme: Int = WaveTheme.NONE
+        set(value) {
+            var next: Int = WaveTheme.valid(value)
+            if (next != field) {
+                field = next
+                shader = null
+                invalidate()
+            }
+        }
+    // Degradeul se face o singură dată pentru mărimea, modul și tema curentă, nu la fiecare cadru
+    // (fără alocări în onDraw pe telefoanele lente pe 32 de biți și cu 1-2 GB RAM).
+    private var shader: Shader? = null
+    private var shaderW: Float = -1f
+    private var shaderH: Float = -1f
+    private var shaderMode: Int = -1
     var battery: Boolean = false
     var thick: Boolean = false
     var calm: Boolean = false
@@ -100,14 +117,46 @@ class WaveView : View {
         paint.setAlpha(255)
         canvas.drawRect(0f, 0f, w, h, paint)
         paint.setColor(color)
-        if (mode == 1) {
-            drawCircle(canvas, w, h)
-        } else if (mode == 2) {
-    drawRings(canvas, w, h)
-} else {
-    drawBars(canvas, w, h)
-}
+        paint.setShader(themeShader(w, h))
+        try {
+            if (mode == 1) {
+                drawCircle(canvas, w, h)
+            } else if (mode == 2) {
+                drawRings(canvas, w, h)
+            } else {
+                drawBars(canvas, w, h)
+            }
+        } finally {
+            paint.setShader(null)
+        }
         drawHint(canvas, w, h)
+    }
+    private fun themeShader(w: Float, h: Float): Shader? {
+        if (!WaveTheme.on(theme)) {
+            return null
+        }
+        var cached: Shader? = shader
+        if (cached != null && w == shaderW && h == shaderH && mode == shaderMode) {
+            return cached
+        }
+        var first: Int = WaveTheme.start(theme, color)
+        var last: Int = WaveTheme.end(theme, color)
+        var cx: Float = w / 2f
+        var cy: Float = h * 0.48f
+        var made: Shader
+        if (mode == 1) {
+            // Cercul: degradeul face înconjurul și se întoarce la prima culoare, fără tăietură.
+            made = android.graphics.SweepGradient(cx, cy, intArrayOf(first, last, first), null)
+        } else if (mode == 2) {
+            made = android.graphics.RadialGradient(cx, cy, Math.max(1f, Math.min(w, h) * 0.55f), first, last, Shader.TileMode.CLAMP)
+        } else {
+            made = android.graphics.LinearGradient(0f, 0f, w, 0f, first, last, Shader.TileMode.CLAMP)
+        }
+        shader = made
+        shaderW = w
+        shaderH = h
+        shaderMode = mode
+        return made
     }
     // Indiciul se rupe pe rânduri doar când se schimbă textul, mărimea zonei sau fontul
     // din sistem, nu la fiecare cadru (fără alocări în onDraw pe telefoanele slabe).
@@ -167,7 +216,7 @@ class WaveView : View {
         paint.setColor(0xCC050506.toInt())
         rect.set(w * 0.5f - hintWidest * 0.5f - pad, top - pad * 0.6f, w * 0.5f + hintWidest * 0.5f + pad, top + lineH * (lines.size).toFloat() + pad * 0.5f)
         canvas.drawRoundRect(rect, 6f * dp, 6f * dp, paint)
-        paint.setColor(color)
+        paint.setColor(WaveTheme.start(theme, color))
         paint.setAlpha(230)
         var y: Float = top + hintSize
         for (i in 0 until lines.size) {

@@ -5594,7 +5594,8 @@ open class MainActivity : Activity() {
         }
     }
     // „Anulează ordonarea” apare (în Coadă și în Setări > Listă) doar cât ultima sortare, inversare,
-    // amestecare sau mutare sus se mai poate anula; se stinge singur după orice altă schimbare a Listei.
+    // amestecare sau mutare sus se mai poate anula (până la 5 pași la rând, vezi OrderSteps);
+    // se stinge singur după orice altă schimbare a Listei.
     private fun paintUndoOrder() {
         var open: Boolean = player != null && player!!.canUndoOrder()
         for (id in intArrayOf(R.id.undo_order, R.id.undo_order_set)) {

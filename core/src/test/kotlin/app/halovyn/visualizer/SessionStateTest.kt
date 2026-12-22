@@ -462,6 +462,7 @@ object SessionStateTest {
         PlaylistAddTest.main(args)
         PlaylistTrimTest.main(args)
         OrderUndoTest.main(args)
+        OrderStepsTest.main(args)
         PlayTallyTest.main(args)
         TrackFactsTest.main(args)
         System.out.println("sesiune ok")

@@ -796,4 +796,13 @@
     <string name="d_fade_pause">താൽക്കാലികമായി നിർത്തുമ്പോൾ സംഗീതം പതിയെ കുറയുകയും തുടരുമ്പോൾ പതിയെ കൂടുകയും ചെയ്യുന്നു. ഹെഡ്‌ഫോൺ ഊരുന്നതും കോളുകളും ഉടൻ നിർത്തും.</string>
     <string name="fade_off">ഓഫ്</string>
     <string name="fade_one">1 സെക്കൻഡ്</string>
+    <string name="track_about">ഈ ട്രാക്കിനെക്കുറിച്ച്</string>
+    <string name="track_about_none">ഇപ്പോൾ ട്രാക്കൊന്നും പ്ലേ ചെയ്യുന്നില്ല.</string>
+    <string name="track_about_unknown">ഫയലിന്റെ വിവരങ്ങൾ വായിക്കാനായില്ല.</string>
+    <string name="track_about_rate">സാമ്പിൾ നിരക്ക്</string>
+    <string name="track_about_bits">ബിറ്റുകൾ</string>
+    <string name="track_about_channels">ചാനലുകൾ</string>
+    <string name="track_about_bitrate">ബിറ്റ്റേറ്റ്</string>
+    <string name="track_about_size">വലുപ്പം</string>
+    <string name="track_about_place">സ്ഥാനം</string>
 </resources>

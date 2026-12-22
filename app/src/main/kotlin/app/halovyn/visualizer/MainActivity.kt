@@ -1513,6 +1513,66 @@ open class MainActivity : Activity() {
         } catch (ignored: RuntimeException) {
         }
     }
+    // „Despre piesă” (Setări, din codul 106): formatul, frecvența, biții, canalele, debitul, durata,
+    // mărimea și locul fișierului piesei care cântă. Adresa și numele vin din memoria serviciului; fișierul
+    // și furnizorul se citesc pe un fir de fundal (fără disc pe firul principal, nici pe telefoanele lente
+    // pe 32 de biți cu 1-2 GB RAM, nici pe cardul SD sau Google Drive), iar dialogul apare doar dacă
+    // ecranul încă trăiește. Rândurile pe care fișierul nu le spune nu se arată.
+    private fun showTrackAbout() {
+        try {
+            var service: PlaybackService? = player
+            var uri: android.net.Uri? = if (service == null) null else service.nowTrack()
+            if (service == null || uri == null) {
+                Toast.makeText(this, R.string.track_about_none, Toast.LENGTH_SHORT).show()
+                return
+            }
+            val app: Context = getApplicationContext()
+            val track: android.net.Uri = uri
+            val shown: String = service.nowName()
+            // Referință slabă: un furnizor lent (Google Drive, card SD) nu ține ecranul în memorie după închidere.
+            val screen: java.lang.ref.WeakReference<MainActivity> = java.lang.ref.WeakReference<MainActivity>(this)
+            FireStart.spawn("halovyn-despre-piesa", Runnable {
+                val facts: TrackAboutRead = TrackAboutRead.read(app, track, shown)
+                val alive: MainActivity = screen.get() ?: return@Runnable
+                alive.ui.post({
+                    val now: MainActivity? = screen.get()
+                    if (now != null && !now.isFinishing() && !now.isDestroyed()) {
+                        now.trackAboutDialog(facts)
+                    }
+                })
+            })
+        } catch (ignored: Throwable) {
+        }
+    }
+    private fun trackAboutDialog(facts: TrackAboutRead) {
+        try {
+            var locale: Locale = getResources().getConfiguration().getLocales().get(0) ?: Locale.getDefault()
+            var text: StringBuilder = StringBuilder()
+            var line = { label: Int, value: String ->
+                if (!value.isEmpty()) {
+                    if (text.length > 0) {
+                        text.append("\n")
+                    }
+                    text.append(getString(label)).append(": ").append(value)
+                }
+            }
+            line(R.string.cat_kind, TrackAbout.format(facts.ext, facts.mime))
+            var khz: String = TrackAbout.khz(facts.rate, locale)
+            line(R.string.track_about_rate, if (khz.isEmpty()) "" else khz + " kHz")
+            var bits: Int = TrackAbout.bits(facts.bits)
+            line(R.string.track_about_bits, if (bits > 0) bits.toString() else "")
+            var channels: Int = TrackAbout.channels(facts.channels)
+            line(R.string.track_about_channels, if (channels > 0) channels.toString() else "")
+            var kbps: Int = TrackAbout.kbps(facts.bitrate)
+            line(R.string.track_about_bitrate, if (kbps > 0) kbps.toString() + " kbps" else "")
+            line(R.string.sort_duration, if (facts.durationMs >= 1000L && facts.durationMs < Int.MAX_VALUE) clock(facts.durationMs.toInt()) else "")
+            line(R.string.track_about_size, if (facts.size > 0L) android.text.format.Formatter.formatShortFileSize(this, facts.size) else "")
+            line(R.string.track_about_place, if (!facts.folder.isEmpty()) facts.folder else facts.source)
+            var title: String = if (facts.name.isEmpty()) getString(R.string.track_untitled) else facts.name
+            showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(title).setMessage(if (text.length == 0) getString(R.string.track_about_unknown) else text.toString()).setPositiveButton(R.string.close, null))
+        } catch (ignored: RuntimeException) {
+        }
+    }
     // Golirea cere o confirmare (o atingere greșită nu șterge lista); totalul redărilor și minutele rămân.
     private fun askClearTopPlays() {
         try {
@@ -2025,6 +2085,7 @@ open class MainActivity : Activity() {
         tap(R.id.language, { v -> chooseLanguage() })
         tap(R.id.keys_help, { v -> showKeys() })
         tap(R.id.top_plays, { v -> showTopPlays() })
+        tap(R.id.track_about, { v -> showTrackAbout() })
         tap(R.id.back10, { v -> 
     if (player != null) {
         player!!.nudge(-jumpMs())

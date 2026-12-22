@@ -796,4 +796,13 @@
     <string name="d_fade_pause">A música diminui aos poucos ao pausar e volta aos poucos ao retomar. Desconectar os fones e as chamadas ainda param na hora.</string>
     <string name="fade_off">Desativado</string>
     <string name="fade_one">1 segundo</string>
+    <string name="track_about">Sobre a faixa</string>
+    <string name="track_about_none">Nenhuma faixa está tocando agora.</string>
+    <string name="track_about_unknown">Não foi possível ler os dados do arquivo.</string>
+    <string name="track_about_rate">Frequência</string>
+    <string name="track_about_bits">Bits</string>
+    <string name="track_about_channels">Canais</string>
+    <string name="track_about_bitrate">Taxa de bits</string>
+    <string name="track_about_size">Tamanho</string>
+    <string name="track_about_place">Local</string>
 </resources>

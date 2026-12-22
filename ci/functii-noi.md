@@ -24,9 +24,9 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [statistici] Pasul 3 (codul 102): minutele ascultate pe fiecare piesă în „Cele mai ascultate” — coloana a patra din files/plays-top.txt (PlayTally.addSeconds), strânse în memorie de serviciu și scrise pe saveWork la schimbarea piesei, la pauză, la oprire sau la 2 minute.
 - [redare] Codul 105: „Stingere lină la pauză și la reluare” în Setări > Ritm (PauseFade în :core, setarea pauseFade: 0, 1000 sau 2000 ms), aplicată prin fadeGain în ears() pentru toate motoarele.
 - [vizualizator] Codul 104: temele în degrade Apus, Ocean, Aurora și Jar în rândul „Culoare” (WaveTheme în :core, setarea waveTheme), cu previzualizarea pe buton și desenul schimbat pe loc.
+- [piesă] Codul 106: „Despre piesă” în Setări (TrackAbout în :core, TrackAboutRead în aplicație) — format, frecvență, biți, canale, debit, durată, mărime și dosarul piesei curente, citite pe fir de fundal.
 
 ## De făcut
-- [piesă] Ecran „Despre piesă”: format, frecvență, biți, mărime, locul fișierului.
 - [playlisturi] Import .m3u și ca playlist salvat (cu numele fișierului), nu doar în coadă.
 - [Listă] Anulare în mai mulți pași pentru Listă (ultimele 3–5 schimbări: ștergeri, mutări, ordonări), ținute doar în memorie.
 - [playlisturi] Exportul tuturor playlisturilor salvate odată, într-un dosar ales (câte un .m3u pentru fiecare).
@@ -52,3 +52,5 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [vizualizator] Tema „După copertă”: degradeul luat din culorile copertei piesei, calculat în fundal, din bitmap-ul deja micșorat.
 - [redare] Stingerea lină și la „Înainte”/„Înapoi” apăsate de om (o scurtă stingere a piesei vechi înainte de saltul la cea nouă), cu aceeași setare.
 - [redare] Aprinderea lină și după un apel sau după ce altă aplicație a luat sunetul pentru scurt timp (reluarea automată), opțional.
+- [piesă] „Despre piesă” și din meniul unei piese din Coadă (nu doar pentru piesa care cântă).
+- [piesă] Copierea datelor din „Despre piesă” cu un buton „Copiază”, pentru a le trimite cuiva.

@@ -1092,6 +1092,12 @@
                     android:layout_height="wrap_content"
                     android:text="@string/top_plays" />
 
+                <Button
+                    android:id="@+id/track_about"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/track_about" />
+
                 <TextView
                     android:id="@+id/memory"
                     android:layout_width="match_parent"

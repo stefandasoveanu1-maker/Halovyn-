@@ -796,4 +796,13 @@
     <string name="d_fade_pause">De muziek faadt uit bij pauzeren en geleidelijk in bij hervatten. Koptelefoon loskoppelen en oproepen stoppen haar nog steeds meteen.</string>
     <string name="fade_off">Uit</string>
     <string name="fade_one">1 seconde</string>
+    <string name="track_about">Over dit nummer</string>
+    <string name="track_about_none">Er wordt nu geen nummer afgespeeld.</string>
+    <string name="track_about_unknown">De bestandsgegevens konden niet worden gelezen.</string>
+    <string name="track_about_rate">Samplefrequentie</string>
+    <string name="track_about_bits">Bits</string>
+    <string name="track_about_channels">Kanalen</string>
+    <string name="track_about_bitrate">Bitsnelheid</string>
+    <string name="track_about_size">Grootte</string>
+    <string name="track_about_place">Locatie</string>
 </resources>

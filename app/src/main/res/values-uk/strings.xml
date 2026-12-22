@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Музика плавно стихає під час паузи й плавно наростає під час відновлення. Від\'єднання навушників і дзвінки, як і раніше, зупиняють її одразу.</string>
     <string name="fade_off">Вимк.</string>
     <string name="fade_one">1 секунда</string>
+    <string name="track_about">Про трек</string>
+    <string name="track_about_none">Зараз нічого не відтворюється.</string>
+    <string name="track_about_unknown">Не вдалося прочитати дані файлу.</string>
+    <string name="track_about_rate">Частота</string>
+    <string name="track_about_bits">Біти</string>
+    <string name="track_about_channels">Канали</string>
+    <string name="track_about_bitrate">Бітрейт</string>
+    <string name="track_about_size">Розмір</string>
+    <string name="track_about_place">Розташування</string>
 </resources>

@@ -796,4 +796,13 @@
     <string name="d_fade_pause">పాజ్ చేసినప్పుడు సంగీతం నెమ్మదిగా తగ్గుతుంది, కొనసాగించినప్పుడు నెమ్మదిగా పెరుగుతుంది. హెడ్‌ఫోన్‌లు తీసివేయడం మరియు కాల్‌లు దాన్ని వెంటనే ఆపుతాయి.</string>
     <string name="fade_off">ఆఫ్</string>
     <string name="fade_one">1 సెకను</string>
+    <string name="track_about">ఈ ట్రాక్ గురించి</string>
+    <string name="track_about_none">ఇప్పుడు ఏ ట్రాక్ ప్లే కావడం లేదు.</string>
+    <string name="track_about_unknown">ఫైల్ వివరాలను చదవడం సాధ్యపడలేదు.</string>
+    <string name="track_about_rate">శాంపిల్ రేట్</string>
+    <string name="track_about_bits">బిట్‌లు</string>
+    <string name="track_about_channels">ఛానెల్‌లు</string>
+    <string name="track_about_bitrate">బిట్‌రేట్</string>
+    <string name="track_about_size">పరిమాణం</string>
+    <string name="track_about_place">స్థానం</string>
 </resources>

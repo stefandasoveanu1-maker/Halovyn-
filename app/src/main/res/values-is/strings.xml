@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Tónlistin dofnar smám saman við hlé og hækkar smám saman þegar haldið er áfram. Að taka heyrnartól úr sambandi og símtöl stöðva hana samt strax.</string>
     <string name="fade_off">Slökkt</string>
     <string name="fade_one">1 sekúnda</string>
+    <string name="track_about">Um lagið</string>
+    <string name="track_about_none">Ekkert lag er í spilun núna.</string>
+    <string name="track_about_unknown">Ekki tókst að lesa upplýsingar skrárinnar.</string>
+    <string name="track_about_rate">Sýnatökutíðni</string>
+    <string name="track_about_bits">Bitar</string>
+    <string name="track_about_channels">Rásir</string>
+    <string name="track_about_bitrate">Bitahraði</string>
+    <string name="track_about_size">Stærð</string>
+    <string name="track_about_place">Staðsetning</string>
 </resources>

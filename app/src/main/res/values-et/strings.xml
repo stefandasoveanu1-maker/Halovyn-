@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Muusika vaibub pausi korral järk-järgult ja tõuseb jätkamisel järk-järgult. Kõrvaklappide eemaldamine ja kõned peatavad selle kohe.</string>
     <string name="fade_off">Väljas</string>
     <string name="fade_one">1 sekund</string>
+    <string name="track_about">Loo teave</string>
+    <string name="track_about_none">Praegu ei mängi ükski lugu.</string>
+    <string name="track_about_unknown">Faili andmeid ei õnnestunud lugeda.</string>
+    <string name="track_about_rate">Diskreetimissagedus</string>
+    <string name="track_about_bits">Bitid</string>
+    <string name="track_about_channels">Kanalid</string>
+    <string name="track_about_bitrate">Bitikiirus</string>
+    <string name="track_about_size">Suurus</string>
+    <string name="track_about_place">Asukoht</string>
 </resources>

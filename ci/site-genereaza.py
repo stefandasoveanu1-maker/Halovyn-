@@ -15,7 +15,7 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-ACTUALIZAT = "2026-12-21"
+ACTUALIZAT = "2026-12-22"
 
 # Paginile: cheie -> (cale ro, cale en)
 CAI = {
@@ -116,6 +116,7 @@ FUNCTII = {
             "Notificare și controale pe ecranul de blocare, căști cu fir și Bluetooth; pauză când scoți căștile.",
             "Widget pe ecranul de pornire: piesa curentă, Înapoi, Redare/Pauză și Înainte.",
             "Placă rapidă în panoul de notificări (Android 7.0+): Redare/Pauză fără să deschizi aplicația, cu piesa curentă sub nume.",
+            "„Despre piesă” în Setări: formatul, frecvența, biții, canalele, debitul, durata, mărimea și dosarul piesei care cântă.",
         ]),
         ("vizualizator", "Vizualizator", [
             "Bare și spectru care urmăresc muzica în timp real.",
@@ -165,6 +166,7 @@ FUNCTII = {
             "Notification and lock screen controls, wired and Bluetooth headphones; pause when headphones are unplugged.",
             "Home screen widget: the current track, Back, Play/Pause and Next.",
             "Quick Settings tile (Android 7.0+): Play/Pause without opening the app, with the current track under its name.",
+            "“About this track” in Settings: the format, sample rate, bits, channels, bitrate, length, size and folder of the playing track.",
         ]),
         ("vizualizator", "Visualizer", [
             "Bars and spectrum that follow the music in real time.",
@@ -307,6 +309,8 @@ NOUTATI = {
             "Fiecare buton arată chiar degradeul temei, iar desenul de deasupra se schimbă pe loc; o culoare simplă aleasă după aceea întoarce desenul la o singură culoare.",
         ]),
         ("redare", "Redare", [
+            "„Despre piesă” în Setări, sub „Cele mai ascultate”: vezi formatul piesei care cântă (FLAC, MP3, DSF…), frecvența în kHz, biții, canalele, debitul în kbps, durata, mărimea fișierului și dosarul în care stă.",
+            "Datele se citesc din fișier, doar pe telefon; ce fișierul nu spune nu se arată. Pentru piesele din Google Drive sau din alte aplicații apare numele aplicației de unde vin.",
             "„Stingere lină la pauză și la reluare” în Setări > Ritm: alege „1 secundă” sau „2 secunde”, iar muzica scade treptat când pui pauză și crește treptat când o reiei; „Fără” păstrează pauza pe loc.",
             "Scoaterea căștilor, apelurile și temporizatorul opresc muzica imediat, ca înainte; o a doua apăsare cât muzica se stinge o readuce lin.",
             "Placă rapidă Halovyn în panoul de notificări: trage panoul în jos, apasă pe creion și adaug-o; o atingere pornește sau pune pe pauză muzica, iar sub nume apare piesa curentă.",
@@ -325,6 +329,8 @@ NOUTATI = {
             "Each button shows the theme's gradient, and the drawing above changes right away; choosing a plain color afterwards brings back a single color.",
         ]),
         ("redare", "Playback", [
+            "“About this track” in Settings, under “Most played”: see the playing track's format (FLAC, MP3, DSF…), sample rate in kHz, bits, channels, bitrate in kbps, length, file size and the folder it is in.",
+            "The details are read from the file, only on the phone; anything the file does not say is left out. For tracks from Google Drive or other apps, the name of that app is shown.",
             "“Fade on pause and resume” in Settings > Pace: choose “1 second” or “2 seconds”, and the music fades out when you pause and fades back in when you resume; “Off” keeps the instant pause.",
             "Unplugging headphones, calls and the sleep timer still stop the music at once; a second tap while it fades brings it back smoothly.",
             "Halovyn Quick Settings tile: pull down the panel, tap the pencil and add it; one tap plays or pauses the music, and the current track shows under its name.",

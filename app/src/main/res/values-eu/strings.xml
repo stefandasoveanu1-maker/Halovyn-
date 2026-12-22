@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Musika pixkanaka itzaltzen da pausatzean eta pixkanaka itzultzen da jarraitzean. Entzungailuak deskonektatzeak eta deiek berehala gelditzen dute.</string>
     <string name="fade_off">Desaktibatuta</string>
     <string name="fade_one">Segundo 1</string>
+    <string name="track_about">Pistari buruz</string>
+    <string name="track_about_none">Ez da pistarik erreproduzitzen ari orain.</string>
+    <string name="track_about_unknown">Ezin izan dira fitxategiaren datuak irakurri.</string>
+    <string name="track_about_rate">Lagin-maiztasuna</string>
+    <string name="track_about_bits">Bitak</string>
+    <string name="track_about_channels">Kanalak</string>
+    <string name="track_about_bitrate">Bit-tasa</string>
+    <string name="track_about_size">Tamaina</string>
+    <string name="track_about_place">Kokapena</string>
 </resources>

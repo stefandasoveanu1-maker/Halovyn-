@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Céimníonn an ceol síos nuair a chuireann tú ar sos é agus suas arís nuair a atosaíonn tú é. Stopann bain na gcluasán agus glaonna é láithreach fós.</string>
     <string name="fade_off">As</string>
     <string name="fade_one">1 soicind</string>
+    <string name="track_about">Faoin rian seo</string>
+    <string name="track_about_none">Níl aon rian á sheinm anois.</string>
+    <string name="track_about_unknown">Níorbh fhéidir sonraí an chomhaid a léamh.</string>
+    <string name="track_about_rate">Ráta samplála</string>
+    <string name="track_about_bits">Giotáin</string>
+    <string name="track_about_channels">Cainéil</string>
+    <string name="track_about_bitrate">Ráta giotán</string>
+    <string name="track_about_size">Méid</string>
+    <string name="track_about_place">Suíomh</string>
 </resources>

@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Glasba se ob premoru postopno utiša in ob nadaljevanju postopno okrepi. Odklop slušalk in klici jo še vedno takoj ustavijo.</string>
     <string name="fade_off">Izklopljeno</string>
     <string name="fade_one">1 sekunda</string>
+    <string name="track_about">O skladbi</string>
+    <string name="track_about_none">Trenutno se ne predvaja nobena skladba.</string>
+    <string name="track_about_unknown">Podatkov o datoteki ni bilo mogoče prebrati.</string>
+    <string name="track_about_rate">Frekvenca vzorčenja</string>
+    <string name="track_about_bits">Biti</string>
+    <string name="track_about_channels">Kanali</string>
+    <string name="track_about_bitrate">Bitna hitrost</string>
+    <string name="track_about_size">Velikost</string>
+    <string name="track_about_place">Mesto</string>
 </resources>

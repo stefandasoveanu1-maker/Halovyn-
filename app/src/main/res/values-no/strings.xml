@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Musikken tones gradvis ut når du setter på pause, og gradvis inn når du fortsetter. Frakobling av hodetelefoner og anrop stopper den fortsatt umiddelbart.</string>
     <string name="fade_off">Av</string>
     <string name="fade_one">1 sekund</string>
+    <string name="track_about">Om sporet</string>
+    <string name="track_about_none">Ingen spor spilles nå.</string>
+    <string name="track_about_unknown">Kunne ikke lese filopplysningene.</string>
+    <string name="track_about_rate">Samplingsfrekvens</string>
+    <string name="track_about_bits">Biter</string>
+    <string name="track_about_channels">Kanaler</string>
+    <string name="track_about_bitrate">Bithastighet</string>
+    <string name="track_about_size">Størrelse</string>
+    <string name="track_about_place">Plassering</string>
 </resources>

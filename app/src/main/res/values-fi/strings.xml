@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Musiikki hiljenee vähitellen tauolla ja voimistuu vähitellen jatkettaessa. Kuulokkeiden irrotus ja puhelut pysäyttävät sen yhä heti.</string>
     <string name="fade_off">Pois</string>
     <string name="fade_one">1 sekunti</string>
+    <string name="track_about">Tietoja kappaleesta</string>
+    <string name="track_about_none">Mitään kappaletta ei soiteta nyt.</string>
+    <string name="track_about_unknown">Tiedoston tietoja ei voitu lukea.</string>
+    <string name="track_about_rate">Näytteenottotaajuus</string>
+    <string name="track_about_bits">Bitit</string>
+    <string name="track_about_channels">Kanavat</string>
+    <string name="track_about_bitrate">Bittinopeus</string>
+    <string name="track_about_size">Koko</string>
+    <string name="track_about_place">Sijainti</string>
 </resources>

@@ -796,4 +796,13 @@
     <string name="d_fade_pause">המוזיקה נחלשת בהדרגה בהשהיה ומתחזקת בהדרגה בהמשך. ניתוק אוזניות ושיחות עדיין עוצרים אותה מיד.</string>
     <string name="fade_off">כבוי</string>
     <string name="fade_one">שנייה אחת</string>
+    <string name="track_about">על הרצועה</string>
+    <string name="track_about_none">אין רצועה שמתנגנת כרגע.</string>
+    <string name="track_about_unknown">לא ניתן לקרוא את פרטי הקובץ.</string>
+    <string name="track_about_rate">קצב דגימה</string>
+    <string name="track_about_bits">ביטים</string>
+    <string name="track_about_channels">ערוצים</string>
+    <string name="track_about_bitrate">קצב סיביות</string>
+    <string name="track_about_size">גודל</string>
+    <string name="track_about_place">מיקום</string>
 </resources>

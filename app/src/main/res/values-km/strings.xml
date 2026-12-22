@@ -796,4 +796,13 @@
     <string name="d_fade_pause">តន្ត្រីស្រកសំឡេងបន្តិចម្តងៗពេលអ្នកផ្អាក ហើយឡើងវិញបន្តិចម្តងៗពេលអ្នកបន្ត។ ការដកកាស និងការហៅទូរសព្ទនៅតែបញ្ឈប់វាភ្លាមៗ។</string>
     <string name="fade_off">បិទ</string>
     <string name="fade_one">1 វិនាទី</string>
+    <string name="track_about">អំពីបទនេះ</string>
+    <string name="track_about_none">មិនមានបទកំពុងចាក់ទេឥឡូវនេះ។</string>
+    <string name="track_about_unknown">មិនអាចអានព័ត៌មានឯកសារបានទេ។</string>
+    <string name="track_about_rate">អត្រាគំរូ</string>
+    <string name="track_about_bits">ប៊ីត</string>
+    <string name="track_about_channels">ឆានែល</string>
+    <string name="track_about_bitrate">អត្រាប៊ីត</string>
+    <string name="track_about_size">ទំហំ</string>
+    <string name="track_about_place">ទីតាំង</string>
 </resources>

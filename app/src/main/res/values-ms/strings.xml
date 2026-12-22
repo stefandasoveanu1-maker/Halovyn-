@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Muzik pudar perlahan apabila dijeda dan naik perlahan apabila disambung. Mencabut fon kepala dan panggilan masih menghentikannya serta-merta.</string>
     <string name="fade_off">Mati</string>
     <string name="fade_one">1 saat</string>
+    <string name="track_about">Tentang lagu ini</string>
+    <string name="track_about_none">Tiada lagu dimainkan sekarang.</string>
+    <string name="track_about_unknown">Butiran fail tidak dapat dibaca.</string>
+    <string name="track_about_rate">Kadar sampel</string>
+    <string name="track_about_bits">Bit</string>
+    <string name="track_about_channels">Saluran</string>
+    <string name="track_about_bitrate">Kadar bit</string>
+    <string name="track_about_size">Saiz</string>
+    <string name="track_about_place">Lokasi</string>
 </resources>

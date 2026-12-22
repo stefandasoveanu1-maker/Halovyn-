@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Hudba se při pozastavení postupně ztiší a při obnovení postupně zesílí. Odpojení sluchátek a hovory ji zastaví okamžitě.</string>
     <string name="fade_off">Vypnuto</string>
     <string name="fade_one">1 sekunda</string>
+    <string name="track_about">O skladbě</string>
+    <string name="track_about_none">Právě nehraje žádná skladba.</string>
+    <string name="track_about_unknown">Údaje o souboru se nepodařilo načíst.</string>
+    <string name="track_about_rate">Vzorkovací frekvence</string>
+    <string name="track_about_bits">Bity</string>
+    <string name="track_about_channels">Kanály</string>
+    <string name="track_about_bitrate">Datový tok</string>
+    <string name="track_about_size">Velikost</string>
+    <string name="track_about_place">Umístění</string>
 </resources>

@@ -796,4 +796,13 @@
     <string name="d_fade_pause">一時停止すると音楽が徐々に小さくなり、再開すると徐々に大きくなります。ヘッドホンを抜いたときや通話時はすぐに止まります。</string>
     <string name="fade_off">オフ</string>
     <string name="fade_one">1 秒</string>
+    <string name="track_about">この曲について</string>
+    <string name="track_about_none">現在再生中の曲はありません。</string>
+    <string name="track_about_unknown">ファイルの詳細を読み取れませんでした。</string>
+    <string name="track_about_rate">サンプリングレート</string>
+    <string name="track_about_bits">ビット</string>
+    <string name="track_about_channels">チャンネル</string>
+    <string name="track_about_bitrate">ビットレート</string>
+    <string name="track_about_size">サイズ</string>
+    <string name="track_about_place">場所</string>
 </resources>

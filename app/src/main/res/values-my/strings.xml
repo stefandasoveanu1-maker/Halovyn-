@@ -796,4 +796,13 @@
     <string name="d_fade_pause">ခဏရပ်လျှင် တေးဂီတသည် တဖြည်းဖြည်းလျော့သွားပြီး ပြန်ဖွင့်လျှင် တဖြည်းဖြည်းကျယ်လာသည်။ နားကြပ်ဖြုတ်ခြင်းနှင့် ဖုန်းခေါ်ဆိုမှုများက ချက်ချင်းရပ်စေဆဲဖြစ်သည်။</string>
     <string name="fade_off">ပိတ်</string>
     <string name="fade_one">၁ စက္ကန့်</string>
+    <string name="track_about">ဤသီချင်းအကြောင်း</string>
+    <string name="track_about_none">ယခု မည်သည့်သီချင်းမျှ ဖွင့်မထားပါ။</string>
+    <string name="track_about_unknown">ဖိုင်အသေးစိတ်ကို ဖတ်၍မရပါ။</string>
+    <string name="track_about_rate">နမူနာနှုန်း</string>
+    <string name="track_about_bits">ဘစ်</string>
+    <string name="track_about_channels">ချန်နယ်</string>
+    <string name="track_about_bitrate">ဘစ်နှုန်း</string>
+    <string name="track_about_size">အရွယ်အစား</string>
+    <string name="track_about_place">တည်နေရာ</string>
 </resources>

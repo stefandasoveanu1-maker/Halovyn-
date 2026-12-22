@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Musik memudar perlahan saat dijeda dan naik perlahan saat dilanjutkan. Mencabut headphone dan panggilan tetap menghentikannya seketika.</string>
     <string name="fade_off">Mati</string>
     <string name="fade_one">1 detik</string>
+    <string name="track_about">Tentang lagu ini</string>
+    <string name="track_about_none">Tidak ada lagu yang diputar saat ini.</string>
+    <string name="track_about_unknown">Detail file tidak dapat dibaca.</string>
+    <string name="track_about_rate">Laju sampel</string>
+    <string name="track_about_bits">Bit</string>
+    <string name="track_about_channels">Saluran</string>
+    <string name="track_about_bitrate">Laju bit</string>
+    <string name="track_about_size">Ukuran</string>
+    <string name="track_about_place">Lokasi</string>
 </resources>

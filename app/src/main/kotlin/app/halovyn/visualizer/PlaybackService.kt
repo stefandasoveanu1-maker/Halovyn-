@@ -960,6 +960,19 @@ class PlaybackService : Service() {
         }
         return name
     }
+    // „Despre piesă” (din codul 106): adresa și numele piesei curente, din memorie, fără disc.
+    fun nowTrack(): android.net.Uri? {
+        if (this.index < 0 || this.index >= this.tracks.size) {
+            return null
+        }
+        return this.tracks.get(this.index)
+    }
+    fun nowName(): String {
+        if (this.index < 0 || this.index >= this.names.size) {
+            return ""
+        }
+        return this.names.get(this.index)
+    }
     fun fileEnd(): String {
         var fromName: String = NameEnd.ext(this.title())
         if (!fromName.isEmpty()) {

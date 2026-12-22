@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Umculo uyafiphala kancane lapho umisa futhi ukhule kancane lapho uqhubeka. Ukukhipha ama-headphone namakholi kusawumisa ngokushesha.</string>
     <string name="fade_off">Valiwe</string>
     <string name="fade_one">Isekhondi elingu-1</string>
+    <string name="track_about">Mayelana nale ngoma</string>
+    <string name="track_about_none">Ayikho ingoma edlalayo manje.</string>
+    <string name="track_about_unknown">Ayikwazanga ukufunda imininingwane yefayela.</string>
+    <string name="track_about_rate">Izinga lesampula</string>
+    <string name="track_about_bits">Amabhithi</string>
+    <string name="track_about_channels">Iziteshi</string>
+    <string name="track_about_bitrate">Izinga lebhithi</string>
+    <string name="track_about_size">Usayizi</string>
+    <string name="track_about_place">Indawo</string>
 </resources>

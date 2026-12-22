@@ -796,4 +796,13 @@
     <string name="d_fade_pause">বিরতি দিলে গান ধীরে কমে যায় এবং আবার চালু করলে ধীরে বাড়ে। হেডফোন খুলে ফেললে বা কল এলে সঙ্গে সঙ্গে থেমে যায়।</string>
     <string name="fade_off">বন্ধ</string>
     <string name="fade_one">১ সেকেন্ড</string>
+    <string name="track_about">এই ট্র্যাক সম্পর্কে</string>
+    <string name="track_about_none">এখন কোনো ট্র্যাক চলছে না।</string>
+    <string name="track_about_unknown">ফাইলের বিবরণ পড়া যায়নি।</string>
+    <string name="track_about_rate">স্যাম্পল রেট</string>
+    <string name="track_about_bits">বিট</string>
+    <string name="track_about_channels">চ্যানেল</string>
+    <string name="track_about_bitrate">বিটরেট</string>
+    <string name="track_about_size">আকার</string>
+    <string name="track_about_place">অবস্থান</string>
 </resources>

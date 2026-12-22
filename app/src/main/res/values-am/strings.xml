@@ -796,4 +796,13 @@
     <string name="d_fade_pause">ሲያቆሙ ሙዚቃው ቀስ ብሎ ይደበዝዛል፣ ሲቀጥሉ ቀስ ብሎ ይመለሳል። የጆሮ ማዳመጫ መንቀል እና ጥሪዎች ወዲያውኑ ያቆሙታል።</string>
     <string name="fade_off">ጠፍቷል</string>
     <string name="fade_one">1 ሰከንድ</string>
+    <string name="track_about">ስለዚህ ትራክ</string>
+    <string name="track_about_none">አሁን ምንም ትራክ እየተጫወተ አይደለም።</string>
+    <string name="track_about_unknown">የፋይሉን ዝርዝሮች ማንበብ አልተቻለም።</string>
+    <string name="track_about_rate">የናሙና መጠን</string>
+    <string name="track_about_bits">ቢቶች</string>
+    <string name="track_about_channels">ቻናሎች</string>
+    <string name="track_about_bitrate">የቢት መጠን</string>
+    <string name="track_about_size">መጠን</string>
+    <string name="track_about_place">አካባቢ</string>
 </resources>

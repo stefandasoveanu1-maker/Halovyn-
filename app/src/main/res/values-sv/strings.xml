@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Musiken tonas ut när du pausar och tonas in igen när du fortsätter. Urkoppling av hörlurar och samtal stoppar den fortfarande direkt.</string>
     <string name="fade_off">Av</string>
     <string name="fade_one">1 sekund</string>
+    <string name="track_about">Om spåret</string>
+    <string name="track_about_none">Inget spår spelas just nu.</string>
+    <string name="track_about_unknown">Det gick inte att läsa filens uppgifter.</string>
+    <string name="track_about_rate">Samplingsfrekvens</string>
+    <string name="track_about_bits">Bitar</string>
+    <string name="track_about_channels">Kanaler</string>
+    <string name="track_about_bitrate">Bithastighet</string>
+    <string name="track_about_size">Storlek</string>
+    <string name="track_about_place">Plats</string>
 </resources>

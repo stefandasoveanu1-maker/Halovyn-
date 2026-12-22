@@ -796,4 +796,13 @@
     <string name="d_fade_pause">일시정지하면 음악이 서서히 작아지고 재개하면 서서히 커집니다. 헤드폰을 뽑거나 전화가 오면 바로 멈춥니다.</string>
     <string name="fade_off">끄기</string>
     <string name="fade_one">1초</string>
+    <string name="track_about">이 곡 정보</string>
+    <string name="track_about_none">지금 재생 중인 곡이 없습니다.</string>
+    <string name="track_about_unknown">파일 정보를 읽을 수 없습니다.</string>
+    <string name="track_about_rate">샘플링 레이트</string>
+    <string name="track_about_bits">비트</string>
+    <string name="track_about_channels">채널</string>
+    <string name="track_about_bitrate">비트레이트</string>
+    <string name="track_about_size">크기</string>
+    <string name="track_about_place">위치</string>
 </resources>

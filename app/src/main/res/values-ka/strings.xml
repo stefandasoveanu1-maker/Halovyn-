@@ -796,4 +796,13 @@
     <string name="d_fade_pause">პაუზისას მუსიკა თანდათან ქრება, გაგრძელებისას კი თანდათან ძლიერდება. ყურსასმენის გამორთვა და ზარები მას მაშინვე აჩერებს.</string>
     <string name="fade_off">გამორთული</string>
     <string name="fade_one">1 წამი</string>
+    <string name="track_about">ტრეკის შესახებ</string>
+    <string name="track_about_none">ახლა არცერთი ტრეკი არ უკრავს.</string>
+    <string name="track_about_unknown">ფაილის მონაცემების წაკითხვა ვერ მოხერხდა.</string>
+    <string name="track_about_rate">სემპლირების სიხშირე</string>
+    <string name="track_about_bits">ბიტები</string>
+    <string name="track_about_channels">არხები</string>
+    <string name="track_about_bitrate">ბიტრეიტი</string>
+    <string name="track_about_size">ზომა</string>
+    <string name="track_about_place">მდებარეობა</string>
 </resources>

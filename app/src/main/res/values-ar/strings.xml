@@ -796,4 +796,13 @@
     <string name="d_fade_pause">يخفت الصوت تدريجيًا عند الإيقاف المؤقت ويعود تدريجيًا عند الاستئناف. فصل السماعات والمكالمات يوقفانه فورًا.</string>
     <string name="fade_off">إيقاف</string>
     <string name="fade_one">ثانية واحدة</string>
+    <string name="track_about">حول هذا المقطع</string>
+    <string name="track_about_none">لا يتم تشغيل أي مقطع الآن.</string>
+    <string name="track_about_unknown">تعذّرت قراءة تفاصيل الملف.</string>
+    <string name="track_about_rate">معدل العينات</string>
+    <string name="track_about_bits">البتات</string>
+    <string name="track_about_channels">القنوات</string>
+    <string name="track_about_bitrate">معدل البت</string>
+    <string name="track_about_size">الحجم</string>
+    <string name="track_about_place">الموقع</string>
 </resources>

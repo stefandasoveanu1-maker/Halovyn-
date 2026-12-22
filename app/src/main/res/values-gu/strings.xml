@@ -796,4 +796,13 @@
     <string name="d_fade_pause">થોભાવો ત્યારે સંગીત ધીમે ધીમે ઓછું થાય છે અને ફરી શરૂ કરો ત્યારે ધીમે ધીમે વધે છે. હેડફોન કાઢવા અને કૉલ તેને તરત રોકે છે.</string>
     <string name="fade_off">બંધ</string>
     <string name="fade_one">1 સેકન્ડ</string>
+    <string name="track_about">આ ટ્રૅક વિશે</string>
+    <string name="track_about_none">હમણાં કોઈ ટ્રૅક વાગી રહ્યો નથી.</string>
+    <string name="track_about_unknown">ફાઇલની વિગતો વાંચી શકાઈ નહીં.</string>
+    <string name="track_about_rate">સેમ્પલ રેટ</string>
+    <string name="track_about_bits">બિટ</string>
+    <string name="track_about_channels">ચેનલ</string>
+    <string name="track_about_bitrate">બિટરેટ</string>
+    <string name="track_about_size">કદ</string>
+    <string name="track_about_place">સ્થાન</string>
 </resources>

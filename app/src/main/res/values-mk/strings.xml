@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Музиката постепено стивнува при пауза и постепено се засилува при продолжување. Вадењето на слушалките и повиците ја запираат веднаш.</string>
     <string name="fade_off">Исклучено</string>
     <string name="fade_one">1 секунда</string>
+    <string name="track_about">За песната</string>
+    <string name="track_about_none">Моментално не се пушта песна.</string>
+    <string name="track_about_unknown">Податоците за датотеката не можеа да се прочитаат.</string>
+    <string name="track_about_rate">Фреквенција</string>
+    <string name="track_about_bits">Битови</string>
+    <string name="track_about_channels">Канали</string>
+    <string name="track_about_bitrate">Битрејт</string>
+    <string name="track_about_size">Големина</string>
+    <string name="track_about_place">Локација</string>
 </resources>

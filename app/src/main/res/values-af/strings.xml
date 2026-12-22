@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Musiek vervaag wanneer jy pouseer en kom geleidelik terug wanneer jy hervat. Oorfone uittrek en oproepe stop dit steeds dadelik.</string>
     <string name="fade_off">Af</string>
     <string name="fade_one">1 sekonde</string>
+    <string name="track_about">Oor hierdie snit</string>
+    <string name="track_about_none">Geen snit speel nou nie.</string>
+    <string name="track_about_unknown">Kon nie die lêerbesonderhede lees nie.</string>
+    <string name="track_about_rate">Monstertempo</string>
+    <string name="track_about_bits">Bisse</string>
+    <string name="track_about_channels">Kanale</string>
+    <string name="track_about_bitrate">Bistempo</string>
+    <string name="track_about_size">Grootte</string>
+    <string name="track_about_place">Ligging</string>
 </resources>

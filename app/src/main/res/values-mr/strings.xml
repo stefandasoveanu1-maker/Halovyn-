@@ -796,4 +796,13 @@
     <string name="d_fade_pause">थांबवल्यावर संगीत हळूहळू कमी होते आणि पुन्हा सुरू केल्यावर हळूहळू वाढते. हेडफोन काढल्यावर आणि कॉलवर ते लगेच थांबते.</string>
     <string name="fade_off">बंद</string>
     <string name="fade_one">1 सेकंद</string>
+    <string name="track_about">या ट्रॅकबद्दल</string>
+    <string name="track_about_none">सध्या कोणताही ट्रॅक वाजत नाही.</string>
+    <string name="track_about_unknown">फाइलचे तपशील वाचता आले नाहीत.</string>
+    <string name="track_about_rate">सॅम्पल रेट</string>
+    <string name="track_about_bits">बिट</string>
+    <string name="track_about_channels">चॅनेल</string>
+    <string name="track_about_bitrate">बिटरेट</string>
+    <string name="track_about_size">आकार</string>
+    <string name="track_about_place">स्थान</string>
 </resources>

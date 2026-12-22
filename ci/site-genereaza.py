@@ -140,6 +140,7 @@ FUNCTII = {
             "Import și export de playlisturi .m3u; un fișier .m3u poate deveni și playlist salvat, cu numele fișierului.",
             "„Cele mai ascultate” în Setări: primele 10 piese după redări, cu minutele ascultate din fiecare, totalul redărilor și minutele ascultate, doar pe telefon; „Redă-le” le pornește una după alta.",
             "Ordonarea Listei după album (în ordinea pieselor din album), după durată sau după dată (cele mai noi piese de pe telefon întâi).",
+            "„Anulează ordonarea” în mai mulți pași: ultimele 5 ordonări ale Listei se anulează pe rând, de la cea mai nouă (3 pe telefoanele cu memorie puțină).",
         ]),
         ("accesibilitate", "Pentru toți", [
             "Telefoane și tablete, rotire, ferestre multiple și imagine în imagine.",
@@ -190,6 +191,7 @@ FUNCTII = {
             "Import and export .m3u playlists; a .m3u file can also become a saved playlist named after the file.",
             "“Most played” in Settings: your top 10 tracks by plays, with the minutes listened to each one, total plays and minutes listened, kept on the phone only; “Play them” plays them one after another.",
             "Sort the queue by album (in album track order), by duration or by date (newest tracks on the phone first).",
+            "“Undo ordering” in several steps: the last 5 queue orderings are undone one by one, newest first (3 on phones with little memory).",
         ]),
         ("accesibilitate", "For everyone", [
             "Phones and tablets, rotation, multi-window and picture-in-picture.",
@@ -301,48 +303,18 @@ FAQ = {
 # Noutățile versiunii, pe aceleași categorii ca pagina Funcții (ancorele sunt aceleași).
 # Funcțiile noi se scriu aici și în FUNCTII, nu în AJUTOR. Numele butoanelor sunt cele din
 # res/values/strings.xml și res/values-en/strings.xml.
-VERSIUNE = "1.12.0"
+VERSIUNE = "1.13.0"
 NOUTATI = {
     "ro": [
-        ("vizualizator", "Vizualizator", [
-            "Teme de culori în degrade pentru desen: Apus, Ocean, Aurora și Jar, în rândul „Culoare” de sub vizualizator, după culorile simple.",
-            "Fiecare buton arată chiar degradeul temei, iar desenul de deasupra se schimbă pe loc; o culoare simplă aleasă după aceea întoarce desenul la o singură culoare.",
-        ]),
-        ("redare", "Redare", [
-            "„Despre piesă” în Setări, sub „Cele mai ascultate”: vezi formatul piesei care cântă (FLAC, MP3, DSF…), frecvența în kHz, biții, canalele, debitul în kbps, durata, mărimea fișierului și dosarul în care stă.",
-            "Datele se citesc din fișier, doar pe telefon; ce fișierul nu spune nu se arată. Pentru piesele din Google Drive sau din alte aplicații apare numele aplicației de unde vin.",
-            "„Stingere lină la pauză și la reluare” în Setări > Ritm: alege „1 secundă” sau „2 secunde”, iar muzica scade treptat când pui pauză și crește treptat când o reiei; „Fără” păstrează pauza pe loc.",
-            "Scoaterea căștilor, apelurile și temporizatorul opresc muzica imediat, ca înainte; o a doua apăsare cât muzica se stinge o readuce lin.",
-            "Placă rapidă Halovyn în panoul de notificări: trage panoul în jos, apasă pe creion și adaug-o; o atingere pornește sau pune pe pauză muzica, iar sub nume apare piesa curentă.",
-            "Dacă telefonul nu lasă muzica să pornească din panou (unele telefoane cu Android 12 sau mai nou), placa deschide aplicația și pornește redarea de acolo.",
-        ]),
         ("liste", "Liste și playlisturi", [
-            "„Redă-le” în Setări > „Cele mai ascultate”: primele 10 piese din clasament se pun una după alta după piesa care cântă, iar prima pornește imediat.",
-            "Piesele din clasament care nu mai erau în Listă intră din nou, cu numele lor; dacă piesa care cântă e chiar prima, ea continuă fără întrerupere.",
-            "„Ordonează după dată” în „Meniu ordine” și butonul „Dată” în Setări > Listă: cele mai noi piese de pe telefon vin primele, iar „Anulează ordonarea” aduce înapoi ordinea de dinainte.",
-            "„Cele mai ascultate” arată acum și câte minute ai ascultat din fiecare piesă, lângă numărul de redări (doar timpul ascultat de fapt, fără pauze și fără părțile sărite).",
-            "„Importă ca playlist salvat (.m3u)” în meniul Playlisturi: un fișier .m3u sau .m3u8 devine un playlist salvat nou, cu numele fișierului, fără să schimbe Lista; dacă numele e deja folosit, primește un număr („Rock 2”).",
+            "„Anulează ordonarea” merge acum în mai mulți pași: după câteva ordonări la rând (după nume, album, durată, dată, inversare, amestecare), fiecare apăsare, sau Ctrl+Z pe tastatură, aduce înapoi ordinea de dinaintea uneia, de la cea mai nouă la cea mai veche.",
+            "Se țin ultimele 5 ordonări (3 pe telefoanele cu memorie puțină), doar cât aplicația e deschisă; o piesă adăugată, ștearsă sau mutată de mână oprește anularea, ca să nu se piardă nimic.",
         ]),
     ],
     "en": [
-        ("vizualizator", "Visualizer", [
-            "Gradient color themes for the visualizer: Sunset, Ocean, Aurora and Ember, in the “Color” row under the visualizer, after the plain colors.",
-            "Each button shows the theme's gradient, and the drawing above changes right away; choosing a plain color afterwards brings back a single color.",
-        ]),
-        ("redare", "Playback", [
-            "“About this track” in Settings, under “Most played”: see the playing track's format (FLAC, MP3, DSF…), sample rate in kHz, bits, channels, bitrate in kbps, length, file size and the folder it is in.",
-            "The details are read from the file, only on the phone; anything the file does not say is left out. For tracks from Google Drive or other apps, the name of that app is shown.",
-            "“Fade on pause and resume” in Settings > Pace: choose “1 second” or “2 seconds”, and the music fades out when you pause and fades back in when you resume; “Off” keeps the instant pause.",
-            "Unplugging headphones, calls and the sleep timer still stop the music at once; a second tap while it fades brings it back smoothly.",
-            "Halovyn Quick Settings tile: pull down the panel, tap the pencil and add it; one tap plays or pauses the music, and the current track shows under its name.",
-            "If the phone does not let music start from the panel (some phones with Android 12 or newer), the tile opens the app and starts playback from there.",
-        ]),
         ("liste", "Lists and playlists", [
-            "“Play them” in Settings > “Most played”: the top 10 tracks are lined up one after another after the playing track, and the first one starts right away.",
-            "Ranked tracks that were no longer in the queue come back with their names; if the playing track is the first one, it keeps playing without a break.",
-            "“Sort by date” in the “Order menu” and the “Date” button in Settings > Queue: the newest tracks on the phone come first, and “Undo ordering” brings back the order from before.",
-            "“Most played” now also shows how many minutes you listened to each track, next to its play count (only the time actually listened, without pauses or skipped parts).",
-            "“Import as saved playlist (.m3u)” in the Playlists menu: a .m3u or .m3u8 file becomes a new saved playlist named after the file, without changing the queue; if the name is taken, it gets a number (“Rock 2”).",
+            "“Undo ordering” now works in several steps: after a few orderings in a row (by name, album, duration, date, reverse, shuffle), each tap, or Ctrl+Z on a keyboard, brings back the order from before one of them, newest first.",
+            "The last 5 orderings are kept (3 on phones with little memory), only while the app is open; adding, removing or moving a track by hand stops the undo, so nothing gets lost.",
         ]),
     ],
 }
@@ -362,9 +334,9 @@ PAGINI = {
     },
     "noutati": {
         "ro": ("Noutăți – ce e nou în Halovyn",
-               "Ce e nou în Halovyn 1.12.0: teme de culori în degrade, placă rapidă Redare/Pauză și „Redă-le” pentru cele mai ascultate piese."),
+               "Ce e nou în Halovyn 1.13.0: „Anulează ordonarea” în mai mulți pași, pentru ultimele 5 ordonări ale Listei."),
         "en": ("What's new – Halovyn music player",
-               "What's new in Halovyn 1.12.0: gradient color themes, a Play/Pause Quick Settings tile and “Play them” for your most played tracks."),
+               "What's new in Halovyn 1.13.0: “Undo ordering” in several steps, for the last 5 queue orderings."),
     },
     "versiuni": {
         "ro": ("Versiuni în Google Play – Halovyn",

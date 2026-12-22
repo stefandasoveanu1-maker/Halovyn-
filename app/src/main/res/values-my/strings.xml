@@ -759,6 +759,7 @@
     <string name="speed_hold">1× သို့ ပြန်ရန် ဖိထားပါ</string>
     <string name="undo_order">စီစဉ်မှုကို ပြန်ဖျက်ရန်</string>
     <string name="order_undone">စာရင်း၏ ယခင်အစီအစဉ် ပြန်ရောက်လာပါပြီ</string>
+    <string name="edit_undone">သီချင်းများ စာရင်းထဲ ၎င်းတို့နေရာသို့ ပြန်ရောက်ပါပြီ</string>
     <string name="keys_help">ကီးဘုတ် ဖြတ်လမ်းများ</string>
     <string name="key_space">space</string>
     <string name="pl_order">ဖွင့်စာရင်း အစီအစဉ်- %1$s</string>

@@ -759,6 +759,7 @@
     <string name="speed_hold">1× руу буцахын тулд удаан дарна уу</string>
     <string name="undo_order">Эрэмбэлэлтийг буцаах</string>
     <string name="order_undone">Жагсаалтын өмнөх дараалал сэргэлээ</string>
+    <string name="edit_undone">Дуунууд жагсаалтад байрандаа буцаж ирлээ</string>
     <string name="keys_help">Гарын товчлол</string>
     <string name="key_space">Зай</string>
     <string name="pl_order">Тоглуулах жагсаалтын дараалал: %1$s</string>

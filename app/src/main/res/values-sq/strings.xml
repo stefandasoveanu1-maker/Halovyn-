@@ -759,6 +759,7 @@
     <string name="speed_hold">Mbaj shtypur për t\'u kthyer në 1×</string>
     <string name="undo_order">Zhbëj renditjen</string>
     <string name="order_undone">Renditja e mëparshme e listës u kthye</string>
+    <string name="edit_undone">Këngët u kthyen në vendin e tyre në listë</string>
     <string name="keys_help">Shkurtoret e tastierës</string>
     <string name="key_space">Hapësira</string>
     <string name="pl_order">Renditja e listave: %1$s</string>

@@ -759,6 +759,7 @@
     <string name="speed_hold">1× ಗೆ ಮರಳಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ</string>
     <string name="undo_order">ಕ್ರಮವನ್ನು ರದ್ದುಮಾಡಿ</string>
     <string name="order_undone">ಪಟ್ಟಿಯ ಹಿಂದಿನ ಕ್ರಮ ಮರಳಿದೆ</string>
+    <string name="edit_undone">ಟ್ರ್ಯಾಕ್‌ಗಳು ಪಟ್ಟಿಯಲ್ಲಿ ತಮ್ಮ ಸ್ಥಳಕ್ಕೆ ಮರಳಿವೆ</string>
     <string name="keys_help">ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು</string>
     <string name="key_space">ಸ್ಪೇಸ್</string>
     <string name="pl_order">ಪ್ಲೇಲಿಸ್ಟ್ ಕ್ರಮ: %1$s</string>

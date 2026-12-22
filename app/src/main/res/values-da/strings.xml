@@ -759,6 +759,7 @@
     <string name="speed_hold">Hold nede for at gå tilbage til 1×</string>
     <string name="undo_order">Fortryd sortering</string>
     <string name="order_undone">Listens tidligere rækkefølge er tilbage</string>
+    <string name="edit_undone">Numrene er tilbage på deres pladser i listen</string>
     <string name="keys_help">Tastaturgenveje</string>
     <string name="key_space">Mellemrum</string>
     <string name="pl_order">Rækkefølge for playlister: %1$s</string>

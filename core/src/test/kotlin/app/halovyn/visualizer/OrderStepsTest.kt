@@ -38,6 +38,38 @@ object OrderStepsTest {
         check(OrderSteps.depthFor(96) == 3 && OrderSteps.depthFor(256) == 5 && OrderSteps.depthFor(0) == 5, "adancimea dupa memorie")
         d.clear()
         check(!d.canUndo(n), "golirea la memorie putina")
+
+        // Ștergerile și mutările de mână, în aceeași stivă cu ordonările.
+        val e = OrderSteps<String>(5)
+        var q = listOf("c", "a", "b", "d")
+        var names = listOf("C", "A", "B", "D")
+        e.keep(q); q = listOf("a", "b", "c", "d"); names = listOf("A", "B", "C", "D"); e.mark(q)
+        e.keepEdit(q, names); q = listOf("a", "c", "d"); names = listOf("A", "C", "D"); e.mark(q)
+        check(e.size() == 2 && e.topIsEdit(), "stergerea de mana intra peste ordonare")
+        e.keepEdit(q, names); q = listOf("d", "a", "c"); names = listOf("D", "A", "C"); e.mark(q)
+        check(e.size() == 3 && e.canUndo(q), "mutarea de mana se poate anula")
+        val m = e.undoStep(q)!!
+        check(m.before == listOf("a", "c", "d") && m.labels == listOf("A", "C", "D"), "mutarea anulata")
+        q = m.before
+        val r = e.undoStep(q)!!
+        check(r.before == listOf("a", "b", "c", "d"), "piesa stearsa revine la locul ei")
+        val renamed = OrderSteps.labelsFor(r.before, r.labels!!, q, listOf("A2", "C", "D"))!!
+        check(renamed == listOf("A2", "B", "C", "D"), "numele de acum raman, cel sters vine din pas")
+        q = r.before
+        check(!e.topIsEdit() && e.undo(q) == listOf("c", "a", "b", "d"), "apoi ordonarea de dinainte")
+        check(e.size() == 0, "stiva golita")
+
+        val f = OrderSteps<String>(5)
+        var w = listOf("x", "y")
+        f.keepEdit(w, listOf("X")); w = listOf("y"); f.mark(w)
+        check(f.size() == 0, "numele nepotrivite nu fac pas")
+        f.keepEdit(w, listOf("Y")); f.mark(w)
+        check(f.size() == 0, "nicio schimbare, niciun pas")
+        f.keepEdit(w, listOf("Y")); w = emptyList(); f.mark(w)
+        check(f.canUndo(w) && f.undo(w) == listOf("y"), "lista golita de stergere revine")
+        val dup = OrderSteps.labelsFor(listOf("a", "a", "b"), listOf("1", "2", "3"), listOf("a"), listOf("N"))!!
+        check(dup == listOf("N", "2", "3"), "piesele repetate se iau in ordine")
+        check(OrderSteps.labelsFor(listOf("a"), emptyList(), listOf("a"), listOf("A")) == null, "nume lipsa")
     }
     @JvmStatic private fun check(ok: Boolean, name: String) {
         if (!ok) {

@@ -759,6 +759,7 @@
     <string name="speed_hold">Cindezela futhi ubambe ukuze ubuyele ku-1×</string>
     <string name="undo_order">Hlehlisa ukuhlela</string>
     <string name="order_undone">Ukuhleleka kwangaphambilini kohlu kubuyile</string>
+    <string name="edit_undone">Amathrekhi abuyele ezindaweni zawo ohlwini</string>
     <string name="keys_help">Izinqamuleli zekhibhodi</string>
     <string name="key_space">Isikhala</string>
     <string name="pl_order">Ukulandelana kohlu lokudlala: %1$s</string>

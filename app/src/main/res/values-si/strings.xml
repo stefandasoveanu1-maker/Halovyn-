@@ -759,6 +759,7 @@
     <string name="speed_hold">1× වෙත ආපසු යාමට ඔබාගෙන සිටින්න</string>
     <string name="undo_order">පිළිවෙළ අහෝසි කරන්න</string>
     <string name="order_undone">ලැයිස්තුවේ පෙර පිළිවෙළ නැවත පැමිණියේය</string>
+    <string name="edit_undone">ගීත ලැයිස්තුවේ ඒවායේ ස්ථානයට නැවත පැමිණියේය</string>
     <string name="keys_help">යතුරුපුවරු කෙටිමං</string>
     <string name="key_space">හිස්තැන</string>
     <string name="pl_order">ධාවන ලැයිස්තු අනුපිළිවෙල: %1$s</string>

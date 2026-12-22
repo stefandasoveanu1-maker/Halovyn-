@@ -759,6 +759,7 @@
     <string name="speed_hold">Tekan lama untuk kembali ke 1×</string>
     <string name="undo_order">Buat asal susunan</string>
     <string name="order_undone">Susunan senarai sebelumnya telah kembali</string>
+    <string name="edit_undone">Lagu kembali ke tempatnya dalam senarai</string>
     <string name="keys_help">Pintasan papan kekunci</string>
     <string name="key_space">Ruang</string>
     <string name="pl_order">Susunan senarai main: %1$s</string>

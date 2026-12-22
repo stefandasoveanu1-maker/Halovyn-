@@ -759,6 +759,7 @@
     <string name="speed_hold">Palaa 1×:ään painamalla pitkään</string>
     <string name="undo_order">Kumoa järjestys</string>
     <string name="order_undone">Luettelon aiempi järjestys palautettiin</string>
+    <string name="edit_undone">Kappaleet ovat taas paikoillaan listassa</string>
     <string name="keys_help">Pikanäppäimet</string>
     <string name="key_space">Välilyönti</string>
     <string name="pl_order">Soittolistojen järjestys: %1$s</string>

@@ -759,6 +759,7 @@
     <string name="speed_hold">1×కి తిరిగి రావడానికి నొక్కి పట్టుకోండి</string>
     <string name="undo_order">క్రమాన్ని రద్దు చేయి</string>
     <string name="order_undone">జాబితా మునుపటి క్రమం తిరిగి వచ్చింది</string>
+    <string name="edit_undone">ట్రాక్‌లు జాబితాలో తమ స్థానానికి తిరిగి వచ్చాయి</string>
     <string name="keys_help">కీబోర్డ్ షార్ట్‌కట్‌లు</string>
     <string name="key_space">స్పేస్</string>
     <string name="pl_order">ప్లేలిస్ట్ క్రమం: %1$s</string>

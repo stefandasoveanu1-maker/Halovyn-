@@ -759,6 +759,7 @@
     <string name="speed_hold">Hou in om terug te gaan na 1×</string>
     <string name="undo_order">Ontdoen sortering</string>
     <string name="order_undone">Die vorige volgorde van die lys is terug</string>
+    <string name="edit_undone">Die snitte is terug op hul plek in die lys</string>
     <string name="keys_help">Sleutelbordkortpaaie</string>
     <string name="key_space">Spasie</string>
     <string name="pl_order">Snitlysvolgorde: %1$s</string>

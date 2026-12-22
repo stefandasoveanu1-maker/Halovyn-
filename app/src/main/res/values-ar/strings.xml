@@ -759,6 +759,7 @@
     <string name="speed_hold">اضغط مطولًا للعودة إلى 1×</string>
     <string name="undo_order">التراجع عن الترتيب</string>
     <string name="order_undone">عاد الترتيب السابق للقائمة</string>
+    <string name="edit_undone">عادت المقاطع إلى أماكنها في القائمة</string>
     <string name="keys_help">اختصارات لوحة المفاتيح</string>
     <string name="key_space">مسافة</string>
     <string name="pl_order">ترتيب قوائم التشغيل: %1$s</string>

@@ -759,6 +759,7 @@
     <string name="speed_hold">Podržením vrátíte 1×</string>
     <string name="undo_order">Zrušit seřazení</string>
     <string name="order_undone">Předchozí pořadí seznamu je zpět</string>
+    <string name="edit_undone">Skladby jsou zpět na svých místech v seznamu</string>
     <string name="keys_help">Klávesové zkratky</string>
     <string name="key_space">Mezerník</string>
     <string name="pl_order">Pořadí playlistů: %1$s</string>

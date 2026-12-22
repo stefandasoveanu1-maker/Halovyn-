@@ -759,6 +759,7 @@
     <string name="speed_hold">กดค้างเพื่อกลับไปที่ 1×</string>
     <string name="undo_order">เลิกทำการจัดเรียง</string>
     <string name="order_undone">ลำดับเดิมของรายการกลับมาแล้ว</string>
+    <string name="edit_undone">เพลงกลับไปอยู่ที่เดิมในรายการแล้ว</string>
     <string name="keys_help">แป้นพิมพ์ลัด</string>
     <string name="key_space">เว้นวรรค</string>
     <string name="pl_order">ลำดับเพลย์ลิสต์: %1$s</string>

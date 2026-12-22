@@ -759,6 +759,7 @@
     <string name="speed_hold">Pindutin nang matagal para bumalik sa 1×</string>
     <string name="undo_order">I-undo ang pagkakaayos</string>
     <string name="order_undone">Naibalik ang dating ayos ng listahan</string>
+    <string name="edit_undone">Bumalik na ang mga track sa kanilang puwesto sa listahan</string>
     <string name="keys_help">Mga keyboard shortcut</string>
     <string name="key_space">Space</string>
     <string name="pl_order">Ayos ng mga playlist: %1$s</string>

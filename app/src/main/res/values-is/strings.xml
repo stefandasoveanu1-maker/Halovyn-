@@ -759,6 +759,7 @@
     <string name="speed_hold">Haltu inni til að fara aftur í 1×</string>
     <string name="undo_order">Afturkalla röðun</string>
     <string name="order_undone">Fyrri röð listans er komin aftur</string>
+    <string name="edit_undone">Lögin eru aftur á sínum stað á listanum</string>
     <string name="keys_help">Flýtilyklar</string>
     <string name="key_space">Bilslá</string>
     <string name="pl_order">Röð spilunarlista: %1$s</string>

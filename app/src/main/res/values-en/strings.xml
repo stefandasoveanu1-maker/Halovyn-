@@ -759,6 +759,7 @@
     <string name="speed_hold">Press and hold to return to 1×</string>
     <string name="undo_order">Undo ordering</string>
     <string name="order_undone">The list\'s previous order is back</string>
+    <string name="edit_undone">The tracks are back in their places in the list</string>
     <string name="keys_help">Keyboard shortcuts</string>
     <string name="key_space">Space</string>
     <string name="pl_order">Playlist order: %1$s</string>

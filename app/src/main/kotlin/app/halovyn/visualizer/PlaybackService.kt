@@ -1570,10 +1570,12 @@ class PlaybackService : Service() {
         if (nextTracks.size == this.tracks.size) {
             return
         }
+        this.keepEdit()
         this.tracks.clear()
         this.tracks.addAll(nextTracks)
         this.names.clear()
         this.names.addAll(nextNames)
+        this.markOrder()
         if (this.tracks.isEmpty()) {
             this.index = -1
             // Deschiderea în curs vede jetonul schimbat și nu mai pornește o piesă scoasă din listă.
@@ -1614,6 +1616,7 @@ class PlaybackService : Service() {
         if (chosenTracks.isEmpty() || otherTracks.isEmpty()) {
             return
         }
+        this.keepEdit()
         this.tracks.clear()
         this.names.clear()
         if (top) {
@@ -1635,6 +1638,7 @@ class PlaybackService : Service() {
                 }
             }
         }
+        this.markOrder()
         this.saveQueue()
         this.emit()
     }
@@ -3652,18 +3656,32 @@ class PlaybackService : Service() {
     private fun keepOrder() {
         this.orderSteps.keep(this.tracks)
     }
+    // Ștergerile și mutările de mână intră în aceeași stivă, cu numele de dinainte (copii ale
+    // referințelor, O(n), fără disc), ca piesele scoase să revină cu numele lor la „Anulează ordonarea”.
+    private fun keepEdit() {
+        this.orderSteps.keepEdit(this.tracks, this.names)
+    }
     private fun markOrder() {
         // Lista era deja în ordinea cerută: nu e nimic de anulat, deci butonul nu apare degeaba.
         this.orderSteps.mark(this.tracks)
+    }
+    // Ultimul pas din stivă e o ștergere sau o mutare de mână (mesajul de după anulare diferă).
+    fun undoIsEdit(): Boolean {
+        return this.orderSteps.topIsEdit()
     }
     fun canUndoOrder(): Boolean {
         return this.names.size == this.tracks.size && this.orderSteps.canUndo(this.tracks)
     }
     fun undoOrder(): Boolean {
         var ok: Boolean = this.canUndoOrder()
-        var kept: kotlin.collections.List<Uri>? = if (ok) this.orderSteps.undo(this.tracks) else null
+        var back: OrderSteps.Back<Uri>? = if (ok) this.orderSteps.undoStep(this.tracks) else null
         if (!ok) {
             this.orderSteps.clear()
+        }
+        var kept: kotlin.collections.List<Uri>? = back?.before
+        var labels: kotlin.collections.List<String>? = back?.labels
+        if (kept != null && labels != null) {
+            return this.undoEdit(kept, labels)
         }
         // Numele se iau din lista de acum (pot fi citite din etichete după ordonare), nu din copie.
         var spots: IntArray? = if (kept != null) OrderUndo.map(kept, this.tracks) else null
@@ -3685,6 +3703,58 @@ class PlaybackService : Service() {
         this.names.clear()
         this.names.addAll(nextNames)
         this.index = nextIndex
+        this.saveQueue()
+        this.emit()
+        return true
+    }
+    // Anularea unei ștergeri sau mutări de mână: lista de dinainte revine întreagă, cu piesele scoase
+    // la locul lor; piesa care cântă nu se oprește și nu se schimbă, doar își primește noul loc.
+    private fun undoEdit(kept: kotlin.collections.List<Uri>, labels: kotlin.collections.List<String>): Boolean {
+        var nextNames: kotlin.collections.List<String>? = OrderSteps.labelsFor(kept, labels, this.tracks, this.names)
+        if (nextNames == null || kept.isEmpty()) {
+            this.orderSteps.clear()
+            this.emit()
+            return false
+        }
+        var current: Uri? = if (this.index >= 0 && this.index < this.tracks.size) this.tracks.get(this.index) else null
+        // Aceeași piesă poate fi de mai multe ori în listă: se ia locul cu același număr de ordine.
+        var seen: Int = 0
+        if (current != null) {
+            for (i in 0 until this.index) {
+                if (this.tracks.get(i).equals(current as Any)) {
+                    ++seen
+                }
+            }
+        }
+        var nextIndex: Int = -1
+        var first: Int = -1
+        if (current != null) {
+            var count: Int = 0
+            for (i in kept.indices) {
+                if (!kept.get(i).equals(current as Any)) {
+                    continue
+                }
+                if (first < 0) {
+                    first = i
+                }
+                if (count == seen) {
+                    nextIndex = i
+                    break
+                }
+                ++count
+            }
+        }
+        if (nextIndex < 0) {
+            nextIndex = first
+        }
+        var wasEmpty: Boolean = this.tracks.isEmpty()
+        this.tracks.clear()
+        this.tracks.addAll(kept)
+        this.names.clear()
+        this.names.addAll(nextNames)
+        // Lista fusese golită de ștergere (piesa oprită și eliberată): ca la „Anulează golirea”,
+        // prima piesă devine curentă, fără să pornească singură.
+        this.index = if (nextIndex >= 0) nextIndex else if (wasEmpty || this.index < 0) 0 else Math.min(this.index, this.tracks.size - 1)
         this.saveQueue()
         this.emit()
         return true
@@ -3962,6 +4032,7 @@ class PlaybackService : Service() {
         if (keys == null || keys.isEmpty() || this.tracks.size < 2) {
             return
         }
+        this.keepEdit()
         if (direction < 0) {
             for (i in 1 until this.tracks.size) {
                 if (!keys.contains(this.tracks.get(i).toString()) || keys.contains(this.tracks.get(i - 1).toString())) {
@@ -3979,6 +4050,7 @@ class PlaybackService : Service() {
                 this.swap(i, i + 1)
             }
         }
+        this.markOrder()
         this.saveQueue()
         this.emit()
     }
@@ -3997,6 +4069,7 @@ class PlaybackService : Service() {
             keyList.add(this.tracks.get(i).toString())
         }
         var plan: PickNext.Plan = PickNext.plan(keyList, keys, this.index) ?: return
+        this.keepEdit()
         var newTracks: ArrayList<Uri> = ArrayList<Uri>(this.tracks.size)
         var newNames: ArrayList<String> = ArrayList<String>(this.names.size)
         for (from in plan.order) {
@@ -4008,6 +4081,7 @@ class PlaybackService : Service() {
         this.names.clear()
         this.names.addAll(newNames)
         this.index = plan.index
+        this.markOrder()
         this.saveQueue()
         this.emit()
     }
@@ -4059,6 +4133,7 @@ class PlaybackService : Service() {
         if (from < 0 || to < 0 || from >= this.tracks.size || to >= this.tracks.size || from == to) {
             return
         }
+        this.keepEdit()
         var track: Uri = this.tracks.removeAt(from)
         var name: String = this.names.removeAt(from)
         this.tracks.add(to, track)
@@ -4070,6 +4145,7 @@ class PlaybackService : Service() {
 } else if (from > this.index && to <= this.index) {
     ++this.index
 }
+        this.markOrder()
         this.saveQueue()
         this.emit()
     }
@@ -5051,10 +5127,12 @@ class PlaybackService : Service() {
                 }
             }
         }
+        this.keepEdit()
         this.tracks.clear()
         this.tracks.addAll(nextTracks)
         this.names.clear()
         this.names.addAll(nextNames)
+        this.markOrder()
         if (nextIndex >= 0) {
             this.index = nextIndex
         } else if (this.index >= this.tracks.size) {
@@ -5087,8 +5165,10 @@ class PlaybackService : Service() {
             return
         }
         var current: Boolean = at == this.index
+        this.keepEdit()
         this.tracks.removeAt(at)
         this.names.removeAt(at)
+        this.markOrder()
         if (this.tracks.isEmpty()) {
             this.index = -1
             // Deschiderea în curs vede jetonul schimbat și nu mai pornește o piesă scoasă din listă.

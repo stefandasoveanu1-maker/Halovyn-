@@ -759,6 +759,7 @@
     <string name="speed_hold">Appui long pour revenir à 1×</string>
     <string name="undo_order">Annuler le tri</string>
     <string name="order_undone">L\'ordre précédent de la liste est rétabli</string>
+    <string name="edit_undone">Les morceaux ont retrouvé leur place dans la liste</string>
     <string name="keys_help">Raccourcis clavier</string>
     <string name="key_space">Espace</string>
     <string name="pl_order">Ordre des playlists : %1$s</string>

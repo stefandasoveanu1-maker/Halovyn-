@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Kadar bit</string>
     <string name="track_about_size">Saiz</string>
     <string name="track_about_place">Lokasi</string>
+    <string name="pl_import_saved">Import sebagai senarai main tersimpan (.m3u)</string>
+    <string name="d_pl_import_saved">Menyimpan lagu daripada fail .m3u atau .m3u8 sebagai senarai main baharu dengan nama fail. Baris gilir tidak berubah.</string>
+    <string name="pl_import_saved_done">Senarai main “%1$s” disimpan dengan %2$d lagu.</string>
+    <string name="pl_import_saved_missing">Senarai main “%1$s” disimpan dengan %2$d lagu. %3$d tidak ditemui pada telefon.</string>
 </resources>

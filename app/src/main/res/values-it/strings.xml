@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bitrate</string>
     <string name="track_about_size">Dimensione</string>
     <string name="track_about_place">Posizione</string>
+    <string name="pl_import_saved">Importa come playlist salvata (.m3u)</string>
+    <string name="d_pl_import_saved">Salva i brani di un file .m3u o .m3u8 come nuova playlist con il nome del file. La coda non cambia.</string>
+    <string name="pl_import_saved_done">Playlist «%1$s» salvata con %2$d brani.</string>
+    <string name="pl_import_saved_missing">Playlist «%1$s» salvata con %2$d brani. %3$d non trovati sul telefono.</string>
 </resources>

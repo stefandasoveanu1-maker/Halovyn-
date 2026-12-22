@@ -137,7 +137,7 @@ FUNCTII = {
             "Favorite cu steluță și marcaje în piese.",
             "Bifează mai multe piese odată: mută, șterge, pune steluță.",
             "Până la 12 playlisturi salvate, cu data salvării și numărul de piese.",
-            "Import și export de playlisturi .m3u.",
+            "Import și export de playlisturi .m3u; un fișier .m3u poate deveni și playlist salvat, cu numele fișierului.",
             "„Cele mai ascultate” în Setări: primele 10 piese după redări, cu minutele ascultate din fiecare, totalul redărilor și minutele ascultate, doar pe telefon; „Redă-le” le pornește una după alta.",
             "Ordonarea Listei după album (în ordinea pieselor din album), după durată sau după dată (cele mai noi piese de pe telefon întâi).",
         ]),
@@ -187,7 +187,7 @@ FUNCTII = {
             "Starred favorites and bookmarks inside tracks.",
             "Select many tracks at once: move, delete, star.",
             "Up to 12 saved playlists, with the save date and track count.",
-            "Import and export .m3u playlists.",
+            "Import and export .m3u playlists; a .m3u file can also become a saved playlist named after the file.",
             "“Most played” in Settings: your top 10 tracks by plays, with the minutes listened to each one, total plays and minutes listened, kept on the phone only; “Play them” plays them one after another.",
             "Sort the queue by album (in album track order), by duration or by date (newest tracks on the phone first).",
         ]),
@@ -321,6 +321,7 @@ NOUTATI = {
             "Piesele din clasament care nu mai erau în Listă intră din nou, cu numele lor; dacă piesa care cântă e chiar prima, ea continuă fără întrerupere.",
             "„Ordonează după dată” în „Meniu ordine” și butonul „Dată” în Setări > Listă: cele mai noi piese de pe telefon vin primele, iar „Anulează ordonarea” aduce înapoi ordinea de dinainte.",
             "„Cele mai ascultate” arată acum și câte minute ai ascultat din fiecare piesă, lângă numărul de redări (doar timpul ascultat de fapt, fără pauze și fără părțile sărite).",
+            "„Importă ca playlist salvat (.m3u)” în meniul Playlisturi: un fișier .m3u sau .m3u8 devine un playlist salvat nou, cu numele fișierului, fără să schimbe Lista; dacă numele e deja folosit, primește un număr („Rock 2”).",
         ]),
     ],
     "en": [
@@ -341,6 +342,7 @@ NOUTATI = {
             "Ranked tracks that were no longer in the queue come back with their names; if the playing track is the first one, it keeps playing without a break.",
             "“Sort by date” in the “Order menu” and the “Date” button in Settings > Queue: the newest tracks on the phone come first, and “Undo ordering” brings back the order from before.",
             "“Most played” now also shows how many minutes you listened to each track, next to its play count (only the time actually listened, without pauses or skipped parts).",
+            "“Import as saved playlist (.m3u)” in the Playlists menu: a .m3u or .m3u8 file becomes a new saved playlist named after the file, without changing the queue; if the name is taken, it gets a number (“Rock 2”).",
         ]),
     ],
 }

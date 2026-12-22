@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">비트레이트</string>
     <string name="track_about_size">크기</string>
     <string name="track_about_place">위치</string>
+    <string name="pl_import_saved">저장된 재생목록으로 가져오기 (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u 또는 .m3u8 파일의 곡을 파일 이름의 새 재생목록으로 저장합니다. 재생 대기열은 바뀌지 않습니다.</string>
+    <string name="pl_import_saved_done">재생목록 “%1$s”을(를) %2$d곡으로 저장했습니다.</string>
+    <string name="pl_import_saved_missing">재생목록 “%1$s”을(를) %2$d곡으로 저장했습니다. %3$d곡은 휴대전화에서 찾지 못했습니다.</string>
 </resources>

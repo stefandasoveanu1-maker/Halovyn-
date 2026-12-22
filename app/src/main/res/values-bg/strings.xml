@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Битрейт</string>
     <string name="track_about_size">Размер</string>
     <string name="track_about_place">Местоположение</string>
+    <string name="pl_import_saved">Импортиране като запазен плейлист (.m3u)</string>
+    <string name="d_pl_import_saved">Запазва песните от файл .m3u или .m3u8 като нов плейлист с името на файла. Опашката не се променя.</string>
+    <string name="pl_import_saved_done">Плейлистът „%1$s“ е запазен с %2$d песни.</string>
+    <string name="pl_import_saved_missing">Плейлистът „%1$s“ е запазен с %2$d песни. %3$d не бяха намерени на телефона.</string>
 </resources>

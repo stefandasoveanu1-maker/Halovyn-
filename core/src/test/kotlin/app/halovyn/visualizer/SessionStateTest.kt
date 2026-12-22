@@ -457,6 +457,7 @@ object SessionStateTest {
         SpeedStepsTest.main(args)
         PlaylistRenameTest.main(args)
         PlaylistCopyTest.main(args)
+        PlaylistImportTest.main(args)
         PlaylistOrderTest.main(args)
         PlaylistAddTest.main(args)
         PlaylistTrimTest.main(args)

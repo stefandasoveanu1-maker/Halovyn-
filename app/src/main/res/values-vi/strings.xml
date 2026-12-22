@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Tốc độ bit</string>
     <string name="track_about_size">Kích thước</string>
     <string name="track_about_place">Vị trí</string>
+    <string name="pl_import_saved">Nhập thành danh sách phát đã lưu (.m3u)</string>
+    <string name="d_pl_import_saved">Lưu các bài hát từ tệp .m3u hoặc .m3u8 thành danh sách phát mới mang tên tệp. Hàng đợi không thay đổi.</string>
+    <string name="pl_import_saved_done">Đã lưu danh sách phát “%1$s” với %2$d bài.</string>
+    <string name="pl_import_saved_missing">Đã lưu danh sách phát “%1$s” với %2$d bài. Không tìm thấy %3$d bài trên điện thoại.</string>
 </resources>

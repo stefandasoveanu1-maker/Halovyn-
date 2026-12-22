@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bit sürəti</string>
     <string name="track_about_size">Ölçü</string>
     <string name="track_about_place">Yer</string>
+    <string name="pl_import_saved">Saxlanmış pleylist kimi idxal et (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u və ya .m3u8 faylındakı trekləri faylın adı ilə yeni pleylist kimi saxlayır. Növbə dəyişmir.</string>
+    <string name="pl_import_saved_done">“%1$s” pleylisti %2$d trek ilə saxlanıldı.</string>
+    <string name="pl_import_saved_missing">“%1$s” pleylisti %2$d trek ilə saxlanıldı. %3$d trek telefonda tapılmadı.</string>
 </resources>

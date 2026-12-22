@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bitrate</string>
     <string name="track_about_size">Size</string>
     <string name="track_about_place">Location</string>
+    <string name="pl_import_saved">Import as saved playlist (.m3u)</string>
+    <string name="d_pl_import_saved">Saves the tracks from a .m3u or .m3u8 file as a new playlist named after the file. The queue does not change.</string>
+    <string name="pl_import_saved_done">Playlist “%1$s” saved with %2$d tracks.</string>
+    <string name="pl_import_saved_missing">Playlist “%1$s” saved with %2$d tracks. %3$d were not found on the phone.</string>
 </resources>

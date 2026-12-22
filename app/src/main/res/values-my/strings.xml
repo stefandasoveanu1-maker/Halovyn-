@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">ဘစ်နှုန်း</string>
     <string name="track_about_size">အရွယ်အစား</string>
     <string name="track_about_place">တည်နေရာ</string>
+    <string name="pl_import_saved">သိမ်းထားသော ဖွင့်စာရင်းအဖြစ် တင်သွင်းရန် (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u သို့မဟုတ် .m3u8 ဖိုင်မှ သီချင်းများကို ဖိုင်အမည်ဖြင့် ဖွင့်စာရင်းအသစ်အဖြစ် သိမ်းသည်။ တန်းစီစာရင်း မပြောင်းပါ။</string>
+    <string name="pl_import_saved_done">ဖွင့်စာရင်း “%1$s” ကို သီချင်း %2$d ပုဒ်ဖြင့် သိမ်းပြီးပါပြီ။</string>
+    <string name="pl_import_saved_missing">ဖွင့်စာရင်း “%1$s” ကို သီချင်း %2$d ပုဒ်ဖြင့် သိမ်းပြီးပါပြီ။ ဖုန်းထဲတွင် %3$d ပုဒ် မတွေ့ပါ။</string>
 </resources>

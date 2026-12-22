@@ -4711,7 +4711,93 @@ class PlaybackService : Service() {
                 var added: Int = this.addPlaylist(read[0] as ArrayList<String>, read[1] as ArrayList<String>)
                 done(intArrayOf(added, read[2] as Int))
             }
+        }, "halovyn-m3u-in", { this.resolveM3u(doc) })
+    }
+    // Importul unui .m3u / .m3u8 ca playlist salvat nou, cu numele fișierului (PlaylistImport): fișierul se
+    // citește și piesele se caută pe firul importului, iar scrierea în fișierul cu playlisturi se face pe
+    // firul saveWork, singurul care îl atinge, ca la salvare. Lista de redare nu se schimbă. Rezultatul:
+    // numele folosit (null la eșec) și {cod PlaylistImport sau SAVE_FAILED, piese salvate, negăsite};
+    // null cu cod -1 dacă fișierul nu s-a putut citi. Cu replace (reluarea după acordul pentru muzică),
+    // playlistul salvat la prima încercare, cu mai puține piese, se înlocuiește în loc să apară o copie.
+    fun importM3uSaved(doc: Uri, replace: String?, done: (String?, IntArray) -> Unit) {
+        this.fileWork<Array<Any>?>(null, { read ->
+            if (this.gone) {
+                // Serviciul s-a oprit între timp: nimic de salvat și niciun mesaj de eroare.
+            } else if (read == null) {
+                done(null, intArrayOf(-1, 0, 0))
+            } else {
+                @Suppress("UNCHECKED_CAST")
+                var uris: ArrayList<String> = read[0] as ArrayList<String>
+                @Suppress("UNCHECKED_CAST")
+                var labels: ArrayList<String> = read[1] as ArrayList<String>
+                val missing: Int = read[2] as Int
+                val base: String = PlaylistImport.baseName(read[3] as String?)
+                this.listWork<Pair<String?, IntArray>>(Pair(null, intArrayOf(SAVE_FAILED, 0, missing)), { out -> done(out.first, out.second) }, {
+                    var all: JSONObject = this.readLists()
+                    var again: Boolean = replace != null && all.has(replace)
+                    if (again) {
+                        all.remove(replace)
+                    }
+                    var verdict: Int = PlaylistImport.decide(all.length(), uris.size)
+                    var names: ArrayList<String> = ArrayList<String>()
+                    val keys = all.keys()
+                    while (keys.hasNext()) {
+                        names.add(keys.next())
+                    }
+                    var name: String? = if (verdict != PlaylistImport.OK) null else if (again) replace else PlaylistImport.pickName(names, base)
+                    if (verdict != PlaylistImport.OK) {
+                        Pair(null, intArrayOf(verdict, 0, missing))
+                    } else if (name == null) {
+                        Pair(null, intArrayOf(PlaylistImport.NO_NAME, 0, missing))
+                    } else {
+                        // Aceeași limită de piese ca la salvare; piesele dublate din fișier intră o singură dată.
+                        var seen: HashSet<String> = HashSet<String>()
+                        var keptUris: ArrayList<String> = ArrayList<String>(Math.min(uris.size, PLAYLIST_MAX))
+                        var keptLabels: ArrayList<String> = ArrayList<String>(Math.min(uris.size, PLAYLIST_MAX))
+                        for (i in 0 until uris.size) {
+                            if (keptUris.size >= PLAYLIST_MAX) {
+                                break
+                            }
+                            var uri: String = uris.get(i)
+                            if (uri.isEmpty() || !seen.add(uri)) {
+                                continue
+                            }
+                            keptUris.add(uri)
+                            keptLabels.add(if (i < labels.size) labels.get(i) else "")
+                        }
+                        var one: JSONObject = JSONObject()
+                        one.put("u", JSONArray(keptUris) as Any)
+                        one.put("n", JSONArray(keptLabels) as Any)
+                        one.put(PlaylistOrder.SAVED, System.currentTimeMillis())
+                        all.put(name, one as Any)
+                        if (this.writeBig(BigLists.PLAYLISTS, all.toString())) Pair(name, intArrayOf(PlaylistImport.OK, keptUris.size, missing)) else Pair(null, intArrayOf(SAVE_FAILED, 0, missing))
+                    }
+                })
+            }
         }, "halovyn-m3u-in", {
+            var read: Array<Any> = this.resolveM3u(doc)
+            arrayOf<Any>(read[0], read[1], read[2], this.docName(doc) ?: "")
+        })
+    }
+    // Numele afișat al documentului ales („Rock.m3u”), fără să-l deschidă; null dacă furnizorul nu-l spune.
+    private fun docName(doc: Uri): String? {
+        try {
+            if ("file".equals(doc.getScheme())) {
+                return doc.getLastPathSegment()
+            }
+            this.getContentResolver().query(doc, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst() && !cursor.isNull(0)) {
+                    return cursor.getString(0)
+                }
+            }
+        } catch (ignored: RuntimeException) {
+            // Furnizor fără coloana DISPLAY_NAME, permisiune retrasă: numele de rezervă.
+        }
+        return null
+    }
+    // Pe firul importului: piesele din fișier, căutate în biblioteca telefonului. {adrese, nume, negăsite}.
+    private fun resolveM3u(doc: Uri): Array<Any> {
+        run {
             var raw: ByteArray = this.readSmall(doc)
             var entries: ArrayList<M3u.Entry> = M3u.parse(String(raw, java.nio.charset.StandardCharsets.UTF_8))
             var folder: String? = null
@@ -4758,8 +4844,8 @@ class PlaybackService : Service() {
                 outUris.add(found)
                 outLabels.add(entry.label)
             }
-            arrayOf<Any>(outUris, outLabels, missing)
-        })
+            return arrayOf<Any>(outUris, outLabels, missing)
+        }
     }
     // Toate piesele audio ale telefonului, după cale și după numele fișierului (o singură interogare, pe
     // firul importului). Fără permisiunea pentru muzică (SecurityException) hărțile rămân goale.

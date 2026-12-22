@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Բիթրեյթ</string>
     <string name="track_about_size">Չափ</string>
     <string name="track_about_place">Տեղ</string>
+    <string name="pl_import_saved">Ներմուծել որպես պահված երգացանկ (.m3u)</string>
+    <string name="d_pl_import_saved">Պահում է .m3u կամ .m3u8 ֆայլի երգերը որպես նոր երգացանկ՝ ֆայլի անունով։ Հերթը չի փոխվում։</string>
+    <string name="pl_import_saved_done">«%1$s» երգացանկը պահվեց, երգեր՝ %2$d։</string>
+    <string name="pl_import_saved_missing">«%1$s» երգացանկը պահվեց, երգեր՝ %2$d։ Հեռախոսում չգտնվեց՝ %3$d։</string>
 </resources>

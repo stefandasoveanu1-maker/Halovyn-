@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">ಬಿಟ್‌ರೇಟ್</string>
     <string name="track_about_size">ಗಾತ್ರ</string>
     <string name="track_about_place">ಸ್ಥಳ</string>
+    <string name="pl_import_saved">ಉಳಿಸಿದ ಪ್ಲೇಲಿಸ್ಟ್ ಆಗಿ ಆಮದು ಮಾಡಿ (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u ಅಥವಾ .m3u8 ಫೈಲ್‌ನ ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಫೈಲ್ ಹೆಸರಿನ ಹೊಸ ಪ್ಲೇಲಿಸ್ಟ್ ಆಗಿ ಉಳಿಸುತ್ತದೆ. ಸರತಿ ಬದಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="pl_import_saved_done">“%1$s” ಪ್ಲೇಲಿಸ್ಟ್ %2$d ಟ್ರ್ಯಾಕ್‌ಗಳೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="pl_import_saved_missing">“%1$s” ಪ್ಲೇಲಿಸ್ಟ್ %2$d ಟ್ರ್ಯಾಕ್‌ಗಳೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ. %3$d ಫೋನ್‌ನಲ್ಲಿ ಸಿಗಲಿಲ್ಲ.</string>
 </resources>

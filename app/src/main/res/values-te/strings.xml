@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">బిట్‌రేట్</string>
     <string name="track_about_size">పరిమాణం</string>
     <string name="track_about_place">స్థానం</string>
+    <string name="pl_import_saved">సేవ్ చేసిన ప్లేలిస్ట్‌గా దిగుమతి చేయండి (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u లేదా .m3u8 ఫైల్‌లోని ట్రాక్‌లను ఫైల్ పేరుతో కొత్త ప్లేలిస్ట్‌గా సేవ్ చేస్తుంది. క్యూ మారదు.</string>
+    <string name="pl_import_saved_done">“%1$s” ప్లేలిస్ట్ %2$d ట్రాక్‌లతో సేవ్ అయింది.</string>
+    <string name="pl_import_saved_missing">“%1$s” ప్లేలిస్ట్ %2$d ట్రాక్‌లతో సేవ్ అయింది. %3$d ఫోన్‌లో కనబడలేదు.</string>
 </resources>

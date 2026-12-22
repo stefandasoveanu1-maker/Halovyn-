@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Ráta giotán</string>
     <string name="track_about_size">Méid</string>
     <string name="track_about_place">Suíomh</string>
+    <string name="pl_import_saved">Iompórtáil mar sheinmliosta sábháilte (.m3u)</string>
+    <string name="d_pl_import_saved">Sábhálann sé na rianta ó chomhad .m3u nó .m3u8 mar sheinmliosta nua le hainm an chomhaid. Ní athraíonn an scuaine.</string>
+    <string name="pl_import_saved_done">Sábháladh an seinmliosta “%1$s” le %2$d rian.</string>
+    <string name="pl_import_saved_missing">Sábháladh an seinmliosta “%1$s” le %2$d rian. Níor aimsíodh %3$d ar an bhfón.</string>
 </resources>

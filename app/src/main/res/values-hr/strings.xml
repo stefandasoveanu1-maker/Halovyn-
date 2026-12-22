@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Brzina prijenosa</string>
     <string name="track_about_size">Veličina</string>
     <string name="track_about_place">Lokacija</string>
+    <string name="pl_import_saved">Uvezi kao spremljeni popis za reprodukciju (.m3u)</string>
+    <string name="d_pl_import_saved">Sprema pjesme iz datoteke .m3u ili .m3u8 kao novi popis s imenom datoteke. Red se ne mijenja.</string>
+    <string name="pl_import_saved_done">Popis „%1$s” je spremljen, pjesama: %2$d.</string>
+    <string name="pl_import_saved_missing">Popis „%1$s” je spremljen, pjesama: %2$d. Nije pronađeno na telefonu: %3$d.</string>
 </resources>

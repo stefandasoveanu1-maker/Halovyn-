@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Shpejtësia e biteve</string>
     <string name="track_about_size">Madhësia</string>
     <string name="track_about_place">Vendndodhja</string>
+    <string name="pl_import_saved">Importo si listë e ruajtur (.m3u)</string>
+    <string name="d_pl_import_saved">Ruan këngët nga një skedar .m3u ose .m3u8 si listë të re me emrin e skedarit. Radha nuk ndryshon.</string>
+    <string name="pl_import_saved_done">Lista “%1$s” u ruajt me %2$d këngë.</string>
+    <string name="pl_import_saved_missing">Lista “%1$s” u ruajt me %2$d këngë. %3$d nuk u gjetën në telefon.</string>
 </resources>

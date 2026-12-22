@@ -16,7 +16,7 @@ android {
         applicationId = "app.halovyn.visualizer"
         minSdk = 24
         targetSdk = 37
-        versionCode = 106
+        versionCode = 107
         versionName = "1.12.0"
         externalNativeBuild {
             cmake {

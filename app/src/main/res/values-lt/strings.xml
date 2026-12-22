@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bitų sparta</string>
     <string name="track_about_size">Dydis</string>
     <string name="track_about_place">Vieta</string>
+    <string name="pl_import_saved">Importuoti kaip išsaugotą grojaraštį (.m3u)</string>
+    <string name="d_pl_import_saved">Išsaugo .m3u arba .m3u8 failo dainas kaip naują grojaraštį failo pavadinimu. Eilė nesikeičia.</string>
+    <string name="pl_import_saved_done">Grojaraštis „%1$s“ išsaugotas, dainų: %2$d.</string>
+    <string name="pl_import_saved_missing">Grojaraštis „%1$s“ išsaugotas, dainų: %2$d. Telefone nerasta: %3$d.</string>
 </resources>

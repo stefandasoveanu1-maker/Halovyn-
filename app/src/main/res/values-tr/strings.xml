@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bit hızı</string>
     <string name="track_about_size">Boyut</string>
     <string name="track_about_place">Konum</string>
+    <string name="pl_import_saved">Kayıtlı çalma listesi olarak içe aktar (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u veya .m3u8 dosyasındaki parçaları dosyanın adıyla yeni bir çalma listesi olarak kaydeder. Sıra değişmez.</string>
+    <string name="pl_import_saved_done">“%1$s” listesi %2$d parçayla kaydedildi.</string>
+    <string name="pl_import_saved_missing">“%1$s” listesi %2$d parçayla kaydedildi. %3$d parça telefonda bulunamadı.</string>
 </resources>

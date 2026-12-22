@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">ბიტრეიტი</string>
     <string name="track_about_size">ზომა</string>
     <string name="track_about_place">მდებარეობა</string>
+    <string name="pl_import_saved">შენახულ დასაკრავ სიად იმპორტი (.m3u)</string>
+    <string name="d_pl_import_saved">ინახავს .m3u ან .m3u8 ფაილის ტრეკებს ახალ დასაკრავ სიად ფაილის სახელით. რიგი არ იცვლება.</string>
+    <string name="pl_import_saved_done">დასაკრავი სია „%1$s“ შენახულია, ტრეკები: %2$d.</string>
+    <string name="pl_import_saved_missing">დასაკრავი სია „%1$s“ შენახულია, ტრეკები: %2$d. ტელეფონზე ვერ მოიძებნა: %3$d.</string>
 </resources>

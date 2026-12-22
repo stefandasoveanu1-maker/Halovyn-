@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bitsnelheid</string>
     <string name="track_about_size">Grootte</string>
     <string name="track_about_place">Locatie</string>
+    <string name="pl_import_saved">Importeren als opgeslagen afspeellijst (.m3u)</string>
+    <string name="d_pl_import_saved">Slaat de nummers uit een .m3u- of .m3u8-bestand op als nieuwe afspeellijst met de bestandsnaam. De wachtrij verandert niet.</string>
+    <string name="pl_import_saved_done">Afspeellijst ‘%1$s’ opgeslagen met %2$d nummers.</string>
+    <string name="pl_import_saved_missing">Afspeellijst ‘%1$s’ opgeslagen met %2$d nummers. %3$d niet gevonden op de telefoon.</string>
 </resources>

@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bithastighet</string>
     <string name="track_about_size">Størrelse</string>
     <string name="track_about_place">Plassering</string>
+    <string name="pl_import_saved">Importer som lagret spilleliste (.m3u)</string>
+    <string name="d_pl_import_saved">Lagrer sporene fra en .m3u- eller .m3u8-fil som en ny spilleliste med filnavnet. Køen endres ikke.</string>
+    <string name="pl_import_saved_done">Spillelisten «%1$s» er lagret med %2$d spor.</string>
+    <string name="pl_import_saved_missing">Spillelisten «%1$s» er lagret med %2$d spor. %3$d ble ikke funnet på telefonen.</string>
 </resources>

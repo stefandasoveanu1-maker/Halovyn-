@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">बिटरेट</string>
     <string name="track_about_size">आकार</string>
     <string name="track_about_place">स्थान</string>
+    <string name="pl_import_saved">जतन केलेली प्लेलिस्ट म्हणून आयात करा (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u किंवा .m3u8 फाइलमधील ट्रॅक फाइलच्या नावाने नवीन प्लेलिस्ट म्हणून जतन करते. रांग बदलत नाही.</string>
+    <string name="pl_import_saved_done">“%1$s” प्लेलिस्ट %2$d ट्रॅकसह जतन केली.</string>
+    <string name="pl_import_saved_missing">“%1$s” प्लेलिस्ट %2$d ट्रॅकसह जतन केली. %3$d फोनवर सापडले नाहीत.</string>
 </resources>

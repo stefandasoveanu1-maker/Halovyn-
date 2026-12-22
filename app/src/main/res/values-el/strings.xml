@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Ρυθμός bit</string>
     <string name="track_about_size">Μέγεθος</string>
     <string name="track_about_place">Τοποθεσία</string>
+    <string name="pl_import_saved">Εισαγωγή ως αποθηκευμένη λίστα (.m3u)</string>
+    <string name="d_pl_import_saved">Αποθηκεύει τα κομμάτια ενός αρχείου .m3u ή .m3u8 ως νέα λίστα με το όνομα του αρχείου. Η ουρά δεν αλλάζει.</string>
+    <string name="pl_import_saved_done">Η λίστα «%1$s» αποθηκεύτηκε με %2$d κομμάτια.</string>
+    <string name="pl_import_saved_missing">Η λίστα «%1$s» αποθηκεύτηκε με %2$d κομμάτια. %3$d δεν βρέθηκαν στο τηλέφωνο.</string>
 </resources>

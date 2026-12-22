@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bistempo</string>
     <string name="track_about_size">Grootte</string>
     <string name="track_about_place">Ligging</string>
+    <string name="pl_import_saved">Voer in as gestoorde snitlys (.m3u)</string>
+    <string name="d_pl_import_saved">Stoor die snitte uit ’n .m3u- of .m3u8-lêer as ’n nuwe snitlys met die lêernaam. Die tou verander nie.</string>
+    <string name="pl_import_saved_done">Snitlys “%1$s” gestoor met %2$d snitte.</string>
+    <string name="pl_import_saved_missing">Snitlys “%1$s” gestoor met %2$d snitte. %3$d is nie op die foon gevind nie.</string>
 </resources>

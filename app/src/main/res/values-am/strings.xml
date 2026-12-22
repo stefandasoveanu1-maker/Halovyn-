@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">የቢት መጠን</string>
     <string name="track_about_size">መጠን</string>
     <string name="track_about_place">አካባቢ</string>
+    <string name="pl_import_saved">እንደ የተቀመጠ አጫዋች ዝርዝር አስመጣ (.m3u)</string>
+    <string name="d_pl_import_saved">ከ.m3u ወይም .m3u8 ፋይል ያሉትን ትራኮች በፋይሉ ስም እንደ አዲስ አጫዋች ዝርዝር ያስቀምጣል። ወረፋው አይቀየርም።</string>
+    <string name="pl_import_saved_done">አጫዋች ዝርዝር «%1$s» በ%2$d ትራኮች ተቀምጧል።</string>
+    <string name="pl_import_saved_missing">አጫዋች ዝርዝር «%1$s» በ%2$d ትራኮች ተቀምጧል። %3$d በስልኩ ላይ አልተገኙም።</string>
 </resources>

@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bitu pārraides ātrums</string>
     <string name="track_about_size">Izmērs</string>
     <string name="track_about_place">Atrašanās vieta</string>
+    <string name="pl_import_saved">Importēt kā saglabātu atskaņošanas sarakstu (.m3u)</string>
+    <string name="d_pl_import_saved">Saglabā .m3u vai .m3u8 faila dziesmas kā jaunu sarakstu ar faila nosaukumu. Rinda nemainās.</string>
+    <string name="pl_import_saved_done">Saraksts “%1$s” saglabāts, dziesmu: %2$d.</string>
+    <string name="pl_import_saved_missing">Saraksts “%1$s” saglabāts, dziesmu: %2$d. Tālrunī nav atrastas: %3$d.</string>
 </resources>

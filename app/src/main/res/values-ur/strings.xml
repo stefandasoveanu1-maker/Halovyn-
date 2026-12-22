@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">بٹ ریٹ</string>
     <string name="track_about_size">سائز</string>
     <string name="track_about_place">مقام</string>
+    <string name="pl_import_saved">محفوظ پلے لسٹ کے طور پر درآمد کریں (.m3u)</string>
+    <string name="d_pl_import_saved">‎.m3u یا ‎.m3u8 فائل کے ٹریکس کو فائل کے نام سے نئی پلے لسٹ کے طور پر محفوظ کرتا ہے۔ قطار نہیں بدلتی۔</string>
+    <string name="pl_import_saved_done">پلے لسٹ “%1$s” %2$d ٹریکس کے ساتھ محفوظ ہو گئی۔</string>
+    <string name="pl_import_saved_missing">پلے لسٹ “%1$s” %2$d ٹریکس کے ساتھ محفوظ ہو گئی۔ %3$d فون پر نہیں ملے۔</string>
 </resources>

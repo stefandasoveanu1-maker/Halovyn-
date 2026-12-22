@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u немесе .m3u8 файлындағы тректерді файл атымен жаңа ойнату тізімі ретінде сақтайды. Кезек өзгермейді.</string>
     <string name="pl_import_saved_done">«%1$s» тізімі сақталды, тректер: %2$d.</string>
     <string name="pl_import_saved_missing">«%1$s» тізімі сақталды, тректер: %2$d. Телефоннан табылмады: %3$d.</string>
+    <string name="pl_export_all">Барлық ойнату тізімдерін экспорттау (.m3u)</string>
+    <string name="d_pl_export_all">Қалтаны таңдаңыз: әр сақталған тізім өз атымен жеке .m3u файлына айналады.</string>
+    <string name="pl_exported_all">Экспортталған тізімдер: %2$d ішінен %1$d.</string>
 </resources>

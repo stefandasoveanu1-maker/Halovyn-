@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u または .m3u8 ファイルの曲を、ファイル名の新しいプレイリストとして保存します。再生キューは変わりません。</string>
     <string name="pl_import_saved_done">プレイリスト「%1$s」を %2$d 曲で保存しました。</string>
     <string name="pl_import_saved_missing">プレイリスト「%1$s」を %2$d 曲で保存しました。%3$d 曲はスマートフォンに見つかりませんでした。</string>
+    <string name="pl_export_all">すべてのプレイリストをエクスポート (.m3u)</string>
+    <string name="d_pl_export_all">フォルダを選択すると、保存した各プレイリストがその名前の .m3u ファイルになります。</string>
+    <string name="pl_exported_all">エクスポートしたプレイリスト: %2$d 件中 %1$d 件</string>
 </resources>

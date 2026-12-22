@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Enregistre les titres d\'un fichier .m3u ou .m3u8 comme nouvelle playlist portant le nom du fichier. La file ne change pas.</string>
     <string name="pl_import_saved_done">Playlist « %1$s » enregistrée avec %2$d titres.</string>
     <string name="pl_import_saved_missing">Playlist « %1$s » enregistrée avec %2$d titres. %3$d introuvables sur le téléphone.</string>
+    <string name="pl_export_all">Exporter toutes les playlists (.m3u)</string>
+    <string name="d_pl_export_all">Choisissez un dossier : chaque playlist enregistrée devient son propre fichier .m3u, à son nom.</string>
+    <string name="pl_exported_all">Playlists exportées : %1$d sur %2$d.</string>
 </resources>

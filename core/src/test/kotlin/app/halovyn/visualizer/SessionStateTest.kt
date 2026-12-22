@@ -458,6 +458,7 @@ object SessionStateTest {
         PlaylistRenameTest.main(args)
         PlaylistCopyTest.main(args)
         PlaylistImportTest.main(args)
+        PlaylistFilesTest.main(args)
         PlaylistOrderTest.main(args)
         PlaylistAddTest.main(args)
         PlaylistTrimTest.main(args)

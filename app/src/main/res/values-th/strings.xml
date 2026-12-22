@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">บันทึกเพลงจากไฟล์ .m3u หรือ .m3u8 เป็นเพลย์ลิสต์ใหม่ตามชื่อไฟล์ คิวไม่เปลี่ยน</string>
     <string name="pl_import_saved_done">บันทึกเพลย์ลิสต์ “%1$s” แล้ว %2$d เพลง</string>
     <string name="pl_import_saved_missing">บันทึกเพลย์ลิสต์ “%1$s” แล้ว %2$d เพลง ไม่พบในโทรศัพท์ %3$d เพลง</string>
+    <string name="pl_export_all">ส่งออกเพลย์ลิสต์ทั้งหมด (.m3u)</string>
+    <string name="d_pl_export_all">เลือกโฟลเดอร์: เพลย์ลิสต์ที่บันทึกแต่ละรายการจะเป็นไฟล์ .m3u แยกตามชื่อของมัน</string>
+    <string name="pl_exported_all">เพลย์ลิสต์ที่ส่งออก: %1$d จาก %2$d</string>
 </resources>

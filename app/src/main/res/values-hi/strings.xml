@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u या .m3u8 फ़ाइल के ट्रैक फ़ाइल के नाम से नई प्लेलिस्ट के रूप में सहेजता है। कतार नहीं बदलती।</string>
     <string name="pl_import_saved_done">प्लेलिस्ट “%1$s” %2$d ट्रैक के साथ सहेजी गई।</string>
     <string name="pl_import_saved_missing">प्लेलिस्ट “%1$s” %2$d ट्रैक के साथ सहेजी गई। %3$d फ़ोन पर नहीं मिले।</string>
+    <string name="pl_export_all">सभी प्लेलिस्ट निर्यात करें (.m3u)</string>
+    <string name="d_pl_export_all">एक फ़ोल्डर चुनें: हर सहेजी गई प्लेलिस्ट उसके नाम से अलग .m3u फ़ाइल बनेगी।</string>
+    <string name="pl_exported_all">निर्यात की गई प्लेलिस्ट: %2$d में से %1$d।</string>
 </resources>

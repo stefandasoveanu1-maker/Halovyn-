@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Guarda las canciones de un archivo .m3u o .m3u8 como una lista nueva con el nombre del archivo. La cola no cambia.</string>
     <string name="pl_import_saved_done">Lista «%1$s» guardada con %2$d canciones.</string>
     <string name="pl_import_saved_missing">Lista «%1$s» guardada con %2$d canciones. %3$d no se encontraron en el teléfono.</string>
+    <string name="pl_export_all">Exportar todas las listas (.m3u)</string>
+    <string name="d_pl_export_all">Elige una carpeta: cada lista guardada se convierte en su propio archivo .m3u, con su nombre.</string>
+    <string name="pl_exported_all">Listas exportadas: %1$d de %2$d.</string>
 </resources>

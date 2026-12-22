@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u वा .m3u8 फाइलका ट्र्याकहरू फाइलको नाममा नयाँ प्लेलिस्टका रूपमा सुरक्षित गर्छ। लाइन परिवर्तन हुँदैन।</string>
     <string name="pl_import_saved_done">“%1$s” प्लेलिस्ट %2$d ट्र्याकसहित सुरक्षित भयो।</string>
     <string name="pl_import_saved_missing">“%1$s” प्लेलिस्ट %2$d ट्र्याकसहित सुरक्षित भयो। %3$d फोनमा भेटिएनन्।</string>
+    <string name="pl_export_all">सबै प्लेलिस्ट निर्यात गर्नुहोस् (.m3u)</string>
+    <string name="d_pl_export_all">फोल्डर छान्नुहोस्: हरेक सुरक्षित प्लेलिस्ट आफ्नै नामको छुट्टै .m3u फाइल बन्छ।</string>
+    <string name="pl_exported_all">निर्यात गरिएका प्लेलिस्ट: %2$d मध्ये %1$d।</string>
 </resources>

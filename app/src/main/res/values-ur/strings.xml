@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">‎.m3u یا ‎.m3u8 فائل کے ٹریکس کو فائل کے نام سے نئی پلے لسٹ کے طور پر محفوظ کرتا ہے۔ قطار نہیں بدلتی۔</string>
     <string name="pl_import_saved_done">پلے لسٹ “%1$s” %2$d ٹریکس کے ساتھ محفوظ ہو گئی۔</string>
     <string name="pl_import_saved_missing">پلے لسٹ “%1$s” %2$d ٹریکس کے ساتھ محفوظ ہو گئی۔ %3$d فون پر نہیں ملے۔</string>
+    <string name="pl_export_all">تمام پلے لسٹس برآمد کریں (.m3u)</string>
+    <string name="d_pl_export_all">فولڈر منتخب کریں: ہر محفوظ پلے لسٹ اپنے نام کی الگ .m3u فائل بن جائے گی۔</string>
+    <string name="pl_exported_all">برآمد شدہ پلے لسٹس: %2$d میں سے %1$d۔</string>
 </resources>

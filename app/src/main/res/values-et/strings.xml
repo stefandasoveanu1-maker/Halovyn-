@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Salvestab .m3u- või .m3u8-faili lood uue esitusloendina faili nimega. Järjekord ei muutu.</string>
     <string name="pl_import_saved_done">Esitusloend „%1$s” salvestati, lugusid: %2$d.</string>
     <string name="pl_import_saved_missing">Esitusloend „%1$s” salvestati, lugusid: %2$d. Telefonist ei leitud: %3$d.</string>
+    <string name="pl_export_all">Ekspordi kõik esitusloendid (.m3u)</string>
+    <string name="d_pl_export_all">Valige kaust: iga salvestatud esitusloend saab oma nimega eraldi .m3u-failiks.</string>
+    <string name="pl_exported_all">Eksporditud esitusloendid: %1$d / %2$d.</string>
 </resources>

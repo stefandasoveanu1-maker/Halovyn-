@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">រក្សាទុកបទពីឯកសារ .m3u ឬ .m3u8 ជាបញ្ជីចាក់ថ្មីដោយប្រើឈ្មោះឯកសារ។ ជួរមិនផ្លាស់ប្តូរទេ។</string>
     <string name="pl_import_saved_done">បានរក្សាទុកបញ្ជីចាក់ «%1$s» ជាមួយ %2$d បទ។</string>
     <string name="pl_import_saved_missing">បានរក្សាទុកបញ្ជីចាក់ «%1$s» ជាមួយ %2$d បទ។ រកមិនឃើញ %3$d បទនៅលើទូរសព្ទ។</string>
+    <string name="pl_export_all">នាំចេញបញ្ជីចាក់ទាំងអស់ (.m3u)</string>
+    <string name="d_pl_export_all">ជ្រើសថត៖ បញ្ជីចាក់ដែលបានរក្សាទុកនីមួយៗក្លាយជាឯកសារ .m3u ដាច់ដោយឡែក តាមឈ្មោះរបស់វា។</string>
+    <string name="pl_exported_all">បញ្ជីចាក់ដែលបាននាំចេញ៖ %1$d ក្នុងចំណោម %2$d។</string>
 </resources>

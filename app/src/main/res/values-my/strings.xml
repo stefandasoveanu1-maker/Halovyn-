@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u သို့မဟုတ် .m3u8 ဖိုင်မှ သီချင်းများကို ဖိုင်အမည်ဖြင့် ဖွင့်စာရင်းအသစ်အဖြစ် သိမ်းသည်။ တန်းစီစာရင်း မပြောင်းပါ။</string>
     <string name="pl_import_saved_done">ဖွင့်စာရင်း “%1$s” ကို သီချင်း %2$d ပုဒ်ဖြင့် သိမ်းပြီးပါပြီ။</string>
     <string name="pl_import_saved_missing">ဖွင့်စာရင်း “%1$s” ကို သီချင်း %2$d ပုဒ်ဖြင့် သိမ်းပြီးပါပြီ။ ဖုန်းထဲတွင် %3$d ပုဒ် မတွေ့ပါ။</string>
+    <string name="pl_export_all">ပလေးလစ်အားလုံးကို ထုတ်ယူရန် (.m3u)</string>
+    <string name="d_pl_export_all">ဖိုင်တွဲတစ်ခုရွေးပါ- သိမ်းထားသော ပလေးလစ်တစ်ခုစီသည် ၎င်း၏အမည်ဖြင့် သီးခြား .m3u ဖိုင်ဖြစ်လာမည်။</string>
+    <string name="pl_exported_all">ထုတ်ယူပြီး ပလေးလစ်များ- %2$d ခုအနက် %1$d ခု။</string>
 </resources>

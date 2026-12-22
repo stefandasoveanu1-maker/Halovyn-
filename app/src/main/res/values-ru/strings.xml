@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Сохраняет треки из файла .m3u или .m3u8 как новый плейлист с именем файла. Очередь не меняется.</string>
     <string name="pl_import_saved_done">Плейлист «%1$s» сохранён, треков: %2$d.</string>
     <string name="pl_import_saved_missing">Плейлист «%1$s» сохранён, треков: %2$d. Не найдено на телефоне: %3$d.</string>
+    <string name="pl_export_all">Экспортировать все плейлисты (.m3u)</string>
+    <string name="d_pl_export_all">Выберите папку: каждый сохранённый плейлист станет отдельным файлом .m3u со своим названием.</string>
+    <string name="pl_exported_all">Экспортировано плейлистов: %1$d из %2$d.</string>
 </resources>

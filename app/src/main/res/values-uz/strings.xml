@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u yoki .m3u8 fayldagi treklarni fayl nomi bilan yangi pleylist sifatida saqlaydi. Navbat o‘zgarmaydi.</string>
     <string name="pl_import_saved_done">“%1$s” pleylisti saqlandi, treklar: %2$d.</string>
     <string name="pl_import_saved_missing">“%1$s” pleylisti saqlandi, treklar: %2$d. Telefonda topilmadi: %3$d.</string>
+    <string name="pl_export_all">Barcha pleylistlarni eksport qilish (.m3u)</string>
+    <string name="d_pl_export_all">Jild tanlang: har bir saqlangan pleylist o‘z nomi bilan alohida .m3u faylga aylanadi.</string>
+    <string name="pl_exported_all">Eksport qilingan pleylistlar: %2$d tadan %1$d ta.</string>
 </resources>

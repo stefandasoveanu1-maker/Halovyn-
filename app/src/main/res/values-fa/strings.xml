@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">آهنگ‌های یک فایل ‎.m3u یا ‎.m3u8 را با نام فایل به‌عنوان فهرست پخش جدید ذخیره می‌کند. صف تغییر نمی‌کند.</string>
     <string name="pl_import_saved_done">فهرست پخش «%1$s» با %2$d آهنگ ذخیره شد.</string>
     <string name="pl_import_saved_missing">فهرست پخش «%1$s» با %2$d آهنگ ذخیره شد. %3$d آهنگ در تلفن پیدا نشد.</string>
+    <string name="pl_export_all">خروجی همه فهرست‌های پخش (.m3u)</string>
+    <string name="d_pl_export_all">یک پوشه انتخاب کنید: هر فهرست پخش ذخیره‌شده یک فایل .m3u جداگانه با نام خودش می‌شود.</string>
+    <string name="pl_exported_all">فهرست‌های پخش خروجی‌گرفته: %1$d از %2$d.</string>
 </resources>

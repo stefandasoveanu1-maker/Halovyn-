@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u හෝ .m3u8 ගොනුවක ගීත ගොනුවේ නමින් නව ධාවන ලැයිස්තුවක් ලෙස සුරකියි. පෝලිම වෙනස් නොවේ.</string>
     <string name="pl_import_saved_done">“%1$s” ධාවන ලැයිස්තුව ගීත %2$d ක් සමඟ සුරැකිණි.</string>
     <string name="pl_import_saved_missing">“%1$s” ධාවන ලැයිස්තුව ගීත %2$d ක් සමඟ සුරැකිණි. %3$d ක් දුරකථනයේ හමු නොවීය.</string>
+    <string name="pl_export_all">සියලු ධාවන ලැයිස්තු නිර්යාත කරන්න (.m3u)</string>
+    <string name="d_pl_export_all">ෆෝල්ඩරයක් තෝරන්න: සුරැකි සෑම ධාවන ලැයිස්තුවක්ම එහි නමින් වෙනම .m3u ගොනුවක් වේ.</string>
+    <string name="pl_exported_all">නිර්යාත කළ ලැයිස්තු: %2$d න් %1$d.</string>
 </resources>

@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Ги зачувува песните од датотека .m3u или .m3u8 како нова плејлиста со името на датотеката. Редот не се менува.</string>
     <string name="pl_import_saved_done">Плејлистата „%1$s“ е зачувана со %2$d песни.</string>
     <string name="pl_import_saved_missing">Плејлистата „%1$s“ е зачувана со %2$d песни. %3$d не беа пронајдени на телефонот.</string>
+    <string name="pl_export_all">Извези ги сите плејлисти (.m3u)</string>
+    <string name="d_pl_export_all">Изберете папка: секоја зачувана плејлиста станува посебна .m3u датотека со своето име.</string>
+    <string name="pl_exported_all">Извезени плејлисти: %1$d од %2$d.</string>
 </resources>

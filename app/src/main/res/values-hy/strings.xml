@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Պահում է .m3u կամ .m3u8 ֆայլի երգերը որպես նոր երգացանկ՝ ֆայլի անունով։ Հերթը չի փոխվում։</string>
     <string name="pl_import_saved_done">«%1$s» երգացանկը պահվեց, երգեր՝ %2$d։</string>
     <string name="pl_import_saved_missing">«%1$s» երգացանկը պահվեց, երգեր՝ %2$d։ Հեռախոսում չգտնվեց՝ %3$d։</string>
+    <string name="pl_export_all">Արտահանել բոլոր երգացանկերը (.m3u)</string>
+    <string name="d_pl_export_all">Ընտրեք թղթապանակ. յուրաքանչյուր պահված երգացանկ կդառնա իր անունով առանձին .m3u ֆայլ։</string>
+    <string name="pl_exported_all">Արտահանված երգացանկեր՝ %1$d / %2$d։</string>
 </resources>

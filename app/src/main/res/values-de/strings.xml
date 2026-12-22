@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Speichert die Titel aus einer .m3u- oder .m3u8-Datei als neue Playlist mit dem Dateinamen. Die Warteschlange bleibt unverändert.</string>
     <string name="pl_import_saved_done">Playlist „%1$s“ mit %2$d Titeln gespeichert.</string>
     <string name="pl_import_saved_missing">Playlist „%1$s“ mit %2$d Titeln gespeichert. %3$d wurden auf dem Telefon nicht gefunden.</string>
+    <string name="pl_export_all">Alle Playlists exportieren (.m3u)</string>
+    <string name="d_pl_export_all">Ordner wählen: Jede gespeicherte Playlist wird zu einer eigenen .m3u-Datei mit ihrem Namen.</string>
+    <string name="pl_exported_all">Exportierte Playlists: %1$d von %2$d.</string>
 </resources>

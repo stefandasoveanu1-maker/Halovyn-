@@ -3510,7 +3510,7 @@ open class MainActivity : Activity() {
             openPage("menu:playlist")
             return
         }
-        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_add_current, R.string.pl_open, R.string.pl_rename, R.string.pl_copy, R.string.pl_trim, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_import, R.string.pl_import_saved, R.string.pl_order), { which -> 
+        showNamed(getString(R.string.playlists), intArrayOf(R.string.pl_save, R.string.pl_add_current, R.string.pl_open, R.string.pl_rename, R.string.pl_copy, R.string.pl_trim, R.string.pl_delete, R.string.pl_export, R.string.pl_export_one, R.string.pl_export_all, R.string.pl_import, R.string.pl_import_saved, R.string.pl_order), { which -> 
     if (which == 0) {
         askPlaylistName(null, null, false)
     } else if (which == 1) {
@@ -3530,8 +3530,10 @@ open class MainActivity : Activity() {
 } else if (which == 8) {
     pickPlaylist(PL_EXPORT)
 } else if (which == 9) {
-    askImport(false)
+    askExportAll()
 } else if (which == 10) {
+    askImport(false)
+} else if (which == 11) {
     askImport(true)
 } else {
     switchPlaylistOrder(which)
@@ -3586,6 +3588,28 @@ open class MainActivity : Activity() {
             Toast.makeText(this, R.string.file_failed, Toast.LENGTH_LONG).show()
         }
     }
+    // Exportul tuturor playlisturilor salvate odată: întâi se află dacă există vreunul (citire pe firul
+    // playlisturilor, nu pe cel principal), apoi omul alege un dosar în selectorul de sistem (Android 5.0+,
+    // fără permisiuni noi; card SD, stick USB). Fără selector de dosare (unele telefoane
+    // Android Go sau fără „Fișiere”), un mesaj în loc de cădere.
+    private fun askExportAll() {
+        var service: PlaybackService = player ?: return
+        val weak: java.lang.ref.WeakReference<MainActivity> = weakSelf()
+        service.playlistNames(PlaylistOrder.BY_NAME, { names, saved, counts ->
+            var self: MainActivity? = weak.get()
+            if (self != null && !self.isFinishing() && !self.isDestroyed()) {
+                if (names.isEmpty()) {
+                    Toast.makeText(self, R.string.pl_empty, Toast.LENGTH_SHORT).show()
+                } else {
+                    try {
+                        self.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), EXPORT_ALL)
+                    } catch (failed: RuntimeException) {
+                        Toast.makeText(self, R.string.file_failed, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        })
+    }
     // Importul unui .m3u / .m3u8: tipurile sub care îl arată furnizorii diferă (audio/x-mpegurl,
     // application/vnd.apple.mpegurl, text/plain sau application/octet-stream pe telefoanele mai vechi).
     // Cu saved, fișierul devine un playlist salvat nou (cu numele fișierului), nu piese în coadă.
@@ -3631,6 +3655,18 @@ open class MainActivity : Activity() {
                 // Piese negăsite fără acces la muzică: aceeași explicație ca la importul în coadă.
                 if (result[2] > 0 && (code == PlaylistImport.OK || code == PlaylistImport.EMPTY)) {
                     weak.get()?.offerLibraryAccess(doc, true, name)
+                }
+            })
+            return
+        }
+        if (mode == M3U_ALL) {
+            service.exportAllPlaylists(doc, { counts ->
+                if (counts == null) {
+                    Toast.makeText(app, R.string.file_failed, Toast.LENGTH_LONG).show()
+                } else if (counts[1] == 0) {
+                    Toast.makeText(app, R.string.pl_empty, Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(app, app.getString(R.string.pl_exported_all, counts[0], counts[1]), Toast.LENGTH_LONG).show()
                 }
             })
             return
@@ -5044,9 +5080,13 @@ open class MainActivity : Activity() {
     }
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
         super.onActivityResult(request, result, data)
-        if ((request == EXPORT || request == IMPORT || request == IMPORT_SAVED) && result == RESULT_OK) {
+        if ((request == EXPORT || request == IMPORT || request == IMPORT_SAVED || request == EXPORT_ALL) && result == RESULT_OK) {
             var doc: Uri? = data?.getData()
             if (doc != null) {
+                if (request == EXPORT_ALL) {
+                    sendM3u(M3U_ALL, doc)
+                    return
+                }
                 // Un fișier ales acum e un import nou: nu înlocuiește playlistul unei reluări neterminate.
                 retryName = null
                 sendM3u(if (request == EXPORT) M3U_EXPORT else if (request == IMPORT_SAVED) M3U_SAVED else M3U_IMPORT, doc)
@@ -7815,9 +7855,11 @@ open class MainActivity : Activity() {
         private const val EXPORT = 14
         private const val IMPORT = 15
         private const val IMPORT_SAVED = 21
+        private const val EXPORT_ALL = 22
         private const val M3U_IMPORT = 0
         private const val M3U_EXPORT = 1
         private const val M3U_SAVED = 2
+        private const val M3U_ALL = 3
         private const val PL_COPY = 17
         private const val PL_ADD = 18
         private const val PL_TRACK = 19

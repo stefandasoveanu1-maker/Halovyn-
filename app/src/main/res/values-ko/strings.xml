@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u 또는 .m3u8 파일의 곡을 파일 이름의 새 재생목록으로 저장합니다. 재생 대기열은 바뀌지 않습니다.</string>
     <string name="pl_import_saved_done">재생목록 “%1$s”을(를) %2$d곡으로 저장했습니다.</string>
     <string name="pl_import_saved_missing">재생목록 “%1$s”을(를) %2$d곡으로 저장했습니다. %3$d곡은 휴대전화에서 찾지 못했습니다.</string>
+    <string name="pl_export_all">모든 재생목록 내보내기(.m3u)</string>
+    <string name="d_pl_export_all">폴더를 선택하세요. 저장된 각 재생목록이 이름별로 별도의 .m3u 파일이 됩니다.</string>
+    <string name="pl_exported_all">내보낸 재생목록: %2$d개 중 %1$d개</string>
 </resources>

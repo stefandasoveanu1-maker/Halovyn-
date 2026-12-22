@@ -137,7 +137,7 @@ FUNCTII = {
             "Favorite cu steluță și marcaje în piese.",
             "Bifează mai multe piese odată: mută, șterge, pune steluță.",
             "Până la 12 playlisturi salvate, cu data salvării și numărul de piese.",
-            "Import și export de playlisturi .m3u; un fișier .m3u poate deveni și playlist salvat, cu numele fișierului.",
+            "Import și export de playlisturi .m3u; un fișier .m3u poate deveni și playlist salvat, cu numele fișierului, iar „Exportă toate playlisturile (.m3u)” le scrie pe toate odată într-un dosar ales.",
             "„Cele mai ascultate” în Setări: primele 10 piese după redări, cu minutele ascultate din fiecare, totalul redărilor și minutele ascultate, doar pe telefon; „Redă-le” le pornește una după alta.",
             "Ordonarea Listei după album (în ordinea pieselor din album), după durată sau după dată (cele mai noi piese de pe telefon întâi).",
             "„Anulează ordonarea” în mai mulți pași: ultimele 5 ordonări ale Listei se anulează pe rând, de la cea mai nouă (3 pe telefoanele cu memorie puțină).",
@@ -188,7 +188,7 @@ FUNCTII = {
             "Starred favorites and bookmarks inside tracks.",
             "Select many tracks at once: move, delete, star.",
             "Up to 12 saved playlists, with the save date and track count.",
-            "Import and export .m3u playlists; a .m3u file can also become a saved playlist named after the file.",
+            "Import and export .m3u playlists; a .m3u file can also become a saved playlist named after the file, and “Export all playlists (.m3u)” writes them all at once into a folder you choose.",
             "“Most played” in Settings: your top 10 tracks by plays, with the minutes listened to each one, total plays and minutes listened, kept on the phone only; “Play them” plays them one after another.",
             "Sort the queue by album (in album track order), by duration or by date (newest tracks on the phone first).",
             "“Undo ordering” in several steps: the last 5 queue orderings are undone one by one, newest first (3 on phones with little memory).",
@@ -309,12 +309,14 @@ NOUTATI = {
         ("liste", "Liste și playlisturi", [
             "„Anulează ordonarea” merge acum în mai mulți pași: după câteva ordonări la rând (după nume, album, durată, dată, inversare, amestecare), fiecare apăsare, sau Ctrl+Z pe tastatură, aduce înapoi ordinea de dinaintea uneia, de la cea mai nouă la cea mai veche.",
             "Se țin ultimele 5 ordonări (3 pe telefoanele cu memorie puțină), doar cât aplicația e deschisă; o piesă adăugată, ștearsă sau mutată de mână oprește anularea, ca să nu se piardă nimic.",
+            "„Exportă toate playlisturile (.m3u)” în meniul Playlisturi: alegi un dosar (pe telefon, card SD sau stick USB), iar fiecare playlist salvat devine un fișier .m3u separat, cu numele lui.",
         ]),
     ],
     "en": [
         ("liste", "Lists and playlists", [
             "“Undo ordering” now works in several steps: after a few orderings in a row (by name, album, duration, date, reverse, shuffle), each tap, or Ctrl+Z on a keyboard, brings back the order from before one of them, newest first.",
             "The last 5 orderings are kept (3 on phones with little memory), only while the app is open; adding, removing or moving a track by hand stops the undo, so nothing gets lost.",
+            "“Export all playlists (.m3u)” in the Playlists menu: choose a folder (on the phone, SD card or USB stick) and each saved playlist becomes its own .m3u file, named after it.",
         ]),
     ],
 }
@@ -334,9 +336,9 @@ PAGINI = {
     },
     "noutati": {
         "ro": ("Noutăți – ce e nou în Halovyn",
-               "Ce e nou în Halovyn 1.13.0: „Anulează ordonarea” în mai mulți pași, pentru ultimele 5 ordonări ale Listei."),
+               "Ce e nou în Halovyn 1.13.0: „Anulează ordonarea” în mai mulți pași și exportul tuturor playlisturilor salvate odată, ca fișiere .m3u."),
         "en": ("What's new – Halovyn music player",
-               "What's new in Halovyn 1.13.0: “Undo ordering” in several steps, for the last 5 queue orderings."),
+               "What's new in Halovyn 1.13.0: “Undo ordering” in several steps and exporting all saved playlists at once as .m3u files."),
     },
     "versiuni": {
         "ro": ("Versiuni în Google Play – Halovyn",

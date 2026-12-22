@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u ಅಥವಾ .m3u8 ಫೈಲ್‌ನ ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ಫೈಲ್ ಹೆಸರಿನ ಹೊಸ ಪ್ಲೇಲಿಸ್ಟ್ ಆಗಿ ಉಳಿಸುತ್ತದೆ. ಸರತಿ ಬದಲಾಗುವುದಿಲ್ಲ.</string>
     <string name="pl_import_saved_done">“%1$s” ಪ್ಲೇಲಿಸ್ಟ್ %2$d ಟ್ರ್ಯಾಕ್‌ಗಳೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ.</string>
     <string name="pl_import_saved_missing">“%1$s” ಪ್ಲೇಲಿಸ್ಟ್ %2$d ಟ್ರ್ಯಾಕ್‌ಗಳೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ. %3$d ಫೋನ್‌ನಲ್ಲಿ ಸಿಗಲಿಲ್ಲ.</string>
+    <string name="pl_export_all">ಎಲ್ಲಾ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ (.m3u)</string>
+    <string name="d_pl_export_all">ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ: ಉಳಿಸಿದ ಪ್ರತಿಯೊಂದು ಪ್ಲೇಲಿಸ್ಟ್ ಅದರ ಹೆಸರಿನ ಪ್ರತ್ಯೇಕ .m3u ಫೈಲ್ ಆಗುತ್ತದೆ.</string>
+    <string name="pl_exported_all">ರಫ್ತು ಮಾಡಿದ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳು: %2$d ರಲ್ಲಿ %1$d.</string>
 </resources>

@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">ინახავს .m3u ან .m3u8 ფაილის ტრეკებს ახალ დასაკრავ სიად ფაილის სახელით. რიგი არ იცვლება.</string>
     <string name="pl_import_saved_done">დასაკრავი სია „%1$s“ შენახულია, ტრეკები: %2$d.</string>
     <string name="pl_import_saved_missing">დასაკრავი სია „%1$s“ შენახულია, ტრეკები: %2$d. ტელეფონზე ვერ მოიძებნა: %3$d.</string>
+    <string name="pl_export_all">ყველა დასაკრავი სიის ექსპორტი (.m3u)</string>
+    <string name="d_pl_export_all">აირჩიეთ საქაღალდე: თითოეული შენახული სია გახდება ცალკე .m3u ფაილი თავისი სახელით.</string>
+    <string name="pl_exported_all">ექსპორტირებული სიები: %1$d / %2$d.</string>
 </resources>

@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Egy .m3u vagy .m3u8 fájl számait új lejátszási listaként menti a fájl nevével. A sor nem változik.</string>
     <string name="pl_import_saved_done">A(z) „%1$s” lista mentve, számok: %2$d.</string>
     <string name="pl_import_saved_missing">A(z) „%1$s” lista mentve, számok: %2$d. Nem található a telefonon: %3$d.</string>
+    <string name="pl_export_all">Az összes lejátszási lista exportálása (.m3u)</string>
+    <string name="d_pl_export_all">Válasszon mappát: minden mentett lista saját nevű, külön .m3u fájl lesz.</string>
+    <string name="pl_exported_all">Exportált listák: %1$d / %2$d.</string>
 </resources>

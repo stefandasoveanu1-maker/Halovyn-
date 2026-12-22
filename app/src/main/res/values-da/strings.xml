@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Gemmer numrene fra en .m3u- eller .m3u8-fil som en ny playliste med filens navn. Køen ændres ikke.</string>
     <string name="pl_import_saved_done">Playlisten “%1$s” er gemt med %2$d numre.</string>
     <string name="pl_import_saved_missing">Playlisten “%1$s” er gemt med %2$d numre. %3$d blev ikke fundet på telefonen.</string>
+    <string name="pl_export_all">Eksportér alle playlister (.m3u)</string>
+    <string name="d_pl_export_all">Vælg en mappe: hver gemt playliste bliver sin egen .m3u-fil med sit navn.</string>
+    <string name="pl_exported_all">Eksporterede playlister: %1$d af %2$d.</string>
 </resources>

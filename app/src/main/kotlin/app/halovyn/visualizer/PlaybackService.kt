@@ -4318,7 +4318,10 @@ class PlaybackService : Service() {
     // Doar pe firul saveWork (ca readLists): adresele și numele pieselor unui playlist salvat, sau null
     // dacă playlistul nu mai există (șters între timp) ori fișierul nu poate fi citit.
     private fun readPlaylist(name: String): Array<ArrayList<String>>? {
-        var one: JSONObject? = this.readLists().optJSONObject(name)
+        return this.pickPlaylist(this.readLists(), name)
+    }
+    private fun pickPlaylist(all: JSONObject, name: String): Array<ArrayList<String>>? {
+        var one: JSONObject? = all.optJSONObject(name)
         var uris: JSONArray? = one?.optJSONArray("u")
         if (one == null || uris == null) {
             return null
@@ -4597,44 +4600,123 @@ class PlaybackService : Service() {
             } else {
                 var uris: ArrayList<Uri> = ArrayList<Uri>(read[0].size)
                 var labels: ArrayList<String> = ArrayList<String>(read[0].size)
-                for (i in 0 until read[0].size) {
-                    var raw: String = read[0].get(i)
-                    if (raw.isEmpty()) {
-                        continue
-                    }
-                    var uri: Uri = Uri.parse(raw)
-                    var label: String = if (i < read[1].size) read[1].get(i) else ""
-                    uris.add(uri)
-                    labels.add(if (label.isEmpty()) this.shortName(uri) else label)
-                }
+                this.m3uRows(read[0], read[1], uris, labels)
                 this.writeM3u(doc, uris, labels, done)
             }
         }, { this.readPlaylist(name) })
     }
-    private fun writeM3u(doc: Uri, uris: ArrayList<Uri>, labels: ArrayList<String>, done: (Int) -> Unit) {
-        var count: Int = uris.size
-        this.fileWork(-1, done, "halovyn-m3u-out", {
-            var places: ArrayList<String> = this.m3uPlaces(uris)
-            var text: ByteArray = M3u.write(places, labels).toByteArray(java.nio.charset.StandardCharsets.UTF_8)
-            var resolver: ContentResolver = this.getContentResolver()
-            // „wt” golește fișierul vechi; unii furnizori (Google Drive, unele „Fișiere” vechi) știu doar „w”.
-            var out: java.io.OutputStream? = try {
-                resolver.openOutputStream(doc, "wt")
-            } catch (unsupported: IllegalArgumentException) {
-                resolver.openOutputStream(doc, "w")
-            } catch (unsupported: java.io.FileNotFoundException) {
-                resolver.openOutputStream(doc, "w")
-            }
-            if (out == null) {
-                -1
+    // Exportul tuturor playlisturilor salvate odată, într-un dosar ales de om (selectorul de dosare de sistem,
+    // fără permisiuni noi; merge și spre card SD sau stick USB): câte un fișier .m3u pentru
+    // fiecare playlist, cu numele lui făcut potrivit pentru orice sistem de fișiere (PlaylistFiles).
+    // Playlisturile se citesc pe firul saveWork (doar adresele și numele, fără JSON-ul întreg ținut după),
+    // iar fișierele se scriu pe un fir propriu, unul câte unul, ca memoria să rămână mică și pe telefoanele
+    // cu 1-2 GB RAM. Întoarce [scrise, total] (total 0 = niciun playlist salvat) sau null dacă playlisturile
+    // nu s-au putut citi ori dosarul nu mai poate fi folosit (card scos, acces retras).
+    fun exportAllPlaylists(tree: Uri, done: (IntArray?) -> Unit) {
+        this.listWork<ArrayList<Array<ArrayList<String>>>?>(null, { read ->
+            if (read == null || this.gone) {
+                done(null)
+            } else if (read.isEmpty()) {
+                done(intArrayOf(0, 0))
             } else {
-                out.use { stream ->
-                    stream.write(text)
-                    stream.flush()
-                }
-                count
+                this.writeAllM3u(tree, read, done)
             }
+        }, {
+            var all: JSONObject = this.readLists()
+            var found: ArrayList<Array<ArrayList<String>>> = ArrayList<Array<ArrayList<String>>>()
+            var names: ArrayList<String> = ArrayList<String>()
+            val keys = all.keys()
+            while (keys.hasNext() && names.size < PlaylistCopy.MAX) {
+                names.add(keys.next())
+            }
+            // Aceeași ordine ca în lista de playlisturi (după nume), ca numerele „ (2)” să fie previzibile.
+            for (name in PlaylistOrder.sort(names, ArrayList<Long>(), PlaylistOrder.BY_NAME)) {
+                var one: Array<ArrayList<String>>? = this.pickPlaylist(all, name)
+                if (one != null) {
+                    found.add(arrayOf(arrayListOf(name), one[0], one[1]))
+                }
+            }
+            found
         })
+    }
+    private fun writeAllM3u(tree: Uri, read: ArrayList<Array<ArrayList<String>>>, done: (IntArray?) -> Unit) {
+        this.fileWork<IntArray?>(null, done, "halovyn-m3u-all", {
+            var resolver: ContentResolver = this.getContentResolver()
+            var parent: Uri = android.provider.DocumentsContract.buildDocumentUriUsingTree(tree, android.provider.DocumentsContract.getTreeDocumentId(tree))
+            var titles: ArrayList<String> = ArrayList<String>(read.size)
+            for (one in read) {
+                titles.add(one[0].get(0))
+            }
+            var files: kotlin.collections.List<String> = PlaylistFiles.names(titles)
+            var written: Int = 0
+            for (i in 0 until read.size) {
+                var uris: ArrayList<Uri> = ArrayList<Uri>(read.get(i)[1].size)
+                var labels: ArrayList<String> = ArrayList<String>(read.get(i)[1].size)
+                this.m3uRows(read.get(i)[1], read.get(i)[2], uris, labels)
+                // Adresele citite se eliberează pe rând, ca în memorie să stea doar playlistul scris acum.
+                read.get(i)[1].clear()
+                read.get(i)[2].clear()
+                var doc: Uri? = null
+                try {
+                    // Pe Android 7.0–9 createDocument aruncă FileNotFoundException, pe 10+ poate întoarce null;
+                    // un furnizor care are deja un fișier cu acest nume adaugă singur „ (1)”, fără să-l șteargă.
+                    doc = android.provider.DocumentsContract.createDocument(resolver, parent, "audio/x-mpegurl", files.get(i))
+                    if (doc != null && this.m3uOut(doc, uris, labels) >= 0) {
+                        written++
+                        doc = null
+                    }
+                } catch (failed: Exception) {
+                    // Un playlist care nu se poate scrie (dosar plin, card scos) nu le oprește pe celelalte.
+                }
+                if (doc != null) {
+                    // Fișierul gol rămas dintr-o scriere eșuată se șterge, ca să nu pară un playlist fără piese.
+                    try {
+                        android.provider.DocumentsContract.deleteDocument(resolver, doc)
+                    } catch (ignored: Exception) {
+                    }
+                }
+            }
+            intArrayOf(written, read.size)
+        })
+    }
+    // Adresele și numele unui playlist salvat, cum se scriu în .m3u: rândurile goale se sar, iar piesele fără
+    // nume salvat primesc numele fișierului, ca la deschiderea playlistului.
+    private fun m3uRows(raw: ArrayList<String>, names: ArrayList<String>, uris: ArrayList<Uri>, labels: ArrayList<String>) {
+        for (i in 0 until raw.size) {
+            var one: String = raw.get(i)
+            if (one.isEmpty()) {
+                continue
+            }
+            var uri: Uri = Uri.parse(one)
+            var label: String = if (i < names.size) names.get(i) else ""
+            uris.add(uri)
+            labels.add(if (label.isEmpty()) this.shortName(uri) else label)
+        }
+    }
+    private fun writeM3u(doc: Uri, uris: ArrayList<Uri>, labels: ArrayList<String>, done: (Int) -> Unit) {
+        this.fileWork(-1, done, "halovyn-m3u-out", { this.m3uOut(doc, uris, labels) })
+    }
+    // Doar pe un fir de fundal. Întoarce câte piese s-au scris sau -1 dacă documentul nu s-a putut deschide.
+    private fun m3uOut(doc: Uri, uris: ArrayList<Uri>, labels: ArrayList<String>): Int {
+        var places: ArrayList<String> = this.m3uPlaces(uris)
+        var text: ByteArray = M3u.write(places, labels).toByteArray(java.nio.charset.StandardCharsets.UTF_8)
+        var resolver: ContentResolver = this.getContentResolver()
+        // „wt” golește fișierul vechi; unii furnizori (Google Drive, unele „Fișiere” vechi) știu doar „w”.
+        var out: java.io.OutputStream? = try {
+            resolver.openOutputStream(doc, "wt")
+        } catch (unsupported: IllegalArgumentException) {
+            resolver.openOutputStream(doc, "w")
+        } catch (unsupported: java.io.FileNotFoundException) {
+            resolver.openOutputStream(doc, "w")
+        }
+        if (out == null) {
+            return -1
+        }
+        out.use { stream ->
+            stream.write(text)
+            stream.flush()
+        }
+        return uris.size
     }
     // Căile scrise în .m3u: pentru piesele din bibliotecă (content://media/…) calea fișierului, citită
     // din MediaStore în grupuri de câte 400 (sub limita de 999 de parametri a SQLite de pe Android 7);

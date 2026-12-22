@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Tallentaa .m3u- tai .m3u8-tiedoston kappaleet uudeksi soittolistaksi tiedoston nimellä. Jono ei muutu.</string>
     <string name="pl_import_saved_done">Soittolista ”%1$s” tallennettiin, kappaleita: %2$d.</string>
     <string name="pl_import_saved_missing">Soittolista ”%1$s” tallennettiin, kappaleita: %2$d. Puhelimesta ei löytynyt: %3$d.</string>
+    <string name="pl_export_all">Vie kaikki soittolistat (.m3u)</string>
+    <string name="d_pl_export_all">Valitse kansio: jokaisesta tallennetusta soittolistasta tulee oma nimetty .m3u-tiedosto.</string>
+    <string name="pl_exported_all">Vietyjä soittolistoja: %1$d/%2$d.</string>
 </resources>

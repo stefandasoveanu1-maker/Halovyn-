@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Išsaugo .m3u arba .m3u8 failo dainas kaip naują grojaraštį failo pavadinimu. Eilė nesikeičia.</string>
     <string name="pl_import_saved_done">Grojaraštis „%1$s“ išsaugotas, dainų: %2$d.</string>
     <string name="pl_import_saved_missing">Grojaraštis „%1$s“ išsaugotas, dainų: %2$d. Telefone nerasta: %3$d.</string>
+    <string name="pl_export_all">Eksportuoti visus grojaraščius (.m3u)</string>
+    <string name="d_pl_export_all">Pasirinkite aplanką: kiekvienas išsaugotas grojaraštis taps atskiru .m3u failu su savo pavadinimu.</string>
+    <string name="pl_exported_all">Eksportuota grojaraščių: %1$d iš %2$d.</string>
 </resources>

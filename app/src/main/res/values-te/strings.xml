@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u లేదా .m3u8 ఫైల్‌లోని ట్రాక్‌లను ఫైల్ పేరుతో కొత్త ప్లేలిస్ట్‌గా సేవ్ చేస్తుంది. క్యూ మారదు.</string>
     <string name="pl_import_saved_done">“%1$s” ప్లేలిస్ట్ %2$d ట్రాక్‌లతో సేవ్ అయింది.</string>
     <string name="pl_import_saved_missing">“%1$s” ప్లేలిస్ట్ %2$d ట్రాక్‌లతో సేవ్ అయింది. %3$d ఫోన్‌లో కనబడలేదు.</string>
+    <string name="pl_export_all">అన్ని ప్లేలిస్ట్‌లను ఎగుమతి చేయండి (.m3u)</string>
+    <string name="d_pl_export_all">ఫోల్డర్ ఎంచుకోండి: సేవ్ చేసిన ప్రతి ప్లేలిస్ట్ దాని పేరుతో వేరే .m3u ఫైల్ అవుతుంది.</string>
+    <string name="pl_exported_all">ఎగుమతి చేసిన ప్లేలిస్ట్‌లు: %2$d లో %1$d.</string>
 </resources>

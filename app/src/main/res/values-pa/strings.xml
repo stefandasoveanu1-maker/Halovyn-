@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u ਜਾਂ .m3u8 ਫ਼ਾਈਲ ਦੇ ਟਰੈਕ ਫ਼ਾਈਲ ਦੇ ਨਾਮ ਨਾਲ ਨਵੀਂ ਪਲੇਲਿਸਟ ਵਜੋਂ ਸੰਭਾਲਦਾ ਹੈ। ਕਤਾਰ ਨਹੀਂ ਬਦਲਦੀ।</string>
     <string name="pl_import_saved_done">ਪਲੇਲਿਸਟ “%1$s” %2$d ਟਰੈਕਾਂ ਨਾਲ ਸੰਭਾਲੀ ਗਈ।</string>
     <string name="pl_import_saved_missing">ਪਲੇਲਿਸਟ “%1$s” %2$d ਟਰੈਕਾਂ ਨਾਲ ਸੰਭਾਲੀ ਗਈ। %3$d ਫ਼ੋਨ ਉੱਤੇ ਨਹੀਂ ਮਿਲੇ।</string>
+    <string name="pl_export_all">ਸਾਰੀਆਂ ਪਲੇਲਿਸਟਾਂ ਨਿਰਯਾਤ ਕਰੋ (.m3u)</string>
+    <string name="d_pl_export_all">ਫੋਲਡਰ ਚੁਣੋ: ਹਰ ਰੱਖਿਅਤ ਪਲੇਲਿਸਟ ਆਪਣੇ ਨਾਂ ਵਾਲੀ ਵੱਖਰੀ .m3u ਫਾਈਲ ਬਣੇਗੀ।</string>
+    <string name="pl_exported_all">ਨਿਰਯਾਤ ਕੀਤੀਆਂ ਪਲੇਲਿਸਟਾਂ: %2$d ਵਿੱਚੋਂ %1$d।</string>
 </resources>

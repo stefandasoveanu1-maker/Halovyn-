@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Desa les pistes d\'un fitxer .m3u o .m3u8 com una llista nova amb el nom del fitxer. La cua no canvia.</string>
     <string name="pl_import_saved_done">S\'ha desat la llista «%1$s» amb %2$d pistes.</string>
     <string name="pl_import_saved_missing">S\'ha desat la llista «%1$s» amb %2$d pistes. %3$d no s\'han trobat al telèfon.</string>
+    <string name="pl_export_all">Exporta totes les llistes (.m3u)</string>
+    <string name="d_pl_export_all">Tria una carpeta: cada llista desada es converteix en un fitxer .m3u propi, amb el seu nom.</string>
+    <string name="pl_exported_all">Llistes exportades: %1$d de %2$d.</string>
 </resources>

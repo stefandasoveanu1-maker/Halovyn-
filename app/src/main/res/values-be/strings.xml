@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Захоўвае трэкі з файла .m3u або .m3u8 як новы плэйліст з назвай файла. Чарга не змяняецца.</string>
     <string name="pl_import_saved_done">Плэйліст «%1$s» захаваны, трэкаў: %2$d.</string>
     <string name="pl_import_saved_missing">Плэйліст «%1$s» захаваны, трэкаў: %2$d. Не знойдзена на тэлефоне: %3$d.</string>
+    <string name="pl_export_all">Экспартаваць усе плэйлісты (.m3u)</string>
+    <string name="d_pl_export_all">Выберыце папку: кожны захаваны плэйліст стане асобным файлам .m3u з яго назвай.</string>
+    <string name="pl_exported_all">Экспартавана плэйлістаў: %1$d з %2$d.</string>
 </resources>

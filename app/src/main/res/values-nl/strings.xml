@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Slaat de nummers uit een .m3u- of .m3u8-bestand op als nieuwe afspeellijst met de bestandsnaam. De wachtrij verandert niet.</string>
     <string name="pl_import_saved_done">Afspeellijst ‘%1$s’ opgeslagen met %2$d nummers.</string>
     <string name="pl_import_saved_missing">Afspeellijst ‘%1$s’ opgeslagen met %2$d nummers. %3$d niet gevonden op de telefoon.</string>
+    <string name="pl_export_all">Alle afspeellijsten exporteren (.m3u)</string>
+    <string name="d_pl_export_all">Kies een map: elke opgeslagen afspeellijst wordt een eigen .m3u-bestand met haar naam.</string>
+    <string name="pl_exported_all">Geëxporteerde afspeellijsten: %1$d van %2$d.</string>
 </resources>

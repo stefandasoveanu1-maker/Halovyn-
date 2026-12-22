@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Αποθηκεύει τα κομμάτια ενός αρχείου .m3u ή .m3u8 ως νέα λίστα με το όνομα του αρχείου. Η ουρά δεν αλλάζει.</string>
     <string name="pl_import_saved_done">Η λίστα «%1$s» αποθηκεύτηκε με %2$d κομμάτια.</string>
     <string name="pl_import_saved_missing">Η λίστα «%1$s» αποθηκεύτηκε με %2$d κομμάτια. %3$d δεν βρέθηκαν στο τηλέφωνο.</string>
+    <string name="pl_export_all">Εξαγωγή όλων των λιστών (.m3u)</string>
+    <string name="d_pl_export_all">Επιλέξτε φάκελο: κάθε αποθηκευμένη λίστα γίνεται ξεχωριστό αρχείο .m3u με το όνομά της.</string>
+    <string name="pl_exported_all">Λίστες που εξήχθησαν: %1$d από %2$d.</string>
 </resources>

@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">ບັນທຶກເພງຈາກໄຟລ໌ .m3u ຫຼື .m3u8 ເປັນລາຍການຫຼິ້ນໃໝ່ຕາມຊື່ໄຟລ໌. ຄິວບໍ່ປ່ຽນ.</string>
     <string name="pl_import_saved_done">ບັນທຶກລາຍການຫຼິ້ນ “%1$s” ແລ້ວ, %2$d ເພງ.</string>
     <string name="pl_import_saved_missing">ບັນທຶກລາຍການຫຼິ້ນ “%1$s” ແລ້ວ, %2$d ເພງ. ບໍ່ພົບ %3$d ເພງໃນໂທລະສັບ.</string>
+    <string name="pl_export_all">ສົ່ງອອກລາຍການຫຼິ້ນທັງໝົດ (.m3u)</string>
+    <string name="d_pl_export_all">ເລືອກໂຟນເດີ: ລາຍການຫຼິ້ນທີ່ບັນທຶກແຕ່ລະອັນຈະເປັນໄຟລ໌ .m3u ແຍກຕາມຊື່ຂອງມັນ.</string>
+    <string name="pl_exported_all">ລາຍການຫຼິ້ນທີ່ສົ່ງອອກ: %1$d ຈາກ %2$d.</string>
 </resources>

@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u edo .m3u8 fitxategi bateko abestiak zerrenda berri gisa gordetzen ditu, fitxategiaren izenarekin. Ilara ez da aldatzen.</string>
     <string name="pl_import_saved_done">«%1$s» zerrenda gorde da, %2$d abestirekin.</string>
     <string name="pl_import_saved_missing">«%1$s» zerrenda gorde da, %2$d abestirekin. %3$d ez dira aurkitu telefonoan.</string>
+    <string name="pl_export_all">Esportatu erreprodukzio-zerrenda guztiak (.m3u)</string>
+    <string name="d_pl_export_all">Aukeratu karpeta bat: gordetako zerrenda bakoitza bere izeneko .m3u fitxategi bihurtuko da.</string>
+    <string name="pl_exported_all">Esportatutako zerrendak: %1$d / %2$d.</string>
 </resources>

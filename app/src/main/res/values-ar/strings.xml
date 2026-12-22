@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">يحفظ المقاطع من ملف .m3u أو .m3u8 كقائمة تشغيل جديدة باسم الملف. لا تتغير قائمة الانتظار.</string>
     <string name="pl_import_saved_done">حُفظت قائمة التشغيل «%1$s» مع %2$d مقطعًا.</string>
     <string name="pl_import_saved_missing">حُفظت قائمة التشغيل «%1$s» مع %2$d مقطعًا. لم يُعثر على %3$d في الهاتف.</string>
+    <string name="pl_export_all">تصدير كل قوائم التشغيل (.m3u)</string>
+    <string name="d_pl_export_all">اختر مجلدًا: تصبح كل قائمة تشغيل محفوظة ملف .m3u مستقلًا باسمها.</string>
+    <string name="pl_exported_all">قوائم التشغيل المُصدَّرة: %1$d من %2$d.</string>
 </resources>

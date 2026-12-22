@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u அல்லது .m3u8 கோப்பில் உள்ள பாடல்களைக் கோப்பின் பெயரில் புதிய பிளேலிஸ்ட்டாகச் சேமிக்கிறது. வரிசை மாறாது.</string>
     <string name="pl_import_saved_done">“%1$s” பிளேலிஸ்ட் %2$d பாடல்களுடன் சேமிக்கப்பட்டது.</string>
     <string name="pl_import_saved_missing">“%1$s” பிளேலிஸ்ட் %2$d பாடல்களுடன் சேமிக்கப்பட்டது. %3$d மொபைலில் கிடைக்கவில்லை.</string>
+    <string name="pl_export_all">அனைத்து பிளேலிஸ்ட்களையும் ஏற்றுமதி செய் (.m3u)</string>
+    <string name="d_pl_export_all">ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்: சேமித்த ஒவ்வொரு பிளேலிஸ்ட்டும் அதன் பெயரில் தனி .m3u கோப்பாகும்.</string>
+    <string name="pl_exported_all">ஏற்றுமதி செய்த பிளேலிஸ்ட்கள்: %2$d இல் %1$d.</string>
 </resources>

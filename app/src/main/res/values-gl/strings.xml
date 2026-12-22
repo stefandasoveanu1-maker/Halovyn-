@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Garda as pistas dun ficheiro .m3u ou .m3u8 como unha lista nova co nome do ficheiro. A cola non cambia.</string>
     <string name="pl_import_saved_done">Gardouse a lista «%1$s» con %2$d pistas.</string>
     <string name="pl_import_saved_missing">Gardouse a lista «%1$s» con %2$d pistas. %3$d non se atoparon no teléfono.</string>
+    <string name="pl_export_all">Exportar todas as listas (.m3u)</string>
+    <string name="d_pl_export_all">Escolle un cartafol: cada lista gardada convértese no seu propio ficheiro .m3u, co seu nome.</string>
+    <string name="pl_exported_all">Listas exportadas: %1$d de %2$d.</string>
 </resources>

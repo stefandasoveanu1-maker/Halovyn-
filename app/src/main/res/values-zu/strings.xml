@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Ilondoloza amathrekhi asefayeleni le-.m3u noma le-.m3u8 njengohlu olusha olunegama lefayela. Ulayini awushintshi.</string>
     <string name="pl_import_saved_done">Uhlu “%1$s” lulondoloziwe namathrekhi angu-%2$d.</string>
     <string name="pl_import_saved_missing">Uhlu “%1$s” lulondoloziwe namathrekhi angu-%2$d. Angu-%3$d awatholakalanga efonini.</string>
+    <string name="pl_export_all">Thumela ngaphandle wonke ama-playlist (.m3u)</string>
+    <string name="d_pl_export_all">Khetha ifolda: i-playlist ngayinye elondoloziwe iba ifayela layo le-.m3u, ngegama layo.</string>
+    <string name="pl_exported_all">Ama-playlist athunyelwe: %1$d kwangu-%2$d.</string>
 </resources>

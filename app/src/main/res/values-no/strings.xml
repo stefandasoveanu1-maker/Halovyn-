@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Lagrer sporene fra en .m3u- eller .m3u8-fil som en ny spilleliste med filnavnet. Køen endres ikke.</string>
     <string name="pl_import_saved_done">Spillelisten «%1$s» er lagret med %2$d spor.</string>
     <string name="pl_import_saved_missing">Spillelisten «%1$s» er lagret med %2$d spor. %3$d ble ikke funnet på telefonen.</string>
+    <string name="pl_export_all">Eksporter alle spillelister (.m3u)</string>
+    <string name="d_pl_export_all">Velg en mappe: hver lagrede spilleliste blir sin egen .m3u-fil med sitt navn.</string>
+    <string name="pl_exported_all">Eksporterte spillelister: %1$d av %2$d.</string>
 </resources>

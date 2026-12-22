@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Shrani skladbe iz datoteke .m3u ali .m3u8 kot nov seznam z imenom datoteke. Vrsta se ne spremeni.</string>
     <string name="pl_import_saved_done">Seznam »%1$s« je shranjen, skladb: %2$d.</string>
     <string name="pl_import_saved_missing">Seznam »%1$s« je shranjen, skladb: %2$d. V telefonu ni bilo najdenih: %3$d.</string>
+    <string name="pl_export_all">Izvozi vse sezname predvajanja (.m3u)</string>
+    <string name="d_pl_export_all">Izberite mapo: vsak shranjen seznam postane svoja datoteka .m3u z njegovim imenom.</string>
+    <string name="pl_exported_all">Izvoženi seznami: %1$d od %2$d.</string>
 </resources>

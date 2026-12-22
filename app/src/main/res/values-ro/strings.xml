@@ -47,4 +47,7 @@
     <string name="d_pl_import_saved">Salvează piesele dintr-un fișier .m3u sau .m3u8 ca playlist nou, cu numele fișierului. Coada nu se schimbă.</string>
     <string name="pl_import_saved_done">Playlistul „%1$s” a fost salvat cu %2$d piese.</string>
     <string name="pl_import_saved_missing">Playlistul „%1$s” a fost salvat cu %2$d piese. %3$d nu au fost găsite pe telefon.</string>
+    <string name="pl_export_all">Exportă toate playlisturile (.m3u)</string>
+    <string name="d_pl_export_all">Alege un dosar: fiecare playlist salvat devine un fișier .m3u separat, cu numele lui.</string>
+    <string name="pl_exported_all">Playlisturi exportate: %1$d din %2$d.</string>
 </resources>

@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">Saves the tracks from a .m3u or .m3u8 file as a new playlist named after the file. The queue does not change.</string>
     <string name="pl_import_saved_done">Playlist “%1$s” saved with %2$d tracks.</string>
     <string name="pl_import_saved_missing">Playlist “%1$s” saved with %2$d tracks. %3$d were not found on the phone.</string>
+    <string name="pl_export_all">Export all playlists (.m3u)</string>
+    <string name="d_pl_export_all">Choose a folder: each saved playlist becomes its own .m3u file, named after it.</string>
+    <string name="pl_exported_all">Playlists exported: %1$d of %2$d.</string>
 </resources>

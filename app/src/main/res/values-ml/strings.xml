@@ -809,4 +809,7 @@
     <string name="d_pl_import_saved">.m3u അല്ലെങ്കിൽ .m3u8 ഫയലിലെ ട്രാക്കുകൾ ഫയലിന്റെ പേരിൽ പുതിയ പ്ലേലിസ്റ്റായി സംരക്ഷിക്കുന്നു. ക്യൂ മാറില്ല.</string>
     <string name="pl_import_saved_done">“%1$s” പ്ലേലിസ്റ്റ് %2$d ട്രാക്കുകളോടെ സംരക്ഷിച്ചു.</string>
     <string name="pl_import_saved_missing">“%1$s” പ്ലേലിസ്റ്റ് %2$d ട്രാക്കുകളോടെ സംരക്ഷിച്ചു. %3$d എണ്ണം ഫോണിൽ കണ്ടെത്തിയില്ല.</string>
+    <string name="pl_export_all">എല്ലാ പ്ലേലിസ്റ്റുകളും എക്സ്പോർട്ട് ചെയ്യുക (.m3u)</string>
+    <string name="d_pl_export_all">ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക: സംരക്ഷിച്ച ഓരോ പ്ലേലിസ്റ്റും അതിന്റെ പേരിൽ പ്രത്യേക .m3u ഫയലാകും.</string>
+    <string name="pl_exported_all">എക്സ്പോർട്ട് ചെയ്ത പ്ലേലിസ്റ്റുകൾ: %2$d-ൽ %1$d.</string>
 </resources>

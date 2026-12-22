@@ -810,4 +810,7 @@
     <string name="track_about_bitrate">Debit</string>
     <string name="track_about_size">Mărime</string>
     <string name="track_about_place">Locul</string>
+    <string name="pl_export_all">Exportă toate playlisturile (.m3u)</string>
+    <string name="d_pl_export_all">Alege un dosar: fiecare playlist salvat devine un fișier .m3u separat, cu numele lui.</string>
+    <string name="pl_exported_all">Playlisturi exportate: %1$d din %2$d.</string>
 </resources>

@@ -796,4 +796,13 @@
     <string name="d_fade_pause">रोकने पर संगीत धीरे-धीरे धीमा होता है और फिर चलाने पर धीरे-धीरे तेज़ होता है। हेडफ़ोन निकालने और कॉल पर यह तुरंत रुक जाता है।</string>
     <string name="fade_off">बंद</string>
     <string name="fade_one">1 सेकंड</string>
+    <string name="track_about">इस ट्रैक के बारे में</string>
+    <string name="track_about_none">अभी कोई ट्रैक नहीं चल रहा है।</string>
+    <string name="track_about_unknown">फ़ाइल का विवरण नहीं पढ़ा जा सका।</string>
+    <string name="track_about_rate">सैंपल रेट</string>
+    <string name="track_about_bits">बिट</string>
+    <string name="track_about_channels">चैनल</string>
+    <string name="track_about_bitrate">बिटरेट</string>
+    <string name="track_about_size">आकार</string>
+    <string name="track_about_place">स्थान</string>
 </resources>

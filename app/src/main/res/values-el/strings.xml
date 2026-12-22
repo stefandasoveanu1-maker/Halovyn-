@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Η μουσική χαμηλώνει σταδιακά στην παύση και δυναμώνει σταδιακά στη συνέχιση. Η αποσύνδεση ακουστικών και οι κλήσεις τη σταματούν αμέσως.</string>
     <string name="fade_off">Ανενεργό</string>
     <string name="fade_one">1 δευτερόλεπτο</string>
+    <string name="track_about">Σχετικά με το κομμάτι</string>
+    <string name="track_about_none">Δεν παίζει κανένα κομμάτι τώρα.</string>
+    <string name="track_about_unknown">Δεν ήταν δυνατή η ανάγνωση των στοιχείων του αρχείου.</string>
+    <string name="track_about_rate">Συχνότητα δειγματοληψίας</string>
+    <string name="track_about_bits">Bit</string>
+    <string name="track_about_channels">Κανάλια</string>
+    <string name="track_about_bitrate">Ρυθμός bit</string>
+    <string name="track_about_size">Μέγεθος</string>
+    <string name="track_about_place">Τοποθεσία</string>
 </resources>

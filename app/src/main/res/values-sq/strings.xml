@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Muzika zbehet gradualisht kur e ndalon dhe rritet gradualisht kur e rifillon. Heqja e kufjeve dhe thirrjet e ndalojnë ende menjëherë.</string>
     <string name="fade_off">Joaktiv</string>
     <string name="fade_one">1 sekondë</string>
+    <string name="track_about">Rreth këngës</string>
+    <string name="track_about_none">Tani nuk po luhet asnjë këngë.</string>
+    <string name="track_about_unknown">Të dhënat e skedarit nuk mund të lexoheshin.</string>
+    <string name="track_about_rate">Shpejtësia e mostrimit</string>
+    <string name="track_about_bits">Bit</string>
+    <string name="track_about_channels">Kanale</string>
+    <string name="track_about_bitrate">Shpejtësia e biteve</string>
+    <string name="track_about_size">Madhësia</string>
+    <string name="track_about_place">Vendndodhja</string>
 </resources>

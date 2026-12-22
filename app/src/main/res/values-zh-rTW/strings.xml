@@ -796,4 +796,13 @@
     <string name="d_fade_pause">暫停時音樂逐漸變弱，繼續時逐漸變強。拔除耳機和來電仍會立即停止播放。</string>
     <string name="fade_off">關閉</string>
     <string name="fade_one">1 秒</string>
+    <string name="track_about">關於此曲目</string>
+    <string name="track_about_none">目前沒有正在播放的曲目。</string>
+    <string name="track_about_unknown">無法讀取檔案資訊。</string>
+    <string name="track_about_rate">取樣率</string>
+    <string name="track_about_bits">位元深度</string>
+    <string name="track_about_channels">聲道</string>
+    <string name="track_about_bitrate">位元率</string>
+    <string name="track_about_size">大小</string>
+    <string name="track_about_place">位置</string>
 </resources>

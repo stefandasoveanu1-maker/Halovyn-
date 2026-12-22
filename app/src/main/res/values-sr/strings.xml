@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Музика се постепено утишава када паузирате и постепено појачава када наставите. Извлачење слушалица и позиви је и даље одмах заустављају.</string>
     <string name="fade_off">Искључено</string>
     <string name="fade_one">1 секунда</string>
+    <string name="track_about">О песми</string>
+    <string name="track_about_none">Тренутно се не пушта ниједна песма.</string>
+    <string name="track_about_unknown">Није могуће прочитати податке о датотеци.</string>
+    <string name="track_about_rate">Фреквенција</string>
+    <string name="track_about_bits">Битови</string>
+    <string name="track_about_channels">Канали</string>
+    <string name="track_about_bitrate">Битска брзина</string>
+    <string name="track_about_size">Величина</string>
+    <string name="track_about_place">Локација</string>
 </resources>

@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Die Musik wird bei Pause sanft ausgeblendet und beim Fortsetzen sanft eingeblendet. Abziehen der Kopfhörer und Anrufe stoppen sie weiterhin sofort.</string>
     <string name="fade_off">Aus</string>
     <string name="fade_one">1 Sekunde</string>
+    <string name="track_about">Über diesen Titel</string>
+    <string name="track_about_none">Gerade wird kein Titel abgespielt.</string>
+    <string name="track_about_unknown">Die Dateidetails konnten nicht gelesen werden.</string>
+    <string name="track_about_rate">Abtastrate</string>
+    <string name="track_about_bits">Bit</string>
+    <string name="track_about_channels">Kanäle</string>
+    <string name="track_about_bitrate">Bitrate</string>
+    <string name="track_about_size">Größe</string>
+    <string name="track_about_place">Speicherort</string>
 </resources>

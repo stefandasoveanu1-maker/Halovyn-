@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Pauzējot mūzika pakāpeniski apklust, bet turpinot pakāpeniski pastiprinās. Austiņu atvienošana un zvani to joprojām aptur uzreiz.</string>
     <string name="fade_off">Izslēgts</string>
     <string name="fade_one">1 sekunde</string>
+    <string name="track_about">Par dziesmu</string>
+    <string name="track_about_none">Pašlaik netiek atskaņota neviena dziesma.</string>
+    <string name="track_about_unknown">Neizdevās nolasīt faila datus.</string>
+    <string name="track_about_rate">Iztveršanas frekvence</string>
+    <string name="track_about_bits">Biti</string>
+    <string name="track_about_channels">Kanāli</string>
+    <string name="track_about_bitrate">Bitu pārraides ātrums</string>
+    <string name="track_about_size">Izmērs</string>
+    <string name="track_about_place">Atrašanās vieta</string>
 </resources>

@@ -796,4 +796,13 @@
     <string name="d_fade_pause">La música se desvanece al pausar y vuelve poco a poco al reanudar. Desconectar los auriculares y las llamadas la detienen al instante.</string>
     <string name="fade_off">Desactivado</string>
     <string name="fade_one">1 segundo</string>
+    <string name="track_about">Sobre la pista</string>
+    <string name="track_about_none">Ahora no suena ninguna pista.</string>
+    <string name="track_about_unknown">No se pudieron leer los datos del archivo.</string>
+    <string name="track_about_rate">Frecuencia</string>
+    <string name="track_about_bits">Bits</string>
+    <string name="track_about_channels">Canales</string>
+    <string name="track_about_bitrate">Tasa de bits</string>
+    <string name="track_about_size">Tamaño</string>
+    <string name="track_about_place">Ubicación</string>
 </resources>

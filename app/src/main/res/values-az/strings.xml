@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Fasilə verəndə musiqi tədricən səngiyir, davam etdirəndə tədricən qayıdır. Qulaqlığı çıxarmaq və zənglər onu dərhal dayandırır.</string>
     <string name="fade_off">Söndürülüb</string>
     <string name="fade_one">1 saniyə</string>
+    <string name="track_about">Bu trek haqqında</string>
+    <string name="track_about_none">Hazırda heç bir trek oxunmur.</string>
+    <string name="track_about_unknown">Faylın məlumatlarını oxumaq mümkün olmadı.</string>
+    <string name="track_about_rate">Nümunə tezliyi</string>
+    <string name="track_about_bits">Bitlər</string>
+    <string name="track_about_channels">Kanallar</string>
+    <string name="track_about_bitrate">Bit sürəti</string>
+    <string name="track_about_size">Ölçü</string>
+    <string name="track_about_place">Yer</string>
 </resources>

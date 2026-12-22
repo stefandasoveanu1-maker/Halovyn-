@@ -3,9 +3,9 @@ ci/play.py o trimite la prima încărcare a codului; la promovare se păstrează
 Se completează când versiunea e gata de lansare și se golește la trecerea la codul următor.
 
 <ro>
-Nou: stingere lină la pauză și la reluare (Setări > Ritm), teme de culori în degrade pentru vizualizator (Apus, Ocean, Aurora, Jar) și placă rapidă Redare/Pauză în panoul de notificări. În Setări > „Cele mai ascultate”, „Redă-le” pornește primele 10 piese din clasament, iar lângă fiecare apar minutele ascultate. Lista se ordonează și după dată, cele mai noi piese întâi, din „Meniu ordine” și din Setări > Listă. Pe toate telefoanele și tabletele, de la Android 7.0 la Android 17.
+Nou: „Despre piesă” în Setări (format, frecvență, biți, debit, mărime, dosar), stingere lină la pauză și la reluare (Setări > Ritm), teme în degrade pentru vizualizator (Apus, Ocean, Aurora, Jar) și placă rapidă Redare/Pauză în panoul de notificări. În „Cele mai ascultate”, „Redă-le” pornește primele 10 piese, cu minutele ascultate lângă fiecare. Lista se ordonează și după dată, cele mai noi întâi. Pe toate telefoanele și tabletele, de la Android 7.0 la Android 17.
 </ro>
 
 <en-US>
-New: fade on pause and resume (Settings > Pace), gradient color themes for the visualizer (Sunset, Ocean, Aurora, Ember) and a Play/Pause Quick Settings tile. In Settings > “Most played”, “Play them” starts the top 10 tracks, and each track shows the minutes listened. The queue can also be sorted by date, newest first, from the “Order menu” and Settings > Queue. On every phone and tablet, from Android 7.0 to Android 17.
+New: “About this track” in Settings (format, sample rate, bits, bitrate, size, folder), fade on pause and resume (Settings > Pace), gradient themes for the visualizer (Sunset, Ocean, Aurora, Ember) and a Play/Pause Quick Settings tile. In “Most played”, “Play them” starts the top 10 tracks, with the minutes listened next to each. The queue can also be sorted by date, newest first. On every phone and tablet, from Android 7.0 to Android 17.
 </en-US>

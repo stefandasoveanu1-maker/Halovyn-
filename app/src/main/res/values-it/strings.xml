@@ -796,4 +796,13 @@
     <string name="d_fade_pause">La musica sfuma quando metti in pausa e torna gradualmente quando riprendi. Scollegare le cuffie e le chiamate la fermano comunque subito.</string>
     <string name="fade_off">Disattivata</string>
     <string name="fade_one">1 secondo</string>
+    <string name="track_about">Info sul brano</string>
+    <string name="track_about_none">Nessun brano in riproduzione.</string>
+    <string name="track_about_unknown">Impossibile leggere i dettagli del file.</string>
+    <string name="track_about_rate">Frequenza</string>
+    <string name="track_about_bits">Bit</string>
+    <string name="track_about_channels">Canali</string>
+    <string name="track_about_bitrate">Bitrate</string>
+    <string name="track_about_size">Dimensione</string>
+    <string name="track_about_place">Posizione</string>
 </resources>

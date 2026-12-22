@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Pauza qilganda musiqa asta-sekin pasayadi, davom ettirganda asta-sekin kuchayadi. Quloqchinni uzish va qo\'ng\'iroqlar uni darhol to\'xtatadi.</string>
     <string name="fade_off">O\'chiq</string>
     <string name="fade_one">1 soniya</string>
+    <string name="track_about">Trek haqida</string>
+    <string name="track_about_none">Hozir hech qanday trek ijro etilmayapti.</string>
+    <string name="track_about_unknown">Fayl maʼlumotlarini oʻqib boʻlmadi.</string>
+    <string name="track_about_rate">Diskretlash chastotasi</string>
+    <string name="track_about_bits">Bitlar</string>
+    <string name="track_about_channels">Kanallar</string>
+    <string name="track_about_bitrate">Bitreyt</string>
+    <string name="track_about_size">Hajmi</string>
+    <string name="track_about_place">Joylashuv</string>
 </resources>

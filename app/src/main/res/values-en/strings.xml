@@ -796,5 +796,13 @@
     <string name="d_fade_pause">Music fades out when you pause and fades back in when you resume. Unplugging headphones and calls still stop it at once.</string>
     <string name="fade_off">Off</string>
     <string name="fade_one">1 second</string>
+    <string name="track_about">About this track</string>
+    <string name="track_about_none">No track is playing right now.</string>
+    <string name="track_about_unknown">Could not read the file details.</string>
+    <string name="track_about_rate">Sample rate</string>
+    <string name="track_about_bits">Bits</string>
+    <string name="track_about_channels">Channels</string>
+    <string name="track_about_bitrate">Bitrate</string>
+    <string name="track_about_size">Size</string>
+    <string name="track_about_place">Location</string>
 </resources>
-

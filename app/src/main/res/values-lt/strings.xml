@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Pristabdžius muzika palaipsniui nutyla, o tęsiant palaipsniui garsėja. Ištraukus ausines ar skambučio metu ji vis tiek sustoja iškart.</string>
     <string name="fade_off">Išjungta</string>
     <string name="fade_one">1 sekundė</string>
+    <string name="track_about">Apie kūrinį</string>
+    <string name="track_about_none">Šiuo metu negroja joks kūrinys.</string>
+    <string name="track_about_unknown">Nepavyko nuskaityti failo duomenų.</string>
+    <string name="track_about_rate">Diskretizavimo dažnis</string>
+    <string name="track_about_bits">Bitai</string>
+    <string name="track_about_channels">Kanalai</string>
+    <string name="track_about_bitrate">Bitų sparta</string>
+    <string name="track_about_size">Dydis</string>
+    <string name="track_about_place">Vieta</string>
 </resources>

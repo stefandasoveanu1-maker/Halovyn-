@@ -796,4 +796,13 @@
     <string name="d_fade_pause">A música esvaécese ao pausar e volve aos poucos ao retomar. Desconectar os auriculares e as chamadas detéñena ao momento.</string>
     <string name="fade_off">Desactivado</string>
     <string name="fade_one">1 segundo</string>
+    <string name="track_about">Sobre a pista</string>
+    <string name="track_about_none">Agora non soa ningunha pista.</string>
+    <string name="track_about_unknown">Non se puideron ler os datos do ficheiro.</string>
+    <string name="track_about_rate">Frecuencia</string>
+    <string name="track_about_bits">Bits</string>
+    <string name="track_about_channels">Canles</string>
+    <string name="track_about_bitrate">Taxa de bits</string>
+    <string name="track_about_size">Tamaño</string>
+    <string name="track_about_place">Localización</string>
 </resources>

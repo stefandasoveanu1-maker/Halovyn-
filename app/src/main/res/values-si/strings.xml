@@ -796,4 +796,13 @@
     <string name="d_fade_pause">විරාම කළ විට සංගීතය සෙමින් අඩු වන අතර නැවත ඇරඹූ විට සෙමින් වැඩි වේ. හෙඩ්ෆෝන් ඉවත් කිරීම සහ ඇමතුම් එය වහාම නවත්වයි.</string>
     <string name="fade_off">අක්‍රිය</string>
     <string name="fade_one">තත්පර 1</string>
+    <string name="track_about">මෙම ගීතය ගැන</string>
+    <string name="track_about_none">දැන් කිසිදු ගීතයක් වාදනය නොවේ.</string>
+    <string name="track_about_unknown">ගොනු විස්තර කියවිය නොහැකි විය.</string>
+    <string name="track_about_rate">නියැදි අනුපාතය</string>
+    <string name="track_about_bits">බිටු</string>
+    <string name="track_about_channels">නාලිකා</string>
+    <string name="track_about_bitrate">බිටු අනුපාතය</string>
+    <string name="track_about_size">ප්‍රමාණය</string>
+    <string name="track_about_place">ස්ථානය</string>
 </resources>

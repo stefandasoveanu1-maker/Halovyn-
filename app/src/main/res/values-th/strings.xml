@@ -796,4 +796,13 @@
     <string name="d_fade_pause">เพลงจะค่อยๆ เบาลงเมื่อหยุดชั่วคราว และค่อยๆ ดังขึ้นเมื่อเล่นต่อ การถอดหูฟังและสายเรียกเข้ายังหยุดเพลงทันที</string>
     <string name="fade_off">ปิด</string>
     <string name="fade_one">1 วินาที</string>
+    <string name="track_about">เกี่ยวกับเพลงนี้</string>
+    <string name="track_about_none">ขณะนี้ไม่มีเพลงที่กำลังเล่น</string>
+    <string name="track_about_unknown">อ่านรายละเอียดไฟล์ไม่ได้</string>
+    <string name="track_about_rate">อัตราสุ่มตัวอย่าง</string>
+    <string name="track_about_bits">บิต</string>
+    <string name="track_about_channels">ช่องสัญญาณ</string>
+    <string name="track_about_bitrate">บิตเรต</string>
+    <string name="track_about_size">ขนาด</string>
+    <string name="track_about_place">ตำแหน่ง</string>
 </resources>

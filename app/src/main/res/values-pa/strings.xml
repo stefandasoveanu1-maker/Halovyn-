@@ -796,4 +796,13 @@
     <string name="d_fade_pause">ਰੋਕਣ \'ਤੇ ਸੰਗੀਤ ਹੌਲੀ-ਹੌਲੀ ਘੱਟਦਾ ਹੈ ਅਤੇ ਮੁੜ ਚਲਾਉਣ \'ਤੇ ਹੌਲੀ-ਹੌਲੀ ਵਧਦਾ ਹੈ। ਹੈੱਡਫ਼ੋਨ ਕੱਢਣ ਅਤੇ ਕਾਲਾਂ \'ਤੇ ਇਹ ਤੁਰੰਤ ਰੁਕ ਜਾਂਦਾ ਹੈ।</string>
     <string name="fade_off">ਬੰਦ</string>
     <string name="fade_one">1 ਸਕਿੰਟ</string>
+    <string name="track_about">ਇਸ ਟਰੈਕ ਬਾਰੇ</string>
+    <string name="track_about_none">ਇਸ ਵੇਲੇ ਕੋਈ ਟਰੈਕ ਨਹੀਂ ਚੱਲ ਰਿਹਾ।</string>
+    <string name="track_about_unknown">ਫ਼ਾਈਲ ਦੇ ਵੇਰਵੇ ਨਹੀਂ ਪੜ੍ਹੇ ਜਾ ਸਕੇ।</string>
+    <string name="track_about_rate">ਸੈਂਪਲ ਰੇਟ</string>
+    <string name="track_about_bits">ਬਿੱਟ</string>
+    <string name="track_about_channels">ਚੈਨਲ</string>
+    <string name="track_about_bitrate">ਬਿੱਟਰੇਟ</string>
+    <string name="track_about_size">ਆਕਾਰ</string>
+    <string name="track_about_place">ਟਿਕਾਣਾ</string>
 </resources>

@@ -429,6 +429,7 @@ object SessionStateTest {
         RestoreAskTest.main(args)
         FaultLogTest.main(args)
         BarPadTest.main(args)
+        TrackAboutTest.main(args)
         TongueWordsTest.main(args)
         TongueMatchTest.main(args)
         RestoreGuardTest.main(args)

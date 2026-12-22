@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Muzyka stopniowo cichnie przy pauzie i stopniowo narasta przy wznowieniu. Odłączenie słuchawek i połączenia nadal zatrzymują ją od razu.</string>
     <string name="fade_off">Wył.</string>
     <string name="fade_one">1 sekunda</string>
+    <string name="track_about">O utworze</string>
+    <string name="track_about_none">Teraz nie jest odtwarzany żaden utwór.</string>
+    <string name="track_about_unknown">Nie udało się odczytać danych pliku.</string>
+    <string name="track_about_rate">Częstotliwość próbkowania</string>
+    <string name="track_about_bits">Bity</string>
+    <string name="track_about_channels">Kanały</string>
+    <string name="track_about_bitrate">Przepływność</string>
+    <string name="track_about_size">Rozmiar</string>
+    <string name="track_about_place">Lokalizacja</string>
 </resources>

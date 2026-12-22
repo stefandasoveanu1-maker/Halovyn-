@@ -34,4 +34,13 @@
     <string name="d_fade_pause">Muzica scade treptat când pui pauză și crește treptat când o reiei. Scoaterea căștilor și apelurile o opresc imediat.</string>
     <string name="fade_off">Fără</string>
     <string name="fade_one">1 secundă</string>
+    <string name="track_about">Despre piesă</string>
+    <string name="track_about_none">Nu cântă nicio piesă acum.</string>
+    <string name="track_about_unknown">Nu s-au putut citi datele fișierului.</string>
+    <string name="track_about_rate">Frecvență</string>
+    <string name="track_about_bits">Biți</string>
+    <string name="track_about_channels">Canale</string>
+    <string name="track_about_bitrate">Debit</string>
+    <string name="track_about_size">Mărime</string>
+    <string name="track_about_place">Locul</string>
 </resources>

@@ -796,4 +796,13 @@
     <string name="d_fade_pause">Музыка паступова сціхае пры паўзе і паступова гучнее пры аднаўленні. Адключэнне навушнікаў і званкі спыняюць яе адразу.</string>
     <string name="fade_off">Выкл.</string>
     <string name="fade_one">1 секунда</string>
+    <string name="track_about">Пра трэк</string>
+    <string name="track_about_none">Зараз нічога не прайграецца.</string>
+    <string name="track_about_unknown">Не ўдалося прачытаць звесткі пра файл.</string>
+    <string name="track_about_rate">Частата</string>
+    <string name="track_about_bits">Біты</string>
+    <string name="track_about_channels">Каналы</string>
+    <string name="track_about_bitrate">Бітрэйт</string>
+    <string name="track_about_size">Памер</string>
+    <string name="track_about_place">Месца</string>
 </resources>

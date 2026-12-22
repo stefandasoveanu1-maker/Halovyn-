@@ -796,4 +796,13 @@
     <string name="d_fade_pause">A música desvanece ao pausar e volta gradualmente ao retomar. Desligar os auscultadores e as chamadas param-na de imediato.</string>
     <string name="fade_off">Desligado</string>
     <string name="fade_one">1 segundo</string>
+    <string name="track_about">Sobre a faixa</string>
+    <string name="track_about_none">Nenhuma faixa está a tocar agora.</string>
+    <string name="track_about_unknown">Não foi possível ler os dados do ficheiro.</string>
+    <string name="track_about_rate">Frequência</string>
+    <string name="track_about_bits">Bits</string>
+    <string name="track_about_channels">Canais</string>
+    <string name="track_about_bitrate">Taxa de bits</string>
+    <string name="track_about_size">Tamanho</string>
+    <string name="track_about_place">Localização</string>
 </resources>

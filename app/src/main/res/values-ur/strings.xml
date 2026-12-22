@@ -796,4 +796,13 @@
     <string name="d_fade_pause">وقفہ دینے پر موسیقی آہستہ آہستہ کم ہوتی ہے اور دوبارہ چلانے پر آہستہ آہستہ بڑھتی ہے۔ ہیڈ فون نکالنے اور کالز پر یہ فوراً رک جاتی ہے۔</string>
     <string name="fade_off">بند</string>
     <string name="fade_one">1 سیکنڈ</string>
+    <string name="track_about">اس ٹریک کے بارے میں</string>
+    <string name="track_about_none">اس وقت کوئی ٹریک نہیں چل رہا۔</string>
+    <string name="track_about_unknown">فائل کی تفصیلات پڑھی نہیں جا سکیں۔</string>
+    <string name="track_about_rate">سیمپل ریٹ</string>
+    <string name="track_about_bits">بٹس</string>
+    <string name="track_about_channels">چینلز</string>
+    <string name="track_about_bitrate">بٹ ریٹ</string>
+    <string name="track_about_size">سائز</string>
+    <string name="track_about_place">مقام</string>
 </resources>

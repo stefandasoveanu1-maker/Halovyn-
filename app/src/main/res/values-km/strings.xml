@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">អត្រាប៊ីត</string>
     <string name="track_about_size">ទំហំ</string>
     <string name="track_about_place">ទីតាំង</string>
+    <string name="pl_import_saved">នាំចូលជាបញ្ជីចាក់ដែលបានរក្សាទុក (.m3u)</string>
+    <string name="d_pl_import_saved">រក្សាទុកបទពីឯកសារ .m3u ឬ .m3u8 ជាបញ្ជីចាក់ថ្មីដោយប្រើឈ្មោះឯកសារ។ ជួរមិនផ្លាស់ប្តូរទេ។</string>
+    <string name="pl_import_saved_done">បានរក្សាទុកបញ្ជីចាក់ «%1$s» ជាមួយ %2$d បទ។</string>
+    <string name="pl_import_saved_missing">បានរក្សាទុកបញ្ជីចាក់ «%1$s» ជាមួយ %2$d បទ។ រកមិនឃើញ %3$d បទនៅលើទូរសព្ទ។</string>
 </resources>

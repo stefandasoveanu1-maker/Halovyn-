@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">ਬਿੱਟਰੇਟ</string>
     <string name="track_about_size">ਆਕਾਰ</string>
     <string name="track_about_place">ਟਿਕਾਣਾ</string>
+    <string name="pl_import_saved">ਸੰਭਾਲੀ ਪਲੇਲਿਸਟ ਵਜੋਂ ਆਯਾਤ ਕਰੋ (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u ਜਾਂ .m3u8 ਫ਼ਾਈਲ ਦੇ ਟਰੈਕ ਫ਼ਾਈਲ ਦੇ ਨਾਮ ਨਾਲ ਨਵੀਂ ਪਲੇਲਿਸਟ ਵਜੋਂ ਸੰਭਾਲਦਾ ਹੈ। ਕਤਾਰ ਨਹੀਂ ਬਦਲਦੀ।</string>
+    <string name="pl_import_saved_done">ਪਲੇਲਿਸਟ “%1$s” %2$d ਟਰੈਕਾਂ ਨਾਲ ਸੰਭਾਲੀ ਗਈ।</string>
+    <string name="pl_import_saved_missing">ਪਲੇਲਿਸਟ “%1$s” %2$d ਟਰੈਕਾਂ ਨਾਲ ਸੰਭਾਲੀ ਗਈ। %3$d ਫ਼ੋਨ ਉੱਤੇ ਨਹੀਂ ਮਿਲੇ।</string>
 </resources>

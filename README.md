@@ -1,6 +1,6 @@
 # Halovyn
 
-Player pentru muzica salvată pe telefon. Pachetul este `app.halovyn.visualizer`. Versiunea este **1.12.0**, codul **106**. Sursa este Kotlin.
+Player pentru muzica salvată pe telefon. Pachetul este `app.halovyn.visualizer`. Versiunea este **1.12.0**, codul **107**. Sursa este Kotlin.
 
 ## În depozit
 

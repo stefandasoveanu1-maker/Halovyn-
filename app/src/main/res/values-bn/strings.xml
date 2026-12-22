@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">বিটরেট</string>
     <string name="track_about_size">আকার</string>
     <string name="track_about_place">অবস্থান</string>
+    <string name="pl_import_saved">সংরক্ষিত প্লেলিস্ট হিসেবে আমদানি (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u বা .m3u8 ফাইলের ট্র্যাকগুলো ফাইলের নামে নতুন প্লেলিস্ট হিসেবে সংরক্ষণ করে। সারি বদলায় না।</string>
+    <string name="pl_import_saved_done">“%1$s” প্লেলিস্ট %2$dটি ট্র্যাকসহ সংরক্ষিত হয়েছে।</string>
+    <string name="pl_import_saved_missing">“%1$s” প্লেলিস্ট %2$dটি ট্র্যাকসহ সংরক্ষিত হয়েছে। %3$dটি ফোনে পাওয়া যায়নি।</string>
 </resources>

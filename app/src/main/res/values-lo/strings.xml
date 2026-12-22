@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">ອັດຕາບິດ</string>
     <string name="track_about_size">ຂະໜາດ</string>
     <string name="track_about_place">ສະຖານທີ່</string>
+    <string name="pl_import_saved">ນຳເຂົ້າເປັນລາຍການຫຼິ້ນທີ່ບັນທຶກໄວ້ (.m3u)</string>
+    <string name="d_pl_import_saved">ບັນທຶກເພງຈາກໄຟລ໌ .m3u ຫຼື .m3u8 ເປັນລາຍການຫຼິ້ນໃໝ່ຕາມຊື່ໄຟລ໌. ຄິວບໍ່ປ່ຽນ.</string>
+    <string name="pl_import_saved_done">ບັນທຶກລາຍການຫຼິ້ນ “%1$s” ແລ້ວ, %2$d ເພງ.</string>
+    <string name="pl_import_saved_missing">ບັນທຶກລາຍການຫຼິ້ນ “%1$s” ແລ້ວ, %2$d ເພງ. ບໍ່ພົບ %3$d ເພງໃນໂທລະສັບ.</string>
 </resources>

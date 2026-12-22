@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">קצב סיביות</string>
     <string name="track_about_size">גודל</string>
     <string name="track_about_place">מיקום</string>
+    <string name="pl_import_saved">ייבוא כפלייליסט שמור (.m3u)</string>
+    <string name="d_pl_import_saved">שומר את השירים מקובץ ‎.m3u או ‎.m3u8 כפלייליסט חדש בשם הקובץ. התור לא משתנה.</string>
+    <string name="pl_import_saved_done">הפלייליסט ״%1$s״ נשמר עם %2$d שירים.</string>
+    <string name="pl_import_saved_missing">הפלייליסט ״%1$s״ נשמר עם %2$d שירים. %3$d לא נמצאו בטלפון.</string>
 </resources>

@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">معدل البت</string>
     <string name="track_about_size">الحجم</string>
     <string name="track_about_place">الموقع</string>
+    <string name="pl_import_saved">استيراد كقائمة تشغيل محفوظة (.m3u)</string>
+    <string name="d_pl_import_saved">يحفظ المقاطع من ملف .m3u أو .m3u8 كقائمة تشغيل جديدة باسم الملف. لا تتغير قائمة الانتظار.</string>
+    <string name="pl_import_saved_done">حُفظت قائمة التشغيل «%1$s» مع %2$d مقطعًا.</string>
+    <string name="pl_import_saved_missing">حُفظت قائمة التشغيل «%1$s» مع %2$d مقطعًا. لم يُعثر على %3$d في الهاتف.</string>
 </resources>

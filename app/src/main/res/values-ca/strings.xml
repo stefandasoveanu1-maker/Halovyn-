@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Taxa de bits</string>
     <string name="track_about_size">Mida</string>
     <string name="track_about_place">Ubicació</string>
+    <string name="pl_import_saved">Importa com a llista desada (.m3u)</string>
+    <string name="d_pl_import_saved">Desa les pistes d\'un fitxer .m3u o .m3u8 com una llista nova amb el nom del fitxer. La cua no canvia.</string>
+    <string name="pl_import_saved_done">S\'ha desat la llista «%1$s» amb %2$d pistes.</string>
+    <string name="pl_import_saved_missing">S\'ha desat la llista «%1$s» amb %2$d pistes. %3$d no s\'han trobat al telèfon.</string>
 </resources>

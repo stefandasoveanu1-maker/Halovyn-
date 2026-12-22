@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Dátový tok</string>
     <string name="track_about_size">Veľkosť</string>
     <string name="track_about_place">Umiestnenie</string>
+    <string name="pl_import_saved">Importovať ako uložený playlist (.m3u)</string>
+    <string name="d_pl_import_saved">Uloží skladby zo súboru .m3u alebo .m3u8 ako nový playlist s názvom súboru. Poradie sa nezmení.</string>
+    <string name="pl_import_saved_done">Playlist „%1$s“ uložený, skladieb: %2$d.</string>
+    <string name="pl_import_saved_missing">Playlist „%1$s“ uložený, skladieb: %2$d. V telefóne sa nenašlo: %3$d.</string>
 </resources>

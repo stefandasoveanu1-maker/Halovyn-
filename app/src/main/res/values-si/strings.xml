@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">බිටු අනුපාතය</string>
     <string name="track_about_size">ප්‍රමාණය</string>
     <string name="track_about_place">ස්ථානය</string>
+    <string name="pl_import_saved">සුරැකි ධාවන ලැයිස්තුවක් ලෙස ආයාත කරන්න (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u හෝ .m3u8 ගොනුවක ගීත ගොනුවේ නමින් නව ධාවන ලැයිස්තුවක් ලෙස සුරකියි. පෝලිම වෙනස් නොවේ.</string>
+    <string name="pl_import_saved_done">“%1$s” ධාවන ලැයිස්තුව ගීත %2$d ක් සමඟ සුරැකිණි.</string>
+    <string name="pl_import_saved_missing">“%1$s” ධාවන ලැයිස්තුව ගීත %2$d ක් සමඟ සුරැකිණි. %3$d ක් දුරකථනයේ හමු නොවීය.</string>
 </resources>

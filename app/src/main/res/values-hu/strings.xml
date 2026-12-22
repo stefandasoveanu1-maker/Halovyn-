@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bitráta</string>
     <string name="track_about_size">Méret</string>
     <string name="track_about_place">Hely</string>
+    <string name="pl_import_saved">Importálás mentett lejátszási listaként (.m3u)</string>
+    <string name="d_pl_import_saved">Egy .m3u vagy .m3u8 fájl számait új lejátszási listaként menti a fájl nevével. A sor nem változik.</string>
+    <string name="pl_import_saved_done">A(z) „%1$s” lista mentve, számok: %2$d.</string>
+    <string name="pl_import_saved_missing">A(z) „%1$s” lista mentve, számok: %2$d. Nem található a telefonon: %3$d.</string>
 </resources>

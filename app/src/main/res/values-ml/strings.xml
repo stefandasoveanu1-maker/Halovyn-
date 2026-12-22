@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">ബിറ്റ്റേറ്റ്</string>
     <string name="track_about_size">വലുപ്പം</string>
     <string name="track_about_place">സ്ഥാനം</string>
+    <string name="pl_import_saved">സംരക്ഷിച്ച പ്ലേലിസ്റ്റായി ഇമ്പോർട്ട് ചെയ്യുക (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u അല്ലെങ്കിൽ .m3u8 ഫയലിലെ ട്രാക്കുകൾ ഫയലിന്റെ പേരിൽ പുതിയ പ്ലേലിസ്റ്റായി സംരക്ഷിക്കുന്നു. ക്യൂ മാറില്ല.</string>
+    <string name="pl_import_saved_done">“%1$s” പ്ലേലിസ്റ്റ് %2$d ട്രാക്കുകളോടെ സംരക്ഷിച്ചു.</string>
+    <string name="pl_import_saved_missing">“%1$s” പ്ലേലിസ്റ്റ് %2$d ട്രാക്കുകളോടെ സംരക്ഷിച്ചു. %3$d എണ്ണം ഫോണിൽ കണ്ടെത്തിയില്ല.</string>
 </resources>

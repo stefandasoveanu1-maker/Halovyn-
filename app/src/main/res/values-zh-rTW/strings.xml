@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">位元率</string>
     <string name="track_about_size">大小</string>
     <string name="track_about_place">位置</string>
+    <string name="pl_import_saved">匯入為已儲存的播放清單 (.m3u)</string>
+    <string name="d_pl_import_saved">將 .m3u 或 .m3u8 檔案中的曲目儲存為以檔名命名的新播放清單。播放佇列不變。</string>
+    <string name="pl_import_saved_done">已儲存播放清單「%1$s」，共 %2$d 首。</string>
+    <string name="pl_import_saved_missing">已儲存播放清單「%1$s」，共 %2$d 首。有 %3$d 首在手機上找不到。</string>
 </resources>

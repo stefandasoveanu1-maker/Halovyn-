@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bithastighed</string>
     <string name="track_about_size">Størrelse</string>
     <string name="track_about_place">Placering</string>
+    <string name="pl_import_saved">Importér som gemt playliste (.m3u)</string>
+    <string name="d_pl_import_saved">Gemmer numrene fra en .m3u- eller .m3u8-fil som en ny playliste med filens navn. Køen ændres ikke.</string>
+    <string name="pl_import_saved_done">Playlisten “%1$s” er gemt med %2$d numre.</string>
+    <string name="pl_import_saved_missing">Playlisten “%1$s” er gemt med %2$d numre. %3$d blev ikke fundet på telefonen.</string>
 </resources>

@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Битрејт</string>
     <string name="track_about_size">Големина</string>
     <string name="track_about_place">Локација</string>
+    <string name="pl_import_saved">Увези како зачувана плејлиста (.m3u)</string>
+    <string name="d_pl_import_saved">Ги зачувува песните од датотека .m3u или .m3u8 како нова плејлиста со името на датотеката. Редот не се менува.</string>
+    <string name="pl_import_saved_done">Плејлистата „%1$s“ е зачувана со %2$d песни.</string>
+    <string name="pl_import_saved_missing">Плејлистата „%1$s“ е зачувана со %2$d песни. %3$d не беа пронајдени на телефонот.</string>
 </resources>

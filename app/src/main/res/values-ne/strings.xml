@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">बिटरेट</string>
     <string name="track_about_size">आकार</string>
     <string name="track_about_place">स्थान</string>
+    <string name="pl_import_saved">सुरक्षित प्लेलिस्टका रूपमा आयात गर्नुहोस् (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u वा .m3u8 फाइलका ट्र्याकहरू फाइलको नाममा नयाँ प्लेलिस्टका रूपमा सुरक्षित गर्छ। लाइन परिवर्तन हुँदैन।</string>
+    <string name="pl_import_saved_done">“%1$s” प्लेलिस्ट %2$d ट्र्याकसहित सुरक्षित भयो।</string>
+    <string name="pl_import_saved_missing">“%1$s” प्लेलिस्ट %2$d ट्र्याकसहित सुरक्षित भयो। %3$d फोनमा भेटिएनन्।</string>
 </resources>

@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Przepływność</string>
     <string name="track_about_size">Rozmiar</string>
     <string name="track_about_place">Lokalizacja</string>
+    <string name="pl_import_saved">Importuj jako zapisaną playlistę (.m3u)</string>
+    <string name="d_pl_import_saved">Zapisuje utwory z pliku .m3u lub .m3u8 jako nową playlistę o nazwie pliku. Kolejka się nie zmienia.</string>
+    <string name="pl_import_saved_done">Zapisano playlistę „%1$s”, utworów: %2$d.</string>
+    <string name="pl_import_saved_missing">Zapisano playlistę „%1$s”, utworów: %2$d. Nie znaleziono w telefonie: %3$d.</string>
 </resources>

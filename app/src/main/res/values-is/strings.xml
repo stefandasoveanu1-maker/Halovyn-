@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bitahraði</string>
     <string name="track_about_size">Stærð</string>
     <string name="track_about_place">Staðsetning</string>
+    <string name="pl_import_saved">Flytja inn sem vistaðan spilunarlista (.m3u)</string>
+    <string name="d_pl_import_saved">Vistar lögin úr .m3u- eða .m3u8-skrá sem nýjan spilunarlista með heiti skrárinnar. Röðin breytist ekki.</string>
+    <string name="pl_import_saved_done">Spilunarlistinn „%1$s“ vistaður, lög: %2$d.</string>
+    <string name="pl_import_saved_missing">Spilunarlistinn „%1$s“ vistaður, lög: %2$d. Fannst ekki í símanum: %3$d.</string>
 </resources>

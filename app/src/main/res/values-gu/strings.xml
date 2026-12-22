@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">બિટરેટ</string>
     <string name="track_about_size">કદ</string>
     <string name="track_about_place">સ્થાન</string>
+    <string name="pl_import_saved">સાચવેલી પ્લેલિસ્ટ તરીકે આયાત કરો (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u અથવા .m3u8 ફાઇલના ટ્રૅક ફાઇલના નામ સાથે નવી પ્લેલિસ્ટ તરીકે સાચવે છે. કતાર બદલાતી નથી.</string>
+    <string name="pl_import_saved_done">પ્લેલિસ્ટ “%1$s” %2$d ટ્રૅક સાથે સાચવી.</string>
+    <string name="pl_import_saved_missing">પ્લેલિસ્ટ “%1$s” %2$d ટ્રૅક સાથે સાચવી. %3$d ફોન પર મળ્યા નહીં.</string>
 </resources>

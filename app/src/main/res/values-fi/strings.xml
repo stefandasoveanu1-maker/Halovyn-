@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bittinopeus</string>
     <string name="track_about_size">Koko</string>
     <string name="track_about_place">Sijainti</string>
+    <string name="pl_import_saved">Tuo tallennettuna soittolistana (.m3u)</string>
+    <string name="d_pl_import_saved">Tallentaa .m3u- tai .m3u8-tiedoston kappaleet uudeksi soittolistaksi tiedoston nimellä. Jono ei muutu.</string>
+    <string name="pl_import_saved_done">Soittolista ”%1$s” tallennettiin, kappaleita: %2$d.</string>
+    <string name="pl_import_saved_missing">Soittolista ”%1$s” tallennettiin, kappaleita: %2$d. Puhelimesta ei löytynyt: %3$d.</string>
 </resources>

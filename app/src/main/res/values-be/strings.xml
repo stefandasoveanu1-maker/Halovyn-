@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Бітрэйт</string>
     <string name="track_about_size">Памер</string>
     <string name="track_about_place">Месца</string>
+    <string name="pl_import_saved">Імпартаваць як захаваны плэйліст (.m3u)</string>
+    <string name="d_pl_import_saved">Захоўвае трэкі з файла .m3u або .m3u8 як новы плэйліст з назвай файла. Чарга не змяняецца.</string>
+    <string name="pl_import_saved_done">Плэйліст «%1$s» захаваны, трэкаў: %2$d.</string>
+    <string name="pl_import_saved_missing">Плэйліст «%1$s» захаваны, трэкаў: %2$d. Не знойдзена на тэлефоне: %3$d.</string>
 </resources>

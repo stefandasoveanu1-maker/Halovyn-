@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Taxa de bits</string>
     <string name="track_about_size">Tamanho</string>
     <string name="track_about_place">Localização</string>
+    <string name="pl_import_saved">Importar como lista guardada (.m3u)</string>
+    <string name="d_pl_import_saved">Guarda as faixas de um ficheiro .m3u ou .m3u8 como nova lista com o nome do ficheiro. A fila não muda.</string>
+    <string name="pl_import_saved_done">Lista «%1$s» guardada com %2$d faixas.</string>
+    <string name="pl_import_saved_missing">Lista «%1$s» guardada com %2$d faixas. %3$d não foram encontradas no telemóvel.</string>
 </resources>

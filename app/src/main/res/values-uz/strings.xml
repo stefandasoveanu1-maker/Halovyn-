@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bitreyt</string>
     <string name="track_about_size">Hajmi</string>
     <string name="track_about_place">Joylashuv</string>
+    <string name="pl_import_saved">Saqlangan pleylist sifatida import qilish (.m3u)</string>
+    <string name="d_pl_import_saved">.m3u yoki .m3u8 fayldagi treklarni fayl nomi bilan yangi pleylist sifatida saqlaydi. Navbat o‘zgarmaydi.</string>
+    <string name="pl_import_saved_done">“%1$s” pleylisti saqlandi, treklar: %2$d.</string>
+    <string name="pl_import_saved_missing">“%1$s” pleylisti saqlandi, treklar: %2$d. Telefonda topilmadi: %3$d.</string>
 </resources>

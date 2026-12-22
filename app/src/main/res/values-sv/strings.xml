@@ -805,4 +805,8 @@
     <string name="track_about_bitrate">Bithastighet</string>
     <string name="track_about_size">Storlek</string>
     <string name="track_about_place">Plats</string>
+    <string name="pl_import_saved">Importera som sparad spellista (.m3u)</string>
+    <string name="d_pl_import_saved">Sparar spåren från en .m3u- eller .m3u8-fil som en ny spellista med filens namn. Kön ändras inte.</string>
+    <string name="pl_import_saved_done">Spellistan ”%1$s” sparades med %2$d spår.</string>
+    <string name="pl_import_saved_missing">Spellistan ”%1$s” sparades med %2$d spår. %3$d hittades inte på telefonen.</string>
 </resources>

@@ -759,6 +759,7 @@
     <string name="speed_hold">1× hızına dönmek için basılı tutun</string>
     <string name="undo_order">Sıralamayı geri al</string>
     <string name="order_undone">Listenin önceki sırası geri geldi</string>
+    <string name="edit_undone">Parçalar listedeki yerlerine döndü</string>
     <string name="keys_help">Klavye kısayolları</string>
     <string name="key_space">Boşluk</string>
     <string name="pl_order">Çalma listesi sırası: %1$s</string>

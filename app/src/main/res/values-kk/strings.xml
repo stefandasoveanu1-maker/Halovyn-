@@ -759,6 +759,7 @@
     <string name="speed_hold">1× мәніне қайту үшін басып тұрыңыз</string>
     <string name="undo_order">Реттеуді болдырмау</string>
     <string name="order_undone">Тізімнің алдыңғы реті қайтарылды</string>
+    <string name="edit_undone">Тректер тізімдегі орындарына оралды</string>
     <string name="keys_help">Пернетақта тіркесімдері</string>
     <string name="key_space">Бос орын</string>
     <string name="pl_order">Ойнату тізімдерінің реті: %1$s</string>

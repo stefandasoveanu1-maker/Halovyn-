@@ -759,6 +759,7 @@
     <string name="speed_hold">1×-ലേക്ക് മടങ്ങാൻ അമർത്തിപ്പിടിക്കുക</string>
     <string name="undo_order">ക്രമീകരണം പഴയപടിയാക്കുക</string>
     <string name="order_undone">ലിസ്റ്റിന്റെ മുൻ ക്രമം തിരികെ വന്നു</string>
+    <string name="edit_undone">ട്രാക്കുകൾ പട്ടികയിൽ അവയുടെ സ്ഥാനത്ത് തിരിച്ചെത്തി</string>
     <string name="keys_help">കീബോർഡ് കുറുക്കുവഴികൾ</string>
     <string name="key_space">സ്‌പെയ്‌സ്</string>
     <string name="pl_order">പ്ലേലിസ്റ്റ് ക്രമം: %1$s</string>

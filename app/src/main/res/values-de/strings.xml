@@ -759,6 +759,7 @@
     <string name="speed_hold">Gedrückt halten, um zu 1× zurückzukehren</string>
     <string name="undo_order">Sortierung rückgängig</string>
     <string name="order_undone">Die vorherige Reihenfolge der Liste ist zurück</string>
+    <string name="edit_undone">Die Titel sind wieder an ihrem Platz in der Liste</string>
     <string name="keys_help">Tastenkombinationen</string>
     <string name="key_space">Leertaste</string>
     <string name="pl_order">Reihenfolge der Playlists: %1$s</string>

@@ -759,6 +759,7 @@
     <string name="speed_hold">1× ਤੇ ਵਾਪਸ ਜਾਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ</string>
     <string name="undo_order">ਕ੍ਰਮ ਵਾਪਸ ਲਓ</string>
     <string name="order_undone">ਸੂਚੀ ਦਾ ਪਿਛਲਾ ਕ੍ਰਮ ਵਾਪਸ ਆ ਗਿਆ</string>
+    <string name="edit_undone">ਟਰੈਕ ਸੂਚੀ ਵਿੱਚ ਆਪਣੀ ਥਾਂ ’ਤੇ ਵਾਪਸ ਆ ਗਏ</string>
     <string name="keys_help">ਕੀ-ਬੋਰਡ ਸ਼ਾਰਟਕੱਟ</string>
     <string name="key_space">ਸਪੇਸ</string>
     <string name="pl_order">ਪਲੇਲਿਸਟ ਦਾ ਕ੍ਰਮ: %1$s</string>

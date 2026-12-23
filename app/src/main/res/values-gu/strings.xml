@@ -759,6 +759,7 @@
     <string name="speed_hold">1× પર પાછા જવા માટે દબાવી રાખો</string>
     <string name="undo_order">ક્રમ પૂર્વવત્ કરો</string>
     <string name="order_undone">સૂચિનો અગાઉનો ક્રમ પાછો આવ્યો</string>
+    <string name="edit_undone">ટ્રેક્સ સૂચિમાં તેમની જગ્યાએ પાછા આવ્યા</string>
     <string name="keys_help">કીબોર્ડ શૉર્ટકટ</string>
     <string name="key_space">સ્પેસ</string>
     <string name="pl_order">પ્લેલિસ્ટનો ક્રમ: %1$s</string>

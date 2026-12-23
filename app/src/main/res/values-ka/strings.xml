@@ -759,6 +759,7 @@
     <string name="speed_hold">ხანგრძლივად დააჭირეთ 1×-ზე დასაბრუნებლად</string>
     <string name="undo_order">დალაგების გაუქმება</string>
     <string name="order_undone">სიის წინა თანმიმდევრობა დაბრუნდა</string>
+    <string name="edit_undone">ტრეკები სიაში თავის ადგილს დაუბრუნდა</string>
     <string name="keys_help">კლავიატურის მალსახმობები</string>
     <string name="key_space">ჰარი</string>
     <string name="pl_order">დასაკრავი სიების რიგი: %1$s</string>

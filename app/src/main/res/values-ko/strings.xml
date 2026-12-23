@@ -759,6 +759,7 @@
     <string name="speed_hold">길게 누르면 1×로 돌아갑니다</string>
     <string name="undo_order">정렬 실행취소</string>
     <string name="order_undone">목록의 이전 순서로 돌아왔습니다</string>
+    <string name="edit_undone">목록의 곡이 원래 자리로 돌아왔습니다</string>
     <string name="keys_help">단축키</string>
     <string name="key_space">스페이스</string>
     <string name="pl_order">재생목록 순서: %1$s</string>

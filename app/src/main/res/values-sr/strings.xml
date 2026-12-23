@@ -759,6 +759,7 @@
     <string name="speed_hold">Задржите за повратак на 1×</string>
     <string name="undo_order">Опозови редослед</string>
     <string name="order_undone">Претходни редослед листе је враћен</string>
+    <string name="edit_undone">Песме су се вратиле на своја места на листи</string>
     <string name="keys_help">Тастерске пречице</string>
     <string name="key_space">Размак</string>
     <string name="pl_order">Редослед плејлиста: %1$s</string>

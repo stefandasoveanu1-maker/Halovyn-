@@ -759,6 +759,7 @@
     <string name="speed_hold">Tekan lama untuk kembali ke 1×</string>
     <string name="undo_order">Urungkan pengurutan</string>
     <string name="order_undone">Urutan daftar sebelumnya telah kembali</string>
+    <string name="edit_undone">Lagu kembali ke tempatnya di daftar</string>
     <string name="keys_help">Pintasan keyboard</string>
     <string name="key_space">Spasi</string>
     <string name="pl_order">Urutan playlist: %1$s</string>

@@ -759,6 +759,7 @@
     <string name="speed_hold">Coinnigh brúite chun filleadh ar 1×</string>
     <string name="undo_order">Cealaigh an t-ordú</string>
     <string name="order_undone">Tá an t-ord roimhe seo ar ais sa liosta</string>
+    <string name="edit_undone">Tá na rianta ar ais ina n-áit sa liosta</string>
     <string name="keys_help">Aicearraí méarchláir</string>
     <string name="key_space">Spás</string>
     <string name="pl_order">Ord na seinmliostaí: %1$s</string>

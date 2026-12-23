@@ -759,6 +759,7 @@
     <string name="speed_hold">Daliwch i lawr i ddychwelyd i 1×</string>
     <string name="undo_order">Dadwneud y trefnu</string>
     <string name="order_undone">Mae trefn flaenorol y rhestr yn ôl</string>
+    <string name="edit_undone">Mae’r traciau yn ôl yn eu lle yn y rhestr</string>
     <string name="keys_help">Llwybrau byr bysellfwrdd</string>
     <string name="key_space">Bylchwr</string>
     <string name="pl_order">Trefn y rhestrau chwarae: %1$s</string>

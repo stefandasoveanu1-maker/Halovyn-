@@ -759,6 +759,7 @@
     <string name="speed_hold">Hoia all, et naasta 1× juurde</string>
     <string name="undo_order">Võta järjestamine tagasi</string>
     <string name="order_undone">Loendi eelmine järjestus on taastatud</string>
+    <string name="edit_undone">Lood on loendis tagasi oma kohal</string>
     <string name="keys_help">Klaviatuuri otseteed</string>
     <string name="key_space">Tühik</string>
     <string name="pl_order">Esitusloendite järjekord: %1$s</string>

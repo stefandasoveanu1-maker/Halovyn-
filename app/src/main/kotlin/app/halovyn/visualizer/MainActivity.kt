@@ -5634,8 +5634,8 @@ open class MainActivity : Activity() {
         }
     }
     // „Anulează ordonarea” apare (în Coadă și în Setări > Listă) doar cât ultima sortare, inversare,
-    // amestecare sau mutare sus se mai poate anula (până la 5 pași la rând, vezi OrderSteps);
-    // se stinge singur după orice altă schimbare a Listei.
+    // amestecare, mutare sus sau ultima ștergere ori mutare de mână se mai poate anula (până la 5 pași
+    // la rând, vezi OrderSteps); se stinge singur după o piesă adăugată sau după golirea memoriei.
     private fun paintUndoOrder() {
         var open: Boolean = player != null && player!!.canUndoOrder()
         for (id in intArrayOf(R.id.undo_order, R.id.undo_order_set)) {
@@ -5651,10 +5651,11 @@ open class MainActivity : Activity() {
         }
     }
     private fun undoOrder() {
+        var edit: Boolean = player != null && player!!.undoIsEdit()
         if (player == null || !player!!.undoOrder()) {
             return
         }
-        Toast.makeText(this, R.string.order_undone, Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, if (edit) R.string.edit_undone else R.string.order_undone, Toast.LENGTH_SHORT).show()
         fillQueue()
     }
     private fun paintHalt() {

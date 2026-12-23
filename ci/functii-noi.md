@@ -28,9 +28,9 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [playlisturi] Codul 107: „Importă ca playlist salvat (.m3u)” în meniul Playlisturi (PlaylistImport în :core, PlaybackService.importM3uSaved) — playlist nou cu numele fișierului, nume liber cu număr, fără să schimbe Lista.
 - [Listă] Pasul 1 (codul 108): „Anulează ordonarea” în mai mulți pași — ultimele 5 ordonări (3 cu memorie puțină), anulate pe rând (OrderSteps în :core, lanț de amprente, golit la onTrimMemory).
 - [playlisturi] Codul 109: „Exportă toate playlisturile (.m3u)” în meniul Playlisturi — dosar ales cu selectorul de sistem, câte un .m3u pentru fiecare playlist salvat (PlaylistFiles în :core pentru nume potrivite pe FAT, PlaybackService.exportAllPlaylists).
+- [Listă] Pasul 2 (codul 110): ștergerile și mutările de mână (meniul piesei, piesele bifate, „Scoate titlurile repetate”) intră în aceeași stivă cu ordonările (OrderSteps.keepEdit, numele ținute în pas, OrderSteps.labelsFor la anulare).
 
 ## De făcut
-- [Listă] Anulare în mai mulți pași pentru Listă, pasul 2: ștergerile și mutările de mână (ultimele 3–5), în aceeași stivă cu ordonările, ținute doar în memorie.
 - [Coadă] Căutarea din Coadă: istoricul ultimelor 5 căutări, sub câmp (doar pe telefon).
 - [playlisturi] Adăugarea mai multor piese bifate din Coadă într-un playlist salvat, dintr-o singură alegere.
 - [playlisturi] Mutarea unei piese în sus sau în jos într-un playlist salvat, din același ecran cu scoaterea.
@@ -60,3 +60,4 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [vizualizator] O temă în degrade aleasă de om: două culori din paleta existentă, cu previzualizare pe buton.
 - [playlisturi] Exportul tuturor playlisturilor să țină minte ultimul dosar ales și să-l propună data viitoare (EXTRA_INITIAL_URI, Android 8.0+).
 - [playlisturi] Importul tuturor fișierelor .m3u dintr-un dosar ales, ca playlisturi salvate (perechea exportului tuturor).
+- [Listă] „Refă” (Ctrl+Shift+Z) după „Anulează ordonarea”: pasul anulat se poate pune la loc cât lista n-a mai fost schimbată, doar în memorie.

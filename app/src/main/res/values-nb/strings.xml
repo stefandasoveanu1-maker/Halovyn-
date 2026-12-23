@@ -759,6 +759,7 @@
     <string name="speed_hold">Hold inne for å gå tilbake til 1×</string>
     <string name="undo_order">Angre sortering</string>
     <string name="order_undone">Listens forrige rekkefølge er tilbake</string>
+    <string name="edit_undone">Sporene er tilbake på plassen sin i listen</string>
     <string name="keys_help">Hurtigtaster</string>
     <string name="key_space">Mellomrom</string>
     <string name="pl_order">Rekkefølge for spillelister: %1$s</string>

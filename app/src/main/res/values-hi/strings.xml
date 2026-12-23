@@ -759,6 +759,7 @@
     <string name="speed_hold">1× पर लौटने के लिए दबाकर रखें</string>
     <string name="undo_order">क्रम पूर्ववत करें</string>
     <string name="order_undone">सूची का पिछला क्रम वापस आ गया</string>
+    <string name="edit_undone">ट्रैक सूची में अपनी जगह पर वापस आ गए</string>
     <string name="keys_help">कीबोर्ड शॉर्टकट</string>
     <string name="key_space">स्पेस</string>
     <string name="pl_order">प्लेलिस्ट का क्रम: %1$s</string>

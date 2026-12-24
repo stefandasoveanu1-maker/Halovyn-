@@ -813,4 +813,8 @@
     <string name="pl_export_all">Vie kaikki soittolistat (.m3u)</string>
     <string name="d_pl_export_all">Valitse kansio: jokaisesta tallennetusta soittolistasta tulee oma nimetty .m3u-tiedosto.</string>
     <string name="pl_exported_all">Vietyjä soittolistoja: %1$d/%2$d.</string>
+    <string name="search_recent">Viimeisimmät haut</string>
+    <string name="search_recent_none">Ei vielä viimeisimpiä hakuja. Hae jonosta, niin viimeiset 5 hakuasi näkyvät tässä.</string>
+    <string name="search_recent_clear">Tyhjennä hakuhistoria</string>
+    <string name="search_recent_cleared">Hakuhistoria tyhjennetty.</string>
 </resources>

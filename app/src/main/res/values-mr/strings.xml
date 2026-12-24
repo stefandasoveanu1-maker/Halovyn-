@@ -813,4 +813,8 @@
     <string name="pl_export_all">सर्व प्लेलिस्ट निर्यात करा (.m3u)</string>
     <string name="d_pl_export_all">फोल्डर निवडा: प्रत्येक जतन केलेली प्लेलिस्ट तिच्या नावाने स्वतंत्र .m3u फाइल होईल.</string>
     <string name="pl_exported_all">निर्यात केलेल्या प्लेलिस्ट: %2$d पैकी %1$d.</string>
+    <string name="search_recent">अलीकडील शोध</string>
+    <string name="search_recent_none">अद्याप अलीकडील शोध नाहीत. रांगेत शोधा, तुमचे शेवटचे 5 शोध येथे दिसतील.</string>
+    <string name="search_recent_clear">शोध इतिहास साफ करा</string>
+    <string name="search_recent_cleared">शोध इतिहास साफ केला.</string>
 </resources>

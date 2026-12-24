@@ -813,4 +813,8 @@
     <string name="pl_export_all">Барлық ойнату тізімдерін экспорттау (.m3u)</string>
     <string name="d_pl_export_all">Қалтаны таңдаңыз: әр сақталған тізім өз атымен жеке .m3u файлына айналады.</string>
     <string name="pl_exported_all">Экспортталған тізімдер: %2$d ішінен %1$d.</string>
+    <string name="search_recent">Соңғы іздеулер</string>
+    <string name="search_recent_none">Әзірге соңғы іздеулер жоқ. Кезектен іздеңіз, соңғы 5 іздеуіңіз осында шығады.</string>
+    <string name="search_recent_clear">Іздеу тарихын тазалау</string>
+    <string name="search_recent_cleared">Іздеу тарихы тазаланды.</string>
 </resources>

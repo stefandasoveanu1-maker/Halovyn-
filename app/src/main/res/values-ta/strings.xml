@@ -813,4 +813,8 @@
     <string name="pl_export_all">அனைத்து பிளேலிஸ்ட்களையும் ஏற்றுமதி செய் (.m3u)</string>
     <string name="d_pl_export_all">ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்: சேமித்த ஒவ்வொரு பிளேலிஸ்ட்டும் அதன் பெயரில் தனி .m3u கோப்பாகும்.</string>
     <string name="pl_exported_all">ஏற்றுமதி செய்த பிளேலிஸ்ட்கள்: %2$d இல் %1$d.</string>
+    <string name="search_recent">சமீபத்திய தேடல்கள்</string>
+    <string name="search_recent_none">இன்னும் சமீபத்திய தேடல்கள் இல்லை. வரிசையில் தேடுங்கள், கடைசி 5 தேடல்கள் இங்கே தோன்றும்.</string>
+    <string name="search_recent_clear">தேடல் வரலாற்றை அழி</string>
+    <string name="search_recent_cleared">தேடல் வரலாறு அழிக்கப்பட்டது.</string>
 </resources>

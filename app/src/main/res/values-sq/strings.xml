@@ -813,4 +813,8 @@
     <string name="pl_export_all">Eksporto të gjitha listat (.m3u)</string>
     <string name="d_pl_export_all">Zgjidh një dosje: çdo listë e ruajtur bëhet skedar .m3u më vete, me emrin e saj.</string>
     <string name="pl_exported_all">Lista të eksportuara: %1$d nga %2$d.</string>
+    <string name="search_recent">Kërkimet e fundit</string>
+    <string name="search_recent_none">Ende nuk ka kërkime të fundit. Kërko në radhë dhe 5 kërkimet e fundit do të shfaqen këtu.</string>
+    <string name="search_recent_clear">Pastro historikun e kërkimit</string>
+    <string name="search_recent_cleared">Historiku i kërkimit u pastrua.</string>
 </resources>

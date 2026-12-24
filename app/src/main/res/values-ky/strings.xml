@@ -813,4 +813,8 @@
     <string name="pl_export_all">Бардык ойнотмо тизмелерди экспорттоо (.m3u)</string>
     <string name="d_pl_export_all">Папка тандаңыз: ар бир сакталган тизме өз аты менен өзүнчө .m3u файлы болот.</string>
     <string name="pl_exported_all">Экспорттолгон тизмелер: %2$d ичинен %1$d.</string>
+    <string name="search_recent">Акыркы издөөлөр</string>
+    <string name="search_recent_none">Азырынча акыркы издөөлөр жок. Кезектен издеңиз, акыркы 5 издөө ушул жерде чыгат.</string>
+    <string name="search_recent_clear">Издөө тарыхын тазалоо</string>
+    <string name="search_recent_cleared">Издөө тарыхы тазаланды.</string>
 </resources>

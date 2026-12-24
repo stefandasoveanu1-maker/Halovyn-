@@ -813,4 +813,8 @@
     <string name="pl_export_all">Voer alle snitlyste uit (.m3u)</string>
     <string name="d_pl_export_all">Kies \'n vouer: elke gestoorde snitlys word \'n eie .m3u-lêer met sy naam.</string>
     <string name="pl_exported_all">Snitlyste uitgevoer: %1$d van %2$d.</string>
+    <string name="search_recent">Onlangse soektogte</string>
+    <string name="search_recent_none">Nog geen onlangse soektogte nie. Soek in die tou en jou laaste 5 soektogte verskyn hier.</string>
+    <string name="search_recent_clear">Vee soekgeskiedenis uit</string>
+    <string name="search_recent_cleared">Soekgeskiedenis is uitgevee.</string>
 </resources>

@@ -813,4 +813,8 @@
     <string name="pl_export_all">ສົ່ງອອກລາຍການຫຼິ້ນທັງໝົດ (.m3u)</string>
     <string name="d_pl_export_all">ເລືອກໂຟນເດີ: ລາຍການຫຼິ້ນທີ່ບັນທຶກແຕ່ລະອັນຈະເປັນໄຟລ໌ .m3u ແຍກຕາມຊື່ຂອງມັນ.</string>
     <string name="pl_exported_all">ລາຍການຫຼິ້ນທີ່ສົ່ງອອກ: %1$d ຈາກ %2$d.</string>
+    <string name="search_recent">ການຊອກຫາຫຼ້າສຸດ</string>
+    <string name="search_recent_none">ຍັງບໍ່ມີການຊອກຫາຫຼ້າສຸດ. ຊອກຫາໃນຄິວ ແລ້ວ 5 ການຊອກຫາສຸດທ້າຍຈະສະແດງຢູ່ນີ້.</string>
+    <string name="search_recent_clear">ລຶບປະຫວັດການຊອກຫາ</string>
+    <string name="search_recent_cleared">ລຶບປະຫວັດການຊອກຫາແລ້ວ.</string>
 </resources>

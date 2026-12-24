@@ -813,4 +813,8 @@
     <string name="pl_export_all">Export all playlists (.m3u)</string>
     <string name="d_pl_export_all">Choose a folder: each saved playlist becomes its own .m3u file, named after it.</string>
     <string name="pl_exported_all">Playlists exported: %1$d of %2$d.</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_recent_none">No recent searches yet. Search the queue and your last 5 searches appear here.</string>
+    <string name="search_recent_clear">Clear search history</string>
+    <string name="search_recent_cleared">Search history cleared.</string>
 </resources>

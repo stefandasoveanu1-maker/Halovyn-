@@ -813,4 +813,8 @@
     <string name="pl_export_all">બધી પ્લેલિસ્ટ નિકાસ કરો (.m3u)</string>
     <string name="d_pl_export_all">ફોલ્ડર પસંદ કરો: દરેક સાચવેલી પ્લેલિસ્ટ તેના નામે અલગ .m3u ફાઇલ બનશે.</string>
     <string name="pl_exported_all">નિકાસ કરેલી પ્લેલિસ્ટ: %2$d માંથી %1$d.</string>
+    <string name="search_recent">તાજેતરની શોધો</string>
+    <string name="search_recent_none">હજી કોઈ તાજેતરની શોધ નથી. કતારમાં શોધો અને તમારી છેલ્લી 5 શોધો અહીં દેખાશે.</string>
+    <string name="search_recent_clear">શોધ ઇતિહાસ સાફ કરો</string>
+    <string name="search_recent_cleared">શોધ ઇતિહાસ સાફ થયો.</string>
 </resources>

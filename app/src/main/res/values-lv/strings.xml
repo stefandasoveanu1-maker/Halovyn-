@@ -813,4 +813,8 @@
     <string name="pl_export_all">Eksportēt visus atskaņošanas sarakstus (.m3u)</string>
     <string name="d_pl_export_all">Izvēlieties mapi: katrs saglabātais saraksts kļūs par atsevišķu .m3u failu ar savu nosaukumu.</string>
     <string name="pl_exported_all">Eksportētie saraksti: %1$d no %2$d.</string>
+    <string name="search_recent">Nesenie meklējumi</string>
+    <string name="search_recent_none">Vēl nav neseno meklējumu. Meklējiet rindā, un pēdējie 5 meklējumi parādīsies šeit.</string>
+    <string name="search_recent_clear">Notīrīt meklēšanas vēsturi</string>
+    <string name="search_recent_cleared">Meklēšanas vēsture notīrīta.</string>
 </resources>

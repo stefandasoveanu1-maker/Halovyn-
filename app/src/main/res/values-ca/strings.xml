@@ -813,4 +813,8 @@
     <string name="pl_export_all">Exporta totes les llistes (.m3u)</string>
     <string name="d_pl_export_all">Tria una carpeta: cada llista desada es converteix en un fitxer .m3u propi, amb el seu nom.</string>
     <string name="pl_exported_all">Llistes exportades: %1$d de %2$d.</string>
+    <string name="search_recent">Cerques recents</string>
+    <string name="search_recent_none">Encara no hi ha cerques recents. Cerca a la cua i les teves 5 últimes cerques apareixeran aquí.</string>
+    <string name="search_recent_clear">Esborra l\'historial de cerca</string>
+    <string name="search_recent_cleared">S\'ha esborrat l\'historial de cerca.</string>
 </resources>

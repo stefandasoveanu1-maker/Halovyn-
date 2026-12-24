@@ -633,6 +633,11 @@
                         android:id="@+id/reveal"
                         style="@style/QueueChip"
                         android:text="@string/reveal" />
+
+                    <Button
+                        android:id="@+id/search_recent"
+                        style="@style/QueueChip"
+                        android:text="@string/search_recent" />
                 </LinearLayout>
             </HorizontalScrollView>
 

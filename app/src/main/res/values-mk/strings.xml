@@ -813,4 +813,8 @@
     <string name="pl_export_all">Извези ги сите плејлисти (.m3u)</string>
     <string name="d_pl_export_all">Изберете папка: секоја зачувана плејлиста станува посебна .m3u датотека со своето име.</string>
     <string name="pl_exported_all">Извезени плејлисти: %1$d од %2$d.</string>
+    <string name="search_recent">Неодамнешни пребарувања</string>
+    <string name="search_recent_none">Сè уште нема неодамнешни пребарувања. Пребарувајте во редицата и последните 5 ќе се појават тука.</string>
+    <string name="search_recent_clear">Исчисти ја историјата на пребарување</string>
+    <string name="search_recent_cleared">Историјата на пребарување е исчистена.</string>
 </resources>

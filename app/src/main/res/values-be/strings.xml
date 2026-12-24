@@ -813,4 +813,8 @@
     <string name="pl_export_all">Экспартаваць усе плэйлісты (.m3u)</string>
     <string name="d_pl_export_all">Выберыце папку: кожны захаваны плэйліст стане асобным файлам .m3u з яго назвай.</string>
     <string name="pl_exported_all">Экспартавана плэйлістаў: %1$d з %2$d.</string>
+    <string name="search_recent">Нядаўнія пошукі</string>
+    <string name="search_recent_none">Пакуль няма нядаўніх пошукаў. Шукайце ў чарзе, і апошнія 5 пошукаў з’явяцца тут.</string>
+    <string name="search_recent_clear">Ачысціць гісторыю пошуку</string>
+    <string name="search_recent_cleared">Гісторыя пошуку ачышчана.</string>
 </resources>

@@ -813,4 +813,8 @@
     <string name="pl_export_all">అన్ని ప్లేలిస్ట్‌లను ఎగుమతి చేయండి (.m3u)</string>
     <string name="d_pl_export_all">ఫోల్డర్ ఎంచుకోండి: సేవ్ చేసిన ప్రతి ప్లేలిస్ట్ దాని పేరుతో వేరే .m3u ఫైల్ అవుతుంది.</string>
     <string name="pl_exported_all">ఎగుమతి చేసిన ప్లేలిస్ట్‌లు: %2$d లో %1$d.</string>
+    <string name="search_recent">ఇటీవలి శోధనలు</string>
+    <string name="search_recent_none">ఇంకా ఇటీవలి శోధనలు లేవు. క్యూలో శోధించండి, మీ చివరి 5 శోధనలు ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="search_recent_clear">శోధన చరిత్రను క్లియర్ చేయి</string>
+    <string name="search_recent_cleared">శోధన చరిత్ర క్లియర్ చేయబడింది.</string>
 </resources>

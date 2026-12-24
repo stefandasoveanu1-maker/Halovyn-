@@ -813,4 +813,8 @@
     <string name="pl_export_all">ሁሉንም አጫዋች ዝርዝሮች ላክ (.m3u)</string>
     <string name="d_pl_export_all">አቃፊ ይምረጡ፦ እያንዳንዱ የተቀመጠ አጫዋች ዝርዝር በስሙ የራሱ .m3u ፋይል ይሆናል።</string>
     <string name="pl_exported_all">የተላኩ አጫዋች ዝርዝሮች፦ %1$d ከ%2$d።</string>
+    <string name="search_recent">የቅርብ ጊዜ ፍለጋዎች</string>
+    <string name="search_recent_none">እስካሁን የቅርብ ጊዜ ፍለጋ የለም። በወረፋው ውስጥ ይፈልጉ፣ የመጨረሻዎቹ 5 ፍለጋዎች እዚህ ይታያሉ።</string>
+    <string name="search_recent_clear">የፍለጋ ታሪክን አጽዳ</string>
+    <string name="search_recent_cleared">የፍለጋ ታሪክ ተጠርጓል።</string>
 </resources>

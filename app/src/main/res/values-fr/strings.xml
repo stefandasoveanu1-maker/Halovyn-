@@ -813,4 +813,8 @@
     <string name="pl_export_all">Exporter toutes les playlists (.m3u)</string>
     <string name="d_pl_export_all">Choisissez un dossier : chaque playlist enregistrée devient son propre fichier .m3u, à son nom.</string>
     <string name="pl_exported_all">Playlists exportées : %1$d sur %2$d.</string>
+    <string name="search_recent">Recherches récentes</string>
+    <string name="search_recent_none">Aucune recherche récente pour l\'instant. Cherchez dans la file et vos 5 dernières recherches apparaîtront ici.</string>
+    <string name="search_recent_clear">Effacer l\'historique de recherche</string>
+    <string name="search_recent_cleared">Historique de recherche effacé.</string>
 </resources>

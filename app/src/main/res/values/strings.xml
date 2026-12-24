@@ -814,4 +814,8 @@
     <string name="pl_export_all">Exportă toate playlisturile (.m3u)</string>
     <string name="d_pl_export_all">Alege un dosar: fiecare playlist salvat devine un fișier .m3u separat, cu numele lui.</string>
     <string name="pl_exported_all">Playlisturi exportate: %1$d din %2$d.</string>
+    <string name="search_recent">Căutări recente</string>
+    <string name="search_recent_none">Nicio căutare recentă încă. Caută în Listă, iar ultimele 5 căutări apar aici.</string>
+    <string name="search_recent_clear">Golește istoricul căutărilor</string>
+    <string name="search_recent_cleared">Istoricul căutărilor a fost golit.</string>
 </resources>

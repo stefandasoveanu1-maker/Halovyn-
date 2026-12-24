@@ -438,6 +438,7 @@ object SessionStateTest {
         PanelCapTest.main(args)
         ReportAgeTest.main(args)
         SafeRunTest.main(args)
+        SearchHistoryTest.main(args)
         ClockFaceTest.main(args)
         LangSyncTest.main(args)
         GrantTrimTest.main(args)

@@ -813,4 +813,8 @@
     <string name="pl_export_all">Exportovať všetky playlisty (.m3u)</string>
     <string name="d_pl_export_all">Vyberte priečinok: každý uložený playlist sa stane samostatným súborom .m3u so svojím názvom.</string>
     <string name="pl_exported_all">Exportované playlisty: %1$d z %2$d.</string>
+    <string name="search_recent">Nedávne hľadania</string>
+    <string name="search_recent_none">Zatiaľ žiadne nedávne hľadania. Hľadajte vo fronte a posledných 5 hľadaní sa zobrazí tu.</string>
+    <string name="search_recent_clear">Vymazať históriu hľadania</string>
+    <string name="search_recent_cleared">História hľadania bola vymazaná.</string>
 </resources>

@@ -813,4 +813,8 @@
     <string name="pl_export_all">Xuất tất cả danh sách phát (.m3u)</string>
     <string name="d_pl_export_all">Chọn một thư mục: mỗi danh sách phát đã lưu thành một tệp .m3u riêng, theo tên của nó.</string>
     <string name="pl_exported_all">Danh sách phát đã xuất: %1$d/%2$d.</string>
+    <string name="search_recent">Tìm kiếm gần đây</string>
+    <string name="search_recent_none">Chưa có tìm kiếm gần đây. Tìm trong hàng đợi và 5 lần tìm gần nhất sẽ hiện ở đây.</string>
+    <string name="search_recent_clear">Xóa lịch sử tìm kiếm</string>
+    <string name="search_recent_cleared">Đã xóa lịch sử tìm kiếm.</string>
 </resources>

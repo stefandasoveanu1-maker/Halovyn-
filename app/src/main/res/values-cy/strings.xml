@@ -813,4 +813,8 @@
     <string name="pl_export_all">Allforio pob rhestr chwarae (.m3u)</string>
     <string name="d_pl_export_all">Dewiswch ffolder: bydd pob rhestr chwarae a gadwyd yn ffeil .m3u ei hun, gyda\'i henw.</string>
     <string name="pl_exported_all">Rhestrau chwarae wedi\'u hallforio: %1$d o %2$d.</string>
+    <string name="search_recent">Chwiliadau diweddar</string>
+    <string name="search_recent_none">Dim chwiliadau diweddar eto. Chwiliwch yn y ciw a bydd eich 5 chwiliad olaf yn ymddangos yma.</string>
+    <string name="search_recent_clear">Clirio hanes chwilio</string>
+    <string name="search_recent_cleared">Mae hanes chwilio wedi\'i glirio.</string>
 </resources>

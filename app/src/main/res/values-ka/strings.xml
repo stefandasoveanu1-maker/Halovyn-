@@ -813,4 +813,8 @@
     <string name="pl_export_all">ყველა დასაკრავი სიის ექსპორტი (.m3u)</string>
     <string name="d_pl_export_all">აირჩიეთ საქაღალდე: თითოეული შენახული სია გახდება ცალკე .m3u ფაილი თავისი სახელით.</string>
     <string name="pl_exported_all">ექსპორტირებული სიები: %1$d / %2$d.</string>
+    <string name="search_recent">ბოლო ძიებები</string>
+    <string name="search_recent_none">ჯერ ბოლო ძიებები არ არის. მოძებნეთ რიგში და ბოლო 5 ძიება აქ გამოჩნდება.</string>
+    <string name="search_recent_clear">ძიების ისტორიის გასუფთავება</string>
+    <string name="search_recent_cleared">ძიების ისტორია გასუფთავდა.</string>
 </resources>

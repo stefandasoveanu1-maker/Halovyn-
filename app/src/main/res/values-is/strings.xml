@@ -813,4 +813,8 @@
     <string name="pl_export_all">Flytja út alla spilunarlista (.m3u)</string>
     <string name="d_pl_export_all">Veldu möppu: hver vistaður spilunarlisti verður sérstök .m3u-skrá með nafni sínu.</string>
     <string name="pl_exported_all">Útfluttir spilunarlistar: %1$d af %2$d.</string>
+    <string name="search_recent">Nýlegar leitir</string>
+    <string name="search_recent_none">Engar nýlegar leitir enn. Leitaðu í röðinni og síðustu 5 leitirnar birtast hér.</string>
+    <string name="search_recent_clear">Hreinsa leitarferil</string>
+    <string name="search_recent_cleared">Leitarferill hreinsaður.</string>
 </resources>

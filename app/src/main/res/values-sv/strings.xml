@@ -813,4 +813,8 @@
     <string name="pl_export_all">Exportera alla spellistor (.m3u)</string>
     <string name="d_pl_export_all">Välj en mapp: varje sparad spellista blir en egen .m3u-fil med sitt namn.</string>
     <string name="pl_exported_all">Exporterade spellistor: %1$d av %2$d.</string>
+    <string name="search_recent">Senaste sökningar</string>
+    <string name="search_recent_none">Inga senaste sökningar ännu. Sök i kön så visas dina 5 senaste sökningar här.</string>
+    <string name="search_recent_clear">Rensa sökhistorik</string>
+    <string name="search_recent_cleared">Sökhistoriken har rensats.</string>
 </resources>

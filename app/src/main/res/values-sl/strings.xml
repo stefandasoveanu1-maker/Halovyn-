@@ -813,4 +813,8 @@
     <string name="pl_export_all">Izvozi vse sezname predvajanja (.m3u)</string>
     <string name="d_pl_export_all">Izberite mapo: vsak shranjen seznam postane svoja datoteka .m3u z njegovim imenom.</string>
     <string name="pl_exported_all">Izvoženi seznami: %1$d od %2$d.</string>
+    <string name="search_recent">Nedavna iskanja</string>
+    <string name="search_recent_none">Še ni nedavnih iskanj. Iščite v čakalni vrsti in zadnjih 5 iskanj se prikaže tukaj.</string>
+    <string name="search_recent_clear">Počisti zgodovino iskanja</string>
+    <string name="search_recent_cleared">Zgodovina iskanja je počiščena.</string>
 </resources>

@@ -813,4 +813,8 @@
     <string name="pl_export_all">Exportar todas as listas (.m3u)</string>
     <string name="d_pl_export_all">Escolle un cartafol: cada lista gardada convértese no seu propio ficheiro .m3u, co seu nome.</string>
     <string name="pl_exported_all">Listas exportadas: %1$d de %2$d.</string>
+    <string name="search_recent">Buscas recentes</string>
+    <string name="search_recent_none">Aínda non hai buscas recentes. Busca na cola e as túas 5 últimas buscas aparecerán aquí.</string>
+    <string name="search_recent_clear">Borrar o historial de busca</string>
+    <string name="search_recent_cleared">Borrouse o historial de busca.</string>
 </resources>

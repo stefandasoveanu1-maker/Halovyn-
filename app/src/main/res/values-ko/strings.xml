@@ -813,4 +813,8 @@
     <string name="pl_export_all">모든 재생목록 내보내기(.m3u)</string>
     <string name="d_pl_export_all">폴더를 선택하세요. 저장된 각 재생목록이 이름별로 별도의 .m3u 파일이 됩니다.</string>
     <string name="pl_exported_all">내보낸 재생목록: %2$d개 중 %1$d개</string>
+    <string name="search_recent">최근 검색</string>
+    <string name="search_recent_none">아직 최근 검색이 없습니다. 대기열에서 검색하면 최근 5개 검색이 여기에 표시됩니다.</string>
+    <string name="search_recent_clear">검색 기록 지우기</string>
+    <string name="search_recent_cleared">검색 기록을 지웠습니다.</string>
 </resources>

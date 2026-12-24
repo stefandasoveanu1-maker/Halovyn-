@@ -813,4 +813,8 @@
     <string name="pl_export_all">Eksportuoti visus grojaraščius (.m3u)</string>
     <string name="d_pl_export_all">Pasirinkite aplanką: kiekvienas išsaugotas grojaraštis taps atskiru .m3u failu su savo pavadinimu.</string>
     <string name="pl_exported_all">Eksportuota grojaraščių: %1$d iš %2$d.</string>
+    <string name="search_recent">Naujausios paieškos</string>
+    <string name="search_recent_none">Naujausių paieškų dar nėra. Ieškokite eilėje ir paskutinės 5 paieškos atsiras čia.</string>
+    <string name="search_recent_clear">Išvalyti paieškos istoriją</string>
+    <string name="search_recent_cleared">Paieškos istorija išvalyta.</string>
 </resources>

@@ -813,4 +813,8 @@
     <string name="pl_export_all">Eksporter alle spillelister (.m3u)</string>
     <string name="d_pl_export_all">Velg en mappe: hver lagrede spilleliste blir sin egen .m3u-fil med sitt navn.</string>
     <string name="pl_exported_all">Eksporterte spillelister: %1$d av %2$d.</string>
+    <string name="search_recent">Nylige søk</string>
+    <string name="search_recent_none">Ingen nylige søk ennå. Søk i køen, så vises de siste 5 søkene her.</string>
+    <string name="search_recent_clear">Tøm søkehistorikk</string>
+    <string name="search_recent_cleared">Søkehistorikken er tømt.</string>
 </resources>

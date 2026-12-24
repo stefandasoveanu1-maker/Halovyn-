@@ -813,4 +813,8 @@
     <string name="pl_export_all">Bütün pleylistləri ixrac et (.m3u)</string>
     <string name="d_pl_export_all">Qovluq seçin: hər saxlanmış pleylist öz adı ilə ayrıca .m3u faylı olur.</string>
     <string name="pl_exported_all">İxrac edilən pleylistlər: %1$d / %2$d.</string>
+    <string name="search_recent">Son axtarışlar</string>
+    <string name="search_recent_none">Hələ son axtarış yoxdur. Növbədə axtarın, son 5 axtarışınız burada görünəcək.</string>
+    <string name="search_recent_clear">Axtarış tarixçəsini təmizlə</string>
+    <string name="search_recent_cleared">Axtarış tarixçəsi təmizləndi.</string>
 </resources>

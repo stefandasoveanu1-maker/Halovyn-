@@ -813,4 +813,8 @@
     <string name="pl_export_all">នាំចេញបញ្ជីចាក់ទាំងអស់ (.m3u)</string>
     <string name="d_pl_export_all">ជ្រើសថត៖ បញ្ជីចាក់ដែលបានរក្សាទុកនីមួយៗក្លាយជាឯកសារ .m3u ដាច់ដោយឡែក តាមឈ្មោះរបស់វា។</string>
     <string name="pl_exported_all">បញ្ជីចាក់ដែលបាននាំចេញ៖ %1$d ក្នុងចំណោម %2$d។</string>
+    <string name="search_recent">ការស្វែងរកថ្មីៗ</string>
+    <string name="search_recent_none">មិនទាន់មានការស្វែងរកថ្មីៗទេ។ ស្វែងរកក្នុងជួរ ហើយការស្វែងរក 5 ចុងក្រោយនឹងបង្ហាញនៅទីនេះ។</string>
+    <string name="search_recent_clear">សម្អាតប្រវត្តិស្វែងរក</string>
+    <string name="search_recent_cleared">បានសម្អាតប្រវត្តិស្វែងរក។</string>
 </resources>

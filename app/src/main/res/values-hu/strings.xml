@@ -813,4 +813,8 @@
     <string name="pl_export_all">Az összes lejátszási lista exportálása (.m3u)</string>
     <string name="d_pl_export_all">Válasszon mappát: minden mentett lista saját nevű, külön .m3u fájl lesz.</string>
     <string name="pl_exported_all">Exportált listák: %1$d / %2$d.</string>
+    <string name="search_recent">Legutóbbi keresések</string>
+    <string name="search_recent_none">Még nincs legutóbbi keresés. Keress a sorban, és az utolsó 5 keresésed itt jelenik meg.</string>
+    <string name="search_recent_clear">Keresési előzmények törlése</string>
+    <string name="search_recent_cleared">A keresési előzmények törölve.</string>
 </resources>

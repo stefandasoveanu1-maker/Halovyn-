@@ -813,4 +813,8 @@
     <string name="pl_export_all">Thumela ngaphandle wonke ama-playlist (.m3u)</string>
     <string name="d_pl_export_all">Khetha ifolda: i-playlist ngayinye elondoloziwe iba ifayela layo le-.m3u, ngegama layo.</string>
     <string name="pl_exported_all">Ama-playlist athunyelwe: %1$d kwangu-%2$d.</string>
+    <string name="search_recent">Ukusesha kwakamuva</string>
+    <string name="search_recent_none">Akukabi khona ukusesha kwakamuva. Sesha kulayini futhi ukusesha kwakho kokugcina oku-5 kuzovela lapha.</string>
+    <string name="search_recent_clear">Sula umlando wokusesha</string>
+    <string name="search_recent_cleared">Umlando wokusesha usuliwe.</string>
 </resources>

@@ -813,4 +813,8 @@
     <string name="pl_export_all">Экспортировать все плейлисты (.m3u)</string>
     <string name="d_pl_export_all">Выберите папку: каждый сохранённый плейлист станет отдельным файлом .m3u со своим названием.</string>
     <string name="pl_exported_all">Экспортировано плейлистов: %1$d из %2$d.</string>
+    <string name="search_recent">Недавние поиски</string>
+    <string name="search_recent_none">Пока нет недавних поисков. Ищите в очереди, и последние 5 запросов появятся здесь.</string>
+    <string name="search_recent_clear">Очистить историю поиска</string>
+    <string name="search_recent_cleared">История поиска очищена.</string>
 </resources>

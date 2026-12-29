@@ -71,5 +71,6 @@ jobs:
             ci/video-out/Halovyn-*.mp4
             ci/video-out/pasi
             ci/video-out/*/pasi.txt
+            ci/video-out/*/brut.mp4
           retention-days: 14
           if-no-files-found: ignore

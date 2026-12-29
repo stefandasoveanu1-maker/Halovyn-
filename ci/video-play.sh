@@ -79,10 +79,7 @@ ceas() {
 marcheaza() {
   # marcheaza <cheie>: momentul (în secunde de la începutul înregistrării) în care începe pasul.
   acum=$(ceas)
-  # O atingere din script se vede pe ecran după 2–3 s: textul pasului apare cu 2 s mai târziu (nu și primul).
-  intarziere=2
-  [ "$1" = inceput ] && intarziere=0
-  echo "$(awk "BEGIN { printf \"%.2f\", $acum - $START + $intarziere }") $1" >> "$OUT/$limba/pasi.txt"
+  echo "$(awk "BEGIN { printf \"%.2f\", $acum - $START }") $1" >> "$OUT/$limba/pasi.txt"
 }
 
 pune_muzica

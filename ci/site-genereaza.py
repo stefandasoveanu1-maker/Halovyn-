@@ -15,7 +15,7 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-ACTUALIZAT = "2026-12-24"
+ACTUALIZAT = "2026-12-29"
 
 # Paginile: cheie -> (cale ro, cale en)
 CAI = {
@@ -415,21 +415,6 @@ def fir_ld(cheie, limba):
     elemente = [{"@type": "ListItem", "position": i + 1, "name": nume_pagina(k, limba), "item": BAZA + cale(k, limba)}
                 for i, k in enumerate(lant(cheie))]
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": elemente}
-
-
-def aplicatie_ld(limba, descriere, functii=None):
-    app = {
-        "@type": "SoftwareApplication", "@id": BAZA + "#app", "name": "Halovyn",
-        "url": BAZA + cale("acasa", limba), "description": descriere,
-        "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Music player",
-        "operatingSystem": "Android 7.0+", "image": BAZA + "assets/icon.png",
-        "downloadUrl": PLAY, "installUrl": PLAY, "inLanguage": limba, "isAccessibleForFree": True,
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-        "privacyPolicy": BAZA + cale("confidentialitate", limba),
-    }
-    if functii:
-        app["featureList"] = functii
-    return app
 
 
 def antet(cheie, limba, pagina):
@@ -927,13 +912,12 @@ def main():
     md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "CONFIDENTIALITATE.md"), encoding="utf-8").read()
     fisiere = {}
     for limba in ("ro", "en"):
-        desc_acasa = PAGINI["acasa"][limba][1]
         site_ld = {"@type": "WebSite", "@id": BAZA + "#site", "url": BAZA, "name": "Halovyn", "inLanguage": ["ro", "en"]}
         fisiere[fisier("acasa", limba)] = pagina_html("acasa", limba, corp_acasa(limba), [
-            {"@context": "https://schema.org", "@graph": [site_ld, aplicatie_ld(limba, desc_acasa)]}])
-        toate = [r for _, _, randuri in FUNCTII[limba] for r in randuri]
-        fisiere[fisier("functii", limba)] = pagina_html("functii", limba, corp_functii(limba), [
-            {"@context": "https://schema.org", "@graph": [aplicatie_ld(limba, PAGINI["functii"][limba][1], toate)]}, fir_ld("functii", limba)])
+            {"@context": "https://schema.org", **site_ld}])
+        # Fără SoftwareApplication: Google cere la el obligatoriu aggregateRating sau review
+        # (eroare în raportul „Aplicații software” din Search Console), iar note nu se inventează.
+        fisiere[fisier("functii", limba)] = pagina_html("functii", limba, corp_functii(limba), [fir_ld("functii", limba)])
         fisiere[fisier("noutati", limba)] = pagina_html("noutati", limba, corp_noutati(limba), [fir_ld("noutati", limba)])
         fisiere[fisier("versiuni", limba)] = pagina_html("versiuni", limba, corp_versiuni(limba), [fir_ld("versiuni", limba)])
         for treapta in TREPTE:

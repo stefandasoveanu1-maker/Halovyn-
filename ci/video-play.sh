@@ -86,12 +86,19 @@ for limba in ro en-US; do
   XY_CERC=$(pozitie "$(text_din circle "$valori")")
   XY_INELE=$(pozitie "$(text_din rings "$valori")")
   XY_BARE=$(pozitie "$(text_din bars "$valori")")
+  # Întâi Turcoaz (în stânga rândului, nu se mută), apoi Apus (temă în degrade): după o atingere rândul de
+  # culori se poate derula, deci a doua poziție nu mai e sigură decât dacă e ultima atingere din rând.
+  XY_TURCOAZ=$(pozitie "$(text_din color_teal "$valori")")
   XY_APUS=$(pozitie "$(text_din theme_sunset "$valori")")
-  XY_OCEAN=$(pozitie "$(text_din theme_ocean "$valori")")
   adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_COMMA >/dev/null 2>&1 || true
-  sleep 3
-  XY_EQ=$(pozitie "$(text_din cat_eq "$valori")")
-  echo "[$limba] poziții: cerc=$XY_CERC inele=$XY_INELE bare=$XY_BARE apus=$XY_APUS ocean=$XY_OCEAN egalizator=$XY_EQ"
+  XY_EQ=""
+  j=0
+  while [ "$j" -lt 5 ] && [ -z "$XY_EQ" ]; do
+    sleep 2
+    XY_EQ=$(pozitie "$(text_din cat_eq "$valori")")
+    j=$((j + 1))
+  done
+  echo "[$limba] poziții: cerc=$XY_CERC inele=$XY_INELE bare=$XY_BARE turcoaz=$XY_TURCOAZ apus=$XY_APUS egalizator=$XY_EQ"
   ecran_principal
   canta
   sleep 2
@@ -110,9 +117,9 @@ for limba in ro en-US; do
   sleep 3
   apasa "$XY_BARE"
   marcheaza culori
-  apasa "$XY_APUS"
+  apasa "$XY_TURCOAZ"
   sleep 3
-  apasa "$XY_OCEAN"
+  apasa "$XY_APUS"
   sleep 3
   marcheaza urmatoarea
   adb shell input keyevent KEYCODE_MEDIA_NEXT
@@ -130,7 +137,7 @@ for limba in ro en-US; do
   marcheaza egalizator
   adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_COMMA >/dev/null 2>&1 || true
   sleep 3
-  apasa "$XY_EQ"
+  if [ -n "$XY_EQ" ]; then apasa "$XY_EQ"; else atinge_text "$(text_din cat_eq "$valori")" || true; fi
   sleep 6
   adb shell input keyevent KEYCODE_BACK
   sleep 1
@@ -148,13 +155,16 @@ for limba in ro en-US; do
   sort -n "$OUT/$limba/pasi.txt" > "$OUT/$limba/pasi-ordonate.txt"
   total=$(wc -l < "$OUT/$limba/pasi-ordonate.txt")
   [ "$total" -gt 0 ] || { echo "[$limba] Fără pași"; RAU=1; continue; }
-  filtru="[0:v]scale=-2:1000,setsar=1[tel];color=c=$FUNDAL:s=1920x1080:r=30[fond];[fond][tel]overlay=x=230:y=40:shortest=1"
+  # screenrecord scrie cadre doar când se schimbă ecranul: ultimul cadru se ține până la 7 s după „final”.
+  sfarsit=$(awk '$2 == "final" { printf "%.2f", $1 + 7 }' "$OUT/$limba/pasi-ordonate.txt")
+  [ -n "$sfarsit" ] || sfarsit=$TIMP
+  filtru="[0:v]tpad=stop_mode=clone:stop_duration=15,trim=duration=$sfarsit,scale=-2:1000,setsar=1[tel];color=c=$FUNDAL:s=1920x1080:r=30[fond];[fond][tel]overlay=x=230:y=40:shortest=1"
   filtru="$filtru,drawtext=fontfile=$FONT:text=Halovyn:fontsize=96:fontcolor=$ACCENT:x=900:y=250"
   n=0
   while read -r t cheie; do
     n=$((n + 1))
     urm=$(sed -n "$((n + 1))p" "$OUT/$limba/pasi-ordonate.txt" | cut -d' ' -f1)
-    [ -n "$urm" ] || urm=$TIMP
+    [ -n "$urm" ] || urm=$sfarsit
     subtitrare "$limba" "$cheie" > "$OUT/$limba/text-$n.txt"
     # Fiecare rând se desenează separat: drawtext arată caracterul de rând nou ca un pătrățel.
     r=0
@@ -174,7 +184,7 @@ for limba in ro en-US; do
     if [ -z "$p1" ]; then p1="$f"; elif [ -z "$p2" ]; then p2="$f"; fi
   done
   if [ -n "$p1" ] && [ -n "$p2" ] && ffmpeg -loglevel error -y -i "$OUT/$limba/fara-sunet.mp4" -i "$p1" -i "$p2" \
-      -filter_complex "[1:a][2:a]concat=n=2:v=0:a=1,afade=t=in:d=1,afade=t=out:st=$((TIMP - 3)):d=3,apad[a]" \
+      -filter_complex "[1:a][2:a]concat=n=2:v=0:a=1,afade=t=in:d=1,afade=t=out:st=$(awk "BEGIN { print $sfarsit - 3 }"):d=3,apad[a]" \
       -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 160k -shortest "$OUT/Halovyn-$limba.mp4"; then
     :
   else

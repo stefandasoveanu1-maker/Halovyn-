@@ -61,4 +61,4 @@ sitemap cu 200, `/index.html` și `/en/index.html` cu 301 spre `/` și `/en/`, `
 (de exemplu statisticile Cloudflare).
 
 Dacă trebuie să ne întoarcem: la Hostico se pun înapoi `nsa.hostico.ro` … `nsd.hostico.ro`;
-înregistrările de acolo n-au fost șterse.
+verifică întâi că înregistrările din tabelul de mai sus sunt încă în zona DNS de la Hostico.

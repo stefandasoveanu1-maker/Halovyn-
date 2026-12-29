@@ -219,6 +219,11 @@ def citeste_pagina(cale=PAGINA):
                 eroare("Pagina %s nu are „%s”." % (limba, camp))
             if len(text) > limita:
                 eroare("Pagina %s: „%s” are %d caractere; Google Play acceptă cel mult %d." % (limba, camp, len(text), limita))
+        # Google Play primește un singur videoclip YouTube (nu playlist, canal sau „Short”), fără parametri.
+        video = pagina.get("video", "")
+        if video and not re.match(r"^https://(www\.youtube\.com/watch\?v=|youtu\.be/)[A-Za-z0-9_-]{11}$", video):
+            eroare("Pagina %s: „video” trebuie să fie linkul unui singur videoclip YouTube "
+                   "(https://www.youtube.com/watch?v=… sau https://youtu.be/…), fără alți parametri." % limba)
     if date.get("limba_implicita") not in date.get("pagini", {}):
         eroare("Limba implicită din pagina.json nu are pagină.")
     return date
@@ -270,8 +275,9 @@ def magazin(args):
             for limba, pagina in date["pagini"].items():
                 # aplica: paginile deja scrise în Play Console nu se înlocuiesc, se adaugă doar limbile lipsă.
                 # actualizeaza: se înlocuiesc doar textele, dacă diferă (imaginile țin de limbă, nu de text).
+                campuri = list(LIMITE_PAGINA) + (["video"] if pagina.get("video") else [])
                 if limba in pagini and (args.mod == "aplica" or all(
-                        pagini[limba].get(camp, "") == pagina[camp] for camp in LIMITE_PAGINA)):
+                        pagini[limba].get(camp, "") == pagina[camp] for camp in campuri)):
                     continue
                 puse.append(limba)
                 # Se păstrează ce mai are pagina din Play (de ex. linkul spre videoclip); se schimbă doar textele.

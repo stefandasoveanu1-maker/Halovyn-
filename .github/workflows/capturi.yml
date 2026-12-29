@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - "ci/capturi-tableta.sh"
+      - "ci/capturi-comun.sh"
       - "ci/capturi-muzica.py"
       - ".github/workflows/capturi.yml"
   workflow_dispatch:

@@ -154,9 +154,14 @@ for limba in ro en-US; do
   sleep 3
   apasa "$XY_EQ"
   sleep 6
-  # Înapoi la ecranul principal, verificat după butonul Play (doar cu „am start” rămânea pe egalizator).
-  ecran_principal
+  # Înapoi la ecranul principal: egalizator → Setări → ecranul principal (două „Înapoi”); „am start” nu
+  # aducea ecranul principal în față. Dacă butonul Play tot nu se vede, ecran_principal mai încearcă.
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
+  adb shell input keyevent KEYCODE_BACK
   marcheaza final
+  sleep 2
+  ecran | grep -q "resource-id=\"$PKG:id/play\"" || ecran_principal
   # 7 secunde pe ecranul principal (vizualizatorul se mișcă), măsurate cu ceasul emulatorului, apoi oprim
   # înregistrarea curat (SIGINT închide fișierul ca la --time-limit), ca finalul să fie în videoclip.
   j=0

@@ -70,9 +70,15 @@ apasa() {
   return 0
 }
 
+ceas() {
+  # Ceasul emulatorului (secunde de la pornire): screenrecord scrie timpii cadrelor după el, iar pe o mașină
+  # încărcată merge mai încet decât ceasul mașinii, deci textele se potrivesc doar după ceasul emulatorului.
+  adb shell cat /proc/uptime | tr -d '\r' | cut -d' ' -f1
+}
+
 marcheaza() {
   # marcheaza <cheie>: momentul (în secunde de la începutul înregistrării) în care începe pasul.
-  acum=$(date +%s.%N)
+  acum=$(ceas)
   echo "$(awk "BEGIN { printf \"%.2f\", $acum - $START }") $1" >> "$OUT/$limba/pasi.txt"
 }
 
@@ -113,7 +119,7 @@ for limba in ro en-US; do
   adb shell screenrecord --size 1080x1920 --bit-rate 10000000 --time-limit "$TIMP" /sdcard/halovyn.mp4 &
   INREG=$!
   sleep 1
-  START=$(date +%s.%N)
+  START=$(ceas)
   marcheaza inceput
   sleep 6
   marcheaza stil
@@ -149,9 +155,13 @@ for limba in ro en-US; do
   adb shell am start -n "$PKG/.MainActivity" -f 0x24000000 >/dev/null
   sleep 2
   marcheaza final
-  # 7 secunde pe ecranul principal (vizualizatorul se mișcă), apoi oprim înregistrarea curat (SIGINT
-  # închide fișierul ca la --time-limit), ca finalul să fie în videoclip, nu doar ultimul cadru ținut pe loc.
-  sleep 7
+  # 7 secunde pe ecranul principal (vizualizatorul se mișcă), măsurate cu ceasul emulatorului, apoi oprim
+  # înregistrarea curat (SIGINT închide fișierul ca la --time-limit), ca finalul să fie în videoclip.
+  j=0
+  until [ "$j" -ge 30 ] || awk "BEGIN { exit !($(ceas) - $START >= $(tail -1 "$OUT/$limba/pasi.txt" | cut -d' ' -f1) + 7) }"; do
+    sleep 1
+    j=$((j + 1))
+  done
   adb shell pkill -INT screenrecord >/dev/null 2>&1 || true
   wait "$INREG" 2>/dev/null || true
   sleep 3

@@ -53,6 +53,17 @@ canta() {
   fi
 }
 
+pozitie() {
+  # pozitie <text>: centrul butonului cu acest text pe ecranul de acum („x y”), gol dacă nu se vede.
+  ecran | grep -F "text=\"$1\"" | centru
+}
+
+apasa() {
+  # apasa <„x y”>: atingere imediată (fără să citim ecranul în timpul înregistrării).
+  [ -n "$1" ] && adb shell input tap $1
+  return 0
+}
+
 marcheaza() {
   # marcheaza <cheie>: momentul (în secunde de la începutul înregistrării) în care începe pasul.
   acum=$(date +%s.%N)
@@ -71,6 +82,17 @@ for limba in ro en-US; do
   sleep 4
   ecran_principal
   demo
+  # Pozițiile butoanelor, aflate acum: în timpul înregistrării fiecare atingere e imediată.
+  XY_CERC=$(pozitie "$(text_din circle "$valori")")
+  XY_INELE=$(pozitie "$(text_din rings "$valori")")
+  XY_BARE=$(pozitie "$(text_din bars "$valori")")
+  XY_APUS=$(pozitie "$(text_din theme_sunset "$valori")")
+  XY_OCEAN=$(pozitie "$(text_din theme_ocean "$valori")")
+  adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_COMMA >/dev/null 2>&1 || true
+  sleep 3
+  XY_EQ=$(pozitie "$(text_din cat_eq "$valori")")
+  echo "[$limba] poziții: cerc=$XY_CERC inele=$XY_INELE bare=$XY_BARE apus=$XY_APUS ocean=$XY_OCEAN egalizator=$XY_EQ"
+  ecran_principal
   canta
   sleep 2
   adb shell rm -f /sdcard/halovyn.mp4
@@ -82,15 +104,15 @@ for limba in ro en-US; do
   marcheaza inceput
   sleep 6
   marcheaza stil
-  atinge_text "$(text_din circle "$valori")" || true
+  apasa "$XY_CERC"
   sleep 3
-  atinge_text "$(text_din rings "$valori")" || true
+  apasa "$XY_INELE"
   sleep 3
-  atinge_text "$(text_din bars "$valori")" || true
+  apasa "$XY_BARE"
   marcheaza culori
-  atinge_text "$(text_din theme_sunset "$valori")" || true
+  apasa "$XY_APUS"
   sleep 3
-  atinge_text "$(text_din theme_ocean "$valori")" || true
+  apasa "$XY_OCEAN"
   sleep 3
   marcheaza urmatoarea
   adb shell input keyevent KEYCODE_MEDIA_NEXT
@@ -108,7 +130,7 @@ for limba in ro en-US; do
   marcheaza egalizator
   adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_COMMA >/dev/null 2>&1 || true
   sleep 3
-  atinge_text "$(text_din cat_eq "$valori")" || true
+  apasa "$XY_EQ"
   sleep 6
   adb shell input keyevent KEYCODE_BACK
   sleep 1
@@ -134,7 +156,13 @@ for limba in ro en-US; do
     urm=$(sed -n "$((n + 1))p" "$OUT/$limba/pasi-ordonate.txt" | cut -d' ' -f1)
     [ -n "$urm" ] || urm=$TIMP
     subtitrare "$limba" "$cheie" > "$OUT/$limba/text-$n.txt"
-    filtru="$filtru,drawtext=fontfile=$FONT:textfile=$OUT/$limba/text-$n.txt:fontsize=64:line_spacing=18:fontcolor=white:x=900:y=440:enable='between(t,$t,$urm)'"
+    # Fiecare rând se desenează separat: drawtext arată caracterul de rând nou ca un pătrățel.
+    r=0
+    while IFS= read -r rand || [ -n "$rand" ]; do
+      r=$((r + 1))
+      printf '%s' "$rand" > "$OUT/$limba/text-$n-$r.txt"
+      filtru="$filtru,drawtext=fontfile=$FONT:textfile=$OUT/$limba/text-$n-$r.txt:fontsize=64:fontcolor=white:x=900:y=$((360 + r * 86)):enable='between(t,$t,$urm)'"
+    done < "$OUT/$limba/text-$n.txt"
   done < "$OUT/$limba/pasi-ordonate.txt"
   ffmpeg -loglevel error -y -i "$OUT/$limba/brut.mp4" -filter_complex "$filtru,format=yuv420p[v]" -map "[v]" -an \
     -c:v libx264 -preset slow -crf 20 -r 30 -movflags +faststart "$OUT/$limba/fara-sunet.mp4" \

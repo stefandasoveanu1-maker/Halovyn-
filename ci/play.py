@@ -250,21 +250,27 @@ def urca_capturi(s, edit, pagini):
 def magazin(args):
     """verifica: doar citește din Play Console și scrie ce e făcut și ce lipsește (nu schimbă nimic).
     aplica: adaugă textele din ci/magazin/pagina.json (titlu, descrieri) doar pentru limbile care nu au încă
-    pagină și pune site-ul de contact dacă lipsește; ce a scris proprietarul (pagini, e-mail, imagini) rămâne."""
+    pagină și pune site-ul de contact dacă lipsește; ce a scris proprietarul (pagini, e-mail, imagini) rămâne.
+    actualizeaza: ca aplica, dar textele (titlu, descriere scurtă și completă) din pagina.json înlocuiesc și
+    paginile care există deja în Play (pagina.json e sursa textelor); imaginile și capturile nu se ating."""
     date = citeste_pagina()
     s = sesiune()
     edit = deschide(s)
     try:
         detalii = cere(s, "GET", API + "/edits/%s/details" % edit)
         pagini = {p.get("language"): p for p in cere(s, "GET", API + "/edits/%s/listings" % edit).get("listings", [])}
-        if args.mod == "aplica":
+        if args.mod in ("aplica", "actualizeaza"):
             puse = []
             for limba, pagina in date["pagini"].items():
-                # Paginile deja scrise de proprietar în Play Console nu se înlocuiesc: se adaugă doar limbile lipsă.
-                if limba in pagini:
+                # aplica: paginile deja scrise în Play Console nu se înlocuiesc, se adaugă doar limbile lipsă.
+                # actualizeaza: se înlocuiesc doar textele, dacă diferă (imaginile țin de limbă, nu de text).
+                if limba in pagini and (args.mod == "aplica" or all(
+                        pagini[limba].get(camp, "") == pagina[camp] for camp in LIMITE_PAGINA)):
                     continue
                 puse.append(limba)
-                corp = dict(pagina)
+                # Se păstrează ce mai are pagina din Play (de ex. linkul spre videoclip); se schimbă doar textele.
+                corp = dict(pagini.get(limba, {}))
+                corp.update(pagina)
                 corp["language"] = limba
                 cere(s, "PUT", API + "/edits/%s/listings/%s" % (edit, limba), json=corp)
                 pagini[limba] = corp
@@ -279,7 +285,7 @@ def magazin(args):
             cere(s, "POST", API + "/edits/%s:commit" % edit)
             raport("Capturi de tabletă urcate: " + (", ".join(urcate) or "niciuna (Play le avea deja)"))
             edit = None
-            raport("Pagini noi puse în Play Console: " + (", ".join(puse) or "niciuna (toate existau deja)"))
+            raport("Pagini puse sau aduse la zi în Play Console: " + (", ".join(puse) or "niciuna (toate erau la zi)"))
             edit = deschide(s)
         lipsuri = []
         raport("## Pagina din magazin")
@@ -459,7 +465,7 @@ def main():
     a.add_argument("--simboluri")
     sub.add_parser("nota")
     m = sub.add_parser("magazin")
-    m.add_argument("--mod", choices=("verifica", "aplica"), default="verifica")
+    m.add_argument("--mod", choices=("verifica", "aplica", "actualizeaza"), default="verifica")
     e = sub.add_parser("extinde")
     e.add_argument("--procent", type=int, required=True)
     st = sub.add_parser("stare")

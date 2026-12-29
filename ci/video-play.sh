@@ -79,7 +79,10 @@ ceas() {
 marcheaza() {
   # marcheaza <cheie>: momentul (în secunde de la începutul înregistrării) în care începe pasul.
   acum=$(ceas)
-  echo "$(awk "BEGIN { printf \"%.2f\", $acum - $START }") $1" >> "$OUT/$limba/pasi.txt"
+  # O atingere din script se vede pe ecran după 2–3 s: textul pasului apare cu 2 s mai târziu (nu și primul).
+  intarziere=2
+  [ "$1" = inceput ] && intarziere=0
+  echo "$(awk "BEGIN { printf \"%.2f\", $acum - $START + $intarziere }") $1" >> "$OUT/$limba/pasi.txt"
 }
 
 pune_muzica
@@ -151,9 +154,8 @@ for limba in ro en-US; do
   sleep 3
   apasa "$XY_EQ"
   sleep 6
-  # Înapoi la ecranul principal direct (cu „Înapoi”, dacă o pagină nu s-a deschis, se ieșea din aplicație).
-  adb shell am start -n "$PKG/.MainActivity" -f 0x24000000 >/dev/null
-  sleep 2
+  # Înapoi la ecranul principal, verificat după butonul Play (doar cu „am start” rămânea pe egalizator).
+  ecran_principal
   marcheaza final
   # 7 secunde pe ecranul principal (vizualizatorul se mișcă), măsurate cu ceasul emulatorului, apoi oprim
   # înregistrarea curat (SIGINT închide fișierul ca la --time-limit), ca finalul să fie în videoclip.

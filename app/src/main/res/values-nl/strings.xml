@@ -813,4 +813,8 @@
     <string name="pl_export_all">Alle afspeellijsten exporteren (.m3u)</string>
     <string name="d_pl_export_all">Kies een map: elke opgeslagen afspeellijst wordt een eigen .m3u-bestand met haar naam.</string>
     <string name="pl_exported_all">Geëxporteerde afspeellijsten: %1$d van %2$d.</string>
+    <string name="search_recent">Recente zoekopdrachten</string>
+    <string name="search_recent_none">Nog geen recente zoekopdrachten. Zoek in de wachtrij en je laatste 5 zoekopdrachten verschijnen hier.</string>
+    <string name="search_recent_clear">Zoekgeschiedenis wissen</string>
+    <string name="search_recent_cleared">Zoekgeschiedenis gewist.</string>
 </resources>

@@ -15,7 +15,7 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-ACTUALIZAT = "2026-12-22"
+ACTUALIZAT = "2026-12-24"
 
 # Paginile: cheie -> (cale ro, cale en)
 CAI = {
@@ -134,6 +134,7 @@ FUNCTII = {
         ]),
         ("liste", "Liste și playlisturi", [
             "Listă de redare cu căutare, ordonare după nume și scoaterea titlurilor repetate.",
+            "„Căutări recente” lângă căutarea din Listă: ultimele 5 căutări, atinse ca să cauți din nou, păstrate doar pe telefon, cu „Golește istoricul căutărilor”.",
             "Favorite cu steluță și marcaje în piese.",
             "Bifează mai multe piese odată: mută, șterge, pune steluță.",
             "Până la 12 playlisturi salvate, cu data salvării și numărul de piese.",
@@ -185,6 +186,7 @@ FUNCTII = {
         ]),
         ("liste", "Lists and playlists", [
             "Play queue with search, sort by name and duplicate removal.",
+            "“Recent searches” next to the queue search: your last 5 searches, tapped to search again, kept on the phone only, with “Clear search history”.",
             "Starred favorites and bookmarks inside tracks.",
             "Select many tracks at once: move, delete, star.",
             "Up to 12 saved playlists, with the save date and track count.",
@@ -311,6 +313,7 @@ NOUTATI = {
             "Se țin ultimii 5 pași (3 pe telefoanele cu memorie puțină), doar cât aplicația e deschisă; o piesă adăugată oprește anularea, ca să nu se piardă nimic.",
             "În aceeași anulare intră și ștergerile și mutările de mână: „Scoate”, „Mai sus”, „Mai jos”, „Urmează” și „La final” din meniul piesei, piesele bifate scoase sau mutate și „Scoate titlurile repetate”. Piesele scoase revin la locul lor, cu numele lor, iar piesa care cântă nu se oprește.",
             "„Exportă toate playlisturile (.m3u)” în meniul Playlisturi: alegi un dosar (pe telefon, card SD sau stick USB), iar fiecare playlist salvat devine un fișier .m3u separat, cu numele lui.",
+            "„Căutări recente” lângă căutarea din Listă: ultimele 5 căutări (cea mai nouă prima) se aleg cu o atingere și caută din nou pe loc. Istoricul rămâne doar pe telefon, nu pleacă în backup, și se golește cu „Golește istoricul căutărilor”.",
         ]),
     ],
     "en": [
@@ -319,6 +322,7 @@ NOUTATI = {
             "The last 5 steps are kept (3 on phones with little memory), only while the app is open; adding a track stops the undo, so nothing gets lost.",
             "The same undo now also covers removals and moves by hand: “Remove”, “Move up”, “Move down”, “Play next” and “To the end” in a track’s menu, checked tracks removed or moved, and “Remove repeated titles”. Removed tracks come back to their place with their names, and the playing track does not stop.",
             "“Export all playlists (.m3u)” in the Playlists menu: choose a folder (on the phone, SD card or USB stick) and each saved playlist becomes its own .m3u file, named after it.",
+            "“Recent searches” next to the queue search: your last 5 searches (newest first) are one tap away and search again right away. The history stays on the phone only, is not backed up, and is cleared with “Clear search history”.",
         ]),
     ],
 }

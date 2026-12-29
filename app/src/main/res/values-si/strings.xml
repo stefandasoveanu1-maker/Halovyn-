@@ -813,4 +813,8 @@
     <string name="pl_export_all">සියලු ධාවන ලැයිස්තු නිර්යාත කරන්න (.m3u)</string>
     <string name="d_pl_export_all">ෆෝල්ඩරයක් තෝරන්න: සුරැකි සෑම ධාවන ලැයිස්තුවක්ම එහි නමින් වෙනම .m3u ගොනුවක් වේ.</string>
     <string name="pl_exported_all">නිර්යාත කළ ලැයිස්තු: %2$d න් %1$d.</string>
+    <string name="search_recent">මෑත සෙවීම්</string>
+    <string name="search_recent_none">තවම මෑත සෙවීම් නැත. පෝලිමේ සොයන්න, ඔබේ අවසන් සෙවීම් 5 මෙහි පෙන්වයි.</string>
+    <string name="search_recent_clear">සෙවුම් ඉතිහාසය හිස් කරන්න</string>
+    <string name="search_recent_cleared">සෙවුම් ඉතිහාසය හිස් කළා.</string>
 </resources>

@@ -2173,6 +2173,7 @@ open class MainActivity : Activity() {
     }
 })
         tap(R.id.reveal, { v -> revealCurrent() })
+        tap(R.id.search_recent, { v -> showSearchHistory() })
         tap(R.id.fault_retry, { v -> 
     if (player == null) {
         return@tap
@@ -2517,6 +2518,7 @@ open class MainActivity : Activity() {
                 }
                 ui.removeCallbacks(searchTask)
                 searchTask.run()
+                rememberSearch(field.getText()?.toString())
                 hideKeyboard(field)
                 true
             })
@@ -2885,8 +2887,47 @@ open class MainActivity : Activity() {
             return
         }
         val search: EditText = findViewById<EditText>(R.id.search) ?: return
+        // Căutarea cu care omul a ieșit din Coadă intră în istoric (cine nu apasă „Caută” pe tastatură,
+        // ci atinge direct piesa găsită, o regăsește la fel în „Căutări recente”). La rotire sau la
+        // schimbarea ferestrei activitatea doar se reface, deci un text pe jumătate scris nu intră.
+        if (!isChangingConfigurations()) {
+            rememberSearch(search.getText()?.toString())
+        }
         val text: String = if (store.getBoolean("keepSearch", false)) search.getText().toString() else ""
         keepSearchText(store, text)
+    }
+    // „Căutări recente” din Coadă: ultimele 5 căutări (SearchHistory în :core), doar în preferințele de pe
+    // telefon. Se scrie doar când istoricul chiar se schimbă, cu apply(), fără disc pe firul principal.
+    private fun rememberSearch(text: String?) {
+        val store: SharedPreferences = prefs ?: return
+        val old: String = store.getString("searchHistory", "") ?: ""
+        val next: String = SearchHistory.add(old, text)
+        if (next != old) {
+            store.edit().putString("searchHistory", next).apply()
+        }
+    }
+    private fun showSearchHistory() {
+        val store: SharedPreferences = prefs ?: return
+        val recent: List<String> = SearchHistory.list(store.getString("searchHistory", ""))
+        if (recent.isEmpty()) {
+            Toast.makeText(this, R.string.search_recent_none, Toast.LENGTH_LONG).show()
+            return
+        }
+        val items: Array<String> = (recent + getString(R.string.search_recent_clear)).toTypedArray()
+        showDialog(AlertDialog.Builder(this, R.style.Theme_Halovyn_Dialog).setTitle(R.string.search_recent).setItems(items, { dialog, which ->
+            if (which >= recent.size) {
+                store.edit().remove("searchHistory").apply()
+                Toast.makeText(this, R.string.search_recent_cleared, Toast.LENGTH_SHORT).show()
+                return@setItems
+            }
+            val search: EditText = findViewById<EditText>(R.id.search) ?: return@setItems
+            val query: String = recent[which]
+            search.setText(query)
+            search.setSelection(search.length())
+            ui.removeCallbacks(searchTask)
+            searchTask.run()
+            rememberSearch(query)
+        }).setNegativeButton(R.string.not_now, null))
     }
     private fun keepSearchText(store: SharedPreferences, text: String) {
         val memory: UiMemory = UiMemory.unpack(store.getString("ui", ""))

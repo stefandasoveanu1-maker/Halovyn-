@@ -813,4 +813,8 @@
     <string name="pl_export_all">Izvezi sve popise za reprodukciju (.m3u)</string>
     <string name="d_pl_export_all">Odaberite mapu: svaki spremljeni popis postaje zasebna .m3u datoteka sa svojim imenom.</string>
     <string name="pl_exported_all">Izvezeni popisi: %1$d od %2$d.</string>
+    <string name="search_recent">Nedavna pretraživanja</string>
+    <string name="search_recent_none">Još nema nedavnih pretraživanja. Pretražite red i zadnjih 5 pretraživanja pojavit će se ovdje.</string>
+    <string name="search_recent_clear">Očisti povijest pretraživanja</string>
+    <string name="search_recent_cleared">Povijest pretraživanja je očišćena.</string>
 </resources>

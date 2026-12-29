@@ -25,11 +25,12 @@ object PrefCarry {
     // Legate de telefonul acesta: ghidul și răspunsurile la permisiuni se cer din nou, limba văzută
     // în Setările sistemului se citește din nou, iar lista veche, favoritele și contoarele țin de piese.
     // „Oprește după piesa asta” (haltOnce) e o comandă de moment, iar filtrul „doar favorite” (favOnly)
-    // ar arăta pe telefonul nou o listă goală, fiindcă favoritele nu se mută.
+    // ar arăta pe telefonul nou o listă goală, fiindcă favoritele nu se mută. Istoricul căutărilor
+    // din Coadă (searchHistory) rămâne doar pe telefonul acesta și nu pleacă în backup.
     private val SKIP: Set<String> = hashSetOf(
         "wizardDone", "wizardStep", "langSystem", "askedNotes", "captureNo",
         "queue", "names", "index", "favs", "heard", "plays", "exitSeen",
-        "haltOnce", "favOnly", RESTORED,
+        "haltOnce", "favOnly", "searchHistory", RESTORED,
     )
 
     // Chei după adresa piesei (content://, file://), valabile doar pe telefonul acesta, și răspunsurile

@@ -813,4 +813,8 @@
     <string name="pl_export_all">تمام پلے لسٹس برآمد کریں (.m3u)</string>
     <string name="d_pl_export_all">فولڈر منتخب کریں: ہر محفوظ پلے لسٹ اپنے نام کی الگ .m3u فائل بن جائے گی۔</string>
     <string name="pl_exported_all">برآمد شدہ پلے لسٹس: %2$d میں سے %1$d۔</string>
+    <string name="search_recent">حالیہ تلاشیں</string>
+    <string name="search_recent_none">ابھی کوئی حالیہ تلاش نہیں۔ قطار میں تلاش کریں، آپ کی آخری 5 تلاشیں یہاں نظر آئیں گی۔</string>
+    <string name="search_recent_clear">تلاش کی سرگزشت صاف کریں</string>
+    <string name="search_recent_cleared">تلاش کی سرگزشت صاف ہو گئی۔</string>
 </resources>

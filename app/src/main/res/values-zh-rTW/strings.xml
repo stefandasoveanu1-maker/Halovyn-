@@ -813,4 +813,8 @@
     <string name="pl_export_all">匯出所有播放清單 (.m3u)</string>
     <string name="d_pl_export_all">選擇資料夾：每個已儲存的播放清單都會成為以其名稱命名的獨立 .m3u 檔案。</string>
     <string name="pl_exported_all">已匯出播放清單：%1$d/%2$d。</string>
+    <string name="search_recent">最近搜尋</string>
+    <string name="search_recent_none">還沒有最近搜尋。在佇列中搜尋後，最近 5 次搜尋會顯示在這裡。</string>
+    <string name="search_recent_clear">清除搜尋記錄</string>
+    <string name="search_recent_cleared">已清除搜尋記錄。</string>
 </resources>

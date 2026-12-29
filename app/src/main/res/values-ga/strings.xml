@@ -813,4 +813,8 @@
     <string name="pl_export_all">Easpórtáil gach seinmliosta (.m3u)</string>
     <string name="d_pl_export_all">Roghnaigh fillteán: déanfar comhad .m3u dá chuid féin de gach seinmliosta sábháilte, lena ainm.</string>
     <string name="pl_exported_all">Seinmliostaí easpórtáilte: %1$d as %2$d.</string>
+    <string name="search_recent">Cuardaigh le déanaí</string>
+    <string name="search_recent_none">Níl aon chuardach le déanaí fós. Cuardaigh sa scuaine agus beidh do 5 chuardach is déanaí anseo.</string>
+    <string name="search_recent_clear">Glan stair an chuardaigh</string>
+    <string name="search_recent_cleared">Glanadh stair an chuardaigh.</string>
 </resources>

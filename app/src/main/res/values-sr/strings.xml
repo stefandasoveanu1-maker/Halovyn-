@@ -813,4 +813,8 @@
     <string name="pl_export_all">Извези све плејлисте (.m3u)</string>
     <string name="d_pl_export_all">Изаберите фасциклу: свака сачувана плејлиста постаје засебна .m3u датотека са својим именом.</string>
     <string name="pl_exported_all">Извезене плејлисте: %1$d од %2$d.</string>
+    <string name="search_recent">Недавне претраге</string>
+    <string name="search_recent_none">Још нема недавних претрага. Претражите ред и последњих 5 претрага појавиће се овде.</string>
+    <string name="search_recent_clear">Обриши историју претраге</string>
+    <string name="search_recent_cleared">Историја претраге је обрисана.</string>
 </resources>

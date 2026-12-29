@@ -813,4 +813,8 @@
     <string name="pl_export_all">Бүх тоглуулах жагсаалтыг экспортлох (.m3u)</string>
     <string name="d_pl_export_all">Хавтас сонгоно уу: хадгалсан жагсаалт бүр өөрийн нэртэй тусдаа .m3u файл болно.</string>
     <string name="pl_exported_all">Экспортолсон жагсаалт: %2$d-аас %1$d.</string>
+    <string name="search_recent">Сүүлийн хайлтууд</string>
+    <string name="search_recent_none">Одоогоор сүүлийн хайлт алга. Дараалалд хайвал сүүлийн 5 хайлт энд гарна.</string>
+    <string name="search_recent_clear">Хайлтын түүхийг арилгах</string>
+    <string name="search_recent_cleared">Хайлтын түүхийг арилгалаа.</string>
 </resources>

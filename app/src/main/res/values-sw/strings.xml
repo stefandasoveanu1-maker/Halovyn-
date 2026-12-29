@@ -813,4 +813,8 @@
     <string name="pl_export_all">Hamisha orodha zote za kucheza (.m3u)</string>
     <string name="d_pl_export_all">Chagua folda: kila orodha iliyohifadhiwa itakuwa faili yake ya .m3u, kwa jina lake.</string>
     <string name="pl_exported_all">Orodha zilizohamishwa: %1$d kati ya %2$d.</string>
+    <string name="search_recent">Utafutaji wa hivi karibuni</string>
+    <string name="search_recent_none">Bado hakuna utafutaji wa hivi karibuni. Tafuta kwenye foleni na utafutaji wako 5 wa mwisho utaonekana hapa.</string>
+    <string name="search_recent_clear">Futa historia ya utafutaji</string>
+    <string name="search_recent_cleared">Historia ya utafutaji imefutwa.</string>
 </resources>

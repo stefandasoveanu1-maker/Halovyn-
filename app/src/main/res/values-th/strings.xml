@@ -813,4 +813,8 @@
     <string name="pl_export_all">ส่งออกเพลย์ลิสต์ทั้งหมด (.m3u)</string>
     <string name="d_pl_export_all">เลือกโฟลเดอร์: เพลย์ลิสต์ที่บันทึกแต่ละรายการจะเป็นไฟล์ .m3u แยกตามชื่อของมัน</string>
     <string name="pl_exported_all">เพลย์ลิสต์ที่ส่งออก: %1$d จาก %2$d</string>
+    <string name="search_recent">การค้นหาล่าสุด</string>
+    <string name="search_recent_none">ยังไม่มีการค้นหาล่าสุด ค้นหาในคิวแล้วการค้นหา 5 รายการล่าสุดจะแสดงที่นี่</string>
+    <string name="search_recent_clear">ล้างประวัติการค้นหา</string>
+    <string name="search_recent_cleared">ล้างประวัติการค้นหาแล้ว</string>
 </resources>

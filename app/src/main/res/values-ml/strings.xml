@@ -813,4 +813,8 @@
     <string name="pl_export_all">എല്ലാ പ്ലേലിസ്റ്റുകളും എക്സ്പോർട്ട് ചെയ്യുക (.m3u)</string>
     <string name="d_pl_export_all">ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക: സംരക്ഷിച്ച ഓരോ പ്ലേലിസ്റ്റും അതിന്റെ പേരിൽ പ്രത്യേക .m3u ഫയലാകും.</string>
     <string name="pl_exported_all">എക്സ്പോർട്ട് ചെയ്ത പ്ലേലിസ്റ്റുകൾ: %2$d-ൽ %1$d.</string>
+    <string name="search_recent">സമീപകാല തിരയലുകൾ</string>
+    <string name="search_recent_none">ഇതുവരെ സമീപകാല തിരയലുകളില്ല. ക്യൂവിൽ തിരയുക, അവസാന 5 തിരയലുകൾ ഇവിടെ കാണാം.</string>
+    <string name="search_recent_clear">തിരയൽ ചരിത്രം മായ്ക്കുക</string>
+    <string name="search_recent_cleared">തിരയൽ ചരിത്രം മായ്ച്ചു.</string>
 </resources>

@@ -813,4 +813,8 @@
     <string name="pl_export_all">I-export ang lahat ng playlist (.m3u)</string>
     <string name="d_pl_export_all">Pumili ng folder: bawat naka-save na playlist ay magiging sariling .m3u file, ayon sa pangalan nito.</string>
     <string name="pl_exported_all">Na-export na playlist: %1$d sa %2$d.</string>
+    <string name="search_recent">Mga kamakailang paghahanap</string>
+    <string name="search_recent_none">Wala pang kamakailang paghahanap. Maghanap sa pila at lalabas dito ang huling 5 paghahanap mo.</string>
+    <string name="search_recent_clear">I-clear ang history ng paghahanap</string>
+    <string name="search_recent_cleared">Na-clear ang history ng paghahanap.</string>
 </resources>

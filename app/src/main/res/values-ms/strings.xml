@@ -813,4 +813,8 @@
     <string name="pl_export_all">Eksport semua senarai main (.m3u)</string>
     <string name="d_pl_export_all">Pilih folder: setiap senarai main yang disimpan menjadi fail .m3u tersendiri, mengikut namanya.</string>
     <string name="pl_exported_all">Senarai main dieksport: %1$d daripada %2$d.</string>
+    <string name="search_recent">Carian terkini</string>
+    <string name="search_recent_none">Belum ada carian terkini. Cari dalam baris gilir dan 5 carian terakhir anda muncul di sini.</string>
+    <string name="search_recent_clear">Kosongkan sejarah carian</string>
+    <string name="search_recent_cleared">Sejarah carian dikosongkan.</string>
 </resources>

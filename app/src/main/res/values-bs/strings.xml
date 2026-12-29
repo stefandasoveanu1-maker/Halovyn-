@@ -813,4 +813,8 @@
     <string name="pl_export_all">Izvezi sve plejliste (.m3u)</string>
     <string name="d_pl_export_all">Odaberite folder: svaka sačuvana plejlista postaje zasebna .m3u datoteka sa svojim imenom.</string>
     <string name="pl_exported_all">Izvezene plejliste: %1$d od %2$d.</string>
+    <string name="search_recent">Nedavne pretrage</string>
+    <string name="search_recent_none">Još nema nedavnih pretraga. Pretražite red i posljednjih 5 pretraga pojavit će se ovdje.</string>
+    <string name="search_recent_clear">Obriši historiju pretrage</string>
+    <string name="search_recent_cleared">Historija pretrage je obrisana.</string>
 </resources>

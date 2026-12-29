@@ -813,4 +813,8 @@
     <string name="pl_export_all">Eksportér alle playlister (.m3u)</string>
     <string name="d_pl_export_all">Vælg en mappe: hver gemt playliste bliver sin egen .m3u-fil med sit navn.</string>
     <string name="pl_exported_all">Eksporterede playlister: %1$d af %2$d.</string>
+    <string name="search_recent">Seneste søgninger</string>
+    <string name="search_recent_none">Ingen seneste søgninger endnu. Søg i køen, så vises dine sidste 5 søgninger her.</string>
+    <string name="search_recent_clear">Ryd søgehistorik</string>
+    <string name="search_recent_cleared">Søgehistorikken er ryddet.</string>
 </resources>

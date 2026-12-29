@@ -813,4 +813,8 @@
     <string name="pl_export_all">ಎಲ್ಲಾ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ (.m3u)</string>
     <string name="d_pl_export_all">ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ: ಉಳಿಸಿದ ಪ್ರತಿಯೊಂದು ಪ್ಲೇಲಿಸ್ಟ್ ಅದರ ಹೆಸರಿನ ಪ್ರತ್ಯೇಕ .m3u ಫೈಲ್ ಆಗುತ್ತದೆ.</string>
     <string name="pl_exported_all">ರಫ್ತು ಮಾಡಿದ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳು: %2$d ರಲ್ಲಿ %1$d.</string>
+    <string name="search_recent">ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳು</string>
+    <string name="search_recent_none">ಇನ್ನೂ ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳಿಲ್ಲ. ಸರದಿಯಲ್ಲಿ ಹುಡುಕಿ, ಕೊನೆಯ 5 ಹುಡುಕಾಟಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="search_recent_clear">ಹುಡುಕಾಟ ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="search_recent_cleared">ಹುಡುಕಾಟ ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.</string>
 </resources>

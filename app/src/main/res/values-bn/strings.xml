@@ -813,4 +813,8 @@
     <string name="pl_export_all">সব প্লেলিস্ট এক্সপোর্ট করুন (.m3u)</string>
     <string name="d_pl_export_all">একটি ফোল্ডার বেছে নিন: প্রতিটি সংরক্ষিত প্লেলিস্ট তার নামে আলাদা .m3u ফাইল হবে।</string>
     <string name="pl_exported_all">এক্সপোর্ট করা প্লেলিস্ট: %2$d-এর মধ্যে %1$d।</string>
+    <string name="search_recent">সাম্প্রতিক অনুসন্ধান</string>
+    <string name="search_recent_none">এখনও কোনো সাম্প্রতিক অনুসন্ধান নেই। সারিতে খুঁজুন, শেষ ৫টি অনুসন্ধান এখানে দেখাবে।</string>
+    <string name="search_recent_clear">অনুসন্ধানের ইতিহাস মুছুন</string>
+    <string name="search_recent_cleared">অনুসন্ধানের ইতিহাস মুছে ফেলা হয়েছে।</string>
 </resources>

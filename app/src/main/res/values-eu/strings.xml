@@ -813,4 +813,8 @@
     <string name="pl_export_all">Esportatu erreprodukzio-zerrenda guztiak (.m3u)</string>
     <string name="d_pl_export_all">Aukeratu karpeta bat: gordetako zerrenda bakoitza bere izeneko .m3u fitxategi bihurtuko da.</string>
     <string name="pl_exported_all">Esportatutako zerrendak: %1$d / %2$d.</string>
+    <string name="search_recent">Azken bilaketak</string>
+    <string name="search_recent_none">Oraindik ez dago azken bilaketarik. Bilatu ilaran eta zure azken 5 bilaketak hemen agertuko dira.</string>
+    <string name="search_recent_clear">Garbitu bilaketa-historia</string>
+    <string name="search_recent_cleared">Bilaketa-historia garbitu da.</string>
 </resources>

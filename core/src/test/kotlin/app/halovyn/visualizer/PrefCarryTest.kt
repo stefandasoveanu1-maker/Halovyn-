@@ -19,6 +19,7 @@ object PrefCarryTest {
         check(!PrefCarry.carry(PermitGate.key("android.permission.READ_MEDIA_AUDIO"), true), "refuzul muzicii se cere din nou")
         check(!PrefCarry.carry("haltOnce", true), "oprirea dupa piesa curenta e de moment")
         check(!PrefCarry.carry("favOnly", true), "filtrul favoritelor nu trece fara favorite")
+        check(!PrefCarry.watch("searchHistory") && !PrefCarry.carry("searchHistory", "abc"), "istoricul cautarilor ramane pe telefon")
         check(PrefCarry.carry("favNext", true), "favoritele intai trec (fara favorite merge in ordine)")
         check(!PrefCarry.carry("color", "content://media/external/images/1"), "adresele nu trec")
         check(!PrefCarry.carry("color", "file:///sdcard/a"), "fisierele nu trec")

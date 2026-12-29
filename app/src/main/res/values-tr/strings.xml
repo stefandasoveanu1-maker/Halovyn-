@@ -813,4 +813,8 @@
     <string name="pl_export_all">Tüm çalma listelerini dışa aktar (.m3u)</string>
     <string name="d_pl_export_all">Bir klasör seçin: kaydedilen her çalma listesi kendi adıyla ayrı bir .m3u dosyası olur.</string>
     <string name="pl_exported_all">Dışa aktarılan listeler: %2$d listeden %1$d.</string>
+    <string name="search_recent">Son aramalar</string>
+    <string name="search_recent_none">Henüz son arama yok. Kuyrukta arayın, son 5 aramanız burada görünür.</string>
+    <string name="search_recent_clear">Arama geçmişini temizle</string>
+    <string name="search_recent_cleared">Arama geçmişi temizlendi.</string>
 </resources>

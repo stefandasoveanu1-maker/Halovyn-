@@ -813,4 +813,8 @@
     <string name="pl_export_all">Barcha pleylistlarni eksport qilish (.m3u)</string>
     <string name="d_pl_export_all">Jild tanlang: har bir saqlangan pleylist o‘z nomi bilan alohida .m3u faylga aylanadi.</string>
     <string name="pl_exported_all">Eksport qilingan pleylistlar: %2$d tadan %1$d ta.</string>
+    <string name="search_recent">Soʻnggi qidiruvlar</string>
+    <string name="search_recent_none">Hozircha soʻnggi qidiruvlar yoʻq. Navbatda qidiring, oxirgi 5 qidiruvingiz shu yerda chiqadi.</string>
+    <string name="search_recent_clear">Qidiruv tarixini tozalash</string>
+    <string name="search_recent_cleared">Qidiruv tarixi tozalandi.</string>
 </resources>

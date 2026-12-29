@@ -813,4 +813,8 @@
     <string name="pl_export_all">ਸਾਰੀਆਂ ਪਲੇਲਿਸਟਾਂ ਨਿਰਯਾਤ ਕਰੋ (.m3u)</string>
     <string name="d_pl_export_all">ਫੋਲਡਰ ਚੁਣੋ: ਹਰ ਰੱਖਿਅਤ ਪਲੇਲਿਸਟ ਆਪਣੇ ਨਾਂ ਵਾਲੀ ਵੱਖਰੀ .m3u ਫਾਈਲ ਬਣੇਗੀ।</string>
     <string name="pl_exported_all">ਨਿਰਯਾਤ ਕੀਤੀਆਂ ਪਲੇਲਿਸਟਾਂ: %2$d ਵਿੱਚੋਂ %1$d।</string>
+    <string name="search_recent">ਹਾਲੀਆ ਖੋਜਾਂ</string>
+    <string name="search_recent_none">ਅਜੇ ਕੋਈ ਹਾਲੀਆ ਖੋਜ ਨਹੀਂ। ਕਤਾਰ ਵਿੱਚ ਖੋਜੋ, ਤੁਹਾਡੀਆਂ ਆਖਰੀ 5 ਖੋਜਾਂ ਇੱਥੇ ਦਿਸਣਗੀਆਂ।</string>
+    <string name="search_recent_clear">ਖੋਜ ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="search_recent_cleared">ਖੋਜ ਇਤਿਹਾਸ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ।</string>
 </resources>

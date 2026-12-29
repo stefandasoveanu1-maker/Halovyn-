@@ -29,9 +29,9 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [Listă] Pasul 1 (codul 108): „Anulează ordonarea” în mai mulți pași — ultimele 5 ordonări (3 cu memorie puțină), anulate pe rând (OrderSteps în :core, lanț de amprente, golit la onTrimMemory).
 - [playlisturi] Codul 109: „Exportă toate playlisturile (.m3u)” în meniul Playlisturi — dosar ales cu selectorul de sistem, câte un .m3u pentru fiecare playlist salvat (PlaylistFiles în :core pentru nume potrivite pe FAT, PlaybackService.exportAllPlaylists).
 - [Listă] Pasul 2 (codul 110): ștergerile și mutările de mână (meniul piesei, piesele bifate, „Scoate titlurile repetate”) intră în aceeași stivă cu ordonările (OrderSteps.keepEdit, numele ținute în pas, OrderSteps.labelsFor la anulare).
+- [Coadă] Codul 111: „Căutări recente” în Coadă — ultimele 5 căutări, alese cu o atingere, „Golește istoricul căutărilor” (SearchHistory în :core, cheia searchHistory, exclusă din backup prin PrefCarry).
 
 ## De făcut
-- [Coadă] Căutarea din Coadă: istoricul ultimelor 5 căutări, sub câmp (doar pe telefon).
 - [playlisturi] Adăugarea mai multor piese bifate din Coadă într-un playlist salvat, dintr-o singură alegere.
 - [playlisturi] Mutarea unei piese în sus sau în jos într-un playlist salvat, din același ecran cu scoaterea.
 - [playlisturi] Căutare după nume în lista de playlisturi când sunt multe (filtru deasupra listei).
@@ -61,3 +61,5 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [playlisturi] Exportul tuturor playlisturilor să țină minte ultimul dosar ales și să-l propună data viitoare (EXTRA_INITIAL_URI, Android 8.0+).
 - [playlisturi] Importul tuturor fișierelor .m3u dintr-un dosar ales, ca playlisturi salvate (perechea exportului tuturor).
 - [Listă] „Refă” (Ctrl+Shift+Z) după „Anulează ordonarea”: pasul anulat se poate pune la loc cât lista n-a mai fost schimbată, doar în memorie.
+- [Coadă] Ctrl+H (sau săgeata în jos din căutare) să deschidă „Căutări recente” direct de pe tastatură.
+- [Coadă] Ștergerea unei singure căutări din „Căutări recente” (ținând apăsat pe ea), nu doar a întregului istoric.

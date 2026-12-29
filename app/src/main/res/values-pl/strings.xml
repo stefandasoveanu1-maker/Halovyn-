@@ -813,4 +813,8 @@
     <string name="pl_export_all">Eksportuj wszystkie playlisty (.m3u)</string>
     <string name="d_pl_export_all">Wybierz folder: każda zapisana playlista stanie się osobnym plikiem .m3u ze swoją nazwą.</string>
     <string name="pl_exported_all">Wyeksportowane playlisty: %1$d z %2$d.</string>
+    <string name="search_recent">Ostatnie wyszukiwania</string>
+    <string name="search_recent_none">Brak ostatnich wyszukiwań. Szukaj w kolejce, a 5 ostatnich wyszukiwań pojawi się tutaj.</string>
+    <string name="search_recent_clear">Wyczyść historię wyszukiwania</string>
+    <string name="search_recent_cleared">Historia wyszukiwania wyczyszczona.</string>
 </resources>

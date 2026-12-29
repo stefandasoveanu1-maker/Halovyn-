@@ -32,7 +32,10 @@ LIMITA_NOTA = 500
 PAGINA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "magazin", "pagina.json")
 # Capturile de tabletă făcute de ci/capturi-tableta.sh: capturi/<limba>/tableta7|tableta10/<n>.png.
 CAPTURI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "magazin", "capturi")
-TIPURI_CAPTURI = {"tableta7": "sevenInchScreenshots", "tableta10": "tenInchScreenshots"}
+TIPURI_CAPTURI = {"telefon": "phoneScreenshots", "tableta7": "sevenInchScreenshots", "tableta10": "tenInchScreenshots"}
+# Google Play: cel mult 8 capturi de fiecare tip; pentru telefon recomandă cel puțin 4.
+MAX_CAPTURI = 8
+MIN_TELEFON = 4
 # Prima lansare publică a unui cod ajunge treptat la utilizatori (20%), ca o problemă văzută în Android Vitals
 # să poată fi oprită înainte să ajungă la toți; se extinde cu „extinde --procent”.
 PROCENT_PUBLIC = 20
@@ -222,8 +225,10 @@ def citeste_pagina(cale=PAGINA):
 
 
 def urca_capturi(s, edit, pagini):
-    """Urcă din ci/magazin/capturi capturile de tabletă doar pentru limbile cu pagină în Play care nu au încă
-    nicio captură de acel tip: ce a pus proprietarul de mână nu se înlocuiește."""
+    """Urcă din ci/magazin/capturi capturile pentru limbile cu pagină în Play. Tabletă: doar dacă nu e încă
+    nicio captură de acel tip. Telefon: dacă sunt mai puțin de MIN_TELEFON, le adaugă pe ale noastre după cele
+    existente, până la MAX_CAPTURI. Ce a pus proprietarul de mână nu se șterge și nu se înlocuiește, iar după o
+    urcare sunt destule capturi, deci rulările următoare nu le mai pun o dată."""
     urcate = []
     if not os.path.isdir(CAPTURI):
         return urcate
@@ -235,9 +240,10 @@ def urca_capturi(s, edit, pagini):
             if not os.path.isdir(cale):
                 continue
             existente = cere(s, "GET", API + "/edits/%s/listings/%s/%s" % (edit, limba, tip)).get("images", [])
-            if existente:
+            prag = MIN_TELEFON if tip == "phoneScreenshots" else 1
+            if len(existente) >= prag:
                 continue
-            fisiere = sorted(f for f in os.listdir(cale) if f.endswith(".png"))[:8]
+            fisiere = sorted(f for f in os.listdir(cale) if f.endswith(".png"))[:MAX_CAPTURI - len(existente)]
             for nume in fisiere:
                 with open(os.path.join(cale, nume), "rb") as f:
                     cere(s, "POST", UPLOAD + "/edits/%s/listings/%s/%s?uploadType=media" % (edit, limba, tip),
@@ -283,7 +289,7 @@ def magazin(args):
             detalii = cere(s, "PUT", API + "/edits/%s/details" % edit, json=corp)
             urcate = urca_capturi(s, edit, pagini)
             cere(s, "POST", API + "/edits/%s:commit" % edit)
-            raport("Capturi de tabletă urcate: " + (", ".join(urcate) or "niciuna (Play le avea deja)"))
+            raport("Capturi urcate: " + (", ".join(urcate) or "niciuna (Play le avea deja)"))
             edit = None
             raport("Pagini puse sau aduse la zi în Play Console: " + (", ".join(puse) or "niciuna (toate erau la zi)"))
             edit = deschide(s)

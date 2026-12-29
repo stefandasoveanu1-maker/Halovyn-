@@ -1,5 +1,5 @@
 #!/bin/sh
-# Capturi de ecran pentru pagina Halovyn din Google Play, pe tablete de 7" și 10" (în română și în engleză).
+# Capturi de ecran pentru pagina Halovyn din Google Play, pe telefon și pe tablete de 7" și 10" (în română și în engleză).
 # Rulează pe emulatorul din .github/workflows/capturi.yml, cu APK-ul semnat al ultimei lansări (aplicația
 # exact ca din Play) și cu piesele de probă din ci/capturi-muzica.py. Bara de sus e în modul demonstrativ
 # (ora 12:00, baterie plină, fără notificări), ca în capturile obișnuite din magazin.
@@ -147,30 +147,34 @@ for limba in ro en-US; do
   # Pornim muzica din butonul Play (lista are acum piesele de probă).
   atinge_id "$PKG:id/play" || adb shell input keyevent KEYCODE_MEDIA_PLAY
   sleep 8
-  for marime in 7:1920x1080 7p:1080x1920 10:2560x1440 10p:1440x2560; do
+  # Telefon (1080×1920, 420 dpi, 9:16 cum cere Google Play) și tablete de 7" și 10", pe orizontală și pe verticală.
+  for marime in telefon:1080x1920:420 7:1920x1080:288 7p:1080x1920:288 10:2560x1440:288 10p:1440x2560:288; do
     inch=${marime%%:*}
-    rez=${marime#*:}
+    rest=${marime#*:}
+    rez=${rest%%:*}
+    dens=${rest#*:}
+    if [ "$inch" = telefon ]; then dosar="$limba/telefon"; else dosar="$limba/tableta$inch"; fi
     adb shell wm size "$rez"
-    adb shell wm density 288
+    adb shell wm density "$dens"
     sleep 6
     ecran_principal
     sleep 4
     demo
-    captura "$limba/tableta$inch" 1-redare
+    captura "$dosar" 1-redare
     adb shell input keyevent KEYCODE_MEDIA_NEXT
     sleep 7
-    captura "$limba/tableta$inch" 2-urmatoarea
+    captura "$dosar" 2-urmatoarea
     adb shell am start -n "$PKG/.MainActivity" -a app.halovyn.visualizer.scurtatura.LISTA >/dev/null
     sleep 5
-    captura "$limba/tableta$inch" 3-lista
+    captura "$dosar" 3-lista
     ecran_principal
     adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_P >/dev/null 2>&1 || true
     sleep 5
-    captura "$limba/tableta$inch" 4-playlisturi
+    captura "$dosar" 4-playlisturi
     ecran_principal
     adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_COMMA >/dev/null 2>&1 || true
     sleep 5
-    captura "$limba/tableta$inch" 5-setari
+    captura "$dosar" 5-setari
     ecran_principal
   done
   adb shell input keyevent KEYCODE_MEDIA_PAUSE
@@ -189,7 +193,9 @@ for dosar, _, fisiere in os.walk(sys.argv[1]):
         if nume.endswith(".png"):
             cale = os.path.join(dosar, nume)
             img = Image.open(cale).convert("RGB")
-            img.crop((0, 0, img.width, img.height - 108)).save(cale, optimize=True)
+            # Telefon: bara de navigare de 48dp (126 px la 420 dpi); tabletă: bara de aplicații de 60dp (108 px la 288 dpi).
+            jos = 126 if os.path.basename(dosar) == "telefon" else 108
+            img.crop((0, 0, img.width, img.height - jos)).save(cale, optimize=True)
 PY
 ls -R "$OUT" | grep -v '\.wav$'
 exit "$RAU"

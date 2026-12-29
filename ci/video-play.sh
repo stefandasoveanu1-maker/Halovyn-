@@ -2,9 +2,10 @@
 # Videoclipul de prezentare din pagina Halovyn din Google Play, în română și în engleză.
 # Google Play primește doar un link YouTube (public sau nelistat, fără reclame, fără restricție de vârstă);
 # recomandă imagini reale din aplicație în primele 10 secunde și funcțiile principale în primele 30 de secunde
-# (doar atât pornește singur). De aceea: orizontal 1920×1080 (un video vertical devine „Short” pe YouTube),
-# cam un minut, cu subtitrări pe ecran în limba aplicației și cu muzica de probă din ci/capturi-muzica.py
-# (fără drepturi de autor ale altora). Rulează pe emulatorul din .github/workflows/video.yml.
+# (doar atât pornește singur). De aceea: aplicația se înregistrează pe un ecran de telefon (1080×1920, unde se
+# văd toate butoanele, ca în capturi) și se așază într-un cadru orizontal 1920×1080 (un video vertical devine
+# „Short” pe YouTube), cu „Halovyn” și textul fiecărui pas în dreapta, cam un minut, cu muzica de probă din
+# ci/capturi-muzica.py (fără drepturi de autor ale altora). Rulează pe emulatorul din .github/workflows/video.yml.
 # Folosire: sh ci/video-play.sh <apk>
 set -u
 APK="$1"
@@ -15,30 +16,41 @@ mkdir -p "$OUT/pasi"
 PAS=0
 FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
 # Durata înregistrării, în secunde (screenrecord se oprește singur).
-TIMP=75
+TIMP=70
+FUNDAL=0x07140E
+ACCENT=0xD6F25A
 
 . ci/capturi-comun.sh
 
 subtitrare() {
-  # subtitrare <ro|en-US> <cheie>: textul de pe ecran pentru fiecare pas.
+  # subtitrare <ro|en-US> <cheie>: textul din dreapta pentru fiecare pas, pe cel mult două rânduri.
   case "$1:$2" in
-    ro:inceput) echo "Muzica ta, desenată pe ecran" ;;
-    ro:stil) echo "Bare, cerc sau inele" ;;
-    ro:culori) echo "Culori și teme în degrade" ;;
-    ro:urmatoarea) echo "Trecere lină la piesa următoare" ;;
-    ro:lista) echo "Lista de redare, cu căutare" ;;
-    ro:playlisturi) echo "Playlisturi salvate, import și export .m3u" ;;
-    ro:egalizator) echo "Egalizator și setări pentru fiecare detaliu" ;;
-    ro:final) echo "Halovyn · fără reclame · fără internet" ;;
-    en-US:inceput) echo "Your music, drawn on screen" ;;
-    en-US:stil) echo "Bars, circle or rings" ;;
-    en-US:culori) echo "Colors and gradient themes" ;;
-    en-US:urmatoarea) echo "Smooth crossfade to the next track" ;;
-    en-US:lista) echo "The queue, with search" ;;
-    en-US:playlisturi) echo "Saved playlists, .m3u import and export" ;;
-    en-US:egalizator) echo "Equalizer and settings for every detail" ;;
-    en-US:final) echo "Halovyn · no ads · no internet" ;;
+    ro:inceput) printf 'Muzica ta,\ndesenată pe ecran' ;;
+    ro:stil) printf 'Bare, cerc\nsau inele' ;;
+    ro:culori) printf 'Culori și teme\nîn degrade' ;;
+    ro:urmatoarea) printf 'Trecere lină\nla piesa următoare' ;;
+    ro:lista) printf 'Lista de redare,\ncu căutare' ;;
+    ro:playlisturi) printf 'Playlisturi salvate,\nimport și export .m3u' ;;
+    ro:egalizator) printf 'Egalizator\npe benzi' ;;
+    ro:final) printf 'Muzica ta rămâne\npe telefon' ;;
+    en-US:inceput) printf 'Your music,\ndrawn on screen' ;;
+    en-US:stil) printf 'Bars, circle\nor rings' ;;
+    en-US:culori) printf 'Colors and\ngradient themes' ;;
+    en-US:urmatoarea) printf 'Smooth crossfade\nto the next track' ;;
+    en-US:lista) printf 'The queue,\nwith search' ;;
+    en-US:playlisturi) printf 'Saved playlists,\n.m3u import and export' ;;
+    en-US:egalizator) printf 'Band\nequalizer' ;;
+    en-US:final) printf 'Your music stays\non your device' ;;
   esac
+}
+
+canta() {
+  # Dacă butonul Play arată „Redare” (muzica e pe pauză), îl apasă: videoclipul începe cu muzica pornită.
+  redare=$(text_din play "$valori")
+  if ecran | grep "resource-id=\"$PKG:id/play\"" | grep -qF "text=\"$redare\""; then
+    atinge_id "$PKG:id/play" || adb shell input keyevent KEYCODE_MEDIA_PLAY
+    sleep 3
+  fi
 }
 
 marcheaza() {
@@ -54,29 +66,29 @@ for limba in ro en-US; do
   pregateste_limba "$limba" || { RAU=1; continue; }
   mkdir -p "$OUT/$limba"
   : > "$OUT/$limba/pasi.txt"
-  adb shell wm size 1920x1080
-  adb shell wm density 288
+  adb shell wm size 1080x1920
+  adb shell wm density 420
   sleep 4
   ecran_principal
   demo
-  sleep 3
+  canta
+  sleep 2
   adb shell rm -f /sdcard/halovyn.mp4
   # screenrecord se oprește singur după --time-limit; îl pornim în fundal și facem pașii în timp ce înregistrează.
-  adb shell screenrecord --size 1920x1080 --bit-rate 12000000 --time-limit "$TIMP" /sdcard/halovyn.mp4 &
+  adb shell screenrecord --size 1080x1920 --bit-rate 10000000 --time-limit "$TIMP" /sdcard/halovyn.mp4 &
   INREG=$!
   sleep 1
   START=$(date +%s.%N)
   marcheaza inceput
-  sleep 7
+  sleep 6
   marcheaza stil
   atinge_text "$(text_din circle "$valori")" || true
-  sleep 3.5
+  sleep 3
   atinge_text "$(text_din rings "$valori")" || true
-  sleep 3.5
+  sleep 3
   atinge_text "$(text_din bars "$valori")" || true
-  sleep 1
   marcheaza culori
-  atinge_text "$(text_din theme_aurora "$valori")" || true
+  atinge_text "$(text_din theme_sunset "$valori")" || true
   sleep 3
   atinge_text "$(text_din theme_ocean "$valori")" || true
   sleep 3
@@ -86,40 +98,47 @@ for limba in ro en-US; do
   marcheaza lista
   adb shell am start -n "$PKG/.MainActivity" -a app.halovyn.visualizer.scurtatura.LISTA >/dev/null
   sleep 6
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
   marcheaza playlisturi
-  ecran_principal
   adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_P >/dev/null 2>&1 || true
   sleep 6
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
   marcheaza egalizator
-  ecran_principal
   adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_COMMA >/dev/null 2>&1 || true
   sleep 3
   atinge_text "$(text_din cat_eq "$valori")" || true
-  sleep 5
+  sleep 6
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
   marcheaza final
-  ecran_principal
   wait "$INREG" 2>/dev/null || true
   sleep 3
   adb pull /sdcard/halovyn.mp4 "$OUT/$limba/brut.mp4" >/dev/null || { echo "[$limba] Înregistrarea lipsește"; RAU=1; continue; }
   adb shell input keyevent KEYCODE_MEDIA_PAUSE
 
-  # Subtitrările: câte un fișier de text pe pas (fără probleme de escape în ffmpeg), afișate de la începutul
-  # pasului până la începutul celui următor, într-o bandă jos, peste aplicație.
-  filtru=""
-  n=0
+  # Cadrul orizontal: telefonul (înalt de 1000 px) în stânga, pe fundalul aplicației; în dreapta „Halovyn” și
+  # textul pasului, afișat de la începutul pasului până la începutul celui următor (câte un fișier de text pe
+  # pas, fără probleme de escape în ffmpeg).
   sort -n "$OUT/$limba/pasi.txt" > "$OUT/$limba/pasi-ordonate.txt"
   total=$(wc -l < "$OUT/$limba/pasi-ordonate.txt")
+  [ "$total" -gt 0 ] || { echo "[$limba] Fără pași"; RAU=1; continue; }
+  filtru="[0:v]scale=-2:1000,setsar=1[tel];color=c=$FUNDAL:s=1920x1080:r=30[fond];[fond][tel]overlay=x=230:y=40:shortest=1"
+  filtru="$filtru,drawtext=fontfile=$FONT:text=Halovyn:fontsize=96:fontcolor=$ACCENT:x=900:y=250"
+  n=0
   while read -r t cheie; do
     n=$((n + 1))
     urm=$(sed -n "$((n + 1))p" "$OUT/$limba/pasi-ordonate.txt" | cut -d' ' -f1)
     [ -n "$urm" ] || urm=$TIMP
     subtitrare "$limba" "$cheie" > "$OUT/$limba/text-$n.txt"
-    [ -n "$filtru" ] && filtru="$filtru,"
-    filtru="${filtru}drawtext=fontfile=$FONT:textfile=$OUT/$limba/text-$n.txt:fontsize=58:fontcolor=white:box=1:boxcolor=black@0.62:boxborderw=26:x=(w-text_w)/2:y=h-text_h-90:enable='between(t,$t,$urm)'"
+    filtru="$filtru,drawtext=fontfile=$FONT:textfile=$OUT/$limba/text-$n.txt:fontsize=64:line_spacing=18:fontcolor=white:x=900:y=440:enable='between(t,$t,$urm)'"
   done < "$OUT/$limba/pasi-ordonate.txt"
-  [ "$total" -gt 0 ] || { echo "[$limba] Fără pași"; RAU=1; continue; }
-  ffmpeg -loglevel error -y -i "$OUT/$limba/brut.mp4" -vf "$filtru,format=yuv420p" -an -c:v libx264 -preset slow -crf 20 \
-    -r 30 -movflags +faststart "$OUT/$limba/fara-sunet.mp4" || { echo "[$limba] ffmpeg a eșuat"; RAU=1; continue; }
+  ffmpeg -loglevel error -y -i "$OUT/$limba/brut.mp4" -filter_complex "$filtru,format=yuv420p[v]" -map "[v]" -an \
+    -c:v libx264 -preset slow -crf 20 -r 30 -movflags +faststart "$OUT/$limba/fara-sunet.mp4" \
+    || { echo "[$limba] ffmpeg a eșuat"; RAU=1; continue; }
   # Numele pieselor au spații: le luăm pe primele două direct din glob, nu din ls.
   p1=""; p2=""
   for f in "$OUT"/muzica/*.wav; do

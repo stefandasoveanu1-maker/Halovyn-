@@ -15,7 +15,7 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-ACTUALIZAT = "2026-12-24"
+ACTUALIZAT = "2026-12-29"
 
 # Paginile: cheie -> (cale ro, cale en)
 CAI = {
@@ -417,21 +417,6 @@ def fir_ld(cheie, limba):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": elemente}
 
 
-def aplicatie_ld(limba, descriere, functii=None):
-    app = {
-        "@type": "SoftwareApplication", "@id": BAZA + "#app", "name": "Halovyn",
-        "url": BAZA + cale("acasa", limba), "description": descriere,
-        "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Music player",
-        "operatingSystem": "Android 7.0+", "image": BAZA + "assets/icon.png",
-        "downloadUrl": PLAY, "installUrl": PLAY, "inLanguage": limba, "isAccessibleForFree": True,
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-        "privacyPolicy": BAZA + cale("confidentialitate", limba),
-    }
-    if functii:
-        app["featureList"] = functii
-    return app
-
-
 def antet(cheie, limba, pagina):
     t = T[limba]
     linkuri = []
@@ -506,8 +491,10 @@ def pagina_html(cheie, limba, corp, date_ld):
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
+<link rel="icon" href="{rel(pagina, "favicon.ico")}" sizes="32x32">
 <link rel="icon" href="{rel(pagina, "assets/icon.svg")}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{rel(pagina, "assets/icon.png")}">
+<link rel="manifest" href="{rel(pagina, "site.webmanifest")}">
 <link rel="stylesheet" href="{rel(pagina, "assets/style.css")}">
 {blocuri}</head>
 <body>
@@ -887,6 +874,7 @@ def pagina_404():
 <meta name="robots" content="noindex">
 <title>Pagina nu există – Halovyn</title>
 <meta name="theme-color" content="#07140E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
@@ -927,13 +915,12 @@ def main():
     md = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "CONFIDENTIALITATE.md"), encoding="utf-8").read()
     fisiere = {}
     for limba in ("ro", "en"):
-        desc_acasa = PAGINI["acasa"][limba][1]
         site_ld = {"@type": "WebSite", "@id": BAZA + "#site", "url": BAZA, "name": "Halovyn", "inLanguage": ["ro", "en"]}
         fisiere[fisier("acasa", limba)] = pagina_html("acasa", limba, corp_acasa(limba), [
-            {"@context": "https://schema.org", "@graph": [site_ld, aplicatie_ld(limba, desc_acasa)]}])
-        toate = [r for _, _, randuri in FUNCTII[limba] for r in randuri]
-        fisiere[fisier("functii", limba)] = pagina_html("functii", limba, corp_functii(limba), [
-            {"@context": "https://schema.org", "@graph": [aplicatie_ld(limba, PAGINI["functii"][limba][1], toate)]}, fir_ld("functii", limba)])
+            {"@context": "https://schema.org", **site_ld}])
+        # Fără SoftwareApplication: Google cere la el obligatoriu aggregateRating sau review
+        # (eroare în raportul „Aplicații software” din Search Console), iar note nu se inventează.
+        fisiere[fisier("functii", limba)] = pagina_html("functii", limba, corp_functii(limba), [fir_ld("functii", limba)])
         fisiere[fisier("noutati", limba)] = pagina_html("noutati", limba, corp_noutati(limba), [fir_ld("noutati", limba)])
         fisiere[fisier("versiuni", limba)] = pagina_html("versiuni", limba, corp_versiuni(limba), [fir_ld("versiuni", limba)])
         for treapta in TREPTE:

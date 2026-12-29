@@ -146,3 +146,10 @@ section.block[id], .block h2[id] { scroll-margin-top: 1rem; }
 nav.links a[aria-current="true"] { color: var(--text); }
 .more { margin: 0.75rem 0 0; }
 .foot-sub { margin: 0.25rem 0 0; padding: 0 0 0 0.9rem; list-style: none; font-size: 0.95rem; }
+
+/* Telefoane mici: adresele lungi (de ex. în Confidențialitate) se rup pe rânduri, fără derulare în lateral. */
+body { overflow-wrap: break-word; }
+main a { overflow-wrap: anywhere; }
+
+/* Ținte de atingere de cel puțin 24 px (WCAG 2.2, 2.5.8) pentru legăturile care nu sunt în mijlocul textului. */
+nav.links a, .crumbs a, .foot-list a, .card h3 a { display: inline-flex; align-items: center; min-height: 1.75rem; }

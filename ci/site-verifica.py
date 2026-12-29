@@ -32,9 +32,16 @@ for dosar, _, fisiere in os.walk(radacina):
                 greseli.append(f"{cale}: conține script")
                 continue
             try:
-                json.loads(continut)
+                date = json.loads(continut)
             except ValueError as e:
                 greseli.append(f"{cale}: JSON-LD invalid ({e})")
+                continue
+            # Search Console („Aplicații software”): SoftwareApplication cere obligatoriu aggregateRating
+            # sau review; fără ele e eroare, iar note și recenzii nu se inventează.
+            for obiect in (date.get("@graph", [date]) if isinstance(date, dict) else date):
+                if isinstance(obiect, dict) and "Application" in str(obiect.get("@type", "")) \
+                        and not ("aggregateRating" in obiect or "review" in obiect):
+                    greseli.append(f"{cale}: {obiect['@type']} fără aggregateRating/review (eroare în Search Console)")
         if text.count("<script") != len(re.findall(r'<script[^>]*>.*?</script>', text, re.S)):
             greseli.append(f"{cale}: script neînchis")
         for atribut, tinta in re.findall(r'\b(href|src)="([^"]+)"', text):

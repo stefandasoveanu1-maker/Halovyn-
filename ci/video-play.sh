@@ -149,9 +149,14 @@ for limba in ro en-US; do
   adb shell am start -n "$PKG/.MainActivity" -f 0x24000000 >/dev/null
   sleep 2
   marcheaza final
+  # 7 secunde pe ecranul principal (vizualizatorul se mișcă), apoi oprim înregistrarea curat (SIGINT
+  # închide fișierul ca la --time-limit), ca finalul să fie în videoclip, nu doar ultimul cadru ținut pe loc.
+  sleep 7
+  adb shell pkill -INT screenrecord >/dev/null 2>&1 || true
   wait "$INREG" 2>/dev/null || true
   sleep 3
   adb pull /sdcard/halovyn.mp4 "$OUT/$limba/brut.mp4" >/dev/null || { echo "[$limba] Înregistrarea lipsește"; RAU=1; continue; }
+  echo "[$limba] înregistrarea brută: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT/$limba/brut.mp4") s; $(ffmpeg -version | head -1)"
   adb shell input keyevent KEYCODE_MEDIA_PAUSE
 
   # Cadrul orizontal: telefonul (înalt de 1000 px) în stânga, pe fundalul aplicației; în dreapta „Halovyn” și

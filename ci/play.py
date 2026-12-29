@@ -316,10 +316,12 @@ def magazin(args):
         raport("## Piste")
         for p in piste(s, edit):
             tip = (p.get("track") or "").split(":")[0] if ":" in (p.get("track") or "") else ""
-            # Un tip de dispozitiv are trei piste (internal, beta, production): îl numim o singură dată.
-            if tip and not any(("„%s”" % tip) in l for l in lipsuri):
-                lipsuri.append("scoaterea tipului de dispozitiv „%s” din Setări avansate > Tipuri de dispozitive"
-                               " (Halovyn e doar pentru telefoane și tablete)" % p["track"].split(":")[0])
+            # Un tip de dispozitiv (ex. android_xr) cu piste dedicate e în regulă cât timp pistele lui sunt goale:
+            # cu piste dedicate, lansările de pe pistele de telefon nu ajung pe el, deci Halovyn nu se publică acolo.
+            # Se cere ceva doar dacă pe o astfel de pistă apare o lansare (Halovyn e doar pentru telefoane și tablete).
+            if tip and p.get("releases") and not any(("„%s”" % tip) in l for l in lipsuri):
+                lipsuri.append("scoaterea lansării de pe pista „%s” (Halovyn e doar pentru telefoane și tablete)"
+                               % p["track"])
             lansari = ["cod %s: %s%s" % (",".join(r.get("versionCodes", []) or ["—"]), r.get("status", "?"),
                        (" %d%%" % round(r["userFraction"] * 100)) if r.get("userFraction") else "")
                        for r in p.get("releases", [])]

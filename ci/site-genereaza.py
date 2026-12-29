@@ -491,8 +491,10 @@ def pagina_html(cheie, limba, corp, date_ld):
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
+<link rel="icon" href="{rel(pagina, "favicon.ico")}" sizes="32x32">
 <link rel="icon" href="{rel(pagina, "assets/icon.svg")}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{rel(pagina, "assets/icon.png")}">
+<link rel="manifest" href="{rel(pagina, "site.webmanifest")}">
 <link rel="stylesheet" href="{rel(pagina, "assets/style.css")}">
 {blocuri}</head>
 <body>
@@ -872,6 +874,7 @@ def pagina_404():
 <meta name="robots" content="noindex">
 <title>Pagina nu există – Halovyn</title>
 <meta name="theme-color" content="#07140E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 </head>

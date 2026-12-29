@@ -58,6 +58,12 @@ pozitie() {
   ecran | grep -F "text=\"$1\"" | centru
 }
 
+pozitie_inceput() {
+  # pozitie_inceput <text>: ca pozitie, pentru rânduri al căror text începe cu <text> (titlu și descriere
+  # în același element, ca în Setări: „Egalizator” urmat de „Egalizatorul și benzile lui”).
+  ecran | grep -F "text=\"$1" | centru
+}
+
 apasa() {
   # apasa <„x y”>: atingere imediată (fără să citim ecranul în timpul înregistrării).
   [ -n "$1" ] && adb shell input tap $1
@@ -95,7 +101,7 @@ for limba in ro en-US; do
   j=0
   while [ "$j" -lt 5 ] && [ -z "$XY_EQ" ]; do
     sleep 2
-    XY_EQ=$(pozitie "$(text_din cat_eq "$valori")")
+    XY_EQ=$(pozitie_inceput "$(text_din cat_eq "$valori")")
     j=$((j + 1))
   done
   echo "[$limba] poziții: cerc=$XY_CERC inele=$XY_INELE bare=$XY_BARE turcoaz=$XY_TURCOAZ apus=$XY_APUS egalizator=$XY_EQ"
@@ -137,11 +143,10 @@ for limba in ro en-US; do
   marcheaza egalizator
   adb shell input keycombination KEYCODE_CTRL_LEFT KEYCODE_COMMA >/dev/null 2>&1 || true
   sleep 3
-  if [ -n "$XY_EQ" ]; then apasa "$XY_EQ"; else atinge_text "$(text_din cat_eq "$valori")" || true; fi
+  apasa "$XY_EQ"
   sleep 6
-  adb shell input keyevent KEYCODE_BACK
-  sleep 1
-  adb shell input keyevent KEYCODE_BACK
+  # Înapoi la ecranul principal direct (cu „Înapoi”, dacă o pagină nu s-a deschis, se ieșea din aplicație).
+  adb shell am start -n "$PKG/.MainActivity" -f 0x24000000 >/dev/null
   sleep 2
   marcheaza final
   wait "$INREG" 2>/dev/null || true

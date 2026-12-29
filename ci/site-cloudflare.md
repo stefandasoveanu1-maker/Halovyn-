@@ -41,7 +41,7 @@ Fără MX (nu e e-mail pe domeniu) și fără DNSSEC.
    - Nume `index-en`: `URI Path` `equals` `/en/index.html` → `Static`, `https://halovyn.ro/en/`,
      **301**.
 7. **Fără statistici și scripturi adăugate** (site-ul nu are urmărire, vezi CONFIDENTIALITATE.md):
-   - Analytics & Logs → Web Analytics: **dezactivează** „automatic setup” / RUM pentru halovyn.ro;
+   - în pagina domeniului: Speed → **Real user monitoring** → trebuie să scrie „RUM is currently disabled” (nu apăsa „Enable”); altfel Cloudflare pune `static.cloudflareinsights.com/beacon.min.js` în fiecare pagină (doar pentru browsere, cu `Accept: text/html`);
    - Speed → Optimization: „Rocket Loader” **oprit**;
    - Scrape Shield: „Email Address Obfuscation” **oprit**.
 8. **Schimbă serverele de nume la Hostico:** Cloudflare arată două nume (de forma
@@ -52,6 +52,10 @@ Fără MX (nu e e-mail pe domeniu) și fără DNSSEC.
    rămân cum sunt).
 10. **După ce Cloudflare scrie „Active”:** în Search Console, la „Pagină alternativă cu etichetă
     canonică corespunzătoare” → „Validează remedierea”.
+
+## Starea (29 decembrie 2026)
+
+Făcut de proprietar: domeniul e activ în Cloudflare (`morgan.ns.cloudflare.com`, `paislee.ns.cloudflare.com`), SSL „Full”, „Always Use HTTPS” oprit, cele două reguli 301 și RUM oprit. Verificat cu `ci/site-online.py`: 301 pe `/index.html` și `/en/index.html`, 200 pe toate paginile, fără scripturi adăugate.
 
 ## Verificarea
 

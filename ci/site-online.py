@@ -31,7 +31,7 @@ deschide = urllib.request.build_opener(FaraRedirectionare).open
 
 def cere(adresa):
     """(cod, Location, corp) fără să urmeze redirecționările."""
-    cerere = urllib.request.Request(adresa, headers={"User-Agent": "halovyn-verificare-site"})
+    cerere = urllib.request.Request(adresa, headers={"User-Agent": "Mozilla/5.0 (Linux; Android 15) halovyn-verificare-site", "Accept": "text/html,application/xhtml+xml,*/*"})
     try:
         with deschide(cerere, timeout=20) as r:
             return r.status, r.headers.get("Location"), r.read().decode("utf-8", "replace")

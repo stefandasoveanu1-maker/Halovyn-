@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn सुझाएँ</string>
     <string name="share_app_text">मैं Halovyn से संगीत सुनता हूँ, विज़ुअलाइज़र वाला प्लेयर: %1$s</string>
     <string name="store_missing">इस फ़ोन पर Google Play उपलब्ध नहीं है।</string>
+    <string name="menu_pl_picks">चुने गए ट्रैक प्लेलिस्ट में जोड़ें</string>
+    <string name="d_menu_pl_picks">सभी चुने गए ट्रैक एक साथ किसी सहेजी गई प्लेलिस्ट के अंत में जोड़ता है।</string>
+    <string name="pl_picks_none">पहले कतार में कुछ ट्रैक चुनें।</string>
+    <string name="pl_picks_added">प्लेलिस्ट में जोड़े गए ट्रैक: %1$d। पहले से मौजूद: %2$d।</string>
+    <string name="pl_picks_have">चुने गए ट्रैक पहले से इस प्लेलिस्ट में हैं।</string>
 </resources>

@@ -139,6 +139,7 @@ FUNCTII = {
             "Bifează mai multe piese odată: mută, șterge, pune steluță.",
             "Până la 12 playlisturi salvate, cu data salvării și numărul de piese.",
             "Import și export de playlisturi .m3u; un fișier .m3u poate deveni și playlist salvat, cu numele fișierului, iar „Exportă toate playlisturile (.m3u)” le scrie pe toate odată într-un dosar ales.",
+            "„Adaugă bifatele într-un playlist” în „Meniu listă”: piesele bifate din Listă intră odată la capătul unui playlist salvat, fără dubluri.",
             "„Cele mai ascultate” în Setări: primele 10 piese după redări, cu minutele ascultate din fiecare, totalul redărilor și minutele ascultate, doar pe telefon; „Redă-le” le pornește una după alta.",
             "Ordonarea Listei după album (în ordinea pieselor din album), după durată sau după dată (cele mai noi piese de pe telefon întâi).",
             "„Anulează ordonarea” în mai mulți pași: ultimele 5 ordonări ale Listei, ștergeri și mutări de mână se anulează pe rând, de la cea mai nouă (3 pe telefoanele cu memorie puțină); piesele scoase revin la locul lor.",
@@ -192,6 +193,7 @@ FUNCTII = {
             "Select many tracks at once: move, delete, star.",
             "Up to 12 saved playlists, with the save date and track count.",
             "Import and export .m3u playlists; a .m3u file can also become a saved playlist named after the file, and “Export all playlists (.m3u)” writes them all at once into a folder you choose.",
+            "“Add checked tracks to a playlist” in the “List menu”: the tracks you checked in the queue go to the end of a saved playlist in one go, without duplicates.",
             "“Most played” in Settings: your top 10 tracks by plays, with the minutes listened to each one, total plays and minutes listened, kept on the phone only; “Play them” plays them one after another.",
             "Sort the queue by album (in album track order), by duration or by date (newest tracks on the phone first).",
             "“Undo ordering” in several steps: the last 5 queue orderings, removals and moves by hand are undone one by one, newest first (3 on phones with little memory); removed tracks come back to their place.",
@@ -316,6 +318,7 @@ NOUTATI = {
             "În aceeași anulare intră și ștergerile și mutările de mână: „Scoate”, „Mai sus”, „Mai jos”, „Urmează” și „La final” din meniul piesei, piesele bifate scoase sau mutate și „Scoate titlurile repetate”. Piesele scoase revin la locul lor, cu numele lor, iar piesa care cântă nu se oprește.",
             "„Exportă toate playlisturile (.m3u)” în meniul Playlisturi: alegi un dosar (pe telefon, card SD sau stick USB), iar fiecare playlist salvat devine un fișier .m3u separat, cu numele lui.",
             "„Căutări recente” lângă căutarea din Listă: ultimele 5 căutări (cea mai nouă prima) se aleg cu o atingere și caută din nou pe loc. Istoricul rămâne doar pe telefon, nu pleacă în backup, și se golește cu „Golește istoricul căutărilor”.",
+            "„Adaugă bifatele într-un playlist” în „Meniu listă”: toate piesele bifate din Listă se pun odată la capătul unui playlist salvat, în ordinea lor. Cele aflate deja acolo nu se pun a doua oară, iar mesajul spune câte s-au adăugat.",
         ]),
         ("accesibilitate", "Pentru toți", [
             "„Evaluează Halovyn” în Setări deschide pagina aplicației în Google Play (pe telefoanele fără Google Play, în browser), iar „Recomandă Halovyn” trimite linkul prietenilor prin meniul de distribuire al telefonului.",
@@ -328,6 +331,7 @@ NOUTATI = {
             "The same undo now also covers removals and moves by hand: “Remove”, “Move up”, “Move down”, “Play next” and “To the end” in a track’s menu, checked tracks removed or moved, and “Remove repeated titles”. Removed tracks come back to their place with their names, and the playing track does not stop.",
             "“Export all playlists (.m3u)” in the Playlists menu: choose a folder (on the phone, SD card or USB stick) and each saved playlist becomes its own .m3u file, named after it.",
             "“Recent searches” next to the queue search: your last 5 searches (newest first) are one tap away and search again right away. The history stays on the phone only, is not backed up, and is cleared with “Clear search history”.",
+            "“Add checked tracks to a playlist” in the “List menu”: all the tracks you checked in the queue go to the end of a saved playlist at once, in their order. Tracks already there are not added twice, and a message says how many were added.",
         ]),
         ("accesibilitate", "For everyone", [
             "“Rate Halovyn” in Settings opens the app’s Google Play page (in the browser on phones without Google Play), and “Recommend Halovyn” sends the link to friends through your phone’s share menu.",

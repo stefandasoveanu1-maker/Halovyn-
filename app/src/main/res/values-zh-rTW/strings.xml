@@ -821,4 +821,9 @@
     <string name="share_app">推薦 Halovyn</string>
     <string name="share_app_text">我用 Halovyn 聽音樂，這是一款具視覺化效果的播放器：%1$s</string>
     <string name="store_missing">這支手機無法使用 Google Play。</string>
+    <string name="menu_pl_picks">將勾選的曲目加入播放清單</string>
+    <string name="d_menu_pl_picks">一次將所有勾選的曲目加到已儲存播放清單的結尾。</string>
+    <string name="pl_picks_none">請先在佇列中勾選曲目。</string>
+    <string name="pl_picks_added">已加入播放清單的曲目：%1$d。已存在：%2$d。</string>
+    <string name="pl_picks_have">勾選的曲目已在此播放清單中。</string>
 </resources>

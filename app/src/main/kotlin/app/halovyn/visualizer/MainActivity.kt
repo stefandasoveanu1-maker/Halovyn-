@@ -2683,6 +2683,8 @@ open class MainActivity : Activity() {
     pickPlaylist(PL_COPY)
 } else if ("menu:pladd".equals(page)) {
     pickPlaylist(PL_ADD)
+} else if ("menu:plpicks".equals(page)) {
+    pickPlaylist(PL_PICKS)
 } else if ("menu:pltrim".equals(page)) {
     pickPlaylist(PL_TRIM)
 } else if (page.startsWith(PL_TRIM_PAGE)) {
@@ -3420,7 +3422,7 @@ open class MainActivity : Activity() {
         if (player == null) {
             return
         }
-        showNamed(getString(R.string.list_menu), intArrayOf(R.string.menu_play_picks, R.string.menu_up, R.string.menu_down, R.string.menu_after, R.string.menu_copy, R.string.menu_kind, R.string.back_track, R.string.menu_sort, R.string.menu_reverse, R.string.menu_halt), { which -> 
+        showNamed(getString(R.string.list_menu), intArrayOf(R.string.menu_play_picks, R.string.menu_up, R.string.menu_down, R.string.menu_after, R.string.menu_copy, R.string.menu_kind, R.string.back_track, R.string.menu_sort, R.string.menu_reverse, R.string.menu_pl_picks, R.string.menu_halt), { which -> 
     if (which == 0) {
         playFirstPicked()
     } else if (which == 1) {
@@ -3439,6 +3441,9 @@ open class MainActivity : Activity() {
     player!!.sortByName()
 } else if (which == 8) {
     player!!.reverse()
+} else if (which == 9) {
+    addPickedToPlaylist()
+    return@showNamed
 } else {
     armHalt()
 }
@@ -3498,6 +3503,29 @@ open class MainActivity : Activity() {
         var halt: CompoundButton? = findViewById(R.id.cb_halt)
         if (halt != null && !halt.isChecked()) {
             halt.setChecked(true)
+        }
+    }
+    // „Adaugă bifatele într-un playlist”: fără piese bifate, un mesaj în loc de lista de playlisturi.
+    private fun addPickedToPlaylist() {
+        if (player == null) {
+            return
+        }
+        if (picked.isEmpty()) {
+            Toast.makeText(this, R.string.pl_picks_none, Toast.LENGTH_SHORT).show()
+            return
+        }
+        pickPlaylist(PL_PICKS)
+    }
+    private fun picksMessage(app: android.content.Context, result: IntArray): String {
+        var code: Int = if (result.size > 0) result[0] else PlaylistAdd.MISSING
+        try {
+            if (code == PlaylistAdd.OK) {
+                var text: String = app.getString(R.string.pl_picks_added, result[1], result[2])
+                return if (result[3] > 0) text + " " + app.getString(R.string.pl_full) else text
+            }
+            return app.getString(if (code == PlaylistAdd.ALREADY) R.string.pl_picks_have else if (code == PlaylistAdd.FULL) R.string.pl_full else if (code == PlaylistAdd.NOTHING) R.string.pl_picks_none else if (code == PlaybackService.SAVE_FAILED) R.string.list_save_failed else R.string.file_failed)
+        } catch (ignored: RuntimeException) {
+            return ""
         }
     }
     private fun playFirstPicked() {
@@ -3962,7 +3990,7 @@ open class MainActivity : Activity() {
         pickPlaylist(PL_ADD)
     }
     private fun pickPlaylist(mode: Int, given: String? = null) {
-        var page: String = if (given != null) given else if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else if (mode == PL_ADD) "menu:pladd" else if (mode == PL_TRIM) "menu:pltrim" else "menu:pldel"
+        var page: String = if (given != null) given else if (mode == PL_OPEN) "menu:plopen" else if (mode == PL_EXPORT) "menu:plexp" else if (mode == PL_RENAME) "menu:plren" else if (mode == PL_COPY) "menu:plcopy" else if (mode == PL_ADD) "menu:pladd" else if (mode == PL_PICKS) "menu:plpicks" else if (mode == PL_TRIM) "menu:pltrim" else "menu:pldel"
         if (!page.equals(pageName())) {
             openPage(page)
             return
@@ -3992,7 +4020,7 @@ open class MainActivity : Activity() {
             return
         }
         var detail: Array<String?> = arrayOfNulls<String>(names.size)
-        var hint: String = getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else if (mode == PL_ADD) R.string.d_pl_add_row else if (mode == PL_TRACK) R.string.d_pl_add_track else if (mode == PL_TRIM) R.string.d_pl_trim_row else R.string.d_pl_delete_row)
+        var hint: String = getString(if (mode == PL_OPEN) R.string.d_pl_open_row else if (mode == PL_EXPORT) R.string.d_pl_export_row else if (mode == PL_RENAME) R.string.d_pl_rename_row else if (mode == PL_COPY) R.string.d_pl_copy_row else if (mode == PL_ADD) R.string.d_pl_add_row else if (mode == PL_TRACK) R.string.d_pl_add_track else if (mode == PL_PICKS) R.string.d_menu_pl_picks else if (mode == PL_TRIM) R.string.d_pl_trim_row else R.string.d_pl_delete_row)
         // Sub nume: data salvării (în limba aleasă în aplicație, de exemplu „Salvat pe 15 decembrie 2026”) și
         // numărul de piese („Piese: 12”), apoi explicația rândului. Playlisturile din versiunile vechi nu au
         // oră și arată doar numărul de piese.
@@ -4020,7 +4048,7 @@ open class MainActivity : Activity() {
             var info: String? = if (stamp != null && tracks != null) stamp + " · " + tracks else stamp ?: tracks
             detail[i] = if (info == null) hint else info + "\n" + hint
         }
-        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else if (mode == PL_ADD) R.string.pl_add_current else if (mode == PL_TRACK) R.string.pl_add_track else if (mode == PL_TRIM) R.string.pl_trim else R.string.pl_delete), names, detail, { which -> 
+        showChoices(getString(if (mode == PL_OPEN) R.string.pl_open else if (mode == PL_EXPORT) R.string.pl_export_one else if (mode == PL_RENAME) R.string.pl_rename else if (mode == PL_COPY) R.string.pl_copy else if (mode == PL_ADD) R.string.pl_add_current else if (mode == PL_TRACK) R.string.pl_add_track else if (mode == PL_PICKS) R.string.menu_pl_picks else if (mode == PL_TRIM) R.string.pl_trim else R.string.pl_delete), names, detail, { which -> 
     var name = names[which]
     var service: PlaybackService = player ?: return@showChoices
     var app: android.content.Context = service
@@ -4033,6 +4061,10 @@ open class MainActivity : Activity() {
         openPage(PL_TRIM_PAGE + name)
     } else if (mode == PL_OPEN) {
         service.openPlaylist(name, { added -> Toast.makeText(app, app.getString(R.string.pl_opened, added), Toast.LENGTH_SHORT).show() })
+    } else if (mode == PL_PICKS) {
+        // Cheile bifate se copiază la atingere: lista de alegere rămâne deschisă, ca aceleași piese să poată
+        // fi puse și în alt playlist. Mesajul vine cu contextul serviciului, fără să țină fereastra.
+        service.addKeysToPlaylist(name, HashSet<String>(picked), { result -> Toast.makeText(app, picksMessage(app, result), if (result.size > 0 && (result[0] == PlaylistAdd.OK || result[0] == PlaylistAdd.ALREADY)) Toast.LENGTH_SHORT else Toast.LENGTH_LONG).show() })
     } else if (mode == PL_ADD || mode == PL_TRACK) {
         // Mesajul vine cu contextul serviciului (limba aleasă), fără să țină fereastra; lista de alegere
         // rămâne deschisă, ca aceeași piesă să poată fi pusă și în alt playlist.
@@ -7943,6 +7975,8 @@ open class MainActivity : Activity() {
         private const val PL_TRACK = 19
         private const val PL_TRACK_PAGE = "pltrack:"
         private const val PL_TRIM = 20
+        // Piesele bifate din Coadă, puse odată într-un playlist salvat (rândul din „Meniu listă”).
+        private const val PL_PICKS = 23
         private const val PL_TRIM_PAGE = "pltrim:"
         private const val LIBRARY_M3U = 16
         private val COLORS = intArrayOf(0xFFD6D8E0.toInt(), 0xFFC4C6CE.toInt(), 0xFFD6844E.toInt(), 0xFF38BAAE.toInt(), 0xFFCE607A.toInt(), 0xFF608AD6.toInt())

@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn’i öner</string>
     <string name="share_app_text">Müziği Halovyn ile dinliyorum, görselleştiricili bir oynatıcı: %1$s</string>
     <string name="store_missing">Google Play bu telefonda kullanılamıyor.</string>
+    <string name="menu_pl_picks">İşaretli parçaları bir çalma listesine ekle</string>
+    <string name="d_menu_pl_picks">İşaretli tüm parçaları tek seferde kayıtlı bir çalma listesinin sonuna koyar.</string>
+    <string name="pl_picks_none">Önce sıradaki bazı parçaları işaretleyin.</string>
+    <string name="pl_picks_added">Listeye eklenen parçalar: %1$d. Zaten olanlar: %2$d.</string>
+    <string name="pl_picks_have">İşaretli parçalar zaten bu çalma listesinde.</string>
 </resources>

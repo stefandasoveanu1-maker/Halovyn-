@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn ajánlása</string>
     <string name="share_app_text">A Halovynnal hallgatok zenét, ez egy vizualizációs lejátszó: %1$s</string>
     <string name="store_missing">A Google Play nem érhető el ezen a telefonon.</string>
+    <string name="menu_pl_picks">Bejelölt számok hozzáadása lejátszási listához</string>
+    <string name="d_menu_pl_picks">Az összes bejelölt számot egyszerre a mentett lejátszási lista végére teszi.</string>
+    <string name="pl_picks_none">Előbb jelöljön be számokat a sorban.</string>
+    <string name="pl_picks_added">Listához adott számok: %1$d. Már benne volt: %2$d.</string>
+    <string name="pl_picks_have">A bejelölt számok már szerepelnek ebben a listában.</string>
 </resources>

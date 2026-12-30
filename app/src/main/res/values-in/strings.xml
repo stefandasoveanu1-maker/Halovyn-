@@ -821,4 +821,9 @@
     <string name="share_app">Rekomendasikan Halovyn</string>
     <string name="share_app_text">Saya mendengarkan musik dengan Halovyn, pemutar dengan visualizer: %1$s</string>
     <string name="store_missing">Google Play tidak tersedia di ponsel ini.</string>
+    <string name="menu_pl_picks">Tambahkan lagu yang dicentang ke playlist</string>
+    <string name="d_menu_pl_picks">Menaruh semua lagu yang dicentang di akhir playlist tersimpan, sekaligus.</string>
+    <string name="pl_picks_none">Centang dulu beberapa lagu di antrean.</string>
+    <string name="pl_picks_added">Lagu ditambahkan ke playlist: %1$d. Sudah ada: %2$d.</string>
+    <string name="pl_picks_have">Lagu yang dicentang sudah ada di playlist ini.</string>
 </resources>

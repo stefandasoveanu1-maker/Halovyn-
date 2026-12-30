@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn تجویز کریں</string>
     <string name="share_app_text">میں Halovyn کے ساتھ موسیقی سنتا ہوں، ویژولائزر والا پلیئر: %1$s</string>
     <string name="store_missing">اس فون پر Google Play دستیاب نہیں ہے۔</string>
+    <string name="menu_pl_picks">نشان زدہ ٹریکس پلے لسٹ میں شامل کریں</string>
+    <string name="d_menu_pl_picks">تمام نشان زدہ ٹریکس ایک ساتھ محفوظ پلے لسٹ کے آخر میں رکھتا ہے۔</string>
+    <string name="pl_picks_none">پہلے قطار میں کچھ ٹریکس پر نشان لگائیں۔</string>
+    <string name="pl_picks_added">پلے لسٹ میں شامل ٹریکس: %1$d۔ پہلے سے موجود: %2$d۔</string>
+    <string name="pl_picks_have">نشان زدہ ٹریکس پہلے ہی اس پلے لسٹ میں ہیں۔</string>
 </resources>

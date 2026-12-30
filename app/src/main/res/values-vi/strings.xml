@@ -821,4 +821,9 @@
     <string name="share_app">Giới thiệu Halovyn</string>
     <string name="share_app_text">Tôi nghe nhạc bằng Halovyn, trình phát có hiệu ứng hình ảnh: %1$s</string>
     <string name="store_missing">Google Play không có trên điện thoại này.</string>
+    <string name="menu_pl_picks">Thêm các bài đã đánh dấu vào danh sách phát</string>
+    <string name="d_menu_pl_picks">Đặt tất cả các bài đã đánh dấu vào cuối một danh sách phát đã lưu, trong một lần.</string>
+    <string name="pl_picks_none">Hãy đánh dấu vài bài trong hàng đợi trước.</string>
+    <string name="pl_picks_added">Số bài đã thêm vào danh sách phát: %1$d. Đã có sẵn: %2$d.</string>
+    <string name="pl_picks_have">Các bài đã đánh dấu đã có trong danh sách phát này.</string>
 </resources>

@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn-ди сунуштоо</string>
     <string name="share_app_text">Мен Halovyn менен музыка угам — визуализатору бар ойноткуч: %1$s</string>
     <string name="store_missing">Бул телефондо Google Play жок.</string>
+    <string name="menu_pl_picks">Белгиленген ырларды ойнотуу тизмесине кошуу</string>
+    <string name="d_menu_pl_picks">Бардык белгиленген ырларды бир жолу сакталган ойнотуу тизмесинин аягына коёт.</string>
+    <string name="pl_picks_none">Адегенде кезектеги ырларды белгилеңиз.</string>
+    <string name="pl_picks_added">Тизмеге кошулган ырлар: %1$d. Мурунтан бар: %2$d.</string>
+    <string name="pl_picks_have">Белгиленген ырлар бул ойнотуу тизмесинде бар.</string>
 </resources>

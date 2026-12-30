@@ -821,4 +821,9 @@
     <string name="share_app">Halovynን ይጠቁሙ</string>
     <string name="share_app_text">በHalovyn ሙዚቃ አዳምጣለሁ፤ ምስላዊ ማሳያ ያለው ማጫወቻ፦ %1$s</string>
     <string name="store_missing">Google Play በዚህ ስልክ ላይ አይገኝም።</string>
+    <string name="menu_pl_picks">ምልክት የተደረገባቸውን ትራኮች ወደ አጫዋች ዝርዝር አክል</string>
+    <string name="d_menu_pl_picks">ሁሉንም ምልክት የተደረገባቸውን ትራኮች በአንድ ጊዜ በተቀመጠ አጫዋች ዝርዝር መጨረሻ ላይ ያስቀምጣል።</string>
+    <string name="pl_picks_none">መጀመሪያ በወረፋው ውስጥ ትራኮችን ምልክት ያድርጉ።</string>
+    <string name="pl_picks_added">ወደ አጫዋች ዝርዝሩ የታከሉ ትራኮች፦ %1$d። ቀድሞውኑ ያሉ፦ %2$d።</string>
+    <string name="pl_picks_have">ምልክት የተደረገባቸው ትራኮች ቀድሞውኑ በዚህ አጫዋች ዝርዝር ውስጥ ናቸው።</string>
 </resources>

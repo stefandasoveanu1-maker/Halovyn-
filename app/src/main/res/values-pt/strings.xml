@@ -821,4 +821,9 @@
     <string name="share_app">Recomendar o Halovyn</string>
     <string name="share_app_text">Ouço música com o Halovyn, um leitor com visualizador: %1$s</string>
     <string name="store_missing">O Google Play não está disponível neste telemóvel.</string>
+    <string name="menu_pl_picks">Adicionar faixas assinaladas a uma playlist</string>
+    <string name="d_menu_pl_picks">Coloca todas as faixas assinaladas no fim de uma playlist guardada, de uma só vez.</string>
+    <string name="pl_picks_none">Assinale primeiro algumas faixas na fila.</string>
+    <string name="pl_picks_added">Faixas adicionadas à playlist: %1$d. Já lá estavam: %2$d.</string>
+    <string name="pl_picks_have">As faixas assinaladas já estão nesta playlist.</string>
 </resources>

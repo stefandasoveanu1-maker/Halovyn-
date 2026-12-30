@@ -821,4 +821,9 @@
     <string name="share_app">Препоручи Halovyn</string>
     <string name="share_app_text">Слушам музику уз Halovyn, плејер са визуелизатором: %1$s</string>
     <string name="store_missing">Google Play није доступан на овом телефону.</string>
+    <string name="menu_pl_picks">Додај означене нумере на плејлисту</string>
+    <string name="d_menu_pl_picks">Ставља све означене нумере одједном на крај сачуване плејлисте.</string>
+    <string name="pl_picks_none">Прво означите нумере у реду.</string>
+    <string name="pl_picks_added">Нумере додате на плејлисту: %1$d. Већ тамо: %2$d.</string>
+    <string name="pl_picks_have">Означене нумере су већ на овој плејлисти.</string>
 </resources>

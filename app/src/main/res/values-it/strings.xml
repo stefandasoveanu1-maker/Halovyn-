@@ -821,4 +821,9 @@
     <string name="share_app">Consiglia Halovyn</string>
     <string name="share_app_text">Ascolto musica con Halovyn, un lettore con visualizzatore: %1$s</string>
     <string name="store_missing">Google Play non è disponibile su questo telefono.</string>
+    <string name="menu_pl_picks">Aggiungi i brani selezionati a una playlist</string>
+    <string name="d_menu_pl_picks">Mette tutti i brani selezionati alla fine di una playlist salvata, in un colpo solo.</string>
+    <string name="pl_picks_none">Seleziona prima alcuni brani nella coda.</string>
+    <string name="pl_picks_added">Brani aggiunti alla playlist: %1$d. Già presenti: %2$d.</string>
+    <string name="pl_picks_have">I brani selezionati sono già in questa playlist.</string>
 </resources>

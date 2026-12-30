@@ -821,4 +821,9 @@
     <string name="share_app">Rekomando Halovyn</string>
     <string name="share_app_text">Dëgjoj muzikë me Halovyn, një luajtës me vizualizues: %1$s</string>
     <string name="store_missing">Google Play nuk është i disponueshëm në këtë telefon.</string>
+    <string name="menu_pl_picks">Shto këngët e shënuara në një listë luajtjeje</string>
+    <string name="d_menu_pl_picks">Vendos njëherësh të gjitha këngët e shënuara në fund të një liste të ruajtur.</string>
+    <string name="pl_picks_none">Shëno fillimisht disa këngë në radhë.</string>
+    <string name="pl_picks_added">Këngë të shtuara në listë: %1$d. Ishin tashmë: %2$d.</string>
+    <string name="pl_picks_have">Këngët e shënuara janë tashmë në këtë listë luajtjeje.</string>
 </resources>

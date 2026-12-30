@@ -821,4 +821,9 @@
     <string name="share_app">Препоръчайте Halovyn</string>
     <string name="share_app_text">Слушам музика с Halovyn – плейър с визуализатор: %1$s</string>
     <string name="store_missing">Google Play не е наличен на този телефон.</string>
+    <string name="menu_pl_picks">Добави отметнатите песни в плейлист</string>
+    <string name="d_menu_pl_picks">Поставя всички отметнати песни в края на запазен плейлист наведнъж.</string>
+    <string name="pl_picks_none">Първо отметнете песни в опашката.</string>
+    <string name="pl_picks_added">Добавени песни в плейлиста: %1$d. Вече там: %2$d.</string>
+    <string name="pl_picks_have">Отметнатите песни вече са в този плейлист.</string>
 </resources>

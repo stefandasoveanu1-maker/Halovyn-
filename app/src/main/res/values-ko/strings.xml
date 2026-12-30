@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn 추천하기</string>
     <string name="share_app_text">시각화 기능이 있는 플레이어 Halovyn으로 음악을 듣고 있어요: %1$s</string>
     <string name="store_missing">이 휴대전화에서는 Google Play를 사용할 수 없습니다.</string>
+    <string name="menu_pl_picks">체크한 트랙을 재생목록에 추가</string>
+    <string name="d_menu_pl_picks">체크한 모든 트랙을 저장된 재생목록 끝에 한 번에 추가합니다.</string>
+    <string name="pl_picks_none">먼저 대기열에서 트랙을 체크하세요.</string>
+    <string name="pl_picks_added">재생목록에 추가된 트랙: %1$d. 이미 있음: %2$d.</string>
+    <string name="pl_picks_have">체크한 트랙이 이미 이 재생목록에 있습니다.</string>
 </resources>

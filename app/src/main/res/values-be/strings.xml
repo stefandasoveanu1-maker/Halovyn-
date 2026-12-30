@@ -821,4 +821,9 @@
     <string name="share_app">Параіць Halovyn</string>
     <string name="share_app_text">Я слухаю музыку ў Halovyn — плэеры з візуалізатарам: %1$s</string>
     <string name="store_missing">Google Play недаступны на гэтым тэлефоне.</string>
+    <string name="menu_pl_picks">Дадаць адзначаныя трэкі ў плэйліст</string>
+    <string name="d_menu_pl_picks">Змяшчае ўсе адзначаныя трэкі ў канец захаванага плэйліста адным разам.</string>
+    <string name="pl_picks_none">Спачатку адзначце трэкі ў чарзе.</string>
+    <string name="pl_picks_added">Трэкаў дададзена ў плэйліст: %1$d. Ужо там: %2$d.</string>
+    <string name="pl_picks_have">Адзначаныя трэкі ўжо ёсць у гэтым плэйлісце.</string>
 </resources>

@@ -821,4 +821,9 @@
     <string name="share_app">Gomendatu Halovyn</string>
     <string name="share_app_text">Halovyn-ekin entzuten dut musika, bistaratzailea duen erreproduzitzailea: %1$s</string>
     <string name="store_missing">Google Play ez dago erabilgarri telefono honetan.</string>
+    <string name="menu_pl_picks">Gehitu markatutako pistak erreprodukzio-zerrenda batera</string>
+    <string name="d_menu_pl_picks">Markatutako pista guztiak gordetako zerrenda baten amaieran jartzen ditu, behin batean.</string>
+    <string name="pl_picks_none">Markatu lehenik pista batzuk ilaran.</string>
+    <string name="pl_picks_added">Zerrendara gehitutako pistak: %1$d. Lehendik zeudenak: %2$d.</string>
+    <string name="pl_picks_have">Markatutako pistak zerrenda honetan daude jada.</string>
 </resources>

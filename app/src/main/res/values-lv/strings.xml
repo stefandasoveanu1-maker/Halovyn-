@@ -821,4 +821,9 @@
     <string name="share_app">Ieteikt Halovyn</string>
     <string name="share_app_text">Es klausos mūziku ar Halovyn – atskaņotāju ar vizualizāciju: %1$s</string>
     <string name="store_missing">Google Play šajā tālrunī nav pieejams.</string>
+    <string name="menu_pl_picks">Pievienot atzīmētos ierakstus atskaņošanas sarakstam</string>
+    <string name="d_menu_pl_picks">Ievieto visus atzīmētos ierakstus uzreiz saglabāta saraksta beigās.</string>
+    <string name="pl_picks_none">Vispirms atzīmējiet ierakstus rindā.</string>
+    <string name="pl_picks_added">Sarakstam pievienoti ieraksti: %1$d. Jau bija: %2$d.</string>
+    <string name="pl_picks_have">Atzīmētie ieraksti jau ir šajā sarakstā.</string>
 </resources>

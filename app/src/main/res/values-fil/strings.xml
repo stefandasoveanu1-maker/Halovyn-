@@ -821,4 +821,9 @@
     <string name="share_app">Irekomenda ang Halovyn</string>
     <string name="share_app_text">Nakikinig ako ng musika gamit ang Halovyn, isang player na may visualizer: %1$s</string>
     <string name="store_missing">Hindi available ang Google Play sa teleponong ito.</string>
+    <string name="menu_pl_picks">Idagdag ang mga naka-check na track sa playlist</string>
+    <string name="d_menu_pl_picks">Inilalagay nang sabay-sabay ang lahat ng naka-check na track sa dulo ng naka-save na playlist.</string>
+    <string name="pl_picks_none">Mag-check muna ng ilang track sa queue.</string>
+    <string name="pl_picks_added">Mga track na naidagdag sa playlist: %1$d. Naroon na: %2$d.</string>
+    <string name="pl_picks_have">Nasa playlist na ito na ang mga naka-check na track.</string>
 </resources>

@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn-ыг санал болгох</string>
     <string name="share_app_text">Би Halovyn-оор хөгжим сонсдог, дүрслэгчтэй тоглуулагч: %1$s</string>
     <string name="store_missing">Энэ утсанд Google Play байхгүй.</string>
+    <string name="menu_pl_picks">Сонгосон замуудыг тоглуулах жагсаалтад нэмэх</string>
+    <string name="d_menu_pl_picks">Сонгосон бүх замыг нэг дор хадгалсан жагсаалтын төгсгөлд нэмнэ.</string>
+    <string name="pl_picks_none">Эхлээд дараалал дахь замуудыг сонгоно уу.</string>
+    <string name="pl_picks_added">Жагсаалтад нэмсэн зам: %1$d. Аль хэдийн байсан: %2$d.</string>
+    <string name="pl_picks_have">Сонгосон замууд энэ жагсаалтад аль хэдийн байна.</string>
 </resources>

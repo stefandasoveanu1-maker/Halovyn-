@@ -821,4 +821,9 @@
     <string name="share_app">Pendekeza Halovyn</string>
     <string name="share_app_text">Ninasikiliza muziki kwa Halovyn, kicheza muziki chenye taswira: %1$s</string>
     <string name="store_missing">Google Play haipatikani kwenye simu hii.</string>
+    <string name="menu_pl_picks">Ongeza nyimbo zilizowekwa alama kwenye orodha ya kucheza</string>
+    <string name="d_menu_pl_picks">Huweka nyimbo zote zilizowekwa alama mwishoni mwa orodha iliyohifadhiwa, kwa mara moja.</string>
+    <string name="pl_picks_none">Weka alama kwenye nyimbo kadhaa kwenye foleni kwanza.</string>
+    <string name="pl_picks_added">Nyimbo zilizoongezwa kwenye orodha: %1$d. Zilikuwepo tayari: %2$d.</string>
+    <string name="pl_picks_have">Nyimbo zilizowekwa alama tayari ziko kwenye orodha hii.</string>
 </resources>

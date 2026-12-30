@@ -821,4 +821,9 @@
     <string name="share_app">Ncoma i-Halovyn</string>
     <string name="share_app_text">Ngilalela umculo nge-Halovyn, isidlali esinomboniso: %1$s</string>
     <string name="store_missing">I-Google Play ayitholakali kule foni.</string>
+    <string name="menu_pl_picks">Engeza amathrekhi amakiwe ohlwini lokudlala</string>
+    <string name="d_menu_pl_picks">Ifaka wonke amathrekhi amakiwe ekugcineni kohlu lokudlala olulondoloziwe, kanyekanye.</string>
+    <string name="pl_picks_none">Qala ngokumaka amathrekhi athile kulayini.</string>
+    <string name="pl_picks_added">Amathrekhi engezwe ohlwini: %1$d. Ayevele ekhona: %2$d.</string>
+    <string name="pl_picks_have">Amathrekhi amakiwe asevele ekhona kulolu hlu lokudlala.</string>
 </resources>

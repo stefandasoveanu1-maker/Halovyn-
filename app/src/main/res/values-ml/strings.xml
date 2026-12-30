@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn ശുപാർശ ചെയ്യുക</string>
     <string name="share_app_text">ഞാൻ Halovyn ഉപയോഗിച്ച് സംഗീതം കേൾക്കുന്നു, വിഷ്വലൈസർ ഉള്ള പ്ലേയർ: %1$s</string>
     <string name="store_missing">ഈ ഫോണിൽ Google Play ലഭ്യമല്ല.</string>
+    <string name="menu_pl_picks">അടയാളപ്പെടുത്തിയ ട്രാക്കുകൾ പ്ലേലിസ്റ്റിൽ ചേർക്കുക</string>
+    <string name="d_menu_pl_picks">അടയാളപ്പെടുത്തിയ എല്ലാ ട്രാക്കുകളും ഒറ്റയടിക്ക് സംരക്ഷിച്ച പ്ലേലിസ്റ്റിന്റെ അവസാനം ചേർക്കുന്നു.</string>
+    <string name="pl_picks_none">ആദ്യം ക്യൂവിലെ ചില ട്രാക്കുകൾ അടയാളപ്പെടുത്തുക.</string>
+    <string name="pl_picks_added">പ്ലേലിസ്റ്റിൽ ചേർത്ത ട്രാക്കുകൾ: %1$d. നേരത്തേ ഉള്ളവ: %2$d.</string>
+    <string name="pl_picks_have">അടയാളപ്പെടുത്തിയ ട്രാക്കുകൾ ഇതിനകം ഈ പ്ലേലിസ്റ്റിലുണ്ട്.</string>
 </resources>

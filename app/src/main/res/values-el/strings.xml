@@ -821,4 +821,9 @@
     <string name="share_app">Προτείνετε το Halovyn</string>
     <string name="share_app_text">Ακούω μουσική με το Halovyn, ένα πρόγραμμα αναπαραγωγής με οπτικοποίηση: %1$s</string>
     <string name="store_missing">Το Google Play δεν είναι διαθέσιμο σε αυτό το τηλέφωνο.</string>
+    <string name="menu_pl_picks">Προσθήκη επιλεγμένων κομματιών σε λίστα αναπαραγωγής</string>
+    <string name="d_menu_pl_picks">Βάζει όλα τα επιλεγμένα κομμάτια στο τέλος μιας αποθηκευμένης λίστας, με μία κίνηση.</string>
+    <string name="pl_picks_none">Επιλέξτε πρώτα κομμάτια στην ουρά.</string>
+    <string name="pl_picks_added">Κομμάτια που προστέθηκαν: %1$d. Ήδη εκεί: %2$d.</string>
+    <string name="pl_picks_have">Τα επιλεγμένα κομμάτια υπάρχουν ήδη σε αυτή τη λίστα.</string>
 </resources>

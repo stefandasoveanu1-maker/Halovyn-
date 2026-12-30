@@ -821,4 +821,9 @@
     <string name="share_app">Halovynని సిఫార్సు చేయండి</string>
     <string name="share_app_text">నేను Halovynతో సంగీతం వింటాను, విజువలైజర్ ఉన్న ప్లేయర్: %1$s</string>
     <string name="store_missing">ఈ ఫోన్‌లో Google Play అందుబాటులో లేదు.</string>
+    <string name="menu_pl_picks">గుర్తించిన ట్రాక్‌లను ప్లేలిస్ట్‌కు జోడించు</string>
+    <string name="d_menu_pl_picks">గుర్తించిన అన్ని ట్రాక్‌లను ఒకేసారి సేవ్ చేసిన ప్లేలిస్ట్ చివర ఉంచుతుంది.</string>
+    <string name="pl_picks_none">ముందుగా క్యూలో కొన్ని ట్రాక్‌లను గుర్తించండి.</string>
+    <string name="pl_picks_added">ప్లేలిస్ట్‌కు జోడించిన ట్రాక్‌లు: %1$d. ఇప్పటికే ఉన్నవి: %2$d.</string>
+    <string name="pl_picks_have">గుర్తించిన ట్రాక్‌లు ఇప్పటికే ఈ ప్లేలిస్ట్‌లో ఉన్నాయి.</string>
 </resources>

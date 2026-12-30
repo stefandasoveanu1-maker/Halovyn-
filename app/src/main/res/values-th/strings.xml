@@ -821,4 +821,9 @@
     <string name="share_app">แนะนำ Halovyn</string>
     <string name="share_app_text">ฉันฟังเพลงด้วย Halovyn เครื่องเล่นที่มีภาพเคลื่อนไหวตามเสียง: %1$s</string>
     <string name="store_missing">Google Play ไม่พร้อมใช้งานบนโทรศัพท์เครื่องนี้</string>
+    <string name="menu_pl_picks">เพิ่มเพลงที่เลือกไว้ลงในเพลย์ลิสต์</string>
+    <string name="d_menu_pl_picks">ใส่เพลงที่เลือกไว้ทั้งหมดไว้ท้ายเพลย์ลิสต์ที่บันทึกไว้ในครั้งเดียว</string>
+    <string name="pl_picks_none">เลือกเพลงในคิวก่อน</string>
+    <string name="pl_picks_added">เพลงที่เพิ่มลงในเพลย์ลิสต์: %1$d มีอยู่แล้ว: %2$d</string>
+    <string name="pl_picks_have">เพลงที่เลือกไว้อยู่ในเพลย์ลิสต์นี้แล้ว</string>
 </resources>

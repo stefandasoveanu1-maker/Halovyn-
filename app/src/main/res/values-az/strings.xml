@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn-i tövsiyə edin</string>
     <string name="share_app_text">Halovyn ilə musiqi dinləyirəm, vizualizatorlu pleyer: %1$s</string>
     <string name="store_missing">Google Play bu telefonda mövcud deyil.</string>
+    <string name="menu_pl_picks">İşarələnmiş trekləri pleylistə əlavə et</string>
+    <string name="d_menu_pl_picks">Bütün işarələnmiş trekləri bir dəfəyə saxlanmış pleylistin sonuna qoyur.</string>
+    <string name="pl_picks_none">Əvvəlcə növbədə trekləri işarələyin.</string>
+    <string name="pl_picks_added">Pleylistə əlavə edilən treklər: %1$d. Artıq orada olanlar: %2$d.</string>
+    <string name="pl_picks_have">İşarələnmiş treklər artıq bu pleylistdədir.</string>
 </resources>

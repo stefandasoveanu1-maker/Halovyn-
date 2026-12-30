@@ -821,4 +821,9 @@
     <string name="share_app">Rekomenduoti Halovyn</string>
     <string name="share_app_text">Klausau muzikos su Halovyn – grotuvu su vizualizacija: %1$s</string>
     <string name="store_missing">Google Play šiame telefone nepasiekiama.</string>
+    <string name="menu_pl_picks">Pridėti pažymėtus kūrinius į grojaraštį</string>
+    <string name="d_menu_pl_picks">Visus pažymėtus kūrinius iš karto įdeda į išsaugoto grojaraščio pabaigą.</string>
+    <string name="pl_picks_none">Pirmiausia eilėje pažymėkite kūrinius.</string>
+    <string name="pl_picks_added">Į grojaraštį pridėta kūrinių: %1$d. Jau buvo: %2$d.</string>
+    <string name="pl_picks_have">Pažymėti kūriniai jau yra šiame grojaraštyje.</string>
 </resources>

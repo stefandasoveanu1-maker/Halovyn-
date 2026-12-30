@@ -817,4 +817,8 @@
     <string name="search_recent_none">Akukabi khona ukusesha kwakamuva. Sesha kulayini futhi ukusesha kwakho kokugcina oku-5 kuzovela lapha.</string>
     <string name="search_recent_clear">Sula umlando wokusesha</string>
     <string name="search_recent_cleared">Umlando wokusesha usuliwe.</string>
+    <string name="rate_app">Linganisa i-Halovyn</string>
+    <string name="share_app">Ncoma i-Halovyn</string>
+    <string name="share_app_text">Ngilalela umculo nge-Halovyn, isidlali esinomboniso: %1$s</string>
+    <string name="store_missing">I-Google Play ayitholakali kule foni.</string>
 </resources>

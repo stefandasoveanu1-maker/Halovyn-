@@ -817,4 +817,8 @@
     <string name="search_recent_none">अहिलेसम्म हालका खोजहरू छैनन्। लाममा खोज्नुहोस्, अन्तिम ५ खोजहरू यहाँ देखिनेछन्।</string>
     <string name="search_recent_clear">खोज इतिहास मेटाउनुहोस्</string>
     <string name="search_recent_cleared">खोज इतिहास मेटाइयो।</string>
+    <string name="rate_app">Halovyn लाई रेटिङ दिनुहोस्</string>
+    <string name="share_app">Halovyn सिफारिस गर्नुहोस्</string>
+    <string name="share_app_text">म Halovyn सँग संगीत सुन्छु, भिजुअलाइजर भएको प्लेयर: %1$s</string>
+    <string name="store_missing">यो फोनमा Google Play उपलब्ध छैन।</string>
 </resources>

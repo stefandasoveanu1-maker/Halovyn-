@@ -817,4 +817,8 @@
     <string name="search_recent_none">እስካሁን የቅርብ ጊዜ ፍለጋ የለም። በወረፋው ውስጥ ይፈልጉ፣ የመጨረሻዎቹ 5 ፍለጋዎች እዚህ ይታያሉ።</string>
     <string name="search_recent_clear">የፍለጋ ታሪክን አጽዳ</string>
     <string name="search_recent_cleared">የፍለጋ ታሪክ ተጠርጓል።</string>
+    <string name="rate_app">Halovynን ደረጃ ይስጡ</string>
+    <string name="share_app">Halovynን ይጠቁሙ</string>
+    <string name="share_app_text">በHalovyn ሙዚቃ አዳምጣለሁ፤ ምስላዊ ማሳያ ያለው ማጫወቻ፦ %1$s</string>
+    <string name="store_missing">Google Play በዚህ ስልክ ላይ አይገኝም።</string>
 </resources>

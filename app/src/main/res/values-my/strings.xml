@@ -817,4 +817,8 @@
     <string name="search_recent_none">မကြာသေးမီက ရှာဖွေမှု မရှိသေးပါ။ တန်းစီစာရင်းတွင် ရှာပါ၊ နောက်ဆုံး ရှာဖွေမှု ၅ ခု ဤနေရာတွင် ပေါ်ပါမည်။</string>
     <string name="search_recent_clear">ရှာဖွေမှုမှတ်တမ်း ရှင်းရန်</string>
     <string name="search_recent_cleared">ရှာဖွေမှုမှတ်တမ်း ရှင်းပြီးပါပြီ။</string>
+    <string name="rate_app">Halovyn ကို အဆင့်သတ်မှတ်ရန်</string>
+    <string name="share_app">Halovyn ကို အကြံပြုရန်</string>
+    <string name="share_app_text">ကျွန်ုပ် Halovyn ဖြင့် သီချင်းနားထောင်ပါသည်၊ ရုပ်ပုံပြသမှုပါသော ဖွင့်စက်: %1$s</string>
+    <string name="store_missing">ဤဖုန်းတွင် Google Play မရရှိနိုင်ပါ။</string>
 </resources>

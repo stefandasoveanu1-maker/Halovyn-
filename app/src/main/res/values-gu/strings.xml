@@ -817,4 +817,8 @@
     <string name="search_recent_none">હજી કોઈ તાજેતરની શોધ નથી. કતારમાં શોધો અને તમારી છેલ્લી 5 શોધો અહીં દેખાશે.</string>
     <string name="search_recent_clear">શોધ ઇતિહાસ સાફ કરો</string>
     <string name="search_recent_cleared">શોધ ઇતિહાસ સાફ થયો.</string>
+    <string name="rate_app">Halovyn ને રેટ કરો</string>
+    <string name="share_app">Halovyn ની ભલામણ કરો</string>
+    <string name="share_app_text">હું Halovyn વડે સંગીત સાંભળું છું, વિઝ્યુઅલાઇઝરવાળું પ્લેયર: %1$s</string>
+    <string name="store_missing">આ ફોન પર Google Play ઉપલબ્ધ નથી.</string>
 </resources>

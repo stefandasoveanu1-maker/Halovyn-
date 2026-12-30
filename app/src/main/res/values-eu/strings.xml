@@ -817,4 +817,8 @@
     <string name="search_recent_none">Oraindik ez dago azken bilaketarik. Bilatu ilaran eta zure azken 5 bilaketak hemen agertuko dira.</string>
     <string name="search_recent_clear">Garbitu bilaketa-historia</string>
     <string name="search_recent_cleared">Bilaketa-historia garbitu da.</string>
+    <string name="rate_app">Baloratu Halovyn</string>
+    <string name="share_app">Gomendatu Halovyn</string>
+    <string name="share_app_text">Halovyn-ekin entzuten dut musika, bistaratzailea duen erreproduzitzailea: %1$s</string>
+    <string name="store_missing">Google Play ez dago erabilgarri telefono honetan.</string>
 </resources>

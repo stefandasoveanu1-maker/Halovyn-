@@ -817,4 +817,8 @@
     <string name="search_recent_none">ჯერ ბოლო ძიებები არ არის. მოძებნეთ რიგში და ბოლო 5 ძიება აქ გამოჩნდება.</string>
     <string name="search_recent_clear">ძიების ისტორიის გასუფთავება</string>
     <string name="search_recent_cleared">ძიების ისტორია გასუფთავდა.</string>
+    <string name="rate_app">შეაფასეთ Halovyn</string>
+    <string name="share_app">ურჩიეთ Halovyn</string>
+    <string name="share_app_text">მუსიკას ვუსმენ Halovyn-ით, ვიზუალიზატორიანი ფლეერით: %1$s</string>
+    <string name="store_missing">Google Play ამ ტელეფონზე მიუწვდომელია.</string>
 </resources>

@@ -817,4 +817,8 @@
     <string name="search_recent_none">아직 최근 검색이 없습니다. 대기열에서 검색하면 최근 5개 검색이 여기에 표시됩니다.</string>
     <string name="search_recent_clear">검색 기록 지우기</string>
     <string name="search_recent_cleared">검색 기록을 지웠습니다.</string>
+    <string name="rate_app">Halovyn 평가하기</string>
+    <string name="share_app">Halovyn 추천하기</string>
+    <string name="share_app_text">시각화 기능이 있는 플레이어 Halovyn으로 음악을 듣고 있어요: %1$s</string>
+    <string name="store_missing">이 휴대전화에서는 Google Play를 사용할 수 없습니다.</string>
 </resources>

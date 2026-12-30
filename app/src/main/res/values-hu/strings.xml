@@ -817,4 +817,8 @@
     <string name="search_recent_none">Még nincs legutóbbi keresés. Keress a sorban, és az utolsó 5 keresésed itt jelenik meg.</string>
     <string name="search_recent_clear">Keresési előzmények törlése</string>
     <string name="search_recent_cleared">A keresési előzmények törölve.</string>
+    <string name="rate_app">Halovyn értékelése</string>
+    <string name="share_app">Halovyn ajánlása</string>
+    <string name="share_app_text">A Halovynnal hallgatok zenét, ez egy vizualizációs lejátszó: %1$s</string>
+    <string name="store_missing">A Google Play nem érhető el ezen a telefonon.</string>
 </resources>

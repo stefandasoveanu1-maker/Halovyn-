@@ -817,4 +817,8 @@
     <string name="search_recent_none">Belum ada carian terkini. Cari dalam baris gilir dan 5 carian terakhir anda muncul di sini.</string>
     <string name="search_recent_clear">Kosongkan sejarah carian</string>
     <string name="search_recent_cleared">Sejarah carian dikosongkan.</string>
+    <string name="rate_app">Nilai Halovyn</string>
+    <string name="share_app">Syorkan Halovyn</string>
+    <string name="share_app_text">Saya mendengar muzik dengan Halovyn, pemain dengan visualizer: %1$s</string>
+    <string name="store_missing">Google Play tidak tersedia pada telefon ini.</string>
 </resources>

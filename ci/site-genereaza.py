@@ -15,7 +15,7 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-ACTUALIZAT = "2026-12-29"
+ACTUALIZAT = "2026-12-30"
 
 # Paginile: cheie -> (cale ro, cale en)
 CAI = {
@@ -149,6 +149,7 @@ FUNCTII = {
             "Tastatură fizică, cu scurtături (Ctrl + / le arată pe toate).",
             "Peste 80 de limbi, alese la prima pornire și schimbate oricând.",
             "Comenzi vocale opționale: pauză, redă, înainte, înapoi.",
+            "„Evaluează Halovyn” și „Recomandă Halovyn” în Setări: deschid pagina din Google Play sau meniul de distribuire al telefonului.",
         ]),
         ("confidentialitate", "Confidențialitate", [
             "Fără reclame, fără cont, fără statistici.",
@@ -201,6 +202,7 @@ FUNCTII = {
             "Physical keyboard with shortcuts (Ctrl + / shows them all).",
             "More than 80 languages, chosen on first launch and changeable any time.",
             "Optional voice commands: pause, play, next, previous.",
+            "“Rate Halovyn” and “Recommend Halovyn” in Settings: they open the Google Play page or your phone’s share menu.",
         ]),
         ("confidentialitate", "Privacy", [
             "No ads, no account, no analytics.",
@@ -315,6 +317,9 @@ NOUTATI = {
             "„Exportă toate playlisturile (.m3u)” în meniul Playlisturi: alegi un dosar (pe telefon, card SD sau stick USB), iar fiecare playlist salvat devine un fișier .m3u separat, cu numele lui.",
             "„Căutări recente” lângă căutarea din Listă: ultimele 5 căutări (cea mai nouă prima) se aleg cu o atingere și caută din nou pe loc. Istoricul rămâne doar pe telefon, nu pleacă în backup, și se golește cu „Golește istoricul căutărilor”.",
         ]),
+        ("accesibilitate", "Pentru toți", [
+            "„Evaluează Halovyn” în Setări deschide pagina aplicației în Google Play (pe telefoanele fără Google Play, în browser), iar „Recomandă Halovyn” trimite linkul prietenilor prin meniul de distribuire al telefonului.",
+        ]),
     ],
     "en": [
         ("liste", "Lists and playlists", [
@@ -323,6 +328,9 @@ NOUTATI = {
             "The same undo now also covers removals and moves by hand: “Remove”, “Move up”, “Move down”, “Play next” and “To the end” in a track’s menu, checked tracks removed or moved, and “Remove repeated titles”. Removed tracks come back to their place with their names, and the playing track does not stop.",
             "“Export all playlists (.m3u)” in the Playlists menu: choose a folder (on the phone, SD card or USB stick) and each saved playlist becomes its own .m3u file, named after it.",
             "“Recent searches” next to the queue search: your last 5 searches (newest first) are one tap away and search again right away. The history stays on the phone only, is not backed up, and is cleared with “Clear search history”.",
+        ]),
+        ("accesibilitate", "For everyone", [
+            "“Rate Halovyn” in Settings opens the app’s Google Play page (in the browser on phones without Google Play), and “Recommend Halovyn” sends the link to friends through your phone’s share menu.",
         ]),
     ],
 }

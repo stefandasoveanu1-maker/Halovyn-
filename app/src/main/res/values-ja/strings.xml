@@ -817,4 +817,8 @@
     <string name="search_recent_none">最近の検索はまだありません。キューで検索すると、最新の5件がここに表示されます。</string>
     <string name="search_recent_clear">検索履歴を消去</string>
     <string name="search_recent_cleared">検索履歴を消去しました。</string>
+    <string name="rate_app">Halovyn を評価</string>
+    <string name="share_app">Halovyn をすすめる</string>
+    <string name="share_app_text">ビジュアライザー付きプレーヤー Halovyn で音楽を聴いています: %1$s</string>
+    <string name="store_missing">このスマートフォンでは Google Play を利用できません。</string>
 </resources>

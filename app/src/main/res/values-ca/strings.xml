@@ -817,4 +817,8 @@
     <string name="search_recent_none">Encara no hi ha cerques recents. Cerca a la cua i les teves 5 últimes cerques apareixeran aquí.</string>
     <string name="search_recent_clear">Esborra l\'historial de cerca</string>
     <string name="search_recent_cleared">S\'ha esborrat l\'historial de cerca.</string>
+    <string name="rate_app">Valora Halovyn</string>
+    <string name="share_app">Recomana Halovyn</string>
+    <string name="share_app_text">Escolto música amb Halovyn, un reproductor amb visualitzador: %1$s</string>
+    <string name="store_missing">Google Play no està disponible en aquest telèfon.</string>
 </resources>

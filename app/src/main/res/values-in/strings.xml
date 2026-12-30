@@ -817,4 +817,8 @@
     <string name="search_recent_none">Belum ada penelusuran terbaru. Cari di antrean dan 5 penelusuran terakhir Anda muncul di sini.</string>
     <string name="search_recent_clear">Hapus riwayat penelusuran</string>
     <string name="search_recent_cleared">Riwayat penelusuran dihapus.</string>
+    <string name="rate_app">Beri rating Halovyn</string>
+    <string name="share_app">Rekomendasikan Halovyn</string>
+    <string name="share_app_text">Saya mendengarkan musik dengan Halovyn, pemutar dengan visualizer: %1$s</string>
+    <string name="store_missing">Google Play tidak tersedia di ponsel ini.</string>
 </resources>

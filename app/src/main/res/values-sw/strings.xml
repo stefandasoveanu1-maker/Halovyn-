@@ -817,4 +817,8 @@
     <string name="search_recent_none">Bado hakuna utafutaji wa hivi karibuni. Tafuta kwenye foleni na utafutaji wako 5 wa mwisho utaonekana hapa.</string>
     <string name="search_recent_clear">Futa historia ya utafutaji</string>
     <string name="search_recent_cleared">Historia ya utafutaji imefutwa.</string>
+    <string name="rate_app">Kadiria Halovyn</string>
+    <string name="share_app">Pendekeza Halovyn</string>
+    <string name="share_app_text">Ninasikiliza muziki kwa Halovyn, kicheza muziki chenye taswira: %1$s</string>
+    <string name="store_missing">Google Play haipatikani kwenye simu hii.</string>
 </resources>

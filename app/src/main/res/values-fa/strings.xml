@@ -817,4 +817,8 @@
     <string name="search_recent_none">هنوز جستجوی اخیری نیست. در صف جستجو کنید تا ۵ جستجوی آخر اینجا نمایش داده شود.</string>
     <string name="search_recent_clear">پاک کردن تاریخچهٔ جستجو</string>
     <string name="search_recent_cleared">تاریخچهٔ جستجو پاک شد.</string>
+    <string name="rate_app">به Halovyn امتیاز دهید</string>
+    <string name="share_app">Halovyn را پیشنهاد دهید</string>
+    <string name="share_app_text">با Halovyn موسیقی گوش می‌دهم، پخش‌کننده‌ای با نمایشگر تصویری: %1$s</string>
+    <string name="store_missing">Google Play در این تلفن در دسترس نیست.</string>
 </resources>

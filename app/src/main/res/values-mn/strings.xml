@@ -468,7 +468,7 @@
     <string name="wizard_ready_title">Бэлэн</string>
     <string name="wizard_ready">Хөгжим утсан дээр үлддэг. Бүртгэл байхгүй, юу ч илгээгдээгүй. Та Хэл товчноос хүссэн үедээ хэлээ өөрчлөх боломжтой.</string>
     <string name="wizard_go">Үргэлжлүүлэх</string>
-    <string name="about">тухай</string>
+    <string name="about">Тухай</string>
     <string name="bars">Дууны баар</string>
     <string name="circle">Тойрог</string>
     <string name="rings">Дуу чимээ</string>
@@ -817,4 +817,8 @@
     <string name="search_recent_none">Одоогоор сүүлийн хайлт алга. Дараалалд хайвал сүүлийн 5 хайлт энд гарна.</string>
     <string name="search_recent_clear">Хайлтын түүхийг арилгах</string>
     <string name="search_recent_cleared">Хайлтын түүхийг арилгалаа.</string>
+    <string name="rate_app">Halovyn-ыг үнэлэх</string>
+    <string name="share_app">Halovyn-ыг санал болгох</string>
+    <string name="share_app_text">Би Halovyn-оор хөгжим сонсдог, дүрслэгчтэй тоглуулагч: %1$s</string>
+    <string name="store_missing">Энэ утсанд Google Play байхгүй.</string>
 </resources>

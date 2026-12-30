@@ -817,4 +817,8 @@
     <string name="search_recent_none">אין עדיין חיפושים אחרונים. חפשו בתור ו־5 החיפושים האחרונים יופיעו כאן.</string>
     <string name="search_recent_clear">ניקוי היסטוריית החיפוש</string>
     <string name="search_recent_cleared">היסטוריית החיפוש נוקתה.</string>
+    <string name="rate_app">דרגו את Halovyn</string>
+    <string name="share_app">המליצו על Halovyn</string>
+    <string name="share_app_text">אני מאזין למוזיקה עם Halovyn, נגן עם ויזואליזציה: %1$s</string>
+    <string name="store_missing">Google Play אינו זמין בטלפון זה.</string>
 </resources>

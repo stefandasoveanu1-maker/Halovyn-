@@ -817,4 +817,8 @@
     <string name="search_recent_none">Ende nuk ka kërkime të fundit. Kërko në radhë dhe 5 kërkimet e fundit do të shfaqen këtu.</string>
     <string name="search_recent_clear">Pastro historikun e kërkimit</string>
     <string name="search_recent_cleared">Historiku i kërkimit u pastrua.</string>
+    <string name="rate_app">Vlerëso Halovyn</string>
+    <string name="share_app">Rekomando Halovyn</string>
+    <string name="share_app_text">Dëgjoj muzikë me Halovyn, një luajtës me vizualizues: %1$s</string>
+    <string name="store_missing">Google Play nuk është i disponueshëm në këtë telefon.</string>
 </resources>

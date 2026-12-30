@@ -817,4 +817,8 @@
     <string name="search_recent_none">Noch keine letzten Suchen. Durchsuche die Warteschlange, dann erscheinen hier deine letzten 5 Suchen.</string>
     <string name="search_recent_clear">Suchverlauf löschen</string>
     <string name="search_recent_cleared">Suchverlauf gelöscht.</string>
+    <string name="rate_app">Halovyn bewerten</string>
+    <string name="share_app">Halovyn empfehlen</string>
+    <string name="share_app_text">Ich höre Musik mit Halovyn, einem Player mit Visualizer: %1$s</string>
+    <string name="store_missing">Google Play ist auf diesem Handy nicht verfügbar.</string>
 </resources>

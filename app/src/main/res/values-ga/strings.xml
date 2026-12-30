@@ -817,4 +817,8 @@
     <string name="search_recent_none">Níl aon chuardach le déanaí fós. Cuardaigh sa scuaine agus beidh do 5 chuardach is déanaí anseo.</string>
     <string name="search_recent_clear">Glan stair an chuardaigh</string>
     <string name="search_recent_cleared">Glanadh stair an chuardaigh.</string>
+    <string name="rate_app">Rátáil Halovyn</string>
+    <string name="share_app">Mol Halovyn</string>
+    <string name="share_app_text">Éistim le ceol le Halovyn, seinnteoir le léirshamhlóir: %1$s</string>
+    <string name="store_missing">Níl Google Play ar fáil ar an bhfón seo.</string>
 </resources>

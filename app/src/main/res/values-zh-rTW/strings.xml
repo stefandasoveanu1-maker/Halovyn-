@@ -817,4 +817,8 @@
     <string name="search_recent_none">還沒有最近搜尋。在佇列中搜尋後，最近 5 次搜尋會顯示在這裡。</string>
     <string name="search_recent_clear">清除搜尋記錄</string>
     <string name="search_recent_cleared">已清除搜尋記錄。</string>
+    <string name="rate_app">評分 Halovyn</string>
+    <string name="share_app">推薦 Halovyn</string>
+    <string name="share_app_text">我用 Halovyn 聽音樂，這是一款具視覺化效果的播放器：%1$s</string>
+    <string name="store_missing">這支手機無法使用 Google Play。</string>
 </resources>

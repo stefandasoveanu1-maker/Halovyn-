@@ -817,4 +817,8 @@
     <string name="search_recent_none">Δεν υπάρχουν ακόμη πρόσφατες αναζητήσεις. Αναζητήστε στην ουρά και οι 5 τελευταίες θα εμφανιστούν εδώ.</string>
     <string name="search_recent_clear">Διαγραφή ιστορικού αναζήτησης</string>
     <string name="search_recent_cleared">Το ιστορικό αναζήτησης διαγράφηκε.</string>
+    <string name="rate_app">Βαθμολογήστε το Halovyn</string>
+    <string name="share_app">Προτείνετε το Halovyn</string>
+    <string name="share_app_text">Ακούω μουσική με το Halovyn, ένα πρόγραμμα αναπαραγωγής με οπτικοποίηση: %1$s</string>
+    <string name="store_missing">Το Google Play δεν είναι διαθέσιμο σε αυτό το τηλέφωνο.</string>
 </resources>

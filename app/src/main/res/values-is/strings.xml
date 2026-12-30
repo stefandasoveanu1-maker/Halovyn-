@@ -817,4 +817,8 @@
     <string name="search_recent_none">Engar nýlegar leitir enn. Leitaðu í röðinni og síðustu 5 leitirnar birtast hér.</string>
     <string name="search_recent_clear">Hreinsa leitarferil</string>
     <string name="search_recent_cleared">Leitarferill hreinsaður.</string>
+    <string name="rate_app">Gefa Halovyn einkunn</string>
+    <string name="share_app">Mæla með Halovyn</string>
+    <string name="share_app_text">Ég hlusta á tónlist með Halovyn, spilara með myndrænni birtingu: %1$s</string>
+    <string name="store_missing">Google Play er ekki í boði í þessum síma.</string>
 </resources>

@@ -817,4 +817,8 @@
     <string name="search_recent_none">لا توجد عمليات بحث حديثة بعد. ابحث في القائمة وستظهر آخر 5 عمليات بحث هنا.</string>
     <string name="search_recent_clear">مسح سجل البحث</string>
     <string name="search_recent_cleared">تم مسح سجل البحث.</string>
+    <string name="rate_app">قيّم Halovyn</string>
+    <string name="share_app">انصح بـ Halovyn</string>
+    <string name="share_app_text">أستمع إلى الموسيقى مع Halovyn، مشغل مع مؤثرات بصرية: %1$s</string>
+    <string name="store_missing">Google Play غير متوفر على هذا الهاتف.</string>
 </resources>

@@ -1522,6 +1522,40 @@ open class MainActivity : Activity() {
         } catch (ignored: RuntimeException) {
         }
     }
+
+    private fun storeUrl(): String = "https://play.google.com/store/apps/details?id=" + packageName
+
+    /** „Evaluează Halovyn”: aplicația Google Play pe pagina Halovyn; fără ea (de exemplu Huawei/Honor fără
+     *  Google), pagina în browser; fără niciuna, un mesaj. Fără bibliotecă nouă, fără permisiuni, fără date. */
+    private fun openStorePage() {
+        val market = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=" + packageName))
+        market.setPackage("com.android.vending")
+        try {
+            startActivity(market)
+            return
+        } catch (ignored: RuntimeException) {
+            // ActivityNotFoundException (fără Google Play) sau SecurityException pe unele ROM-uri.
+        }
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(storeUrl())))
+        } catch (ignored: RuntimeException) {
+            Toast.makeText(this, R.string.store_missing, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** „Recomandă Halovyn”: meniul de distribuire al telefonului, cu un text scurt și linkul din Google Play. */
+    private fun shareApp() {
+        val send = Intent(Intent.ACTION_SEND)
+        send.type = "text/plain"
+        send.putExtra(Intent.EXTRA_SUBJECT, "Halovyn")
+        send.putExtra(Intent.EXTRA_TEXT, getString(R.string.share_app_text, storeUrl()))
+        try {
+            startActivity(Intent.createChooser(send, getString(R.string.share_app)))
+        } catch (ignored: RuntimeException) {
+            // Meniul de sistem lipsește doar pe ROM-uri foarte tăiate: nu e nimic de arătat în plus.
+        }
+    }
+
     // „Despre piesă” (Setări, din codul 106): formatul, frecvența, biții, canalele, debitul, durata,
     // mărimea și locul fișierului piesei care cântă. Adresa și numele vin din memoria serviciului; fișierul
     // și furnizorul se citesc pe un fir de fundal (fără disc pe firul principal, nici pe telefoanele lente
@@ -2095,6 +2129,8 @@ open class MainActivity : Activity() {
         tap(R.id.keys_help, { v -> showKeys() })
         tap(R.id.top_plays, { v -> showTopPlays() })
         tap(R.id.track_about, { v -> showTrackAbout() })
+        tap(R.id.rate_app, { v -> openStorePage() })
+        tap(R.id.share_app, { v -> shareApp() })
         tap(R.id.back10, { v -> 
     if (player != null) {
         player!!.nudge(-jumpMs())

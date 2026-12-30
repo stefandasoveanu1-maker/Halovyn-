@@ -817,4 +817,8 @@
     <string name="search_recent_none">Naujausių paieškų dar nėra. Ieškokite eilėje ir paskutinės 5 paieškos atsiras čia.</string>
     <string name="search_recent_clear">Išvalyti paieškos istoriją</string>
     <string name="search_recent_cleared">Paieškos istorija išvalyta.</string>
+    <string name="rate_app">Įvertinti Halovyn</string>
+    <string name="share_app">Rekomenduoti Halovyn</string>
+    <string name="share_app_text">Klausau muzikos su Halovyn – grotuvu su vizualizacija: %1$s</string>
+    <string name="store_missing">Google Play šiame telefone nepasiekiama.</string>
 </resources>

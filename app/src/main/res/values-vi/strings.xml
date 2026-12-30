@@ -817,4 +817,8 @@
     <string name="search_recent_none">Chưa có tìm kiếm gần đây. Tìm trong hàng đợi và 5 lần tìm gần nhất sẽ hiện ở đây.</string>
     <string name="search_recent_clear">Xóa lịch sử tìm kiếm</string>
     <string name="search_recent_cleared">Đã xóa lịch sử tìm kiếm.</string>
+    <string name="rate_app">Đánh giá Halovyn</string>
+    <string name="share_app">Giới thiệu Halovyn</string>
+    <string name="share_app_text">Tôi nghe nhạc bằng Halovyn, trình phát có hiệu ứng hình ảnh: %1$s</string>
+    <string name="store_missing">Google Play không có trên điện thoại này.</string>
 </resources>

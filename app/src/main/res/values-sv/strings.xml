@@ -817,4 +817,8 @@
     <string name="search_recent_none">Inga senaste sökningar ännu. Sök i kön så visas dina 5 senaste sökningar här.</string>
     <string name="search_recent_clear">Rensa sökhistorik</string>
     <string name="search_recent_cleared">Sökhistoriken har rensats.</string>
+    <string name="rate_app">Betygsätt Halovyn</string>
+    <string name="share_app">Rekommendera Halovyn</string>
+    <string name="share_app_text">Jag lyssnar på musik med Halovyn, en spelare med visualisering: %1$s</string>
+    <string name="store_missing">Google Play är inte tillgängligt på den här telefonen.</string>
 </resources>

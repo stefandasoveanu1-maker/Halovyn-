@@ -817,4 +817,8 @@
     <string name="search_recent_none">ਅਜੇ ਕੋਈ ਹਾਲੀਆ ਖੋਜ ਨਹੀਂ। ਕਤਾਰ ਵਿੱਚ ਖੋਜੋ, ਤੁਹਾਡੀਆਂ ਆਖਰੀ 5 ਖੋਜਾਂ ਇੱਥੇ ਦਿਸਣਗੀਆਂ।</string>
     <string name="search_recent_clear">ਖੋਜ ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰੋ</string>
     <string name="search_recent_cleared">ਖੋਜ ਇਤਿਹਾਸ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ।</string>
+    <string name="rate_app">Halovyn ਨੂੰ ਰੇਟ ਕਰੋ</string>
+    <string name="share_app">Halovyn ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕਰੋ</string>
+    <string name="share_app_text">ਮੈਂ Halovyn ਨਾਲ ਸੰਗੀਤ ਸੁਣਦਾ ਹਾਂ, ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ ਵਾਲਾ ਪਲੇਅਰ: %1$s</string>
+    <string name="store_missing">ਇਸ ਫ਼ੋਨ ’ਤੇ Google Play ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
 </resources>

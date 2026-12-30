@@ -817,4 +817,8 @@
     <string name="search_recent_none">Wala pang kamakailang paghahanap. Maghanap sa pila at lalabas dito ang huling 5 paghahanap mo.</string>
     <string name="search_recent_clear">I-clear ang history ng paghahanap</string>
     <string name="search_recent_cleared">Na-clear ang history ng paghahanap.</string>
+    <string name="rate_app">I-rate ang Halovyn</string>
+    <string name="share_app">Irekomenda ang Halovyn</string>
+    <string name="share_app_text">Nakikinig ako ng musika gamit ang Halovyn, isang player na may visualizer: %1$s</string>
+    <string name="store_missing">Hindi available ang Google Play sa teleponong ito.</string>
 </resources>

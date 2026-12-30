@@ -817,4 +817,8 @@
     <string name="search_recent_none">ఇంకా ఇటీవలి శోధనలు లేవు. క్యూలో శోధించండి, మీ చివరి 5 శోధనలు ఇక్కడ కనిపిస్తాయి.</string>
     <string name="search_recent_clear">శోధన చరిత్రను క్లియర్ చేయి</string>
     <string name="search_recent_cleared">శోధన చరిత్ర క్లియర్ చేయబడింది.</string>
+    <string name="rate_app">Halovynని రేట్ చేయండి</string>
+    <string name="share_app">Halovynని సిఫార్సు చేయండి</string>
+    <string name="share_app_text">నేను Halovynతో సంగీతం వింటాను, విజువలైజర్ ఉన్న ప్లేయర్: %1$s</string>
+    <string name="store_missing">ఈ ఫోన్‌లో Google Play అందుబాటులో లేదు.</string>
 </resources>

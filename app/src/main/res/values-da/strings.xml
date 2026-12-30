@@ -817,4 +817,8 @@
     <string name="search_recent_none">Ingen seneste søgninger endnu. Søg i køen, så vises dine sidste 5 søgninger her.</string>
     <string name="search_recent_clear">Ryd søgehistorik</string>
     <string name="search_recent_cleared">Søgehistorikken er ryddet.</string>
+    <string name="rate_app">Bedøm Halovyn</string>
+    <string name="share_app">Anbefal Halovyn</string>
+    <string name="share_app_text">Jeg lytter til musik med Halovyn, en afspiller med visualisering: %1$s</string>
+    <string name="store_missing">Google Play er ikke tilgængelig på denne telefon.</string>
 </resources>

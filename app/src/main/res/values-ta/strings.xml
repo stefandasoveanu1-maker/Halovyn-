@@ -817,4 +817,8 @@
     <string name="search_recent_none">இன்னும் சமீபத்திய தேடல்கள் இல்லை. வரிசையில் தேடுங்கள், கடைசி 5 தேடல்கள் இங்கே தோன்றும்.</string>
     <string name="search_recent_clear">தேடல் வரலாற்றை அழி</string>
     <string name="search_recent_cleared">தேடல் வரலாறு அழிக்கப்பட்டது.</string>
+    <string name="rate_app">Halovyn-ஐ மதிப்பிடுக</string>
+    <string name="share_app">Halovyn-ஐப் பரிந்துரைக்கவும்</string>
+    <string name="share_app_text">நான் Halovyn மூலம் இசை கேட்கிறேன், காட்சிப்படுத்தியுடன் கூடிய பிளேயர்: %1$s</string>
+    <string name="store_missing">இந்தத் தொலைபேசியில் Google Play கிடைக்கவில்லை.</string>
 </resources>

@@ -32,7 +32,10 @@ LIMITA_NOTA = 500
 PAGINA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "magazin", "pagina.json")
 # Capturile de tabletă făcute de ci/capturi-tableta.sh: capturi/<limba>/tableta7|tableta10/<n>.png.
 CAPTURI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "magazin", "capturi")
-TIPURI_CAPTURI = {"tableta7": "sevenInchScreenshots", "tableta10": "tenInchScreenshots"}
+TIPURI_CAPTURI = {"telefon": "phoneScreenshots", "tableta7": "sevenInchScreenshots", "tableta10": "tenInchScreenshots"}
+# Google Play: cel mult 8 capturi de fiecare tip; pentru telefon recomandă cel puțin 4.
+MAX_CAPTURI = 8
+MIN_TELEFON = 4
 # Prima lansare publică a unui cod ajunge treptat la utilizatori (20%), ca o problemă văzută în Android Vitals
 # să poată fi oprită înainte să ajungă la toți; se extinde cu „extinde --procent”.
 PROCENT_PUBLIC = 20
@@ -216,14 +219,21 @@ def citeste_pagina(cale=PAGINA):
                 eroare("Pagina %s nu are „%s”." % (limba, camp))
             if len(text) > limita:
                 eroare("Pagina %s: „%s” are %d caractere; Google Play acceptă cel mult %d." % (limba, camp, len(text), limita))
+        # Google Play primește un singur videoclip YouTube (nu playlist, canal sau „Short”), fără parametri.
+        video = pagina.get("video", "")
+        if video and not re.match(r"^https://(www\.youtube\.com/watch\?v=|youtu\.be/)[A-Za-z0-9_-]{11}$", video):
+            eroare("Pagina %s: „video” trebuie să fie linkul unui singur videoclip YouTube "
+                   "(https://www.youtube.com/watch?v=… sau https://youtu.be/…), fără alți parametri." % limba)
     if date.get("limba_implicita") not in date.get("pagini", {}):
         eroare("Limba implicită din pagina.json nu are pagină.")
     return date
 
 
 def urca_capturi(s, edit, pagini):
-    """Urcă din ci/magazin/capturi capturile de tabletă doar pentru limbile cu pagină în Play care nu au încă
-    nicio captură de acel tip: ce a pus proprietarul de mână nu se înlocuiește."""
+    """Urcă din ci/magazin/capturi capturile pentru limbile cu pagină în Play. Tabletă: doar dacă nu e încă
+    nicio captură de acel tip. Telefon: dacă sunt mai puțin de MIN_TELEFON, le adaugă pe ale noastre după cele
+    existente, până la MAX_CAPTURI. Ce a pus proprietarul de mână nu se șterge și nu se înlocuiește, iar după o
+    urcare sunt destule capturi, deci rulările următoare nu le mai pun o dată."""
     urcate = []
     if not os.path.isdir(CAPTURI):
         return urcate
@@ -235,9 +245,10 @@ def urca_capturi(s, edit, pagini):
             if not os.path.isdir(cale):
                 continue
             existente = cere(s, "GET", API + "/edits/%s/listings/%s/%s" % (edit, limba, tip)).get("images", [])
-            if existente:
+            prag = MIN_TELEFON if tip == "phoneScreenshots" else 1
+            if len(existente) >= prag:
                 continue
-            fisiere = sorted(f for f in os.listdir(cale) if f.endswith(".png"))[:8]
+            fisiere = sorted(f for f in os.listdir(cale) if f.endswith(".png"))[:MAX_CAPTURI - len(existente)]
             for nume in fisiere:
                 with open(os.path.join(cale, nume), "rb") as f:
                     cere(s, "POST", UPLOAD + "/edits/%s/listings/%s/%s?uploadType=media" % (edit, limba, tip),
@@ -250,21 +261,28 @@ def urca_capturi(s, edit, pagini):
 def magazin(args):
     """verifica: doar citește din Play Console și scrie ce e făcut și ce lipsește (nu schimbă nimic).
     aplica: adaugă textele din ci/magazin/pagina.json (titlu, descrieri) doar pentru limbile care nu au încă
-    pagină și pune site-ul de contact dacă lipsește; ce a scris proprietarul (pagini, e-mail, imagini) rămâne."""
+    pagină și pune site-ul de contact dacă lipsește; ce a scris proprietarul (pagini, e-mail, imagini) rămâne.
+    actualizeaza: ca aplica, dar textele (titlu, descriere scurtă și completă) din pagina.json înlocuiesc și
+    paginile care există deja în Play (pagina.json e sursa textelor); imaginile și capturile nu se ating."""
     date = citeste_pagina()
     s = sesiune()
     edit = deschide(s)
     try:
         detalii = cere(s, "GET", API + "/edits/%s/details" % edit)
         pagini = {p.get("language"): p for p in cere(s, "GET", API + "/edits/%s/listings" % edit).get("listings", [])}
-        if args.mod == "aplica":
+        if args.mod in ("aplica", "actualizeaza"):
             puse = []
             for limba, pagina in date["pagini"].items():
-                # Paginile deja scrise de proprietar în Play Console nu se înlocuiesc: se adaugă doar limbile lipsă.
-                if limba in pagini:
+                # aplica: paginile deja scrise în Play Console nu se înlocuiesc, se adaugă doar limbile lipsă.
+                # actualizeaza: se înlocuiesc doar textele, dacă diferă (imaginile țin de limbă, nu de text).
+                campuri = list(LIMITE_PAGINA) + (["video"] if pagina.get("video") else [])
+                if limba in pagini and (args.mod == "aplica" or all(
+                        pagini[limba].get(camp, "") == pagina[camp] for camp in campuri)):
                     continue
                 puse.append(limba)
-                corp = dict(pagina)
+                # Se păstrează ce mai are pagina din Play (de ex. linkul spre videoclip); se schimbă doar textele.
+                corp = dict(pagini.get(limba, {}))
+                corp.update(pagina)
                 corp["language"] = limba
                 cere(s, "PUT", API + "/edits/%s/listings/%s" % (edit, limba), json=corp)
                 pagini[limba] = corp
@@ -277,9 +295,9 @@ def magazin(args):
             detalii = cere(s, "PUT", API + "/edits/%s/details" % edit, json=corp)
             urcate = urca_capturi(s, edit, pagini)
             cere(s, "POST", API + "/edits/%s:commit" % edit)
-            raport("Capturi de tabletă urcate: " + (", ".join(urcate) or "niciuna (Play le avea deja)"))
+            raport("Capturi urcate: " + (", ".join(urcate) or "niciuna (Play le avea deja)"))
             edit = None
-            raport("Pagini noi puse în Play Console: " + (", ".join(puse) or "niciuna (toate existau deja)"))
+            raport("Pagini puse sau aduse la zi în Play Console: " + (", ".join(puse) or "niciuna (toate erau la zi)"))
             edit = deschide(s)
         lipsuri = []
         raport("## Pagina din magazin")
@@ -304,10 +322,12 @@ def magazin(args):
         raport("## Piste")
         for p in piste(s, edit):
             tip = (p.get("track") or "").split(":")[0] if ":" in (p.get("track") or "") else ""
-            # Un tip de dispozitiv are trei piste (internal, beta, production): îl numim o singură dată.
-            if tip and not any(("„%s”" % tip) in l for l in lipsuri):
-                lipsuri.append("scoaterea tipului de dispozitiv „%s” din Setări avansate > Tipuri de dispozitive"
-                               " (Halovyn e doar pentru telefoane și tablete)" % p["track"].split(":")[0])
+            # Un tip de dispozitiv (ex. android_xr) cu piste dedicate e în regulă cât timp pistele lui sunt goale:
+            # cu piste dedicate, lansările de pe pistele de telefon nu ajung pe el, deci Halovyn nu se publică acolo.
+            # Se cere ceva doar dacă pe o astfel de pistă apare o lansare (Halovyn e doar pentru telefoane și tablete).
+            if tip and p.get("releases") and not any(("„%s”" % tip) in l for l in lipsuri):
+                lipsuri.append("scoaterea lansării de pe pista „%s” (Halovyn e doar pentru telefoane și tablete)"
+                               % p["track"])
             lansari = ["cod %s: %s%s" % (",".join(r.get("versionCodes", []) or ["—"]), r.get("status", "?"),
                        (" %d%%" % round(r["userFraction"] * 100)) if r.get("userFraction") else "")
                        for r in p.get("releases", [])]
@@ -459,7 +479,7 @@ def main():
     a.add_argument("--simboluri")
     sub.add_parser("nota")
     m = sub.add_parser("magazin")
-    m.add_argument("--mod", choices=("verifica", "aplica"), default="verifica")
+    m.add_argument("--mod", choices=("verifica", "aplica", "actualizeaza"), default="verifica")
     e = sub.add_parser("extinde")
     e.add_argument("--procent", type=int, required=True)
     st = sub.add_parser("stare")

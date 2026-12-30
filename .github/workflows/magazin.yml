@@ -2,8 +2,9 @@ name: Magazin Google Play
 
 # Pagina Halovyn din Google Play (texte, imagini, piste, țări) prin ci/play.py și contul de serviciu.
 # - La un PR care schimbă pagina sau scriptul: doar verifică (citește din Play Console, nu schimbă nimic).
-# - După unirea în main a ci/magazin/pagina.json sau a capturilor din ci/magazin/capturi: pune textele
-#   și capturile de tabletă lipsă în Play Console (ce e deja în Play rămâne).
+# - După unirea în main a ci/magazin/pagina.json sau a capturilor din ci/magazin/capturi: pune textele din
+#   pagina.json în Play Console (le înlocuiește și pe cele vechi; pagina.json e sursa textelor) și capturile
+#   de tabletă lipsă (imaginile deja puse în Play rămân).
 # - De mână: verifica / aplica / extinde (lansarea treptată de pe pista publică, ex. 50 sau 100).
 on:
   pull_request:
@@ -19,9 +20,9 @@ on:
   workflow_dispatch:
     inputs:
       mod:
-        description: "verifica = doar citește; aplica = pune textele din ci/magazin/pagina.json; extinde = mărește lansarea publică"
+        description: "verifica = doar citește; aplica = adaugă limbile lipsă; actualizeaza = pune textele din ci/magazin/pagina.json peste cele din Play; extinde = mărește lansarea publică"
         type: choice
-        options: [verifica, aplica, extinde]
+        options: [verifica, aplica, actualizeaza, extinde]
         default: verifica
       procent:
         description: "Doar pentru extinde: procentul de utilizatori (100 = toți)"
@@ -58,7 +59,7 @@ jobs:
           python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
           case "$EVENIMENT" in
             pull_request) python3 ci/play.py magazin --mod verifica ;;
-            push) python3 ci/play.py magazin --mod aplica ;;
+            push) python3 ci/play.py magazin --mod actualizeaza ;;
             *)
               if [ "$MOD" = "extinde" ]; then
                 python3 ci/play.py extinde --procent "$PROCENT"

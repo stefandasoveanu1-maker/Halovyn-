@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn را پیشنهاد دهید</string>
     <string name="share_app_text">با Halovyn موسیقی گوش می‌دهم، پخش‌کننده‌ای با نمایشگر تصویری: %1$s</string>
     <string name="store_missing">Google Play در این تلفن در دسترس نیست.</string>
+    <string name="menu_pl_picks">افزودن قطعه‌های علامت‌خورده به فهرست پخش</string>
+    <string name="d_menu_pl_picks">همهٔ قطعه‌های علامت‌خورده را یک‌جا به انتهای فهرست پخش ذخیره‌شده اضافه می‌کند.</string>
+    <string name="pl_picks_none">ابتدا چند قطعه را در صف علامت بزنید.</string>
+    <string name="pl_picks_added">قطعه‌های افزوده‌شده به فهرست: %1$d. از قبل موجود: %2$d.</string>
+    <string name="pl_picks_have">قطعه‌های علامت‌خورده از قبل در این فهرست پخش هستند.</string>
 </resources>

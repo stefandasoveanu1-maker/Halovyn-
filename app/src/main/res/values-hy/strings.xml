@@ -821,4 +821,9 @@
     <string name="share_app">Խորհուրդ տալ Halovyn-ը</string>
     <string name="share_app_text">Ես երաժշտություն եմ լսում Halovyn-ով՝ վիզուալիզատորով նվագարկիչ. %1$s</string>
     <string name="store_missing">Google Play-ը հասանելի չէ այս հեռախոսում։</string>
+    <string name="menu_pl_picks">Ավելացնել նշված երգերը երգացանկում</string>
+    <string name="d_menu_pl_picks">Բոլոր նշված երգերը միանգամից տեղադրում է պահված երգացանկի վերջում։</string>
+    <string name="pl_picks_none">Նախ նշեք երգեր հերթում։</string>
+    <string name="pl_picks_added">Երգացանկում ավելացված երգեր՝ %1$d։ Արդեն այնտեղ՝ %2$d։</string>
+    <string name="pl_picks_have">Նշված երգերն արդեն այս երգացանկում են։</string>
 </resources>

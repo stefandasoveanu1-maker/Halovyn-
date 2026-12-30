@@ -821,4 +821,9 @@
     <string name="share_app">Mol Halovyn</string>
     <string name="share_app_text">Éistim le ceol le Halovyn, seinnteoir le léirshamhlóir: %1$s</string>
     <string name="store_missing">Níl Google Play ar fáil ar an bhfón seo.</string>
+    <string name="menu_pl_picks">Cuir rianta marcáilte le seinmliosta</string>
+    <string name="d_menu_pl_picks">Cuireann sé gach rian marcáilte ag deireadh seinmliosta sábháilte, d\'aon iarraidh.</string>
+    <string name="pl_picks_none">Marcáil roinnt rianta sa scuaine ar dtús.</string>
+    <string name="pl_picks_added">Rianta curtha leis an seinmliosta: %1$d. Ann cheana: %2$d.</string>
+    <string name="pl_picks_have">Tá na rianta marcáilte sa seinmliosta seo cheana.</string>
 </resources>

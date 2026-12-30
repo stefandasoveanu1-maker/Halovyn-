@@ -821,4 +821,9 @@
     <string name="share_app">Suosittele Halovynia</string>
     <string name="share_app_text">Kuuntelen musiikkia Halovynilla, visualisoinnilla varustetulla soittimella: %1$s</string>
     <string name="store_missing">Google Play ei ole käytettävissä tässä puhelimessa.</string>
+    <string name="menu_pl_picks">Lisää valitut kappaleet soittolistaan</string>
+    <string name="d_menu_pl_picks">Lisää kaikki valitut kappaleet kerralla tallennetun soittolistan loppuun.</string>
+    <string name="pl_picks_none">Valitse ensin kappaleita jonosta.</string>
+    <string name="pl_picks_added">Soittolistaan lisätyt kappaleet: %1$d. Jo valmiiksi siellä: %2$d.</string>
+    <string name="pl_picks_have">Valitut kappaleet ovat jo tässä soittolistassa.</string>
 </resources>

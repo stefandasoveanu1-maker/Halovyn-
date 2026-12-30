@@ -821,4 +821,9 @@
     <string name="share_app">Mæla með Halovyn</string>
     <string name="share_app_text">Ég hlusta á tónlist með Halovyn, spilara með myndrænni birtingu: %1$s</string>
     <string name="store_missing">Google Play er ekki í boði í þessum síma.</string>
+    <string name="menu_pl_picks">Bæta merktum lögum á spilunarlista</string>
+    <string name="d_menu_pl_picks">Setur öll merkt lög í einu aftast á vistaðan spilunarlista.</string>
+    <string name="pl_picks_none">Merktu fyrst einhver lög í röðinni.</string>
+    <string name="pl_picks_added">Lög bætt á listann: %1$d. Þegar þar: %2$d.</string>
+    <string name="pl_picks_have">Merktu lögin eru þegar á þessum spilunarlista.</string>
 </resources>

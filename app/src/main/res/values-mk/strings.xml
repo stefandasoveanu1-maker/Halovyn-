@@ -821,4 +821,9 @@
     <string name="share_app">Препорачајте го Halovyn</string>
     <string name="share_app_text">Слушам музика со Halovyn, плеер со визуелизатор: %1$s</string>
     <string name="store_missing">Google Play не е достапен на овој телефон.</string>
+    <string name="menu_pl_picks">Додај ги означените песни во плејлиста</string>
+    <string name="d_menu_pl_picks">Ги става сите означени песни одеднаш на крајот од зачувана плејлиста.</string>
+    <string name="pl_picks_none">Прво означете песни во редицата.</string>
+    <string name="pl_picks_added">Песни додадени во плејлистата: %1$d. Веќе таму: %2$d.</string>
+    <string name="pl_picks_have">Означените песни веќе се во оваа плејлиста.</string>
 </resources>

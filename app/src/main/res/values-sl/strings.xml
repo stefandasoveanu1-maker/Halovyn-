@@ -821,4 +821,9 @@
     <string name="share_app">Priporočite Halovyn</string>
     <string name="share_app_text">Glasbo poslušam s Halovynom, predvajalnikom z vizualizacijo: %1$s</string>
     <string name="store_missing">Google Play v tem telefonu ni na voljo.</string>
+    <string name="menu_pl_picks">Dodaj označene skladbe na seznam predvajanja</string>
+    <string name="d_menu_pl_picks">Vse označene skladbe naenkrat postavi na konec shranjenega seznama predvajanja.</string>
+    <string name="pl_picks_none">Najprej označite skladbe v čakalni vrsti.</string>
+    <string name="pl_picks_added">Skladbe, dodane na seznam: %1$d. Že tam: %2$d.</string>
+    <string name="pl_picks_have">Označene skladbe so že na tem seznamu predvajanja.</string>
 </resources>

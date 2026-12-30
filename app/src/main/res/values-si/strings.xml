@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn නිර්දේශ කරන්න</string>
     <string name="share_app_text">මම Halovyn සමඟ සංගීතයට සවන් දෙමි, දෘශ්‍යකාරකයක් සහිත වාදකයකි: %1$s</string>
     <string name="store_missing">මෙම දුරකථනයේ Google Play නොමැත.</string>
+    <string name="menu_pl_picks">සලකුණු කළ ගීත වාදන ලැයිස්තුවට එක් කරන්න</string>
+    <string name="d_menu_pl_picks">සලකුණු කළ සියලු ගීත එකවර සුරැකි වාදන ලැයිස්තුවක අගට එක් කරයි.</string>
+    <string name="pl_picks_none">පළමුව පෝලිමේ ගීත කිහිපයක් සලකුණු කරන්න.</string>
+    <string name="pl_picks_added">ලැයිස්තුවට එක් කළ ගීත: %1$d. දැනටමත් ඇත: %2$d.</string>
+    <string name="pl_picks_have">සලකුණු කළ ගීත දැනටමත් මෙම වාදන ලැයිස්තුවේ ඇත.</string>
 </resources>

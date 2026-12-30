@@ -821,4 +821,9 @@
     <string name="share_app">Preporuči Halovyn</string>
     <string name="share_app_text">Slušam muziku uz Halovyn, plejer s vizualizatorom: %1$s</string>
     <string name="store_missing">Google Play nije dostupan na ovom telefonu.</string>
+    <string name="menu_pl_picks">Dodaj označene pjesme u listu za reprodukciju</string>
+    <string name="d_menu_pl_picks">Stavlja sve označene pjesme odjednom na kraj sačuvane liste za reprodukciju.</string>
+    <string name="pl_picks_none">Prvo označite pjesme u redu.</string>
+    <string name="pl_picks_added">Pjesme dodane u listu: %1$d. Već tamo: %2$d.</string>
+    <string name="pl_picks_have">Označene pjesme su već u ovoj listi za reprodukciju.</string>
 </resources>

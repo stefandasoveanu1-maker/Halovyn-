@@ -821,4 +821,9 @@
     <string name="share_app">Soovita Halovyni</string>
     <string name="share_app_text">Kuulan muusikat Halovyniga – visualiseerijaga mängijaga: %1$s</string>
     <string name="store_missing">Google Play pole selles telefonis saadaval.</string>
+    <string name="menu_pl_picks">Lisa märgitud lood esitusloendisse</string>
+    <string name="d_menu_pl_picks">Paneb kõik märgitud lood korraga salvestatud esitusloendi lõppu.</string>
+    <string name="pl_picks_none">Märgi esmalt järjekorras mõned lood.</string>
+    <string name="pl_picks_added">Esitusloendisse lisatud lugusid: %1$d. Juba olemas: %2$d.</string>
+    <string name="pl_picks_have">Märgitud lood on juba selles esitusloendis.</string>
 </resources>

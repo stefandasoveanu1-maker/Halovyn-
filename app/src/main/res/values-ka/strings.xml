@@ -821,4 +821,9 @@
     <string name="share_app">ურჩიეთ Halovyn</string>
     <string name="share_app_text">მუსიკას ვუსმენ Halovyn-ით, ვიზუალიზატორიანი ფლეერით: %1$s</string>
     <string name="store_missing">Google Play ამ ტელეფონზე მიუწვდომელია.</string>
+    <string name="menu_pl_picks">მონიშნული ტრეკების დამატება დასაკრავ სიაში</string>
+    <string name="d_menu_pl_picks">ყველა მონიშნულ ტრეკს ერთბაშად ათავსებს შენახული დასაკრავი სიის ბოლოს.</string>
+    <string name="pl_picks_none">ჯერ მონიშნეთ ტრეკები რიგში.</string>
+    <string name="pl_picks_added">სიაში დამატებული ტრეკები: %1$d. უკვე იქ იყო: %2$d.</string>
+    <string name="pl_picks_have">მონიშნული ტრეკები უკვე ამ დასაკრავ სიაშია.</string>
 </resources>

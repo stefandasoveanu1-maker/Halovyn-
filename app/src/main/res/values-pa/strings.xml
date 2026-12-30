@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕਰੋ</string>
     <string name="share_app_text">ਮੈਂ Halovyn ਨਾਲ ਸੰਗੀਤ ਸੁਣਦਾ ਹਾਂ, ਵਿਜ਼ੂਅਲਾਈਜ਼ਰ ਵਾਲਾ ਪਲੇਅਰ: %1$s</string>
     <string name="store_missing">ਇਸ ਫ਼ੋਨ ’ਤੇ Google Play ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="menu_pl_picks">ਨਿਸ਼ਾਨ ਲਗਾਏ ਟਰੈਕ ਪਲੇਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="d_menu_pl_picks">ਸਾਰੇ ਨਿਸ਼ਾਨ ਲਗਾਏ ਟਰੈਕ ਇੱਕੋ ਵਾਰ ਸੁਰੱਖਿਅਤ ਪਲੇਲਿਸਟ ਦੇ ਅੰਤ ਵਿੱਚ ਰੱਖਦਾ ਹੈ।</string>
+    <string name="pl_picks_none">ਪਹਿਲਾਂ ਕਤਾਰ ਵਿੱਚ ਕੁਝ ਟਰੈਕਾਂ \'ਤੇ ਨਿਸ਼ਾਨ ਲਗਾਓ।</string>
+    <string name="pl_picks_added">ਪਲੇਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤੇ ਟਰੈਕ: %1$d। ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ: %2$d।</string>
+    <string name="pl_picks_have">ਨਿਸ਼ਾਨ ਲਗਾਏ ਟਰੈਕ ਪਹਿਲਾਂ ਹੀ ਇਸ ਪਲੇਲਿਸਟ ਵਿੱਚ ਹਨ।</string>
 </resources>

@@ -821,4 +821,9 @@
     <string name="share_app">Recommend Halovyn</string>
     <string name="share_app_text">I listen to music with Halovyn, a player with a visualizer: %1$s</string>
     <string name="store_missing">Google Play is not available on this phone.</string>
+    <string name="menu_pl_picks">Add checked tracks to a playlist</string>
+    <string name="d_menu_pl_picks">Puts all checked tracks at the end of a saved playlist, in one go.</string>
+    <string name="pl_picks_none">Check some tracks in the queue first.</string>
+    <string name="pl_picks_added">Tracks added to the playlist: %1$d. Already there: %2$d.</string>
+    <string name="pl_picks_have">The checked tracks are already in this playlist.</string>
 </resources>

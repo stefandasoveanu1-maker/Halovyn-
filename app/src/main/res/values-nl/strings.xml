@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn aanbevelen</string>
     <string name="share_app_text">Ik luister muziek met Halovyn, een speler met visualisatie: %1$s</string>
     <string name="store_missing">Google Play is niet beschikbaar op deze telefoon.</string>
+    <string name="menu_pl_picks">Aangevinkte nummers aan een afspeellijst toevoegen</string>
+    <string name="d_menu_pl_picks">Zet alle aangevinkte nummers in één keer achteraan een opgeslagen afspeellijst.</string>
+    <string name="pl_picks_none">Vink eerst enkele nummers in de wachtrij aan.</string>
+    <string name="pl_picks_added">Nummers toegevoegd aan de afspeellijst: %1$d. Al aanwezig: %2$d.</string>
+    <string name="pl_picks_have">De aangevinkte nummers staan al in deze afspeellijst.</string>
 </resources>

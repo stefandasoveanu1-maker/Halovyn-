@@ -821,4 +821,9 @@
     <string name="share_app">Anbefal Halovyn</string>
     <string name="share_app_text">Jeg hører på musikk med Halovyn, en spiller med visualisering: %1$s</string>
     <string name="store_missing">Google Play er ikke tilgjengelig på denne telefonen.</string>
+    <string name="menu_pl_picks">Legg til avkryssede spor i en spilleliste</string>
+    <string name="d_menu_pl_picks">Legger alle avkryssede spor sist i en lagret spilleliste på én gang.</string>
+    <string name="pl_picks_none">Kryss først av noen spor i køen.</string>
+    <string name="pl_picks_added">Spor lagt til i spillelisten: %1$d. Allerede der: %2$d.</string>
+    <string name="pl_picks_have">De avkryssede sporene er allerede i denne spillelisten.</string>
 </resources>

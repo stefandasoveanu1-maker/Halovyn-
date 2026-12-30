@@ -821,4 +821,9 @@
     <string name="share_app">Poleć Halovyn</string>
     <string name="share_app_text">Słucham muzyki w Halovyn – odtwarzaczu z wizualizacją: %1$s</string>
     <string name="store_missing">Google Play nie jest dostępny na tym telefonie.</string>
+    <string name="menu_pl_picks">Dodaj zaznaczone utwory do playlisty</string>
+    <string name="d_menu_pl_picks">Umieszcza wszystkie zaznaczone utwory naraz na końcu zapisanej playlisty.</string>
+    <string name="pl_picks_none">Najpierw zaznacz utwory w kolejce.</string>
+    <string name="pl_picks_added">Utwory dodane do playlisty: %1$d. Już były: %2$d.</string>
+    <string name="pl_picks_have">Zaznaczone utwory są już na tej playliście.</string>
 </resources>

@@ -821,4 +821,9 @@
     <string name="share_app">推荐 Halovyn</string>
     <string name="share_app_text">我在用 Halovyn 听音乐，这是一款带可视化效果的播放器：%1$s</string>
     <string name="store_missing">此手机上无法使用 Google Play。</string>
+    <string name="menu_pl_picks">将勾选的曲目添加到播放列表</string>
+    <string name="d_menu_pl_picks">一次性将所有勾选的曲目添加到已保存播放列表的末尾。</string>
+    <string name="pl_picks_none">请先在队列中勾选曲目。</string>
+    <string name="pl_picks_added">已添加到播放列表的曲目：%1$d。已存在：%2$d。</string>
+    <string name="pl_picks_have">勾选的曲目已在此播放列表中。</string>
 </resources>

@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn ကို အကြံပြုရန်</string>
     <string name="share_app_text">ကျွန်ုပ် Halovyn ဖြင့် သီချင်းနားထောင်ပါသည်၊ ရုပ်ပုံပြသမှုပါသော ဖွင့်စက်: %1$s</string>
     <string name="store_missing">ဤဖုန်းတွင် Google Play မရရှိနိုင်ပါ။</string>
+    <string name="menu_pl_picks">အမှတ်ခြစ်ထားသော သီချင်းများကို ဖွင့်စာရင်းသို့ ထည့်ရန်</string>
+    <string name="d_menu_pl_picks">အမှတ်ခြစ်ထားသော သီချင်းအားလုံးကို သိမ်းထားသော ဖွင့်စာရင်း၏ အဆုံးတွင် တစ်ခါတည်း ထည့်သည်။</string>
+    <string name="pl_picks_none">တန်းစီထဲရှိ သီချင်းအချို့ကို ဦးစွာ အမှတ်ခြစ်ပါ။</string>
+    <string name="pl_picks_added">ဖွင့်စာရင်းသို့ ထည့်ပြီး သီချင်း- %1$d။ ရှိပြီးသား- %2$d။</string>
+    <string name="pl_picks_have">အမှတ်ခြစ်ထားသော သီချင်းများ ဤဖွင့်စာရင်းတွင် ရှိပြီးသားဖြစ်သည်။</string>
 </resources>

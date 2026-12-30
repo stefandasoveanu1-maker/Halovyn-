@@ -821,4 +821,9 @@
     <string name="share_app">Argymell Halovyn</string>
     <string name="share_app_text">Rwy’n gwrando ar gerddoriaeth gyda Halovyn, chwaraewr gyda delweddwr: %1$s</string>
     <string name="store_missing">Nid yw Google Play ar gael ar y ffôn hwn.</string>
+    <string name="menu_pl_picks">Ychwanegu traciau wedi\'u ticio at restr chwarae</string>
+    <string name="d_menu_pl_picks">Yn rhoi pob trac wedi\'i dicio ar ddiwedd rhestr chwarae wedi\'i chadw, ar unwaith.</string>
+    <string name="pl_picks_none">Ticiwch rai traciau yn y ciw yn gyntaf.</string>
+    <string name="pl_picks_added">Traciau wedi\'u hychwanegu at y rhestr: %1$d. Yno eisoes: %2$d.</string>
+    <string name="pl_picks_have">Mae\'r traciau wedi\'u ticio eisoes yn y rhestr chwarae hon.</string>
 </resources>

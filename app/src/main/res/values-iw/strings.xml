@@ -821,4 +821,9 @@
     <string name="share_app">המליצו על Halovyn</string>
     <string name="share_app_text">אני מאזין למוזיקה עם Halovyn, נגן עם ויזואליזציה: %1$s</string>
     <string name="store_missing">Google Play אינו זמין בטלפון זה.</string>
+    <string name="menu_pl_picks">הוספת הרצועות המסומנות לפלייליסט</string>
+    <string name="d_menu_pl_picks">מוסיף את כל הרצועות המסומנות בבת אחת לסוף פלייליסט שמור.</string>
+    <string name="pl_picks_none">סמנו קודם רצועות בתור.</string>
+    <string name="pl_picks_added">רצועות שנוספו לפלייליסט: %1$d. כבר היו שם: %2$d.</string>
+    <string name="pl_picks_have">הרצועות המסומנות כבר נמצאות בפלייליסט הזה.</string>
 </resources>

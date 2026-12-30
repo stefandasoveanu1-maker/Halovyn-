@@ -4523,6 +4523,56 @@ class PlaybackService : Service() {
         }
         this.addToPlaylist(name, key, this.names.get(at), done)
     }
+    // Adăugarea pieselor bifate din Coadă într-un playlist salvat, dintr-o singură alegere. Adresele și numele
+    // se copiază acum, pe firul principal, în ordinea din Coadă (o trecere O(n) prin listă, cu cheile într-un
+    // HashSet); citirea, planul (PlaylistAdd.planMany) și o singură scriere a fișierului se fac pe firul
+    // saveWork. Rezultatul: codul (din PlaylistAdd sau SAVE_FAILED), câte s-au adăugat, câte erau deja în
+    // playlist și câte nu au mai încăput sub limită.
+    fun addKeysToPlaylist(name: String, keys: kotlin.collections.Collection<String>?, done: (IntArray) -> Unit) {
+        var uris: ArrayList<String> = ArrayList<String>()
+        var labels: ArrayList<String> = ArrayList<String>()
+        if (keys != null && !keys.isEmpty()) {
+            var wanted: HashSet<String> = HashSet<String>(keys)
+            var size: Int = Math.min(this.tracks.size, this.names.size)
+            for (i in 0 until size) {
+                var key: String = this.tracks.get(i).toString()
+                if (wanted.contains(key)) {
+                    uris.add(key)
+                    labels.add(this.names.get(i))
+                }
+            }
+        }
+        this.listWork(intArrayOf(PlaylistAdd.MISSING, 0, 0, 0), done, {
+            var all: JSONObject = this.readLists()
+            var one: JSONObject? = all.optJSONObject(name)
+            var list: JSONArray? = one?.optJSONArray("u")
+            var have: ArrayList<String>? = null
+            if (list != null) {
+                have = ArrayList<String>(list.length())
+                for (i in 0 until list.length()) {
+                    have.add(list.optString(i, ""))
+                }
+            }
+            var plan: PlaylistAdd.Many = PlaylistAdd.planMany(have, uris, PLAYLIST_MAX)
+            if (plan.code != PlaylistAdd.OK || one == null || list == null || have == null) {
+                intArrayOf(plan.code, 0, plan.already, plan.full)
+            } else {
+                // Ca la o singură piesă: numele vechi lipsă se completează cu goluri, ca fiecare nume nou să
+                // stea în dreptul adresei lui.
+                var old: JSONArray = one.optJSONArray("n") ?: JSONArray()
+                var fixed: JSONArray = JSONArray()
+                for (i in 0 until have.size) {
+                    fixed.put(if (i < old.length()) old.optString(i, "") else "")
+                }
+                for (at in plan.take) {
+                    list.put(uris.get(at))
+                    fixed.put(labels.get(at))
+                }
+                one.put("n", fixed as Any)
+                if (this.writeBig(BigLists.PLAYLISTS, all.toString())) intArrayOf(PlaylistAdd.OK, plan.take.size, plan.already, plan.full) else intArrayOf(SAVE_FAILED, 0, 0, 0)
+            }
+        })
+    }
     private fun addToPlaylist(name: String, uri: String, label: String, done: (Int) -> Unit) {
         this.listWork(PlaylistAdd.MISSING, done, {
             var all: JSONObject = this.readLists()

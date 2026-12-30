@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn-ஐப் பரிந்துரைக்கவும்</string>
     <string name="share_app_text">நான் Halovyn மூலம் இசை கேட்கிறேன், காட்சிப்படுத்தியுடன் கூடிய பிளேயர்: %1$s</string>
     <string name="store_missing">இந்தத் தொலைபேசியில் Google Play கிடைக்கவில்லை.</string>
+    <string name="menu_pl_picks">குறித்த பாடல்களை பிளேலிஸ்டில் சேர்</string>
+    <string name="d_menu_pl_picks">குறித்த அனைத்து பாடல்களையும் ஒரே நேரத்தில் சேமித்த பிளேலிஸ்டின் இறுதியில் சேர்க்கும்.</string>
+    <string name="pl_picks_none">முதலில் வரிசையில் சில பாடல்களைக் குறிக்கவும்.</string>
+    <string name="pl_picks_added">பிளேலிஸ்டில் சேர்த்த பாடல்கள்: %1$d. ஏற்கனவே உள்ளவை: %2$d.</string>
+    <string name="pl_picks_have">குறித்த பாடல்கள் ஏற்கனவே இந்த பிளேலிஸ்டில் உள்ளன.</string>
 </resources>

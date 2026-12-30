@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn をすすめる</string>
     <string name="share_app_text">ビジュアライザー付きプレーヤー Halovyn で音楽を聴いています: %1$s</string>
     <string name="store_missing">このスマートフォンでは Google Play を利用できません。</string>
+    <string name="menu_pl_picks">チェックした曲をプレイリストに追加</string>
+    <string name="d_menu_pl_picks">チェックしたすべての曲を、保存済みプレイリストの最後にまとめて追加します。</string>
+    <string name="pl_picks_none">先にキューで曲をチェックしてください。</string>
+    <string name="pl_picks_added">プレイリストに追加した曲: %1$d。追加済み: %2$d。</string>
+    <string name="pl_picks_have">チェックした曲はすでにこのプレイリストにあります。</string>
 </resources>

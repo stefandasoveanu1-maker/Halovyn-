@@ -821,4 +821,9 @@
     <string name="share_app">ណែនាំ Halovyn</string>
     <string name="share_app_text">ខ្ញុំស្តាប់តន្ត្រីជាមួយ Halovyn ដែលជាកម្មវិធីចាក់មានរូបភាពចលនា៖ %1$s</string>
     <string name="store_missing">Google Play មិនមាននៅលើទូរសព្ទនេះទេ។</string>
+    <string name="menu_pl_picks">បន្ថែមបទដែលបានគូសទៅបញ្ជីចាក់</string>
+    <string name="d_menu_pl_picks">ដាក់បទដែលបានគូសទាំងអស់នៅចុងបញ្ជីចាក់ដែលបានរក្សាទុក ក្នុងពេលតែមួយ។</string>
+    <string name="pl_picks_none">សូមគូសបទមួយចំនួននៅក្នុងជួរជាមុនសិន។</string>
+    <string name="pl_picks_added">បទដែលបានបន្ថែមទៅបញ្ជីចាក់៖ %1$d។ មានរួចហើយ៖ %2$d។</string>
+    <string name="pl_picks_have">បទដែលបានគូសមាននៅក្នុងបញ្ជីចាក់នេះរួចហើយ។</string>
 </resources>

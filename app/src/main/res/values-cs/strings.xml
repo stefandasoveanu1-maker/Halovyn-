@@ -821,4 +821,9 @@
     <string name="share_app">Doporučit Halovyn</string>
     <string name="share_app_text">Poslouchám hudbu v Halovynu, přehrávači s vizualizací: %1$s</string>
     <string name="store_missing">Google Play v tomto telefonu není k dispozici.</string>
+    <string name="menu_pl_picks">Přidat zaškrtnuté skladby do playlistu</string>
+    <string name="d_menu_pl_picks">Vloží všechny zaškrtnuté skladby najednou na konec uloženého playlistu.</string>
+    <string name="pl_picks_none">Nejdřív zaškrtněte skladby ve frontě.</string>
+    <string name="pl_picks_added">Skladby přidané do playlistu: %1$d. Už tam byly: %2$d.</string>
+    <string name="pl_picks_have">Zaškrtnuté skladby už v tomto playlistu jsou.</string>
 </resources>

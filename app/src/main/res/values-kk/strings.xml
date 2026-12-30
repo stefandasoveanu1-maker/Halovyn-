@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn-ді ұсыну</string>
     <string name="share_app_text">Мен Halovyn арқылы музыка тыңдаймын — визуализаторы бар ойнатқыш: %1$s</string>
     <string name="store_missing">Бұл телефонда Google Play қолжетімсіз.</string>
+    <string name="menu_pl_picks">Белгіленген әндерді ойнату тізіміне қосу</string>
+    <string name="d_menu_pl_picks">Барлық белгіленген әндерді бірден сақталған ойнату тізімінің соңына қояды.</string>
+    <string name="pl_picks_none">Алдымен кезектегі әндерді белгілеңіз.</string>
+    <string name="pl_picks_added">Тізімге қосылған әндер: %1$d. Бұрыннан бар: %2$d.</string>
+    <string name="pl_picks_have">Белгіленген әндер осы ойнату тізімінде бар.</string>
 </resources>

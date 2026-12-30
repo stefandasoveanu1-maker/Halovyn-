@@ -821,4 +821,9 @@
     <string name="share_app">Recomana Halovyn</string>
     <string name="share_app_text">Escolto música amb Halovyn, un reproductor amb visualitzador: %1$s</string>
     <string name="store_missing">Google Play no està disponible en aquest telèfon.</string>
+    <string name="menu_pl_picks">Afegeix les pistes marcades a una llista</string>
+    <string name="d_menu_pl_picks">Posa totes les pistes marcades al final d\'una llista desada, d\'una sola vegada.</string>
+    <string name="pl_picks_none">Primer marca algunes pistes de la cua.</string>
+    <string name="pl_picks_added">Pistes afegides a la llista: %1$d. Ja hi eren: %2$d.</string>
+    <string name="pl_picks_have">Les pistes marcades ja són en aquesta llista.</string>
 </resources>

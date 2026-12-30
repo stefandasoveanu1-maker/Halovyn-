@@ -821,4 +821,9 @@
     <string name="share_app">انصح بـ Halovyn</string>
     <string name="share_app_text">أستمع إلى الموسيقى مع Halovyn، مشغل مع مؤثرات بصرية: %1$s</string>
     <string name="store_missing">Google Play غير متوفر على هذا الهاتف.</string>
+    <string name="menu_pl_picks">إضافة المقاطع المحددة إلى قائمة تشغيل</string>
+    <string name="d_menu_pl_picks">يضع كل المقاطع المحددة في نهاية قائمة تشغيل محفوظة دفعة واحدة.</string>
+    <string name="pl_picks_none">حدّد بعض المقاطع في قائمة الانتظار أولاً.</string>
+    <string name="pl_picks_added">المقاطع المضافة إلى قائمة التشغيل: %1$d. موجودة مسبقًا: %2$d.</string>
+    <string name="pl_picks_have">المقاطع المحددة موجودة بالفعل في قائمة التشغيل هذه.</string>
 </resources>

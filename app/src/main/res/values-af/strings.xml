@@ -821,4 +821,9 @@
     <string name="share_app">Beveel Halovyn aan</string>
     <string name="share_app_text">Ek luister musiek met Halovyn, ’n speler met ’n visualiseerder: %1$s</string>
     <string name="store_missing">Google Play is nie op hierdie foon beskikbaar nie.</string>
+    <string name="menu_pl_picks">Voeg gemerkte snitte by \'n snitlys</string>
+    <string name="d_menu_pl_picks">Sit al die gemerkte snitte in een keer aan die einde van \'n gestoorde snitlys.</string>
+    <string name="pl_picks_none">Merk eers snitte in die tou.</string>
+    <string name="pl_picks_added">Snitte by die snitlys gevoeg: %1$d. Reeds daar: %2$d.</string>
+    <string name="pl_picks_have">Die gemerkte snitte is reeds in hierdie snitlys.</string>
 </resources>

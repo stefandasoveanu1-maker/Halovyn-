@@ -821,4 +821,9 @@
     <string name="share_app">Halovyn empfehlen</string>
     <string name="share_app_text">Ich höre Musik mit Halovyn, einem Player mit Visualizer: %1$s</string>
     <string name="store_missing">Google Play ist auf diesem Handy nicht verfügbar.</string>
+    <string name="menu_pl_picks">Markierte Titel zu einer Playlist hinzufügen</string>
+    <string name="d_menu_pl_picks">Fügt alle markierten Titel auf einmal am Ende einer gespeicherten Playlist an.</string>
+    <string name="pl_picks_none">Markieren Sie zuerst Titel in der Warteschlange.</string>
+    <string name="pl_picks_added">Zur Playlist hinzugefügte Titel: %1$d. Bereits vorhanden: %2$d.</string>
+    <string name="pl_picks_have">Die markierten Titel sind bereits in dieser Playlist.</string>
 </resources>

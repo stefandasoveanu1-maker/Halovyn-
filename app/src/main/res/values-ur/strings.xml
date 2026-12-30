@@ -817,4 +817,8 @@
     <string name="search_recent_none">ابھی کوئی حالیہ تلاش نہیں۔ قطار میں تلاش کریں، آپ کی آخری 5 تلاشیں یہاں نظر آئیں گی۔</string>
     <string name="search_recent_clear">تلاش کی سرگزشت صاف کریں</string>
     <string name="search_recent_cleared">تلاش کی سرگزشت صاف ہو گئی۔</string>
+    <string name="rate_app">Halovyn کی درجہ بندی کریں</string>
+    <string name="share_app">Halovyn تجویز کریں</string>
+    <string name="share_app_text">میں Halovyn کے ساتھ موسیقی سنتا ہوں، ویژولائزر والا پلیئر: %1$s</string>
+    <string name="store_missing">اس فون پر Google Play دستیاب نہیں ہے۔</string>
 </resources>

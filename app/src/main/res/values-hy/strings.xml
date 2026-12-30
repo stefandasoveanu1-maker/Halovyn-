@@ -817,4 +817,8 @@
     <string name="search_recent_none">Դեռ վերջին որոնումներ չկան։ Որոնեք հերթում, և վերջին 5 որոնումները կհայտնվեն այստեղ։</string>
     <string name="search_recent_clear">Մաքրել որոնման պատմությունը</string>
     <string name="search_recent_cleared">Որոնման պատմությունը մաքրվեց։</string>
+    <string name="rate_app">Գնահատել Halovyn-ը</string>
+    <string name="share_app">Խորհուրդ տալ Halovyn-ը</string>
+    <string name="share_app_text">Ես երաժշտություն եմ լսում Halovyn-ով՝ վիզուալիզատորով նվագարկիչ. %1$s</string>
+    <string name="store_missing">Google Play-ը հասանելի չէ այս հեռախոսում։</string>
 </resources>

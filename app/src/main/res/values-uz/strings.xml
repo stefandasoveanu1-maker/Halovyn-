@@ -817,4 +817,8 @@
     <string name="search_recent_none">Hozircha soʻnggi qidiruvlar yoʻq. Navbatda qidiring, oxirgi 5 qidiruvingiz shu yerda chiqadi.</string>
     <string name="search_recent_clear">Qidiruv tarixini tozalash</string>
     <string name="search_recent_cleared">Qidiruv tarixi tozalandi.</string>
+    <string name="rate_app">Halovyn-ni baholash</string>
+    <string name="share_app">Halovyn-ni tavsiya qilish</string>
+    <string name="share_app_text">Men Halovyn bilan musiqa tinglayman — vizualizatorli pleyer: %1$s</string>
+    <string name="store_missing">Bu telefonda Google Play mavjud emas.</string>
 </resources>

@@ -817,4 +817,8 @@
     <string name="search_recent_none">Še ni nedavnih iskanj. Iščite v čakalni vrsti in zadnjih 5 iskanj se prikaže tukaj.</string>
     <string name="search_recent_clear">Počisti zgodovino iskanja</string>
     <string name="search_recent_cleared">Zgodovina iskanja je počiščena.</string>
+    <string name="rate_app">Ocenite Halovyn</string>
+    <string name="share_app">Priporočite Halovyn</string>
+    <string name="share_app_text">Glasbo poslušam s Halovynom, predvajalnikom z vizualizacijo: %1$s</string>
+    <string name="store_missing">Google Play v tem telefonu ni na voljo.</string>
 </resources>

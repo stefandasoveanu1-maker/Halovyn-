@@ -817,4 +817,8 @@
     <string name="search_recent_none">Dim chwiliadau diweddar eto. Chwiliwch yn y ciw a bydd eich 5 chwiliad olaf yn ymddangos yma.</string>
     <string name="search_recent_clear">Clirio hanes chwilio</string>
     <string name="search_recent_cleared">Mae hanes chwilio wedi\'i glirio.</string>
+    <string name="rate_app">Graddio Halovyn</string>
+    <string name="share_app">Argymell Halovyn</string>
+    <string name="share_app_text">Rwy’n gwrando ar gerddoriaeth gyda Halovyn, chwaraewr gyda delweddwr: %1$s</string>
+    <string name="store_missing">Nid yw Google Play ar gael ar y ffôn hwn.</string>
 </resources>

@@ -817,4 +817,8 @@
     <string name="search_recent_none">এখনও কোনো সাম্প্রতিক অনুসন্ধান নেই। সারিতে খুঁজুন, শেষ ৫টি অনুসন্ধান এখানে দেখাবে।</string>
     <string name="search_recent_clear">অনুসন্ধানের ইতিহাস মুছুন</string>
     <string name="search_recent_cleared">অনুসন্ধানের ইতিহাস মুছে ফেলা হয়েছে।</string>
+    <string name="rate_app">Halovyn রেট করুন</string>
+    <string name="share_app">Halovyn সুপারিশ করুন</string>
+    <string name="share_app_text">আমি Halovyn দিয়ে গান শুনি, ভিজুয়ালাইজারসহ একটি প্লেয়ার: %1$s</string>
+    <string name="store_missing">এই ফোনে Google Play নেই।</string>
 </resources>

@@ -817,4 +817,8 @@
     <string name="search_recent_none">Aínda non hai buscas recentes. Busca na cola e as túas 5 últimas buscas aparecerán aquí.</string>
     <string name="search_recent_clear">Borrar o historial de busca</string>
     <string name="search_recent_cleared">Borrouse o historial de busca.</string>
+    <string name="rate_app">Valorar Halovyn</string>
+    <string name="share_app">Recomendar Halovyn</string>
+    <string name="share_app_text">Escoito música con Halovyn, un reprodutor con visualizador: %1$s</string>
+    <string name="store_missing">Google Play non está dispoñible neste teléfono.</string>
 </resources>

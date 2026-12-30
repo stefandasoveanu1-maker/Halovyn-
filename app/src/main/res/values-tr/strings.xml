@@ -817,4 +817,8 @@
     <string name="search_recent_none">Henüz son arama yok. Kuyrukta arayın, son 5 aramanız burada görünür.</string>
     <string name="search_recent_clear">Arama geçmişini temizle</string>
     <string name="search_recent_cleared">Arama geçmişi temizlendi.</string>
+    <string name="rate_app">Halovyn’i değerlendir</string>
+    <string name="share_app">Halovyn’i öner</string>
+    <string name="share_app_text">Müziği Halovyn ile dinliyorum, görselleştiricili bir oynatıcı: %1$s</string>
+    <string name="store_missing">Google Play bu telefonda kullanılamıyor.</string>
 </resources>

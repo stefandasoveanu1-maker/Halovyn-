@@ -817,4 +817,8 @@
     <string name="search_recent_none">No recent searches yet. Search the queue and your last 5 searches appear here.</string>
     <string name="search_recent_clear">Clear search history</string>
     <string name="search_recent_cleared">Search history cleared.</string>
+    <string name="rate_app">Rate Halovyn</string>
+    <string name="share_app">Recommend Halovyn</string>
+    <string name="share_app_text">I listen to music with Halovyn, a player with a visualizer: %1$s</string>
+    <string name="store_missing">Google Play is not available on this phone.</string>
 </resources>

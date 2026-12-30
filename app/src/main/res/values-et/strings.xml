@@ -817,4 +817,8 @@
     <string name="search_recent_none">Hiljutisi otsinguid veel pole. Otsi järjekorrast ja sinu viimased 5 otsingut ilmuvad siia.</string>
     <string name="search_recent_clear">Tühjenda otsinguajalugu</string>
     <string name="search_recent_cleared">Otsinguajalugu on tühjendatud.</string>
+    <string name="rate_app">Hinda Halovyni</string>
+    <string name="share_app">Soovita Halovyni</string>
+    <string name="share_app_text">Kuulan muusikat Halovyniga – visualiseerijaga mängijaga: %1$s</string>
+    <string name="store_missing">Google Play pole selles telefonis saadaval.</string>
 </resources>

@@ -817,4 +817,8 @@
     <string name="search_recent_none">තවම මෑත සෙවීම් නැත. පෝලිමේ සොයන්න, ඔබේ අවසන් සෙවීම් 5 මෙහි පෙන්වයි.</string>
     <string name="search_recent_clear">සෙවුම් ඉතිහාසය හිස් කරන්න</string>
     <string name="search_recent_cleared">සෙවුම් ඉතිහාසය හිස් කළා.</string>
+    <string name="rate_app">Halovyn අගයන්න</string>
+    <string name="share_app">Halovyn නිර්දේශ කරන්න</string>
+    <string name="share_app_text">මම Halovyn සමඟ සංගීතයට සවන් දෙමි, දෘශ්‍යකාරකයක් සහිත වාදකයකි: %1$s</string>
+    <string name="store_missing">මෙම දුරකථනයේ Google Play නොමැත.</string>
 </resources>

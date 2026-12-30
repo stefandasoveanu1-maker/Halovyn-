@@ -817,4 +817,8 @@
     <string name="search_recent_none">Азырынча акыркы издөөлөр жок. Кезектен издеңиз, акыркы 5 издөө ушул жерде чыгат.</string>
     <string name="search_recent_clear">Издөө тарыхын тазалоо</string>
     <string name="search_recent_cleared">Издөө тарыхы тазаланды.</string>
+    <string name="rate_app">Halovyn-ди баалоо</string>
+    <string name="share_app">Halovyn-ди сунуштоо</string>
+    <string name="share_app_text">Мен Halovyn менен музыка угам — визуализатору бар ойноткуч: %1$s</string>
+    <string name="store_missing">Бул телефондо Google Play жок.</string>
 </resources>

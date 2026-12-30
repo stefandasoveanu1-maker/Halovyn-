@@ -817,4 +817,8 @@
     <string name="search_recent_none">ຍັງບໍ່ມີການຊອກຫາຫຼ້າສຸດ. ຊອກຫາໃນຄິວ ແລ້ວ 5 ການຊອກຫາສຸດທ້າຍຈະສະແດງຢູ່ນີ້.</string>
     <string name="search_recent_clear">ລຶບປະຫວັດການຊອກຫາ</string>
     <string name="search_recent_cleared">ລຶບປະຫວັດການຊອກຫາແລ້ວ.</string>
+    <string name="rate_app">ໃຫ້ຄະແນນ Halovyn</string>
+    <string name="share_app">ແນະນຳ Halovyn</string>
+    <string name="share_app_text">ຂ້ອຍຟັງເພງດ້ວຍ Halovyn, ເຄື່ອງຫຼິ້ນທີ່ມີພາບເຄື່ອນໄຫວ: %1$s</string>
+    <string name="store_missing">Google Play ບໍ່ມີໃນໂທລະສັບນີ້.</string>
 </resources>

@@ -468,7 +468,7 @@
     <string name="wizard_ready_title">Spreman</string>
     <string name="wizard_ready">Muzika ostaje na telefonu. Nema naloga i ništa se ne šalje. Jezik možete promijeniti bilo kada pomoću gumba Jezik.</string>
     <string name="wizard_go">Nastavi</string>
-    <string name="about">O</string>
+    <string name="about">O aplikaciji</string>
     <string name="bars">Soundbars</string>
     <string name="circle">Krug</string>
     <string name="rings">Zvuk zvoni</string>
@@ -817,4 +817,8 @@
     <string name="search_recent_none">Još nema nedavnih pretraga. Pretražite red i posljednjih 5 pretraga pojavit će se ovdje.</string>
     <string name="search_recent_clear">Obriši historiju pretrage</string>
     <string name="search_recent_cleared">Historija pretrage je obrisana.</string>
+    <string name="rate_app">Ocijeni Halovyn</string>
+    <string name="share_app">Preporuči Halovyn</string>
+    <string name="share_app_text">Slušam muziku uz Halovyn, plejer s vizualizatorom: %1$s</string>
+    <string name="store_missing">Google Play nije dostupan na ovom telefonu.</string>
 </resources>

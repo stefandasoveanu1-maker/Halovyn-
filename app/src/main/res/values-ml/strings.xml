@@ -817,4 +817,8 @@
     <string name="search_recent_none">ഇതുവരെ സമീപകാല തിരയലുകളില്ല. ക്യൂവിൽ തിരയുക, അവസാന 5 തിരയലുകൾ ഇവിടെ കാണാം.</string>
     <string name="search_recent_clear">തിരയൽ ചരിത്രം മായ്ക്കുക</string>
     <string name="search_recent_cleared">തിരയൽ ചരിത്രം മായ്ച്ചു.</string>
+    <string name="rate_app">Halovyn റേറ്റ് ചെയ്യുക</string>
+    <string name="share_app">Halovyn ശുപാർശ ചെയ്യുക</string>
+    <string name="share_app_text">ഞാൻ Halovyn ഉപയോഗിച്ച് സംഗീതം കേൾക്കുന്നു, വിഷ്വലൈസർ ഉള്ള പ്ലേയർ: %1$s</string>
+    <string name="store_missing">ഈ ഫോണിൽ Google Play ലഭ്യമല്ല.</string>
 </resources>

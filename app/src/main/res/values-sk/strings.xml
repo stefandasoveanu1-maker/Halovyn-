@@ -817,4 +817,8 @@
     <string name="search_recent_none">Zatiaľ žiadne nedávne hľadania. Hľadajte vo fronte a posledných 5 hľadaní sa zobrazí tu.</string>
     <string name="search_recent_clear">Vymazať históriu hľadania</string>
     <string name="search_recent_cleared">História hľadania bola vymazaná.</string>
+    <string name="rate_app">Ohodnotiť Halovyn</string>
+    <string name="share_app">Odporučiť Halovyn</string>
+    <string name="share_app_text">Počúvam hudbu v Halovyne, prehrávači s vizualizáciou: %1$s</string>
+    <string name="store_missing">Google Play nie je v tomto telefóne k dispozícii.</string>
 </resources>

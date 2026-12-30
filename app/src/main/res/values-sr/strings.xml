@@ -468,7 +468,7 @@
     <string name="wizard_ready_title">Спреман</string>
     <string name="wizard_ready">Музика остаје на телефону. Нема налога и ништа се не шаље. Језик можете променити у било ком тренутку помоћу дугмета Језик.</string>
     <string name="wizard_go">Настави</string>
-    <string name="about">Абоут</string>
+    <string name="about">О апликацији</string>
     <string name="bars">Соундбарс</string>
     <string name="circle">Цирцле</string>
     <string name="rings">Звук звони</string>
@@ -817,4 +817,8 @@
     <string name="search_recent_none">Још нема недавних претрага. Претражите ред и последњих 5 претрага појавиће се овде.</string>
     <string name="search_recent_clear">Обриши историју претраге</string>
     <string name="search_recent_cleared">Историја претраге је обрисана.</string>
+    <string name="rate_app">Оцени Halovyn</string>
+    <string name="share_app">Препоручи Halovyn</string>
+    <string name="share_app_text">Слушам музику уз Halovyn, плејер са визуелизатором: %1$s</string>
+    <string name="store_missing">Google Play није доступан на овом телефону.</string>
 </resources>

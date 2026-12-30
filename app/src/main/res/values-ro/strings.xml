@@ -55,4 +55,8 @@
     <string name="search_recent_none">Nicio căutare recentă încă. Caută în Listă, iar ultimele 5 căutări apar aici.</string>
     <string name="search_recent_clear">Golește istoricul căutărilor</string>
     <string name="search_recent_cleared">Istoricul căutărilor a fost golit.</string>
+    <string name="rate_app">Evaluează Halovyn</string>
+    <string name="share_app">Recomandă Halovyn</string>
+    <string name="share_app_text">Ascult muzică cu Halovyn, un player cu vizualizator: %1$s</string>
+    <string name="store_missing">Google Play nu e disponibil pe acest telefon.</string>
 </resources>

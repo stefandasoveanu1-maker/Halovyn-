@@ -817,4 +817,8 @@
     <string name="search_recent_none">Nog geen onlangse soektogte nie. Soek in die tou en jou laaste 5 soektogte verskyn hier.</string>
     <string name="search_recent_clear">Vee soekgeskiedenis uit</string>
     <string name="search_recent_cleared">Soekgeskiedenis is uitgevee.</string>
+    <string name="rate_app">Beoordeel Halovyn</string>
+    <string name="share_app">Beveel Halovyn aan</string>
+    <string name="share_app_text">Ek luister musiek met Halovyn, ’n speler met ’n visualiseerder: %1$s</string>
+    <string name="store_missing">Google Play is nie op hierdie foon beskikbaar nie.</string>
 </resources>

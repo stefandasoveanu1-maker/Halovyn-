@@ -817,4 +817,8 @@
     <string name="search_recent_none">Vēl nav neseno meklējumu. Meklējiet rindā, un pēdējie 5 meklējumi parādīsies šeit.</string>
     <string name="search_recent_clear">Notīrīt meklēšanas vēsturi</string>
     <string name="search_recent_cleared">Meklēšanas vēsture notīrīta.</string>
+    <string name="rate_app">Novērtēt Halovyn</string>
+    <string name="share_app">Ieteikt Halovyn</string>
+    <string name="share_app_text">Es klausos mūziku ar Halovyn – atskaņotāju ar vizualizāciju: %1$s</string>
+    <string name="store_missing">Google Play šajā tālrunī nav pieejams.</string>
 </resources>

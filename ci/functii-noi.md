@@ -31,13 +31,13 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [Listă] Pasul 2 (codul 110): ștergerile și mutările de mână (meniul piesei, piesele bifate, „Scoate titlurile repetate”) intră în aceeași stivă cu ordonările (OrderSteps.keepEdit, numele ținute în pas, OrderSteps.labelsFor la anulare).
 - [Coadă] Codul 111: „Căutări recente” în Coadă — ultimele 5 căutări, alese cu o atingere, „Golește istoricul căutărilor” (SearchHistory în :core, cheia searchHistory, exclusă din backup prin PrefCarry).
 - [playlisturi] Codul 112: „Adaugă bifatele într-un playlist” în „Meniu listă” — toate piesele bifate, odată, la capătul unui playlist salvat (PlaylistAdd.planMany în :core, PlaybackService.addKeysToPlaylist).
+- [tastatură] Codul 113: butonul „Scurtături de tastatură” din Setări doar cu o tastatură fizică conectată (MainActivity.keyboardOn, syncKeysHelp din onConfigurationChanged, fără recreare).
 
 ## De făcut
 - [playlisturi] Mutarea unei piese în sus sau în jos într-un playlist salvat, din același ecran cu scoaterea.
 - [playlisturi] Căutare după nume în lista de playlisturi când sunt multe (filtru deasupra listei).
 - [playlisturi] Anularea în mai mulți pași a scoaterilor dintr-un playlist (ultimele 3–5 piese scoase, doar în memorie).
 - [playlisturi] Durata totală a fiecărui playlist salvat lângă numărul de piese (verificat pe 18 decembrie 2026: nu există încă un cache de durate pentru piese; ar cere întâi un cache al duratelor, citit în fundal).
-- [tastatură] Butonul „Scurtături de tastatură” să apară doar când e conectată o tastatură fizică (urmărind schimbarea configurației keyboard).
 - [tastatură] Scurtăturile de tastatură să poată fi văzute și din meniul de pe ecranul principal (rândul „Scurtături de tastatură”), nu doar din Setări.
 - [tastatură] Scurtătura „Shift+Ctrl+M” sau un buton în Coadă pentru „Favorita anterioară”.
 - [ecran de pornire] Widgetul, pasul 2: varianta mai mare (4×2) cu bara de poziție și butoanele Amestecă/Repetă, actualizată doar la schimbări.
@@ -65,3 +65,4 @@ Cum se alege (cerut de proprietar pe 18 decembrie 2026: „să nu mai rămână 
 - [Coadă] Ștergerea unei singure căutări din „Căutări recente” (ținând apăsat pe ea), nu doar a întregului istoric.
 - [playlisturi] „Adaugă bifatele într-un playlist” și dintr-o scurtătură de tastatură (de exemplu Ctrl+Shift+P) când sunt piese bifate.
 - [Coadă] Bifarea tuturor pieselor găsite de căutare cu o singură apăsare („Bifează rezultatele”).
+- [tastatură] Un indiciu scurt „Ctrl + / arată scurtăturile” o singură dată, prima dată când se conectează o tastatură fizică.

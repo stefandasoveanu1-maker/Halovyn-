@@ -15,7 +15,7 @@ from html import escape
 
 BAZA = "https://halovyn.ro/"
 PLAY = "https://play.google.com/store/apps/details?id=app.halovyn.visualizer"
-ACTUALIZAT = "2026-12-30"
+ACTUALIZAT = "2026-12-31"
 
 # Paginile: cheie -> (cale ro, cale en)
 CAI = {
@@ -147,7 +147,7 @@ FUNCTII = {
         ("accesibilitate", "Pentru toți", [
             "Telefoane și tablete, rotire, ferestre multiple și imagine în imagine.",
             "Fonturi mari, cititorul de ecran (TalkBack) și mod întunecat.",
-            "Tastatură fizică, cu scurtături (Ctrl + / le arată pe toate).",
+            "Tastatură fizică, cu scurtături (Ctrl + / le arată pe toate); butonul „Scurtături de tastatură” din Setări apare doar când e conectată o tastatură.",
             "Peste 80 de limbi, alese la prima pornire și schimbate oricând.",
             "Comenzi vocale opționale: pauză, redă, înainte, înapoi.",
             "„Evaluează Halovyn” și „Recomandă Halovyn” în Setări: deschid pagina din Google Play sau meniul de distribuire al telefonului.",
@@ -201,7 +201,7 @@ FUNCTII = {
         ("accesibilitate", "For everyone", [
             "Phones and tablets, rotation, multi-window and picture-in-picture.",
             "Large fonts, screen reader (TalkBack) and dark mode.",
-            "Physical keyboard with shortcuts (Ctrl + / shows them all).",
+            "Physical keyboard with shortcuts (Ctrl + / shows them all); the “Keyboard shortcuts” button in Settings shows up only while a keyboard is connected.",
             "More than 80 languages, chosen on first launch and changeable any time.",
             "Optional voice commands: pause, play, next, previous.",
             "“Rate Halovyn” and “Recommend Halovyn” in Settings: they open the Google Play page or your phone’s share menu.",
@@ -309,32 +309,18 @@ FAQ = {
 # Noutățile versiunii, pe aceleași categorii ca pagina Funcții (ancorele sunt aceleași).
 # Funcțiile noi se scriu aici și în FUNCTII, nu în AJUTOR. Numele butoanelor sunt cele din
 # res/values/strings.xml și res/values-en/strings.xml.
-VERSIUNE = "1.13.0"
+VERSIUNE = "1.14.0"
 NOUTATI = {
     "ro": [
-        ("liste", "Liste și playlisturi", [
-            "„Anulează ordonarea” merge acum în mai mulți pași: după câteva ordonări la rând (după nume, album, durată, dată, inversare, amestecare), fiecare apăsare, sau Ctrl+Z pe tastatură, aduce înapoi ordinea de dinaintea uneia, de la cea mai nouă la cea mai veche.",
-            "Se țin ultimii 5 pași (3 pe telefoanele cu memorie puțină), doar cât aplicația e deschisă; o piesă adăugată oprește anularea, ca să nu se piardă nimic.",
-            "În aceeași anulare intră și ștergerile și mutările de mână: „Scoate”, „Mai sus”, „Mai jos”, „Urmează” și „La final” din meniul piesei, piesele bifate scoase sau mutate și „Scoate titlurile repetate”. Piesele scoase revin la locul lor, cu numele lor, iar piesa care cântă nu se oprește.",
-            "„Exportă toate playlisturile (.m3u)” în meniul Playlisturi: alegi un dosar (pe telefon, card SD sau stick USB), iar fiecare playlist salvat devine un fișier .m3u separat, cu numele lui.",
-            "„Căutări recente” lângă căutarea din Listă: ultimele 5 căutări (cea mai nouă prima) se aleg cu o atingere și caută din nou pe loc. Istoricul rămâne doar pe telefon, nu pleacă în backup, și se golește cu „Golește istoricul căutărilor”.",
-            "„Adaugă bifatele într-un playlist” în „Meniu listă”: toate piesele bifate din Listă se pun odată la capătul unui playlist salvat, în ordinea lor. Cele aflate deja acolo nu se pun a doua oară, iar mesajul spune câte s-au adăugat.",
-        ]),
         ("accesibilitate", "Pentru toți", [
-            "„Evaluează Halovyn” în Setări deschide pagina aplicației în Google Play (pe telefoanele fără Google Play, în browser), iar „Recomandă Halovyn” trimite linkul prietenilor prin meniul de distribuire al telefonului.",
+            "Butonul „Scurtături de tastatură” din Setări apare doar când la telefon sau la tabletă e conectată o tastatură fizică (USB, Bluetooth sau tastatura de andocare a tabletei) și dispare pe loc când o scoți, ca Setările să fie mai scurte pe telefoanele fără tastatură.",
+            "Cu tastatura conectată, Ctrl + / arată în continuare toate scurtăturile, din orice ecran al aplicației.",
         ]),
     ],
     "en": [
-        ("liste", "Lists and playlists", [
-            "“Undo ordering” now works in several steps: after a few orderings in a row (by name, album, duration, date, reverse, shuffle), each tap, or Ctrl+Z on a keyboard, brings back the order from before one of them, newest first.",
-            "The last 5 steps are kept (3 on phones with little memory), only while the app is open; adding a track stops the undo, so nothing gets lost.",
-            "The same undo now also covers removals and moves by hand: “Remove”, “Move up”, “Move down”, “Play next” and “To the end” in a track’s menu, checked tracks removed or moved, and “Remove repeated titles”. Removed tracks come back to their place with their names, and the playing track does not stop.",
-            "“Export all playlists (.m3u)” in the Playlists menu: choose a folder (on the phone, SD card or USB stick) and each saved playlist becomes its own .m3u file, named after it.",
-            "“Recent searches” next to the queue search: your last 5 searches (newest first) are one tap away and search again right away. The history stays on the phone only, is not backed up, and is cleared with “Clear search history”.",
-            "“Add checked tracks to a playlist” in the “List menu”: all the tracks you checked in the queue go to the end of a saved playlist at once, in their order. Tracks already there are not added twice, and a message says how many were added.",
-        ]),
         ("accesibilitate", "For everyone", [
-            "“Rate Halovyn” in Settings opens the app’s Google Play page (in the browser on phones without Google Play), and “Recommend Halovyn” sends the link to friends through your phone’s share menu.",
+            "The “Keyboard shortcuts” button in Settings shows up only while a physical keyboard is connected to the phone or tablet (USB, Bluetooth or a tablet’s keyboard dock) and goes away as soon as you unplug it, so Settings stay shorter on phones without a keyboard.",
+            "With a keyboard connected, Ctrl + / still shows every shortcut, from any screen of the app.",
         ]),
     ],
 }
@@ -354,9 +340,9 @@ PAGINI = {
     },
     "noutati": {
         "ro": ("Noutăți – ce e nou în Halovyn",
-               "Ce e nou în Halovyn 1.13.0: anularea în mai mulți pași a ordonărilor, ștergerilor și mutărilor din Listă și exportul tuturor playlisturilor."),
+               "Ce e nou în Halovyn 1.14.0: butonul „Scurtături de tastatură” apare în Setări doar când e conectată o tastatură fizică."),
         "en": ("What's new – Halovyn music player",
-               "What's new in Halovyn 1.13.0: multi-step undo for queue orderings, removals and moves, and exporting all playlists at once."),
+               "What's new in Halovyn 1.14.0: the “Keyboard shortcuts” button shows up in Settings only while a physical keyboard is connected."),
     },
     "versiuni": {
         "ro": ("Versiuni în Google Play – Halovyn",

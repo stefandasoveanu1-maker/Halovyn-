@@ -1136,6 +1136,7 @@ open class MainActivity : Activity() {
         syncSystemTongue()
         clockPattern = null
         clockMinute = -1
+        syncKeysHelp(newConfig)
         // fitPane rulează din ascultătorul de așezare al lui root, după ce acesta are mărimea nouă.
         armPip()
     }
@@ -3013,14 +3014,47 @@ open class MainActivity : Activity() {
         if (to < from) {
             to = column.getChildCount()
         }
+        keysHelpRoom = false
+        var keyboard: Boolean = keyboardOn(getResources().getConfiguration())
         for (i in 0 until column.getChildCount()) {
-            column.getChildAt(i).setVisibility(if (i >= from && i < to) View.VISIBLE else View.GONE)
+            var child: View = column.getChildAt(i)
+            var show: Boolean = i >= from && i < to
+            if (child.getId() == R.id.keys_help) {
+                // „Scurtături de tastatură” apare doar cu o tastatură fizică conectată (Ctrl + / merge oricum).
+                keysHelpRoom = show
+                show = show && keyboard
+            }
+            child.setVisibility(if (show) View.VISIBLE else View.GONE)
         }
         for (section in 0 until tabs.size) {
             markButton(tabs[section], section == which)
         }
         if (which == 4) {
             buildEq()
+        }
+    }
+    // Pagina de Setări arată acum secțiunea în care stă „Scurtături de tastatură”.
+    private var keysHelpRoom = false
+    // O tastatură fizică (USB, Bluetooth sau de andocare la tabletă) conectată și deschisă.
+    // Tastatura de pe ecran nu se socotește: ea nu schimbă Configuration.keyboard.
+    private fun keyboardOn(config: Configuration?): Boolean {
+        if (config == null) {
+            return false
+        }
+        return config.keyboard == Configuration.KEYBOARD_QWERTY && config.hardKeyboardHidden != Configuration.HARDKEYBOARDHIDDEN_YES
+    }
+    // Tastatura s-a conectat sau s-a scos cât Setările sunt deschise: butonul apare sau dispare pe loc.
+    private fun syncKeysHelp(config: Configuration?) {
+        if (!settingsReady) {
+            return
+        }
+        var button: View? = findViewById(R.id.keys_help)
+        if (button == null) {
+            return
+        }
+        var want: Int = if (keysHelpRoom && keyboardOn(config)) View.VISIBLE else View.GONE
+        if (button.getVisibility() != want) {
+            button.setVisibility(want)
         }
     }
     private fun applyGlow() {
@@ -3515,18 +3549,6 @@ open class MainActivity : Activity() {
             return
         }
         pickPlaylist(PL_PICKS)
-    }
-    private fun picksMessage(app: android.content.Context, result: IntArray): String {
-        var code: Int = if (result.size > 0) result[0] else PlaylistAdd.MISSING
-        try {
-            if (code == PlaylistAdd.OK) {
-                var text: String = app.getString(R.string.pl_picks_added, result[1], result[2])
-                return if (result[3] > 0) text + " " + app.getString(R.string.pl_full) else text
-            }
-            return app.getString(if (code == PlaylistAdd.ALREADY) R.string.pl_picks_have else if (code == PlaylistAdd.FULL) R.string.pl_full else if (code == PlaylistAdd.NOTHING) R.string.pl_picks_none else if (code == PlaybackService.SAVE_FAILED) R.string.list_save_failed else R.string.file_failed)
-        } catch (ignored: RuntimeException) {
-            return ""
-        }
     }
     private fun playFirstPicked() {
         if (player == null) {
@@ -7936,6 +7958,19 @@ open class MainActivity : Activity() {
         return Math.round(value * getResources().getDisplayMetrics().density)
     }
     companion object {
+        // În companion, ca apelul înapoi din serviciu (addKeysToPlaylist) să nu țină fereastra.
+        private fun picksMessage(app: android.content.Context, result: IntArray): String {
+            var code: Int = if (result.size > 0) result[0] else PlaylistAdd.MISSING
+            try {
+                if (code == PlaylistAdd.OK) {
+                    var text: String = app.getString(R.string.pl_picks_added, result[1], result[2])
+                    return if (result[3] > 0) text + " " + app.getString(R.string.pl_full) else text
+                }
+                return app.getString(if (code == PlaylistAdd.ALREADY) R.string.pl_picks_have else if (code == PlaylistAdd.FULL) R.string.pl_full else if (code == PlaylistAdd.NOTHING) R.string.pl_picks_none else if (code == PlaybackService.SAVE_FAILED) R.string.list_save_failed else R.string.file_failed)
+            } catch (ignored: RuntimeException) {
+                return ""
+            }
+        }
         private val TONGUE_WORDS: IntArray = intArrayOf(R.string.wizard_pick, R.string.wizard_go)
         // Limba aplicației văzută ultima oară în Setările Android 13+ (vezi LangSync).
         private const val LANG_SYNCED = "langSystem"
